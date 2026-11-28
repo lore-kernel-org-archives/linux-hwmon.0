@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795889518;
-	b=jufXTltId0IzwPrgHTpIcd2K3KT0r9gN4e7k3xbYzsJPlezyQlhNOIw0vazdUL28r92a
-	 vnTRnwa/DhXfdqsjwWpik6u98gp9ayLArT2LDSvjO9pOilCKJiTuRtZ6XZJxxj0fS85BF
-	 HlHw6K+vq+EapasCCzOZbMNksE+mwLSW8QnArqoAsUwM5JR3tEQElzd54ai02GIP5a7/b
-	 ppXC4q0oVNr9wCR+97jUfc+j3KkcTHLYFcAfJV6ezVmJLPIdihYI9VhuDx/YjQkmhAkZR
-	 oaEEns6kA1TJNDjwNpHXXJcN9E/v03vDuiJBl1OrhMAknlQlv1S5uqlPqGLIuru/3bQ==
+	t=1795891851;
+	b=yHj16wiD1ENMjYokeMLz/fQGQv14v1ieKx9CoNZ6rRay1OMO9V6X7W2BtZLdOZt48rq/
+	 GlCNLysP1lrd5Vha5vfxEMr0Q3LKkfU1mi3VHnoPbYg2sQMBIq6/dm6NkR+eAj30tFVjq
+	 UeMj0KNUDstcVJcqc7fI+1QegJQE3R4Lj1ZZiOECA65NDgLGtyEsyW7sSqGD1ZfZieINX
+	 dqL64YNOGhpXxoYl7tHHIZVtZ4ZgHRK95Ex+w8NTFDeDaR1x/wcGVKAt97ie7x0CmywNP
+	 vDLzE7CnBqqGapG2iurtI9NpOYGujZmY3ZU0TFajeTRkGrN+1nYaNVvI0kq0D6qIZFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795889518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795891851;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=Yb/udFIKnRqbJvzg4xYMzO0EbG/JvgZ7L8h5SAMTFxA=;
-	b=LwZmF1hyA++ObLwxcI8IRNHUs/63la6nKdK/OiWBnad/EFDDoVc2/4KMNm/s8/3VBk1t
-	 8321UNronK4dqSjsd2A0mzrqcDWrFbAEA0zTbUefEwAR8XIMgc2pL3X0w6A5AmLN3LDgY
-	 RZJEeRIwBsNu6Ht5/n1bHNniL2cHhHk6JdWqvQkpZnrBBlhtNtQUkAiWtliUykUSs1JVy
-	 u0KEh//r3LcnBMNjRl0GmnKPgbU59X+1oM/my2aMQAPfpwE2l0a5986IS0RgViaevtMZ8
-	 MYWI2z4M8T32baue5PXegN5+BE+OpmiP2c5gIpUDFaFfKSpbewpeQfcSCPAnnjcu11w==
+	bh=ubIJqfKUT25/y1XR349wX4KHtdQ786gzhGk9uzRMoQs=;
+	b=LIs+ZAIG1MHE9VhG54fI5aqrw0Zh9WjA8hITZM9PN12pa0+8ng5AaLE7C7pnwbO2+XQS
+	 G0ZKUeOPlC9onihhJKUXvxoVu85sB8iOvQopQu77w5cSLtfepAI9VzJd2DuYdZsxHmV/x
+	 /hhgWofg05iFm2OKRr1ZJPCy3knx3DLLbDQERPQ8DJ1KKaq/yKxHPQ7bd0A/1/oT+LOfz
+	 lX1fhx3Wd9/+e7GUlrKT3n1fPYpGElI9+jAD7BD7BJRdQAyV6jBDFMuA1yH13vBB9yTii
+	 qkdPIsMsbH1HUKg3BlQZi1Y8VC7hhlOpF3CyhG2onhjfywg7aWjfgwzWfMCaLhv3ikQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="b3EC/k70";
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vUW1Pluz;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B1E606A321
-	for <linux-hwmon@vger.kernel.org>; Sat, 28 Nov 2026 18:11:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B1E606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF703606A321
+	for <linux-hwmon@vger.kernel.org>; Sat, 28 Nov 2026 18:50:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF703606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=b3EC/k70
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vUW1Pluz
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
 	by cmsmtp with ESMTPS
-	id X272xHGBz4vCDXMtxxvHgt; Sat, 28 Nov 2026 18:11:57 +0000
+	id XNIAxJLrFV16IXNVaxa3R1; Sat, 28 Nov 2026 18:50:50 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id XMtwxIZeOGh2BXMtwxTJdh; Sat, 28 Nov 2026 18:11:56 +0000
-X-Authority-Analysis: v=2.4 cv=Aszu3P9P c=1 sm=1 tr=0 ts=6b0b196c
+	id XNVZx1RuOYskhXNVZxMtat; Sat, 28 Nov 2026 18:50:50 +0000
+X-Authority-Analysis: v=2.4 cv=CKMqXQrD c=1 sm=1 tr=0 ts=6b0b228a
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=3F5DUoIcvibR2CfNnGMA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
- a=zZCYzV9kfG8A:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=uMr1uQFKAAAA:8 a=DzIYGLvEIUcs3yqWY7UA:9 a=QEXdDO2ut3YA:10
+ a=mA13xv-6rAYGTomVCS-P:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=Yb/udFIKnRqbJvzg4xYMzO0EbG/JvgZ7L8h5SAMTFxA=; b=b3EC/k70AVX2
-	Jen71wGkMJVOJj0vDIFHz8DVRI23kjoNeEUed481AFxwqUaIfabrtoCut81YejEgXAaIVtx0XUUam
-	5bdnW1PsK/8zjvyNp0nhkNa7FL4WKsaHKf3xk+sZXrFBhmu8VuKSceIcjWAeS/3cKaa/R4sFgSmkV
-	Tov//lrz4GoNVwpXrrzCavHAOZ2vVbT/KgTnMeBQlVoef6zKlUuzonb04lZw5uBufbsyxC0zI/WG1
-	C4fhIjHZ+rO6I+4GT+QlZLIC/3CEBI+LscRQbF4sgyx9usvQ/wRf6UlnmVy2JsU8niTZ/5yXoQWaY
-	bfFbfssFy8rzlUUlZRYHag==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48292)
+	List-Archive; bh=ubIJqfKUT25/y1XR349wX4KHtdQ786gzhGk9uzRMoQs=; b=vUW1Pluz6kuO
+	cIOrWVWefk2RhCVMRSphJjVitWrKVMC34f1pFjJNYEBCu5I0qLXBBnesRfX4a6xFcmQFun2GDk+w4
+	qZq9CPviwxT3QUpM/3O4zc1jc0z7t+HJfKOjWiB0tDwrJqCBLMG2L9T1VrLE50ClpToA6B7eHtmSx
+	ZPM/Cd401JpVwOMU88bJCZJRUn+Uz51e8TdD4rGSvOC7o2KjG4OT32yrwDzQ688wCvuq9cYJPeSCW
+	6aUZjvvASkJ+/DeK0xFrSk5sn55+g4xDgW2YWOQdGvnbLL8R5oXKMCcqKAi6YYrFdxY3LJ60HC8Py
+	sj/Nvr+JTfm7XINKW//JzQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39948)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xXMtv-00000000KSW-46cB;
-	Sat, 28 Nov 2026 23:41:56 +0530
-Message-ID: <9117c952-394f-4418-9aed-eb40c65be3ee@roeck-us.net>
-Date: Sat, 28 Nov 2026 10:11:55 -0800
+	id 1xXNVX-00000000cCq-13iP;
+	Sun, 29 Nov 2026 00:20:47 +0530
+Message-ID: <87ba5a17-5007-4d41-8cea-76328e789537@roeck-us.net>
+Date: Sat, 28 Nov 2026 10:50:45 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -77,12 +77,19 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 1/3] hwmon: (asus-ec-sensors) propagate EC read and
- selector errors
-To: jdenheijer74@gmail.com, linux-hwmon@vger.kernel.org
-Cc: eugene.shalygin@gmail.com
-References: <CAP-m2G6VwPqTOZ_uQEAsWnb=j4yFj+_N0V33gOTL5kRYwwYbvg@mail.gmail.com>
- <CAP-m2G7Q2jCJdqqkb_qFR4_-M2kJwE-2CSuT-5OhEGHhE-ujOw@mail.gmail.com>
+Subject: Re: [PATCH v1 0/9] HID: Make driver_data in hid_device_id a union
+To: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ linux-input@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>,
+ Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+ Geert Uytterhoeven <geert@linux-m68k.org>,
+ Aleksa Savic <savicaleksa83@gmail.com>, linux-kernel@vger.kernel.org,
+ Ping Cheng <ping.cheng@wacom.com>, Jason Gerecke <jason.gerecke@wacom.com>,
+ linux-hwmon@vger.kernel.org, "Christian A. Ehrhardt" <lk@c--e.de>
+References: <cover.1795589119.git.u.kleine-koenig@baylibre.com>
+ <CAA6zWZLp998F363tRSwJ1VuS6djfnGqPDDWjXC3o=JvYkCuOAQ@mail.gmail.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -128,7 +135,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CAP-m2G7Q2jCJdqqkb_qFR4_-M2kJwE-2CSuT-5OhEGHhE-ujOw@mail.gmail.com>
+In-Reply-To: <CAA6zWZLp998F363tRSwJ1VuS6djfnGqPDDWjXC3o=JvYkCuOAQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -139,36 +146,45 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xXMtv-00000000KSW-46cB
+X-Exim-ID: 1xXNVX-00000000cCq-13iP
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:48292
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:39948
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 5
+X-Email-Count: 8
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfIcmZEukvL+TUI/ubGyFiChiRlj0WEb+TdxoySskpouG1kw7yXaNI6jNsxDFRvrRLe/oxbuF4jX4dBkwmLJVDX5PKMJGFD/kV/r5Xf2FqKDi5Q09xv+C
- O8j1C0wW/F7Gb3z6Tjao9hS+j7Agb1+KarlXYsBHOR1q1O1dECtDDPcqQB4KwaL1KNGQ9OcQ4tQ2sqqcHdJNWuSAmpbsK7K62Jag25mT3jM6UjMCJFvzHp2X
+X-CMAE-Envelope: MS4xfG+Aume7Tlp98BUKr35H+15dqgs+pKXZTbNbtXpVaXU5OkKqmJgf+Lj1MjSA04mPTZ296f0TdAMs0qOwg7fHeFbi4aelkXn01fXF88S33xHPPOOBFAiw
+ RzXd+woEcV4qYbt66hZf/owSOSO/J2aKkckua0yoXzLHA0MnLBLjA6tFrSP2+LmeYeerCvpF8rsCe2IJbpgg7ZimivZwuVzmSa065wb9pTwLMaiY9BIsVFSI
 
 Hi,
 
-On 11/26/26 03:37, jdenheijer74@gmail.com wrote:
-> On an EC or selector failure, asus_ec_block_read() can continue with a
-> partial buffer. A successful final bank restore then reports success,
-> so update_ec_sensors() publishes stale bytes.
+On 11/25/26 06:23, Pawel Zalewski wrote:
+> For the record I did attempt this in the past [1], this approach was
+> rejected and a series which changes driver_data to be always an
+> integer was created instead [2]. However, I personally much prefer the
+> anonymous union approach, given that it will already be the case in
+> other subsystems. The HID subsystem doesn't need to go its own way and
+> the alternative is slightly uglier in practice (as you end up looking
+> up from tables via an index).
 > 
-> Propagate the first error. Attempt selector restoration in its bank,
-> then restore the original bank. A failed restore also rejects the
-> update. This changes the failure path for all supported boards.
+> [1] https://lore.kernel.org/linux-input/20260518-mod-devicetable-hid_device_id-v1-0-a08e3989c283@thegoodpenguin.co.uk/
+> [2] https://lore.kernel.org/linux-input/20260727-mod-devicetable-hid_device_id-v3-0-980896ca283e@thegoodpenguin.co.uk/
 > 
-> Signed-off-by: John den Heijer <jdenheijer74@gmail.com>
+> Reviewed-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 
-Sashiko failed to apply this series, meaning it has not been AI reviewed.
+I don't know what happened with that series, but it does miss
+at least the hwmon driver which also uses driver_data as pointer
+(patch 5/9 of this series). Personally I don't really care which
+approach is used, though I do content the notion that using
+driver_data as pointer would be an "offender" (unless one declares
+that the Linux kernel would have more than 500 such "offenders".
 
-I would suggest to rebase your patch series on top of the hwmon-next
-branch or possibly linux-next and resubmit to enable AI review.
+On as side note, unless I am missing something, it seems to me that
+both series above might miss drivers/hid/hid-steelseries-arctis.c,
+though possibly I misunderstand the code.
 
 Thanks,
 Guenter
