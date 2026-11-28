@@ -1,75 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795889197;
-	b=ZSg69CyB3QFVZJqA0RCzXv2TDYD9KxfsEdok13agNHXhDHQTLyDYPnPygFwYyyjFJ334
-	 NFIMjReRvaoOXamLzcLRZsdsnbQVVkP2WAan9SiqLfO0PZfnCS/J9uGwx9w/y6hnWCNb1
-	 0fqj+RlOraXpo3D5Z1JsDI+RDsT1Y9Exa/PocMey4Khdx22KuHsI97icbJkAVxk+xzvpL
-	 cofHybsIv/93gXh36y8yQoc22soqtKs3wM9ztAOCP7t7OtehqYbc0omm3SwusYGZgVRj/
-	 slTtMHuQEFVtyhXqsPVu4IAYPhRLH8kkPh0q9gV3N5Y9qIzToqO3w7OTqqWlBGrbJaw==
+	t=1795889518;
+	b=jufXTltId0IzwPrgHTpIcd2K3KT0r9gN4e7k3xbYzsJPlezyQlhNOIw0vazdUL28r92a
+	 vnTRnwa/DhXfdqsjwWpik6u98gp9ayLArT2LDSvjO9pOilCKJiTuRtZ6XZJxxj0fS85BF
+	 HlHw6K+vq+EapasCCzOZbMNksE+mwLSW8QnArqoAsUwM5JR3tEQElzd54ai02GIP5a7/b
+	 ppXC4q0oVNr9wCR+97jUfc+j3KkcTHLYFcAfJV6ezVmJLPIdihYI9VhuDx/YjQkmhAkZR
+	 oaEEns6kA1TJNDjwNpHXXJcN9E/v03vDuiJBl1OrhMAknlQlv1S5uqlPqGLIuru/3bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795889197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795889518;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=jDUsaqBbwNTz4VFun55XTUoCyJOSqvAB1FaWG4o0PhM=;
-	b=GqNcnn/DYyrLX7ji36JTgHls3A+qb/VgrCSQaBb43GSQX2W7YERdizWUz/iU3Upwey0t
-	 1A6w0o9SMbskkXTI/lr/aQLyqUjvDDnamtDWE1YCZxNHD2IixBVeLyVgP5AjIeXS4nFAA
-	 qOsZNv2z22bi7v6ybx96ytQiy0pDlLHZ///Rx5H37Y1iVACYK/uz3PG5znX5Og3Bn3WtH
-	 +Rb6f/89u6k6GP0aYPjg5EzzAyYqRwWMUm4YjCp6pLWGMB8ejgdrfDHBFqHSJKZTK3xlp
-	 rGhpH+q8dvTTL7ns9iFWgQd/Q91ZHli3ULMuwtd14LDQUfypBxjPlR6ozMg5mZrs72w==
+	bh=Yb/udFIKnRqbJvzg4xYMzO0EbG/JvgZ7L8h5SAMTFxA=;
+	b=LwZmF1hyA++ObLwxcI8IRNHUs/63la6nKdK/OiWBnad/EFDDoVc2/4KMNm/s8/3VBk1t
+	 8321UNronK4dqSjsd2A0mzrqcDWrFbAEA0zTbUefEwAR8XIMgc2pL3X0w6A5AmLN3LDgY
+	 RZJEeRIwBsNu6Ht5/n1bHNniL2cHhHk6JdWqvQkpZnrBBlhtNtQUkAiWtliUykUSs1JVy
+	 u0KEh//r3LcnBMNjRl0GmnKPgbU59X+1oM/my2aMQAPfpwE2l0a5986IS0RgViaevtMZ8
+	 MYWI2z4M8T32baue5PXegN5+BE+OpmiP2c5gIpUDFaFfKSpbewpeQfcSCPAnnjcu11w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=EeuVQYtr;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="b3EC/k70";
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C59606A31C
-	for <linux-hwmon@vger.kernel.org>; Sat, 28 Nov 2026 18:06:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C59606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19B1E606A321
+	for <linux-hwmon@vger.kernel.org>; Sat, 28 Nov 2026 18:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19B1E606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=EeuVQYtr
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=b3EC/k70
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
 	by cmsmtp with ESMTPS
-	id X3z9xgkPxyb4YXMomxb3Ys; Sat, 28 Nov 2026 18:06:36 +0000
+	id X272xHGBz4vCDXMtxxvHgt; Sat, 28 Nov 2026 18:11:57 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id XMolxgzzDSeuLXMolxkNRw; Sat, 28 Nov 2026 18:06:36 +0000
-X-Authority-Analysis: v=2.4 cv=NYvm13D4 c=1 sm=1 tr=0 ts=6b0b182c
+	id XMtwxIZeOGh2BXMtwxTJdh; Sat, 28 Nov 2026 18:11:56 +0000
+X-Authority-Analysis: v=2.4 cv=Aszu3P9P c=1 sm=1 tr=0 ts=6b0b196c
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8 a=_jlGtV7tAAAA:8
- a=19BMzCTHZgt4kgIeWaAA:9 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=3F5DUoIcvibR2CfNnGMA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+ a=zZCYzV9kfG8A:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=jDUsaqBbwNTz4VFun55XTUoCyJOSqvAB1FaWG4o0PhM=; b=EeuVQYtrR1XH4qN/npip/q5qDG
-	MYmi1JJ375iL0H/AVL4Ou9jMsWWRhZ+pbIRUJfOR9R/wKYzA1qPpfzzJgbE4skCnb5BYK8hDKXie7
-	LblElugWW720CihCXvr4BtoCtLyjFYHzldkB1UPDgY0fhFExrGI0fFbIRYVVdTB0BMQ1HDPuasobU
-	LUVlZk4aQncOTs/vhMpIz6IA4vcOyAPonK2/cfEYwZojtxgxAQqVw+afbJx7V/xJv2NWRiYwRu1MQ
-	b51pjSOACjQJ+coXz45lgvwISpF3aD1xPf9aO72wKFRl2zclyqk5IJc1tQXHkgrrhH3ugrCtBydHT
-	tQqxzTVA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34424 helo=server.roeck-us.net)
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=Yb/udFIKnRqbJvzg4xYMzO0EbG/JvgZ7L8h5SAMTFxA=; b=b3EC/k70AVX2
+	Jen71wGkMJVOJj0vDIFHz8DVRI23kjoNeEUed481AFxwqUaIfabrtoCut81YejEgXAaIVtx0XUUam
+	5bdnW1PsK/8zjvyNp0nhkNa7FL4WKsaHKf3xk+sZXrFBhmu8VuKSceIcjWAeS/3cKaa/R4sFgSmkV
+	Tov//lrz4GoNVwpXrrzCavHAOZ2vVbT/KgTnMeBQlVoef6zKlUuzonb04lZw5uBufbsyxC0zI/WG1
+	C4fhIjHZ+rO6I+4GT+QlZLIC/3CEBI+LscRQbF4sgyx9usvQ/wRf6UlnmVy2JsU8niTZ/5yXoQWaY
+	bfFbfssFy8rzlUUlZRYHag==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48292)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xXMol-00000000Hw5-1bbU;
-	Sat, 28 Nov 2026 23:36:35 +0530
-From: Guenter Roeck <linux@roeck-us.net>
-To: Hardware Monitoring <linux-hwmon@vger.kernel.org>
-Cc: Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH] MAINTAINERS: List branches associated with the hardware monitoring subsystem
-Date: Sat, 28 Nov 2026 10:06:33 -0800
-Message-ID: <20261128180633.999191-1-linux@roeck-us.net>
-X-Mailer: git-send-email 2.45.2
+	id 1xXMtv-00000000KSW-46cB;
+	Sat, 28 Nov 2026 23:41:56 +0530
+Message-ID: <9117c952-394f-4418-9aed-eb40c65be3ee@roeck-us.net>
+Date: Sat, 28 Nov 2026 10:11:55 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -79,7 +76,61 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 1/3] hwmon: (asus-ec-sensors) propagate EC read and
+ selector errors
+To: jdenheijer74@gmail.com, linux-hwmon@vger.kernel.org
+Cc: eugene.shalygin@gmail.com
+References: <CAP-m2G6VwPqTOZ_uQEAsWnb=j4yFj+_N0V33gOTL5kRYwwYbvg@mail.gmail.com>
+ <CAP-m2G7Q2jCJdqqkb_qFR4_-M2kJwE-2CSuT-5OhEGHhE-ujOw@mail.gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <CAP-m2G7Q2jCJdqqkb_qFR4_-M2kJwE-2CSuT-5OhEGHhE-ujOw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -88,42 +139,37 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xXMol-00000000Hw5-1bbU
+X-Exim-ID: 1xXMtv-00000000KSW-46cB
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34424
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:48292
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
+X-Email-Count: 5
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOaPcRXp6/xpENXPUU2baA/SmUR61AHPaTHDJzfvJZKjhgEbAsXC9jj9V6Txyy4T6Wt/NMTpUN8kPluweohnaFkbDphlToMMuPDvcEPgks+k/wId3x/y
- 7gTzvw+U0C9LDRwZTjvtWqi5kaVFbdX6/nObqFTngE0JdkKXgvzz8F6Y+OFzduYk51nFGBWfWFX8cuxdAobo1Edk6XvMjPARov5QW9YY8xYvs31dDi0yA21J
+X-CMAE-Envelope: MS4xfIcmZEukvL+TUI/ubGyFiChiRlj0WEb+TdxoySskpouG1kw7yXaNI6jNsxDFRvrRLe/oxbuF4jX4dBkwmLJVDX5PKMJGFD/kV/r5Xf2FqKDi5Q09xv+C
+ O8j1C0wW/F7Gb3z6Tjao9hS+j7Agb1+KarlXYsBHOR1q1O1dECtDDPcqQB4KwaL1KNGQ9OcQ4tQ2sqqcHdJNWuSAmpbsK7K62Jag25mT3jM6UjMCJFvzHp2X
 
-The hardware monitoring subsystem uses two of several branches in its
-repository. Explicitly list the branches associated with hardware
-monitoring.
+Hi,
 
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
----
- MAINTAINERS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+On 11/26/26 03:37, jdenheijer74@gmail.com wrote:
+> On an EC or selector failure, asus_ec_block_read() can continue with a
+> partial buffer. A successful final bank restore then reports success,
+> so update_ec_sensors() publishes stale bytes.
+> 
+> Propagate the first error. Attempt selector restoration in its bank,
+> then restore the original bank. A failed restore also rejects the
+> update. This changes the failure path for all supported boards.
+> 
+> Signed-off-by: John den Heijer <jdenheijer74@gmail.com>
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c37087d506dc..d31c49bdf3a1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11747,7 +11747,8 @@ M:	Guenter Roeck <linux@roeck-us.net>
- L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- W:	http://hwmon.wiki.kernel.org/
--T:	git git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git
-+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon
-+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hmwmon-next
- F:	Documentation/ABI/testing/sysfs-class-hwmon
- F:	Documentation/devicetree/bindings/hwmon/
- F:	Documentation/hwmon/
--- 
-2.45.2
+Sashiko failed to apply this series, meaning it has not been AI reviewed.
+
+I would suggest to rebase your patch series on top of the hwmon-next
+branch or possibly linux-next and resubmit to enable AI review.
+
+Thanks,
+Guenter
 
