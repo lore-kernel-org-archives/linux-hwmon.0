@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795893450;
-	b=HXv1x+6gzPWYFRhMK8ZtWi0ERB8RJHIaMZGG9ynsdE0AYDeL7wI11cXqZy3i+iVPnawJ
-	 imMyejPJ5TOka7xS4V9scsw5bWmVmhB9o6pi8P544F6z8nSNqxkhaL6/jL1LOyTnAW3Ni
-	 SORQGyHQTJfsPrOqWEjsckQBtUIZpwY9kYR4UNiyk1gT/V/0HyC9i9YKRWjA6gsPwaSUr
-	 /5/6YlZONnTduX+1dnwtMaIKDQ/A3a2LEnt4tB0Jy4G7V4wCJe6vPyKNgEQ6SI8jLwNKR
-	 eE7YbZlMAc8nGrfK8/TNaCGVq0agGIMx82vWrXd8m9y+I0P+FpeOYdAkhKSthzR9QQQ==
+	t=1795893587;
+	b=YQyr51DtfEONEgTBzakw4m4EZ/YEz9tyVW1Ojrd3wZofXL8NoA2QuLMpFoePKuAqM8kW
+	 6/CASOzBhB76GdrZTvIhkLSJzAQf1DqUz7Pl/sFDTTK/DtVwM+XYHKJ6QIXP5N9wkTZ3j
+	 p7YvBipKtcGFPcMuPu7oM72098J5NG3gzk4tMRwzAPUm9NSSI8Y1tR5+XgafKGRVl5G44
+	 YTLSs9joOeRcqxNa9vKWN69y8YRglr5w27oc9Hh4H0yIyPnQK5VzwlVS2mdon0tY/y1vD
+	 +h2fmzOiMW2l5tihae9RwsOaU90LYusd5UQejRJ20JUUxM2frSUnNFTwJ2X4s+githA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795893450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795893587;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pAy6qkv3WhjPaOfA0C2cxTVwuGtOIAIWPW0+j7QS13Y=;
-	b=zAZGDL+FpBmSpfH3UPZ55wBU9+cgjZ9mYATeK9jXEqjCe1GyGhVLBSS0zgfKQndeqLY7
-	 3HQy+cAK3dy2ZejxD7QkYdjVy5RVzlM4ev1+45byXN95qwUd0JdxMaEyQGToOM9s+Ji7z
-	 RYARV6qc9BK2wEagN/2mRA28zdE9T+YGdWC81mjwpv/trhdEi0GCw4UmLLv3WBc+tshOV
-	 CoUmgjI6VC4lP/rNeXcGQ+oI8Wcv81/Tx0N7/nqJKHT8DW2sDsSOpX9/XPSXjUpnBebZC
-	 Yt2U4UpaKao8M1J7oWG7I1E3yQMWcMY1Nousn+UVKKLeQ8XuvkPv/QIW1cePSydIpEQ==
+	bh=4K/CwQvpuirn7271XM4gwY/EHgS6awkLqbK/0JVbgh0=;
+	b=LvAWudyOuyLlxcGPRTgqxiq5hL8VO/Aij8Z9AoFTgbOQxnjfsqEhtSnhIBfXHBR47hGT
+	 JGepbawOGIzD9O5FOtMSDTjEleGJeZ2YdDUAuz/sXWZ0/OkdTJzNvDg8uwtBR666illQl
+	 0jPRg4kka4+zj1H9EP27X4FXcsQMSJ3AxBfn7UkstOZkUWy2ibxqrKNc0xilAKXgLoAcf
+	 ZM/zBWQ9Pa/2F8PXCk2WhRI2RBdtNUpGTK+w3MqTCwVJ0efcxT7HOVdBKdM+R8jhcpYcP
+	 3W4QxsDFwWwUIXPT2wBS/aj8xL/MDfNGzJ1GDG/eMH8oOPLXD3ugnoh07Kb7xZdbeuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XokgVaTH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxOs9xlx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CDB606A32C
-	for <linux-hwmon@vger.kernel.org>; Sat, 28 Nov 2026 19:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE42606A327
+	for <linux-hwmon@vger.kernel.org>; Sat, 28 Nov 2026 19:19:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XokgVaTH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5461E1F000C1;
-	Sat, 28 Nov 2026 19:17:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxOs9xlx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE3781F00893;
+	Sat, 28 Nov 2026 19:19:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795893450;
-	bh=pAy6qkv3WhjPaOfA0C2cxTVwuGtOIAIWPW0+j7QS13Y=;
+	s=k20260515; t=1795893586;
+	bh=4K/CwQvpuirn7271XM4gwY/EHgS6awkLqbK/0JVbgh0=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=XokgVaTH8dJl+Cl+dnTm7IpEVuj07h6Skpl/xVuWdZLjaeM6o2wliYdCq0wNDEktc
-	 Hlb0FZCRZOc4rlwO+gbmWE97NN7DCDtoPJTVU+bQobk0MQizn8Z/81OZymurrfYdlb
-	 jP4wAMY/sIemrgMazWKkcZQScL8He/VL7+pmm1YlafbyKaRiXzdjDSQyGUSytG/d5A
-	 G4vjXfz2sPJRvPmJWbGWLPT3E4CaFDaTTHmGXCK/kBPgOn/nDvvTnFZ9QxIT2FKTjf
-	 4o1zNjeGegWKLJQ1DX6jLztveYKBGWxLjeBsPTsjT6vYqVWp4LvPZkVMiBEXXUxOoy
-	 GjG8FdEiPRuKg==
-Message-ID: <sashiko-outbox-238989@kernel.org>
+	b=RxOs9xlxPBH0BLBQyq09JzI4fJAXHToEuzod6QvangfOjTZqwZyX3zsSH7xVnU/6T
+	 dzCyj3VoeKTsqiaoRVFlbnEFCfDFbdFhMyzfzOtL5vmSBBRnGfFs/zDyW5FHHb/nzu
+	 HB7SNcpp1gI0hn6dJFG0ffqAqY689fM2ITY0qMGcDykj94tD7qscaoLpFB5V1j+ZlD
+	 1s0f4IbLDiHB5cELUKFJoFkZZrMqwSN3q2bd0l+Kh3PlUgmaoCx9G7n9ZAhYk5I0mV
+	 nBQL/UBCr85vUKWXj/TjK6N6zR5RSL5j7BxRrXGUayOpSgp0f8I+Y11WJ6EiqKG/fs
+	 vWZXOhMoaJ9QQ==
+Message-ID: <sashiko-outbox-238991@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v2 1/3] hwmon: (asus-ec-sensors) propagate EC read
- and selector errors
+Subject: Re: [RFC PATCH v2 2/3] hwmon: (asus-ec-sensors) add opt-in MAXIMUS
+ XI HERO EXT fan RPM
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "John den Heijer" <jdenheijer74@gmail.com>, linux-hwmon@vger.kernel.org
-In-Reply-To: <20261128191225.2990-2-jdenheijer74@gmail.com>
+In-Reply-To: <20261128191225.2990-3-jdenheijer74@gmail.com>
 References: <20261128191225.2990-1-jdenheijer74@gmail.com>
- <20261128191225.2990-2-jdenheijer74@gmail.com>
+ <20261128191225.2990-3-jdenheijer74@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 28 Nov 2026 19:17:29 +0000
+Date: Sat, 28 Nov 2026 19:19:46 +0000
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,36 +60,113 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] hwmon: (asus-ec-sensors) missing Fixes trailers for
-  asus_ec_block_read() fix
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] hwmon: (asus-ec-sensors) stale init flag in
+  asus_ec_prepare_ext_fans()
+- [Low] hwmon: (asus-ec-sensors) undocumented enable_ext_fan module
+  parameter
+- [Low] hwmon: (asus-ec-sensors) unexplained RPM threshold and param in
+  changelog
 --
 
-commit 4b3195eecd2db5d08bb4ef745641f9f72b1d17b5
+commit e9b20b7038826b0be65d8cbba573ea701113d8d0
 Author: John den Heijer <jdenheijer74@gmail.com>
 
-> hwmon: (asus-ec-sensors) propagate EC read and selector errors
->
-> On an EC or selector failure, asus_ec_block_read() can continue with a
-> partial buffer. A successful final bank restore then reports success,
-> so update_ec_sensors() publishes stale bytes.
->
-> Propagate the first error. Attempt selector restoration in its bank,
-> then restore the original bank. A failed restore also rejects the
-> update. This changes the failure path for all supported boards.
->
-> Signed-off-by: John den Heijer <jdenheijer74@gmail.com>
+hwmon: (asus-ec-sensors) add opt-in MAXIMUS XI HERO EXT fan RPM
+
+This commit adds opt-in support for reading the three extension fan card
+tachometer channels on the ROG MAXIMUS XI HERO motherboard via a new
+enable_ext_fan module parameter.
+
+> diff --git a/drivers/hwmon/asus-ec-sensors.c b/drivers/hwmon/asus-ec-sens=
+ors.c
+> index 6e06256a5e2d6..45beba10fd5c5 100644
+> --- a/drivers/hwmon/asus-ec-sensors.c
+> +++ b/drivers/hwmon/asus-ec-sensors.c
+
+[ ... ]
+
+> @@ -1306,6 +1330,30 @@ static int asus_ec_bank_switch(u8 bank, u8 *old)
+>  	return ec_write(ASUS_EC_BANK_REGISTER, bank);
+>  }
+> =20
+> +static int asus_ec_prepare_ext_fans(struct ec_sensors_data *ec)
+> +{
+> +	u8 enabled, channels;
+> +	int status;
+> +
+> +	status =3D ec_read(ASUS_EC_EXT_FAN_ENABLE_REGISTER, &enabled);
+> +	if (status)
+> +		return status;
+> +	if (ec->ext_fan_initialized && (enabled & BIT(7)))
+> +		return 0;
+> +
+> +	status =3D ec_write(ASUS_EC_EXT_FAN_ENABLE_REGISTER, enabled | BIT(7));
+> +	if (status)
+> +		return status;
+> +	status =3D ec_read(ASUS_EC_EXT_FAN_CHANNEL_REGISTER, &channels);
+> +	if (status)
+> +		return status;
+> +	status =3D ec_write(ASUS_EC_EXT_FAN_CHANNEL_REGISTER,
+> +			  channels | GENMASK(2, 0));
+> +	if (!status)
+> +		ec->ext_fan_initialized =3D true;
+> +	return status;
+> +}
+
+[Severity: Medium]
+Can a transient failure when accessing ASUS_EC_EXT_FAN_CHANNEL_REGISTER
+after a lost latch leave the extension fan channels unconfigured on all
+later polls?
+
+Once the first poll sets ec->ext_fan_initialized =3D true, a later lost lat=
+ch
+clears BIT(7) in ASUS_EC_EXT_FAN_ENABLE_REGISTER without clearing
+ec->ext_fan_initialized.  If re-enabling BIT(7) in
+ASUS_EC_EXT_FAN_ENABLE_REGISTER succeeds on recovery, but reading or
+writing ASUS_EC_EXT_FAN_CHANNEL_REGISTER fails, both
+ec->ext_fan_initialized and BIT(7) remain set.  Subsequent calls to
+asus_ec_prepare_ext_fans() will then take the early return and skip
+restoring GENMASK(2, 0) in ASUS_EC_EXT_FAN_CHANNEL_REGISTER.
+
+Clearing ec->ext_fan_initialized =3D false before writing
+ASUS_EC_EXT_FAN_ENABLE_REGISTER would ensure recovery retries the full
+sequence.
+
+[ ... ]
+
+> @@ -1503,8 +1557,11 @@ static int asus_ec_hwmon_read(struct device *dev, =
+enum hwmon_sensor_types type,
+>  		return ret;
+> =20
+>  	sensor_info =3D get_sensor_info(state, sidx);
+> +	ec_sensor =3D get_ec_sensor_type(state, sidx);
+> +	if (state->ext_fan_enabled && ec_sensor >=3D ec_sensor_fan_ext_1 &&
+> +	    ec_sensor <=3D ec_sensor_fan_ext_3 && value < ASUS_EC_EXT_FAN_RPM_M=
+IN)
+> +		value =3D 0;
 
 [Severity: Low]
-This fixes unpropagated EC bank switch and register read errors from the
-initial driver commit, as well as the selector read, write, and restore
-error handling added later.  Should the commit message include:
+This isn't a bug, but neither the commit message nor a comment explains why
+extension fan readings below ASUS_EC_EXT_FAN_RPM_MIN (0xa5) are clamped to
+0, and the commit message does not mention the enable_ext_fan module
+parameter used to opt in.
 
-  Fixes: d0ddfd241e57 ("hwmon: (asus-ec-sensors) add driver for ASUS EC")
-  Fixes: daa4896813b2 ("hwmon: (asus-ec-sensors) add fan extension card fan=
-s for MAXIMUS IX EXTREME")
+[ ... ]
+
+> @@ -1745,6 +1808,9 @@ module_exit(asus_ec_exit);
+>  module_param_named(mutex_path, mutex_path_override, charp, 0);
+>  MODULE_PARM_DESC(mutex_path,
+>  		 "Override ACPI mutex path used to guard access to hardware");
+> +module_param(enable_ext_fan, bool, 0);
+> +MODULE_PARM_DESC(enable_ext_fan,
+> +		 "Enable Fan Extension Card sensors on ROG MAXIMUS XI HERO");
+
+[Severity: Low]
+Should the new enable_ext_fan module parameter also be documented under the
+Module Parameters section in Documentation/hwmon/asus_ec_sensors.rst?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128191225.2990=
--1-jdenheijer74@gmail.com?part=3D1
+-1-jdenheijer74@gmail.com?part=3D2
