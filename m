@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929219;
-	b=UxFokTQ+BHWCVmjGokLlHtxBUBl5UbWu1iCuoNl1er55gxPvjbo9KCYie1vQAsnkucmz
-	 6W1DfKCQLpmYKHiVBg9JcHIf+Q5BCITVS5y8pQ3B0QSgTouojVbu9N2KerP+NzpuQd0VZ
-	 8oSnsWnjOWzPQl1UdHHq/gi1SyH/DtvVKfDUePBmYKmCAMBM++o5lkam1gdwgd55OG5bj
-	 nwg7ywEFUadyALPAuTsSvHklu49eaUdhQK+kds6+aoZ7t9XEM4fkqD1ZVurpb77K+J5MY
-	 OkmWzb5TJqjmkxLCzxHtd51ywKNru+RkO9ceUX0ELNojIQi1jzdOJIiefPUfZJxHyyw==
+	t=1795936918;
+	b=0uCc3toQCM2h8zyyVTZd4/k00VNBzf32vwDdIDcPgV60QfoO6yxsmbTowRtzDqPK1d3w
+	 TOKYIooC4XfslFtzTwlKlTPh4TluOjl8G0F0MYHEcXVSQ89tmJuKfsP0Qb2kX7SKs67QJ
+	 NzD740bTKBs7knADGlIKzTUYpLQZJv5IZUdTlx0OwKkxnbD1LgYt84arJ5NHYTQFEkxjq
+	 j5cnWoWuHbQlEBJW3N13rob6bq/H1S5rSRdzhqPTMlwa0HWo9SrsR5b4SNjyLfbKTo+Qj
+	 2XzUrQGRKXsKqvE+GCqdv0mDeBszJGQdci2KK1pJAinA+8NbvmZ6QodBpB9nSqsxwqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929219;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=72YvZzPbCyiXjHLUP+4h9NhLmbXZ8nCYkvpCZ6kZfM8=;
-	b=igbYiEfud/auaGxI4CUVojzha2w6o9uZ+SZAKaTkWOcYH6US8gu7ZFjfQlk7Yszx0yMK
-	 lDuRkjVyhtJ+1/yUfK43vksLDkgim0o5QeucCvqbPs4chF4C1qBm4+SuVJW9cyqOSndY0
-	 bipjRgjbSLuIBawiUSOcSN3cI5RtyeZ4qIULThoUWr9Mvu705/g+6AjgG/YUK2eCZNAED
-	 eY4KxrCr5M2FllSqaj7XTScNI4AcKN/3n6EJO0TxTutkIOtLLyQ+QXZ4y/d2j97wBDTpe
-	 B0fW2aibZ9kIdsTcw9DZTojBAXIU9Cu5lzOJAESjyJZa0JG2EwFS5ZyVNRzK0dtJZ5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795936918;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=qxHpaLm/jvqAyUSoi1sEqvaAgO6d/x7u4Bc0BdmRlOg=;
+	b=K56NMM1xR0cNZqHHF8BQ07dc9z2zDuh5phLtTkUo2vEiUuvG7wM6O1fe/gbrt/Y2N1wZ
+	 woZQhDIZKj/uRvJYpOrRhzJkUy8UfoaN3hzFNzPUEbZ8QYOlQT4LSqmThNddtFX9jH3D2
+	 0+7yMrC9viKLC7gNdVmvuNgq9eIY3USgLqEMCe3ReF4M0/jKMx2Aa9s7eLr2LTJXVoMn/
+	 59BG+Tc/z6rouTV42Ep/GDzSFl48GdH6oIpJ19AlYFB7Y2ImY5Nb/9UhV+0uDbhf4SB5D
+	 XAiQ1T/ScnHSzEYZeAiBT/rsaSiQvBTBz6wpoJzmY5Z47Y9+EHmYWQnW49MB4+coQ7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAysnbsQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="L/TYtU3h";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52963606A31C
-	for <linux-hwmon@vger.kernel.org>; Sun, 29 Nov 2026 05:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03841606A31C;
+	Sun, 29 Nov 2026 07:21:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03841606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAysnbsQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79B621F000C1;
-	Sun, 29 Nov 2026 05:13:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795929218;
-	bh=72YvZzPbCyiXjHLUP+4h9NhLmbXZ8nCYkvpCZ6kZfM8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hAysnbsQQt5eW4QfbsR3AZaFvDOeZxpv9pOHMh/gjwwkeVI8YbLKVh7To4q61jxVt
-	 j/wE9QF96Kv4bg3TRP8V57oKA18Ge9pODJbJt9y514TyTJksXEdSSBdWFfLkHrln8f
-	 PXeFheLItJZffUmeWY+IjjiAHsnb94WrzFAkw7CKdQXOvrAn/6jtcgJuF2fUfLw7Kq
-	 xsRXtgci5EnIKKb4GBbPZVABo6LAODdPVhCXpYYg0f6zgndRZXi2jzAh4YZnR2AubI
-	 +xNDmejpcxt+qi8NC0V3sG1wpsTEcBgmi7y0L3DgYScCeUftapb170ErGZdBwI+ON6
-	 BFJSv5nWeC/dQ==
-Message-ID: <sashiko-outbox-239330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] docs: fix spelling mistakes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vaskar Kafle" <vaskkaphle@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <179592910887.2222.8084251064997207106@gmail.com>
-References: <179592910887.2222.8084251064997207106@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 05:13:38 +0000
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L/TYtU3h
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=qxHpaLm/jvqAyUSoi1sEqvaAgO6d/x7u4Bc0BdmRlOg=; b=L/TYtU3hqVDd+3TZUst2poh2kO
+	24JJOxATBIJ9QyhIYrfnza5A5eZdJrrFJ/K35j4CLWtMaYrpEV8P/ud8r6oz2UL/OGktEUpDTjls1
+	tZDfXQ6xO+x+T3tUIRlNLLRsvBSjfa3w8jNqW0Zj96NVfvKlx6dKhkxtaSvJ2zbIxKhewwZx0KyhY
+	Wa/RWHAQY64Ro0HcvkkGtBqNlYMiEuSrwzXJtxU0XhR1qVtDMpiyz+OLlf3sODA6F7RKLe/EqoyKR
+	hTYSccEeWY8guKHnp2emCMpHjNqI0NnxNvzJcK2SkdyoLJqPHobwVWMk7MmhmdMot6RDedFVBFK4u
+	VaYEvZVg==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xXZES-00000001eMd-3gXc;
+	Sun, 29 Nov 2026 07:21:56 +0000
+Message-ID: <0d360952-4453-4aec-b1c0-cfca7bfa45c9@infradead.org>
+Date: Sat, 28 Nov 2026 23:21:56 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -58,15 +57,66 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] docs: fix spelling mistakes
+To: Vaskar Kafle <vaskkaphle@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ linux-doc@vger.kernel.org
+Cc: Miklos Szeredi <miklos@szeredi.hu>, Shuah Khan
+ <skhan@linuxfoundation.org>, Guenter Roeck <linux@roeck-us.net>,
+ fuse-devel@lists.linux.dev, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <179592910887.2222.8084251064997207106@gmail.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <179592910887.2222.8084251064997207106@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+
+
+On 11/28/26 9:11 PM, Vaskar Kafle wrote:
 > Fix three spelling mistakes found while reading the documentation:
 > two in Documentation/filesystems/fuse/fuse-caches.rst and one in
 > Documentation/hwmon/dell-smm-hwmon.rst.
->=20
+> 
 > Signed-off-by: Vaskar Kafle <vaskkaphle@gmail.com>
 
-Sashiko has reviewed this patch and found no issues.
+Acked-by: Randy Dunlap <rdunlap@infradead.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179592910887.2222.8=
-084251064997207106@gmail.com?part=3D1
+> ---
+>  Documentation/filesystems/fuse/fuse-caches.rst | 4 ++--
+>  Documentation/hwmon/dell-smm-hwmon.rst         | 2 +-
+>  2 files changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/Documentation/filesystems/fuse/fuse-caches.rst b/Documentation/filesystems/fuse/fuse-caches.rst
+> index 0778dd3d..de1a452f 100644
+> --- a/Documentation/filesystems/fuse/fuse-caches.rst
+> +++ b/Documentation/filesystems/fuse/fuse-caches.rst
+> @@ -156,8 +156,8 @@ in several occasions:
+>  
+>  - When a new file system object is created (e.g. ``FUSE_CREATE``,
+>    ``FUSE_MKDIR``, etc).
+> -- When a lookup is sucessfully performed.
+> -- When a dentry is sucessfully revalidated (``->d_revalidate()``).
+> +- When a lookup is successfully performed.
+> +- When a dentry is successfully revalidated (``->d_revalidate()``).
+>  
+>  A dentry expiry time can be set to 0, indicating that it is stale. This means
+>  that a ``FUSE_LOOKUP`` will be sent to user-space then next time it needs to be
+> diff --git a/Documentation/hwmon/dell-smm-hwmon.rst b/Documentation/hwmon/dell-smm-hwmon.rst
+> index 3e4e2d91..243ecd2d 100644
+> --- a/Documentation/hwmon/dell-smm-hwmon.rst
+> +++ b/Documentation/hwmon/dell-smm-hwmon.rst
+> @@ -180,7 +180,7 @@ models/BIOSes.
+>  For performance reasons the ``/proc/i8k`` doesn't report by default
+>  the AC status since this SMM call takes a long time to execute and is
+>  not really needed.  If you want to see the ac status in ``/proc/i8k``
+> -you must explictitly enable this option by passing the
+> +you must explicitly enable this option by passing the
+>  ``power_status=1`` parameter to insmod. If AC status is not
+>  available -1 is printed instead.
+>  
+
+-- 
+~Randy
