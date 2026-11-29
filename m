@@ -1,82 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976746;
-	b=q/B7Yf7UF6wInyxz06EBv6YzXcz9Q0YDPw/GzaHGe7f8PzZqq1lT6KeylmlXwfXWxa/T
-	 jIbovKxeJfTiyCLO11/Iwot8dTSsMQfywyDuAuC30pQGrE1G2A+wEL20VW71qE7h4YzIF
-	 ydFwGTZvGt/asOJGqdYtEs8kE5g1tbXro6Ujv+n2D+hhqaxbDt7bzY55B3zPmi50+bMOM
-	 Uyj46ujmufkqVInHONc9XWefHPEDPFfbSZaEkj7WDdvyFMdNckVjj0ajKAp3dyyL24iT3
-	 qw+FBgbZarMcvrrxypXrPuFtOz0D5qg+vWqAm8uPG+Ne/ddVwoY5ONYEhsEC7Z1YQ2g==
+	t=1795995782;
+	b=XYhtZUoH37DZBxKjKYlpzvZPGdHsExU89WZ93V2myW/CN3aR7DQ1EZpGJnguASkR1d54
+	 WzdFq09E4z4AzvxsYJS+Yob0ocnoEOkQ3Wr1z1qenz2p8SltUK+ZW84Ipz/wp4RiNsMcq
+	 r2FxgPlPjcps+uLVtM8t9dgOB3lwWAm1hgEQwE1OKLt3Wl3O0ZRZJ7R+QIisKocO3JwA2
+	 CrZEWxzTH+vllJNQHINAoktPwf25jkK6oSHrbwHiz8Jwhj0uDSl2m/eaf9WIGEDpSts/+
+	 lFwa8NvxCjSvOszIxvekfC70eFSl8DzJIKZwzWwQjp3pAPt7k7mkmGLNslWzT/7qh2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976746;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=rbgFQqA0GYa/LuDeLCEgcHVjZGfOtql+HUpKwdKy42I=;
-	b=44xbtG+wAWF5ZuJctdiA818dBhZGAvYJeka7ZTHFXmgzePb+cQS/obbNqklOFhzvwM6c
-	 j+HvHWbizupwGfrMhy4QeR9VG0cngrAYxYF+EqkLxMAI3MZr33Bi7+dQHNsPoYUuh5Iz1
-	 lsrKUXaGRLSKFt1RCdkblznNGhMil6CxPJlFFuc5KLwb9Hus12EXJYJ6tiMWNvQKzUrdN
-	 ertuHgNSZ1PDkN02mUkG/1FXHX/qBEX5T6z4zobqQpZ6d/EPHYNsRPrtDYV6MbZeRv4lF
-	 QtQKCABMzVqvwOK48RLn5nzYQ0BDCJxborB/B7cKFrl6TlgPSfM5N/7ikdjHxgvPk+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795995782;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aIpvHnQfFrhdoEufzLSrCVe8KWsaiqmINZl62VHREtg=;
+	b=Led2fR6vtdN4X5LtxT++41guyFhhAce6UISkBKtk1Ez1iY9d7GUcmpB0myCtJNKv1tbH
+	 knITH+MXMsmaj1Qh/PmL09niFsb6GGr+X4yLNg6rll98tIHKmPBSesHXdH+lqLQtHgODw
+	 fQE6jqyQIL5tqUwNHRwwwBvrv16QcIMJ/q+W4AfGqXfGnCfJhUQH175xomq4LsRcXZYZj
+	 HlRUSocRoyy/6p60rXAn5Pu1BMFgVmhQ+I50Qjp1bWAslVyRpbxCl9MwkX4JPvR8b2Q/A
+	 w7R8OivfzIV1VcTIGzI9upC16cnd/AcxC42/KMxhKJsYZ2ceoaVEMOO1e6brPEb4RFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=JNMs6kF+;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DDZKExHy;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E43606A325
-	for <linux-hwmon@vger.kernel.org>; Sun, 29 Nov 2026 18:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68E43606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F7D7606A32C
+	for <linux-hwmon@vger.kernel.org>; Sun, 29 Nov 2026 23:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F7D7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=JNMs6kF+
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id XgNoxmY4iyb4YXjamxfsGZ; Sun, 29 Nov 2026 18:25:40 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id XjalxElHVxmi7XjamxRI7A; Sun, 29 Nov 2026 18:25:40 +0000
-X-Authority-Analysis: v=2.4 cv=KuFN2XWN c=1 sm=1 tr=0 ts=6b0c6e24
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10
- a=y9j1hLIKKI93KUnajiwA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=rbgFQqA0GYa/LuDeLCEgcHVjZGfOtql+HUpKwdKy42I=; b=JNMs6kF+c0ckFeUukRw1f6iX9q
-	LlS4t1M/SCWc1m+aYEVGRDWmM8C8bF3PtnFTQzJ955krZgmCRj/dYWcxx9Bht0gdlHaZdeHAzfMQP
-	TyF0E3dAUflNTTa74dIRqMGJJfn7spmgF2e8MraRrGbBbwGp6jHhb9GexOzokmEjlymF86x16cYFq
-	fDBjbuOXynoc+Xnr9xU53RLOKl6/vl4/GC8svGuNU7CCIsuxTCwSRzVY5lNE3D0qwGbaVjlhgN4+8
-	qq5xwxImMT0Z6brAUj7wKQyvk/HzvM3iM/naBoZGhnr80O+bfq4xrPBZwvxz+feIDirOpLJw9R/6J
-	DmN1p5sg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57242 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xXjal-00000001rTe-2Awv;
-	Sun, 29 Nov 2026 23:55:39 +0530
-Date: Sun, 29 Nov 2026 10:25:38 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Tomasz Bojanowski <tomasz@bojanowski.me>
-Cc: linux-hwmon@vger.kernel.org,
-	Hamza Mahfooz <someguy@effective-light.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DDZKExHy
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so82011265e9.1
+        for <linux-hwmon@vger.kernel.org>; Sun, 29 Nov 2026 15:43:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795995780; x=1796600580; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aIpvHnQfFrhdoEufzLSrCVe8KWsaiqmINZl62VHREtg=;
+        b=DDZKExHyiV7cpewXYApeDgJHzzCw67ihI13Vsfz+X3J3FyodAmVZHL7/P7gxvAkiAR
+         iBgx7yA8WFuX3621Z/SsdI2s3khRw8YoJY2SoUB/fSuY5qJidCUldPgxcufn7rbdspLp
+         WgDI5i6l2zt9vyC5Jdz77nXr7rUpRfSjmglJkNQro0GeAxanfLBzFflNEeTo96LvRx05
+         38zkJs3q7JsZ7m/FrU7QKO8Sa/Osp4UvJ8lKSEVV9pUi1Q/1TiCBXEnpAVwZOrgSzQUn
+         v1bX42+PX3jt0NPy8CEE8/pqfqZ9fAP7gfi+fDBX1tBsLBWqoyuyhWmNd/YuiPagkYNW
+         Ultw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795995780; x=1796600580;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aIpvHnQfFrhdoEufzLSrCVe8KWsaiqmINZl62VHREtg=;
+        b=OecgtG61UflT+a/1kYaEWeTYiATOR5dne5Roa4jJu+tBzY9dldKwBF6ISRtYQPAs7Q
+         829PKoMrRC3JJcNG7Ju5pDKWLOOjZIPfnnvyMRb44Qyu4SjwpYeQXgn3R4ItS8InArYL
+         9fpXU20V6527BFctG+ftelc9zxrnYJaxMwZGUwGjX8f5JbjDayGVct3m0XhX0xjK6mtU
+         pGUbmBqP53sXnW1MIFnkwr1RORt0zjjZ0QhgBCm99qB1Wpsd5Bv7DDzhkIa7FhsyzFs7
+         h+E+t97m/LWQFLZzKDqdIRekbPgXZAqInpc5fLKBY3W6x+83JXPk3b/9BfUJAjFToVpQ
+         xGXw==
+X-Forwarded-Encrypted: i=1; AL+hErHOjllXyxHZo/9Mx4UGz1H0IlNgLry3nWGdtg3E4VC2j45DG6YUirgvLo4l1FFns22HwSbAfzt1rP5DWg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+59H1RxsNr7dTgb0epgN3k3ZSI1aZxVQWqD3mk5xQV1N+4GzJr
+	FiBD1sCPpiLbtCuxjjOv6xchmrvMwLeqzvwNMYsxCQ/9Wtgqid+C1IS/Fj0LmvqDWec=
+X-Gm-Gg: AZFdTZds8PnbBBwAYwnDUSc/XYARY5FD4Pg+odHhjRmHulu35iC2p9Td4R457XQPglU
+	SfMVMozCpaHOG94MFtRtMXK3DaoWY6MqQzryXp35Q60DcMnKwgSY0UooKoaOGUWizFbgqxVGT5X
+	vljM5LVh5EIuv+AigmQqZHPW2OI2AtBr0F3VnN2R052ZyNLwC183g+uoeM2lZHxCMvG6RQaoria
+	HmR7on2/FCcfzPo/XkcUDbuBaS6EovPJCVphnV4tre7sYp0YV+DgV5wIw92TYqbVZw28RNjnwxm
+	IxvFIKPV99C7Qop+/EPEiaPAK/++AXC3qMqerQz3wLZsfJVKd7X0RQt1X240D5ATKsDKI1RkOOV
+	VnDDyACQ4GBRxp+n6YwIbkjVPTAb+nuYfxc+m5tFewVCPG3qfK2zwglC0BL63hByaxCJm2K1rg1
+	9X+CCHEDn8bVYTxaUGMsE9T16u2EZfA7jqqysGgpvVNclwcLsy4/nYfQBKZ/4YbrNk/NUrzcwt5
+	+u2YtMkh4SkykVYTheHrLTpMvynsAvozil6NERT02ekCOlds3XWM7ZCS/jwzGVHN/XKcRpyredl
+	QLgnPJQHADg8D7QOoFXq7K/6oovfoNrGtTbJ8PT4Hw==
+X-Received: by 2002:a05:600c:1546:b0:4a1:fc98:1cb1 with SMTP id 5b1f17b1804b1-4bb887c2cb0mr687036085e9.2.1795995779618;
+        Sun, 29 Nov 2026 15:42:59 -0800 (PST)
+Received: from debian ([185.57.100.179])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9066f6e6sm446591005e9.3.2026.11.29.15.42.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 15:42:59 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Mark Brown <broonie@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pablo Mazzini <pmazzini@gmail.com>,
+	Alistair Francis <alistair@alistair23.me>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-hwmon@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (nct6683) Return -EBUSY if a fan curve is no
- longer supported
-Message-ID: <ac259755-67e6-445b-9336-19b082bbcf12@roeck-us.net>
-References: <20261129174305.813063-1-tomasz@bojanowski.me>
+Subject: [PATCH v6 0/2] sy7636a: power the panel only during updates
+Date: Sun, 29 Nov 2026 23:42:05 +0000
+Message-ID: <20261129234207.138115-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -86,136 +104,41 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129174305.813063-1-tomasz@bojanowski.me>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xXjal-00000001rTe-2Awv
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:57242
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 7
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLpwh8IzRU6hnhBM3qBJJpwl9udiNJ3jIrGdt7owm9ofHEdVohQpClJXVsE/F6pwiO0V+s+RnDy7HUAClgHKllF9SEsmxN6x+BxokOhvzid53pC72vSU
- lqB+s92GmSV+PbMbQpO74zqFdcHxP04FS12qqqyEbHyj4A4cJlfP991gmLERKbi24XbnDXe6kCw4r9csuuYWAZjpxgeZjLHarWtdulqxjgFRmSQHXRer39Uy
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 06:43:05PM +0100, Tomasz Bojanowski wrote:
-> Before writing a point of a fan curve, the driver checks that it still
-> supports the curve which is set in the EC. If it does not, nothing is
-> written, so this is not an I/O error. Return -EBUSY instead of -EIO.
-> 
-> Writing pwmN_auto_channels_temp already returns -EBUSY if its check of the
-> current temperature source fails.
-> 
-> -EIO is still returned if the EC does not take the new curve. Document
-> both, and that the check includes whether the curve sets a duty cycle.
-> 
-> Compile tested.
-> 
-> Signed-off-by: Tomasz Bojanowski <tomasz@bojanowski.me>
+The SY7636A hwmon driver keeps VCOM on from probe, so a display driver
+can not power the panel only during updates.
 
-Applied.
+Read the temperature only while the rails are on instead, and drop the
+MFD option from imx_v6_v7_defconfig.
 
-On a side note, I tested the recent changes on boards with
-NCT6683_CUSTOMER_ID_MSI3 (MAG B650M MORTAR WIFI (MS-7D76) and MAG B650
-TOMAHAWK WIFI (MS-7D75)). This is what I get on the Tomahawk board:
+Both patches depend on 5f828ac25ef9 ("regulator: sy7636a: bind to the
+I2C device directly") in regulator for-7.5, so I would like both to go
+through the regulator tree.
 
-pwm1:87
-pwm1_auto_channels_temp:1
-pwm1_auto_point1_pwm:51
-pwm1_auto_point1_temp:0
-pwm1_auto_point2_pwm:89
-pwm1_auto_point2_temp:45000
-pwm1_auto_point3_pwm:178
-pwm1_auto_point3_temp:65000
-pwm1_auto_point4_pwm:255
-pwm1_auto_point4_temp:80000
-pwm1_auto_point5_pwm:255
-pwm1_auto_point5_temp:80000
-pwm1_auto_point6_pwm:255
-pwm1_auto_point6_temp:80000
-pwm1_auto_point7_pwm:255
-pwm1_auto_point7_temp:80000
-pwm1_enable:2
-pwm1_step_down_time:100
-pwm1_step_up_time:100
-pwm2:255
-pwm2_auto_channels_temp:1
-pwm2_auto_point1_pwm:255
-pwm2_auto_point1_temp:32000
-pwm2_auto_point2_pwm:255
-pwm2_auto_point2_temp:32000
-pwm2_auto_point3_pwm:255
-pwm2_auto_point3_temp:32000
-pwm2_auto_point4_pwm:255
-pwm2_auto_point4_temp:32000
-pwm2_auto_point5_pwm:255
-pwm2_auto_point5_temp:32000
-pwm2_auto_point6_pwm:255
-pwm2_auto_point6_temp:32000
-pwm2_auto_point7_pwm:255
-pwm2_auto_point7_temp:32000
-pwm2_enable:2
-pwm2_step_down_time:100
-pwm2_step_up_time:100
-pwm3:87
-pwm4:153
-pwm5:79
-pwm6:153
-pwm7:153
-pwm8:97
+Tested on a PocketBook Verse (B288).
 
-and:
+v6:
+- resend v5 and v4 2/2 together, based on regulator for-7.5
 
-fan10_input:0
-fan10_min:0
-fan10_pulses:2
-fan1_input:825
-fan1_min:0
-fan1_pulses:2
-fan2_input:0
-fan2_min:0
-fan2_pulses:2
-fan3_input:775
-fan3_min:0
-fan3_pulses:2
-fan4_input:0
-fan4_min:0
-fan4_pulses:2
-fan5_input:707
-fan5_min:0
-fan5_pulses:2
-fan6_input:0
-fan6_min:0
-fan6_pulses:2
-fan7_input:0
-fan7_min:0
-fan7_pulses:2
-fan8_input:598
-fan8_min:0
-fan8_pulses:2
-fan9_input:0
-fan9_min:0
-fan9_pulses:2
+v5:
+- patch 1 only, rebased on regulator for-7.5
+- add Guenter's ack
 
-On the Mortar board a fan is connected to pwm2/fan2, so the data for that
-channel works as expected.
+v4:
+- drop the patches applied by Mark and Guenter
+- patch 1: keep the hwmon name (Guenter)
 
-pwm control is enabled on all fans. I don't know if that means that pwm3+
-have a different register set. Either case, I figured that it would be too
-risky to enable pwm control for these boards; I just wanted to let you
-know.
+Pablo Mazzini (2):
+  hwmon: sy7636a: read the temperature only while the rails are on
+  ARM: imx_v6_v7_defconfig: drop the SY7636A MFD option
 
-Thanks,
-Guenter
+ arch/arm/configs/imx_v6_v7_defconfig |  1 -
+ drivers/hwmon/sy7636a-hwmon.c        | 35 +++++++++++++++++++---------
+ 2 files changed, 24 insertions(+), 12 deletions(-)
+
+
+base-commit: d23ba232a8fefe909aeb9366e3905a95a429ebfc
+-- 
+2.52.1
+
