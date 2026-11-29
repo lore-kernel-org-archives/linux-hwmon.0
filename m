@@ -1,83 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912476;
-	b=i0qotaMem5cb2s6tYiKk/CJ+BHJL+eY02JoA7iyPBwHtuGmLzADOxp6Jrpq0ajyqjd5q
-	 xVb6cjP3bFW1LculcCPyz8STlwKp/3sUeZtU9c5zsPn2EExrn4rBbEBWVNMJKPr06gCfC
-	 yVfOHpH6bQAO3ySLt2EhXLObip1gEQ8jAExBuuoaRv7yF3iHGFqqMyCr+zi2swRX65EU7
-	 HUk8XKDM4NWvOQ+9ayTCtuHmdu2gzx9Y+6DyvTrw0TXMn3xlfsPNjQyFLmqMDG0XzSxlV
-	 CKLZtih65iTemG80n2wF0931JkXAL/c58n5fLxKUDasPJyj07zcIl+/ZW+k4m94DF/w==
+	t=1795914391;
+	b=1QfaGm0Kluhn9r8ssSNcK1m67bZXEoe5cEsXfW/JSH8qVR2vQL4tz91zkVyPWqeMyk3d
+	 lHBNa45NEKTHl++i05bEyjNw+8VoH1bZ6RliwjNpMCsMijaT94bjH1goYiNdSp+p9KUd/
+	 Sjgf5v6iOs25Vehw3AUK+h60AJpXQr3sBt7No2NbiC79FYU/3ubwsE9TrZIHJuat3Biua
+	 dfYtFdDhxpEHBChkjpfa308NHDJDBWCQnhyoFlNcE/Y5jJGFYJAQHHBajCfQgios9a3IR
+	 pnnGhAsZ+1kDB2J771aOOMyo8al3K63MZy2IG3fhzJmRjAvUJkUbdwaPOGGqAO9F8bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912476;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=ZMiJ4+FkuBbFS4YfYuqH5/w/DNx9ZrRJMqgF9fq1IzA=;
-	b=zHhffEDHMIvodGJtdEgaCb+GFNDka+Wf+9u+ephy5tc29B2XCxPXX7vx9sLQ8U+jqiXN
-	 7nbbF1KPDnZx0+jJarTBbmKPGYnRHF/ynFa2GN0hl1n3xRa8qAtQwyPNFlG58i3CcMaPt
-	 jLSov/XidFhqw2TaEEK78wYM+5l+xAk8IxN59eost6sTzlCd/sRT1HWpJdlSvdXp5SSpt
-	 APuxRmk0sES+Ze+WR9AHX+jyGc/xgHLN2xSci5NTFH852GgfQiHqxl5pAN8KwrophuiVn
-	 qOhKGi6PxYseL0p8KxHrkkzvptNWVTbNftzoO3neP5hYp9KFOWKnxcasF/WVcEZjzLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795914391;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gp7EDdAHvOLOs/6fA2rYwHmYzeTrDy2Fa08/wzb6Tf0=;
+	b=UWgYO8iiC8Up5sMM893/s2kyX+P/l2DdTB/1c+Xl0bi+2eZ39FSqq8FWEuOz5Ee2HLd5
+	 gmSLAKKqPLtVLJaWz02HSsbluiLVxSL1Zq3azZtWLRhL2N6YrtOr47tnvXcLPGOrDnwME
+	 UgWEGDakt6YDbPaeNVAzyfiD/EXonxM/+xlSBclJVRCMm/6jhZDSL+yIg2A7GOEmFH00L
+	 fx1gI3mwqwuT4RIXBC13JLfsTtUeTIwSNugEXZKi9hX9nynBW8jw0Obq94yMqZ0z4GqPq
+	 wTjrRp3Hzwj7OWkemTrBpFMgkWG+pzKwrVU6FxEzWIliKR00+3bPbFE9/p+eIqtuS7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LEfmgJjh;
-	arc=none smtp.remote-ip=44.202.169.32
-Received: from omta033.useast.a.cloudfilter.net (omta033.useast.a.cloudfilter.net [44.202.169.32])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5luIL9M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6548606A31C
-	for <linux-hwmon@vger.kernel.org>; Sun, 29 Nov 2026 00:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6548606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBCD606A31C;
+	Sun, 29 Nov 2026 01:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LEfmgJjh
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id XO9MxwGJmB830XSs8xOGTf; Sun, 29 Nov 2026 00:34:28 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id XSs8xoW4Wxmi7XSs8x4mKS; Sun, 29 Nov 2026 00:34:28 +0000
-X-Authority-Analysis: v=2.4 cv=KuFN2XWN c=1 sm=1 tr=0 ts=6b0b7314
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=f4b7Ke-msWbm5wnK:21 a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10
- a=ntX2w8T7ctgZae4LqEAA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=ZMiJ4+FkuBbFS4YfYuqH5/w/DNx9ZrRJMqgF9fq1IzA=; b=LEfmgJjhmiD2l7mGYCOM0+Sv/d
-	cGjM46PH1cLTQWG6bbL+wMxetzSRNubg3ugslW9hVwwlVDHzKPg8jdfS4ksKLWmVQE32PkpL9wQqR
-	Bm9cjqrdn6jo1VvOgYu59+h693j3ODSNUeGxLpaxJWqHsuZEom2Iu63QpXQagXOkbm+uEcxz/6Xvm
-	LDVh+lOiClauuQ82+QNxR0ePoI4UHNeoyLpDW8j/gjcnKv1bs2RQqaA+BDvot8fvONG2hBC2Q/XCN
-	g2py29q1GUZnDQJgIt/+SUqZc5qlqnJQ+8+OsbNop1SzgoPAHVl3d7zHjlanDG01sxFABFQLIFxfy
-	D5CvVIDg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:52916 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xXSs8-0000000318T-0dcl;
-	Sun, 29 Nov 2026 06:04:28 +0530
-Date: Sat, 28 Nov 2026 16:34:27 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Tomasz Bojanowski <tomasz@bojanowski.me>
-Cc: linux-hwmon@vger.kernel.org,
-	Hamza Mahfooz <someguy@effective-light.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: (nct6683) Report the step up and step down
- times of NCT6687D-R fans
-Message-ID: <b0b1c9a0-6636-4a4c-b627-d41fe77edc09@roeck-us.net>
-References: <20261128205511.177514-1-tomasz@bojanowski.me>
- <20261128205511.177514-3-tomasz@bojanowski.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5luIL9M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D2D21F00897;
+	Sun, 29 Nov 2026 01:06:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795914390;
+	bh=Gp7EDdAHvOLOs/6fA2rYwHmYzeTrDy2Fa08/wzb6Tf0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=B5luIL9MccsvI1XDjOs4Ce+ueCDMt5Vh3Rfdg/vvYsjcxin0S+7+tu+v5KIcDcdHn
+	 +TBoAQByL0WPh87ZWmFiuoOzGi+lkpI95QeaRqOqbV7YwVW7+06Q7m2RO71BfxrEI3
+	 JfTnQrD49PTW+j0SIREamwkYVWUVZClGumYC1HXbQzPEhTNCQzxYpWSz1Ix33GTTjP
+	 dkRDTuOy74RzTBfhj19iG3PxzTVmw2R06gSH+b1KWXLZTE9XhC5CJTrCexQ02ePHWb
+	 28rsWg+g86U5kWFKXicbTzoPECRRG6pgZi35gRJ/wdk1U8aBUrJHhDAH63DK1lJn5O
+	 8wyYnBtA5ENEg==
+Date: Sun, 29 Nov 2026 01:06:22 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+Cc: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <krzk+dt@kernel.org>, <dlechner@baylibre.com>, <nuno.sa@analog.com>,
+ <Michael.Hennerich@analog.com>, <andy@kernel.org>, <robh@kernel.org>,
+ <conor+dt@kernel.org>, <joshua.crofts1@gmail.com>, Guenter Roeck
+ <linux@sinkhole.paloaltonetworks.com>, <linux-hwmon@vger.kernel.org>
+Subject: Re: [PATCH v7 0/2] Add support for Analog Devices MAX30210
+Message-ID: <20261129010622.1ccb0b2e@jic23-hlaptop>
+In-Reply-To: <20261125025425.1176-1-johnerasmusmari.geronimo@analog.com>
+References: <20261125025425.1176-1-johnerasmusmari.geronimo@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -87,64 +62,129 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128205511.177514-3-tomasz@bojanowski.me>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xXSs8-0000000318T-0dcl
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:52916
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 15
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLJnDbre49gJ3jjd5QHgBB30Ze1T7aP1V2z2Z2YH3wFmT+eBlvIEKgcRE33+SnTFVhBp9CNjiXYXiTNLwGkVxhQ0tHqVse8zTJc4GS5OWX+JxwOaHvbK
- lp8PbRYRMqNQdb0llOvHkneLVZ/RSUrUL72UgfEJQAOGAKUjHhSotnMM0O5ci7mV+Ox/Of4lPW9e4yxMlWLpb94XQ8TlkocGMbefsSJGyPARtedDyj5Q5q+N
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 09:55:11PM +0100, Tomasz Bojanowski wrote:
-> On MSI boards with an NCT6687D-R (customer ID 0x20d), the BIOS setup
-> offers a Step Up Time and a Step Down Time for each fan. Report them as
-> pwmN_step_up_time and pwmN_step_down_time, in milliseconds as the
-> nct6775 driver does, for the fans whose curve is reported.
-> 
-> The EC holds the times in tenths of a second, in tables indexed by
-> channel: 0x81a + n (step up) and 0x824 + n (step down) for channels 0-9,
-> 0xe7e + n - 10 (step up) and 0xe84 + n - 10 (step down) for channels
-> 10-15. This was found on an MSI MAG B850M MORTAR WIFI (MS-7E61) by
-> changing the times in the BIOS setup and reading the EC before and
-> after. Each changed time changed one byte in these tables, and setting
-> the times back restored them. Taken together, the readings identify the
-> byte of each time of pwm1, pwm2, pwm13, pwm14 and pwm16; for pwm15,
-> whose two times always had the same value, they identify the two bytes,
-> and which of them is the step up time follows from the layout of the
-> tables. Channels 10 and 11 have no fan header on this board. Times of
-> 0.1, 0.2, 0.3, 0.7 and 1.0 seconds read as 0x01, 0x02, 0x03, 0x07 and
-> 0x0a.
-> 
-> On pwm16, the duty cycle changed by one per step time while following
-> the curve with times of 300, 700 and 1000 ms, and by one per 200 ms
-> with 100 ms.
-> 
-> The attributes are read-only. Whether the EC uses a time written
-> outside the BIOS setup has not been checked.
-> 
-> Tested on the same board with two different sets of times in the BIOS
-> setup: all six fans with a curve (pwm1, pwm2 and pwm13 to pwm16)
-> reported the times set there.
-> 
-> Signed-off-by: Tomasz Bojanowski <tomasz@bojanowski.me>
+On Wed, 25 Nov 2026 10:54:23 +0800
+John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com> wrote:
 
-Applied.
+> This series adds support for the Analog Devices MAX30210 I2C
+> temperature sensor.
+>=20
+> Datasheet: https://www.analog.com/media/en/technical-documentation/data-s=
+heets/max30210.pdf
+>=20
+> The device provides a 16-bit temperature output and includes
+> features such as a hardware FIFO, programmable sampling rate,
+> threshold alarms, and interrupt support. The FIFO is exposed as an
+> IIO buffered capture (kfifo buffer, fed from the FIFO watermark
+> interrupt) and the threshold alarms as IIO events. As far as I can
+> tell hwmon has no equivalent for streaming samples out of a hardware
+> FIFO, and the related MAX30208 is an IIO driver as well.
+>=20
+> Although the MAX30210 belongs to the same device family as the
+> MAX30208, it is implemented as a separate driver. The MAX30210 has
+> a significantly different feature set, including a 64-sample hardware
+> FIFO with configurable watermark interrupts, programmable sampling
+> rates, and event support. These features require buffered operation
+> and IRQ-driven data handling which are not present in the MAX30208
+> driver (which talks to the device directly via i2c_smbus_*() calls
+> with no regmap, and has no IIO buffer or event interface at all).
+>=20
+> In addition, the MAX30210 uses a different register map and a more
+> flexible I2C address selection scheme. Supporting both devices in a
+> single driver would introduce substantial conditional logic, so a
+> separate driver keeps the implementation simpler and easier to
+> maintain.
+>=20
+> Patch 1 adds the devicetree binding (unchanged since v5).
+> Patch 2 adds the IIO driver implementation.
+>=20
+> Changes since v6:
+> https://lore.kernel.org/all/20261110021442.410-1-johnerasmusmari.geronimo=
+@analog.com/
+> - Request the interrupt before devm_iio_device_register(), after the
+>   quiesce action is registered. Jonathan asked for this on v4 and I
+>   refused it on v5 and v6 because I believed the event interface was
+>   freed on unregister. That was wrong: iio_device_unregister_eventset()
+>   is only called from iio_dev_release(), which runs after all other
+>   devm actions, so the order is safe. Removal is now: unregister
+>   (predisable() synchronizes a live interrupt), free the interrupt,
+>   quiesce, power down. The interrupt handler returns IRQ_NONE while
+>   INT_EN is 0, so requesting it early is harmless. Sorry about that,
+>   and thanks to Jonathan and sashiko for not letting it go.
 
-Thanks,
-Guenter
+Great.  I hadn't caught up with your v6 because I wanted to look into
+what races we had around this in more detail.  Now I can park this
+for a while at least. I'm less than confident that we are race free
+but at least seems we are ok for the case that was concerning you.
+
+Thanks for digging into it.  I'm snowed under with all the bugs
+that shook out in a refactor of some of the trigger handling
+(hopefully post a bunch of those in next few days) and events
+was after that!
+
+Jonathan
+
+
+
+> - postenable(): only read STATUS to drop a stale A_FULL when no
+>   autonomous conversion user (threshold event) exists, and do it
+>   before the conversion is started. Otherwise the clear-on-read could
+>   swallow a pending TEMP_HI/TEMP_LO flag of an armed event (sashiko).
+>   With events armed a stale A_FULL may remain and fifo_read() skips
+>   the invalid samples.
+> - Rate-limit the error messages in the interrupt handler and in
+>   max30210_fifo_read().
+> - Style cleanups from Andy: multi-line comment in autoconv_put(), an
+>   index variable in max30210_fifo_read(), local regmap and
+>   m/v variables with field_prep() in max30210_write_raw(), clamp the
+>   watermark before checking it for zero, "5 =C2=B5s" in the comment.
+> - Rebased on the current iio togreg.
+>=20
+> Tested on real MAX30210 hardware (Raspberry Pi 4) with a 6.12 based
+> vendor kernel, which has no KASAN or lockdep; this version is only
+> build-tested against mainline (W=3D1, checkpatch --strict and
+> dt_binding_check are clean). Re-run on this version: the sysfs scale
+> against the raw reading, FIFO streaming with a fresh first sample, the
+> watermark clamp, threshold events with the buffer off, disabled events
+> staying silent while the FIFO interrupt runs, 50 buffer
+> enable/disable cycles, the buffer enabled with events already armed
+> and the other way round, 80 rmmod/insmod cycles (20 with interrupts
+> firing and 60 timed to land within about 250 ms of live interrupt
+> traffic), 60 more rmmod cycles with the buffer and events active,
+> the no-interrupt and the no-powerdown-GPIO configurations, and the
+> INT_EN/TEMP_CONV state the chip is left in after removal (checked
+> against a driver without the quiesce action, which fails the check).
+>=20
+> Changes since v5:
+> https://lore.kernel.org/all/20261023080623.1830-1-johnerasmusmari.geronim=
+o@analog.com/
+> - Fix the temperature scale: one LSB is 5 milli degrees Celsius, so
+>   report 5 (IIO_VAL_INT) instead of 5/1000.
+> - Mask the interrupt status with the enabled interrupts, so threshold
+>   events and the FIFO that are not enabled are not serviced.
+> - Start the FIFO interrupt and the autonomous conversion in
+>   postenable(), after the watermark has been set, and stop them in
+>   predisable() followed by synchronize_irq(). This also removes the
+>   goto from preenable(), which mixed a guard with a goto.
+> - Read STATUS before enabling the FIFO interrupt so a stale A_FULL
+>   flag does not fire on the freshly flushed FIFO.
+> - Clamp the hardware FIFO watermark to the FIFO size instead of
+>   failing.
+> - Mark SYS_CONF_REG volatile (its reset bit is self-clearing).
+> - Use gpiod_set_value_cansleep() for the powerdown GPIO.
+> - Keep the powerdown GPIO asserted for 10 us before deasserting it,
+>   the datasheet lists a CVT/PDB input low-pulse width of 5 us.
+> - Do not expose the threshold events when there is no interrupt.
+> - Review cleanups: check the event type first, use a local regmap
+>   variable, regmap_test_bits(), simpler set/clear handling in
+>   write_event_config(), a logical split of the poll call, and rename
+>   the sampling frequency index to freq_idx.
+> - Not changed: autoconv_put() still drops its reference when the
+>   register write fails (a later direct read rewrites TEMP_CONV_REG
+>   without AUTO, which stops it).
+> - Cover letter: removed the incorrect statement about hwmon and
+>   interrupts, thanks to Guenter for pointing it out.
+
+
