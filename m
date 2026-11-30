@@ -1,89 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051074;
-	b=mLZRwr3DrBs4AKQPz+MunI2VxtCDXfNpgj7h73FeNH1d/8eZG616QDfAVUKgMR2EW/Ri
-	 20FmpQ18fhFAaNkEE8Nz/31xw2rFT+wwMkG97FjO1EPk0npiSakvXRqWkTI8Xl2noyzqn
-	 1qJI6ywuMCAgs5jGYz1TrNUAv5FvpJtdbSJuIM68VAX1HEyf64u+hihagtGpoFqnf0IUn
-	 WczYmOzx9D1/2K3e3BGxvgtxOjd+l3fBxEJqJBsMLJtKvylGoXYJ2c3rLZYjwCgakcAOt
-	 CS9IhS6y9nSaEtqlrFcEImJMtJC9M2PCxHq6jkMyjEtLmYNbGvpfPPiogJ88+ZTaxlg==
+	t=1796051880;
+	b=SI6raNqmHQNG/RH5o1R9rcJlhD/KxeIFzltm5owuSEtRCpDcCGgReJnP9RB/T9uyhTEO
+	 iSH4ehjuL4x/NA7DFRS3nWosR8dm3RXB04VRru/g4n6Q5q2BWRuLNqRCj+sjGwy5kejYd
+	 N+7x2biYn+VMvfhDUjHqsYmCvJ2gJnv/WPQDTCoE7uu0aZZIkv3VvQXtTJG+Kfdg2m+hq
+	 tPaoKD6pM3BUbFR4rFiER6HwzAD5STTx4nGJDFN1HauPQQSQ45HSQUcoxh3qiVSg+ORVe
+	 FxBTwYoTTibP0m+kMzC6vhyQXpaKILKmC2FWgt/9iIOgQBq1UgjNh7u6MlQ/uAkNQSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051074;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
-	b=haLAXRteoVgshsutL1mDLU+eBvrIZKCv4W9pb+79CXv5PK5X6Gjx24hAKgwM2lKPLBug
-	 pF7h5/He5eaEayyG8IO8Xgb/dmWqdkNTDgni6CTRLtrMFK7m9ejWAMocbKdYfr6OqKG3v
-	 pGBEBheV1putv+6BwrtTDZ4phTFWFlR1NSQIF8Q+Wa9g/MmIiG90fUUAgI6EnsJh6shRE
-	 7OQm6+AslBPOKhAwejRgsWPVCSAIxh+/FVGcaFobpQl9BO0nPsGy1n4rbFmsgQaRs9yd9
-	 zrvLxFUKYGw4wMjheFv8+z/YI0Kb7pCgHHyvUXXW669KCONkBEZkSb1YOaSbwUU9MUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051880;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=ea8/UTNxkQ0KXEULp5vm7tIQepYRsoVMGiLERa7N2hY=;
+	b=cH9LaeOf/Pq5mI1FrGt0uRRxwbvjVCiVOe93/U8A3HHK3nzTgiuv/eOqkOkqDhM6SyAk
+	 cgxBQuGqkuLqjLw9yrK7QSL3/FMaF2PBsh2PcdNE+dOBs6Wad+PUX72VO7tRY+dUpVaRf
+	 sO0WVTCj3vrBia8SxUZtans9BhcZZbT5k6gRjTPPpoS7/g8CQA2glOIwGB6Y245iuDDKH
+	 nX4Hj9xHfCVE9J/Ze5bz8qZw4fMP2Dm58ZpQpGIp6c6KWxhereq30+UaVfcAdduOtYCbp
+	 dD5Gn43BU9pln3Y8sP1N/FZ05ZIHNo9ExY5coopUtRGvU4D9oDkC8i713Eybweqlbdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=awnUz0yG;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=m+tG7OCz;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9D2606A320
-	for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 15:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C9D2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD565606A31C
+	for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 15:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD565606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=awnUz0yG
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e09aa5264so6228747f8f.2
-        for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 07:04:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796051071; x=1796655871; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
-        b=awnUz0yGCvTkp9Zf45EIn11XE5W5BIAqeC0H+hF56eeemzjuANpR5jUo19/Y5XXZ1X
-         lfiRRu3KXE3rL+Cd4X2MErjSh9JkY/YFMkdXNSLjD6SP1yIROwEGqUcRkKrOtvZS9JZ+
-         tag4JUwL0A6IHZgrAkGNyosqnkzkzo+vFOJuo+6uJG8UWMMNs05Vw9xLI9YhfqnOoXje
-         YshA16O/ve/Whd9pMmFzs9s/MBZ07dTCDw+Kwk3e9Qa53zqk/gmGnZnkPQQOpXWa26ie
-         GRfpSd0sF3epYBbq1k10B5xjioAfIBoRAyydxIoLx9I/nZbAvXRuVkicLoruWhvHFVGH
-         zjjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051071; x=1796655871;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/7Pgywgzhb1KFwhfiAeO2LhVRn30mBiB08Ysi05zE8A=;
-        b=NGK223fUCLIIzXtvYwnOPKuhRmrMsGM5qL/138wPA7rm2BhuiyKJRAB2ip4xdESiKU
-         joFscTTrMaMqVAezUDuVqjMx7h+AWuWw2Zaj2aWT5CtaJ/6lIr782Idq0WBFm8rczw0u
-         dP0pvgyneOUbuorF27UI47pfkCXN8SCD5T4WySJrKGW93BDI0bkqWREHxB2cQsoMupdI
-         gBOhmi/jxtZv/tjm1tYSVkj/z9eVSc+IwfE6v8WNX1v/OJ14DUpiWbLTdNNoHG+70JV8
-         lu5q7zb4RUZa1gJfnIMq1pH9hi/KxzWsz9kFDHC79MHZdsnUtsSr6pQhGlhACu9Zy4Zz
-         dLbw==
-X-Forwarded-Encrypted: i=1; AL+hErHHVolI/xeiZXCgInSAn15OQ/pFHOXwypsEeHKnpGGS5n2wF+RoYVeKFtixjU0iRZUkCArb4vwfr7d4HQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ehj6eOk+rEYdWgfqRCz4muI4fU4FPPx6rAxqQKDY6bUJzYNl0
-	bGD3rrnPXzdarnSHPQhCxSlZGZpQAy5Iu8w8toTkaLIS8KEJ3kD4gr0LtOgF6IYThAA=
-X-Gm-Gg: AZFdTZdhuYcxHtHS550UWqXUNA4ZgXZBhQeMdq4C21mFN4wkcowL0b71uLinmTgQ1yp
-	jlrB6k1lhmOO/rfcJZNP0q2fJVWRQLkYp0+lmCVIK6l40m5vYcPbXyO0fC3LZn7a0VHFg0C+w0o
-	uJfqOLB2DXwAPyA2uTcb5shkkuWbSBq8NsIQzqg6XjbK64NCo3jRjLAw3hN8M+Ex/6ns3Sdq+A2
-	1HaF47itmhcwCThVep39mw0oFUZgvkznc7Zl9UIxjvgqQqWmKDwExZPYAZp16hF0UmSll1Jpkbi
-	R2pHuXmtdBVrijtP9kj1jJFXaEl4OrowqVw7IIOSa1cW2kD3WJM/cR3NzsJkpg3P0tLbn2q6TCc
-	qjittIHT/o9kVBclSjRprSbD/RjKK/eD/Eig+hu+CIyUcMl9dslypI0JXiMngO1qRIuV46hC+rS
-	+1HiTkqa29+G/MQ1lYTR9KwPpS4FnlKDxV0vxOAGbjhyUjMy9Q9vGI8Id0yWrAZy7qPMCwe3wAk
-	CKxN91Dw/GXg8IioR4UIS+UfR0eKuezHZsEjQ7MaCdAYqaDOyqQ2DrXSEPwQBHhIg+PdPYH+zeY
-	6jlObsdvOXeKRuqcGgVkYoukSPkK4tXuLamV1qcG7gdl3H6tLiLBISmr5AqwRC+brg6K24NfUpS
-	rS2LrN8CQ1C6rsPP6cIYk7ks/RjM=
-X-Received: by 2002:a05:6000:41d3:b0:48e:d36:77 with SMTP id ffacd0b85a97d-4abaa97737emr65116247f8f.4.1796051070807;
-        Mon, 30 Nov 2026 07:04:30 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:f889:c93:19f8:886d? ([2a01:e0a:106d:1080:f889:c93:19f8:886d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm64501194f8f.4.2026.11.30.07.04.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 07:04:30 -0800 (PST)
-Message-ID: <0324d038-c9f0-40f5-9b27-4dbb25c2beb1@linaro.org>
-Date: Mon, 30 Nov 2026 16:04:28 +0100
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=m+tG7OCz
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id Y03GxRh8b4vCDY38hx6zeA; Mon, 30 Nov 2026 15:17:59 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id Y38WxpiINSgq1Y38WxE6mC; Mon, 30 Nov 2026 15:17:48 +0000
+X-Authority-Analysis: v=2.4 cv=c8KrQQ9l c=1 sm=1 tr=0 ts=6b0d93a6
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
+ a=Yhi1oHZ5zbdxLsb3pL0A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=ea8/UTNxkQ0KXEULp5vm7tIQepYRsoVMGiLERa7N2hY=; b=m+tG7OCzREE3EZGebQieFSMEyV
+	ekgRep7jvVIBUAF2ODQlwSOzVpLQph+JU2YtsC3RFM7vOgfItY4VEbmncZeSoGa/ROQmqFxINT9wV
+	zDm9SgU00SVHC3egbieQ3SEimb/G8tm0yJDUkB87oMeBQB+ZIZHDYm0V9Hfk4DbadrndmtVUUtkRR
+	KKXRow6swkf3rcVSnV3HtuMgRyPECtrSG6SVpeRdUbhSKlEUeKXlnLC8QUbzgJq9ekwFxTJe1U3ko
+	IQhhUeP2OoVGQ6uOxO7piLQ3xtNpY6JVEq43OXwsHlXefo36DwBtsC2oEDM5WQAmYCpYafeAqiWPh
+	hA1VKxqA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48356 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xY38W-0000000271q-0bSJ;
+	Mon, 30 Nov 2026 20:47:48 +0530
+Date: Mon, 30 Nov 2026 07:17:47 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (lan966x) Select the MMIO regmap backend
+Message-ID: <e982d1db-e1b7-4089-b437-02a9b3b30298@roeck-us.net>
+References: <20261130132053.82864-1-hppiscas@163.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -93,104 +80,46 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v7 3/3] iio: adc: add driver for the MAX34417 Four-Channel
- High Dynamic Range Power Accumulator
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Michael Hennerich <Michael.Hennerich@analog.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-hwmon@vger.kernel.org, linux@analog.com
-References: <20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086@linaro.org>
- <20261123-topic-sm8x50-iio-max34417-adc-v7-3-d8f87edc5086@linaro.org>
- <20261128203811.3f4a626f@jic23-hlaptop>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261128203811.3f4a626f@jic23-hlaptop>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130132053.82864-1-hppiscas@163.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xY38W-0000000271q-0bSJ
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48356
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 8
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOqnhxBwq+SoLtJ4ZulFPTqRb2ud9RlJ55H5radITfoVaRK2Jx8tnc/5t35WJt9hIOw1FdsXszhQ6iZSu58HxeXOz2ZxEElsrZJFZoKc1lPXTUHCz4qO
+ BZVyuHHfP+PwV+rIYDWXS7AzgD4FpNv/lp7ebKKS2il+cQ4gIWRnmOvIWo5lWthcAIzLr1Q2+V0nSEIbZeZkARZCC53VBMN2lBXQ/A3CItWzf49u7h61/uaM
 
-On 11/28/26 21:38, Jonathan Cameron wrote:
-> On Mon, 23 Nov 2026 18:47:46 +0100
-> Neil Armstrong <neil.armstrong@linaro.org> wrote:
+On Mon, Nov 30, 2026 at 09:20:53PM +0800, Pengpeng Hou wrote:
+> lan966x-hwmon.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but SENSORS_LAN966X does not select
+> REGMAP_MMIO. The driver can therefore be enabled without the
+> required register-transport implementation and fail to build.
 > 
->> The MAX34417 is a specialized current and voltage monitor used to
->> determine power consumption of portable systems. The driver support
->> getting the channels voltage, average power, accumulated average
->> power and energy over an I2C/SMBUS serial interface.
->>
->> The MAX34417 datasheet only specified on how to calculate the
->> accumulated average power, but with the Sample Per Second rate
->> we can easily get accumulated Energy in Joules.
->>
->> By default the IIO driver only supports single-shot Voltage
->> and Power sensing, but the accumulation can be enabled by
->> enabling the Energy IIO channel which then enables the
->> Continuous Accumulation Mode.
->>
->> The counter is common to all channels, so when reading a single
->> channel we will copy all accumulators to registers, so in order
->> to permit reading individual channels we must accumulate the
->> other channels in the driver when Continuous Accumulation Mode
->> is enabled.
->>
->> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-> Hi Neil,
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
 > 
-> A few things from sashiko.  They seem on the subtle side so I didn't
-> spend the time to figure out if they are right or not. Please take
-> a look and if false positives just reply to say so:
-> https://sashiko.dev/#/patchset/20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086%40linaro.org
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: c8f55be4a1c7 ("hwmon: add driver for the Microchip LAN966x SoC")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-Yeah they are right and I addresses them already, including Andy's comments.
+Applied.
 
-> 
-> This is a rare case where I think the ABI is complex enough I'd
-> like to see some documentation. Add a driver specific file in
-> Documentation/iio/
-> 
-> Talk in particular about which interfaces work only in cam mode
-> and which work only when not in cam mode.  Ideally keep it fairly
-> short though so not too much to review!
-
-Ok I'll add it for v8!
-
-Thanks
-Neil
-
-> 
-> Otherwise no additional comments from me. This is looking nice.
-> 
-> Thanks,
-> 
-> Jonathan
-
+Thanks,
+Guenter
