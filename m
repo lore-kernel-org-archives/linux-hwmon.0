@@ -1,76 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051880;
-	b=SI6raNqmHQNG/RH5o1R9rcJlhD/KxeIFzltm5owuSEtRCpDcCGgReJnP9RB/T9uyhTEO
-	 iSH4ehjuL4x/NA7DFRS3nWosR8dm3RXB04VRru/g4n6Q5q2BWRuLNqRCj+sjGwy5kejYd
-	 N+7x2biYn+VMvfhDUjHqsYmCvJ2gJnv/WPQDTCoE7uu0aZZIkv3VvQXtTJG+Kfdg2m+hq
-	 tPaoKD6pM3BUbFR4rFiER6HwzAD5STTx4nGJDFN1HauPQQSQ45HSQUcoxh3qiVSg+ORVe
-	 FxBTwYoTTibP0m+kMzC6vhyQXpaKILKmC2FWgt/9iIOgQBq1UgjNh7u6MlQ/uAkNQSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051880;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=ea8/UTNxkQ0KXEULp5vm7tIQepYRsoVMGiLERa7N2hY=;
-	b=cH9LaeOf/Pq5mI1FrGt0uRRxwbvjVCiVOe93/U8A3HHK3nzTgiuv/eOqkOkqDhM6SyAk
-	 cgxBQuGqkuLqjLw9yrK7QSL3/FMaF2PBsh2PcdNE+dOBs6Wad+PUX72VO7tRY+dUpVaRf
-	 sO0WVTCj3vrBia8SxUZtans9BhcZZbT5k6gRjTPPpoS7/g8CQA2glOIwGB6Y245iuDDKH
-	 nX4Hj9xHfCVE9J/Ze5bz8qZw4fMP2Dm58ZpQpGIp6c6KWxhereq30+UaVfcAdduOtYCbp
-	 dD5Gn43BU9pln3Y8sP1N/FZ05ZIHNo9ExY5coopUtRGvU4D9oDkC8i713Eybweqlbdg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=m+tG7OCz;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796057486;
+	b=hpNjs5xR5VX5A+1bbJNU5xJyYkYkEaCBL2nNULTDrxKv+S67jXZFMBGbyvK9/+7tU5BT
+	 x+sKhY8IBx3Y+avLlrjBKufmS8xOmQGg/iFQvPPjZLUP8qm9S8me5DDbGQTeSU8zz3edY
+	 K+pEcv0ryoKrEKpHvAOy8fmKIK1tRNeMPkHLFh8mJqXsVJY6eeGz63C0Bpb78GCepXyOE
+	 3A4zLwZ43ZxEnO2n/OqssJt1GW3/tYwfJ5M4OYj0TzQGy+giIOT1EcsWJzvmObMBZG1EL
+	 PVslYo8lHtQaaBw6nsULtoz9ygUxzHWTyWeXqrPKiEvbsx63wRfROC1nMZ/GHi0Dc1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057486;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=jPcDkeX9ifLAfiG/MHaudmmL+4l1R5P+Aqlsnnh/jgE=;
+	b=Ls+T27+LkL0JLn4GVr8lSSP0Y9zl5AivgNCkSPByWUsipNMOSsJw+5Ws/+uNN2RR/L4E
+	 EAqsFb/MVnxrT8lk9kHq1wPYTe7vDMpne0cDtYVqOXQYMgS4HBA1Td8R8ko9iho8BJ8ft
+	 Q02ojR349R/XJ8K3iIWHOMY3bYfBABAr0/VKWvEjEGLKWEmKffLFfqnYSHgbF6GU9Abmp
+	 vaUE5EhOzFZv9Xz0t0uMr/5UbZahJgysQqcyLEv+ebvnvUz7hPnmz3sPo8kujIzQa+tnz
+	 hB2rZPtltaY10ajNRt+NzU71LyoJFyXFEIRLYVxIZan5/GcCWbbBmFV0qMDTsQTl8vg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/sso1Ml";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD565606A31C
-	for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 15:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD565606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E82606A325
+	for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 16:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E82606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=m+tG7OCz
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
-	by cmsmtp with ESMTPS
-	id Y03GxRh8b4vCDY38hx6zeA; Mon, 30 Nov 2026 15:17:59 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id Y38WxpiINSgq1Y38WxE6mC; Mon, 30 Nov 2026 15:17:48 +0000
-X-Authority-Analysis: v=2.4 cv=c8KrQQ9l c=1 sm=1 tr=0 ts=6b0d93a6
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
- a=Yhi1oHZ5zbdxLsb3pL0A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=ea8/UTNxkQ0KXEULp5vm7tIQepYRsoVMGiLERa7N2hY=; b=m+tG7OCzREE3EZGebQieFSMEyV
-	ekgRep7jvVIBUAF2ODQlwSOzVpLQph+JU2YtsC3RFM7vOgfItY4VEbmncZeSoGa/ROQmqFxINT9wV
-	zDm9SgU00SVHC3egbieQ3SEimb/G8tm0yJDUkB87oMeBQB+ZIZHDYm0V9Hfk4DbadrndmtVUUtkRR
-	KKXRow6swkf3rcVSnV3HtuMgRyPECtrSG6SVpeRdUbhSKlEUeKXlnLC8QUbzgJq9ekwFxTJe1U3ko
-	IQhhUeP2OoVGQ6uOxO7piLQ3xtNpY6JVEq43OXwsHlXefo36DwBtsC2oEDM5WQAmYCpYafeAqiWPh
-	hA1VKxqA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48356 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xY38W-0000000271q-0bSJ;
-	Mon, 30 Nov 2026 20:47:48 +0530
-Date: Mon, 30 Nov 2026 07:17:47 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (lan966x) Select the MMIO regmap backend
-Message-ID: <e982d1db-e1b7-4089-b437-02a9b3b30298@roeck-us.net>
-References: <20261130132053.82864-1-hppiscas@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/sso1Ml
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso5598562b3a.1
+        for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 08:51:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796057485; cv=none;
+        d=google.com; s=arc-20260327;
+        b=shVIAt7schcajIitkWiVauCK3g30YYvSF76jUPgINhBTmYSqATa1DXnMPaHx3T1hwE
+         RgXDK4Skby5cL3K+gTEbIsGCJykAgLUa61T2+r3ueE5Cx6dxno3NMOYJqJk6uFz4Smus
+         Axo31uvKKopywX1365SbRfoiCM6I0Bha9QPsZFbVxTPJFlQEv8WwboyMLpKtzXIX2pZW
+         WkhpgwCqscirv93Gg9XYlnzZGQ4dOj4Zibapf0fBNplwNQuZN6e4+fRg6gMqb6rZF//e
+         5vtU6d/WXCe44n1osIgvka3Shhm69HbDm7hw3Mk7+ApLVjLAwusxqVAGV4RIq4vEhFwT
+         9T4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=jPcDkeX9ifLAfiG/MHaudmmL+4l1R5P+Aqlsnnh/jgE=;
+        fh=NHVnxplLFskBSv+Ymj8thpLZBbLyxe5EWWvcjTOf/xw=;
+        b=QD6H25DLrsT/Hh45yQgR631DSBnrkHvfnhtnNodX0Aq+1MNs7iHB6KvflVQwn3nXnh
+         qkoEQIRLoZLFOa+JBCwcLI7dn98NIPi7X+CLpNpNJ25Xyvl+7NrpBErN7Sm0QCm7Ehlz
+         hZNTLL1taIiWeAJNJ5FFsK5uY3U+hjJ4kTkzvNFCK0Ivc0ga2hlUNstU6YpPuyTMVw4t
+         sowRuf5g+wWhLW6gkrkZEFjfEIL+sIAwuleccGv6qxbmgIfUMeS6pfX5XLgWxgMBFMTK
+         a5yHXpcObz7WnQ0ktY/IVeu27uFIjfL8iEUNSstO9x3OytgnUvXAugzTFXEjQTaN16En
+         82Mg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796057485; x=1796662285; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jPcDkeX9ifLAfiG/MHaudmmL+4l1R5P+Aqlsnnh/jgE=;
+        b=p/sso1Mlf95CwLkG40HPblsnSPlPc3NBMsgNUBrnhKY1BpGJyUD5Qvz0wL+utvceop
+         YJwI9zZZ3yE6m9/RsVKoFTI1NKc0FjZ1zDqDhpV+8sLYTgeIWfh9+8KYOMUORBAVa1fF
+         ZPV37k7ZyRSayCBh9iqxD6mXXoEEMzrFhjd1sUUk9ZbhipdXF7iPRbmKtepkG9BEqU6I
+         Psjh8ZRd1zyEqviutzMjcKWbm1vmShTM22zlGdxpyBdTBQ3M+rdLYa7kRgFlDLghSgOJ
+         d4ZtLOzV7rOlVMJFeUDxdMsMS7zzddMS2uuJlFHNpi/lDUxyp63/e+XS/Uwi1vrEO4fb
+         n9EQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057485; x=1796662285;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jPcDkeX9ifLAfiG/MHaudmmL+4l1R5P+Aqlsnnh/jgE=;
+        b=fzI0g5eumULvAskqiStAAfD43T4rrXVx/5XNgQEIZENGMIuSPbpbP6eX3LumXn1EJi
+         0UzUwdjZZnimfP87EYrWRaENY6eKHOVU9VyXAMTsf7d7eL4PkgqQal+haY1Y432w7xmo
+         FnvWTEopEY4poplkIh7WGfAAI1SwUXkRTC739rH1CQK+Ow57c0iTD3a31phkTFnswgrD
+         fQDFAXFNbp4s7fB24pJo6LqF1y3I8H6EviaoHBiMe0oKBK5PsJ2/9rhBSiFR+ydKwpyy
+         Pincy3Kyx5cPU7pRL5PnZW7njQcruR0bcLMuzC4zfE3YAcJdDeeba4jevwNVDISoh94c
+         6I7Q==
+X-Gm-Message-State: APuU4Z/J8vXJlCOoDFV0jUCaMd6jv4rXve5+++4Yg/WbVMODZwbzqnzY
+	tuR1baJsU42wbzCL4W+zYoDH5MM5CPOfh2Mq6KvOtko1HQUK2imgtsTZvyBv8A/y5ZMNL2p3v70
+	c7MJIw1Xsn4td077OGfHtgBfYAovLCT5eIeUjqrg6Xg==
+X-Gm-Gg: AZFdTZfqE579X8kjnUkuB33m6rmWI2DbwCyFPjEbhQbCoUVeEaP/aPZLitHCC3jsTy7
+	CXwDt8nQFIz6ErXu2isAuFVIxQV8z3hVlEpyML0Zuxya3V9nFldzwu48lUj6rRFQsavIz819m98
+	Ms+82wlS1ziosbHTSV/DZw+zlmd4w8ceN3UM5obhVwjBqqPZj60/6HHtdBqCVzkRtFlm/L5hnDM
+	GQP5+/VYrge79uMYZtATC8AaCEo2BoM0YYMyB3xwqg7SNoGuKsOlTMc+ij5hkOhJwvxAvR8HFls
+	r09tUqhKu6dMV5RFylFhJYyOwqokCM3hC+0NUsI8h9h65d4W+DXFqHZ7DzDmbe6h7SpgOIMQFu5
+	DzducU5zPQ0wz8VDq9xuOt2AIZJQWpHX7gHnGYMclwsma7KPhBlWWrQh0e8rK/9JVVpNT4Rnl0n
+	5K0g==
+X-Received: by 2002:a05:6a21:4ea8:b0:3e2:3de2:5947 with SMTP id
+ adf61e73a8af0-400ad19ded8mr27371392637.16.1796057485106; Mon, 30 Nov 2026
+ 08:51:25 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -80,46 +103,50 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130132053.82864-1-hppiscas@163.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xY38W-0000000271q-0bSJ
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48356
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 8
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOqnhxBwq+SoLtJ4ZulFPTqRb2ud9RlJ55H5radITfoVaRK2Jx8tnc/5t35WJt9hIOw1FdsXszhQ6iZSu58HxeXOz2ZxEElsrZJFZoKc1lPXTUHCz4qO
- BZVyuHHfP+PwV+rIYDWXS7AzgD4FpNv/lp7ebKKS2il+cQ4gIWRnmOvIWo5lWthcAIzLr1Q2+V0nSEIbZeZkARZCC53VBMN2lBXQ/A3CItWzf49u7h61/uaM
+References: <20261128200952.2935-1-jdenheijer74@gmail.com> <20261128200952.2935-4-jdenheijer74@gmail.com>
+ <CAB95QAR8K63Dj1CyPuqLQxLbXmNXo0vDCRb1xuhkL2eV-DR4og@mail.gmail.com> <CAP-m2G5WVvhN9Q3_QVobJvFrt7g8co9HVxUOyJca_JeXy6HdEw@mail.gmail.com>
+In-Reply-To: <CAP-m2G5WVvhN9Q3_QVobJvFrt7g8co9HVxUOyJca_JeXy6HdEw@mail.gmail.com>
+From: Eugene Shalygin <eugene.shalygin@gmail.com>
+Date: Mon, 30 Nov 2026 17:51:12 +0100
+X-Gm-Features: Aa3M54oPx9eSmWfO-6dPJoQPDc6ydsd4rn8XRerdHZlgjAz-crONlDj_p0JdeoI
+Message-ID: <CAB95QAQUEmE2UxFuRdKZJkEgQRs6-QRYgemrrWTerG2WrFM=dw@mail.gmail.com>
+Subject: Re: [RFC PATCH v3 3/3] hwmon: (asus-ec-sensors) add MAXIMUS XI HERO
+ EXT thermistors
+To: John den Heijer <jdenheijer74@gmail.com>
+Cc: linux-hwmon@vger.kernel.org, linux@roeck-us.net
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 09:20:53PM +0800, Pengpeng Hou wrote:
-> lan966x-hwmon.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but SENSORS_LAN966X does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
-> 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: c8f55be4a1c7 ("hwmon: add driver for the Microchip LAN966x SoC")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Hi John,
 
-Applied.
+On Mon, 30 Nov 2026 at 11:28, John den Heijer <jdenheijer74@gmail.com> wrote:
+>
+> Hi Eugene,
+>
+> > Have you tried `temperature_blank_values`?
+>
+> Yes, I checked it on the v3 base. All three EXT thermistors are
+> already in environment_temp_sensors. The common check catches -62,
+> -60 and -40, including the explicit BIOS sentinel 0xd8 (-40).
+>
+> The remaining difference is a range check. The BIOS 2004 getter
+> (PEbiosinterfaceDXE, RVAs 0x46a2..0x46d3) also treats every signed
+> byte below -50 as invalid. For example, 0xcd (-51) is invalid but
+> is absent from the common list; 0xce (-50) is valid.
+>
+> I compared all 256 possible input bytes for each EXT channel in a
+> host-side check. The common list alone misses 76 byte values that
+> the BIOS rejects. The v3 range check plus the common list matches
+> all 256.
+Why do you want to mirror BIOS behaviour so closely?
+
+> This was a software comparison; I haven't measured which
+> code a disconnected probe produces.
+Is it hard to do that?
+
+> and scope the extra range check to the XI HERO EXT thermistors.
+
+I'd rather let the driver report negative temperature than maintain
+dedicated blank check for each model. Please don't.
 
 Thanks,
-Guenter
+Eugene
