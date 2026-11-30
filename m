@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007817;
-	b=E1ZtICo9tdFENSM7dbGPpn+E7wAWrIZjL6iVxyX1njkwZJqmwfeWHvlsPRAOdkGqxsS8
-	 y11tKy0epYLtivF6FiWRkQNAYCTDjxzzZnozGbvXFPqP6qhMMNP0ipzq8xjX1KtrxUF3g
-	 qTCz1p62t6mvtz5mV0LUcVunmz+xIbEEBWh6Unm/qj9/AQtDMX6ONpZP3qwGitgo167J0
-	 ixOkwVDFC+OlqK2yWo5PnH19hTgjo1YNzbZ88BkEuD/yHvV2MBmJP/CuF2okuTmGbhV0M
-	 8ADmvevYXqX0P1LhD90t6V9NA5sWR4BVdwV/LAvavQkc9jxXxi3MEZUPZBVBmx6WHYA==
+	t=1796008204;
+	b=Tg7hPy6GTBh3mjCHU37JVfL8spSqVpYeE5/T0iV+VsvzCPLpzD7P4FVZlCdXwJ7FWyxK
+	 by7K2Tgl78baoCZOqGCzyEJtGXzcDSgxx46AXN0YUYa68WW5Z3ytyKtQpDuVjS7qXtbRR
+	 5SLWZ1PNtukVkihs2KYrpRvMKb20f+y4nIotU7084h/sCJYX3LjNJ2SfyDYh6KVztxGH4
+	 XGfioLGpRmJ9lMZ3NuxwYbFdTk3EniesZfQuERMsq3BkuBolc+QfV7b4DGqPOFI+FwWnl
+	 YCF3qc2SKCjPOb8535MX7tFzUkpTk9TOg/n4WUYfqDolDYRhkUTSMsbes2c8QDhmz/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007817;
-	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=AAVMru493JtRnX+YC4Du0s7C4Pu/NmNI5bNqYtEZ43s=;
-	b=LGLTt6O5BRiG1pdWLDHr5bmJDw8+DyUxeSuJWLYRd/Wbqr6JsNjS/xPOgHyBxgVn6Vwj
-	 peNTSFQH/ztfigpQPTUWIhHWKBdvrCFTmaSaS60Pa9Qeg9GSipfUFHulJTLYjVpNP6tsF
-	 Q5B1iQEOwdLezHEoWaTSpsT29oCw0G/8jWvUzV8FfyCEWnaoI69KvbGqNLluXNU3a+VKr
-	 0JTmzgLMiVwYgGxjLrLMSGei5wt8iLO1KAJLQFv2P2WtQlUBNKWVU6VGDvMT7+NkEqOWk
-	 5lMD1nfVkdc0R1hX9s8arHxy9jtYrqaGny55sJ8kljAuoS88mAJ6XFTmFmzBP8eJE+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008204;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=3r6dHRUG+/gdBsRq9YsgNpIGSSgmxczK897vPfrHkmY=;
+	b=YJBvHflSKnBtocp+o853kjIJ/U9W11+pw7yBocPk85KgY6CEn2Sy1bqwKwwxqJ4EoMQe
+	 u1+cDGS0UbVmy73MqSUyWiA/+lbQ5hMO6rihM8XVKWtFhfEox/2GZGCUijDdXPxl0L57k
+	 +UMOsj352Mcj68BoUIH/o2CRHKfqxFlKEariPMXE3th6viMxK2mayrRis5jF3NaOnFRg9
+	 IQV0RzCOCkOpg2/MuQNYh85BQ83iQ+HOjaexFuE4mADPbOPEZEfzdxK7Pn4uWx/d3p3+C
+	 CxFcczUD1VSwrAGJjKpkZLw6rFvX7BnVHDepJUUqgsE3XsiNNJwGzh3awlzCYn76Z6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=richtek.com;
-	spf=pass smtp.mailfrom=richtek.com;
-	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=i3Nhtq7r;
-	arc=none smtp.remote-ip=220.130.44.152
-Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaoZ++r7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC6A5606A31C;
-	Mon, 30 Nov 2026 03:03:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC6A5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D52606A683;
+	Mon, 30 Nov 2026 03:10:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=i3Nhtq7r
-X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
-	s=richtek; t=1796007813;
-	bh=AAVMru493JtRnX+YC4Du0s7C4Pu/NmNI5bNqYtEZ43s=; l=1065;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=i3Nhtq7rW8BcM3LWdwzwXHNQN6TSdyd7NGbYAhhHRAWN/jJ+dbmjOVmmizlEmmogs
-	 zxabZz/n4PoPq9mRBpiFFA9K63TBm5OGozCNfr0JPazaxGI2+GyjSBmh8jnPyQut2f
-	 wyDnBSzmUhJMajhSY1D+eYElaOL3tLaZMfE3ChMNiOFahu+brid5pr/G4EoEL7TmNq
-	 BHmEO4wWisRzVCmGhjM33hnZjgY+ubYgFFKAT5pwLtUPS2zfcZuxdnnScAEsDMMoDt
-	 VZvvw4ScBzhabiG0SSROhdVeAUW9lf4o1kMJx9IjI9S3pASbe+gnp6l0ELAkhpPFpN
-	 +Iv71DHSzd9JA==
-Received: from 192.168.10.46
-	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325282:0:AUTH_RELAY)
-	(envelope-from <cy_huang@richtek.com>)
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Mon, 30 Nov 2026 11:02:05 +0800 (CST)
-Received: from ex3.rt.l (192.168.10.70) by ex5.rt.l (192.168.10.46) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Mon, 30 Nov
- 2026 11:02:05 +0800
-Received: from ex6.rt.l (192.168.10.47) by ex3.rt.l (192.168.10.70) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.26; Mon, 30 Nov
- 2026 11:02:04 +0800
-Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
- (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
- Transport; Mon, 30 Nov 2026 11:02:04 +0800
-From: <cy_huang@richtek.com>
-To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>
-CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	<rdunlap@infradead.org>, Alexis Czezar Torreno
-	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
-	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
-	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
-	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
-	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
-	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
-	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
-	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
-	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH 0/2] hwmon: pmbus: Add support for Richtek RTQ2886B
-Date: Mon, 30 Nov 2026 11:01:57 +0800
-Message-ID: <cover.1796005535.git.cy_huang@richtek.com>
-X-Mailer: git-send-email 2.43.5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaoZ++r7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8901F00896;
+	Mon, 30 Nov 2026 03:10:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796008204;
+	bh=3r6dHRUG+/gdBsRq9YsgNpIGSSgmxczK897vPfrHkmY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LaoZ++r7zdnmV13lY2KwyC5NO96HQeZGx/idHYz6Av/SkP62LGEOCIyqTFXPO+KR5
+	 gkR8wJ8zkdGiaXgczP6f6X288hsvqSlg0e4LDQZqoFhWPZ8dWVEsEkB3CFE+NO/7d0
+	 oIXJHnpVs0eC5Vo5glwGC13RnQbZfSw8RWf1+E60HTTjuZmvaDIpqdNXcNYAUDV2P9
+	 /sGBZypm+/jk1Vnxvii17fMqi8cf98YJbosrcyjLSTEJudfw/Fsv/VvxdOgXYVwvmI
+	 ol2zYO1dglG1jg/5zRsZ8KNoHEBexfiY5TE088gMALGO7oULGRbjFqc9cCPfDSye0I
+	 KDWJROMrGcMxw==
+Message-ID: <sashiko-outbox-240292@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek
+ RTQ2886B
+Reply-To: sashiko-reviews@lists.linux.dev
+To: cy_huang@richtek.com
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <a38945fe8ff955a9585b273f2a5a8f0b52c001d0.1796005535.git.cy_huang@richtek.com>
+References: <cover.1796005535.git.cy_huang@richtek.com>
+ <a38945fe8ff955a9585b273f2a5a8f0b52c001d0.1796005535.git.cy_huang@richtek.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 03:10:04 +0000
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -88,37 +60,41 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 
-From: ChiYuan Huang <cy_huang@richtek.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] hwmon: (pmbus/rtq2886b) positional initializer in rtq2886b_id
+--
 
-The RTQ2886B is a PMBus-controlled single-output synchronous buck
-regulator.
+commit 1a2a3df8ec61adbcea8332031ede52104c13b6a1
+Author: ChiYuan Huang <cy_huang@richtek.com>
 
-The RTQ2880B and RTQ2882B are register-compatible derivatives of the
-RTQ2886B and are supported through the same driver.
+hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
 
-This series adds the Devicetree binding, PMBus driver, regulator
-integration, and MAINTAINERS entry for these devices.
+This commit adds a PMBus hwmon driver for the Richtek RTQ2886B
+synchronous buck regulator and its compatible derivatives (RTQ2880B and
+RTQ2882B).
 
-ChiYuan Huang (2):
-  dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
-  hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
+> diff --git a/drivers/hwmon/pmbus/rtq2886b.c b/drivers/hwmon/pmbus/rtq2886=
+b.c
+> new file mode 100644
+> index 0000000000000..f197cbac4d976
+> --- /dev/null
+> +++ b/drivers/hwmon/pmbus/rtq2886b.c
+> @@ -0,0 +1,117 @@
 
- .../hwmon/pmbus/richtek,rtq2886b.yaml         |  60 +++++++++
- Documentation/hwmon/index.rst                 |   1 +
- Documentation/hwmon/rtq2886b.rst              |  54 ++++++++
- MAINTAINERS                                   |   8 ++
- drivers/hwmon/pmbus/Kconfig                   |  19 +++
- drivers/hwmon/pmbus/Makefile                  |   1 +
- drivers/hwmon/pmbus/rtq2886b.c                | 117 ++++++++++++++++++
- 7 files changed, 260 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
- create mode 100644 Documentation/hwmon/rtq2886b.rst
- create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
+[ ... ]
 
--- 
-2.43.0
+> +static const struct i2c_device_id rtq2886b_id[] =3D {
+> +	{ "rtq2886b" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(i2c, rtq2886b_id);
 
+[Severity: Low]
+This isn't a bug, but new struct i2c_device_id entries should use named
+initializers (such as { .name =3D "rtq2886b" }).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6420e55349f8dfbc5d7=
+2408ec07bc58286fe3f10.1796005535.git.cy_huang@richtek.com?part=3D2
