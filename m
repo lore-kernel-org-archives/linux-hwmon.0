@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044880;
-	b=Hdu2sQTYZRasEQ5VG/6SumSMh9OQvV5uSc2eIvLhKJup/4JcsHcD3GiNNXeNEJPg9ODW
-	 cXO+VmJ6Js/5I3Sh7bwTNrrfrfjQ7ZpOP4mBrETmCIYtwVLmtkCbnpyGJVSOUxpVAtW/3
-	 JCSg+FqhzJw9HjSoR4bM3EApLdeywZoZzBUcaFsi2gBhVTCvggBW1/Rb5cMjQD+UjxG9L
-	 s1AAu/Yt/VtF5wim88Deaf8cG0OKei7bccbhjERzXphhF6++tGfCOPgDPn9ReHTB59GHs
-	 hdL4ovXgCoLlEF40uoa6LYHQzJ3DE0yxeZb1sPkXrH53p7tUZzxkJKrAdu5wEvqDk3A==
+	t=1796045037;
+	b=j/mnXEJV7U6HfMFws/Y8elDuKDF/8KdIXrzTwmgSOVgQzcZgN8H8gR39Ne3WX9cV7eY3
+	 tLbjWbteGgfxf7e4AuBWo1Hwq/Fu9uB//WIQYPvdlVpxcC7x/N/9Eo0z+lpN2OziUt0KZ
+	 nKAwtofhbTBr1tInFto6AJSsqGX1OvIfon/2qaVYdDgYFBaGI7B3uH7pUteCrdrIZYisy
+	 QG4YkTyktL246EvcRNMHNmtNzOvCC2TSD9MXqJIIgP1vwv33mOYUe3FYKj7/nwpNq9WIl
+	 04KMpmj/4FeRMjIXy98xVHvs/2PfOmndO01opNhgEjFl9vBDCbXfhy4r3+420mqyUkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044880;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=C0kwSGVXl+P9oANjiylweXveN5RxepQ88vm2d7oz/xM=;
-	b=qASsJiBPxchPqy9YE5Mv7YVjOfeLRsOPWYgr4oE6DGkD4BLvgrCO4S0mJEc5YCcgMZ2p
-	 GtIKurDcVCJ7Sov9gC9NYHJdKRa2r0h0wQ0qwN+AlxRQzDcsvSKUR/uelJkZ0WyLNfwAc
-	 ozh2LkHZMskw/M+eyW+/gheE4i/MiKySc+hJqUpUPhF9cI05MnmHxpE1PzwkRhyTr2z4L
-	 s4cGrlpWpjFIRlUKHtgyOiFdhDwfEGj1I3C+7WltJjSZ+kAMrECKBlV3OvSWyf5Ec/PmV
-	 7+GoQqYPWvxsy/KM997oCnV3EBjMmIiYjEFMkRlbGDBFqz13WBVDaPPC2N70Njzs3Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045037;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=DYVjT+rz1SZzj6jcvpuABX7tIMaQLueZAaeYmmhvIkA=;
+	b=d9FC20REbe0SC0NaKONyaJmql7UQmk0ImYk/6C2y8QFGG6K6EYN22RrCtFsH60/1RS+N
+	 KCLrpucxfCcbGC7a3SI52uSOXPz/W9SYCKNpq4SUBEarkFBp9kFDXXYvyw3zQjWUfsP+I
+	 g01tmPDmis97snfjqSmnN63wur4qfuodTqGDnb3T7zrnFZDcEw8UDEyNj6L8BRbXe2We7
+	 2pNtJ+6zmJm0kC9gBbb2KJQVaS3NqQWPf6c0kJbvE/yVYs+kTQ+f64BOaGC8UXiZs1JsG
+	 Vdq3vfAsdwXNM9oafBul5hLklc/usw5MrZ8n9mTCojXqQ3e2LV48+j2ec6UmA5ej+OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Iyck+Bso;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qw5xNhjo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D7C606A31C;
-	Mon, 30 Nov 2026 13:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D7C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01166606A31C
+	for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 13:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Iyck+Bso
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=C0
-	kwSGVXl+P9oANjiylweXveN5RxepQ88vm2d7oz/xM=; b=Iyck+Bsozl4ksnvlWy
-	w/qN2WXlScKJTjr/Qumnk9D37iw+ixNTs4hrKJqowYL8PE5RhrF2MuZJCiWR5tah
-	5zlaiMvEHikHY9dewXp/8pUSqmeTberKM4lEaUfKYeAO9t6NPVwaMCLH0b9Qa3/O
-	RAV3fbhwimsOWyU3ZCZaR0QGk=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wBnVjg3eA1rXgcmLg--.15288S2;
-	Mon, 30 Nov 2026 21:20:55 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: linux@roeck-us.net
-Cc: linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] hwmon: (lan966x) Select the MMIO regmap backend
-Date: Mon, 30 Nov 2026 21:20:53 +0800
-Message-ID: <20261130132053.82864-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qw5xNhjo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCF91F0089B;
+	Mon, 30 Nov 2026 13:23:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796045036;
+	bh=DYVjT+rz1SZzj6jcvpuABX7tIMaQLueZAaeYmmhvIkA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Qw5xNhjoPhQohZGK53cpNebFAYlZIhr9hqq9imRuELycd57Y9kov/rLFAaeu2j+78
+	 QXkLk6Af2PJknKFJJYrQAEwMEoJgufPcL4L2BZicRPChznEbldK0pRJX5Viu0i3mUA
+	 taIbZgOn1+Y+u3us0gitYpH0PacmKln4WtRMGbYhb9KXuwW1eBj4hFUeH57lmfQwT3
+	 xNodhda2PcpwvSExyfUT9TiAfnnXHmAY/P9iduyMna0SDScOcxQhNkOd+A3tduodc8
+	 6uu4B37lwfnZPthQZDrr+DmCv8ul2IyQpCF5Sqz3PijMJtobalgbLYb8ioPtoK2zqz
+	 eOQ8LUncSsItg==
+Message-ID: <sashiko-outbox-241224@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] hwmon: (lan966x) Select the MMIO regmap backend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pengpeng Hou" <hppiscas@163.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261130132053.82864-1-hppiscas@163.com>
+References: <20261130132053.82864-1-hppiscas@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 13:23:54 +0000
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,47 +58,23 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnVjg3eA1rXgcmLg--.15288S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrKw4fAw4DXrW8JrW8Ww1xZrb_yoW8JrWrpF
-	Z7K3y5Crn2grW0qF4jvFWfuFy5Jws2qrW7AFs7A3yq9Fy5AFyI934jq3yagas8Ar4rJr13
-	trykWa48CF1DZ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUzBT8UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RhKE2sNeDgTDgAA3X
 
-lan966x-hwmon.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but SENSORS_LAN966X does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
+> lan966x-hwmon.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but SENSORS_LAN966X does not select
+> REGMAP_MMIO. The driver can therefore be enabled without the
+> required register-transport implementation and fail to build.
+>=20
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
+>=20
+> The issue was found by our static-analysis tool and manually reviewed.
+>=20
+> Fixes: c8f55be4a1c7 ("hwmon: add driver for the Microchip LAN966x SoC")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+Sashiko has reviewed this patch and found no issues.
 
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: c8f55be4a1c7 ("hwmon: add driver for the Microchip LAN966x SoC")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
-
- drivers/hwmon/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e..8308489 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -1020,7 +1020,7 @@ config SENSORS_PROM21_XHCI
- config SENSORS_LAN966X
- 	tristate "Microchip LAN966x Hardware Monitoring"
- 	depends on SOC_LAN966 || COMPILE_TEST
--	select REGMAP
-+	select REGMAP_MMIO
- 	select POLYNOMIAL
- 	help
- 	  If you say yes here you get support for temperature monitoring
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130132053.8286=
+4-1-hppiscas@163.com?part=3D1
