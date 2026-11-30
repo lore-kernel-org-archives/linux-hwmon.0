@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069805;
-	b=fwAp6rgoK7AYmcDR9gmYu6fIJYOhlrDHKYZqz/H+ZFWbYejsPlugVSWbC7khpKu1TpBW
-	 Jm0bVz0X6CmfJajd4j1zkLFLhle6UVLYLjvqoUDcDVgWu66WmCs+Gy8mzG0xBg52KOgPD
-	 LwE4akeUup3WfwBerIXjQmZbFLl7N/Co/kweBpGFV/iRIaH6dhLrJfA4TpIxqZWqzcU6k
-	 K0Od7NbQn2UWJJwEfKc/9szqx1MDC1wUer9G7xLtN0ln8qPwVVNmOaFTvsiXP/HkuS75R
-	 /Xk2mkT/KbeVh8IWa6p3hwLPXM8W+Xk3F/FIuDP078AQiMwWHqQH2CW8gueBm1lYWUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069805;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=dOtDCrrAAWbVf2h0Fg3uTz3AouFVd6Gt9ta5M7MGBOw=;
-	b=kwW7sSZbxJ7gPftUlyjjqUpJnMzc5xCJp+ccay3Unup1aAL/DWKFMP7ebPepB2phxdio
-	 1HcjXmv5LyQOUVqqAxx+hWEf34ai8H+2GROrBe5Z4eIZ4h6xzwfbHtawvkuWKx98Yj4Gc
-	 Z15QfTpinoYzcI6tiWzzbLM5Jt7Y6PszLJETe30y3BFFzcP+Yg4/2NjeycVve2HWY6VOL
-	 rXcR2iW1SbWUvD2dXz2DjCzbkQqfVPZcPmyNdyL33KDyoMh87NO5A2xt5/WaAjaBzKXiT
-	 YWQQwhAerVjUymvKvrMFvzZW81vSFksNdPepGpJVlBA+HBBdHWbfk+nA1Wn/KUs31Xg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ipAnpyNm;
-	arc=none smtp.remote-ip=209.85.167.72
-Received: from mail-lf1-f72.google.com (mail-lf1-f72.google.com [209.85.167.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796070087;
+	b=zbRcCoe+yHcCMbpo6gRBjbRcRuwBi1B6PLcW5IymknqHc/piLjZ/UeFOmyoC6JekH04J
+	 2O8jCIydCWZZEewjF1EQvKAa2I52vm1eww/eJhkmbFwKZWQnkVXuO3RiuBbBmnpNls1tj
+	 /mKoPH0GjrNMlqSCsDnvJCwOmh8UDZThg4hZb/mAQtAofNxuUMfH21oAeI95ap8lX3C8A
+	 P/A1/FNNbYVgBjNR89wdYcH3QkuzXSRRyHy3+AOP3R6mzwtb+Nt9pRs3yRtdNnmJ/fh0T
+	 0abCVFAjo40F5n6umwKuE6/VfardxYwJxf61vsK3EaudynS97RhUU2cMkP7ieeCoVqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070087;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
+	b=MXGJAcJVkjq8dgHkbb0FyBnFp6XaCwKkDXhuJIv0G5oKvwZIDYN/tv0Vu1gFGBrVVGIZ
+	 9NDRa8uyLawE+1U7LlbybKPa3wUtWBqcSIiN/t/CrLoXBPB9sWEQiqNRgFT2L/c6pa1Jb
+	 ibw18sfYXy6KARPSlsxbP1Ve5eyHlJ1CE27Jk/pGWhgObLSTBcXY788SjoBVBmn9XGiim
+	 Q5nnmQeQxDPA4PdSyBUuzm8KKzwbEx1nI3sSxmDpPExb8bNwo1epH1CAvQntP8CIxRhHk
+	 7jdJLTmYISzdCQcRwA78i+uhAHNvGHvJYs747cS6vwwy3arneLhqsdpLATjuGu4dmRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUBvdxJM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17EE9606A32E;
+	Mon, 30 Nov 2026 20:21:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUBvdxJM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796070086;
+	b=vdCS9MIMPdC3yEZiqqxs4AISCzygtcMv3k1QctFHqcTP9+Kcqox5Vu227Ev/ZKhfWe9Z
+	 A184OtB23xgRrkd4GYiI1PUjA7lT4ejMus6bkjt3MifbCFyAF4dQSlnuBrVf2z1GDoZ5a
+	 WOyfUk1HJ2y/45R20QytMi+oL+4aQFYWbX20zt659gthKj4p4lvGDF/fXLonWbqJBQyW7
+	 g4wpDb63asNM+bcK3QJyq8HP3XYEcEfdWcNraNOSK7jNQaqCK1mg3ZQTfgtFdYtwWuRkz
+	 CtJCuXVRQqKPjRqd4bdjTKbw8lCoJkGER+o8QzphOSeSYszUiE2VoCB4Yf+5IsQxAzA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796070086;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
+	b=X+C1oquLhSX5UrFwWgMPAX99FS7XQqPwCMCI7pLh9J3p2kIAQjGUY0gnnI/6pCzEuUdg
+	 lFXvpeiumwxMn7jiatyq4QilghhXJ3FtqUmF1RYGxq4VZsL1FCtfqYLgypKZji7HLZub2
+	 BX6zVwUCtp+XgykasdtH4PvTg5UzyMkyGNLftCLP+qe9um3YlHJH4p5o/JBITYKGmHFee
+	 B1JrdNHqJSzDQdKseig4ejSSjtn0tC2ulz+NNgfXCwon62QLOL0Njzu81/OLTydxknp2n
+	 W93XVQqgKHKzUUuem91U2DEc1Y0miDVX9p8u8hDcknUoqhTazoRtpvCpMPkP7XbOyWA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A6FB606A33B
-	for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 20:16:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A6FB606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dbalint.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ipAnpyNm
-Received: by mail-lf1-f72.google.com with SMTP id 2adb3069b0e04-5c1ac335922so5542051e87.2
-        for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 12:16:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796069802; x=1796674602; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dOtDCrrAAWbVf2h0Fg3uTz3AouFVd6Gt9ta5M7MGBOw=;
-        b=ipAnpyNmeLNRNfq8AAE08Kj0YNgxXOJu3laFqAXNcPVEo8FsuCk4vMoPrLH4Tb8YdF
-         mO8TXcsxnAMiygAyg8o4OrNpsqcEON8+4Py3tfpUXQctJ64fbrw6gQHsj8U9gO8w5WPq
-         8/WQ4ykS3ljgG1vVnXBEQczSNZBnwUd6yJbu+nFXkQeo0UQ4ypqLjH+cF+eC7EY2s1lk
-         memhRd8mPTL3wrYEVP0knsoDzSRjfQhhdfjK6ZgdHx2UJAVTeWBJabXydHzzbqHIt72t
-         XjjxjYEtz+f/FEPjALy7KqYFvgGLVLLLBmJ4L55SNk9dMAI0O93tAfWiwIJI2rGKDhpH
-         h2YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796069802; x=1796674602;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dOtDCrrAAWbVf2h0Fg3uTz3AouFVd6Gt9ta5M7MGBOw=;
-        b=q4T1/KAbrSdCA9Vm5lcTgkfjZHeDqNWCxhEglXS2/WB5ZdXJ+IZn1M6hNtP5XI26jM
-         kOZ8tSPmxPn4PtqXTQCC0kVAgzP8qjVxohenQK9cc4vQNmk6e+NXrqWzXILz5k7eqTom
-         9v19sNRUiBF8Jl/RLWG1sAAX9/Y5mqQhlEAjwcb6uQrnnTLtV1CDLJxdbjxIXpMCj73b
-         d6MRSG8DMhuBBlE0V3qr4BJ2GS2IiJOwJp5J90aroZXcNd5t7KBhOcvFcHFBSQ/29vee
-         59YNPO29fcF9u3js2iqkbVRE9pQ5cZisXaq4BHppBr9ym5mjlkIpJhxYKV/jTub3FHcl
-         h9wQ==
-X-Forwarded-Encrypted: i=1; AL+hErGgOV3a89nwNitg4HRtci47jziamJ4R+e7t+5AkR1rEgiHjSkCtrjQy0LATSLke+hyPO8I6a4nOyLuXuw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/crFOspwVf4z7BPIfaBgvuKu/xJkD0xPLaSIsu6Xl7sXtM51rE
-	NpxefS9yQtoQtjB/ASRHVyTfbT0nYWa7Wazb/rQnA/7bwS3YgHXjDS5MOTvvuKpVMYkDqSesU5Z
-	3H5QHkXcrMQ==
-X-Received: from ljhz10.prod.google.com ([2002:a2e:964a:0:b0:3ac:e261:f0bb])
- (user=dbalint job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6512:3d0b:b0:5c1:5bc8:ddb9
- with SMTP id 2adb3069b0e04-5c1bc8215b4mr9646287e87.33.1796069802269; Mon, 30
- Nov 2026 12:16:42 -0800 (PST)
-Date: Mon, 30 Nov 2026 20:16:35 +0000
-In-Reply-To: <20261130201635.3600292-1-dbalint@google.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id D41861F00899;
+	Mon, 30 Nov 2026 20:21:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070086;
+	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bUBvdxJMg7l7e1d1CPeJl7qedd0Xju8SrQgf7/zWCymioGwwpbnNBdTyS+34o4hZw
+	 F4QBiEjss8xZDdsFklH1qBFbncdTEoOf8afiencv/FQ5bDEletLD5P12FJyVbJKe4H
+	 YhQNE3Ep+4dg0T0H7vrbkb6NXyJ/Zt2hL1fbaSomCwjFRPcu29wFo2hf8WA2fC3G61
+	 eNExeiTWY9zl6sgQEFqLwWelnW12xdFDTbD0KgNVTyeWUxtBGbVNTQDkrg81UA3rcD
+	 ATwhsgrI5cSjXsn77QMyr32TKTqudhQRATpobvi3AtlCLZc3La5Zle1jLa7k5eh8cg
+	 iSV8ZuUxFmzXg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 65BD24E99F;
+	Mon, 30 Nov 2026 20:21:21 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Subject: [PATCH 0/2] regmap: Fix bus context frees on init failure
+Date: Mon, 30 Nov 2026 20:21:20 +0000
+Message-Id: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -78,55 +82,59 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130201635.3600292-1-dbalint@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261130201635.3600292-3-dbalint@google.com>
-Subject: [PATCH v3 2/2] mfd: cros_ec: Load cros_ec_pwrmon on supported ECs
-From: Daniel Balint <dbalint@google.com>
-To: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: Benson Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, 
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com, linux-iio@vger.kernel.org, 
-	chrome-platform@lists.linux.dev, mfd@lists.linux.dev, 
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Daniel Balint <dbalint@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrE2ikyBcRSy0HTUSP2kRibi7Y
+ vkt3rsgsBcOUCcXeD4kyDJHqDQBM3SzYxQbDZRRoRRV6NlN3YqWjwnNdiJVea41GZWVJcRq9dz
+ L+R2b9nfY9chmezdw3w+gWYvtcwAAAA==
+X-Change-ID: 20261129-regmap-devm-ctx-2955bb2c1077
+To: Mark Brown <broonie@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
+ Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
+ Xu Yilun <yilun.xu@intel.com>, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070081; l=1029;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=7IyTG9neOYjEwSRPDRGVYcf0HkHPqpiOzqe0u9jjxeg=;
+ b=U9YaBrK9EWG0KFeh2j8Ge0vHDisAER/ZhudYiauCF1NZuRZB6D11paLn6tkAqvYOCl7NG0htP
+ GAUtxex5KEeA6i3YWAGZfxMdfFI9jbER64yShtOu9JI+yxDTPk07D37
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
 
-Load cros_ec_pwrmon driver when the ChromeOS EC advertises
-EC_FEATURE_PWRMON.
+Since b1ef855c6260, a failing __devm_regmap_init() can free the bus
+context, so spi-avmm and sch56xx free it twice. Patch 1 restores the
+old behaviour. Patch 2 fixes the mmio context leak on init failure.
 
-Signed-off-by: Daniel Balint <dbalint@google.com>
+Tested with failslab on an Orange Pi 5 (devm mmio regmap): kmemleak
+finds the mmio leak, and with patch 2 alone KASAN reports the double
+free. With both patches, no reports. spi-avmm and sch56xx were not run.
+
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
+
 ---
- drivers/mfd/cros_ec_dev.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Arun Iyengar (2):
+      regmap: Don't free the bus context when devm init fails
+      regmap: mmio: Free the context if regmap init fails
 
-diff --git a/drivers/mfd/cros_ec_dev.c b/drivers/mfd/cros_ec_dev.c
-index 529a23b804f7..9cf85636b7f9 100644
---- a/drivers/mfd/cros_ec_dev.c
-+++ b/drivers/mfd/cros_ec_dev.c
-@@ -115,6 +115,10 @@ static const struct mfd_cell cros_ec_charge_control_cells[] = {
- 	{ .name = "cros-charge-control", },
- };
- 
-+static const struct mfd_cell cros_ec_pwrmon_cells[] = {
-+	{ .name = "cros-ec-pwrmon", },
-+};
-+
- static const struct cros_feature_to_cells cros_subdevices[] = {
- 	{
- 		.id		= EC_FEATURE_CEC,
-@@ -151,6 +155,11 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
- 		.mfd_cells	= cros_ec_charge_control_cells,
- 		.num_cells	= ARRAY_SIZE(cros_ec_charge_control_cells),
- 	},
-+	{
-+		.id		= EC_FEATURE_PWRMON,
-+		.mfd_cells	= cros_ec_pwrmon_cells,
-+		.num_cells	= ARRAY_SIZE(cros_ec_pwrmon_cells),
-+	},
- };
- 
- static const struct mfd_cell cros_ec_platform_cells[] = {
--- 
-2.56.1.911.g883d8bcb20-goog
+ drivers/base/regmap/regmap-mmio.c | 18 ++++++++++++++----
+ drivers/base/regmap/regmap.c      | 20 ++++++++++++--------
+ 2 files changed, 26 insertions(+), 12 deletions(-)
+---
+base-commit: 222b61e9c570dac6c7a786d039e4c226624b426d
+change-id: 20261129-regmap-devm-ctx-2955bb2c1077
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
 
