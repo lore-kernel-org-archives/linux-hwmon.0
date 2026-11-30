@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796030316;
-	b=e0bxNv7Lb3BpEOYocpILtrrW4U7Hma+cR+7MTBJJOIhIvR8KX5RNMKJol7JjnMlB8oP9
-	 E2I0B4vXdsdRS7LCqanUlcsPfXzKFQ/848kfzwxqqi7E58AIZAmXXI8N5jJ1r9TBEFi6B
-	 s4Di6TXpE59bgt90KuPLT9SCylhorOW8zZoRT6KIWkW8NC0Wpt44NIy4thFr7mEvEnCS4
-	 TcnWrMuviefM99z2l/yhLThRZhtou0FbXcVmmFcHckt4c6qfwBSu94AFVErxWK0yTWFjM
-	 n1eFXohp5BW9g6+tcIjCiPegFe2rFnEeL2HpaiIH3KVvu4Ut/LBu8FRD/0uFxhb3Qsg==
+	t=1796030533;
+	b=UjF6JrI5g9gWI9Vv3k5LaJbXFcHgIMnAyyXv/9JqmLNOPoLEeMnQ3rskX2YlXhiHKda2
+	 VRGffkVT1WTf0vvAoxAtKg37sx/esnTbR0/VhBNJfLjnQ9n57FiP+UTi+JtUW0ZEtrQ0u
+	 rPEKAD7gyMipJRrCKvqqhBbeanfJ1ngSx1jHLFGLWGhfdHOlZqVGEdtF+hHMQdUItqHZX
+	 zA0Io0FII7Fz0CuMvUEpTYgMFOW5GaaX+DijMwAo4Ul/6Yd2JwGpJM5Ct2rG+rWgmpaNl
+	 1Q+AVPU0KeQ3fxehHJpc0p9x0vEpcVwbMqknSrBuiEIKR8/VzlL92/2J524j+B3NfRQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030533;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=EIqIMYTJXwXDB4W8pgmHxBaN6Vemv+OXbLSTXCYsrYo=;
-	b=yZjgKU7V08NgVTus9JujMhw0YrwmYhSicABBCa+UKuzDkP3ivc8WCRtn54y/0cytH2JL
-	 XC5dgL8m/ErkzSlBCOTdXMP6mWPi1w07ERflWnDLyqE8PVqP9Z/RA5bkKJeUfjYrM3X1o
-	 f6VesrYHGCZcCI5zmIAVKsnpEqj8jA48iyxJtPaYolShL8Hu8k1thZGP6povk2h1R9oo5
-	 QpyoWqsnYQ1hxAViLV997rNsBgDyg8OgyvnHGwUyc0ysZxlppXA/qkqbj/Ekb0XcyF2Q+
-	 jEFWdJ5lT3yaeJ/JVYInyc3N9NLPRRTzH2gfpNTlq2CFOQAeEh9PDvL7YHacXNzQUBg==
+	bh=dztQcYyV2TiCCAZ0/viGQga576KGjcIEpVmrgCF4heA=;
+	b=h3szGMAqRW7mAzjB2HsAy3ocM/YeSiL6CfbAPcU6xFrkp2FA3CM33oF55BcmOc9JJQOA
+	 X9UsW3Q543rBGdZsNjmuCjm2xSKJPO4fYS7dzuWhYiCIIbf7w1DUW2ZUPoIylxuizdkOw
+	 9JI8bbfj0z/XGTPSnx6N2XP/lHYE14odjZZzYl9Xk2qc71/igCJELuGA4dXhyuwVXhvHx
+	 Kz7o98+m5IdGFVXzrywEBea/g1j5S8BZXzcqXx2ixW6JqYVjQGZAxMWGxvc6i2zcFQsiD
+	 lKIZcXdrfTUEFZ/KrXKNWyXYZZZx+mlKHV9IpWHRHSOll9czGR+C0ikFXWWtrstzczw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y4jBiF+0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajtasMgn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E29606A320
-	for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 09:18:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E29606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28059606A31C
+	for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 09:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28059606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y4jBiF+0
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so4700743a12.0
-        for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 01:18:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796030315; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajtasMgn
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdadf7e248aso4539215a12.3
+        for <linux-hwmon@vger.kernel.org>; Mon, 30 Nov 2026 01:22:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796030532; cv=none;
         d=google.com; s=arc-20260327;
-        b=HT1UuUDqKwKUfQAa2OrDOR/OdgTj8X68tMnddTEcEAO6Tlt4kjg84X1ioHrSTwA1Mt
-         fGUBSltq3sO6W7jnFOpuW0mt6Hj74uYrpf1bUZ30Yc4NkyqcVKHsa10eEn+A2rjhd7K6
-         +8342UGTAGhBO/fRDznOfv8abZtsYQuHVxtxqgWAXblQ5JyTcQDZZAj2KFDYjglUL122
-         rhpM7dmjfgBbXTaLmpzq0XuU6ny+EMD3MJgt2DITFDMXM9a2FUqWlUo0jN2fepQ1ZnHs
-         oTNtM+y7v4NOMO9SllO+GX96/S5UWxWZQtUXeNubZt/+IyNfKWqMFNKn6humngM8Fzrv
-         wu3Q==
+        b=oidLSMJFPz4gX3gLn30hRfJ0aE5YUSrGvBrUosG1GImPFtcD+g6FwF/zLdZzJIjol1
+         NPCH9GXwKQXDeaIWqwVLFPn3gOFjTLv9SOdxNoSHoygI9IdKueth6GssuZu5t8UhQ33Z
+         Z2/bY8hLHAvrNlc8Pt+g28huEQwvjNYkuC++bCYbd8Eocui2mxQb0fca2oLBzuXq/phT
+         VNhgfucxr3E8j1jbtdtGwGQCiuAotGMnSHWUi+pLRMKYJSXNXZTDI374nYUH5axZHPbe
+         xv9wj9xV+3XN3/CR/rtXC8YMSBeCBHxmK3f6rpP+ZB/AE64AMSb0U3HhkzVfF56xiHOK
+         hVmA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=EIqIMYTJXwXDB4W8pgmHxBaN6Vemv+OXbLSTXCYsrYo=;
+        bh=dztQcYyV2TiCCAZ0/viGQga576KGjcIEpVmrgCF4heA=;
         fh=NHVnxplLFskBSv+Ymj8thpLZBbLyxe5EWWvcjTOf/xw=;
-        b=XoAkh2eKF+/UWJu0VmugguoKbNVU8BpLR2xOPRWdzr408OyWSsLG/y7UDLIyOXrsvm
-         1t993Yebu4ap6Ai3OAHjf9A9UrOCKqt5y8ahbD4IljDvD2eELRne1DXhOqfQttE/IoV4
-         2nYJtFjqb+l9PI50uCzoPDVzk37642j4QL9f969hWgMk9IjMKtq2wSa9opx3j09TWxJy
-         HQtPk7BHQ/hstNwJ8ANMNRke6bgQAdbeB98VeY7hfrotaS5G4/eXtBGwb30YtBrNdrdE
-         Tqkhcfv+X2FFZEPsxIckSSBaeDoGNn8pqKY7FUiD3o68qFfiwtUVYkJPgkwNg2AMbIt2
-         XV1w==;
+        b=jZ0ILGkL99xm1xBXO0/ncsQxfgXPtJ/8+Q87CN0rehnGbzbDUnPJk8VdP85gW1yiPI
+         EhbHQw5zZC2HBsUtvHvHufUpAdMX6p3j+Irb0nrUBrpYwDSA7l7bIjHM5v9PweVasjeV
+         K95ZwrmsyyT+atUE7t+BVB4w7rcoWTbw+ki5gsI+WJISnHtwLnB6YStgUFT3yKd3M27y
+         tdgokbEQPwiNXL2/HUE1MfFCeccfyz+K5wUNJ8kri/dN1p9MrNQWqF7zOmSFCiyqGRKC
+         6m6juY5LNMZi3ycTb74VeYQoFaFVrO9rJrgCqmouXxudy+iqaQUIlt96N2BeIzHxWCZj
+         0LYQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796030315; x=1796635115; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796030532; x=1796635332; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EIqIMYTJXwXDB4W8pgmHxBaN6Vemv+OXbLSTXCYsrYo=;
-        b=y4jBiF+0Siw9ayCCyx3FThWZDQsdrc1QeYDPCnqNlmxf8Y6bpvW0qoCzTHJpteKSeD
-         Nygzw5EIjc7USUxsCJxGOoyzdhm93EsaQPk4BROWGfKvzZWd+zxClN7nQLShcZkBx6qA
-         5Y/iozVILwfXj5gkgatWnYmDaIfr2nlzub5kgLfhEPgNRXUzejox5ui9mIQ2RgEwwZVf
-         6AoulhtimQba+98f3lVxmrquC1s5aABejE4zoqrEV78fS34mf1VZ5ogNk/lUBX31WFMT
-         3u0ZzA8JfRSztk0E09xp7BTjxTKX/WpL7nITBCve5huMNQLYgMSvCO9nhUNLtt9O0vsS
-         Yz9g==
+        bh=dztQcYyV2TiCCAZ0/viGQga576KGjcIEpVmrgCF4heA=;
+        b=ajtasMgnSkfc0o7VRp/GBibHg9XHFS8AhT/Cmc07qcI2/COxNi6+ic4HZTy7L3WOqY
+         nqzqerU5DLn2qGUbATHynH/XeBuy1++vX9XJMU7K+fBsD5vTB8lGYKh+aWbD5z9EDxjx
+         6En0411mTUV2jpH/akxjIWIlZ7O5Yk/5YKbQK93Bb007sBb5i7swCRfNqPOnqpUgSTdO
+         7512cpqxLc4xpnv5kx8qah2/Mfy4sN3P3IYn5ZrlUOyT3/4EZ9xBy9T2DFIIZu6HXtqs
+         hK/gIKahO83XZo8h5G9blVbzOYNSuAiFzdgIELnDFaXOrD4C/e7bJfBmPpTwIIXscJ85
+         Lf/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030315; x=1796635115;
+        d=1e100.net; s=20260707; t=1796030532; x=1796635332;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=EIqIMYTJXwXDB4W8pgmHxBaN6Vemv+OXbLSTXCYsrYo=;
-        b=G3Z4KhYBbq/lSzOamcwcEn8GRmdnWnkpYnnctTnLGMs79J9znZ14ZLdgdCnW2W6sjD
-         EaF1DCpFGs5PGn+9RNdLPr9NZxugQIxVlTpqUgxWQNLZbLomDZGF0lS1a8ir2WIVt/ss
-         ex2GXtmP06FapWpn0AcJNf3K9+5ptTVcexXkEgxwDeINu61zuIVzcSZRsgJduK/c6D3I
-         ha8HnN+4+gDFwPy0QnEQvptb5YANCdFzX+T0Nujt6lAFn2eQAXtB/Jlf1ZJs3/9qDKP4
-         DioQmmAiQrCZLM+z2boIruM+t3WtQ0eC4G5QQ3nMt2bFWYnwdYtDmRzJbhOQSh5onu5F
-         VreA==
-X-Gm-Message-State: APuU4Z89e4aN8ZfltsBuZpF/vqMwirwLg96M5hJHzjV6CENyI6Oxxl/G
-	KIQPAv3Eu1YAjk1guUIaY/tCgZuNIfqaJS3gem/hlouhxRoAEo+L0YMMeFOroUM7ZBwGH40VLOM
-	SlN1sIud54TdnNC5r0uqJX5GjyHeSuVM=
-X-Gm-Gg: AZFdTZdLJg/K9I1jQ7n3Wc3LSI4F19nCz7ej6sy2rlsgSN0Mgvi8pJI051bfK1zFC+E
-	6z0MrMQeApcMqt4+Fif4agJMMRZ6S/4aAzBlhePIVEmoAjtMWSF95jgRWaPrdtnE1VsmvK5ws9Q
-	Wz8gTnq7wrzQUttIGsp56MsjW2LRk/Ih6xPpqKO6FPKgnbqB1coPOTpnUe0ZmGmlWOz5E+Ib4Pf
-	JzxMScaw8dB8WUoiLNMNwEvYURQe8lzyBms99q26QsrkzwK8N3xS/SMS51HVSnOtSOgPOnpUAYh
-	uvwWlUsU0Yd+AmlQmELx4BP378VfxdUSR2+EO6rQZZf7rzHvoSdo8zSnr8BB5Ke6V2R4is80KTC
-	Sd7PusvniB8ou5OZ+pNeAqANEdZndk1hEbkQ+YK12FRXproSGY9ri/t9mWq93ri/sle7nVU+1UX
-	8eqA==
-X-Received: by 2002:a17:90b:2c84:b0:3b3:c18f:d8e3 with SMTP id
- 98e67ed59e1d1-3b41c98a445mr24518201a91.20.1796030315228; Mon, 30 Nov 2026
- 01:18:35 -0800 (PST)
+        bh=dztQcYyV2TiCCAZ0/viGQga576KGjcIEpVmrgCF4heA=;
+        b=O7CK1NCLleP0GqEVW34h16ctW1ZfaedkfSdgaVrbGCiptPnaAxwiXgRemS77h7Naep
+         wFyCxwq3Xp2YKF9koowEZj1OX2DGwIUZm8QaRLNcXHeDaqYbbeIcCvSEUnAOPJD8ebTw
+         y0S4xBhpzhmKjEehcVyHs6KkqpzLVuurzVH7UIsDj+9oJh/yaMKt3GcJehesC0881r3P
+         1ik2a+w28YTM7rGHBZCAIoSNaA6dxAo1IZBj/K9Mg16faURRvqyW/S51d4GU0GzqmVLD
+         TADLnvP0ElCQFMERMxKa+H0vrIrsUKVxLuLXlAp0T3cr44oTCLEnWHi2ON5VjpBjy3B2
+         UBkQ==
+X-Gm-Message-State: APuU4Z+NUiK3QuGQY7y4CghZO9JAYqyYU1IpZV0jti+X2mQM9kL1EK3T
+	NSjc8Zsw/0HbCIIgRjGSiD5qT/Vpl4faEtdSn3NUJA3r2tPfZ4iwwg/IeVS8Hyl9fhRVJDlQwWz
+	c7gVx0Uda7RDIW2/u72tRo2RyYYW7Jd0aCSeKlHDV5g==
+X-Gm-Gg: AZFdTZeaB/rJr/YLmL9dliVIWutd9swNaSoqAWO+vuCeVp9jnquwpQJ4SD70MMy5aig
+	qZOfXEdeGV0Z0X82+DYp9Vht54N1URJEC2FPlVpEaKsuGydIRsEw4RvJWdUi1CWshlIc/y17cvy
+	78J9vcLpnkU08d32tg+nwnwmoMDfAXoxNXprNgIUcGUTIKHzZIPeBQtUVL/FrYd56u+A4cw485H
+	+FE5tFXZBDsWY78nD1Ap9lRcMNgbjpiSu7KD7K61/xHPMj/T0ZKAYPxmA6i6JrKNxmZLpFZJhoG
+	/pBZz48cXqdXZhW5m/+KMDACqP5tfr0h69IewdDjeiZDoeXMXXOcHiMLV2AykwRit4KAbPcOfk1
+	XB349DrsKPfF9aeLVNR/C7e2MlQnClBdeMA7WlHAoUCB17c6SMaRVWogKzOcG3saBa0qnfVsUQi
+	t4
+X-Received: by 2002:a17:90b:3d92:b0:3b4:a63:d581 with SMTP id
+ 98e67ed59e1d1-3b41c7b5de2mr28508507a91.7.1796030532354; Mon, 30 Nov 2026
+ 01:22:12 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -103,253 +103,102 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128200952.2935-1-jdenheijer74@gmail.com> <20261128200952.2935-3-jdenheijer74@gmail.com>
-In-Reply-To: <20261128200952.2935-3-jdenheijer74@gmail.com>
+References: <20261128200952.2935-1-jdenheijer74@gmail.com> <20261128200952.2935-4-jdenheijer74@gmail.com>
+In-Reply-To: <20261128200952.2935-4-jdenheijer74@gmail.com>
 From: Eugene Shalygin <eugene.shalygin@gmail.com>
-Date: Mon, 30 Nov 2026 10:18:24 +0100
-X-Gm-Features: Aa3M54ppq7uOK93tTSKMqY8b4akuw8kDDwEh_cJ_eRZE_FjzzZN-s3wn7S3YW_s
-Message-ID: <CAB95QASpx3=o9AwNAh=P5XCuhgve6BEuO7Q3N2acO5VwJO-xzQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v3 2/3] hwmon: (asus-ec-sensors) add opt-in MAXIMUS XI
- HERO EXT fan RPM
+Date: Mon, 30 Nov 2026 10:22:01 +0100
+X-Gm-Features: Aa3M54rC_GfwReybaOQam-Sy0yrj9GwT9A2H-dOPKUnzytR6EL5sSg2kyRaifog
+Message-ID: <CAB95QAR8K63Dj1CyPuqLQxLbXmNXo0vDCRb1xuhkL2eV-DR4og@mail.gmail.com>
+Subject: Re: [RFC PATCH v3 3/3] hwmon: (asus-ec-sensors) add MAXIMUS XI HERO
+ EXT thermistors
 To: John den Heijer <jdenheijer74@gmail.com>
 Cc: linux-hwmon@vger.kernel.org, linux@roeck-us.net
 Content-Type: text/plain; charset="UTF-8"
 
 Hi!
+
 On Sat, 28 Nov 2026 at 21:12, John den Heijer <jdenheijer74@gmail.com> wrote:
 >
-> BIOS 2004 reads the three optional extension fan tachometers by writing
-> selector 0x0a, 0x0b or 0x0c to EC bank-0 register 0x43 and reading the
-> high and low RPM bytes from 0x57/0x58.
+> BIOS 2004 maps the three optional Fan Extension Card thermistors to EC
+> bank-0 registers 0x60, 0x61 and 0x62. Its getter writes 0x68=0x07
+> immediately before each read.
 >
-> Before the first read, or after a lost latch, the BIOS getter sets bit 7
-> of 0xd4 and bits 0-2 of 0x89. Reuse the upstream MAXIMUS IX EXTREME
-> selector path, but add this initialization only for the exact non-WiFi
-> MAXIMUS XI HERO DMI name. Keep the optional-card support default-off:
-> a reliable live card-presence detector has not been established.
->
-> Enable the sensors with enable_ext_fan=1 only with the card installed.
-> Match BIOS 2004 by reporting extension readings below 165 RPM (0xa5)
-> as zero. If reinitialization fails, retry the whole sequence on the
-> next refresh even if the enable bit is already set.
+> Reproduce that sequence only for the opted-in non-WiFi XI HERO and
+> return -ENODATA for firmware-invalid values. The bit-level meaning of
+> 0x68 is not established.
 >
 > Signed-off-by: John den Heijer <jdenheijer74@gmail.com>
 > ---
->  Documentation/hwmon/asus_ec_sensors.rst |  7 +++
->  drivers/hwmon/asus-ec-sensors.c         | 78 +++++++++++++++++++++++--
->  2 files changed, 80 insertions(+), 5 deletions(-)
+>  drivers/hwmon/asus-ec-sensors.c | 27 ++++++++++++++++++++++++++-
+>  1 file changed, 26 insertions(+), 1 deletion(-)
 >
-> diff --git a/Documentation/hwmon/asus_ec_sensors.rst b/Documentation/hwmon/asus_ec_sensors.rst
-> index fb7704c46..580449ab7 100644
-> --- a/Documentation/hwmon/asus_ec_sensors.rst
-> +++ b/Documentation/hwmon/asus_ec_sensors.rst
-> @@ -108,3 +108,10 @@ Module Parameters
->                 the stored in the driver value until it gets updated.
->                 A special string ":GLOBAL_LOCK" can be passed to use the ACPI
->                 global lock instead of a dedicated mutex.
-> +
-> + * enable_ext_fan: bool
-> +               Enable monitoring of the optional ASUS Fan Extension Card on the
-> +               ROG MAXIMUS XI HERO (non-WiFi). The default is false. Set
-> +               ``enable_ext_fan=1`` when loading the module only if the card is
-> +               installed. The driver cannot detect its presence. Reading any
-> +               hwmon input can trigger the EC writes that prepare the card.
 > diff --git a/drivers/hwmon/asus-ec-sensors.c b/drivers/hwmon/asus-ec-sensors.c
-> index 6e06256a5..d9a42b26c 100644
+> index d9a42b26c..2f2cc6ef3 100644
 > --- a/drivers/hwmon/asus-ec-sensors.c
 > +++ b/drivers/hwmon/asus-ec-sensors.c
-> @@ -37,6 +37,7 @@
->  #include <linux/unaligned.h>
->
->  static char *mutex_path_override;
-> +static bool enable_ext_fan;
->
->  /* Writing to this EC register switches EC bank */
->  #define ASUS_EC_BANK_REGISTER  0xff
-> @@ -45,6 +46,9 @@ static char *mutex_path_override;
->   * group of registers reports (e.g. one of the fans of the fan extension card).
->   */
->  #define ASUS_EC_SELECT_REGISTER        0x43
-> +#define ASUS_EC_EXT_FAN_RPM_MIN        0xa5
-> +#define ASUS_EC_EXT_FAN_ENABLE_REGISTER        0xd4
-> +#define ASUS_EC_EXT_FAN_CHANNEL_REGISTER       0x89
+> @@ -49,6 +49,8 @@ static bool enable_ext_fan;
+>  #define ASUS_EC_EXT_FAN_RPM_MIN        0xa5
+>  #define ASUS_EC_EXT_FAN_ENABLE_REGISTER        0xd4
+>  #define ASUS_EC_EXT_FAN_CHANNEL_REGISTER       0x89
+> +#define ASUS_EC_EXT_TEMP_PREPARE_REGISTER      0x68
+> +#define ASUS_EC_EXT_TEMP_PREPARE_VALUE 0x07
 >  #define SENSOR_LABEL_LEN       16
 >
 >  /*
-> @@ -414,6 +418,12 @@ static const struct ec_sensor_info sensors_family_intel_300[] = {
+> @@ -413,6 +415,13 @@ static const struct ec_sensor_info sensors_family_intel_300[] = {
+>         [ec_sensor_temp_t_sensor] =
+>                 EC_SENSOR("T_Sensor", hwmon_temp, 1, 0x00, 0x3d),
+>         [ec_sensor_temp_vrm] = EC_SENSOR("VRM", hwmon_temp, 1, 0x00, 0x3e),
+> +       /* BIOS 2004 properties 0x06030032, 0x06030034, 0x06030036 */
+> +       [ec_sensor_temp_sensor_extra_1] =
+> +               EC_SENSOR("EXT_Sensor1", hwmon_temp, 1, 0x00, 0x60),
+> +       [ec_sensor_temp_sensor_extra_2] =
+> +               EC_SENSOR("EXT_Sensor2", hwmon_temp, 1, 0x00, 0x61),
+> +       [ec_sensor_temp_sensor_extra_3] =
+> +               EC_SENSOR("EXT_Sensor3", hwmon_temp, 1, 0x00, 0x62),
+>         [ec_sensor_fan_cpu_opt] =
+>                 EC_SENSOR("CPU_Opt", hwmon_fan, 2, 0x00, 0xb0),
 >         [ec_sensor_fan_vrm_hs] = EC_SENSOR("VRM HS", hwmon_fan, 2, 0x00, 0xb2),
->         [ec_sensor_fan_water_flow] =
->                 EC_SENSOR("Water_Flow", hwmon_fan, 2, 0x00, 0xbc),
-> +       [ec_sensor_fan_ext_1] =
-> +               EC_SENSOR_SELECT("EXT_FAN1", hwmon_fan, 2, 0x00, 0x57, 0x0a),
-> +       [ec_sensor_fan_ext_2] =
-> +               EC_SENSOR_SELECT("EXT_FAN2", hwmon_fan, 2, 0x00, 0x57, 0x0b),
-> +       [ec_sensor_fan_ext_3] =
-> +               EC_SENSOR_SELECT("EXT_FAN3", hwmon_fan, 2, 0x00, 0x57, 0x0c),
->         [ec_sensor_temp_water_in] =
->                 EC_SENSOR("Water_In", hwmon_temp, 1, 0x01, 0x00),
->         [ec_sensor_temp_water_out] =
-> @@ -484,6 +494,7 @@ static const struct ec_sensor_info sensors_family_intel_700[] = {
->
->  struct ec_board_info {
->         unsigned long sensors;
-> +       bool ext_fan_capable;
->         /*
->          * Defines which mutex to use for guarding access to the state and the
->          * hardware. Can be either a full path to an AML mutex or the
-> @@ -593,6 +604,16 @@ static const struct ec_board_info board_info_maximus_xi_hero = {
->         .family = family_intel_300_series,
->  };
->
-> +static const struct ec_board_info board_info_maximus_xi_hero_ext = {
-> +       .sensors = SENSOR_SET_TEMP_CHIPSET_CPU_MB |
-> +               SENSOR_TEMP_T_SENSOR |
-> +               SENSOR_TEMP_VRM | SENSOR_SET_TEMP_WATER |
-> +               SENSOR_FAN_CPU_OPT | SENSOR_FAN_WATER_FLOW,
-> +       .ext_fan_capable = true,
-> +       .mutex_path = ASUS_HW_ACCESS_MUTEX_ASMX,
-> +       .family = family_intel_300_series,
-> +};
-> +
->  static const struct ec_board_info board_info_maximus_z690_formula = {
->         .sensors = SENSOR_TEMP_T_SENSOR | SENSOR_TEMP_VRM |
->                 SENSOR_SET_TEMP_WATER | SENSOR_FAN_WATER_FLOW,
-> @@ -1004,7 +1025,7 @@ static const struct dmi_system_id dmi_table[] = {
->         DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG CROSSHAIR X870E HERO",
->                                         &board_info_crosshair_x870e_hero),
->         DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG MAXIMUS XI HERO",
-> -                                       &board_info_maximus_xi_hero),
-> +                                       &board_info_maximus_xi_hero_ext),
->         DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG MAXIMUS XI HERO (WI-FI)",
->                                         &board_info_maximus_xi_hero),
-Now these last two records read illogical. Maybe rename the one for
-WiFI to board_info_maximus_xi_hero_wifi?
-
->         DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG MAXIMUS X HERO",
-> @@ -1135,6 +1156,9 @@ static bool unlock_global_acpi_lock(struct lock_data *data)
->  struct ec_sensors_data {
->         const struct ec_board_info *board_info;
->         const struct ec_sensor_info *sensors_info;
-> +       unsigned long sensor_mask;
-I don't like how the sensors in the board into and the final mask are
-separated.
-> +       bool ext_fan_enabled;
-> +       bool ext_fan_initialized;
->         struct ec_sensor *sensors;
->         /*
->          * EC registers to read from: (select << 16) + (bank << 8) + index,
-> @@ -1224,8 +1248,8 @@ static void setup_sensor_data(struct ec_sensors_data *ec)
->         ec->nr_banks = 0;
->         ec->nr_registers = 0;
->
-> -       for_each_set_bit(i, &ec->board_info->sensors,
-> -                        BITS_PER_TYPE(ec->board_info->sensors)) {
-> +       for_each_set_bit(i, &ec->sensor_mask,
-> +                        BITS_PER_TYPE(ec->sensor_mask)) {
->                 s->info_index = i;
->                 s->cached_value = 0;
->                 ec->nr_registers +=
-> @@ -1306,6 +1330,32 @@ static int asus_ec_bank_switch(u8 bank, u8 *old)
->         return ec_write(ASUS_EC_BANK_REGISTER, bank);
->  }
->
-> +static int asus_ec_prepare_ext_fans(struct ec_sensors_data *ec)
-> +{
-> +       u8 enabled, channels;
-> +       int status;
-> +
-> +       status = ec_read(ASUS_EC_EXT_FAN_ENABLE_REGISTER, &enabled);
-> +       if (status)
-> +               return status;
-> +       if (ec->ext_fan_initialized && (enabled & BIT(7)))
-> +               return 0;
-> +
-> +       /* Retry both setup writes if reinitialization fails partway. */
-> +       ec->ext_fan_initialized = false;
-> +       status = ec_write(ASUS_EC_EXT_FAN_ENABLE_REGISTER, enabled | BIT(7));
-If we need only bit 7, why combining it with garbage in `enabled`?
-> +       if (status)
-> +               return status;
-> +       status = ec_read(ASUS_EC_EXT_FAN_CHANNEL_REGISTER, &channels);
-> +       if (status)
-> +               return status;
-> +       status = ec_write(ASUS_EC_EXT_FAN_CHANNEL_REGISTER,
-> +                         channels | GENMASK(2, 0));
-> +       if (!status)
-> +               ec->ext_fan_initialized = true;
-> +       return status;
-> +}
-> +
->  static int asus_ec_block_read(const struct device *dev,
->                               struct ec_sensors_data *ec)
->  {
-> @@ -1325,6 +1375,11 @@ static int asus_ec_block_read(const struct device *dev,
->                 dev_warn(dev,
->                         "Concurrent access to the ACPI EC detected.\nRace condition possible.");
->         }
-> +       if (ec->ext_fan_enabled) {
-> +               status = asus_ec_prepare_ext_fans(ec);
-> +               if (status)
-> +                       goto restore_bank;
-> +       }
->
->         /* read registers minimizing bank switches. */
->         for (ibank = 0; ibank < ec->nr_banks; ibank++) {
-> @@ -1373,6 +1428,7 @@ restore_select:
->                         break;
->         }
->
-> +restore_bank:
->         restore_status = asus_ec_bank_switch(prev_bank, NULL);
->         if (!status)
->                 status = restore_status;
-> @@ -1503,8 +1559,11 @@ static int asus_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
->                 return ret;
->
->         sensor_info = get_sensor_info(state, sidx);
-> +       ec_sensor = get_ec_sensor_type(state, sidx);
-> +       if (state->ext_fan_enabled && ec_sensor >= ec_sensor_fan_ext_1 &&
-> +           ec_sensor <= ec_sensor_fan_ext_3 && value < ASUS_EC_EXT_FAN_RPM_MIN)
-> +               value = 0;
-What is this for?
-
+> @@ -1411,6 +1420,15 @@ static int asus_ec_block_read(const struct device *dev,
+>                                 if (status)
+>                                         goto restore_select;
+>                         }
+> +                       /* BIOS 2004 performs this write before each EXT probe read. */
+> +                       if (ec->ext_fan_enabled && !bank &&
+> +                           register_index(ec->registers[ireg]) >= 0x60 &&
+> +                           register_index(ec->registers[ireg]) <= 0x62) {
+> +                               status = ec_write(ASUS_EC_EXT_TEMP_PREPARE_REGISTER,
+> +                                                 ASUS_EC_EXT_TEMP_PREPARE_VALUE);
+> +                               if (status)
+> +                                       goto restore_select;
+> +                       }
+>                         status = ec_read(register_index(ec->registers[ireg]),
+>                                          ec->read_buffer + ireg);
+>                         if (status)
+> @@ -1564,6 +1582,10 @@ static int asus_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+>             ec_sensor <= ec_sensor_fan_ext_3 && value < ASUS_EC_EXT_FAN_RPM_MIN)
+>                 value = 0;
 >         if (sensor_info->type == hwmon_temp) {
-> -               ec_sensor = get_ec_sensor_type(state, sidx);
+> +               if (state->ext_fan_enabled &&
+> +                   ec_sensor >= ec_sensor_temp_sensor_extra_1 &&
+> +                   ec_sensor <= ec_sensor_temp_sensor_extra_3 && value < -50)
+Have you tried `temperature_blank_values`?
+> +                       return -ENODATA;
 >                 if ((environment_temp_sensors & BIT(ec_sensor)) &&
 >                     is_blank_temperature_value(value))
 >                         return -ENODATA;
-> @@ -1601,6 +1660,12 @@ static int asus_ec_probe(struct platform_device *pdev)
->         ec_data->next_update = INITIAL_JIFFIES;
->         dev_set_drvdata(dev, ec_data);
->         ec_data->board_info = pboard_info;
-> +       ec_data->sensor_mask = pboard_info->sensors;
-> +       ec_data->ext_fan_enabled = pboard_info->ext_fan_capable &&
-> +                                  enable_ext_fan;
-> +       if (ec_data->ext_fan_enabled)
-> +               ec_data->sensor_mask |= SENSOR_FAN_EXT_1 |
-> +                                       SENSOR_FAN_EXT_2 | SENSOR_FAN_EXT_3;
+> @@ -1665,7 +1687,10 @@ static int asus_ec_probe(struct platform_device *pdev)
+>                                    enable_ext_fan;
+>         if (ec_data->ext_fan_enabled)
+>                 ec_data->sensor_mask |= SENSOR_FAN_EXT_1 |
+> -                                       SENSOR_FAN_EXT_2 | SENSOR_FAN_EXT_3;
+> +                                       SENSOR_FAN_EXT_2 | SENSOR_FAN_EXT_3 |
+> +                                       SENSOR_TEMP_SENSOR_EXTRA_1 |
+> +                                       SENSOR_TEMP_SENSOR_EXTRA_2 |
+> +                                       SENSOR_TEMP_SENSOR_EXTRA_3;
 >
 >         switch (ec_data->board_info->family) {
 >         case family_amd_400_series:
-> @@ -1645,7 +1710,7 @@ static int asus_ec_probe(struct platform_device *pdev)
->                 return -EINVAL;
->         }
->
-> -       ec_data->nr_sensors = hweight_long(ec_data->board_info->sensors);
-> +       ec_data->nr_sensors = hweight_long(ec_data->sensor_mask);
->         ec_data->sensors = devm_kzalloc_objs(dev, struct ec_sensor,
->                                              ec_data->nr_sensors);
->         if (!ec_data->sensors)
-> @@ -1745,6 +1810,9 @@ module_exit(asus_ec_exit);
->  module_param_named(mutex_path, mutex_path_override, charp, 0);
->  MODULE_PARM_DESC(mutex_path,
->                  "Override ACPI mutex path used to guard access to hardware");
-> +module_param(enable_ext_fan, bool, 0);
-> +MODULE_PARM_DESC(enable_ext_fan,
-> +                "Enable Fan Extension Card sensors on ROG MAXIMUS XI HERO");
->
->  MODULE_AUTHOR("Eugene Shalygin <eugene.shalygin@gmail.com>");
->  MODULE_DESCRIPTION(
 > --
 > 2.54.0 (Apple Git-157)
 >
