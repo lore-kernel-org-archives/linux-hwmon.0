@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147148;
-	b=Bp4YwHP0ESgI2wS16T3gFLQtLnKZq9FUxaViCtge2K0Cc4IpCM4+Z7U9x75lSR8HNkAa
-	 TVb+1WWIMRYcXrUuBegLz4Y1c5SMH1q3/syx5RvQvD89Xyl2yW+uLjqw1/v0c90F39eX+
-	 BVmi5jm7axV7WVdqcTX+HxQ8g2rZkP9Ur33PMO9skvjUjGpPEfAGPJdzzpaCCA6TnOOUN
-	 nJwtc54OOIpGfHvUluyn2qV65AsDa5xT6OgWRGW9ZUI7Y1GQO0063TOPUIvzb8RKUYapZ
-	 WLsJJD2+cSCUECPqi/YgKkUFRCNb9CO/LDW8b4c8pdEF7GMgoyXayKL77Cor0B40Ltg==
+	t=1796147150;
+	b=j6ELACh1xFH8yiCD4Iw4E4QPap/j5mpxw7G7KnpR0XhWZNG5f9Miu719RHYx662h2wOz
+	 HuuvMUG93ZExJHkzM/6MjURHhIA/l6oBix4auSEnCgFll3Zm3Lp/V2FcP9F2tzqf3Popc
+	 AQNTJyBwNwdm0RsxjpAXzGdrbIDIWYcTiWCO4OigNxs3BI+1p+vjLUp15i04uwxdOH3yh
+	 hFQHZRBa1bzOiMNDsodmH9tznesr6iVQfqP22UupJokJsHrjk5Ewj3QOmtlmvdnx31AfP
+	 9uagnDlXZvTnsgu19hrGn4lf0ntmVCs2vrlMXtp+0j5O1/keXRAjQ+M8roxQtAshdaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147150;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
 	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=5zbR9xNCzowA+AlDCBXYHq58B8XgaKiq+n7OG4Xo9eg=;
-	b=DPGYPc6g+8FMN0xvVLfw1Z1FjH1pNCu2GNlqmBJhdEuxhHV4IA+rNmbuS6QNFq3lXcpd
-	 LfYNHXI9qlinKBpo3DU/x93ORwhBvGssN+dc0hmftrMzN/PfX5wYbC9qpduXBfREXqndJ
-	 Mc6JeZjAmQlwlDzc0k0uBt557bFF2hinBXZUuWPRUEROkjUi5onOPILiWVb+msYHf7UAm
-	 TKNo6qDIKaRUphFpk9IQVNLmbzdhPzAr+OW+woniZ+Xht8KYL5l9gC/nzF3H7WgPSwplG
-	 spA8WIq0i0RuzlWudlkm0EOGL6/DjQBqMJYQHmFRsN0FPIYQBkX0aDajW6KXRfO15/g==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=qiELqjFHcTGq70VliYX4hcAT11RijcEC4e9vjrpbyqs=;
+	b=sf/NeVvXtQjXwpiVAoryP9WUrHjnDdg/boAXuCK3GSDLoC2jgnAGG/dzBo1oxInaYO0S
+	 38EFVqEXJWf1dskOdrJBN7/fVf4yjj4FqhX9HY1/+CpXAe6g2MwPk0cvbS8okdp3XOtum
+	 zG8MYgqVhuiQJmFsZ9e7S7tWa20e2cih3MZMyL/Zp+nvlU7xyRUTs7qjOuti9wnEmiTBO
+	 rFWmBWW7kGKKszLW1zWJpxvYnhMBqUDr5EE1/Ib6cpRVMKwcsq8jIGjzkSz3Ww+jLVJfs
+	 Z9DmYtaUhXvARbGvdJdM35lW9mOJhG/ULc5J8JVJfDhWiczF+lcbyjwnn3ZhGcOSvdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZAdFQeWH;
-	arc=none smtp.remote-ip=209.85.215.226
-Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AYqJ4D70;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18150606A69D
-	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 17:45:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18150606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF7D606A331
+	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 17:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF7D606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZAdFQeWH
-Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-cd69954c755so8710801a12.3
-        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 09:45:47 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=AYqJ4D70
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-cde4b4e936fso5572647a12.1
+        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 09:45:50 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147147; x=1796751947;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5zbR9xNCzowA+AlDCBXYHq58B8XgaKiq+n7OG4Xo9eg=;
-        b=IXRcAa+qEwCsG8CA2C0YvsNtEEhmq8MQBItiSTvH2t7mvEXcxl7kBjQT+ttgUBknOv
-         wBXHddbO9b7JSCDQaQHdJa3Yyh1Hr3iMy5lt9zaRHsGaS84BDidD/cJbrk+2SEs6qxwb
-         UoXCac7MhrL9LEawsWYjRBswljhsGmDAqbb9F3DaaM7CxeVcLnz17SvU4SUVUuKfrFqu
-         YUsfPcVGXiYB+5uCTf4G6xMsjZAaACqxJuYjodleXFCTg65mnEwotcSuc1JcPD296vbp
-         Afrkvc0G3k1OYbr+W0vh0ZK5Wnvk2Ycr1jqrLyplFlfCOX+hMNy0Y2ueoTdM2+n2ZPNy
-         VOnw==
-X-Gm-Message-State: APuU4Z/rCwnqA6wZb2NPstYqClwK8pD/hvdkvk61MYJ4VTZrRNtavO7t
-	RYAGwlqxQT41LT+C/m3rcbB2HqQ34+dkuoOVTsNolGmAEDRweyo/kdbYKcqU1FiP193di7PQfEX
-	Hg4LMr/B66RXQxy2z5+gqwyvrnVMRFYq1X/cRtZNalf2CYbxvo7Dvp59vV4T6hFj6DAzBs5ajFW
-	VI1Np2dcSIhHyL2L0qJmbcXXAO9V1DW9qMcDwDD/rujZtmanI5Dh4/RuC3szRzNL8qZciFPHec/
-	af5B7wvvEMykTvseHjP/vg=
-X-Gm-Gg: AZFdTZcoBsh3bsk7iYQfCSnaijE357cvs2Pxihpl/NtSkEx0PdsilO9+o3DsBUNN1JV
-	ncV690vadqCekZN4e75hbaM2EKkAtuKd/Ftvl/mxT0OrXPEvllD4CCkrM+pSfT4IcNgb8FaRAwd
-	5uDxQ/42tmxmaL9ifVbIPUIFNZDeTw4nLqT2Po+RMCuWqidsdosjLSIpaae3FlTKoAXiTQ067Pu
-	Izuu94gbKQxnlJMjkVoP2BiWLOKkV0Y9fIULHG/Hv5nqaw7w/wMgXsjEnxrIWQs9YYo4hwvbRr/
-	uLGvzkY97bF/AzRTtX7ONcJKByamiHr5A00fCmHcfloVBr4m5o/ENO71nH1uVzAWZ3MDcI0z+5B
-	kGa2Y0xtFPT5kgOi0nuODFmlgd09SEevEWp1cXo5JhVf/5shXT2qHbJ3ToJn2Lx8v7/UJCSGZGj
-	FhVVEwdEnJm1ph1GOWnICMYqUG+ybTRBM/2+TQ3U6W
-X-Received: by 2002:a17:90b:5109:b0:3b1:82fb:7e03 with SMTP id 98e67ed59e1d1-3b41c9b25a2mr40819395a91.11.1796147147149;
-        Tue, 01 Dec 2026 09:45:47 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b420093e30sm12202907a91.5.2026.12.01.09.45.46
+        d=1e100.net; s=20260707; t=1796147149; x=1796751949;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qiELqjFHcTGq70VliYX4hcAT11RijcEC4e9vjrpbyqs=;
+        b=cmkjalsnHDESpetZ8gMEgCrgQIRkP2SrzQDnuehpsR3ZtzYgPYBidBU+zJZCfwjJBs
+         vzBLVDj5qPtARK5Un1o0ayUWGl2JlQtA4yh4yLZ/NdrA067Sqo3GSxbtqo4ePyIuolhO
+         7nU++jBxtuEC7m/3RTSjzk2KHXGhjnvnBYMbNaJAkVA2ix+eSmjBg3zHpIXXBlKB9NOv
+         AoXr7GHGj8iq2GBWZ2Yhskq3YKLcx5hhtacixzuAxfE6ickP0qQlExJPamuGs1ZmIbTU
+         707fABWZF7W/cSk340CEJ7Y1dxv4B2pJvAhE9XkzmjKTAdomfIltSxiJ8+4l5hVlizVz
+         Pj2w==
+X-Gm-Message-State: APuU4Z/3b5LrjbF0UJmEHB1DikFvmRED9RDhs3p/g1m6jhalBsx7Zo8K
+	OAPsXJDzyFrZgQwYczh9OhmtNDetm9YaRu/qTqp4tJzvlR81vjVckgl73ljTUrhsIj6OF1zxCIt
+	9zPR5LsHNcT6DNLvJx4GTVj1njZNTbyXrohm82QO5CHip6cmN/zqdxsuwTo5W9/+mt4Z83Rzq6t
+	g3CEmHrhmac1jWZYXwbD+pr2/+VIdkenXrHQfLLNkZGrN5JO04BHgtjzf6JF0e7uxFM+8zvtzZQ
+	KFaUvLn0DMJybjx1FQr/xg=
+X-Gm-Gg: AZFdTZf3rgtIGJdAvMPxaVYRFaV+QEjrGz9p8TWpy381Z9lcW3P0eVByB1nAK9qu4ys
+	sjFaAcmu8vEw2NjdSZbZn2ZQobWsodhwBF7IbULgOkm5eLTvDCJFOiQBB7+XIk0r2uzRab4Exlw
+	jvs2SsTIKnEnNih9BPCZ9hQQKr9e5EtoRo4nIs4rttTsOzxf/vbWs81n2WBGOCEwTC6/29dJB2B
+	ICinXVWwQUlDGS/85KqBRGmpUo+ujGMBSWO8mWncKwmxmgJ3QOI/o8xlR4WwBRjNg9ChZpAyMCg
+	Te63tU3uJdkfqjje38CGaaflr1vL1cnw+RwMVXDAu6YvftHH7+MzCRE/6bRlzxK44FH8xZyMKr3
+	AXU29y5Kc2FTGSCOTjMpcSX2JX9wlHe8qJIGhDt18ibjYjQokQ8QqnyWwSGaYDSmW/8/iRGLi4n
+	KimIx/2cgCI+pG5IjKWTOweNcT5mnYAaY1WoXuHSL5VCY=
+X-Received: by 2002:a17:90b:2cce:b0:3ac:928a:68ce with SMTP id 98e67ed59e1d1-3b41c95e0ecmr24656173a91.33.1796147149321;
+        Tue, 01 Dec 2026 09:45:49 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b40625d683sm25114166a91.3.2026.12.01.09.45.48
         for <linux-hwmon@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 01 Dec 2026 09:45:47 -0800 (PST)
+        Tue, 01 Dec 2026 09:45:49 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-679f81d5d7bso20387198d50.2
-        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 09:45:45 -0800 (PST)
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921161ab1a2so168165556d6.0
+        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 09:45:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796147145; x=1796751945; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5zbR9xNCzowA+AlDCBXYHq58B8XgaKiq+n7OG4Xo9eg=;
-        b=ZAdFQeWHvr8BwaoMD4Ew1hkXMNRG6ZOv1Obz+S1YxeJY4cRxvO0AFV3PfZqJLWdh/7
-         NXFH+t2qBRaJ2Pu8++T2pFG6sXmBk32/5a3GGLha/93XkDDya4jmAQkAVeqNsZ1iJGjd
-         wMm4veBtJh2uwrDKH7rNrVvOrpksqTqnBNLEM=
-X-Received: by 2002:a05:690e:4396:b0:67d:b585:87f4 with SMTP id 956f58d0204a3-67df444c4a5mr8132965d50.93.1796147145407;
-        Tue, 01 Dec 2026 09:45:45 -0800 (PST)
-X-Received: by 2002:a05:690e:4396:b0:67d:b585:87f4 with SMTP id 956f58d0204a3-67df444c4a5mr8132931d50.93.1796147144401;
-        Tue, 01 Dec 2026 09:45:44 -0800 (PST)
+        d=broadcom.com; s=google; t=1796147148; x=1796751948; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qiELqjFHcTGq70VliYX4hcAT11RijcEC4e9vjrpbyqs=;
+        b=AYqJ4D704EwpP0CuQrE+i/h1t/kUzXx2DzAjoTIAyyS/F/bB2XQXc9NIB1jrmEKPtR
+         EBgTaSl7yGqIAeURX3X18f1NEWOKBYSSM0xdWobN1eWUpL0EuByc7pG2+Hjc+S7y98fi
+         CQoBGc9pui02SWhIH5zI5iqVvM+1HbHoAFULw=
+X-Received: by 2002:a05:6214:458e:b0:91f:1fb1:850b with SMTP id 6a1803df08f44-9212e10f95dmr733337456d6.29.1796147147775;
+        Tue, 01 Dec 2026 09:45:47 -0800 (PST)
+X-Received: by 2002:a05:6214:458e:b0:91f:1fb1:850b with SMTP id 6a1803df08f44-9212e10f95dmr733336636d6.29.1796147146944;
+        Tue, 01 Dec 2026 09:45:46 -0800 (PST)
 Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a16754sm327221356d6.39.2026.12.01.09.45.42
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a16754sm327221356d6.39.2026.12.01.09.45.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:45:43 -0800 (PST)
+        Tue, 01 Dec 2026 09:45:45 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: linux-hwmon@vger.kernel.org
 Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -97,10 +99,12 @@ Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
 	Conor Dooley <conor+dt@kernel.org>,
 	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
 	bcm-kernel-feedback-list@broadcom.com
-Subject: [PATCH v2 0/3] hwmon: ina2xx: add support for TI INA236
-Date: Tue,  1 Dec 2026 09:45:29 -0800
-Message-Id: <20261201174532.3114634-1-florian.fainelli@broadcom.com>
+Subject: [PATCH v2 1/3] hwmon: ina2xx: document INA232 support
+Date: Tue,  1 Dec 2026 09:45:30 -0800
+Message-Id: <20261201174532.3114634-2-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261201174532.3114634-1-florian.fainelli@broadcom.com>
+References: <20261201174532.3114634-1-florian.fainelli@broadcom.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -113,37 +117,75 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-This series adds support for the TI INA236 current, voltage and power
-monitor to the ina2xx hwmon driver. The INA236 is electrically
-identical to the INA232 as far as this driver is concerned, so it reuses
-the existing ina232 configuration.
+Commit d1db9b08fbf3 ("hwmon: (ina2xx) Add support for INA232") did not
+update the SENSORS_INA2XX Kconfig help text or
+Documentation/hwmon/ina2xx.rst. List the INA232 in both, including the
+supported chips entry, the description and the alert/limit sysfs
+entries.
 
-Patch 1 fills a documentation gap for the already supported INA232,
-patch 2 adds the ti,ina236 compatible to the binding and patch 3 adds
-the driver support along with its documentation.
-
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
 Changes in v2:
-- Add patch 1 documenting the INA232 in the Kconfig help text and in
-  Documentation/hwmon/ina2xx.rst
-- Reuse the ina232 configuration for the INA236 instead of adding a
-  separate enum value and a duplicated ina2xx_config[] entry
-- List the INA236 in the Kconfig help text and in
-  Documentation/hwmon/ina2xx.rst
-- No changes to the dt-bindings patch
+- New patch.
 
-Florian Fainelli (1):
-  hwmon: ina2xx: document INA232 support
+ Documentation/hwmon/ina2xx.rst | 15 +++++++++++++--
+ drivers/hwmon/Kconfig          |  3 ++-
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
-Yuval Raviv (2):
-  dt-bindings: hwmon: ina2xx: add ti,ina236 compatible
-  hwmon: ina2xx: add support for TI INA236 power monitor
-
- .../devicetree/bindings/hwmon/ti,ina2xx.yaml  |  3 ++
- Documentation/hwmon/ina2xx.rst                | 28 +++++++++++++++++--
- drivers/hwmon/Kconfig                         |  3 +-
- drivers/hwmon/ina2xx.c                        |  5 ++++
- 4 files changed, 35 insertions(+), 4 deletions(-)
-
+diff --git a/Documentation/hwmon/ina2xx.rst b/Documentation/hwmon/ina2xx.rst
+index d64e7af46a12..78b8bbf936a2 100644
+--- a/Documentation/hwmon/ina2xx.rst
++++ b/Documentation/hwmon/ina2xx.rst
+@@ -74,6 +74,16 @@ Supported chips:
+ 	       https://us1.silergy.com/
+ 
+ 
++  * Texas Instruments INA232
++
++    Prefix: 'ina232'
++
++    Addresses: I2C 0x40 - 0x43 and 0x48 - 0x4b
++
++    Datasheet: Publicly available at the Texas Instruments website
++
++	       https://www.ti.com/
++
+   * Texas Instruments INA234
+ 
+     Prefix: 'ina234'
+@@ -99,8 +109,8 @@ interface. The INA220 monitors both shunt drop and supply voltage.
+ The INA226 is a current shunt and power monitor with an I2C interface.
+ The INA226 monitors both a shunt voltage drop and bus supply voltage.
+ 
+-INA230, INA231, and INA234 are high or low side current shunt and power monitors
+-with an I2C interface. The chips monitor both a shunt voltage drop and
++INA230, INA231, INA232, and INA234 are high or low side current shunt and power
++monitors with an I2C interface. The chips monitor both a shunt voltage drop and
+ bus supply voltage.
+ 
+ INA260 is a high or low side current and power monitor with integrated shunt
+@@ -142,6 +152,7 @@ Additional entries are available for the following chips:
+   * ina226
+   * ina230
+   * ina231
++  * ina232
+   * ina234
+   * ina260
+   * sy24655
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 9360a43371da..83916de08ea3 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2456,7 +2456,8 @@ config SENSORS_INA2XX
+ 	select REGMAP_I2C
+ 	help
+ 	  If you say yes here you get support for INA219, INA220, INA226,
+-	  INA230, INA231, INA234, INA260, and SY24655 power monitor chips.
++	  INA230, INA231, INA232, INA234, INA260, and SY24655 power monitor
++	  chips.
+ 
+ 	  The INA2xx driver is configured for the default configuration of
+ 	  the part as described in the datasheet.
 -- 
 2.34.1
 
