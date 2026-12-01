@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796165517;
-	b=lEoY0VL0qxHtO/U8H8EixF8RvGpxdt4tONNAvdvn3fMHMo9V0HUiS29MRoswpdWgnG71
-	 RR/v2wFISvjo11fBuBZzcJ2WQhmciXNI2pww170DFQF3X/K/+E3UeZsF322Sh4bQs2rg6
-	 6IqwcF2x48J2U/e44YORcEvTWIoD7BrXB5D+XIlj9Tsubhq5aI+9eUv2fqSuRTvKER645
-	 pvx6vMn0nWVjsUbTpzlnANVt/Ns7kX2+up82YiXTG+X7Exsj3apmw/z1W8ZFNgNJs1Drj
-	 Vps5z5kUjfAHRSqbqAaqOPA71OKbZg5cc2dJwKAQ7vZANh/0rr0DfIsEgWNlkqBwSmQ==
+	t=1796166436;
+	b=zvxszAJQh4YRZfUxMZ2WVYbFn5mfuevQe3LkzFD2dZ3mFlH7XglOGSuza/wm8lwfqIrX
+	 NDcxV46DDBQRSFBfbN1u4xaHz8tNuMOmXuyb3WpfhpPQn06Bo1MAUUTZ64xaGa6Suf6yk
+	 iDEsW3rxJI2xIYbQfPKE7BTEGFIkmon5242kGMddNiVCaqGufytpT9TMGtlo4AMmbNXIN
+	 sL8PDqdSJAOTrYlDpQ+jjxOpXS0Vv159CZsxPU7RmGn4VjDWYfiPtFRwdm4bTaKaXi3I/
+	 xbguu6c8OD2ZjdfsVGrYowfM6zYFqJwcraPn4XMAb9XeM2FBFU2Z9q7YK53bT1k/ygw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166436;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=XoVz1okNdXTHqcOTZPv6sYhwx4kPmoWLJ5Z7zw/k+1Y=;
-	b=M9+XJWkFI/42ZpjayNldWCtL2TlpFnnB/aPZlqFzMKj/2z4vbzEaxvAm/ln+MHHUX60p
-	 w5pVUjAvmzyWQmU/vs+gmvIJtx3WAeiT3G0jYOo1IO5s1rWcR89mw7y6FrS8Q4FBBpCPa
-	 fSDl3wDOirEtp3jAkNV2MxSKk+3GAtMGUu1eANrnkVyjk1BQSanHqdqUq6UNZQnsFfLb+
-	 QvBr9LcB9t2vjWVTP3U+8+KlbYANuf8rJjuvpCMY1oGblciubBM5M8wGynp59PRUtYWFg
-	 vKcLzkq2s1hxk2sSSd+PjkBAA9z/0PDvF+ZLzXOhl1HO6U/oKIacMXD0QwClK9j7Gfg==
+	bh=MnvlNOHbD2AO7kwfe4Rqm39gxxX17Zt1n30VzOrcVK4=;
+	b=yfJJQmW2ySkdsdvgKdVqRKxNsjdvTIgFluEU2RadWJ/cmzQ0RSksuRQ38Fw91ScVu4r3
+	 EtMFZR0MoQgwVSOcroZsfX53PPhjtsNXedMb8NKpYwVmniGc87bpNVTfCKnIh9TaITNul
+	 /CJiLbaKmTayuUdaUAcMgsJuorjX1gsiKBbbDOoPtpkLlii3D0RlPcRnynGp/3pZ36q9B
+	 ZMSuDtkZyngpcJiFXl2KTCDT8yMOeK3KgOqHgTm0kQlzHjmI33Nla5+sNDoZAtozj/pgi
+	 sR+s7uh9PFPcjlXwsP9KjsHUuDiasCaQO3ACZk3/3K99rNHueuMPs5cPzrnlI6k7LfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=3tUtgYFc;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YCXylk75;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7D3606A322
-	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 22:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B7D3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67963606A31A
+	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 23:07:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67963606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=3tUtgYFc
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YCXylk75
 Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
 	by cmsmtp with ESMTPS
-	id YNUsxVrq9V16IYWhYx0iXu; Tue, 01 Dec 2026 22:51:56 +0000
+	id YLaexYbLdVK9UYWwNx80nP; Tue, 01 Dec 2026 23:07:16 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id YWhXxu7R5xqjjYWhXxegLp; Tue, 01 Dec 2026 22:51:55 +0000
-X-Authority-Analysis: v=2.4 cv=bZxrUPPB c=1 sm=1 tr=0 ts=6b0f4f8c
+	id YWwNxubJGxqjjYWwNxf7af; Tue, 01 Dec 2026 23:07:15 +0000
+X-Authority-Analysis: v=2.4 cv=bZxrUPPB c=1 sm=1 tr=0 ts=6b0f5323
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=IpJZQVW2AAAA:8 a=v1NJW6NzwOF3YTDLdh8A:9 a=QEXdDO2ut3YA:10
- a=IawgGOuG5U0WyFbmm1f5:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=OUXY8nFuAAAA:8 a=B9TvHbllr_r4vSuxd4MA:9 a=QEXdDO2ut3YA:10
+ a=cAcMbU7R10T-QSRYIcO_:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=XoVz1okNdXTHqcOTZPv6sYhwx4kPmoWLJ5Z7zw/k+1Y=; b=3tUtgYFckP0P
-	0Wl5jc+1u57LWyBdUI+TowwRHbzD3tMMuFhDJlfpEVSRJBLrFsV8boC50DxnawLlXEIW7W+Oy7k81
-	TIG+MBqwKejsDap6QYSWoW3PZZ/yvUuCuw8Wy4fK1S+0U2U/Myp4DHjM39wiSe0WeetfeozrIlHNc
-	OM9NrPTDnt6lan17t0SzM+np/+26coruoxWfDb5RxEuGYbFrKhPFPWZvpOB9ol6tZvjVbc2NzTZ1A
-	hHO7iUnEV02P65eBcssxDLCZxRUbNZs1zROfS4Zv+nR4f1BGK8n1I7tzNq+uluRxlvSt06WHKW+bh
-	34r9ltR9rD66wKJisD1kPQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53690)
+	List-Archive; bh=MnvlNOHbD2AO7kwfe4Rqm39gxxX17Zt1n30VzOrcVK4=; b=YCXylk757EcF
+	oUp1+ToSXD6w+oNTVIK4kdrJYe/k/9rqpS97kB+z9b6ecEjefOTBbjw1JuKhw8fL5ZcMdXaOBvcyy
+	PYszsTo1oClkH52KIT0z/W131MRZFGdTILUjXCT4vScijD0CopX8Xl51BxxoWuPVqiCN9IAm3OsrN
+	pBI2OciAKGkw3fJKbPQhXU/9rGzDgP8M41bNG443YIOV9JHH0Fv31mEYus5jQUrb6MlleUjQqAX8p
+	2/Y6/OleSkGh7LP80Q0Py+WwRLDVMmK7JHN8jTSzrK5gs+pLjl61oDCE5Xbwuz5sTBJEYpM/2E27s
+	ashvKnRzCXlldaKIung9yw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56306)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xYWhX-00000002lPw-093h;
-	Wed, 02 Dec 2026 04:21:55 +0530
-Message-ID: <565e0a1f-0884-46dc-b811-344009dfdeb7@roeck-us.net>
-Date: Tue, 1 Dec 2026 14:51:53 -0800
+	id 1xYWwM-00000002rSN-3vfF;
+	Wed, 02 Dec 2026 04:37:14 +0530
+Message-ID: <bd7be2cd-3fdd-42fe-a682-4fb2490de285@roeck-us.net>
+Date: Tue, 1 Dec 2026 15:07:13 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -77,16 +77,13 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: (da9052) Tie the tsiref regulator to the hwmon
- device
-To: David Lechner <dlechner@baylibre.com>, arina.kharlamova@mbzuai.ac.ae,
- Support Opensource <support.opensource@diasemi.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jonathan Cameron <jic23@kernel.org>
-Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201-s2p-lpr-hwmon-v1-1-c9dacf93eae1@mbzuai.ac.ae>
- <e76ef77c-a6bc-43b1-9be5-b6b30b77ae80@baylibre.com>
+Subject: Re: [PATCH 1/3] hwmon: (max20751): Add support for MAX20754
+To: sashiko-reviews@lists.linux.dev, Debjit Ghosh <dghosh@juniper.net>,
+ linux-hwmon@vger.kernel.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261201183859.2704824-1-dghosh@juniper.net>
+ <20261201183859.2704824-2-dghosh@juniper.net>
+ <sashiko-outbox-243998@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -132,7 +129,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <e76ef77c-a6bc-43b1-9be5-b6b30b77ae80@baylibre.com>
+In-Reply-To: <sashiko-outbox-243998@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -143,130 +140,125 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xYWhX-00000002lPw-093h
+X-Exim-ID: 1xYWwM-00000002rSN-3vfF
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53690
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:56306
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
+X-Email-Count: 4
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFrEZVcppQKIr2U6PU/tk1eAF0nCI68sL7ICUXQ1nix3Q9s6qnMhNWEiY6/GBF7pIkov2NqtcKVrjl0UfO3n6lIxZiVW3pIOOYRQYtlv6/MRX48W2rp5
- skGh45YKc4f7vcS0ePVIX1lCKmQ51SwkZW/gYC2T0gh5Yanvz//ll3XuhZG8ZgCvfxu34qC49YGGAdk6Q/y4nnANHyNK7sBs/ohVkiZQnNszVkAoA+iHdDrd
+X-CMAE-Envelope: MS4xfBXK/tcxaIzH/gpy12y6hFrXRusdgfhIuxGyDLHH8jFQwVnG0S3FfJoEoCaBDivgwfGJkwyR51166hiA2tRfikLZw2jmEQugX9rM7XQzQ2LQMuBotp6H
+ Jz8apPhqN3G0kSxuDTJ9N1+OwQSu0qDJELI70UZRey0l/hb1PGiNVp1fQwBXFi39IfqkHMDq1KtnosdqtlAxSdvKvd/JapSIf3f72ZQ1JONdYWHB5digQ3wR
 
-On 12/1/26 11:51, David Lechner wrote:
-> On 12/1/26 1:26 PM, Arina Kharlamova via B4 Relay wrote:
->> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->>
->> da9052_hwmon_probe() calls devm_regulator_get_enable_read_voltage() on
->> the parent MFD device, because the tsiref supply is described in the
->> PMIC node. The reference and the enable then belong to the parent and
->> are not dropped when the probe fails later or when the hwmon driver is
->> unbound. Every new bind enables the regulator once more.
->>
->> Look the regulator up on the parent, but enable it with the plain
->> calls and disable and put it from a devm action of the hwmon device.
->>
->> Fixes: d72fd5228c9f ("hwmon: (da9052) Use devm_regulator_get_enable_read_voltage()")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->> ---
->> The tsiref regulator stays enabled after unbind or a failed probe,
->> and every bind enables it once more.
->>
->> I found this with spec2patch. I model-checked the probe and remove paths
->> of the driver with CBMC against formal specifications of the kernel APIs
->> it calls. The specifications are checked against the kernel source, and
->> some of them are proved in Rocq against a transcription of the kernel
->> code. I also checked lock usage separately. With the help of an AI
->> coding assistant (Claude); I reviewed the analysis and the fix.
->> Compile-tested only, not tested on hardware.
->> ---
->>   drivers/hwmon/da9052-hwmon.c | 37 +++++++++++++++++++++++++++++++++++--
->>   1 file changed, 35 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/hwmon/da9052-hwmon.c b/drivers/hwmon/da9052-hwmon.c
->> index a795b71c54f6..428da8022695 100644
->> --- a/drivers/hwmon/da9052-hwmon.c
->> +++ b/drivers/hwmon/da9052-hwmon.c
->> @@ -391,6 +391,40 @@ static irqreturn_t da9052_tsi_datardy_irq(int irq, void *data)
->>   	return IRQ_HANDLED;
->>   }
+On 12/1/26 10:48, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] docs: hwmon: broken max20754 toctree entry in
+>    Documentation/hwmon/index.rst
+> - [Low] hwmon: (max20751) Kconfig and sysfs doc not updated for MAX20754
+> --
+> 
+> commit f8c1a12d192b45df3e5f2a2b4fe1c6ed4c75f02e
+> Author: Georgi Vlaev <gvlaev@juniper.net>
+> 
+> hwmon: (max20751): Add support for MAX20754
+> 
+> This commit adds support and documentation for the Maxim MAX20754 PMBus power
+> controller to the max20751 driver.
+> 
+>> diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+>> index ddfcd077d96e7..f6b489260b30c 100644
+>> --- a/Documentation/hwmon/index.rst
+>> +++ b/Documentation/hwmon/index.rst
+>> @@ -173,6 +173,7 @@ Hardware Monitoring Kernel Drivers
+>>      max17616
+>>      max20730
+>>      max20751
+>> +   max20754
+>>      max20826
+>>      max20830
+>>      max20860a
+> 
+> [Severity: Low]
+> Does adding max20754 to the toctree in Documentation/hwmon/index.rst break
+> make htmldocs?  MAX20754 is documented in Documentation/hwmon/max20751.rst
+> rather than in a separate Documentation/hwmon/max20754.rst file.
+> 
+> [ ... ]
+> 
+Yes, this is wrong.
+
+>> diff --git a/drivers/hwmon/pmbus/max20751.c b/drivers/hwmon/pmbus/max20751.c
+>> index e85676433dca1..92103ca5b5758 100644
+>> --- a/drivers/hwmon/pmbus/max20751.c
+>> +++ b/drivers/hwmon/pmbus/max20751.c
+>> @@ -1,6 +1,6 @@
+>>   // SPDX-License-Identifier: GPL-2.0-or-later
+>>   /*
+>> - * Hardware monitoring driver for Maxim MAX20751
+>> + * Hardware monitoring driver for Maxim MAX20751, MAX20754
+>>    *
+>>    * Copyright (c) 2015 Guenter Roeck
+>>    */
+>> @@ -12,27 +12,47 @@
+>>   #include <linux/i2c.h>
+>>   #include "pmbus.h"
 >>   
->> +static void da9052_tsiref_disable(void *data)
->> +{
->> +	struct regulator *tsiref = data;
+>> -static struct pmbus_driver_info max20751_info = {
+>> -	.pages = 1,
+>> -	.format[PSC_VOLTAGE_IN] = linear,
+>> -	.format[PSC_VOLTAGE_OUT] = vid,
+>> -	.vrm_version[0] = vr12,
+>> -	.format[PSC_TEMPERATURE] = linear,
+>> -	.format[PSC_CURRENT_OUT] = linear,
+>> -	.format[PSC_POWER] = linear,
+>> -	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
+>> -		PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
+>> -		PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
+>> -		PMBUS_HAVE_POUT,
+>> +enum chips { max20751, max20754 };
 >> +
->> +	regulator_disable(tsiref);
->> +	regulator_put(tsiref);
->> +}
->> +
->> +/*
->> + * The tsiref supply is a property of the parent node, so look it up there,
->> + * but let this device own the reference and the enable.
->> + */
->> +static int da9052_tsiref_enable_read_voltage(struct device *dev)
->> +{
->> +	struct regulator *tsiref;
->> +	int ret;
->> +
+>> +static struct pmbus_driver_info max20751_info[] = {
+>> +	[max20751] = {
+>> +		.pages = 1,
+>> +		.format[PSC_VOLTAGE_IN] = linear,
+>> +		.format[PSC_VOLTAGE_OUT] = vid,
+>> +		.vrm_version[0] = vr12,
+>> +		.format[PSC_TEMPERATURE] = linear,
+>> +		.format[PSC_CURRENT_OUT] = linear,
+>> +		.format[PSC_POWER] = linear,
+>> +		.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT |
+>> +			PMBUS_HAVE_STATUS_VOUT |
+>> +			PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
+>> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
+>> +			PMBUS_HAVE_POUT,
+>> +	},
+>> +	[max20754] = {
+>> +		.pages = 1,
+>> +		.format[PSC_VOLTAGE_IN] = linear,
+>> +		.format[PSC_VOLTAGE_OUT] = linear,
+>> +		.format[PSC_TEMPERATURE] = linear,
+>> +		.format[PSC_CURRENT_OUT] = linear,
+>> +		.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_STATUS_INPUT |
+>> +			PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
+>> +			PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
+>> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
+>> +			PMBUS_HAVE_TEMP2,
+>> +	},
+>>   };
 > 
-> Could use a comment similar to the one from devm_regulator_get_enable_read_voltage()
-> to explain why we use optional here (to get -ENODEV here instead of -EINVAL later).
-> It is not actually optional.
+> [Severity: Low]
+> Should SENSORS_MAX20751 in drivers/hwmon/pmbus/Kconfig and the Sysfs entries
+> table in Documentation/hwmon/max20751.rst also be updated for MAX20754?
+> Kconfig only mentions MAX20751, and Documentation/hwmon/max20751.rst does not
+> document the temp2 attributes enabled by PMBUS_HAVE_TEMP2 or note that the
+> power1 attributes apply only to MAX20751.
 > 
-
-Agreed.
+Please make these changes.
 
 Thanks,
 Guenter
-
->> +	tsiref = regulator_get_optional(dev->parent, "tsiref");
->> +	if (IS_ERR(tsiref))
->> +		return PTR_ERR(tsiref);
->> +
->> +	ret = regulator_enable(tsiref);
->> +	if (ret) {
->> +		regulator_put(tsiref);
->> +		return ret;
->> +	}
->> +
->> +	ret = devm_add_action_or_reset(dev, da9052_tsiref_disable, tsiref);
->> +	if (ret)
->> +		return ret;
->> +
->> +	return regulator_get_voltage(tsiref);
->> +}
->> +
->>   static int da9052_hwmon_probe(struct platform_device *pdev)
->>   {
->>   	struct device *dev = &pdev->dev;
->> @@ -413,8 +447,7 @@ static int da9052_hwmon_probe(struct platform_device *pdev)
->>   		device_property_read_bool(pdev->dev.parent, "dlg,tsi-as-adc");
->>   
->>   	if (hwmon->tsi_as_adc) {
->> -		tsiref_uv = devm_regulator_get_enable_read_voltage(dev->parent,
->> -								   "tsiref");
->> +		tsiref_uv = da9052_tsiref_enable_read_voltage(dev);
-> 
-> Why not da9052_tsiref_get_enable_read_voltage()?
-> 
->>   		if (tsiref_uv < 0)
->>   			return dev_err_probe(dev, tsiref_uv,
->>   					     "failed to get tsiref voltage\n");
->>
->> ---
->> base-commit: 32a9f95f4fd42a0b7c0b750597e68175948fd3d0
->> change-id: 20261201-s2p-lpr-hwmon-fb3f04daaa75
->>
->> Best regards,
->> --
->> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> I made a few suggestions for improvement, but the important parts look
-> correct so...
-> 
-> Reviewed-by: David Lechner <dlechner@baylibre.com>
 
