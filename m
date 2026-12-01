@@ -1,77 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126796;
-	b=dVaL/S2si/bmfajHHKFRx0EHHECctvqfT2LdbREB2hgtB57JSQz/BcSxTwT8PkGtL2ZN
-	 XjNx2wy8UOclBAcSo54+ETN5B4ye4z4n/QSgBV8kE8Nj+46KYU+/vfJNQMgIW+aRW1Jqb
-	 EQ+x3sbYwopiEjFWL9JLEANCfhOnvCdgcN9DWR83IKHPNnADmxt3teciDE+W+0L/I1SsC
-	 402s5DL0rG0wk/gexJeynnBmXPW1Rpe60ul/X/VprP7N0jxhq7ro8wsLE8WNjoV3s2gBy
-	 C1J040SVq92KShgmkUgtCQz/8TO32x+qLqi8XKyPyGEA8Jb3izNQhqa4PIJpYGVhK3Q==
+	t=1796128875;
+	b=y/nzvMjhmM8a7OWcakLd/6JM4Wjsuqi8aB0IwyHK3WYo+rjtAN7u62LmCSxo+v4vt2G6
+	 KvrKAl6XLaT6QbpfwRGFbvTGQYJUcDxbKF/CcIlich2bkzgoZ0IsSJ8EZxAM9uQYAjBJH
+	 nTx3ceoznHLJVU+uHYJRVHONEdHErO2Vv1Y6UBmzPz9dfdSGM56ttHCHmwvCmFqalOinq
+	 CIMNbefViDyKZ3DYkKGnYZLWvZjan409zfqGuN6kRlKnH0rxiaTCTvGW0XVAnNg2PHFuz
+	 Nob9UDzAN5zxGhveSXR16L5xCi0on90u8QJLLFHSdoWAywrCJ4clv/8ZBWojNoY/d4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126796;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=DXLbaNOZC2ZfnemsLjlJdH+trOqSQmhzCvT6gGUHO5o=;
-	b=FgnylZJ80+JD/kdhqCzJC+ELDzBdtAs1C3LTtJSNcL+wudyLcT2GU7Q4+/7lo4/SHin/
-	 ICOfvj/bUqufsJnUdb8FcEORF7c0j5UiiXhokFuINh0yPDWDQh5j0sutCeKPVBcvLW4V+
-	 Mv5G6q6fPPaoPSnNNRwnPuwE5Oj/JmDn51KKit1ETKWVvy3S2IWNH2mD7g8FDOdru+50j
-	 Jjuhcbzgh+Gr86ANl+bPoJHw0ia/rqpZPLpWgTwD5lINBRvv5dDNzG3T8dxLDm5MO6yza
-	 UOYNFSQZxwQpm3LQBsJBDGp9N9WcbO5FieWTsOtU60TNSzWwI8Ztj556SnLrmhDVQtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128875;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=zcVq15XCidgCy3rfbDSmkX2k3ihOz06JPI2ctQPJYMQ=;
+	b=Npwn1SbBlWJMnw8OlNpcx9x+wkGmlwP+Orfn844s7kF8E5LrA7uWk7gWcy/7bwg8D4P1
+	 mgO9i/xs5JXhEkt5Ci4VKokuU3MdLbYYIwBC/Sh6sivIEJEjL5VXvAtjVUdnVbQ/oGpDr
+	 EJf7o+w817yE006T7oXqDsHrLegbxXXu5tOMR5PI8XDUOTGCypa3RSXCPcfDWOJXBwL9C
+	 RRiIOTpQfPPX+GHv5kZEzs3JUVxLsOSnqp3PFhl/pwwB588vrDEQRJkBY6CjQ6g+Z6bC1
+	 hEr/Kc050SLG4cDV547YpVFwoKBb7HqLEjb4l8HotCT1jzST22rQWYsq1858PqI8RZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LlwtNuUe;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=NqfzydK2;
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205EA606A335;
-	Tue,  1 Dec 2026 12:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 205EA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0479606A31A
+	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 12:41:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0479606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LlwtNuUe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796126795; x=1827662795;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=DXLbaNOZC2ZfnemsLjlJdH+trOqSQmhzCvT6gGUHO5o=;
-  b=LlwtNuUedYtDSMZgWYBuySePeqeZwc/rYimpIb3TVqk7EJ4rh6UG1sJ4
-   I5XNPORf81tfP9XSkDlUxgYyTgMYYqwFyb52ZFtBxuP3oqs1FAUD1OPdh
-   aNJHEGbkjqsG67R0OF0P3ktePTlnb5HgOSES6BFDfCxGwqUuTX8Hwovec
-   oXXsDCCIgVUi7d2l82couVx1th3za8lqXk2CKZpUl8IldLzogccKctyAP
-   fNHcnWrq4aQWoBCXXm4tDrB8JW7TC1VspXiTb3UboY88n1+oIPY8o7dhN
-   NHlPSUt0fQ9ZJVOtOwxrdc0uip4F+2DczfQ1tGXm7iDduLea6nhlGhnTh
-   g==;
-X-CSE-ConnectionGUID: 1/4AEOodRZimiboHDc68ag==
-X-CSE-MsgGUID: VYPH54nvTQS5XRiF6I0JwQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4999517"
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="4999517"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:06:35 -0800
-X-CSE-ConnectionGUID: vGsjy55HSfCXO/qJYAqgJQ==
-X-CSE-MsgGUID: X1IqG7zdQAaEAv3VVwnMCg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
-   d="scan'208";a="13453648"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 04:06:31 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 1 Dec 2026 14:06:28 +0200 (EET)
-To: =?ISO-8859-2?Q?Filip_Go=B3a=B6?= <filip.golas@3mdeb.com>
-cc: =?ISO-8859-2?Q?Micha=B3_Kope=E6?= <michal.kopec@3mdeb.com>, 
-    Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
-    linux-hwmon@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    Guenter Roeck <linux@roeck-us.net>
-Subject: Re: [PATCH v4 3/3] platform/x86: dasharo-acpi: Add EC fan curve
- support
-In-Reply-To: <20261127084910.3355833-4-filip.golas@3mdeb.com>
-Message-ID: <e3261eef-08d7-c3aa-601e-647decbfcf08@linux.intel.com>
-References: <20261127084910.3355833-1-filip.golas@3mdeb.com> <20261127084910.3355833-4-filip.golas@3mdeb.com>
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=NqfzydK2
+DKIM2-Signature:  i=1; m=1; t=1796128872;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWh3bW9uQHZnZXIua2VybmVsLm9yZz4=;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:uN17tlxB+hlZ74TTqh39Suh0z4At
+   6E4ZE5FDHWZsocmvC7VSG3fRxK/hgiiTCU/ncg8DIAkBpeV9fuiISnqXo/28DwYPK1kOIUaW9Z7
+   dzMP1LvrhtagXDQDaLKIE94zqbkUqjRdZH0vzymFuMduNzcrYgOdpKBvyPzsfweSoC7uEaak9ls
+   uxnZmLwL6xoSPtvsJPzH76h52xxMCeOBGOXYss+78f0meBLVz0nEle0wbgMEwpbqGzyO7s73Lcs
+   d1X3GA2x3nnJi/xJkfcjeuM31vr6FT021lWf0WU047i2lvX01wy+6MeF0EZ2IHzvX+SeVXvPtWk
+   bT+DC0u33klpjQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   XDfxGYVKFoiyszELwkb4+8wdpuotTvULPC0gwEu0HKA=:
+   3p129jZ4o5ONt/cSHTjKIptNOTa1YYJALY7pfvlPvSw=,
+  sha512:
+   5ARtMOSmgjg/IA6xkOk4t2QFWefITyMT6+mFTz9OtphiRyaNela6bE6eFG+zZ6G2Qa53IPJ4ZyI8ulrjlrXRsg==:
+   WTH8hwGYZJrkFlIdxpouAmJ5h7z9Ak++AjsK3F5PSluSZzOeJdZweqO0BkwYvO8O9P0r+VtLzmHIDdRaAC5DHQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1796128855; x=1796733655; i=wahrenst@gmx.net;
+	bh=zcVq15XCidgCy3rfbDSmkX2k3ihOz06JPI2ctQPJYMQ=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=NqfzydK2LIvpYgPWSWF2JtwDgdkehksOiqB1npXRiWBmL0mmILGW9Vd79o4XT+bW
+	 UPT/k6+Y8m+chi2+HYtNd5Audn+khXSOOazqdxkvfMda+cInhsgJp7o2mfwVFvUMm
+	 MB9qb6ShhUU3RXQ+h5zAPoSgQ9jRAMMVGsDKlJn6oZA3z+bsSTkCOAPWljrCnIYg/
+	 rk81LeZ7pIGdcr9uJ3gGP++TAfbYhbbUmKeGr22F15uoxOiaUrEd7eRtDusikXpJd
+	 By2L6GXOFxZ/oBtSRRj4zUTai3T2ZwEiT864MLagjFZeYyG1PyiFL5x/OPK6HPmT2
+	 g+LoIQztDKXLZypd7Q==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MY6Cl-1y08tO1keT-00KaKs; Tue, 01
+ Dec 2026 13:40:55 +0100
+Message-ID: <9927d1e3-f6ba-4d83-a277-87272ce652c4@gmx.net>
+Date: Tue, 1 Dec 2026 13:40:53 +0100
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -81,374 +81,190 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-835773488-1796126788=:1168"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/3] firmware: raspberrypi: Register PMIC hwmon driver
+ on Pi 5
+To: Sander Speetjens <sander.speetjens@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
+ Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
+References: <20261126-hwmon-da9091-v5-0-0c3570ba9133@gmail.com>
+ <20261126-hwmon-da9091-v5-2-0c3570ba9133@gmail.com>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261126-hwmon-da9091-v5-2-0c3570ba9133@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:UZroprl0JR0evE9PwwbROZMf8Es/hTqWfhsf0hKV2uie3jtyWW2
+ /D825cfXOtZtAaUzUsWXMGCkRqmTHLc+PnsfNEVwJ4Zn4ODddnYACqLTpQ72G/XRrRVTR9U
+ UR2TsUhn0mCucDFxt9qY7yPXAB1K1X3ZPdmMXqWEXF3fjkjrIYh+aLjOkm4s9Xd7hNWVuG0
+ boJ9smqCSF6rXicYUM+CA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:x0anDhabwwY=;e1PeV/JSogWHWSLagKZeavAu1er
+ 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
+ lp3znZVoj5L0=
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi Sander,
 
---8323328-835773488-1796126788=:1168
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-
-On Fri, 27 Nov 2026, Filip Go=C5=82a=C5=9B wrote:
-
-> Expose the four-point fan curve run by the EC as pwmN_auto_pointM_temp
-> and pwmN_auto_pointM_pwm, so that userspace can read and change it.
-> The EC validates the curve on every write and keeps running the
-> previous one if the new curve is invalid.
->=20
-> On shutdown, ask the firmware to store the current curve, so that it is
-> restored on the next boot.
->=20
-> Fan curve control is only exposed for fans on which the firmware reports
-> support for it.
->=20
-> Signed-off-by: Filip Go=C5=82a=C5=9B <filip.golas@3mdeb.com>
-
-Is it legal to have a non-monotonous curve? Should driver ensure it?
-
+Am 26.11.26 um 14:03 schrieb Sander Speetjens:
+> Register the raspberrypi-pmic-hwmon platform device
+> on BCM2712-based Raspberry Pi 5 systems,
+> including the BCM2712 D0 revision.
+>
+> Store the registered device in the firmware state
+> and unregister it during driver removal
+> to ensure proper resource cleanup.
+>
+> Signed-off-by: Sander Speetjens <sander.speetjens@gmail.com>
 > ---
-> Changes in v2:
-> - Make the curve point attributes static, so DASHARO_POINT_ATTRS()
->   does not define 16 global symbols.
-> - Reject negative fan curve temperatures before converting them to
->   degrees, which can round to positive.
-> - Use DIV_ROUND_CLOSEST_ULL() for showing curve PWM instead of
->   DIV_ROUND_CLOSEST(), so it links on 32-bit x86.
-> - Setting a curve point stages it, applying it is a separate ACPI call.
->   Add a mutex to prevent staging more changes before the first set is
->   applied.
-> - Use dasharo_fan_channel to find correct channel for DASHARO_FEATURE_FAN=
-_POINTS.
-> - SFCS now takes no arguments and saves all fans. The Dasharo dev
->   build previously was accepting and ignoring the argument.
->=20
-> Changes in v3:
-> - Fix inconsistent use of parentheses in DASHARO_POINT_ATTRS macro
-> - Create curve point attributes for all 24 PWM channels
-> - Use DIV_ROUND_CLOSEST for temperature unit conversion
-> - Use hwmon_lock instead of a private mutex
->=20
-> Changes in v4:
-> - Remove variable that became unused in v3 in dasharo_probe
-> - Fix incomplete creation of point attributes for PWM channels 3-24
-> - Fix possible overflows in curve_point_temp_store after using DIV_ROUND_=
-CLOSEST
-> ---
->  drivers/platform/x86/dasharo-acpi.c | 227 +++++++++++++++++++++++++++-
->  1 file changed, 226 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/platform/x86/dasharo-acpi.c b/drivers/platform/x86/d=
-asharo-acpi.c
-> index 85f88b11fcf9..ebbd9b7c8979 100644
-> --- a/drivers/platform/x86/dasharo-acpi.c
-> +++ b/drivers/platform/x86/dasharo-acpi.c
-> @@ -6,6 +6,8 @@
->  #include <linux/acpi.h>
->  #include <linux/array_size.h>
->  #include <linux/hwmon.h>
-> +#include <linux/hwmon-sysfs.h>
-> +#include <linux/kstrtox.h>
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
->  #include <linux/types.h>
-> @@ -407,6 +409,217 @@ static const struct hwmon_chip_info dasharo_hwmon_c=
-hip_info =3D {
->  =09.info =3D dasharo_hwmon_info,
->  };
-> =20
-> +static int dasharo_curve_point_call(struct dasharo_data *data, int pwm_c=
-hannel, const char *method,
-> +=09=09=09=09    const u64 *args, unsigned int n_args, u64 *ret)
+>   drivers/firmware/raspberrypi.c | 21 +++++++++++++++++++++
+>   1 file changed, 21 insertions(+)
+>
+> diff --git a/drivers/firmware/raspberrypi.c b/drivers/firmware/raspberry=
+pi.c
+> index 68512224e3ce..a694ecc18f9c 100644
+> --- a/drivers/firmware/raspberrypi.c
+> +++ b/drivers/firmware/raspberrypi.c
+> @@ -34,6 +34,7 @@ struct rpi_firmware {
+>  =20
+>   	struct platform_device *hwmon_dev;
+>   	struct platform_device *clk_dev;
+> +	struct platform_device *pmic_dev;
+>   	struct platform_device *rtc_dev;
+>   };
+>  =20
+> @@ -249,6 +250,23 @@ static void rpi_register_clk_driver(struct device *=
+dev, struct rpi_firmware *fw)
+>   	fw->clk_dev =3D pdev;
+>   }
+>  =20
+> +static void rpi_register_pmic_driver(struct device *dev, struct rpi_fir=
+mware *fw)
 > +{
-> +=09int channel =3D dasharo_fan_channel(data, DASHARO_FEATURE_FAN_POINTS,=
- pwm_channel);
+> +	struct platform_device *pdev;
 > +
-> +=09if (channel < 0)
+> +	/* Only present on Pi 5 (bcm2712) */
+> +	if (!(of_machine_is_compatible("brcm,bcm2712") ||
+> +	      of_machine_is_compatible("brcm,bcm2712-d0")))
+> +		return;
+since the PMIC hwmon driver rely on the recently added=20
+RPI_FIRMWARE_GET_PMIC_ADC, I suggest to check the function of the=20
+firmware tag before registering the driver just like the other hwmon=20
+driver does. I don't know the behavior on non-Pi 5 platforms, but maybe=20
+this also could replace these of_machine_is_compatible() checks?
 
-Please keep call and its error handling together without blank lines in=20
-between. You have to declare the variable separately because of that.
-
-> +=09=09return channel;
-> +
-> +=09return dasharo_call(data, method, DASHARO_FEATURE_FAN_POINTS, channel=
-, args, n_args, ret);
-> +}
-> +
-> +static int dasharo_curve_point_store(struct dasharo_data *data, int chan=
-nel, const char *method,
-> +=09=09=09=09     unsigned int point, u64 value)
-> +{
-> +=09u64 args[2] =3D { point, value };
-> +=09u64 ret;
-> +=09int err;
-> +
-> +=09// set of temp/duty
-> +=09err =3D dasharo_curve_point_call(data, channel, method, args, 2, &ret=
-);
-> +=09if (err)
-> +=09=09return err;
-> +=09if (ret)
-> +=09=09return -EPERM;
-> +
-> +=09// commit
-> +=09err =3D dasharo_curve_point_call(data, channel, "CFCV", NULL, 0, &ret=
-);
-> +=09if (err)
-> +=09=09return err;
-> +
-> +=09// The EC rejected the curve
-> +=09return ret ? -EINVAL : 0;
-> +}
-> +
-> +static ssize_t curve_point_temp_show(struct device *dev, struct device_a=
-ttribute *attr, char *buf)
-> +{
-> +=09struct sensor_device_attribute_2 *sattr =3D to_sensor_dev_attr_2(attr=
-);
-> +=09struct dasharo_data *data =3D dev_get_drvdata(dev);
-> +=09u64 point =3D sattr->index;
-> +=09u64 val;
-> +=09int err;
-> +
-> +=09guard(hwmon_lock)(dev);
-> +
-> +=09err =3D dasharo_curve_point_call(data, sattr->nr, "GFPT", &point, 1, =
-&val);
-> +=09if (err)
-> +=09=09return err;
-> +
-> +=09return sysfs_emit(buf, "%llu\n", val * MILLIDEGREE_PER_DEGREE);
-
-Add include.
-
-> +}
-> +
-> +static ssize_t curve_point_temp_store(struct device *dev, struct device_=
-attribute *attr,
-> +=09=09=09=09      const char *buf, size_t count)
-> +{
-> +=09struct sensor_device_attribute_2 *sattr =3D to_sensor_dev_attr_2(attr=
-);
-> +=09struct dasharo_data *data =3D dev_get_drvdata(dev);
-> +=09long val;
-> +=09int err;
-> +
-> +=09err =3D kstrtol(buf, 10, &val);
-> +=09if (err)
-> +=09=09return err;
-> +
-> +=09if (val < 0 || val > U8_MAX * MILLIDEGREE_PER_DEGREE)
-> +=09=09return -EINVAL;
-> +
-> +=09val =3D DIV_ROUND_CLOSEST(val, MILLIDEGREE_PER_DEGREE);
-
-Include?
-
-> +
-> +=09guard(hwmon_lock)(dev);
-> +
-> +=09err =3D dasharo_curve_point_store(data, sattr->nr, "SFPT", sattr->ind=
-ex, val);
-> +=09return err ?: count;
-> +}
-> +
-> +static ssize_t curve_point_pwm_show(struct device *dev, struct device_at=
-tribute *attr, char *buf)
-> +{
-> +=09struct sensor_device_attribute_2 *sattr =3D to_sensor_dev_attr_2(attr=
-);
-> +=09struct dasharo_data *data =3D dev_get_drvdata(dev);
-> +=09u64 point =3D sattr->index;
-> +=09u64 val;
-> +=09int err;
-> +
-> +=09guard(hwmon_lock)(dev);
-> +
-> +=09err =3D dasharo_curve_point_call(data, sattr->nr, "GFPD", &point, 1, =
-&val);
-> +=09if (err)
-> +=09=09return err;
-> +
-> +=09return sysfs_emit(buf, "%llu\n", DIV_ROUND_CLOSEST_ULL(val * 255, 100=
-));
-> +}
-> +
-> +static ssize_t curve_point_pwm_store(struct device *dev, struct device_a=
-ttribute *attr,
-> +=09=09=09=09     const char *buf, size_t count)
-> +{
-> +=09struct sensor_device_attribute_2 *sattr =3D to_sensor_dev_attr_2(attr=
-);
-> +=09struct dasharo_data *data =3D dev_get_drvdata(dev);
-> +=09long val;
-> +=09int err;
-> +
-> +=09err =3D kstrtol(buf, 10, &val);
-> +=09if (err)
-> +=09=09return err;
-> +
-> +=09if (val < 0 || val > 255)
-> +=09=09return -EINVAL;
-> +
-> +=09guard(hwmon_lock)(dev);
-> +
-> +=09err =3D dasharo_curve_point_store(data, sattr->nr, "SFPD", sattr->ind=
-ex,
-> +=09=09=09=09=09DIV_ROUND_CLOSEST(val * 100, 255));
-> +=09return err ?: count;
-> +}
-> +
-> +#define DASHARO_POINT_ATTR(ch, pt) \
-> +=09static SENSOR_DEVICE_ATTR_2_RW(pwm##ch##_auto_point##pt##_temp, curve=
-_point_temp, \
-> +=09=09=09=09       (ch) - 1, (pt) - 1); \
-> +=09static SENSOR_DEVICE_ATTR_2_RW(pwm##ch##_auto_point##pt##_pwm, curve_=
-point_pwm, \
-> +=09=09=09=09       (ch) - 1, (pt) - 1)
-> +
-> +#define DASHARO_POINT_ATTR_PTRS(ch, pt) \
-> +=09&sensor_dev_attr_pwm##ch##_auto_point##pt##_temp.dev_attr.attr, \
-> +=09&sensor_dev_attr_pwm##ch##_auto_point##pt##_pwm.dev_attr.attr
-> +
-> +#define DASHARO_POINT_ATTRS(ch) \
-> +=09DASHARO_POINT_ATTR(ch, 1); \
-> +=09DASHARO_POINT_ATTR(ch, 2); \
-> +=09DASHARO_POINT_ATTR(ch, 3); \
-> +=09DASHARO_POINT_ATTR(ch, 4)
-> +
-> +#define DASHARO_CHANNEL_PTRS(ch) \
-> +=09DASHARO_POINT_ATTR_PTRS(ch, 1), \
-> +=09DASHARO_POINT_ATTR_PTRS(ch, 2), \
-> +=09DASHARO_POINT_ATTR_PTRS(ch, 3), \
-> +=09DASHARO_POINT_ATTR_PTRS(ch, 4)
-> +
-> +DASHARO_POINT_ATTRS(1);
-> +DASHARO_POINT_ATTRS(2);
-> +DASHARO_POINT_ATTRS(3);
-> +DASHARO_POINT_ATTRS(4);
-> +DASHARO_POINT_ATTRS(5);
-> +DASHARO_POINT_ATTRS(6);
-> +DASHARO_POINT_ATTRS(7);
-> +DASHARO_POINT_ATTRS(8);
-> +DASHARO_POINT_ATTRS(9);
-> +DASHARO_POINT_ATTRS(10);
-> +DASHARO_POINT_ATTRS(11);
-> +DASHARO_POINT_ATTRS(12);
-> +DASHARO_POINT_ATTRS(13);
-> +DASHARO_POINT_ATTRS(14);
-> +DASHARO_POINT_ATTRS(15);
-> +DASHARO_POINT_ATTRS(16);
-> +DASHARO_POINT_ATTRS(17);
-> +DASHARO_POINT_ATTRS(18);
-> +DASHARO_POINT_ATTRS(19);
-> +DASHARO_POINT_ATTRS(20);
-> +DASHARO_POINT_ATTRS(21);
-> +DASHARO_POINT_ATTRS(22);
-> +DASHARO_POINT_ATTRS(23);
-> +DASHARO_POINT_ATTRS(24);
-> +
-> +static struct attribute *dasharo_point_attrs[] =3D {
-> +=09DASHARO_CHANNEL_PTRS(1),
-> +=09DASHARO_CHANNEL_PTRS(2),
-> +=09DASHARO_CHANNEL_PTRS(3),
-> +=09DASHARO_CHANNEL_PTRS(4),
-> +=09DASHARO_CHANNEL_PTRS(5),
-> +=09DASHARO_CHANNEL_PTRS(6),
-> +=09DASHARO_CHANNEL_PTRS(7),
-> +=09DASHARO_CHANNEL_PTRS(8),
-> +=09DASHARO_CHANNEL_PTRS(9),
-> +=09DASHARO_CHANNEL_PTRS(10),
-> +=09DASHARO_CHANNEL_PTRS(11),
-> +=09DASHARO_CHANNEL_PTRS(12),
-> +=09DASHARO_CHANNEL_PTRS(13),
-> +=09DASHARO_CHANNEL_PTRS(14),
-> +=09DASHARO_CHANNEL_PTRS(15),
-> +=09DASHARO_CHANNEL_PTRS(16),
-> +=09DASHARO_CHANNEL_PTRS(17),
-> +=09DASHARO_CHANNEL_PTRS(18),
-> +=09DASHARO_CHANNEL_PTRS(19),
-> +=09DASHARO_CHANNEL_PTRS(20),
-> +=09DASHARO_CHANNEL_PTRS(21),
-> +=09DASHARO_CHANNEL_PTRS(22),
-> +=09DASHARO_CHANNEL_PTRS(23),
-> +=09DASHARO_CHANNEL_PTRS(24),
-> +=09NULL
-> +};
-> +
-> +static umode_t dasharo_curve_point_is_visible(struct kobject *kobj, stru=
-ct attribute *attr, int n)
-> +{
-> +=09struct device *dev =3D kobj_to_dev(kobj);
-> +=09struct dasharo_data *data =3D dev_get_drvdata(dev);
-> +=09struct device_attribute *dattr =3D container_of(attr, struct device_a=
-ttribute, attr);
-> +=09int channel =3D to_sensor_dev_attr_2(dattr)->nr;
-> +
-> +=09if (dasharo_fan_channel(data, DASHARO_FEATURE_FAN_POINTS, channel) < =
-0)
-> +=09=09return 0;
-> +
-> +=09return attr->mode;
-> +}
-> +
-> +static const struct attribute_group dasharo_point_group =3D {
-> +=09.attrs =3D dasharo_point_attrs,
-> +=09.is_visible =3D dasharo_curve_point_is_visible,
-> +};
-> +
-> +static const struct attribute_group *dasharo_groups[] =3D {
-> +=09&dasharo_point_group,
-> +=09NULL
-> +};
-> +
->  static void dasharo_fill_feature_caps(struct dasharo_data *data, enum da=
-sharo_feature feat)
->  {
->  =09struct dasharo_capability *cap;
-> @@ -442,16 +655,27 @@ static int dasharo_probe(struct platform_device *pd=
-ev)
->  =09if (!data)
->  =09=09return -ENOMEM;
->  =09data->pdev =3D pdev;
-> +=09platform_set_drvdata(pdev, data);
-> =20
->  =09for (unsigned int i =3D 0; i < DASHARO_FEATURE_MAX; ++i)
->  =09=09dasharo_fill_feature_caps(data, i);
-> =20
->  =09hwmon =3D devm_hwmon_device_register_with_info(&pdev->dev, "dasharo_a=
-cpi", data,
-> -=09=09=09=09=09=09     &dasharo_hwmon_chip_info, NULL);
-> +=09=09=09=09=09=09     &dasharo_hwmon_chip_info, dasharo_groups);
-> =20
->  =09return PTR_ERR_OR_ZERO(hwmon);
->  }
-> =20
-> +static void dasharo_shutdown(struct platform_device *pdev)
-> +{
-> +=09struct dasharo_data *data =3D platform_get_drvdata(pdev);
-> +=09u64 ret;
-> +
-> +=09/* Let the firmware persist the fan curve the EC runs */
-> +=09if (data->caps_found[DASHARO_FEATURE_FAN_POINTS])
-> +=09=09acpi_evaluate_integer(ACPI_HANDLE(&pdev->dev), "SFCS", NULL, &ret)=
-;
-> +}
-> +
->  static const struct acpi_device_id dasharo_device_ids[] =3D {
->  =09{"DSHR0001", 0},
->  =09{}
-> @@ -464,6 +688,7 @@ static struct platform_driver dasharo_driver =3D {
->  =09=09.acpi_match_table =3D dasharo_device_ids,
->  =09},
->  =09.probe =3D dasharo_probe,
-> +=09.shutdown =3D dasharo_shutdown,
->  };
->  module_platform_driver(dasharo_driver);
-> =20
->=20
-
---=20
- i.
-
---8323328-835773488-1796126788=:1168--
+Best regards
