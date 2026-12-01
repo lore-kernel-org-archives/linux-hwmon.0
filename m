@@ -1,72 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107518;
-	b=ogMCCJG987GSQ1IZ96nGMbDnkOSa8g8QP47ruFjUFOjGqlNNcxMcVEN4EGCJh+5A8bVB
-	 E3fwHX5wQ0cBpxIDv9M+28gkn8X6T9HMgJWvhj8U6OIR97aauYg1Dcyq1b0+6OMpQSkRF
-	 ScVyfAfdQV694F+d0gya5AmpHLMufUEAEfSNSNWTbei5vTN8tE26BLQoZfuMkv1JQXlOJ
-	 MzYp81HBX6MMOEgLt1U5lVeOqz2bX9RLUUeW27dviaJv1sKj2AYHV7dpUf64Ki1Mfb7Wz
-	 IZ6wE5HwQoNShGXOaxKhEA/7lDD1NMlO2u5u/aIWThdfdMCl/38eJ4GwwREHlD8AP7w==
+	t=1796113042;
+	b=DFAd0/qxwXENyv2xRYtyg/CXp20WE6bzSdXrzWfxHqIvNkao6hG/qNerwWquXQUrtlQN
+	 INQwx16UUnjig2/geuYY9JxEEe+RRRQ/wH7TuRlZJQ3yNFPUonFKF3HeGzP+olxzM1fQL
+	 BsJBs6dzfjwMVtYQCzWeSRjP4YcsLW/OTIIA4mNC9h1JZpSrz7qOmAXkmmh7kus/a5jTe
+	 6CX/NYDwU5H64atcXsaYJqzfBwfiYnvAemRbPAfoOlT2zuEJTawK8YfGK4So78TVd7H1d
+	 DCd740YC7eBVXOqMY8kulABzXJVG21K/IVuQGp+X7myeE2H9ly3Qvu+Y6o5zDiMKrvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107518;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=cpILbYlyNnx0yfmegzBXaH6Vgp+6EpYdX2BCdFC1qDs=;
-	b=a1zgp25doWgTEuE6NwynadFPZItYUK9WYP6gDZQL4p5BcypJF7xINVUcTr3j3z4/Egb3
-	 2JW3tII48ygG2gEVZmRvxqC9bLlTSAf8ob9KjvsyUd20AokpbL17hEXbw1jQOM9hVC+DR
-	 y/o/W5msrCXT7mo4nojBcBsxbMRq9zW7FNVApwPlYCX0+DMRdCj8RGhyqELD01JocjrQ+
-	 dX8NrPptG1bzchMVT5oXtd25ngZY7a7MclLOsJdNISfzvznspJ4frji2Wb0I9+WvXYz+w
-	 69pWAE1yK6+RCTiwA0suVE98COCR84MmB0ZdzmHIxiuEg5ZB+WIigg/DgY/HctyDFBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113042;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=vCbVYfreu+hDYN8cn7kj+FHYDhOqN1MIj1BINQnFLvM=;
+	b=rCkxwLVTV/tHPr4eZNXfwK+kSi9VulHZLAZn/d4TNxIayxMHt+yrnDjrB9VYJbu2ctQb
+	 6sVu7e2o+i+E4yid/TZSQp9p9AihM2xrrtxgotC0vn/XFR20CA44fpB8yfLxnRXUDR17C
+	 3U9ppDmjZ1M4h1l6I9WCFvfIN8LpfowtfzSw7lpnyClVdbwQ9Wt6AG1Pa0nBKmrw7IGKS
+	 jt8yfjxbCVfTBvk8X+Fa73gFhPqUMUPqzQj6iJhCnG1PC1IEEIrDLwuE3zZJuof97KbNo
+	 ysVi60e6W1xKPvh18D+VFxkBUZwqwFLM0jNMAFylRaJ1GsCwm/kXIDKNQ8RK1yRA08w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=UwYXe6sj;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=kW7eIFx5;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6524606A325
-	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 06:45:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6524606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94FF606A32A
+	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 08:17:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A94FF606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=UwYXe6sj
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id YB3dxVH0u4vCDYHbzxDrcI; Tue, 01 Dec 2026 06:45:11 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YHbyxZjqFYskhYHbyxirG1; Tue, 01 Dec 2026 06:45:10 +0000
-X-Authority-Analysis: v=2.4 cv=CKMqXQrD c=1 sm=1 tr=0 ts=6b0e6cf7
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=l0hiEBf7AAAA:8
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=303D4Lv13f685x3k2kUA:9 a=QEXdDO2ut3YA:10
- a=ynCB8LqupOr-u-Kv-6Up:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=cpILbYlyNnx0yfmegzBXaH6Vgp+6EpYdX2BCdFC1qDs=; b=UwYXe6sjJ82M
-	WR75Sgbzb6lq9Ss2WO8mHD9O8rBvCeJDe9XjkCkqNILalah0vnZfr6Iux8pujUYyy37bdh32jEU5N
-	KrC311UNHE+O5hnQowSfXkSt63yu0JDjSo31qgUaSw+NVAfTdu1/xEp7+WV+gGsyMvLtkUCWIi5p1
-	yvTFn+DG+ex8BDxRqVLIlcCxWYGIng3kIZ16E04rh/GbdwJ7WkXJkEsjiSCE/xxl3xc8YTWvq7siF
-	EQeWJs3QSrc/GoykMsFFHRL7vCcxFQIdCppncWuixnqStqzTdpuIhmD7ayhhmAvvivj6yXnoAgdgF
-	XLF0xrKGSU6KrhNm52kyww==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60010)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYHbu-00000004Bnk-1raE;
-	Tue, 01 Dec 2026 12:15:06 +0530
-Message-ID: <e36c1665-b3d9-4381-99ed-d8f0fc1831c5@roeck-us.net>
-Date: Mon, 30 Nov 2026 22:45:04 -0800
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=kW7eIFx5
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso7270119f8f.2
+        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 00:17:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796113040; x=1796717840; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vCbVYfreu+hDYN8cn7kj+FHYDhOqN1MIj1BINQnFLvM=;
+        b=kW7eIFx5quMVeXhjsKxvd6wmAVFmB5gcULnhhZ3TC6UenlPWF+Xf9OGoOozrvfo+kY
+         XJi03xIDP8aACcj9cnF2muM/pEF9zIQbrJGr45hPi1UiE2P7/i/GxTpu0kW324dGcyp9
+         6t/0m2bsEQlis7nELGuxFETdaaf2mugw46sdDqoMmZMkWrwciJ3K+nmdrKOsuFZDNDnb
+         XDMVeILapZ2dzyqVrJAJqM11jGKn/Zw80sFqGXD/nurSsbYy+0JHvPcFfQ0GQ4r5NDrV
+         36Y9ZFc0v0z2RUeZvOV2caX65Y2Y/ev41kw8mvgZNCUKiPHOgvM0FYPobjbdCVgIDhGh
+         jEXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796113040; x=1796717840;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vCbVYfreu+hDYN8cn7kj+FHYDhOqN1MIj1BINQnFLvM=;
+        b=slB/8XWK81Kvr3BiFvdKZSjVc79KmC+DQAh9lVsnn71oogylP7+qDVGwhQDhKX4nPT
+         o3DDMcaoyh8ih9N/NxtOwoCzitnvV/TfGaFToeVflVc3GGO8EFM5Sug5DJv/yKO8J8Yp
+         xguQe+dYZI6qew8KFA5Hdh/IaXahqpGUnJ8lWGynvaSB25ViMYYQU45GbO2F2xQEMAD6
+         06TBlmODPRLPBpfIxKM6UMJrWaeKApaH35MGKVwDyoR9Nye0BK6jXNWbl2SQeSJXDT24
+         G5gBu8EX9rMd42UijtVl/WjA24bSE874WC21YNwZ34pj2T4DN59YJS+idMKa8PlZbHZf
+         jpSQ==
+X-Gm-Message-State: APuU4Z8KZJU/NV59IN9elGh6tRIKmKioI+CEoGF5NMcSkuCYvBW5GG5o
+	0p/86EKgApR87/5iIjsSJExG+ZrsW/zH6jodzCaCr9D2Gdqs9G1xZKk0lZz2iBMuDEM=
+X-Gm-Gg: AZFdTZf6APtlx35ropI73iyU13SvS/gqIAAvPb9OGvr8h3GpGpUiiUxrqjokns0ZO3B
+	YIAmGRCTVY+iTyrB19FSWvAo3CILB7UxDiOPYfSOeahCMGVc7GX3uqCGjypMH7JBiDejO53N+U+
+	gfJf43JrKxtjHHVsLm2TlOw0DRcn4zZHnsl4dZKAfmxrMXO3YjOO0JTYnMNLPpJAECeER2u6Eaz
+	yrC3ApmaN2AnZvUJ2YRgTZBPktfHdUCYX7ABeH1uq5p/Tbq9++WSO/ejYMoSIDy5C25E4oBwpsO
+	OkuqireEcPMFYtQL/0p/OjMxHdoS18EDleW7RMFlDFn5VaUq3Ke7SNJ+JjmWLv7EwEpS2bhWbxb
+	13KYuuo2Zu+pLiyE5gqBuKXYxSpP692TDaSvYuytQDqh6zeHZU0ecO5nNh+5OwEXbFsZO/cxqmi
+	0/pKsM1OzFK7B50e2Arp91wWxJe9a+tkpz4To0avrlNBERtfN7TWYxnfbHRWEY5z5MGimzvXBeq
+	M0gG4s6gznFexw+cnsgQs2DbCrzHnLWUHbPNuLO6Bq+EmJc7yEGfF/zZAeXxvWbGzf+jMOlhkUO
+	1RMIsbUOTwxNGekZ3pumoRgek9X/00uzrFYnaLkaa07B3pWarot6/J/QGuDKPVNWrTjRnp2oC6w
+	Gy71529M7w+KzrZgWV7fPZD1n5o6W/3E=
+X-Received: by 2002:a05:6000:40da:b0:4ca:c068:49a2 with SMTP id ffacd0b85a97d-4cac0684c54mr1017593f8f.51.1796113039876;
+        Tue, 01 Dec 2026 00:17:19 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm78984722f8f.55.2026.12.01.00.17.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:17:19 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Subject: [PATCH v6 0/2] Add support for Texas Instruments INA4230 power
+ monitor
+Date: Tue, 01 Dec 2026 12:17:15 +0400
+Message-Id: <20261201-ina4230-v6-0-6b389e3b48bd@flipper.net>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,409 +93,230 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek
- RTQ2886B
-To: cy_huang@richtek.com, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
- Sanman Pradhan <psanman@juniper.net>,
- Ashish Yadav <ashish.yadav@infineon.com>,
- Matti Vaittinen <mazziesaccount@gmail.com>, Colin Huang
- <u8813345@gmail.com>, Vincent Jardin <vjardin@free.fr>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Abdurrahman Hussain <abdurrahman@nexthop.ai>,
- Ziming Zhu <ziming.zhu@silergycorp.com>,
- Carlos Jones Jr <carlosjr.jones@analog.com>,
- Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
- Brian Chiang <chiang.brian@inventec.com>, oliver_tai@richtek.com,
- lucas_tsai@richtek.com, linux-hwmon@vger.kernel.org,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <cover.1796086905.git.cy_huang@richtek.com>
- <9fb5fb44c4b9e38986ef2fb29d09672b130fe313.1796086906.git.cy_huang@richtek.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
- RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
- nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
- 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
- gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
- IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
- kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
- VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
- jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
- BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
- ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
- CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
- oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
- VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
- 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
- onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
- DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
- rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
- WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
- qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
- 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
- qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
- 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
- pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
- J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
- pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
- 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
- ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
- I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
- nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
- HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
- JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
- H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
- njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
- dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
- j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
- scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
- zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
- RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
- F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
- FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <9fb5fb44c4b9e38986ef2fb29d09672b130fe313.1796086906.git.cy_huang@richtek.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYHbu-00000004Bnk-1raE
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60010
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 5
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLhQSqXbarzzeroFHBS97VfNZtD4IqMIaDlHwbs8rAMy1ARUUvQ9fZ4Ore644meHGMUwSdbmwZiUXrHmLnHaNAgTZ7SaQcH2/6AzqB2Nz6intRwK/lz2
- zKYiXlmf9GehK7bj6EGRF/nDyw5JgpbbtktuKDU5y/LB7KFmZt19YKEqJOKcOKVWoMc+VU+R2FEixzpjN3xfj6krvRErrMXM0sTJ+ipLhHUMQrnZgv0sEd3j
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XNy2rDMBCF4VcJWkdlLrpEWeU9SheSNWkExTFyM
+ CnB714llNrFyyP0/fNQo9QiozruHqrKVMZy7dtw+53qLrH/FF1y24qAHBAGXfpoiEF7E4EMBLS
+ cVfs9VDmX+6v0/tH2pYy3a/1+hSd8vv42yP41JtSgAyXMEg6YjTudv8owSH3r5aaelYkWyUCLp
+ CatTSZkDJli2kpeSYRFcpPgYuLofWc9bKVZSXKLNE12KIzUQcjit9KuJK9u2iZFEhPlYNvl/3K
+ e5x8jrp5ciAEAAA==
+X-Change-ID: 20260219-ina4230-74a02409153d
+To: Alexey Charkov <alchark@flipper.net>, 
+ Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12036; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=jSK+eqaYCdeVUSQVK/4Sgv+uo3NwjCYQWreEIVDZHn0=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTzNfU3zrreOkH4rctnlj11KRs3LV/jWPM/dHmu7VH5+
+ GVuzsGRHRNZGMS4GCzFFFnmfltiO9WIb9YuD4+vMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ oZGOsY4RAxenAEx1ZS0jw6qKxZpvy491dB4Rcbt0kGPLM2O2/Q7H2mJfCu16o5N80J+R4apu8q3
+ UXMnk9+86IgSW7XPwfH9v5qcvb4OWtcXPSCvz5AUA
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-Hi,
+TI INA4230 is a 4-channel power monitor with I2C interface, similar in
+operation to INA3221 (3-channel) and INA219 (single-channel) but with
+a different register layout, different alerting mechanism and slightly
+different support for directly reading calculated current/power/energy
+values (pre-multiplied by the device itself and needing only to be scaled
+by the driver depending on its selected LSB unit values).
 
-On 11/30/26 17:11, cy_huang@richtek.com wrote:
-> From: ChiYuan Huang <cy_huang@richtek.com>
-> 
-> Add a PMBus driver for the Richtek RTQ2886B single-output
-> synchronous buck regulator.
-> 
-> The RTQ2880B and RTQ2882B are register-compatible derivatives of
-> the RTQ2886B and are supported by the same driver.
-> 
-> Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
-> 
-> ---
-> v2
-> - Document the rtq2886 variant
-> - Move the default config into probe
-> - Remove weak MFR_ID identification
-> - Directly pass the rtq2886_info into pmbus_do_probe
-> - Add named initializaion for i2c_device_id
-> ---
->   Documentation/hwmon/index.rst    |   1 +
->   Documentation/hwmon/rtq2886b.rst |  58 ++++++++++++++++++
->   MAINTAINERS                      |   8 +++
->   drivers/hwmon/pmbus/Kconfig      |  19 ++++++
->   drivers/hwmon/pmbus/Makefile     |   1 +
->   drivers/hwmon/pmbus/rtq2886b.c   | 100 +++++++++++++++++++++++++++++++
->   6 files changed, 187 insertions(+)
->   create mode 100644 Documentation/hwmon/rtq2886b.rst
->   create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
-> 
-> diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
-> index 199ca79621e9..ca8f30a48695 100644
-> --- a/Documentation/hwmon/index.rst
-> +++ b/Documentation/hwmon/index.rst
-> @@ -240,6 +240,7 @@ Hardware Monitoring Kernel Drivers
->      q54sj108a2
->      qnap-mcu-hwmon
->      raspberrypi-hwmon
-> +   rtq2886b
->      sbrmi
->      sbtsi_temp
->      sch5627
-> diff --git a/Documentation/hwmon/rtq2886b.rst b/Documentation/hwmon/rtq2886b.rst
-> new file mode 100644
-> index 000000000000..061199e0ce08
-> --- /dev/null
-> +++ b/Documentation/hwmon/rtq2886b.rst
-> @@ -0,0 +1,58 @@
-> +.. SPDX-License-Identifier: GPL-2.0-only
-> +
-> +====================================
-> +Kernel driver rtq2886b
-> +====================================
-> +
-> +Supported chips:
-> +  * Richtek RTQ2886B
-> +  * Richtek RTQ2882B
-> +  * Richtek RTQ2880B
-> +
-> +Only the B variants are supported by this driver. The corresponding
-> +RTQ2886A, RTQ2882A, and RTQ2880A devices support analog control only
-> +and do not provide a PMBus interface.
-> +
-> +    Prefix: 'rtq2886b'
-> +
-> +    Addresses scanned: -
-> +
-> +Author: ChiYuan Huang <cy_huang@richtek.com>
-> +
-> +Description
-> +-----------
-> +
-> +The RTQ2886B is a single-output synchronous buck regulator with a PMBus
-> +interface. It exposes voltage, current, power, and temperature telemetry through
-> +the standard PMBus hwmon interface.
-> +
-> +The primary difference among the devices in this series is their maximum load
-> +current capability. The RTQ2880B, RTQ2882B, and RTQ2886B support maximum load
-> +currents of 20 A, 16 A, and 8 A, respectively.
-> +
-> +Sysfs entries
-> +-------------
-> +
-> +======================= =======================================================
-> +curr1_crit		Critical output current limit
-> +curr1_crit_alarm	Output current critical alarm
-> +curr1_input		Measured output current
-> +curr1_label		"iout1"
-> +
-> +in1_alarm		Input voltage alarm
-> +in1_input		Measured input voltage
-> +in1_label		"vin"
-> +
-> +in2_alarm		Output voltage alarm
-> +in2_input		Measured output voltage
-> +in2_label		"vout1"
-> +in2_rated_max           Maximum rated output voltage
-> +in2_rated_min           Minimum rated output voltage
-> +
-> +power1_input		Measured output power
-> +power1_label		"pout1"
-> +
-> +temp1_alarm             Temperature alarm
-> +temp1_input		Measured chip temperature
-> +======================= =======================================================
-> +
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 84cb98ef4c49..0bc9ee8c2b9d 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -24074,6 +24074,14 @@ F:	include/linux/rhashtable.h
->   F:	lib/rhashtable.c
->   F:	lib/test_rhashtable.c
->   
-> +RICHTEK RTQ2886B HARDWARE MONITOR DRIVER
-> +M:	ChiYuan Huang <cy_huang@richtek.com>
-> +L:	linux-hwmon@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
-> +F:	Documentation/hwmon/rtq2886b.rst
-> +F:	drivers/hwmon/pmbus/rtq2886b.c
-> +
->   RICOH R5C592 MEMORYSTICK DRIVER
->   M:	Maxim Levitsky <maximlevitsky@gmail.com>
->   S:	Maintained
-> diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
-> index fd6641316454..876e389a7ec9 100644
-> --- a/drivers/hwmon/pmbus/Kconfig
-> +++ b/drivers/hwmon/pmbus/Kconfig
-> @@ -728,6 +728,25 @@ config SENSORS_Q54SJ108A2
->   	  This driver can also be built as a module. If so, the module will
->   	  be called q54sj108a2.
->   
-> +config SENSORS_RTQ2886B
-> +	tristate "Richtek RTQ2886B"
-> +	help
-> +	  If you say yes here, you get hardware monitoring support for the
-> +	  Richtek RTQ2886B and compatible PMBus regulators.
-> +
-> +	  This driver can also be built as a module. If so, the module will
-> +	  be called rtq2886b.
-> +
-> +config SENSORS_RTQ2886B_REGULATOR
-> +	bool "Regulator support for Richtek RTQ2886B and compatible devices"
-> +	depends on SENSORS_RTQ2886B && REGULATOR
-> +	help
-> +	  If you say yes here, the driver registers a regulator device for
-> +	  the Richtek RTQ2886B through the PMBus regulator framework.
-> +
-> +	  This allows the regulator output to be controlled through the
-> +	  regulator subsystem.
-> +
->   config SENSORS_STEF48H28
->   	tristate "ST STEF48H28"
->   	help
-> diff --git a/drivers/hwmon/pmbus/Makefile b/drivers/hwmon/pmbus/Makefile
-> index b67ec382328e..88fbde32f212 100644
-> --- a/drivers/hwmon/pmbus/Makefile
-> +++ b/drivers/hwmon/pmbus/Makefile
-> @@ -67,6 +67,7 @@ obj-$(CONFIG_SENSORS_PLI1209BC)	+= pli1209bc.o
->   obj-$(CONFIG_SENSORS_PM6764TR)	+= pm6764tr.o
->   obj-$(CONFIG_SENSORS_PXE1610)	+= pxe1610.o
->   obj-$(CONFIG_SENSORS_Q54SJ108A2)	+= q54sj108a2.o
-> +obj-$(CONFIG_SENSORS_RTQ2886B)	+= rtq2886b.o
->   obj-$(CONFIG_SENSORS_STEF48H28)	+= stef48h28.o
->   obj-$(CONFIG_SENSORS_SQ24860)	+= sq24860.o
->   obj-$(CONFIG_SENSORS_STPDDC60)	+= stpddc60.o
-> diff --git a/drivers/hwmon/pmbus/rtq2886b.c b/drivers/hwmon/pmbus/rtq2886b.c
-> new file mode 100644
-> index 000000000000..fce225b5111b
-> --- /dev/null
-> +++ b/drivers/hwmon/pmbus/rtq2886b.c
-> @@ -0,0 +1,100 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Hardware monitoring driver for Richtek RTQ2886B
-> + *
-> + * Copyright (C) 2026 Richtek Technology Corp.
-> + */
-> +
-> +#include <linux/errno.h>
-> +#include <linux/i2c.h>
-> +#include <linux/kernel.h>
-> +#include <linux/module.h>
-> +#include "pmbus.h"
-> +
-> +#define RTQ2886B_PMBUS_VOUT_MIN	0x2B
-> +#define RTQ2886B_ONOFF_DEFAULT	0x1E
-> +#define RTQ2886B_N_VOLTS	65535
-> +#define RTQ2886B_STEP_UV	(1000000 / 1024)
-> +
-> +#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
-> +static const struct regulator_desc rtq2886b_reg_desc[] = {
-> +	PMBUS_REGULATOR_STEP_ONE("regulator", RTQ2886B_N_VOLTS, RTQ2886B_STEP_UV, 0),
-> +};
-> +#endif
-> +
-> +static int rtq2886b_read_word_data(struct i2c_client *i2c, int page, int phase, int reg)
-> +{
-> +	switch (reg) {
-> +	case PMBUS_MFR_VOUT_MIN:
-> +		return pmbus_read_word_data(i2c, page, phase, RTQ2886B_PMBUS_VOUT_MIN);
+In this initial implementation, the driver supports reading voltage,
+current, power and energy values, but does not yet support alerts, which
+can be added separately if needed. Also the support for the device's
+internal 32-bit energy counter reset is not yet implemented.
 
-Is this the configured minimum output voltage, or the rated minimum
-output voltage ? Normally 0x2b would be the _configured_ minimum
-output voltage, and reporting it as rated minimum output voltage would
-be wrong.
+An example device tree using this binding and driver is available at [1]
+(not currently upstreamed, as the device in question is in engineering
+phase and not yet publicly available)
 
-> +	case PMBUS_MFR_VOUT_MAX:
-> +		return pmbus_read_word_data(i2c, page, phase, PMBUS_VOUT_MAX);
+[1] https://github.com/flipperdevices/flipper-linux-kernel/blob/flipper-devel/arch/arm64/boot/dts/rockchip/rk3576-flipper-one.dtsi
 
-PMBUS_MFR_VOUT_MAX is supposed to report the _rated_ maximum output
-voltage for a chip. PMBUS_VOUT_MAX is a configurable value that limits
-the output voltage that can be set on a given board. Both may be the
-same for a chip, but usually that is not the case. The datasheet
-is not public, so I can not know what is correct here. If the chip
-reports the _rated_ maximum output voltage (read-only) with
-PMBUS_VOUT_MAX, the code is ok, but this would require a comment.
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+---
+Changes in v6:
+- Add the optional interrupts property to the binding for the alert pin, and
+  keep ti,alert-polarity-active-high for alerts routed to SMBus Alert
+  (Sashiko, Rob Herring, Guenter Roeck). Krzysztof, I kept your R-b as this
+  is the only change to the binding - please shout if you'd rather re-review
+- Drop the dummy in0 channel: bus voltages are now in0-in3 and shunt
+  voltages in4-in7 (Guenter Roeck, Sashiko)
+- Flatten the current register table and look registers up only after the
+  attribute checks (Guenter Roeck, Sashiko)
+- Size all arithmetic from the datasheet register widths and the u32 DT
+  cells, so nothing overflows on 32-bit platforms: report energy through
+  energy64 and clamp power to LONG_MAX (Sashiko)
+- Compute the shunt range in 64 bits, as the 32-bit calculation overflowed
+  and picked the wrong shunt gain at default values (Sashiko)
+- Treat power as unsigned, as per the datasheet (Sashiko)
+- Take update_interval writes as long and clamp them (Sashiko, Guenter Roeck)
+- Add a comment on how regmap_noinc_read() reads the 32-bit energy
+  registers (Guenter Roeck)
+- Account for averaging in the reported update_interval: the chip updates
+  its registers only once all averages are complete, so my v5 NB on this
+  was wrong (Sashiko)
+- Program CONFIG1 at probe: contrary to my v5 NB, the regcache sync on
+  resume had nothing to restore, so disconnected channels stayed enabled in
+  hardware (Sashiko)
+- Set max_register and describe the readable and writeable registers:
+  without max_register, regcache_sync() covered only register 0 and
+  restored nothing on resume
+- Keep CONFIG2 cached and issue the self-clearing reset with a plain SMBus
+  write below regmap, so shunt ranges and alert polarity survive suspend
+  (Sashiko)
+- Drop the driver's own copies of CONFIG1 and CONFIG2 and rely on the regmap
+  cache alone: regmap updates its cache before the bus write, so a separate
+  copy could only drift from what the next sync applies
+- Write registers one at a time, as the register pointer does not
+  auto-increment: syncing the adjacent CONFIG1 and CONFIG2 as one block left
+  CONFIG2 unwritten and failed resume with -EIO
+- Write CONFIG2 at probe, so the alert polarity applies even when every
+  channel is disconnected
+- Stop reloading CONFIG1 from the chip on suspend (Sashiko)
+- Initialise the chip directly in probe, hold one runtime PM reference per
+  enabled channel, and drop them from a devm action that runs after the
+  hwmon device is gone, closing the race with inN_enable writes (Sashiko)
+- Refuse to enable disconnected channels through inN_enable (Sashiko), and
+  reject inN_enable values other than 0 and 1
+- Size the conversion time for one channel when none is enabled, instead of
+  a U32_MAX sentinel that find_closest() took as -1 on 32-bit builds
+- Include linux/regulator/consumer.h directly
+- Reject calibration values that round to zero, and compare the full-scale
+  shunt drop against the 4x gain range without truncating it first
+- Correct the maximum update interval and drop unused includes
+- Restore the configuration when a zero reading reveals that the chip has
+  lost its calibration after an external reset (e.g. an I2C general call)
+  or a voltage glitch, as ina2xx does
+- Add Documentation/hwmon/ina4230.rst, including the limits of reset
+  detection
+- Cite the datasheet equations behind the power and energy scale
+- NB: Sashiko's concerns about pm_runtime_set_suspended() failing with a
+  non-zero usage count and about usage count underflow don't apply:
+  __pm_runtime_set_status() only checks disable_depth, and
+  pm_runtime_put_noidle() saturates at zero. The code in question is gone
+  after the PM rework anyway
+- NB: Sashiko's concern about the sign of the bus voltage: the datasheet
+  calls VBUS "2's complement value, however always positive", and 48 V is
+  30000 LSBs, well within s16
+- Tested on a board with five INA4230s on a shared I2C bus: probe-time
+  programming, runtime suspend/resume via inN_enable (including registers
+  clobbered while suspended), system suspend/resume via pm_test=devices
+  (restoring all chips from power-on state), suspend-to-RAM, and recovery
+  from an I2C general call reset
+- Link to v5: https://lore.kernel.org/r/20260330-ina4230-v5-0-eeb322d95b3a@flipper.net
 
-> +	default:
-> +		return -ENODATA;
-> +	}
-> +}
-> +
-> +static struct pmbus_driver_info rtq2886b_info = {
-> +	.pages = 1,
-> +	.format[PSC_VOLTAGE_IN] = linear,
-> +	.format[PSC_VOLTAGE_OUT] = linear,
-> +	.format[PSC_CURRENT_OUT] = linear,
-> +	.format[PSC_POWER] = linear,
-> +	.format[PSC_TEMPERATURE] = linear,
-> +	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT | PMBUS_HAVE_POUT |
-> +		   PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_VOUT | PMBUS_HAVE_STATUS_IOUT |
-> +		   PMBUS_HAVE_STATUS_INPUT | PMBUS_HAVE_STATUS_TEMP,
-> +	.read_word_data = rtq2886b_read_word_data,
-> +#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
-> +	.num_regulators = ARRAY_SIZE(rtq2886b_reg_desc),
-> +	.reg_desc = rtq2886b_reg_desc,
-> +#endif
-> +	.have_pmbus_revision = true,
-> +	.pmbus_revision = PMBUS_REV_14,
-> +};
-> +
-> +static int rtq2886b_probe(struct i2c_client *i2c)
-> +{
-> +	int ret;
-> +
-> +	/* The device requires SMBus PEC for PMBus transactions. */
-> +	i2c->flags |= I2C_CLIENT_PEC;
-> +
+Changes in v5:
+- Reworded per-channel subnodes description in the binding for clarity (Sashiko)
+- NB: Sashiko's suggestion to allow interrupts in the binding sounds premature,
+  as the alerts mechanism is not implemented yet and there are no known users
+  to test it. If anyone has hardware with the alert pins wired to an interrupt
+  line - please shout and we can test/extend it together
+- Avoid division by zero when setting the conversion time with all inputs
+  disabled (Sashiko)
+- Added the missed HWMON_I_ENABLE bits (Sashiko)
+- Dropped extra sysfs attributes for reading/writing shunt values, as the
+  implementation was potentially racy and it's unlikely anyone would resolder
+  the shunts on a running system (Sashiko)
+- Skip pm_runtime_put_noidle() for disabled (not just disconnected) channels
+  in remove and probe error path to avoid refcount underflow (Sashiko)
+- Mark CONFIG2 register as volatile, as the reset bits in it are self-clearing
+- NB: Sashiko's inquiry about the update interval being underreported due to
+  not accounting for the number of averaging samples: no, the hardware still
+  reports updates after each channels * (vbus_ct + vsh_ct), but the reported
+  value changes slowly due to the averaging
+- NB: Sashiko's inquiry about regmap_noinc_read(): same as Guenter's AI
+  feedback. No, it doesn't break the byte order, as it uses byte-sized reads
+- NB: Sashiko's inquiry about potential falling of ina->reg_config1 out of sync
+  with the hardware upon failed regmap_write() calls: yes, but it will be
+  written at the next successful write call, so the worst that can happen is
+  the averaging / conversion time can be wrong for a while. And it will return
+  a failed status for the failed write call too, so no big deal.
+- NB: Sashiko's inquiry about reg_config1 not being written out during probe:
+  it is written out when the device is runtime-resumed as the refcount gets
+  incremented during the probe function
+- Link to v4: https://lore.kernel.org/r/20260326-ina4230-v4-0-c1e312c09de7@flipper.net
 
-If this is mandatory, something like
+Changes in v4:
+- Aligned the maximum value of ti,maximum-expected-current-microamp property
+  in the binding with the one expected by the driver (Guenter Roeck)
+  "2147A ought to be enough for anybody (c)"
+- Actually requested the optional vs-supply regulator in the driver (Guenter Roeck)
+- Program the ALERT_POL bit according to the value of ti,alert-polarity-active-high
+  even though the alerts themselves are not yet implemented (Guenter Roeck)
+- Added a check for manually disabled channels in the is_enabled() function to
+  avoid reading invalid data from them (Guenter Roeck)
+- Dropped support for the single-shot mode as its operation is not clearly
+  documented in the datasheet and there is no pressing need to support it (Guenter Roeck)
+- NB: AI feedback regarding regmap_noinc_read() producing incorrect byte order on LE
+  hosts is incorrect, as its implementation does a byte-wise read and doesn't care
+  about the regmap value width or endianness flags, so it produces a 4-byte output
+  buffer in the same byte order as the device returns, which is BE in this case
+- NB: AI feedback regarding fail-path pm_runtime_put_noidle() potentially being
+  unbalanced if the probe loop failed early is technically correct but practically
+  irrelevant, as the driver will simply fail to load, and the usage count won't
+  decrease beyond zero anyway. The alternatives are cumbersome for no real benefit
+- Link to v3: https://lore.kernel.org/r/20260310-ina4230-v3-0-06ab3a77c570@flipper.net
 
-	if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_PEC))
-		return -ENODEV;
+Changes in v3:
+- Updated the description of the ti,maximum-expected-current-microamp property
+  in the binding to clarify how it is used, and drop the irrelevant mention of
+  the PMbus (Guenter Roeck)
+- Use div64_u64() instead of do_div() for the final division in the calibration value
+  calculation to avoid overflows in the denominator (Guenter Roeck)
+- Avoid overflow while scaling the voltage values on 32-bit platforms (Guenter Roeck)
+- Use regmap_noinc_read() instead of regmap_raw_read() for reading the energy values
+  to ensure that the regmap / bus driver don't wander off to adjacent registers
+  during the read operation (on INA4230 the whole 32 bits should be read from
+  the same register offset) (Guenter Roeck)
+- Remove redundant call to ina4230_set_calibration() in the current read path,
+  as the calibration value is already set when enabling the channel and restored
+  across PM changes via regcache_sync() (Guenter Roeck)
+- Add missing write_enable() function to make hwmon_in_enable writes work as
+  advertised in is_visible() (Guenter Roeck)
+- Add a check for disabled channels before calling pm_runtime_put_noidle() on them
+  to avoid refcount underflow due to imbalanced get_sync/put_noidle calls (Guenter Roeck)
+- Dropped unused include of linux/debugfs.h
+- Add missing return checks on regmap_write() calls
+- uO -> uOhm in the error message to avoid confusion
+- Move probe-time calibration after enabling runtime PM to avoid it being reverted
+  by the PM sync
+- Link to v2: https://lore.kernel.org/r/20260302-ina4230-v2-0-55b49d19d2ab@flipper.net
 
-is needed above. If it is not mandatory, the PMBus core sets the flag
-automatically if supported by the I2C/SMBus controller, and the code above
-is not needed.
+Changes in v2:
+- Replace u64/u64 division with do_div() (kernel test robot)
+- Add an example with ti,maximum-expected-current-microamp property in
+  bindings (Krzysztof Kozlowski)
+- Include the newly added binding in MAINTAINERS file (Krzysztof Kozlowski)
+- Use dev_err_probe() where appropriate in the driver (Krzysztof Kozlowski)
+- Switch to devm_regmap_field_bulk_alloc() instead of an open-coded loop
+- Add a bounds check for the calculated calibration value,
+  and a corresponding error message
+- Link to v1: https://lore.kernel.org/r/20260225-ina4230-v1-0-92b1de981d46@flipper.net
 
-It seems likely that it is not mandatory, because pmbus_init_common()
-clears the flag before reading PMBUS_CAPABILITY, and does not re-enable
-it if reading PMBUS_CAPABILITY (without it) fails. Of course, it might
-be that it is only mandatory for I2C writes, but if so that should be
-explained with a comment.
+---
+Alexey Charkov (2):
+      dt-bindings: hwmon: Add TI INA4230 4-channel I2C power monitor
+      hwmon: Add support for TI INA4230 power monitor
 
-Sorry, but since the datasheet is not public (actually, the chip
-does not even exist in public), you'll have to explain such details
-in the driver.
+ .../devicetree/bindings/hwmon/ti,ina4230.yaml      |  138 +++
+ Documentation/hwmon/ina4230.rst                    |   82 ++
+ Documentation/hwmon/index.rst                      |    1 +
+ MAINTAINERS                                        |    8 +
+ drivers/hwmon/Kconfig                              |   11 +
+ drivers/hwmon/Makefile                             |    1 +
+ drivers/hwmon/ina4230.c                            | 1096 ++++++++++++++++++++
+ 7 files changed, 1337 insertions(+)
+---
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20260219-ina4230-74a02409153d
 
-Thanks,
-Guenter
-
-> +	/*
-> +	 * The device powers up with PMBUS_ON_OFF_CONFIG configured for
-> +	 * hardware control. Configure it for PMBus-controlled operation
-> +	 * to allow regulator output enable/disable management.
-> +	 */
-> +	ret = i2c_smbus_write_byte_data(i2c, PMBUS_ON_OFF_CONFIG, RTQ2886B_ONOFF_DEFAULT);
-> +	if (ret)
-> +		return dev_err_probe(&i2c->dev, ret, "Failed to configure device\n");
-> +
-> +	return pmbus_do_probe(i2c, &rtq2886b_info);
-> +}
-> +
-> +static const struct i2c_device_id rtq2886b_id[] = {
-> +	{ .name = "rtq2886b" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(i2c, rtq2886b_id);
-> +
-> +static const struct of_device_id rtq2886b_of_match[] = {
-> +	{ .compatible = "richtek,rtq2886b" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, rtq2886b_of_match);
-> +
-> +static struct i2c_driver rtq2886b_driver = {
-> +	.driver = {
-> +		.name = "rtq2886b",
-> +		.of_match_table = rtq2886b_of_match,
-> +	},
-> +	.probe = rtq2886b_probe,
-> +	.id_table = rtq2886b_id,
-> +};
-> +module_i2c_driver(rtq2886b_driver);
-> +
-> +MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
-> +MODULE_DESCRIPTION("PMBus driver for Richtek RTQ2886B");
-> +MODULE_LICENSE("GPL");
-> +MODULE_IMPORT_NS("PMBUS");
+Best regards,
+--  
+Alexey Charkov <alchark@flipper.net>
 
