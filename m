@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154694;
-	b=UdgJhVeoe0xz3jBV6CCwSg1TO1QKFvXiZLfHhEihcs/EL+4VsjfKy1qc3BJgQR0UV71d
-	 xjBNS5VBbM78IxMvGCDZpJZr/q5Nl+7nQTw/17e3Jbcut7x41e8a1SInzYBINRBJpiYwB
-	 X5IgBbwXBzXaxp8zKsScAuzV1pyMx/s2vnPHl8GaYatEbqrQAHp+1kYifAg5m6RsSNUo+
-	 5sWNtK9QVzAm1Te03Wa4Z+EFmrg8YCACnFbrToTFDR74FP7cyszToNsOBvnA3c0wdd2KL
-	 9gg23H/xo+zLNJhOXrS+3UPN+SQZfwSd8vQ44UkMwXEIhQtNo2AenoKOK2Hxo7QgWuQ==
+	t=1796155056;
+	b=ePz46idrubMwwEL1RucyKfHzHEcfIoEj8tdnUiAGHyBToo8PmV7yGzy8ccQAYf5HERap
+	 GneTaGj7WrCV95qwz0Ii7N/b68JID45RdlOC+7A7lGl2lr1Tyakx6fQJYoVUj6rpGg31y
+	 GnXO+hUx7q6w6lOD3F2aG6YQHSlSyyrMpfmi8nlN/YtghKGFbIyWo2DLKhf33wNrmP+/j
+	 AbR8Q+4YTX+8z/UwXdSImxC4gRXoMTG2mkk4p9YwCGS8cFxNr7Iz0PtUBZ6QZX7pJS1lQ
+	 JLwn18HvJL/QL3JogrU+P3fhIrueQVARzfmECfzCPMOqXb+9t1eTClOD7DwsBXikMrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fMR9hIyq9PljcQpkP452kstEemZyqVKbJgCnXKvj5D4=;
-	b=z6LyodSP4SZ7FTb9yev9I37oOfDgZknlk5UwXqHC96W/AJM638wOl+vZCuXothfhLmjy
-	 Q/cvGebujQJDQ8w4jrFuW9TFvcNO7k8Ekg/wmL3V8p2WiSLqK+k6GBeAp3G/niJ5rhcD2
-	 kTq2AB8wtjotxtII3ObQGxDvHFSPsK7SJbVmaG89svupLHZcCs8YuLFGZ1SxUZWvfSx2w
-	 QD2BQTrBbsxGJ0/mIrM8k2CuCPf87EvpE9eX6mn8vePaHWYghpm0mlNcUOFzfJMgRscyT
-	 3re1xv1LScvi8NFY2L8a0TmYd/ovXceyBN9+X5zupxR/7nihOLSTMWZlUQXJqBOZ/NQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=iXkCSBjf8rBy6otOOzbFAwBXdHSnTMLw4/TEotrCu5Q=;
+	b=VLGaLGwNLj8SsTn6ekO8+PUSANSK6DzkXMwuHsO5V8NCEYvYU2nqwa5eQ3avmRO3cmip
+	 SKwQj7w8xb5E//Pq3l9FlHHWEsIClX17aLZ8nNOv3V9V7Tq9dGmBAHQOEvRgLb6BnMCuy
+	 KR7w12VUsyTvjbIQHGTTIbRl/jWqO4Yc5W0tkfp/KbhoRAuhivqcHsM1U7lngXol/xgbX
+	 Wm4q4fzQ6+h15OLU3iphMrcjHUBmQAC2TTo6g65X1+NG6xBQ1k4gMoBKBmPfyzCsAzvk/
+	 TKm/EUIIEbWj6KgMlAPBtTHiOaMgP43P2SvOI8HoWr3QK+cxY+jhrhLJysCT4n1Xwnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fCtn9A2z;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9kNOUfk;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F20606A327
-	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 19:51:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96F20606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF63606A320
+	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 19:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBF63606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fCtn9A2z
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-85ac281604dso6292862a34.0
-        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 11:51:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9kNOUfk
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-91e8a05ec5aso158219046d6.1
+        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 11:57:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796154692; x=1796759492; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796155055; x=1796759855; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fMR9hIyq9PljcQpkP452kstEemZyqVKbJgCnXKvj5D4=;
-        b=fCtn9A2zg/gW64i0DbF6TKVTuJhbiFGGNq/0KcB9UejY7way7ISJGvu9n3a3aNalfh
-         uAUdQch3nwTMvlnx5T36kQ/Stiaxm8cC3GZdRhVF/YqJeEI83DUf/MEV/52M3IGRRgok
-         6JyHKteUgm/haG/kK2f6Q1x34yccKgB9HrRDM51JpSkz5JsFwa25ErkkA8vIgUI5Ct75
-         PDYY7MY6RdpX2QhhrtFesPixtlKn8Yn7RC0tDhI7assmDmkHFfXb7wIz++sFVeO54N/r
-         0X3pYg+3lzdjUVn0Y6K9fopCREs7Exqb9JGqXpNzD9b0VqgBYXCDp30VfcdF6TF1E7GO
-         2Gqw==
+        bh=iXkCSBjf8rBy6otOOzbFAwBXdHSnTMLw4/TEotrCu5Q=;
+        b=U9kNOUfk/DjtKDCUrVtBe6wIqO6IsR6ix9QCv8ahfiqwHUxqtRMf2zTuh/xiDL5Kh1
+         7CqGlxtjVgqXG5BJr1aiXyZxDqNI6h0pyac3kUiy7AdDpUIA54nS42aPKbrm0Hc/NF0D
+         m1+KaVzaFDBAo+7Ky2Cp4j7Mb+s5pRaVpm0Aj9kkTqKkEsod34YGUn7vS1AtzIDci8Vf
+         3k1FJrabrmtch8jKHdS5USQWIQ7wHLD2JVYx6ZcJ4XKiXJar/eFbFLzNX1iLEABDMChm
+         mOQdp4a/cAdVnpw0k8dx8i1Jc4IiR+bVDi0yr9BGKjnrz4NCnHGxNzosTh+R7plQIYr4
+         Bo/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796154692; x=1796759492;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796155055; x=1796759855;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fMR9hIyq9PljcQpkP452kstEemZyqVKbJgCnXKvj5D4=;
-        b=TghmNRmHe8lI046YKR/hBlTo8wofxoL4piGZNtC+xwodCbahVTMocm8uZp7mUmpvip
-         iHkBuy7dbaLrB8P9KYjZfnJzpOmq3jyZdrYx3sR9UsgGU/iLroWuQEuFGbmfPEXKxB3r
-         K4cu9TTGViyxASlm+zOtnAvfV4iV0+dGJPqVW30aAxjhVIuBjwBkMxAY3OEMP/vu8pMC
-         q6q4LrvaWkdXj93t9fbF0Io0TkueIfW2K6Du26SWsgNWiUZCSvzu41dl+VoyCNjT+S5Q
-         ydKLbVbxPO8ldc0bSxYFx1d13XtkNbcMHqSqQPtResO81+PZ7C6cxKygNHQTN0hg2xt+
-         rf3Q==
-X-Gm-Message-State: APuU4Z9YwtBS0bT0aC9c/Hs+k2Zzk3t1mZgWm7U0S0p5sqJ49S7ez683
-	eeXxW5/U/BGYN2c9wriPbXmgOqTYSWY7iTjqjQwydvDc0EQCodj1qiKW7oZMRvpX0j8=
-X-Gm-Gg: AZFdTZcJp2KvJgRujg6cJrcCaKQ4G3RDeRBbrZH7TrigshaYtRpYGmXGDM9KtFFuyPI
-	6rFf0KbJPt3Ipunz4C7vLOSoR6DXu0i6AEDJlHjAEvSfB5NtrG26tQMfryZu0/y8kdY6654QKZM
-	exHSWESjq8NvxF8FMJaL5vOsSlChXJ6uMAFDh1sbKDnKvuRj1qa6oFIZwv73WrNVv6xDg/p3D2n
-	fsV9jzEvsvmycOWAa+fovykwWXossXgZATANhr2f4h/ecUfdFUdh2CF/IbJMmDDamd3V0yPm9PW
-	gSDVpBrW2BieZ96jb9AuV47cW8q0tMugTwjGAHOO2tKxZltHrL0Sx9wxz3XHv4m0HJcA3pZdPBY
-	i1Njh8AW4zIcSTEoutZ3O69QEETObUjJDbGkmxYwlRZoHD4qtbR9YCEQomWY2p26fA2mFU1GS5K
-	O85XU9FBiVQDLScJHNrGtzo3+AYSC+n1wBfCG8HfXKWSvjVX226evGFFG2KaEuM7pwzudLRbhS3
-	jltGvBzBNAOIRb5XMVOgtbCQrRxjCtQq3vvm2J2ojkz7NDoEkeo/XR9V1l4bcQh1plRnRCOQAHo
-	8kuBnAcIRXrhucoWZqMGpxAMI32wQqV0/Tx+M9ulxsMz+AdObbpYpcyPudqwr0FNTaYXKI0kB3w
-	=
-X-Received: by 2002:a05:6830:442a:b0:862:a48e:24c7 with SMTP id 46e09a7af769-86315a868a5mr40875173a34.30.1796154692597;
-        Tue, 01 Dec 2026 11:51:32 -0800 (PST)
-Received: from ?IPV6:2600:8803:e7e4:500:7f4f:87d:32a2:1768? ([2600:8803:e7e4:500:7f4f:87d:32a2:1768])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6d33sm26516933a34.18.2026.12.01.11.51.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 11:51:32 -0800 (PST)
-Message-ID: <e76ef77c-a6bc-43b1-9be5-b6b30b77ae80@baylibre.com>
-Date: Tue, 1 Dec 2026 13:51:31 -0600
+        bh=iXkCSBjf8rBy6otOOzbFAwBXdHSnTMLw4/TEotrCu5Q=;
+        b=BvR0ALASqNi3vQKFhwEMu0myCJwzGG6OZblOwjSAuNAXc/sMVbAOBcV//uoKe5KSVB
+         cCN5Cz4LEokFDyin7qZ/tu5KeZTCtWJG0TjCwPHGjDeMtmihr8LvJFb3Ux9JF0c9dE3G
+         0Rx/XSbK9tyFex1aYDeJPTt0NUAOFnMYIRPaOll9hOhlm6UKKvoivxEQ7wUYpsE+Uymy
+         0BmiMCvhPgCGTCJbXaKzluqEwKxABt7bVA2YbcGpZpS/OU2Oy+xXD6uc4PY46EoMJZpG
+         eWtMuUHcxtzKdqylfKD4nzLPvFJzrLzLQAOsAgKgoQKfyDlsC9vpsaKgWFAgfm2ionnV
+         aKIA==
+X-Gm-Message-State: APuU4Z+fcwj/ZjG/UPt8W9QStE7cMeR4TH0Xd2ZYtMpC+cQD7oSBhrp0
+	2xOBSHYD2vhx2NPqQyYHE5yS33x9rg1lfQv2FGS36hf3mWsnzZ6PoMD5nIHLdyA=
+X-Gm-Gg: AZFdTZc7TI5AK2NKFsj3rHebxrmahbVFiwdO/7A9SkAzOqbiqDpYVJ/mBk/LbeOtaa8
+	uOk4K/Fy4+FryZEzCk6gKDPDzen4IVYDHNZmU6+cbJBEXUqYttJ0fs73HCFkMje6J/cenfaQ+rr
+	u1Jp0H3i24WCTRYBlsyDKOK+MweAH3mLVPd0yIMUgg3F8PWZgkSOk9GUcVAvR6kmkeE0OrRPEz5
+	69GEwn2BvUlouksve+i+uVJHhSqSKKJBlCWCvfGrvnxwwC4LGqxe0GTeauU8NfbaiinExYFulAb
+	3NymSd0z5IXAqLZlMDsQ47uca6B7gJtAEy71JJd9mCr2+rcVPgptLue97TCwsihMY/YrXcO+Nhd
+	ihJ1hFLReOV16IZWYPZ2BFAxHfVfi3W6JeXi3uUsI6tpp0so+3TfNoppovQS4vvy3rG9JCUcWA7
+	L8vwya2sDSeOZnzmb6HdNiNvlRnXmSv657bV+plX23ACuRf6U8sZEv353xqeQIKjE4IKYCJyOTc
+	fT0wnYw1eouqDLKiSsmoNDpSwAIhqwjlkgrZj9vqkIQwvw3s+QcKCiDArtf1RBTUBsLryJxtaec
+	zdHR47lOD50IIpHkmpVSwlpBqg==
+X-Received: by 2002:a05:6214:2689:b0:921:7f26:97a1 with SMTP id 6a1803df08f44-9217f269eafmr417566156d6.16.1796155054753;
+        Tue, 01 Dec 2026 11:57:34 -0800 (PST)
+Received: from gmail.com ([2a0d:5600:24:6::11])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921347966desm328129296d6.3.2026.12.01.11.57.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 11:57:34 -0800 (PST)
+Date: Tue, 1 Dec 2026 13:57:32 -0600
+From: Kyle Meyer <kylemeyer0000@gmail.com>
+To: linux@roeck-us.net, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org
+Cc: linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: [PATCH] hwmon: (nct6683) Add customer ID for ASRock Z790 PG-ITX/TB4
+Message-ID: <aw8mrCT3wFLjeKFc@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -91,127 +92,50 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: (da9052) Tie the tsiref regulator to the hwmon
- device
-To: arina.kharlamova@mbzuai.ac.ae,
- Support Opensource <support.opensource@diasemi.com>,
- Guenter Roeck <linux@roeck-us.net>, Liam Girdwood <lgirdwood@gmail.com>,
- Mark Brown <broonie@kernel.org>, Jonathan Cameron <jic23@kernel.org>
-Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201-s2p-lpr-hwmon-v1-1-c9dacf93eae1@mbzuai.ac.ae>
-Content-Language: en-US
-From: David Lechner <dlechner@baylibre.com>
-In-Reply-To: <20261201-s2p-lpr-hwmon-v1-1-c9dacf93eae1@mbzuai.ac.ae>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On 12/1/26 1:26 PM, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> 
-> da9052_hwmon_probe() calls devm_regulator_get_enable_read_voltage() on
-> the parent MFD device, because the tsiref supply is described in the
-> PMIC node. The reference and the enable then belong to the parent and
-> are not dropped when the probe fails later or when the hwmon driver is
-> unbound. Every new bind enables the regulator once more.
-> 
-> Look the regulator up on the parent, but enable it with the plain
-> calls and disable and put it from a devm action of the hwmon device.
-> 
-> Fixes: d72fd5228c9f ("hwmon: (da9052) Use devm_regulator_get_enable_read_voltage()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
-> The tsiref regulator stays enabled after unbind or a failed probe,
-> and every bind enables it once more.
-> 
-> I found this with spec2patch. I model-checked the probe and remove paths
-> of the driver with CBMC against formal specifications of the kernel APIs
-> it calls. The specifications are checked against the kernel source, and
-> some of them are proved in Rocq against a transcription of the kernel
-> code. I also checked lock usage separately. With the help of an AI
-> coding assistant (Claude); I reviewed the analysis and the fix.
-> Compile-tested only, not tested on hardware.
-> ---
->  drivers/hwmon/da9052-hwmon.c | 37 +++++++++++++++++++++++++++++++++++--
->  1 file changed, 35 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/hwmon/da9052-hwmon.c b/drivers/hwmon/da9052-hwmon.c
-> index a795b71c54f6..428da8022695 100644
-> --- a/drivers/hwmon/da9052-hwmon.c
-> +++ b/drivers/hwmon/da9052-hwmon.c
-> @@ -391,6 +391,40 @@ static irqreturn_t da9052_tsi_datardy_irq(int irq, void *data)
->  	return IRQ_HANDLED;
->  }
->  
-> +static void da9052_tsiref_disable(void *data)
-> +{
-> +	struct regulator *tsiref = data;
-> +
-> +	regulator_disable(tsiref);
-> +	regulator_put(tsiref);
-> +}
-> +
-> +/*
-> + * The tsiref supply is a property of the parent node, so look it up there,
-> + * but let this device own the reference and the enable.
-> + */
-> +static int da9052_tsiref_enable_read_voltage(struct device *dev)
-> +{
-> +	struct regulator *tsiref;
-> +	int ret;
-> +
+ASRock Z790 PG-ITX/TB4 uses an NCT6686D with customer ID 0x161f.
 
-Could use a comment similar to the one from devm_regulator_get_enable_read_voltage()
-to explain why we use optional here (to get -ENODEV here instead of -EINVAL later).
-It is not actually optional.
+Signed-off-by: Kyle Meyer <kylemeyer0000@gmail.com>
+---
+ Documentation/hwmon/nct6683.rst | 1 +
+ drivers/hwmon/nct6683.c         | 3 +++
+ 2 files changed, 4 insertions(+)
 
-> +	tsiref = regulator_get_optional(dev->parent, "tsiref");
-> +	if (IS_ERR(tsiref))
-> +		return PTR_ERR(tsiref);
-> +
-> +	ret = regulator_enable(tsiref);
-> +	if (ret) {
-> +		regulator_put(tsiref);
-> +		return ret;
-> +	}
-> +
-> +	ret = devm_add_action_or_reset(dev, da9052_tsiref_disable, tsiref);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return regulator_get_voltage(tsiref);
-> +}
-> +
->  static int da9052_hwmon_probe(struct platform_device *pdev)
->  {
->  	struct device *dev = &pdev->dev;
-> @@ -413,8 +447,7 @@ static int da9052_hwmon_probe(struct platform_device *pdev)
->  		device_property_read_bool(pdev->dev.parent, "dlg,tsi-as-adc");
->  
->  	if (hwmon->tsi_as_adc) {
-> -		tsiref_uv = devm_regulator_get_enable_read_voltage(dev->parent,
-> -								   "tsiref");
-> +		tsiref_uv = da9052_tsiref_enable_read_voltage(dev);
-
-Why not da9052_tsiref_get_enable_read_voltage()?
-
->  		if (tsiref_uv < 0)
->  			return dev_err_probe(dev, tsiref_uv,
->  					     "failed to get tsiref voltage\n");
-> 
-> ---
-> base-commit: 32a9f95f4fd42a0b7c0b750597e68175948fd3d0
-> change-id: 20261201-s2p-lpr-hwmon-fb3f04daaa75
-> 
-> Best regards,
-> --  
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
-I made a few suggestions for improvement, but the important parts look
-correct so...
-
-Reviewed-by: David Lechner <dlechner@baylibre.com>
-
+diff --git a/Documentation/hwmon/nct6683.rst b/Documentation/hwmon/nct6683.rst
+index c47b0709c5e7..afbdeb3ac33a 100644
+--- a/Documentation/hwmon/nct6683.rst
++++ b/Documentation/hwmon/nct6683.rst
+@@ -66,6 +66,7 @@ ASRock X570			NCT6683D EC firmware version 1.0 build 06/28/19
+ ASRock X670E			NCT6686D EC firmware version 1.0 build 05/19/22
+ ASRock B650 Steel Legend WiFi	NCT6686D EC firmware version 1.0 build 11/09/23
+ ASRock Z590 Taichi		NCT6686D EC firmware version 1.0 build 01/25/21
++ASRock Z790 PG-ITX/TB4		NCT6686D EC firmware version 1.0 build 01/22/21
+ MSI B550			NCT6687D EC firmware version 1.0 build 05/07/20
+ MSI B550M			NCT6687D EC firmware version 1.0 build 05/07/20
+ MSI B650			NCT6687D EC firmware version 0.0 build 09/27/22
+diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
+index 3e8c4db0ce1f..1f3ae44e6f97 100644
+--- a/drivers/hwmon/nct6683.c
++++ b/drivers/hwmon/nct6683.c
+@@ -184,6 +184,7 @@ superio_exit(int ioreg)
+ #define NCT6683_CUSTOMER_ID_ASROCK5	0x1621
+ #define NCT6683_CUSTOMER_ID_ASROCK6	0x1633
+ #define NCT6683_CUSTOMER_ID_ASROCK7	0x163d
++#define NCT6683_CUSTOMER_ID_ASROCK8	0x161f
+ 
+ #define NCT6683_REG_BUILD_YEAR		0x604
+ #define NCT6683_REG_BUILD_MONTH		0x605
+@@ -1250,6 +1251,8 @@ static int nct6683_probe(struct platform_device *pdev)
+ 		break;
+ 	case NCT6683_CUSTOMER_ID_ASROCK7:
+ 		break;
++	case NCT6683_CUSTOMER_ID_ASROCK8:
++		break;
+ 	default:
+ 		if (!force)
+ 			return -ENODEV;
+-- 
+2.56.1
 
