@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113045;
-	b=ZR9ZoushHyq/M870Ev2hLZCd1XasFTXBrb5/Z20vqrCBcs/dMIFP2QFbOHTfomkFib7D
-	 Cuxg7VJ+ukNfW5+AyJE/rXURqW0AblNEyYo0KAHME0URg6djSXuAHVGPSIWDyMZHe6gCp
-	 +nYpxWWxqChv35dBCwc9Zau/yEsALN/DDnimLAGrpTIQQmdGHD90guKLWhwgQu+XiskvC
-	 2zt0Los1yVDl4ULnz4uC/iNbOAPCHDzN8UFeOwxlSguckxQcSnvheaS7itSOeShJnXsU5
-	 wApmJLTh0ZwWBrPk5k+QslN85pFPiF8TR8UkVax31lUGmd4LrMeYSQwyxLlkBBRfLmQ==
+	t=1796113048;
+	b=VoOc0ED4N3MnXrprHtL1l3jXfX6+kLJCiyPBErbB03iwjo3WmeBJGkSfcWCS8FSyMAR7
+	 kDEdboRpZMx3cJln0nNFmjPOJnqat9BGsqliEik07g0EQarkXEYq2iYL2QwA+lX2vdyYb
+	 KWPNM0pd2tPi+9J4+GQZ48QtA49Lks20WkCNT+vdIp5s9fQz2VvmHpElKSq+35mqgIIti
+	 v5LBmSqa91utQfjxZNW7vmQLLw+S/Tmq1kVQVl5S90l7CO3b31l1jikI4C9NCbfBDrPqA
+	 UDZgzq/cqMLwcNiU+kOcVPt8f7fl8E54QqmZ4tnggpnKkZ54NsU+2wcbcJ3YMz7lfVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113048;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=YBLMt5LOMajnafZwYB7FvgVP6mT9Z3nlPB/Da2++A/o=;
-	b=G7sgWpyH6hFkyoI4L3zZ9QIhtk5bTEbgxEkHODBvQ5LzkDnVqIOm7B859Lz+FiW4Q7oa
-	 65HOx5Rgqfu5DQXojuxXgtJGqOPR/JcxeX44h8Xk2P4zivb6AF1HtJT7UGx1O1kPGDOn7
-	 gsM+UCMiO9fLkjhG4NEHWUJY8aE0UT5uLk7HnKfV71J12SOk9B4FWgd8dR/TW3qNFmfNR
-	 eZuZOmSQwGBTPlLsI6IlRCTOZP7pUccVOi4QXzpwiVIq4P5xKZXiCgY6yapqLWDFuUF61
-	 TGp1bzgBbGtnB37IzYRve8ezwVQ4Ey2fa7lyWYhB/agprc+mrtOJ6QvwypR26yWX1cg==
+	bh=AVl3mVH0+ScIzsYNLSbshJWHNWmqXs7LAgWSbHOtFTM=;
+	b=Zgo1n42BM4iJOa9d15NrTUcBkTpj9T0bU2hbHNLPgZtoDu9MFhCwBQ7VG0uNWvLq6Daj
+	 b/xDcuWR9JEmpNeRMr3hBLfc0pxPfOTldn/6MeMi0EBSaiIjbfQtU+kxYgmZ2ncFix54z
+	 mrndSn94w3nc7YN9f2E6R72vEpmfHMFboj0cQclVDe2O9xP+nnPpQKXMBwurcsqp5mY14
+	 CUrU6H/ykSV2valSCaz/3tF94UUnm5uA/QEsNZ7xVOrP3EFWwXOH48pg5qJsxCoA8kRsW
+	 D6cYLssn8LYFDZATTXNRq0He5Chqo/kCrhM56+9Ki9n4sg2pNk1ot3fGmkYNqAq9IXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=flipper.net;
 	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=3DR7AEmq;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=qcq9Vj+E;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37AF9606A683
-	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 08:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37AF9606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC123606A692
+	for <linux-hwmon@vger.kernel.org>; Tue,  1 Dec 2026 08:17:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC123606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=3DR7AEmq
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e47347279so6969489f8f.1
-        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 00:17:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=qcq9Vj+E
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48e09aa5264so6659932f8f.2
+        for <linux-hwmon@vger.kernel.org>; Tue, 01 Dec 2026 00:17:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796113043; x=1796717843; darn=vger.kernel.org;
+        d=flipper.net; s=google; t=1796113045; x=1796717845; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YBLMt5LOMajnafZwYB7FvgVP6mT9Z3nlPB/Da2++A/o=;
-        b=3DR7AEmqruPhgXwBz4Rl8jwdetFr5vSpbQjUY6+I4dkXo42TTiJhEJaaar73dG9BwM
-         QZ1fPucBvAwDdAivDLS6lGVcL8AiySTLZUXUj2SVHq4U8HOYrMj/UF9RFj7L6x5vasLp
-         AcWBiHSekW+4tav1MiWUITgOFDi7x/xL0awQ1YQCMVqj4jhGCvusvt4cfnpb03KcPLJd
-         dNijPylKDWipcKioIDaZ3IDt3WoJbEYFftyuKfF/cKgvtBtSiUdRcXCfAP2sId+VnHTB
-         OZuYjfkPgoljrFuJ1CIr/x+x6eMc4MM1iEi0ZvVzBVS5WLnx07gwvrJOamIRWRSty5+t
-         wDfQ==
+        bh=AVl3mVH0+ScIzsYNLSbshJWHNWmqXs7LAgWSbHOtFTM=;
+        b=qcq9Vj+EON3d6OKoOZLLR5au3uA5yqxKiZ9+Q07PvjJ61R12Mk85dPB1XfbjsLlMcK
+         whYRyQwUmzm5NAiFiYB94d/AsWTGpq6gKCyjBxnFd6OYOgyPv7GmYFBea2fIY7uJ5EFo
+         9VN6VsWlCvx74qUdfOjdcy1mk5yH79akt7rY7D4oWEZyRUQ926/mq0pS7H3yz7IeL4cN
+         9GvtXfHFJRLIU2ZljQm3OFSDhS1KmSSPR9+MvqmNMc6boel/zHWa5YkJahroIlt9oafv
+         +OgSm0Te81km+kVyl4Zzz7ohnSbzWuXwq0exIWFkcI4pjUKM6r0HIaAMt+NwnE/mJ5yI
+         KKJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796113043; x=1796717843;
+        d=1e100.net; s=20260707; t=1796113045; x=1796717845;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YBLMt5LOMajnafZwYB7FvgVP6mT9Z3nlPB/Da2++A/o=;
-        b=xhtcjUFFCsgRcbPUO9Nwcv0NETQ1HH2rZgqANEmQE/pSBvVeWHaRhM6QD66XBGpYim
-         GRzZo2urW77nihj5k0xM5eNZVuER/xcFaB4LsaXp3x1ESxIWyf6p4bxv6GsOQYIRLyK1
-         y/Rj5B1JmuUE8f/C6xG4tgEUPFcHiM1kqhClbnc5VXPkXwuLq+mDOjqtqkZHY7/O0Kvq
-         c4rUPF3Pog863lTIE+nPtqmzaZrCxd4hmRPZWwh6sq3qyizIvg1V3plbPjSemnoxIuxp
-         QNbjwZ6VoWDmtp0F0unw1rFWTqa+rtYdeLmVWVJQRIAeMdeI6fyZ817pY1pKB3hDlGI0
-         jGAQ==
-X-Gm-Message-State: APuU4Z8kgrcJdEl0e0lN1ZBkWFSJ7jCWXqkLeuQT3MQQekirUOY++cNq
-	x6X9yR6rU6zUq0AkaZuzL+4VJ0kZos4jTND1C7HrTWasdOinadlbpFCk0N2XhoXGg88=
-X-Gm-Gg: AZFdTZejgSIKvT9/cl7fQQLJfNvAL9zLrR2r3gAuN2nQ2whXYclPkqw8L9lGmWu0b4c
-	qrU+3po0pEJurrsVyzpxMK5onyKglKaIuaHsWh3Y3sisThR9gFSVFeXoddihUA/u7r2kK8cv1b0
-	68ZC0DDiatv+MkN1o1yNHpbIFt8wvIc1K1CZMhJPAhVMoujvkMSbDYoHMDLlns6JCjjjAgTr5zH
-	RbUvdsHt4xuuzG5dgOg5sp6H2yIr5K8adI3lTnWTw42abvqbRSHfUzjHfsFjY9OaauOVTGOY5Qm
-	sNFVBW2ynVq6uI7/qktN8JGBdwznB++OHDHpQJikppqBkfF4mN1i9zRAz6cC4jnhbbiNh1eYzQL
-	l0yNYDUkpmvBtDCJt78ws9u24KurLjeWWaAvurS6S2qgOPdcnAJsuXCdwLjOhEP1a0UCTfCqhzp
-	7S8rpttIJnLQ23DawmZ7tzrOG1cMntuuLRFDbfp5NaUFjkWwKw05cQtG0NYri9G/acssdlRxgHy
-	GWXxzm+KY/Swz1eh5ZMA9S1IJL9OAHYvz9Vr1IzCOlnvcTGk0OwxZpSXoKeuIcGyVxOfCZWZPO+
-	XBYa84jFNcOMPXg3vtskJZXw6uJ4tae6kjVpF4Om5fb+Z4/QychKVmzM3iR7mHqzZGxxIWrkWR2
-	8Pq0l/+muPA==
-X-Received: by 2002:a05:6000:400b:b0:4a8:dbbd:69ab with SMTP id ffacd0b85a97d-4abb4f58c75mr69350147f8f.27.1796113042538;
-        Tue, 01 Dec 2026 00:17:22 -0800 (PST)
+        bh=AVl3mVH0+ScIzsYNLSbshJWHNWmqXs7LAgWSbHOtFTM=;
+        b=RjASbcBD1ngrhdyz3b4cc8rwzl11M093vtlPCj2LgagYsBVYZDR6Ep8iXkuucHAKN+
+         QOdWvR3WLXoIVQUVKqElHMXHmgvfnAdO+4aA7SMC/1TRXAJiKDS2zTITJmcMJfyJl12q
+         dQKIGDSl9M7m19vpMVqoygN1jvV4tTL9psn5Qlfzaj1PKunr57neQCD4okF8hlu0agMW
+         hRe7UgejmSwjnNLgBaGc3OoshXpkobsHlT5yrQnYlrH1W2HvGqe9desU6IIs9syWRLJK
+         tRxvrbXhCHBYz5kvj9PFTGF7O7CCuz4cK2lF6Xl8NJIrTAnQ4IWuNTqzfvrDPLGEO+F2
+         Rpuw==
+X-Gm-Message-State: APuU4Z/NXYFYBgHICKO7b99gXjF3BWfEefavZgH5Nh3fOOmWVefzTm31
+	17+VblFZj7FoxeXDIglHAfFiDEepo3+g4kOPflfoGbAoZ1qkpvmW8CzFWwBD6+9ydRg=
+X-Gm-Gg: AZFdTZcBvMKsc1GhSIZhmHKXRxCyT34+UGTHbR7NSeJ2peo2FhtlcPKJ+7SypLIJWz8
+	kg+q2lxccNWH9o7B7FlTUVdwLovwla7tO1lATv0qmKC+5N1IXO90hkMTEsPC+53/yB1Z8EtY9+J
+	Oz70FTU8jIQhgrgdDpm9KQtq4c6yJXmWrkx0jcHp9Su2WFcLjY2gnilXxE3waFMIDMBOD9B2i85
+	9r5ikMPdurCl2sC39cOAzPC+d7cezxcLm2FDi9MAPIA4VuCyLyjKAlwGzdiPKJR41DFFyCaFHo+
+	eoPSqEmejZ9j8Od6nGMfxccuKlJxSwajRTVwbviCz+wpw4upH9KL+LQcQh8/6/rMnAAoW2pvmKt
+	AADS6FjfgO6XcVGakrGjzRC14wOzrcRKhT/8JfqIdPpP6Xszus4TxhJoFlXh649pjgt58R46Ehb
+	qWIF747k3ZiKiHp2EXIfvDXkjEC1jLyYMP2+piHCcrns2cuq+Kg4YZEf8Wr0I89O962p0YDhW2c
+	faIiXvm4HuZwUSbY/6OcwC/jxvlPo3Z7u5V6RAYux4JYbI6dP3YKCXwQV7xHutDRz2651WkwXLa
+	jzyXB497d/bVlhjISHpJav1ZufJSAZatxguYWLrdsm2CQ9L4rFHkgpuraOzf36t5UBckgRkXw6c
+	L3gcS2lN3Eg==
+X-Received: by 2002:adf:e189:0:b0:4b7:6a63:89b2 with SMTP id ffacd0b85a97d-4b76a638a20mr47714712f8f.20.1796113045161;
+        Tue, 01 Dec 2026 00:17:25 -0800 (PST)
 Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm78984722f8f.55.2026.12.01.00.17.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm78984722f8f.55.2026.12.01.00.17.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:17:22 -0800 (PST)
+        Tue, 01 Dec 2026 00:17:24 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Date: Tue, 01 Dec 2026 12:17:16 +0400
-Subject: [PATCH v6 1/2] dt-bindings: hwmon: Add TI INA4230 4-channel I2C
- power monitor
+Date: Tue, 01 Dec 2026 12:17:17 +0400
+Subject: [PATCH v6 2/2] hwmon: Add support for TI INA4230 power monitor
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-ina4230-v6-1-6b389e3b48bd@flipper.net>
+Message-Id: <20261201-ina4230-v6-2-6b389e3b48bd@flipper.net>
 References: <20261201-ina4230-v6-0-6b389e3b48bd@flipper.net>
 In-Reply-To: <20261201-ina4230-v6-0-6b389e3b48bd@flipper.net>
 To: Alexey Charkov <alchark@flipper.net>, 
@@ -105,190 +104,1282 @@ To: Alexey Charkov <alchark@flipper.net>,
  Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>
 Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5551; i=alchark@flipper.net;
- h=from:subject:message-id; bh=CKxFKO1vDou3sDETXM/ZNOFj2a+yK6GDY3dog0XLavw=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTzNfXrPoqx9lNKdL2av+HYpHgWgxidyo9K/7h7G+dMY
- Pv1cfbLjoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- 0EjHWMeIgYtTAKb6jizD/6DsDHNu7a+zau/+utq8rfDB1r6eAAHvEiWG368mhB+YNYHhv2/von8
- +Whqu8zaImBXaVpk8ir8i8mLNMt+jzEnvCg6s4QIA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=38941; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=SFV+f+KijI40HwqxwH9h+4l+gQG4I1acJYLwZ8ldUGo=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTzNfW3LGSVa979MWPW9P1eB0+edAoO0RLkfXXZmtEh5
+ cTmQ+9aOyayMIhxMViKKbLM/bbEdqoR36xdHh5fYeawMoEMkRZpYAACFga+3MS8UiMdIz1TbUM9
+ QyMdYx0jBi5OAZjqBDOG/0WrVAOa0ndNePqz48Hd+zPf7RGI/CridL3vJ5uyQnmmnAAjw+eidT8
+ WO+bnuF85u2BidFTo1Mhb7afEP0mULuw3fTlXmwkA
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-Add TI INA4230, which is a 48V 4-channel 16-bit I2C-based
-current/voltage/power/energy monitor with alert function.
+Add a driver for the TI INA4230, a 4-channel power monitor with I2C
+interface.
 
-Link: https://www.ti.com/product/INA4230
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+The driver supports voltage, current, power and energy measurements, but
+skips the alert functionality in this initial implementation.
+
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
- .../devicetree/bindings/hwmon/ti,ina4230.yaml      | 138 +++++++++++++++++++++
- MAINTAINERS                                        |   6 +
- 2 files changed, 144 insertions(+)
+ Documentation/hwmon/ina4230.rst |   82 +++
+ Documentation/hwmon/index.rst   |    1 +
+ MAINTAINERS                     |    2 +
+ drivers/hwmon/Kconfig           |   11 +
+ drivers/hwmon/Makefile          |    1 +
+ drivers/hwmon/ina4230.c         | 1096 +++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 1193 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml b/Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml
+diff --git a/Documentation/hwmon/ina4230.rst b/Documentation/hwmon/ina4230.rst
 new file mode 100644
-index 000000000000..40bf0841f1d2
+index 000000000000..0cc286c78d0b
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml
-@@ -0,0 +1,138 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/hwmon/ti,ina4230.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/Documentation/hwmon/ina4230.rst
+@@ -0,0 +1,82 @@
++.. SPDX-License-Identifier: GPL-2.0-only
 +
-+title: Texas Instruments INA4230 quad-channel power monitors
++Kernel driver ina4230
++=====================
 +
-+maintainers:
-+  - Alexey Charkov <alchark@flipper.net>
++Supported chips:
 +
-+description: |
-+  The INA4230 is a 48V quad-channel 16-bit current, voltage, power and energy
-+  monitor with an I2C interface.
++  * Texas Instruments INA4230
 +
-+  Datasheet:
-+    https://www.ti.com/product/INA4230
++    Prefix: 'ina4230'
 +
-+properties:
-+  compatible:
-+    enum:
-+      - ti,ina4230
++    Addresses: I2C 0x40 - 0x4f
 +
-+  reg:
-+    maxItems: 1
++    Datasheet: Publicly available at the Texas Instruments website
 +
-+  "#address-cells":
-+    description: Required only if a child node is present.
-+    const: 1
++	       https://www.ti.com/product/INA4230
 +
-+  "#size-cells":
-+    description: Required only if a child node is present.
-+    const: 0
++Author: Alexey Charkov <alchark@flipper.net>
 +
-+  interrupts:
-+    description: Optional alert interrupt.
-+    maxItems: 1
++Description
++-----------
 +
-+  vs-supply:
-+    description: phandle to the regulator that provides the VS supply typically
-+      in range from 1.7 V to 5.5 V.
++The Texas Instruments INA4230 monitors shunt voltage and bus voltage on up to
++four channels. It calculates current, power and accumulated energy for each
++channel in hardware, scaled by a per-channel calibration value.
 +
-+  ti,alert-polarity-active-high:
-+    description: Alert pin is asserted based on the value of Alert polarity Bit
-+      of the CONFIG2 register. Default value is 0, for which the alert pin
-+      toggles from high to low during faults. When this property is set, the
-+      corresponding register bit is set to 1, and the alert pin toggles from
-+      low to high during faults.
-+    $ref: /schemas/types.yaml#/definitions/flag
++The driver derives the calibration from the shunt resistance and the maximum
++expected current of each channel, as described in
++Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml. The current LSB is
++the maximum expected current divided by 2^15, and the 4x shunt gain is enabled
++on channels where that current drops no more than 20.48 mV across the shunt.
 +
-+patternProperties:
-+  "^input@[0-3]$":
-+    description: Optional subnodes for four input channels. Each subnode
-+      describes one input channel. Input channels default to enabled in the
-+      chip. Unless channels are explicitly disabled in device-tree, input
-+      channels will be enabled.
-+    type: object
-+    additionalProperties: false
-+    properties:
-+      reg:
-+        description: Must be 0, 1, 2 or 3, corresponding to the IN1, IN2, IN3
-+          or IN4 ports of the INA4230, respectively.
-+        enum: [ 0, 1, 2, 3 ]
++By default, all connected channels are enabled, with 4 samples averaged and a
++1.1 ms conversion time for both bus and shunt voltage.
 +
-+      label:
-+        description: name of the input source
++Alert functions are not supported.
 +
-+      shunt-resistor-micro-ohms:
-+        description: shunt resistor value in micro-Ohm
++Sysfs entries
++-------------
 +
-+      ti,maximum-expected-current-microamp:
-+        description: |
-+          This value indicates the maximum current in microamps that you can
-+          expect to measure with ina4230 in your circuit.
++======================= =======================================================
++in[0-3]_label           Voltage channel labels
++in[0-3]_enable          Voltage channel enable controls
++in[0-3]_input           Bus voltage (mV) channels
++in[4-7]_input           Shunt voltage (mV) for channels 1 to 4 respectively
++curr[1-4]_input         Current (mA) measurement channels
++power[1-4]_input        Power (uW) measurement channels
++energy[1-4]_input       Energy (uJ) accumulated by the chip since its last
++                        reset. Overflow of the 32-bit hardware accumulator is
++                        not handled.
++samples                 Number of samples used in the averaging mode.
 +
-+          This value will be used to calculate the Current_LSB to maximize the
-+          available precision while ensuring your expected maximum current fits
-+          within the chip's ADC range. It will also enable built-in shunt gain
-+          to increase ADC granularity by a factor of 4 if the provided maximum
-+          current / shunt resistance combination does not produce more than
-+          20.48 mV drop at the shunt.
-+        minimum: 32768
-+        maximum: 2147483647
-+        default: 32768000
++                        Supports the list of number of samples:
 +
-+    required:
-+      - reg
++                          1, 4, 16, 64, 128, 256, 512, 1024
 +
-+required:
-+  - compatible
-+  - reg
++update_interval         Data conversion time in millisecond, following:
 +
-+allOf:
-+  - $ref: hwmon-common.yaml#
++                          update_interval = C x S x (BC + SC)
 +
-+unevaluatedProperties: false
++                          * C:	number of enabled channels
++                          * S:	number of samples
++                          * BC:	bus-voltage conversion time in millisecond
++                          * SC:	shunt-voltage conversion time in millisecond
 +
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++                        Affects both Bus- and Shunt-voltage conversion time.
++                        Note that setting update_interval to 0ms sets both BC
++                        and SC to 140 us (minimum conversion time).
++======================= =======================================================
 +
-+        power-sensor@44 {
-+            compatible = "ti,ina4230";
-+            reg = <0x44>;
-+            vs-supply = <&vdd_3v0>;
-+            ti,alert-polarity-active-high;
-+            #address-cells = <1>;
-+            #size-cells = <0>;
++Chip reset
++----------
 +
-+            input@0 {
-+                reg = <0x0>;
-+                /*
-+                 * Input channels are enabled by default in the device and so
-+                 * to disable, must be explicitly disabled in device-tree.
-+                 */
-+                status = "disabled";
-+            };
-+
-+            input@1 {
-+                reg = <0x1>;
-+                shunt-resistor-micro-ohms = <50000>;
-+                ti,maximum-expected-current-microamp = <300000>;
-+            };
-+
-+            input@2 {
-+                reg = <0x2>;
-+                label = "VDD_5V";
-+                shunt-resistor-micro-ohms = <10000>;
-+                ti,maximum-expected-current-microamp = <5000000>;
-+            };
-+
-+            input@3 {
-+                reg = <0x3>;
-+            };
-+        };
-+    };
++The chip returns to its power-up defaults after an externally triggered reset,
++such as an I2C general call, or a voltage glitch. When a current, power or
++energy reading comes back zero, the driver checks whether the chip has lost its
++calibration and, if so, restores its configuration. The read then waits up to
++100 ms for a fresh conversion and fails with -EAGAIN if none arrives, as with
++long averaging settings. The energy accumulators restart from zero after such
++a reset. A reset goes unnoticed while only voltages are being read, and until
++it is noticed, shunt voltages on channels using the 4x gain read four times
++too low.
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index ddfcd077d96e..f113760f6efc 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -106,6 +106,7 @@ Hardware Monitoring Kernel Drivers
+    ina233
+    ina238
+    ina3221
++   ina4230
+    inspur-ipsps1
+    intel-m10-bmc-hwmon
+    ionic-hwmon
 diff --git a/MAINTAINERS b/MAINTAINERS
-index e7652ab2061a..5aed784b245d 100644
+index 5aed784b245d..06ac8a4ac374 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -13166,6 +13166,12 @@ S:	Maintained
- F:	Documentation/hwmon/ina233.rst
- F:	drivers/hwmon/pmbus/ina233.c
+@@ -13171,6 +13171,8 @@ M:	Alexey Charkov <alchark@flipper.net>
+ L:	linux-hwmon@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml
++F:	Documentation/hwmon/ina4230.rst
++F:	drivers/hwmon/ina4230.c
  
-+INA4230 HWMON DRIVER
-+M:	Alexey Charkov <alchark@flipper.net>
-+L:	linux-hwmon@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/hwmon/ti,ina4230.yaml
-+
  INDEX OF FURTHER KERNEL DOCUMENTATION
  M:	Carlos Bilbao <carlos.bilbao@kernel.org>
- S:	Maintained
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 1035b8ac6e57..82de2a03833b 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2501,6 +2501,17 @@ config SENSORS_INA3221
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called ina3221.
+ 
++config SENSORS_INA4230
++	tristate "Texas Instruments INA4230 Quad Current/Voltage Monitor"
++	depends on I2C
++	select REGMAP_I2C
++	help
++	  If you say yes here you get support for the TI INA4230 Quad
++	  Current/Voltage Monitor.
++
++	  This driver can also be built as a module. If so, the module
++	  will be called ina4230.
++
+ config SENSORS_SPD5118
+ 	tristate "SPD5118 Compliant Temperature Sensors"
+ 	depends on I3C_OR_I2C
+diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
+index d1f1d5d24227..03d5fa4b02ac 100644
+--- a/drivers/hwmon/Makefile
++++ b/drivers/hwmon/Makefile
+@@ -111,6 +111,7 @@ obj-$(CONFIG_SENSORS_INA209)	+= ina209.o
+ obj-$(CONFIG_SENSORS_INA2XX)	+= ina2xx.o
+ obj-$(CONFIG_SENSORS_INA238)	+= ina238.o
+ obj-$(CONFIG_SENSORS_INA3221)	+= ina3221.o
++obj-$(CONFIG_SENSORS_INA4230)	+= ina4230.o
+ obj-$(CONFIG_SENSORS_INTEL_M10_BMC_HWMON) += intel-m10-bmc-hwmon.o
+ obj-$(CONFIG_SENSORS_IONIC)	+= ionic-hwmon.o
+ obj-$(CONFIG_SENSORS_ISL28022)	+= isl28022.o
+diff --git a/drivers/hwmon/ina4230.c b/drivers/hwmon/ina4230.c
+new file mode 100644
+index 000000000000..cb7750abdbf5
+--- /dev/null
++++ b/drivers/hwmon/ina4230.c
+@@ -0,0 +1,1096 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * INA4230 Quad Current/Voltage Monitor
++ *
++ * Based on INA3221 driver by Texas Instruments Incorporated - https://www.ti.com/
++ * Adapted for INA4230 by Alexey Charkov <alchark@flipper.net>
++ */
++
++#include <linux/bitfield.h>
++#include <linux/byteorder/generic.h>
++#include <linux/hwmon.h>
++#include <linux/i2c.h>
++#include <linux/math.h>
++#include <linux/math64.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/pm_runtime.h>
++#include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
++#include <linux/util_macros.h>
++
++#define INA4230_DRIVER_NAME			"ina4230"
++
++#define INA4230_SHUNT_VOLTAGE_CH1		0x00
++#define INA4230_BUS_VOLTAGE_CH1			0x01
++#define INA4230_CURRENT_CH1			0x02
++#define INA4230_POWER_CH1			0x03
++#define INA4230_ENERGY_CH1			0x04
++#define INA4230_CALIBRATION_CH1			0x05
++#define INA4230_ALERT_LIMIT1			0x06
++#define INA4230_ALERT_CONFIG1			0x07
++#define INA4230_SHUNT_VOLTAGE_CH2		0x08
++#define INA4230_BUS_VOLTAGE_CH2			0x09
++#define INA4230_CURRENT_CH2			0x0A
++#define INA4230_POWER_CH2			0x0B
++#define INA4230_ENERGY_CH2			0x0C
++#define INA4230_CALIBRATION_CH2			0x0D
++#define INA4230_ALERT_LIMIT2			0x0E
++#define INA4230_ALERT_CONFIG2			0x0F
++#define INA4230_SHUNT_VOLTAGE_CH3		0x10
++#define INA4230_BUS_VOLTAGE_CH3			0x11
++#define INA4230_CURRENT_CH3			0x12
++#define INA4230_POWER_CH3			0x13
++#define INA4230_ENERGY_CH3			0x14
++#define INA4230_CALIBRATION_CH3			0x15
++#define INA4230_ALERT_LIMIT3			0x16
++#define INA4230_ALERT_CONFIG3			0x17
++#define INA4230_SHUNT_VOLTAGE_CH4		0x18
++#define INA4230_BUS_VOLTAGE_CH4			0x19
++#define INA4230_CURRENT_CH4			0x1A
++#define INA4230_POWER_CH4			0x1B
++#define INA4230_ENERGY_CH4			0x1C
++#define INA4230_CALIBRATION_CH4			0x1D
++#define INA4230_ALERT_LIMIT4			0x1E
++#define INA4230_ALERT_CONFIG4			0x1F
++#define INA4230_CONFIG1				0x20
++#define INA4230_CONFIG2				0x21
++#define INA4230_FLAGS				0x22
++#define INA4230_MANUFACTURER_ID			0x7E
++#define INA4230_DEVICE_ID			0x7F
++
++#define INA4230_CALIBRATION_MASK		GENMASK(14, 0)
++
++#define INA4230_ALERT_CHANNEL_MASK		GENMASK(4, 3)
++#define INA4230_ALERT_MASK			GENMASK(2, 0)
++/* Shunt voltage over limit */
++#define INA4230_ALERT_MASK_SOL			0x1
++/* Shunt voltage under limit */
++#define INA4230_ALERT_MASK_SUL			0x2
++/* Bus voltage over limit */
++#define INA4230_ALERT_MASK_BOL			0x3
++/* Bus voltage under limit */
++#define INA4230_ALERT_MASK_BUL			0x4
++/* Power over limit */
++#define INA4230_ALERT_MASK_POL			0x5
++
++#define INA4230_CONFIG1_ACTIVE_CHANNEL_MASK	GENMASK(15, 12)
++#define INA4230_CONFIG1_AVG_MASK		GENMASK(11, 9)
++#define INA4230_CONFIG1_VBUSCT_MASK		GENMASK(8, 6)
++#define INA4230_CONFIG1_VSHCT_MASK		GENMASK(5, 3)
++#define INA4230_CONFIG1_MODE_MASK		GENMASK(2, 0)
++#define INA4230_MODE_POWERDOWN			0
++#define INA4230_MODE_SHUNT_SINGLE		1
++#define INA4230_MODE_BUS_SINGLE			2
++#define INA4230_MODE_BUS_SHUNT_SINGLE		3
++#define INA4230_MODE_POWERDOWN1			4
++#define INA4230_MODE_SHUNT_CONTINUOUS		5
++#define INA4230_MODE_BUS_CONTINUOUS		6
++#define INA4230_MODE_BUS_SHUNT_CONTINUOUS	7
++
++#define INA4230_CONFIG2_RST			BIT(15)
++#define INA4230_CONFIG2_ACC_RST_MASK		GENMASK(11, 8)
++#define INA4230_CONFIG2_CNVR_MASK		BIT(7)
++#define INA4230_CONFIG2_ENOF_MASK		BIT(6)
++#define INA4230_CONFIG2_ALERT_LATCH		BIT(5)
++#define INA4230_CONFIG2_ALERT_POL		BIT(4)
++#define INA4230_CONFIG2_RANGE_MASK		GENMASK(3, 0)
++#define INA4230_CONFIG2_RANGE_CH(x) \
++		FIELD_PREP(INA4230_CONFIG2_RANGE_MASK, BIT((x)))
++
++#define INA4230_FLAGS_LIMIT4_ALERT		BIT(15)
++#define INA4230_FLAGS_LIMIT3_ALERT		BIT(14)
++#define INA4230_FLAGS_LIMIT2_ALERT		BIT(13)
++#define INA4230_FLAGS_LIMIT1_ALERT		BIT(12)
++#define INA4230_FLAGS_ENERGY_OVERFLOW_CH4	BIT(11)
++#define INA4230_FLAGS_ENERGY_OVERFLOW_CH3	BIT(10)
++#define INA4230_FLAGS_ENERGY_OVERFLOW_CH2	BIT(9)
++#define INA4230_FLAGS_ENERGY_OVERFLOW_CH1	BIT(8)
++#define INA4230_FLAGS_CVRF			BIT(7)
++#define INA4230_FLAGS_MATH_OVERFLOW		BIT(6)
++
++#define INA4230_RSHUNT_DEFAULT			10000
++/* Longest wait for fresh data after reset recovery, under the hwmon lock */
++#define INA4230_RECOVERY_TIMEOUT_US		(100 * USEC_PER_MSEC)
++#define INA4230_CONFIG_DEFAULT \
++		(FIELD_PREP(INA4230_CONFIG1_ACTIVE_CHANNEL_MASK, 0xF) | \
++		FIELD_PREP(INA4230_CONFIG1_AVG_MASK, 0x1) | \
++		FIELD_PREP(INA4230_CONFIG1_VBUSCT_MASK, 0x4) | \
++		FIELD_PREP(INA4230_CONFIG1_VSHCT_MASK, 0x4) | \
++		FIELD_PREP(INA4230_CONFIG1_MODE_MASK, 0x7))
++#define INA4230_CONFIG_CHx_EN(x) \
++		FIELD_PREP(INA4230_CONFIG1_ACTIVE_CHANNEL_MASK, BIT((x)))
++
++enum ina4230_channels {
++	INA4230_CHANNEL1,
++	INA4230_CHANNEL2,
++	INA4230_CHANNEL3,
++	INA4230_CHANNEL4,
++	INA4230_NUM_CHANNELS
++};
++
++/**
++ * struct ina4230_input - channel input source specific information
++ * @label: label of channel input source
++ * @shunt_resistor: shunt resistor value of channel input source
++ * @shunt_gain: gain of shunt voltage for current calculation
++ * @max_expected_current: maximum expected current in micro-Ampere for ADC
++ *			  calibration
++ * @current_lsb_uA: current LSB in micro-Amperes
++ * @disconnected: connection status of channel input source
++ */
++struct ina4230_input {
++	const char *label;
++	u32 shunt_resistor;
++	int shunt_gain;
++	u32 max_expected_current;
++	u32 current_lsb_uA;
++	bool disconnected;
++};
++
++/**
++ * struct ina4230_data - device specific information
++ * @pm_dev: Device pointer for pm runtime
++ * @regmap: Register map of the device
++ * @inputs: Array of channel input source specific structures
++ * @alert_active_high: flag indicating alert polarity is active high
++ */
++struct ina4230_data {
++	struct device *pm_dev;
++	struct regmap *regmap;
++	struct ina4230_input inputs[INA4230_NUM_CHANNELS];
++	bool alert_active_high;
++};
++
++/* Returns 1 if the channel is enabled, 0 if not, or a negative error code */
++static int ina4230_is_enabled(struct ina4230_data *ina, int channel)
++{
++	unsigned int config;
++	int ret;
++
++	if (!pm_runtime_active(ina->pm_dev) || ina->inputs[channel].disconnected)
++		return 0;
++
++	ret = regmap_read(ina->regmap, INA4230_CONFIG1, &config);
++	if (ret)
++		return ret;
++
++	return !!(config & INA4230_CONFIG_CHx_EN(channel));
++}
++
++/* Lookup table for Bus and Shunt conversion times in usec */
++static const u16 ina4230_conv_time[] = {
++	140, 204, 332, 588, 1100, 2116, 4156, 8244,
++};
++
++/* Lookup table for number of samples used in averaging mode */
++static const int ina4230_avg_samples[] = {
++	1, 4, 16, 64, 128, 256, 512, 1024,
++};
++
++/* Converting update_interval in msec to conversion time in usec */
++static inline u32 ina4230_interval_ms_to_conv_time(u16 config, long interval)
++{
++	/* With no channel enabled, size the conversion time for one */
++	u32 channels = hweight16(config & INA4230_CONFIG1_ACTIVE_CHANNEL_MASK) ?: 1;
++	u32 samples_idx = FIELD_GET(INA4230_CONFIG1_AVG_MASK, config);
++	u32 samples = ina4230_avg_samples[samples_idx];
++
++	/* Maximum supported interval is 8244 * 4 * 2 * 1024 = 67534848 usec */
++	interval = clamp_val(interval, 0, 67535);
++
++	/* Bisect the result to Bus and Shunt conversion times */
++	return DIV_ROUND_CLOSEST(interval * 1000 / 2, channels * samples);
++}
++
++/* Converting CONFIG register value to update_interval in usec */
++static inline u32 ina4230_reg_to_interval_us(u16 config)
++{
++	u32 channels = hweight16(config & INA4230_CONFIG1_ACTIVE_CHANNEL_MASK);
++	u32 vbus_ct_idx = FIELD_GET(INA4230_CONFIG1_VBUSCT_MASK, config);
++	u32 vsh_ct_idx = FIELD_GET(INA4230_CONFIG1_VSHCT_MASK, config);
++	u32 samples_idx = FIELD_GET(INA4230_CONFIG1_AVG_MASK, config);
++	u32 samples = ina4230_avg_samples[samples_idx];
++	u32 vbus_ct = ina4230_conv_time[vbus_ct_idx];
++	u32 vsh_ct = ina4230_conv_time[vsh_ct_idx];
++
++	/*
++	 * Calculate total conversion time including the time to obtain
++	 * the first averaged sample after starting conversion.
++	 * Subsequent conversions will actually be available after
++	 * channels * (vbus_ct + vsh_ct) usec
++	 */
++	return channels * (vbus_ct + vsh_ct) * samples;
++}
++
++static const u8 ina4230_calibration_reg[] = {
++	INA4230_CALIBRATION_CH1,
++	INA4230_CALIBRATION_CH2,
++	INA4230_CALIBRATION_CH3,
++	INA4230_CALIBRATION_CH4,
++};
++
++static int ina4230_set_calibration(struct ina4230_data *ina, int channel)
++{
++	struct ina4230_input *input = &ina->inputs[channel];
++	u8 reg = ina4230_calibration_reg[channel];
++	u64 n, d;
++	u32 calibration;
++	int ret;
++
++	/* Use the 4x gain only if the full-scale drop is within 20.48 mV (in pV) */
++	input->shunt_gain = (u64)input->max_expected_current * input->shunt_resistor >
++			    20480ULL * 1000000 ? 1 : 4;
++
++	ret = regmap_update_bits(ina->regmap, INA4230_CONFIG2,
++				 INA4230_CONFIG2_RANGE_CH(channel),
++				 input->shunt_gain == 4 ?
++				 INA4230_CONFIG2_RANGE_CH(channel) : 0);
++	if (ret)
++		return ret;
++
++	/* Spread a u32 current over the s16 CURRENT register: at most 2^17 */
++	input->current_lsb_uA = DIV_ROUND_UP_ULL(input->max_expected_current, 32768);
++	n = 5120000000ULL;
++	d = (u64)input->current_lsb_uA * input->shunt_resistor * input->shunt_gain;
++	/* Ensure rounding to the closest integer */
++	n += d / 2;
++	n = div64_u64(n, d);
++	if (n > INA4230_CALIBRATION_MASK) {
++		dev_err(ina->pm_dev,
++			"Shunt %uuOhm too low for expected current %uuA, cannot calibrate channel %d\n",
++			input->shunt_resistor, input->max_expected_current, channel + 1);
++		return -ERANGE;
++	}
++	if (!n) {
++		dev_err(ina->pm_dev,
++			"Shunt %uuOhm too high for expected current %uuA, cannot calibrate channel %d\n",
++			input->shunt_resistor, input->max_expected_current, channel + 1);
++		return -ERANGE;
++	}
++
++	calibration = n & INA4230_CALIBRATION_MASK;
++
++	return regmap_write(ina->regmap, reg, calibration);
++}
++
++static const u8 ina4230_in_reg[] = {
++	INA4230_BUS_VOLTAGE_CH1,
++	INA4230_BUS_VOLTAGE_CH2,
++	INA4230_BUS_VOLTAGE_CH3,
++	INA4230_BUS_VOLTAGE_CH4,
++	INA4230_SHUNT_VOLTAGE_CH1,
++	INA4230_SHUNT_VOLTAGE_CH2,
++	INA4230_SHUNT_VOLTAGE_CH3,
++	INA4230_SHUNT_VOLTAGE_CH4,
++};
++
++static const u8 ina4230_curr_reg[] = {
++	INA4230_CURRENT_CH1, INA4230_CURRENT_CH2,
++	INA4230_CURRENT_CH3, INA4230_CURRENT_CH4
++};
++
++static const u8 ina4230_power_reg[] = {
++	INA4230_POWER_CH1, INA4230_POWER_CH2, INA4230_POWER_CH3, INA4230_POWER_CH4
++};
++
++static const u8 ina4230_energy_reg[] = {
++	INA4230_ENERGY_CH1, INA4230_ENERGY_CH2,
++	INA4230_ENERGY_CH3, INA4230_ENERGY_CH4
++};
++
++static int ina4230_read_chip(struct device *dev, u32 attr, long *val)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++	unsigned int config;
++	int ret;
++
++	ret = regmap_read(ina->regmap, INA4230_CONFIG1, &config);
++	if (ret)
++		return ret;
++
++	switch (attr) {
++	case hwmon_chip_samples:
++		*val = ina4230_avg_samples[FIELD_GET(INA4230_CONFIG1_AVG_MASK, config)];
++		return 0;
++	case hwmon_chip_update_interval:
++		/* Return in msec */
++		*val = ina4230_reg_to_interval_us(config);
++		*val = DIV_ROUND_CLOSEST(*val, 1000);
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int ina4230_read_in(struct device *dev, u32 attr, int channel, long *val)
++{
++	const bool is_shunt = channel > INA4230_CHANNEL4;
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++	unsigned int regval;
++	u8 reg;
++	int ret;
++
++	switch (attr) {
++	case hwmon_in_input:
++		reg = ina4230_in_reg[channel];
++
++		/*
++		 * Translate shunt channel index to sensor channel index
++		 */
++		channel %= INA4230_NUM_CHANNELS;
++
++		ret = ina4230_is_enabled(ina, channel);
++		if (ret <= 0)
++			return ret ?: -ENODATA;
++
++		ret = regmap_read(ina->regmap, reg, &regval);
++		if (ret)
++			return ret;
++
++		/*
++		 * Scale of shunt voltage (uV): LSB is 2.5uV or 625nV
++		 *				depending on gain setting
++		 * Scale of bus voltage (mV): LSB is 1.6mV
++		 */
++		if (is_shunt)
++			*val = mult_frac((long)(s16)regval,
++					 2500 / ina->inputs[channel].shunt_gain,
++					 1000000);
++		else
++			*val = mult_frac((long)(s16)regval,
++					 1600,
++					 1000);
++		return 0;
++	case hwmon_in_enable:
++		ret = ina4230_is_enabled(ina, channel);
++		if (ret < 0)
++			return ret;
++
++		*val = ret;
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++/*
++ * Restore the cached configuration to the chip. Writing CONFIG1 restarts the
++ * conversions, so write it last, once the ranges and calibration are in place.
++ */
++static int ina4230_restore(struct ina4230_data *ina)
++{
++	int ret;
++
++	ret = regcache_sync_region(ina->regmap, 0, INA4230_CONFIG1 - 1);
++	if (ret)
++		return ret;
++
++	ret = regcache_sync_region(ina->regmap, INA4230_CONFIG2,
++				   INA4230_DEVICE_ID);
++	if (ret)
++		return ret;
++
++	return regcache_sync_region(ina->regmap, INA4230_CONFIG1, INA4230_CONFIG1);
++}
++
++/*
++ * The chip returns to its power-up defaults after an externally triggered
++ * reset, such as an I2C general call, or a voltage glitch. Its calibration is
++ * then zero and so are all current, power and energy readings. When a reading
++ * comes back zero, check the calibration and restore the configuration if the
++ * chip has lost it.
++ *
++ * Returns 1 if the chip was reinitialized, 0 if it was not reset, or a
++ * negative error code.
++ */
++static int ina4230_recover_reset(struct ina4230_data *ina, int channel)
++{
++	unsigned int cal, config, flags;
++	u32 timeout;
++	int ret;
++
++	ret = regmap_read_bypassed(ina->regmap,
++				   ina4230_calibration_reg[channel], &cal);
++	if (ret || cal)
++		return ret;
++
++	dev_warn_ratelimited(ina->pm_dev, "chip was reset, reinitializing\n");
++
++	ret = ina4230_restore(ina);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(ina->regmap, INA4230_CONFIG1, &config);
++	if (ret)
++		return ret;
++
++	/*
++	 * Restoring CONFIG1 restarts the conversions. Wait for the first cycle,
++	 * but within a bound: with long averaging a cycle takes over a minute.
++	 */
++	timeout = min(2 * ina4230_reg_to_interval_us(config),
++		      INA4230_RECOVERY_TIMEOUT_US);
++	ret = regmap_read_poll_timeout(ina->regmap, INA4230_FLAGS, flags,
++				       flags & INA4230_FLAGS_CVRF,
++				       USEC_PER_MSEC, timeout);
++	if (ret == -ETIMEDOUT)
++		return -EAGAIN;
++	if (ret)
++		return ret;
++
++	return 1;
++}
++
++static int ina4230_read_checked(struct ina4230_data *ina, int channel,
++				unsigned int reg, unsigned int *regval)
++{
++	int ret;
++
++	ret = regmap_read(ina->regmap, reg, regval);
++	if (ret || *regval)
++		return ret;
++
++	ret = ina4230_recover_reset(ina, channel);
++	if (ret <= 0)
++		return ret;
++
++	return regmap_read(ina->regmap, reg, regval);
++}
++
++static int ina4230_read_power(struct device *dev, u32 attr, int channel, long *val)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++	unsigned int regval;
++	int ret;
++
++	switch (attr) {
++	case hwmon_power_input:
++		ret = ina4230_is_enabled(ina, channel);
++		if (ret <= 0)
++			return ret ?: -ENODATA;
++
++		ret = ina4230_read_checked(ina, channel,
++					   ina4230_power_reg[channel], &regval);
++		if (ret)
++			return ret;
++
++		/*
++		 * Power = 32 x CURRENT_LSB x POWER (datasheet equation 4).
++		 * u16 * 2^17 * 32 needs 38 bits, more than a 32-bit long holds.
++		 */
++		*val = min_t(u64, (u64)regval *
++			     ina->inputs[channel].current_lsb_uA * 32, LONG_MAX);
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int ina4230_read_energy(struct device *dev, u32 attr, int channel, s64 *val)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++	u8 reg = ina4230_energy_reg[channel];
++	int ret;
++	__be32 regval;
++
++	switch (attr) {
++	case hwmon_energy_input:
++		ret = ina4230_is_enabled(ina, channel);
++		if (ret <= 0)
++			return ret ?: -ENODATA;
++
++		/*
++		 * Read four bytes without incrementing the register address,
++		 * which the device returns in its endianness format (BE32).
++		 * Note that this internally produces a single 4-byte I2C read
++		 * transaction and not two consecutive 16-bit register reads,
++		 * so the result is in fact a four-byte big-endian number
++		 */
++		ret = regmap_noinc_read(ina->regmap, reg, &regval, sizeof(regval));
++		if (ret)
++			return ret;
++
++		/* A reset restarts the accumulation from zero */
++		if (!regval) {
++			ret = ina4230_recover_reset(ina, channel);
++			if (ret < 0)
++				return ret;
++		}
++
++		/*
++		 * Energy = 32 x CURRENT_LSB x ENERGY (datasheet equation 5).
++		 * u32 * 2^17 * 32 needs 54 bits, hence the 64-bit energy attribute.
++		 */
++		*val = (u64)be32_to_cpu(regval) *
++			ina->inputs[channel].current_lsb_uA * 32;
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int ina4230_read_curr(struct device *dev, u32 attr,
++			     int channel, long *val)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++	unsigned int regval;
++	int ret;
++
++	switch (attr) {
++	case hwmon_curr_input:
++		ret = ina4230_is_enabled(ina, channel);
++		if (ret <= 0)
++			return ret ?: -ENODATA;
++
++		ret = ina4230_read_checked(ina, channel,
++					   ina4230_curr_reg[channel], &regval);
++		if (ret)
++			return ret;
++
++		/* s16 * 2^17 needs 33 bits; divided by 1000 it fits a long */
++		*val = div_s64((s64)(s16)regval *
++			       ina->inputs[channel].current_lsb_uA, 1000);
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int ina4230_write_chip(struct device *dev, u32 attr, long val)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++	unsigned int config;
++	int idx, ret;
++	u32 tmp;
++
++	switch (attr) {
++	case hwmon_chip_samples:
++		idx = find_closest(val, ina4230_avg_samples,
++				   ARRAY_SIZE(ina4230_avg_samples));
++
++		return regmap_update_bits(ina->regmap, INA4230_CONFIG1,
++					  INA4230_CONFIG1_AVG_MASK,
++					  FIELD_PREP(INA4230_CONFIG1_AVG_MASK, idx));
++	case hwmon_chip_update_interval:
++		ret = regmap_read(ina->regmap, INA4230_CONFIG1, &config);
++		if (ret)
++			return ret;
++
++		tmp = ina4230_interval_ms_to_conv_time(config, val);
++		idx = find_closest(tmp, ina4230_conv_time,
++				   ARRAY_SIZE(ina4230_conv_time));
++
++		return regmap_update_bits(ina->regmap, INA4230_CONFIG1,
++					  INA4230_CONFIG1_VBUSCT_MASK |
++					  INA4230_CONFIG1_VSHCT_MASK,
++					  FIELD_PREP(INA4230_CONFIG1_VBUSCT_MASK, idx) |
++					  FIELD_PREP(INA4230_CONFIG1_VSHCT_MASK, idx));
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static int ina4230_write_enable(struct device *dev, int channel, bool enable)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++	unsigned int config, mask = INA4230_CONFIG_CHx_EN(channel);
++	int ret;
++
++	ret = regmap_read(ina->regmap, INA4230_CONFIG1, &config);
++	if (ret)
++		return ret;
++
++	/* Bypass if enable status is not being changed */
++	if (!!(config & mask) == enable)
++		return 0;
++
++	if (enable && ina->inputs[channel].disconnected)
++		return -ENODEV;
++
++	/* For enabling routine, increase refcount and resume() at first */
++	if (enable) {
++		ret = pm_runtime_resume_and_get(ina->pm_dev);
++		if (ret < 0) {
++			dev_err(dev, "Failed to get PM runtime\n");
++			return ret;
++		}
++	}
++
++	/*
++	 * Even if the bus write fails, the cache takes the new value for the next
++	 * sync to apply, so the reference follows the cached enable bit.
++	 */
++	ret = regmap_update_bits(ina->regmap, INA4230_CONFIG1, mask,
++				 enable ? mask : 0);
++
++	/* For disabling routine, decrease refcount or suspend() at last */
++	if (!enable)
++		pm_runtime_put_sync(ina->pm_dev);
++
++	return ret;
++}
++
++static int ina4230_read(struct device *dev, enum hwmon_sensor_types type,
++			u32 attr, int channel, long *val)
++{
++	int ret;
++
++	switch (type) {
++	case hwmon_chip:
++		ret = ina4230_read_chip(dev, attr, val);
++		break;
++	case hwmon_in:
++		ret = ina4230_read_in(dev, attr, channel, val);
++		break;
++	case hwmon_curr:
++		ret = ina4230_read_curr(dev, attr, channel, val);
++		break;
++	case hwmon_power:
++		ret = ina4230_read_power(dev, attr, channel, val);
++		break;
++	case hwmon_energy64:
++		ret = ina4230_read_energy(dev, attr, channel, (s64 *)val);
++		break;
++	default:
++		ret = -EOPNOTSUPP;
++		break;
++	}
++	return ret;
++}
++
++static int ina4230_write(struct device *dev, enum hwmon_sensor_types type,
++			 u32 attr, int channel, long val)
++{
++	int ret;
++
++	switch (type) {
++	case hwmon_chip:
++		ret = ina4230_write_chip(dev, attr, val);
++		break;
++	case hwmon_in:
++		if (val != 0 && val != 1)
++			return -EINVAL;
++
++		ret = ina4230_write_enable(dev, channel, val);
++		break;
++	default:
++		ret = -EOPNOTSUPP;
++		break;
++	}
++	return ret;
++}
++
++static int ina4230_read_string(struct device *dev, enum hwmon_sensor_types type,
++			       u32 attr, int channel, const char **str)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++
++	*str = ina->inputs[channel].label;
++
++	return 0;
++}
++
++static umode_t ina4230_is_visible(const void *drvdata,
++				  enum hwmon_sensor_types type,
++				  u32 attr, int channel)
++{
++	const struct ina4230_data *ina = drvdata;
++	const struct ina4230_input *input = NULL;
++
++	switch (type) {
++	case hwmon_chip:
++		switch (attr) {
++		case hwmon_chip_samples:
++		case hwmon_chip_update_interval:
++			return 0644;
++		default:
++			return 0;
++		}
++	case hwmon_in:
++		switch (attr) {
++		case hwmon_in_label:
++			if (channel <= INA4230_CHANNEL4)
++				input = &ina->inputs[channel];
++			/* Hide label node if label is not provided */
++			return (input && input->label) ? 0444 : 0;
++		case hwmon_in_input:
++			return 0444;
++		case hwmon_in_enable:
++			return 0644;
++		default:
++			return 0;
++		}
++	case hwmon_curr:
++		switch (attr) {
++		case hwmon_curr_input:
++			return 0444;
++		default:
++			return 0;
++		}
++	case hwmon_power:
++		switch (attr) {
++		case hwmon_power_input:
++			return 0444;
++		default:
++			return 0;
++		}
++	case hwmon_energy64:
++		switch (attr) {
++		case hwmon_energy_input:
++			return 0444;
++		default:
++			return 0;
++		}
++	default:
++		return 0;
++	}
++}
++
++static const struct hwmon_channel_info * const ina4230_info[] = {
++	HWMON_CHANNEL_INFO(chip,
++			   HWMON_C_SAMPLES,
++			   HWMON_C_UPDATE_INTERVAL),
++	HWMON_CHANNEL_INFO(in,
++			   /* 0-3: input voltage Channels */
++			   HWMON_I_INPUT | HWMON_I_ENABLE | HWMON_I_LABEL,
++			   HWMON_I_INPUT | HWMON_I_ENABLE | HWMON_I_LABEL,
++			   HWMON_I_INPUT | HWMON_I_ENABLE | HWMON_I_LABEL,
++			   HWMON_I_INPUT | HWMON_I_ENABLE | HWMON_I_LABEL,
++			   /* 4-7: shunt voltage Channels */
++			   HWMON_I_INPUT,
++			   HWMON_I_INPUT,
++			   HWMON_I_INPUT,
++			   HWMON_I_INPUT),
++	HWMON_CHANNEL_INFO(curr,
++			   /* 1-4: current channels*/
++			   HWMON_C_INPUT,
++			   HWMON_C_INPUT,
++			   HWMON_C_INPUT,
++			   HWMON_C_INPUT),
++	HWMON_CHANNEL_INFO(power,
++			   /* 1-4: power channels*/
++			   HWMON_P_INPUT,
++			   HWMON_P_INPUT,
++			   HWMON_P_INPUT,
++			   HWMON_P_INPUT),
++	HWMON_CHANNEL_INFO(energy64,
++			   /* 1-4: energy channels*/
++			   HWMON_E_INPUT,
++			   HWMON_E_INPUT,
++			   HWMON_E_INPUT,
++			   HWMON_E_INPUT),
++	NULL
++};
++
++static const struct hwmon_ops ina4230_hwmon_ops = {
++	.is_visible = ina4230_is_visible,
++	.read_string = ina4230_read_string,
++	.read = ina4230_read,
++	.write = ina4230_write,
++};
++
++static const struct hwmon_chip_info ina4230_chip_info = {
++	.ops = &ina4230_hwmon_ops,
++	.info = ina4230_info,
++};
++
++static const struct regmap_range ina4230_vol_ranges[] = {
++	regmap_reg_range(INA4230_SHUNT_VOLTAGE_CH1, INA4230_ENERGY_CH1),
++	regmap_reg_range(INA4230_SHUNT_VOLTAGE_CH2, INA4230_ENERGY_CH2),
++	regmap_reg_range(INA4230_SHUNT_VOLTAGE_CH3, INA4230_ENERGY_CH3),
++	regmap_reg_range(INA4230_SHUNT_VOLTAGE_CH4, INA4230_ENERGY_CH4),
++	/*
++	 * CONFIG2 stays cached despite its self-clearing RST and ACC_RST bits:
++	 * the driver sets RST only below regmap and never sets ACC_RST, so the
++	 * cache holds the configuration to restore after a reset.
++	 */
++	regmap_reg_range(INA4230_FLAGS, INA4230_FLAGS),
++};
++
++static const struct regmap_access_table ina4230_volatile_table = {
++	.yes_ranges = ina4230_vol_ranges,
++	.n_yes_ranges = ARRAY_SIZE(ina4230_vol_ranges),
++};
++
++static const struct regmap_range ina4230_rd_ranges[] = {
++	regmap_reg_range(INA4230_SHUNT_VOLTAGE_CH1, INA4230_FLAGS),
++	regmap_reg_range(INA4230_MANUFACTURER_ID, INA4230_DEVICE_ID),
++};
++
++static const struct regmap_access_table ina4230_rd_table = {
++	.yes_ranges = ina4230_rd_ranges,
++	.n_yes_ranges = ARRAY_SIZE(ina4230_rd_ranges),
++};
++
++static const struct regmap_range ina4230_wr_ranges[] = {
++	regmap_reg_range(INA4230_CALIBRATION_CH1, INA4230_ALERT_CONFIG1),
++	regmap_reg_range(INA4230_CALIBRATION_CH2, INA4230_ALERT_CONFIG2),
++	regmap_reg_range(INA4230_CALIBRATION_CH3, INA4230_ALERT_CONFIG3),
++	regmap_reg_range(INA4230_CALIBRATION_CH4, INA4230_ALERT_CONFIG4),
++	regmap_reg_range(INA4230_CONFIG1, INA4230_CONFIG2),
++};
++
++static const struct regmap_access_table ina4230_wr_table = {
++	.yes_ranges = ina4230_wr_ranges,
++	.n_yes_ranges = ARRAY_SIZE(ina4230_wr_ranges),
++};
++
++static const struct regmap_config ina4230_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 16,
++	.max_register = INA4230_DEVICE_ID,
++	.use_single_write = true,
++
++	.cache_type = REGCACHE_MAPLE,
++	.rd_table = &ina4230_rd_table,
++	.wr_table = &ina4230_wr_table,
++	.volatile_table = &ina4230_volatile_table,
++};
++
++static int ina4230_probe_child_from_dt(struct device *dev,
++				       struct device_node *child,
++				       struct ina4230_data *ina)
++{
++	struct ina4230_input *input;
++	u32 val;
++	int ret;
++
++	ret = of_property_read_u32(child, "reg", &val);
++	if (ret)
++		return dev_err_probe(dev, ret,
++			"missing reg property of %pOFn\n", child);
++	else if (val > INA4230_CHANNEL4)
++		return dev_err_probe(dev, -EINVAL,
++			"invalid reg %d of %pOFn\n", val, child);
++
++	input = &ina->inputs[val];
++
++	/* Log the disconnected channel input */
++	if (!of_device_is_available(child)) {
++		input->disconnected = true;
++		return 0;
++	}
++
++	/* Save the connected input label if available */
++	of_property_read_string(child, "label", &input->label);
++
++	/* Overwrite default shunt resistor value optionally */
++	if (!of_property_read_u32(child, "shunt-resistor-micro-ohms", &val)) {
++		if (!val)
++			return dev_err_probe(dev, -EINVAL,
++				"invalid shunt resistor value %u of %pOFn\n",
++				val, child);
++
++		input->shunt_resistor = val;
++	}
++
++	/* Save the expected maxcurrent */
++	if (!of_property_read_u32(child, "ti,maximum-expected-current-microamp", &val)) {
++		if (val < 32768)
++			return dev_err_probe(dev, -EINVAL,
++				"invalid max current value %u of %pOFn\n",
++				val, child);
++
++		input->max_expected_current = val;
++	}
++
++	return 0;
++}
++
++static int ina4230_probe_from_dt(struct device *dev, struct ina4230_data *ina)
++{
++	const struct device_node *np = dev->of_node;
++	int ret;
++
++	/* Compatible with non-DT platforms */
++	if (!np)
++		return 0;
++
++	ina->alert_active_high = of_property_read_bool(np, "ti,alert-polarity-active-high");
++
++	for_each_child_of_node_scoped(np, child) {
++		ret = ina4230_probe_child_from_dt(dev, child, ina);
++		if (ret)
++			return ret;
++	}
++
++	ret = devm_regulator_get_enable_optional(dev, "vs");
++	if (ret && ret != -ENODEV)
++		return dev_err_probe(dev, ret, "Failed to get regulator\n");
++
++	return 0;
++}
++
++/* Reset the chip and restore whatever configuration the cache holds */
++static int ina4230_init_chip(struct ina4230_data *ina)
++{
++	int ret;
++
++	/* Reset below regmap, keeping the self-clearing RST bit out of the cache */
++	ret = i2c_smbus_write_word_swapped(to_i2c_client(ina->pm_dev),
++					   INA4230_CONFIG2, INA4230_CONFIG2_RST);
++	if (ret) {
++		dev_err(ina->pm_dev, "Unable to reset device\n");
++		return ret;
++	}
++
++	return ina4230_restore(ina);
++}
++
++static void ina4230_pm_disable(void *data)
++{
++	struct ina4230_data *ina = data;
++	unsigned int config;
++	int i;
++
++	pm_runtime_disable(ina->pm_dev);
++	pm_runtime_set_suspended(ina->pm_dev);
++
++	/* A cached register, so this cannot reach the bus and fail */
++	regmap_read(ina->regmap, INA4230_CONFIG1, &config);
++
++	/* Drop the references held for the enabled channels */
++	for (i = 0; i < INA4230_NUM_CHANNELS; i++) {
++		if (config & INA4230_CONFIG_CHx_EN(i))
++			pm_runtime_put_noidle(ina->pm_dev);
++	}
++}
++
++static int ina4230_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	unsigned int config1, config2 = 0;
++	struct ina4230_data *ina;
++	struct device *hwmon_dev;
++	int i, ret;
++
++	ina = devm_kzalloc(dev, sizeof(*ina), GFP_KERNEL);
++	if (!ina)
++		return -ENOMEM;
++
++	ina->regmap = devm_regmap_init_i2c(client, &ina4230_regmap_config);
++	if (IS_ERR(ina->regmap))
++		return PTR_ERR(ina->regmap);
++
++	for (i = 0; i < INA4230_NUM_CHANNELS; i++) {
++		ina->inputs[i].shunt_resistor = INA4230_RSHUNT_DEFAULT;
++		/* Default for 1mA LSB current measurements */
++		ina->inputs[i].max_expected_current = 32768000;
++	}
++
++	ret = ina4230_probe_from_dt(dev, ina);
++	if (ret)
++		return dev_err_probe(dev, ret,
++			"Unable to probe from device tree\n");
++
++	/* Start from the driver default configuration */
++	config1 = INA4230_CONFIG_DEFAULT;
++
++	if (ina->alert_active_high)
++		config2 |= INA4230_CONFIG2_ALERT_POL;
++
++	/* Disable channels if their inputs are disconnected */
++	for (i = 0; i < INA4230_NUM_CHANNELS; i++) {
++		if (ina->inputs[i].disconnected)
++			config1 &= ~INA4230_CONFIG_CHx_EN(i);
++	}
++
++	ina->pm_dev = dev;
++	dev_set_drvdata(dev, ina);
++
++	ret = ina4230_init_chip(ina);
++	if (ret)
++		return ret;
++
++	/*
++	 * Program the configuration, which also puts it in the cache that later
++	 * reads, updates and restores rely on. CONFIG1 goes last, as writing it
++	 * restarts the conversions.
++	 */
++	ret = regmap_write(ina->regmap, INA4230_CONFIG2, config2);
++	if (ret)
++		return ret;
++
++	for (i = 0; i < INA4230_NUM_CHANNELS; i++) {
++		if (!ina->inputs[i].disconnected) {
++			ret = ina4230_set_calibration(ina, i);
++			if (ret)
++				return ret;
++		}
++	}
++
++	ret = regmap_write(ina->regmap, INA4230_CONFIG1, config1);
++	if (ret)
++		return ret;
++
++	/* Hold one runtime PM reference per enabled channel */
++	pm_runtime_set_active(dev);
++	for (i = 0; i < INA4230_NUM_CHANNELS; i++) {
++		if (config1 & INA4230_CONFIG_CHx_EN(i))
++			pm_runtime_get_noresume(dev);
++	}
++	pm_runtime_enable(dev);
++
++	/* Registered first, so it runs only after the hwmon device is gone */
++	ret = devm_add_action_or_reset(dev, ina4230_pm_disable, ina);
++	if (ret)
++		return ret;
++
++	hwmon_dev = devm_hwmon_device_register_with_info(dev, client->name, ina,
++							 &ina4230_chip_info,
++							 NULL);
++	if (IS_ERR(hwmon_dev))
++		return dev_err_probe(dev, PTR_ERR(hwmon_dev),
++			"Unable to register hwmon device\n");
++
++	return 0;
++}
++
++static int ina4230_suspend(struct device *dev)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++
++	regcache_cache_only(ina->regmap, true);
++
++	return 0;
++}
++
++static int ina4230_resume(struct device *dev)
++{
++	struct ina4230_data *ina = dev_get_drvdata(dev);
++
++	regcache_cache_only(ina->regmap, false);
++
++	return ina4230_init_chip(ina);
++}
++
++static DEFINE_RUNTIME_DEV_PM_OPS(ina4230_pm, ina4230_suspend, ina4230_resume,
++				 NULL);
++
++static const struct of_device_id ina4230_of_match_table[] = {
++	{ .compatible = "ti,ina4230", },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, ina4230_of_match_table);
++
++static const struct i2c_device_id ina4230_ids[] = {
++	{ "ina4230" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(i2c, ina4230_ids);
++
++static struct i2c_driver ina4230_i2c_driver = {
++	.probe = ina4230_probe,
++	.driver = {
++		.name = INA4230_DRIVER_NAME,
++		.of_match_table = ina4230_of_match_table,
++		.pm = pm_ptr(&ina4230_pm),
++	},
++	.id_table = ina4230_ids,
++};
++module_i2c_driver(ina4230_i2c_driver);
++
++MODULE_AUTHOR("Alexey Charkov <alchark@flipper.net>");
++MODULE_DESCRIPTION("Texas Instruments INA4230 HWMon Driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.56.0
