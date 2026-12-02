@@ -1,64 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240974;
-	b=IXicOptMIhPad37Xd5ZMNTLuw6shBX+tOniSp4/xqACO49wYfW2yOREXXHW4+0AC0z+m
-	 dRnFbWcF5ROUBbRCH8NDM8jTLQMTZGQnBn3BWhmuWIfILrRIxVpNfDvVTGHxf56o/oyh8
-	 xEzgdL3utQHFTv9DXyF1RPlKcNwqdfZs+/X0b1d/kJv7JFD84o3aBATlM1nhHgUaBj4Ml
-	 1RrwB0IeeI/QfCegi5kOjhFkSjXjwS6o04JLqnr64hxrXrC/W6nw2In5fj+XenIjCCJ0h
-	 iv+EVhCtDAJQx0wiFqnURnoAzCOub4N61GaxqMgfoLrN1gQHtholdvrVNOEoSK8jhvw==
+	t=1796241337;
+	b=M4ubmRFuUz68e3jd0veAFg/IWHnZACy/yjk01L4gk3zO6KRwJC23oRbkf3wSiXD+5XeA
+	 9f3HMiDmaqd24+CuttKs7ZTIyIRf40Q61b52Xacu0c6cXVyESzhI1tkAqvh0ekrw4emIB
+	 wR6/U9878zwT/jyqBHpwc864YhkkIP7C+CJFR36gAMZKHXg+NZFBE4h0kikI1HGDnRfWz
+	 j8R+7tMyS/ntiQ63giA6AERiHrki17+hJGYAm+SnVEK4Fbysui3OHQO6T8iuvGmhcrT55
+	 dS7tO2UHHRkNcz2UYF4mGGIQkvx99fRtMj1yL8AaeIW9fr4Bypd9uhJBgGRlr1fgCAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240974;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=9NSPBgvxPOPtLATVzq1+trZbLMwLu81pXhDXdLKFi2Y=;
-	b=3CUEb2GVBe5D5geHHiXJ6RnLHEmsE1pH9f7WRmu0wuSHlsooKGwPj3LAU6dPOnUFZS1C
-	 FpdM2K6W/i21qLPFXM4uRLBn/pno913kT6QU9jLyu80SIEZJvfq7Tg73fPczQC726kDFz
-	 6LJO9LgDpoD6oPnhqGIOJcwajmiHCSOBx/a60Wm8jw2J1Ly1G3bSZGYZ8MhFTbjKWqo6Y
-	 B7RrbIIcDQcHn7UJ45BYYCx0TWsLQoHjqh86b2g0Du1cqxrRZ+kCeXXOfW3KJImAJqiMP
-	 +n8rt+SRLktHmMCBAKAEphlMtF3aOlLLYqmdxpHGczBaua8TE+yLdPbpaZgb4NLTPCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241337;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=s7DLLlwfA8XnVJWz7r0LavK/X5aY13z7mSDOCWH5WLA=;
+	b=Yqvg64AXsh9p3ZD70aXeTXPQca8Xusoh/jo8vxwFcG6LR1jOoqsqyohxgfELnP6y1Nnt
+	 47DUXbAkYaLvWrZrCVgSQR+ZGfgLKznQicIiYOmS9z9/NncsQqvikL21sPwnsGzdifhkK
+	 vk7PB+U850QAw/AdTYLGSEK/+6G/m2HwjjoVODqg4SKlo578WtYZnqD6BUxSi1OASuSSZ
+	 dBgsMwQ/ior4ovQcHVoM1d9mpDjyhPV2scTg7wqoC3G07I2Mn76wmwjOxMmTk8cSoh1hm
+	 ewT4TnSP1uJ2GOTDvZ3qz5vkcd/HeWrcSJo+LvyXMcYTlAFdkiTTkkOU2ADEVrR5I/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=eHSTbMda;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=DtY0chtE;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA622606A32C;
-	Wed,  2 Dec 2026 19:49:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA622606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF45606A339
+	for <linux-hwmon@vger.kernel.org>; Wed,  2 Dec 2026 19:55:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF45606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=eHSTbMda
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net EC701410E0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796240973; bh=9NSPBgvxPOPtLATVzq1+trZbLMwLu81pXhDXdLKFi2Y=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=eHSTbMdaooQJew0R7IR8TjTG4MKsEMtoOzr+jppmiEy1KZta8QPM02Zg5q7i26Jsh
-	 0scNig9uPIrAnbe98ZqxSyh8yoVH7QnWlwwuNj8KpL5j4vMytM19QEwhnWA/cyR+OQ
-	 p1RcyjVj7rrmSqmeIW8wRs8TaZ6kV19dSHWW3oUu3NXoKQPYs9xRu4HQsVWU5iek9y
-	 M8lW5eR6h+rcRfQ+QsKFcfTAfHaIS14fosE+zguz3qJZPQoQI91PGUzy6EWmWJD2W/
-	 QaKs4E6qbJGST6DFYdHikWez+X0DE8sTjEeJfRqMMEXoWZqjIucyijavr7Ix9NcbfY
-	 ty+ZZeVTNx5cA==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id EC701410E0;
-	Wed,  2 Dec 2026 19:49:32 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Vaskar Kafle <vaskkaphle@gmail.com>, linux-doc@vger.kernel.org
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Guenter
- Roeck <linux@roeck-us.net>, fuse-devel@lists.linux.dev,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] docs: fix spelling mistakes
-In-Reply-To: <179592910887.2222.8084251064997207106@gmail.com>
-References: <179592910887.2222.8084251064997207106@gmail.com>
-Date: Wed, 02 Dec 2026 12:49:32 -0700
-Message-ID: <878q27bgz7.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=DtY0chtE
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id YqJvx618xOOJnYqQSxPZnI; Wed, 02 Dec 2026 19:55:36 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id YqQRxFCyKDPUgYqQRxYBcd; Wed, 02 Dec 2026 19:55:35 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1077b7
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=_jlGtV7tAAAA:8 a=lq7mEb99rJKj_4RkvzcA:9 a=QEXdDO2ut3YA:10
+ a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=s7DLLlwfA8XnVJWz7r0LavK/X5aY13z7mSDOCWH5WLA=; b=DtY0chtEE8wh
+	onSk6FiaxB29qYRkso44l1n43YcO2hKi1Bgnm02QriNBfe2eszPfzf8CGKG3aiYst8LbM4z3Lcw3N
+	NTwwbfORGNMVEdcVajYmlPiShAnqQ340bCBZ+Fda6LZGQBkY6eLGbhnBI++pR9N26R+2chmUnbSTj
+	efh1S1X2GnNhKPCSrfLSbLYU2jLK7iuQswUZoDnu73EHhQvYUJ28qPDN5fizbLR2vozLZRPt/werT
+	sNcYA9/XxXA7fIU2tlTSCQ/V4EqQUd3Luko/cQ5gh5kaoLAdWTNrKuBQqEh4JHnfT32J/9Sz9j2tF
+	D3dqBk7PbHZfj8IAjPvhyw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39100)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xYqQP-00000003dHf-3baK;
+	Thu, 03 Dec 2026 01:25:33 +0530
+Message-ID: <6f90353b-5f7b-4279-9d4b-6f900a143be0@roeck-us.net>
+Date: Wed, 2 Dec 2026 11:55:31 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -68,35 +76,119 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] hwmon: Add Maxim MAX17135 temperature sensor driver
+To: michielvanbeers@gmail.com, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+ Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
+ <20261202-max17135-v1-3-beae6b70d575@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261202-max17135-v1-3-beae6b70d575@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xYqQP-00000003dHf-3baK
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:39100
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 4
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfCgwqUwYm8TE3iaK6mdtYnGMTzdnM6fSnuK3nnQxNGWfldazyQrVzN7YtKpHhPXiE6lKN1sr1PjUjW0HgxfSSCA/Lne7BqOXbETVFpQrSx44ak1Xe24z
+ 5Zh+VftpV3VE40kgYLzS30L68WhiNX5m6/HNLk9fRzqcWyCvZptp/9aJtOiyA7ggdc0rMplreXQCEmibvxJ0brkbs8w6xzuJq8IPWM7rc5OkxQ/Ja0ihFoZB
 
-Vaskar Kafle <vaskkaphle@gmail.com> writes:
-
-> Fix three spelling mistakes found while reading the documentation:
-> two in Documentation/filesystems/fuse/fuse-caches.rst and one in
-> Documentation/hwmon/dell-smm-hwmon.rst.
->
-> Signed-off-by: Vaskar Kafle <vaskkaphle@gmail.com>
+On 12/2/26 08:43, Michiel van Beers via B4 Relay wrote:
+> From: Michiel van Beers <michielvanbeers@gmail.com>
+> 
+> The MAX17135 E-paper display PMIC has a temperature sensor that measures
+> the die and an external diode. Add a driver for it. The driver binds to
+> the auxiliary device that the regulator driver creates.
+> 
+> Reading the external channel fails with -ENODATA while the chip reports
+> the diode as open or shorted.
+> 
+> Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
 > ---
->  Documentation/filesystems/fuse/fuse-caches.rst | 4 ++--
->  Documentation/hwmon/dell-smm-hwmon.rst         | 2 +-
->  2 files changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/Documentation/filesystems/fuse/fuse-caches.rst b/Documentation/filesystems/fuse/fuse-caches.rst
-> index 0778dd3d..de1a452f 100644
-> --- a/Documentation/filesystems/fuse/fuse-caches.rst
-> +++ b/Documentation/filesystems/fuse/fuse-caches.rst
-> @@ -156,8 +156,8 @@ in several occasions:
->  
->  - When a new file system object is created (e.g. ``FUSE_CREATE``,
->    ``FUSE_MKDIR``, etc).
-> -- When a lookup is sucessfully performed.
-> -- When a dentry is sucessfully revalidated (``->d_revalidate()``).
-> +- When a lookup is successfully performed.
-> +- When a dentry is successfully revalidated (``->d_revalidate()``).
+...
+> +
+> +static const struct hwmon_channel_info * const max17135_hwmon_info[] = {
 
-This was fixed in docs-next a month ago.
+If this driver isn't dropped (there seems to be a request to implement
+it as iio driver), you might want to consider adding
+	HWMON_CHANNEL_INFO(chip, HWMON_C_REGISTER_TZ),
+here if there is interest to support thermal zones for this chip.
+
+No preference from my side, so
+
+Acked-by: Guenter Roeck <linux@roeck-us.net>
+
+from my side.
 
 Thanks,
+Guenter
 
-jon
+> +	HWMON_CHANNEL_INFO(temp,
+> +			   HWMON_T_INPUT,
+> +			   HWMON_T_INPUT | HWMON_T_FAULT),
+> +	NULL
+> +};
