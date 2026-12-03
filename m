@@ -1,64 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242452;
-	b=ucadfekVCSy2L3pgzJksmhcDjySOCYF2zdEYlcHnLNdhNdf4xMr1pQ9RY2oEhv4s3RH9
-	 kOsfGnIwsaMKNBPdSKgZHm8AYCJNL7CRdnSW7TYxea6soLdgYJUW4/myvCjjYlat6ntI7
-	 upEkge/PrmYLoa4ApwZdxIjySLC9us709oMEBhWOx5IfZb3/fvfcyXjauxNejRdd9qjkl
-	 iC/bBd7Vi5kcyQvx3DpF0Vg7iVATOt52eG8Mqk8xy35I62hn9Dye6WA25Xw89LWO4WEvU
-	 0VGdZNO+OeSRuunp8g/TSF4nplmgkCzUDvHYswsdd/NZl+gapW9DuaJa75pX/+3kGSA==
+	t=1796269468;
+	b=BGsHCKWMPEHSVSGeBu08uijMiyNFAG9GiE26U9L2U+DeH2LoZZDAugoWot6xEljwppwC
+	 IkYeWT4xv7NwM6+KjZ1prg+GSD69HkFaWzqr9sXsqH/XxrwKSf8RqBm5zaVUlgH/BenID
+	 Gq3NRQURGnYukSy6ck7U5A7leVR40CJ+1ia/o6EpDkcx99Pn7nMtU2ZdYKBB9X4QBfMQY
+	 1dX4HRRPy2eZyPrd8sVebNUCFahRqWc/SNVZ8XONTYcOkBYqNH4WzYwujIEFrBdU0aisZ
+	 CkrN+oR2sida7oUzSRISbUaF/ssSGitbtEpvHgD6enqRrstjcjmEwqwNaFn4ng6scjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242452;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FTeTAgQSxrrsKotNG6qTf+lns3zepkqfho/sVJZlizs=;
-	b=mO+NIvlvObVfd20ep/U/x1wq8h9H494hQv5gxk/pN0BVTxxy7f8H5AAX17FeVAcHeT/S
-	 sw3YJFoKvfrBiTbyXHz8LCUX78lMZZvXcJjXF7jZ8R6KvxVLDdoBVTe1Zztab7crjVik8
-	 sT1OSj645kzrGKMp2l2QfncT2WniOOKoTK4eTDq6gpl8HHwE0yo3GB08ece/RE8X6EIjj
-	 hS/LqeMl7sNfOgIXqY1Fk9sDjXAxDrvE4KC011ZVHTn/0rrCaM5z0GHVsZz4C0w/t7Kbe
-	 N7NE8PYFGbTNDp7gE1cpmDy4/h/rEBKtH9feY6mASXrjzqy56rWPsjT1Xwb+spYy2XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269468;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=elaABJzXF58MPhHae9Cw2oKfhiwD4q7ARrZQtsGq3Ik=;
+	b=lj0+hCc9p18j6Chjt05pmmGpfVlCti00mA5pSznbBLcjo4LGNvUFT0cjlOQnmCtoJinu
+	 BsLxhjMblmYA+GVnmjMEliFwPngTUio1ZkJpkCV4DaADW+8NAPEYp34cSWrgX8zyWX348
+	 TB70P/6q0lmooGlDe5ZKuTSv8EuYFz4o5AiX2sb+5LzlXxoXT3psw+S8dDMJdTXp65kdh
+	 iBm5h4ukl396hFHtGIQDxy+DFHQpoiRZbyLYi9Dv5vWyqT0SjNz6Y5VU9PP8HweRtlAm/
+	 FUwE/TEsWDabrxu2qE4LDNPGnn6jhA9uRMnzY7h8RGDGW5rQUNU+enAn4Cwte6V49DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ong9qsPa;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mo9f7JuY;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5CB0606A322;
-	Wed,  2 Dec 2026 20:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5CB0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29696606A322;
+	Thu,  3 Dec 2026 03:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29696606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ong9qsPa
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=FTeTAgQSxrrsKotNG6qTf+lns3zepkqfho/sVJZlizs=; t=1796242451; x=1797452051; 
-	b=ong9qsPaH28I+fBfPFUqGOMEI8P8L6f79SMzuXbH2S4MmxFi+m6dGPLT5aJ3uJJ5gApT0sYVyjq
-	wmK37icOYOMNI7fP5nr1+PDrqIOxDBfRC8Q6RdSROxlcdrTeQ8BlizYk4OrIsP57VADWVLeFjnEsW
-	JGot8iS9NU/wdGRYynuEADdFlGFWhgk22EorZDP+l/7obsLMdQzfH3+0AHMjSdyMLmD8hvJDg/W6c
-	e4yuWx6PAC1e7UetdVmSPYxggJKvP1HiFP0pypU3rm8e+3BOeAiMZKRwemY7ed5PHsOrv94RV8q9O
-	rWqECtW7nOg/AjVZl+LP7dBCaalO5WVR5twQ==;
-Date: Wed, 2 Dec 2026 21:13:54 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mo9f7JuY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=elaABJzXF58MPhHae9Cw2oKfhiwD4q7ARrZQtsGq3Ik=;
+	b=mo9f7JuYP+GnIJj/Q2rsvXe34bzR8TwHBf0wLzg9/PsMJKSN/zobA/KRZ6v4DY
+	X5IvUH1vUmVHa6OcP3GRXvI3qWqb6cldGeGairZ+dohpRi3t8eXL23BVcyzjqNep
+	ARNs7bjKCUkIiZq/lEko50ZoMvnR4WO1KDvtH60xYkGgs=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgBXy5aI5RBrlZVBJg--.16007S2;
+	Thu, 03 Dec 2026 11:44:09 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
 To: Guenter Roeck <linux@roeck-us.net>
-Cc: michielvanbeers@gmail.com, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, Pablo Mazzini <pmazzini@gmail.com>
-Subject: Re: [PATCH 3/3] hwmon: Add Maxim MAX17135 temperature sensor driver
-Message-ID: <20261202211354.5ebfd746@kemnade.info>
-In-Reply-To: <6f90353b-5f7b-4279-9d4b-6f900a143be0@roeck-us.net>
-References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
-	<20261202-max17135-v1-3-beae6b70d575@gmail.com>
-	<6f90353b-5f7b-4279-9d4b-6f900a143be0@roeck-us.net>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Peter Yin <peteryin.openbmc@gmail.com>
+Subject: [PATCH v2] hwmon: (xdp710) export the OF module alias
+Date: Thu,  3 Dec 2026 11:44:06 +0800
+Message-ID: <20261203034406.62675-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -68,43 +63,44 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgBXy5aI5RBrlZVBJg--.16007S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Wr17ZF47Wr4UWrWxCF47CFg_yoW8Jr4fpa
+	yxW3yIkFy8Ja10qa17Wayfua98K3ZxX342qr4I9wnYqF98Xry7XFWfKa4YyryDZrW5Jr47
+	Zrn2qr1kWF4xAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyvVNUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Ql6Q2sQ5YkvEwAA32
 
-On Wed, 2 Dec 2026 11:55:31 -0800
-Guenter Roeck <linux@roeck-us.net> wrote:
+xdp710 exports its I2C ID table but not its OF match table. Export the
+latter so the OF modalias generated for a device tree client can load
+the driver.
 
-> On 12/2/26 08:43, Michiel van Beers via B4 Relay wrote:
-> > From: Michiel van Beers <michielvanbeers@gmail.com>
-> > 
-> > The MAX17135 E-paper display PMIC has a temperature sensor that measures
-> > the die and an external diode. Add a driver for it. The driver binds to
-> > the auxiliary device that the regulator driver creates.
-> > 
-> > Reading the external channel fails with -ENODATA while the chip reports
-> > the diode as open or shorted.
-> > 
-> > Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
-> > ---  
-> ...
-> > +
-> > +static const struct hwmon_channel_info * const max17135_hwmon_info[] = {  
-> 
-> If this driver isn't dropped (there seems to be a request to implement
-> it as iio driver), you might want to consider adding
-> 	HWMON_CHANNEL_INFO(chip, HWMON_C_REGISTER_TZ),
-> here if there is interest to support thermal zones for this chip.
->
-I think the decision is taken: comparable chips (FP9931, TPS65185, SY7636)
-provide hwmon interface. It would be a mess with any consumer to deal with
-different interfaces. TPS65185 (which the Pinenote has) is also hwmon
-in mainline, but they have their independently developed driver.
+Fixes: 35fe06d94e39 ("hwmon: (pmbus) Add support for Infineon XDP710")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+Changes since v1:
+Use the author's full name.
+Previous version: https://lore.kernel.org/r/20260905133800.65749-1-hppiscas@163.com
 
-MAX17135 is also used in some i.MX epaper evalboards, so the same
-EPDC as the Kobo readers.
+Codex assisted with patch preparation and the changelog.
+Current review: Codex (Assisted-by: gpt 5).
+Static review only; this revision was not built.
 
-So just the in-kernel interface has to be added. It moves up on my
-todo list.
+ drivers/hwmon/pmbus/xdp710.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Regards,
-Andreas
+diff --git a/drivers/hwmon/pmbus/xdp710.c b/drivers/hwmon/pmbus/xdp710.c
+index 494dbe45ebc6b50450643fbf43b93c9c2640ff0a..bd062d141ae9a6ae5d87e41df05748e71f763f63 100644
+--- a/drivers/hwmon/pmbus/xdp710.c
++++ b/drivers/hwmon/pmbus/xdp710.c
+@@ -108,6 +108,7 @@ static const struct of_device_id xdp710_of_match[] = {
+ 	{ .compatible = "infineon,xdp710" },
+ 	{}
+ };
++MODULE_DEVICE_TABLE(of, xdp710_of_match);
+ 
+ static const struct i2c_device_id xdp710_id[] = {
+ 	{ .name = "xdp710" },
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+
