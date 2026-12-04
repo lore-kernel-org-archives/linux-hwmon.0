@@ -1,71 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416484;
-	b=ZTs01n/H87/ed/6F4XFJvCK6KR13EAxdaer4zeTnn9XNZo727K5OJ+IJPoTgjNL/3HWb
-	 tintscqDxRvBhjmrBf5rvuzFIriKVI9aQfLUvGIiZavXdiY1r3ngS2rZOX5GByAKgQL0r
-	 M7XlK3PcaECSN3x6mqAnn5mQFH7P3C6tKBR+BoDI9KOjfgBQLSGnqOn5l1FxnljGzKx6b
-	 TOMZeYCHltDm6aRcvwyTIXLJkkIoY/72IZjZvpPHWEuN0zyt+sW10x/5OdRVc9xOmCluL
-	 VHjzIBQiLrSxoHM/S6ld9DSlCF03EoGEtKkHsKAWrySwb2UVg6CMPGyjPvL1c7SkHmg==
+	t=1796417427;
+	b=lwHUcuFjR4yZppqc/0VZTRHecse2thThZmbCGS9lipQEpxYYGzD7ZC/xLvMWSgaADKD+
+	 zj4vEUJ/Xt+Bh5bUlHPLOXIBwO/Zsrwkj7UDMudRK3KBTfJTNgvby0U0rrNqTzykyD9R2
+	 GsqR85tUZDsC2qCYo/fVSbdTR+2Y8H/Ij8L/lcEPgdn26WqSEX1Ec46DVGJeuOhOT+Fme
+	 FD4UgIhMVeSqJXc//61szoTlgpkXXwyKpTGlAlSslKPtnrhIAd9E+9ObSCNulOgj5s9tZ
+	 nljqENwMloi/aei891ldu7WICMrZFxKwDrqhxgdLooSNjiQHwhhFd/vFe8E4z1u68Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416484;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=8s4vF1qw2xueMH2et6AqmUIRIv9O3CUXd3hsInVve50=;
-	b=IYTdr4Tuj/Uf2J4Yp3EzB8MlrqrH8LeUNTlI1rGf4Le4KBuYrQFGqwDDalmpegL77aet
-	 z+lFxCVWtJJpYAViux+O3hXMkwT5NXraV0rzRb97eiSiCNSVf3WspnAOUddhNuqzYTTJN
-	 25g3pmv/CAZXNzW0xNg7Kv5YtpVp57Bea0qDAlnQG6H75yEtX7pTTBSBxMhakpcD2CJoY
-	 fTIUN4RoNajxOB4LRgl065UhwMSN31UDAf6OuBgWyw/WaYaujZkLzdKJ6hVCox/5wzB9p
-	 Ki9CGMWZk+V1cQgx/Ir6X9cfj4sjulyHvdRRyQOVaOEu1YaVzAn6bcAmPNBSKkr4qAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417427;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+Ogk/x0TOK9vzvY9VSRR0t11vpu5+fwmMdl7vQOvLfA=;
+	b=NrTF/5ASr/bPTWJkZjUN6Xum8UZzdcdZdoGGeX75P3mAvlkqJDbhh7ewtHf+Kilbl9YI
+	 5Fd6nPxILh1pzq7rY4XCYt06aF1kl5psVsw0G68aD8XEH6NHG19nAmATVdpCFNZkrS3ML
+	 Quk9oYLeWFfSLqz4I5a1zfbmTZRDytAkxrBY0ljkd9hX58v5w9VMvUMZ4HLEr6DJLhlia
+	 acUN3n9Bdu18gKHPIj3qjcnqDxH+TQ+XxE/G9zwG3DP3yYckiB7N8sRSGuX07QLwne/VD
+	 RO3OaWFfHQXInxf+JRfZVrZ1c6+sY240S6DZYUredRobxvymMGjozOnbDXCaZy1La8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ESphMlUs;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="xwessY/o";
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53618606A322
-	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 20:34:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53618606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7117A606A322
+	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 20:50:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7117A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ESphMlUs
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id ZWSmxJETVOOJnZZzPxjXu4; Fri, 04 Dec 2026 20:34:43 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ZZzPxmyAKXtLnZZzPxw9Go; Fri, 04 Dec 2026 20:34:43 +0000
-X-Authority-Analysis: v=2.4 cv=fPQ53Yae c=1 sm=1 tr=0 ts=6b1323e3
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=L7XdDBdS4cvCFR78bGMA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=8s4vF1qw2xueMH2et6AqmUIRIv9O3CUXd3hsInVve50=; b=ESphMlUso/VI
-	fn0W5n/96Bu7k0EEafpbUb7NX1RiGhEgvHa6ICXVIW15KQeUZHwk/4K1tBUFQBjjSXZ1uw7TfU62o
-	wokx5rjrUQaKdjC17gZiNyl7l1cg+jImxPb13Bgbl/mLEE4kHY5Fj63Si10paCXCj1EWXBKIXsaBU
-	W6nAypN2cdLxCg3/t+EBJuYDmPnkdQWxcnI3USQhMwsjQ/0CX4goSrjLOONEnvwXz9SX6kmoU7m0a
-	8CIVY09imBjz3D+UjVdS19gsorRW8kAsvR7VHt6yXkQRnqE2Is1swTFjk6NElJPXdjr4XAIbjHFaD
-	U/QpzUqXlqTUdEm0xrcXAQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42272)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZZzO-00000003ggr-3J9t;
-	Sat, 05 Dec 2026 02:04:42 +0530
-Message-ID: <94a95c13-f8f2-499c-9ebf-ea78b1d128e4@roeck-us.net>
-Date: Fri, 4 Dec 2026 12:34:41 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwessY/o
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38699cf08dfso1796907eec.1
+        for <linux-hwmon@vger.kernel.org>; Fri, 04 Dec 2026 12:50:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796417426; x=1797022226; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+Ogk/x0TOK9vzvY9VSRR0t11vpu5+fwmMdl7vQOvLfA=;
+        b=xwessY/oQOKWGEHVJZaTjD7U7eCZcr46c8S/lFGSNmBTTji9M0JM0Te53ZvYC5+d1/
+         +eV0kYW0nT5E6WyTYV38x7f3xfqxz/ZZt4JtIpki1qz+BuZWUfe7bWmG59dXYcsPMIJH
+         zLuqMhH9G4QUnK3ZlnG/k/XyG5XraqffuIm4skWG4y0XJy+BfD7gGpc4srVb+1xC0BOh
+         5onirsYH0PB7QqEAdrebEBOBRL6mTE/lZoHZS2+rVbtonYjOuqC3xyMYlNa1gfLzv83g
+         mM13BSENTvLsIjhYDgwkwu15N22uPunTgtca6PT3wEqKdwyNqpjsPlafFvCFZ7ghaHvc
+         ZUUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796417426; x=1797022226;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Ogk/x0TOK9vzvY9VSRR0t11vpu5+fwmMdl7vQOvLfA=;
+        b=O5NC9bomV2/MyaoTdHY3qsktaiOSTDJ4gTchIRuXDcBmwPudvPzsMBBYESxyjF1YmW
+         Vds2pFgyu4bZl0lGw3yGcMV0B+80P/q2tJcoxjhIMJxw6LEkhDVvIZqdqO71pjhOrd6l
+         Zr61sGNS0yGVevwM7IItRZSjgEyG4S5IIDpaSahm/muoNMJGKOtRwQldAtsY3Rm6IHCV
+         BtcOYoWmZyxSTBHM3NFI2FNghPAoeoRNYJ9vAUyaldSzerluAPgMQx+6znpCoAQeTr2x
+         Ngyyn9KG92Zh5AyzbTAZILOxfKIuaAYcc4vcdqsrm+DrFsNONLz00T38wFNIRvxu6bN0
+         QEig==
+X-Forwarded-Encrypted: i=1; AL+hErGEG7H+rw3gGUxUnTRONtnaLWu2tzvRI1VCNaGyELmbiteWpIAuWtlDTb7sv9EDX2Z+lm4ComV73/yxXw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHr3+JFfN+fSncKb4BTrb19Gz7EcAvECC5J7CrtdXIOLVKQ9+7i
+	YiHPlLoM0CymXpHeaSWiVlovFMkbTX5A4R7BMbSJMM6cmxD0OV5L+fJw
+X-Gm-Gg: AZFdTZezNJOnsOm1zt9ePdyA8v4W/2Z2F9Ve+VW9Zu3gftUt09iOeD+KYm/6IrlYen8
+	WX19ZeyE2zGrjLlBjnmsO/GY7sFalP4Yzp83aDfmkSYne+KRLZzvOCEJ6Gt9M3111u5grYp9Eji
+	OZgWRt1ZsKU88qV/lF7p5DpR8krtqJV5o+TS/aklDuUd4SrtH+MYEpnNa07l031iUolOoPhIV+Q
+	2SlDjeuN+3+j2ueN4o4SvDNhGIsa0hIEsdsMBhsU94OC8+0m1EqCYaVx2/WC+9fNVK2apUivXZ/
+	EGozgrfSfN3Z+gWxxWd3X5KAFPXeaXnsdglDUUlQN5pY3zZPlqCTULtG8Rnna2FXVS9PkWdCu23
+	KD6MAzwiecsi2VelcSKmF9N8ctwoNj59l/PUzYdFp9XnvzpXcgZq+UY7kiseCyoAgWmkQFT13kL
+	Y1cs9iAgcnki8U43RtXK6Q/N9GbMtigeJyvvrfySFW47RsRAv5ay0V75QsyzE/kxjK1XfezK7rZ
+	uzgMtKB736ivlGQy8hALIikCAQes+Ex3ijsZi+kKIXwcexJyQBrmRbsKyeGkbPlxHNRP2sCnHiU
+	kxvTy8+jwvBORf+JK5kkbo6tXScEmn7z3jcCtQtOUdIF7Zczuu0qgfK4L/onqegkLM8=
+X-Received: by 2002:a05:7301:1699:b0:387:51ce:d2df with SMTP id 5a478bee46e88-38752162e08mr3796919eec.26.1796417426233;
+        Fri, 04 Dec 2026 12:50:26 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm10757384eec.12.2026.12.04.12.50.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 12:50:25 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Jean Delvare <jdelvare@suse.com>
+Cc: Frank Crawford <frank@crawford.emu.id.au>,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] hwmon: (it87) Lock the device while reading the temperature sensor type
+Date: Fri,  4 Dec 2026 12:50:16 -0800
+Message-Id: <20261204205016.1788907-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,105 +98,85 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: (coretemp) Fix missing sensors with uneven core
- counts
-To: Aveline Noir <jm5905938@gmail.com>, sashiko-reviews@lists.linux.dev
-Cc: bakshansky.lists@gmail.com, linux-hwmon@vger.kernel.org,
- sashiko-bot@kernel.org
-References: <20261205-coretemp-core-limit-v1-1-a7020e0e4208@gmail.com>
- <sashiko-outbox-250056@kernel.org>
- <179639723863.189176.13371373187896915542.b4-reply@b4>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
- RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
- nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
- 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
- gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
- IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
- kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
- VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
- jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
- BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
- ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
- CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
- oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
- VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
- 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
- onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
- DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
- rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
- WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
- qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
- 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
- qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
- 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
- pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
- J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
- pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
- 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
- ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
- I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
- nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
- HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
- JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
- H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
- njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
- dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
- j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
- scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
- zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
- RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
- F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
- FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <179639723863.189176.13371373187896915542.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZZzO-00000003ggr-3J9t
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:42272
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 7
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfNY+Jh2+ocOF8iqsKAVhaYCqmFlHi60OfTzqJ0XObrk+a1vs8vDH0G84FmaF5OT2WKU1VJiDTnQzp0muouafTc+Xfxs4uQZpz2hv2f7ad+sO5+d9JqXb
- 13i+IFYVvn9IIv/UXnafuESVxD60NAHZuxyYvwV9BPogf881KGnRmvW4NlYVKQvuRfxOSBPKFK8v4mv6WtE/OwXaAbEMU5dFDe2U0CmIBO0Ys+MBmPlPON3P
+Content-Transfer-Encoding: 8bit
 
-On 12/4/26 07:13, Aveline Noir wrote:
-> Hi Sashiko,
-> 
-> On Fri, 04 Dec 2026 15:04:36 +0000 sashiko-bot@kernel.org wrote:
-> 
->> Can sizing pdata->core_data to num_possible_cpus() cause high-order
->> allocation failures and excessive per-zone memory use?
-> 
-> The order-4 allocation needs more than 4096 possible CPUs. With up to
-> 512, it's at most 4 KiB per die, no more than the fixed array before
-> b89e1255c92b.
-> 
+show_temp_type() calls it87_update_device() and then get_temp_type().
+it87_update_device() drops data->update_lock before it returns. Since
+commit 6593eac89920 ("hwmon: (it87) Add support to detect sensor type
+AMDTSI"), get_temp_type() no longer uses the cached register values but
+reads IT87_REG_IFSEL, IT87_REG_TEMP_ENABLE and IT87_REG_TEMP_EXTRA from
+the chip. These reads therefore run without update_lock and with SMBus
+access enabled, while the comment above it87_read_value() requires both.
 
-Please do not use the "old code was bad, this isn't worse"
-pseudo-argument.
+it87_read_value() and it87_write_value() go through one address/data
+port pair. If a read of tempN_type races with a sysfs store that holds
+the lock, for example set_temp_type(), the address write of one side can
+land between the address and data accesses of the other. The store can
+then write its value to a different register, or the read returns the
+wrong register.
 
-> Guenter, I can switch to kvzalloc_objs() in v2 if you prefer.
-> 
+Take the lock with it87_lock() around get_temp_type(), as
+set_temp_type() does. get_temp_type() uses none of the cached values, so
+also replace it87_update_device() with dev_get_drvdata(), again as
+set_temp_type() does. This avoids taking update_lock twice and an unused
+refresh of the cached registers.
 
-Please do. Ultimately, the driver should switch to dynamic allocation,
-but that should be a separate effort.
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
 
-Guenter
+Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+---
+
+Notes:
+    Changes in v2:
+    - Use dev_get_drvdata() instead of it87_update_device(). get_temp_type()
+      reads the registers itself, so the refresh only took update_lock a
+      second time (Sashiko review, Guenter Roeck agreed).
+    
+    This was found by a compiler-based check, part of research at UCSB SecLab.
+    The locking rule stated in the kernel-doc comment of the called function
+    was turned into a Clang context-analysis requirement (__must_hold) on that
+    function, and Clang 23 with CONFIG_WARN_CONTEXT_ANALYSIS then checked every
+    caller. An LLM was used only to turn the comment into a machine-readable
+    rule; the report itself comes from the compiler. The patch and changelog
+    were drafted with Claude Opus 5.5. I reviewed the patch and take
+    responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64, clang 23,
+    allmodconfig). Not runtime-tested; I do not have this hardware, and I
+    have not observed the race myself.
+
+ drivers/hwmon/it87.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index c6cdb04add1a..74642aa319dd 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -1397,12 +1397,16 @@ static ssize_t show_temp_type(struct device *dev, struct device_attribute *attr,
+ 			      char *buf)
+ {
+ 	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
+-	struct it87_data *data = it87_update_device(dev);
++	struct it87_data *data = dev_get_drvdata(dev);
++	int type, err;
+ 
+-	if (IS_ERR(data))
+-		return PTR_ERR(data);
++	err = it87_lock(data);
++	if (err)
++		return err;
++	type = get_temp_type(data, sensor_attr->index);
++	it87_unlock(data);
+ 
+-	return sprintf(buf, "%d\n", get_temp_type(data, sensor_attr->index));
++	return sprintf(buf, "%d\n", type);
+ }
+ 
+ static ssize_t set_temp_type(struct device *dev, struct device_attribute *attr,
+-- 
+2.25.1
 
