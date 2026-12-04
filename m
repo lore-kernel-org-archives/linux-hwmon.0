@@ -1,111 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402582;
-	b=E926ATRQf7Cg9n0UW71FzRlSSsTMY13vVG68Df2e1wQIoxnGgB0h0wH09CKJxl8BY2JW
-	 bN0CZRoc7VXaeyRkNXgferTS7Qz/8KPaY4t5anKGOIPcyKtPkcckoVqYZP+s2t0Xz9RU+
-	 KuWnl8yRRSBekDYTi9MC8OA4MH/cJzOvxYd6NPKIkQNaGJ7yprkpsvgbiHOHppa2BCD25
-	 lLB8T2mfITxUUgNX2ZQI+OiQqgZhJZTem/HbF3344oEDe6DDJLW0MzqOtuuipjKxXZLCh
-	 jQbWpoFrj+FSxJ4tlU6Uqwajo5v7x5yYGZWb90Z47vTn4sjobnmMzbrnBKn3/z3SHeA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402582;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=sB+9sn6fwN9kkcQA/B0g0VHrwiNVXrc96YtyFo/GAK4=;
-	b=GS2GT+MJzz7YYN3Sv+ZEQ3UrU91Tjc/laGNiYOFHwVpkbwrz7b8hNOauMMi8QFIwdDbf
-	 zSh1cMVwJk8Jlp6bRAtolY9RXdcpxlGPK4mPAcOrSKRm8a+C5RrLVaaL/rV7p/kMIVMpK
-	 Xy4kfZdpS8C+vU8t1YYIJbJoCuZOruDT/gxkfzLhxE8+MqJtoOMFaY6g7Y/s8LsGgnfRk
-	 FNQcZ7bxcJkyW0Fbar7MLDHLD/Ew7pPcQmzZE2WuG6arP3Z9blXt4HaRmIlj47R20lsYW
-	 lOFlphJ0KahSW4ngvZdW/McRTyL0/vN6hZqa/RD74vTaigSbeRj4T8rPFu+Lk/IEK4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=X4YyUPiJ;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.138
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796402615;
+	b=qxJbfH6gWXhDRT/eQh3DF6+HUUCfSIemL32G2z4nTgMogEjX/n9TA6f+3bxOtMlvJMUu
+	 DjW9I4boISnoYjkjvtxbNsI39YHQUPrAY6xSKpm75lLxCxspbMFjLI9xmdLuZyBfvdkYV
+	 67XlpqlfTTUBb855ZixWVpVfqJrBvI+rvJcnaTKHUlTPyZ/agmJV7WgARa6eK6UFpHZTd
+	 jiDOX/HFahIxy2n+iIQa2TB7ZRsIba6U1bpeNqolxKKOHNMX2jkEf/8exzjmTYO7Bztxl
+	 qBvsW0Wh3uuk9y8FBSaqPUSiXDonsOzYSqttxYoH2FNo4l+r5QK9caDGwgmPh4HmprQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402615;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=TfMmPreTA+j1EKwPS+NLmQxmKnXcp5BYk0YsegKiFqQ=;
+	b=dvgJ2GLBCAXLwBoAW2FOyh6BNfdAhUopqO36SSJngP1ngQvKmERdqyPeClxU5d4UsN25
+	 1jkXC80QnXRS/gkfg4v2R4ZL3DNHmsEE30x6RT3iL8M8OQ8ZV17saImgZiOJ/EI7YM6PH
+	 9NavMwTQHl3PJZrYJ0zVug2g0IDbCYL9O1qXpQ0FZXN+ybESx8BTED55ZQhuWtShs8vTi
+	 IN6HAu2Be4hCtp8dV8BQyudklSbKHpNSBIGLJawEdmU8dzISv2z67pZGSi1dhQcUFnAhD
+	 XJp67COlrAFHtk7otqMBxJz1AtwsZpAfqovzdIkCAR5xnn9qCnFj0EkZBc8IkWst6QA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MeW7VHTn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1280606A32C
-	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 16:43:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1280606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1428A606A322
+	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 16:43:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1428A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=X4YyUPiJ
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id CE5B1240106
-	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 17:42:58 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796402578;
-	bh=sB+9sn6fwN9kkcQA/B0g0VHrwiNVXrc96YtyFo/GAK4=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=X4YyUPiJdllnM2uzA9l347+aO4MMm7KNUh9rgYZmVYq8gcIql8XtUTu3I4Oda8Bs/
-	 nG4LLZvmWN73AbODBa2VNB7mUipqBRkx7+p9f5IlC+Zer+Yh7sFOTwbL7yQL1bkVoG
-	 8uW6UogAWG3YZ9B/BGFuCxGBG7YWhhtAL3RpY/KjtgPSs4uZaiv0EOPtm1u/iDqO4g
-	 g8nplbSH3LJXEHjJF43ICCW0IecKDdjc7C8yhhRzIpXqFtcou+//x36J6NJsXVAJcj
-	 rVn7dL7Dhpoilj//OJ39PWIlxsSRxVuge08dYx6cSrYuRB6r/Q+R6/f7d6Z5fp2+1j
-	 5ebG+jLZxzOuA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgy3P6Grhz9rxK;
-	Fri,  4 Dec 2026 17:42:57 +0100 (CET)
-Message-ID: <b4dd895f6c5495a2e932f81017a616a879373e85.camel@posteo.de>
-Subject: Re: [PATCH 1/2] rust: hwmon: add hwmon abstractions
-From: Markus Probst <markus.probst@posteo.de>
-To: skxby <2374604267@qq.com>, Guenter Roeck <linux@roeck-us.net>
-Cc: Donjuanplatinum <donplat@barrensea.org>, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 16:42:58 +0000
-In-Reply-To: <tencent_95E7F9B5CE294CA4027A0CD4C550B454050A@qq.com>
-References: <179213545522.40444.8748988877722946371@qq.com>
-	 <tencent_95E7F9B5CE294CA4027A0CD4C550B454050A@qq.com>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-LYWlKl6A/LvMLMn7wCPR"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MeW7VHTn
+Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-716d85c01f6so245946eaf.0
+        for <linux-hwmon@vger.kernel.org>; Fri, 04 Dec 2026 08:43:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796402614; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TMS9AGw1I3ZDjS8NdoDaMgWLWClunoMEoOvcWB1w3dpsZeIU45pGe9TvnVTNfXeJLU
+         kssi6S4dpBEknsRrjVs5CRGD+hBeAcr6fVpy+jwzDtvhzvI//yZnMad7PREe+vj4XnOV
+         S8OswcgGNVSYZPNSi2jXwiGtCXkRq2EasOzWQOprEzDoWHp2h/jlGoIvKjMjh4VMklZw
+         sQH35nTNtyjnKGNbtYRi69cjLILXujag5p6uYfHzBFaNtZxUjl352ekeGshUz5IyqPqb
+         sn+vK84DTmWIGD4M7ruriWz+oa0v+KqUZ+9cy8Ze+XVw9hhQ92Q1SPHcp5a8k1PJbibs
+         Iveg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=TfMmPreTA+j1EKwPS+NLmQxmKnXcp5BYk0YsegKiFqQ=;
+        fh=KU2CqttxhD3Ia1eD3+EmHSnHPzgYhc+Tt/k4W5E1p94=;
+        b=HYDKkIbh4vrwhXMxhDswhV380xDaAa8tqnEkk50ySES9vZSlC0fLRuLrICzLflij3O
+         LhH2PIuacW/lEyyaBSFsOgJxxZfYQPDCp3h3eZ3OiarQoFnsVwtLysdlrOdKf3jtkjHC
+         ehSQJ25YIvlJID1VVA67nalyfeOs6eEDCCxN5ga67cO4c4WFLdeh3kxE2i+pNKk1AETt
+         U33v54trG/Z+Ofk6u27O5dh3zATktgYZCTsSMYGU2bsV2dfZBZ32tiHd5O677/xKu61y
+         vFTfMHlbjv/lCD5T864dNqavxNFmBA/IpH2Y41VhKlEgEgBj5OtWBwMzSnzSeeuI0x5j
+         r8CA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796402614; x=1797007414; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TfMmPreTA+j1EKwPS+NLmQxmKnXcp5BYk0YsegKiFqQ=;
+        b=MeW7VHTnNvPcDVKWzI+DEun32WauftUlPaIAkdrKl9lNUHWnp737onpYgCEQtyBdrZ
+         dCnmK8aviHm/mYdSm1kgs0zGOuu41IkHJGWUwBvEVkSvud3LhbbhugJVPHLtncpVLT9R
+         BuANSsPb0pkP1GcWq+dW3SZVuw/f3osu5YvUA0xdIeGcxDZ1hE2jeo9egAMHEI0gvEmJ
+         R9zkLpszkcgf0POi8pdxwUkJyrpoShZBIJQbQs+n7MlxljrtJmtzyIuy1cjeX71keK8I
+         DQEL770BKM8Je5HuyxtEbYlnbYb8oZCYc6ZMvc2ostzvvgqjBVTKDb92Uu4YmXuR0L4s
+         u/Ng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796402614; x=1797007414;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TfMmPreTA+j1EKwPS+NLmQxmKnXcp5BYk0YsegKiFqQ=;
+        b=VrNNoMqnlWVr3KbipTFrDjo7Lhn++p+mFOaK3ozw1GC0CI7dIZtvivv/Vk9hdo+tCS
+         Wj6b3b6Z/2SNoB9vuYT6iqZC5v63S29tb7i74moD7Tb+fbbSV+hyzeuhvbdcoJRfqb+Y
+         7wtRDd2psZrDxQO0sBRQEbrPRenf3kNujOve8dQHZe7NHsA/BBfMG9pQwepIOqmXHNuu
+         k/rFTe8h7trO7VPx8Wg9lAzsZYOjG4ovcs4N9RVUJhBJL0KmNoAMNNwWBK7QqTrPQV/Q
+         MBPCAcOFMyamaGqgH5C8jFgED4fKt/zFNt6MXh9XKA0MpHPyh7IiVuUAJ4Auc+I3vXVv
+         5FQw==
+X-Forwarded-Encrypted: i=1; AL+hErHDDg68E1ExZ3dg+igaMeLjdYB6+ismWwGnpa3ZyLPs5acBQsHrswnOTWEHVGMhPNDp/ci7rIDADqK0iw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xFz3eVuFo/5ZTqnWKIxuKGrmnHWRnkSDrW2R5QeLpgGj6jtl2
+	ovg5XxpeLATelbkyVfiEgh3ctCmLZMHiGmW7mZjhBBwaE/U35gBdO13N2OvkfDMS8XDxLPsfmD5
+	cysdu3nXHUX/A4yT6ej1rJ8vKrhwcKik=
+X-Gm-Gg: AZFdTZdS7qpMtEoYH/rf+FcwdzQ1Rj9D975sMnKWWMfmmHY5Num2PkMPPT4WXuZmRHN
+	mr3HhFB7J5skP0cRw3Duiqxwrxe6uL+eVYpDuDSKq940WhLa8R6dbM53exJd1oOWxMVGbQSwga6
+	iMF75pIgW5oXEXpwKl/J9QLZlXq4QQTmJkArbWh9r9MxI4+g9jz+YgklRX2gi1a4mmIW6SIwUya
+	AjEymlxBka2/fAeLOjpPfOIV7M3wpGNDLGexU4MwuCbmmkruxgueafQda4ir/OL7ZtnWgjywCGF
+	LMCVexEpD1ivGDfLl0J+gvYfy68nVxiLHYeDGhVhTPuQmnxcY3ojS697uXtNl0ePNM7rs8rDS1g
+	yDlXJyfGOmuApiI+qen7zbNnnP/V0pvJNXX5IDeyD6fetFY20FEOo7cu0y/H0pJ/4iwdcKm+jns
+	ToqU6zGodKw3XfF6tEA6/EEpp3LH0=
+X-Received: by 2002:a05:6820:821:b0:716:f300:6482 with SMTP id
+ 006d021491bc7-71bf204ddd4mr2215788eaf.34.1796402613699; Fri, 04 Dec 2026
+ 08:43:33 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -115,82 +104,19 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
-
-
---=-LYWlKl6A/LvMLMn7wCPR
+References: <20261205-coretemp-core-limit-v1-1-a7020e0e4208@gmail.com>
+ <20261204155342.59512-1-asafbertizlioglu@gmail.com> <179640028245.321593.15348754128136494597.b4-reply@b4>
+ <20261204163014.194618-1-asafbertizlioglu@gmail.com>
+In-Reply-To: <20261204163014.194618-1-asafbertizlioglu@gmail.com>
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sat, 5 Dec 2026 03:43:22 +1100
+X-Gm-Features: Aa3M54po9k_-QNuUKCe80ODE-HZa-_rsyvZwmnzN7WUcaPWcN8hFk66XRczOQZA
+Message-ID: <CANOyQmHu1gRCNsHN_Z5y_AKc6FTyx0kCz_C=oin3x90uqBxRvA@mail.gmail.com>
+Subject: Re: [PATCH] hwmon: (coretemp) Fix missing sensors with uneven core counts
+To: =?UTF-8?Q?Asaf_Nuri_Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
+Cc: linux@roeck-us.net, linux-hwmon@vger.kernel.org, 
+	bakshansky.lists@gmail.com, sashiko-reviews@lists.linux.dev, 
+	sashiko-bot@kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, 2026-10-16 at 15:24 +0800, skxby wrote:
-> > > From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 200=
-1
-> From: skxby <2374604267@qq.com>
-> Date: Fri, 16 Oct 2026 15:12:27 +0800
-> Subject: [PATCH 1/2] rust: hwmon: add hwmon abstractions
->=20
-> Add Rust abstractions for the hwmon subsystem.
->=20
-> The main type is Registration<T>, which owns and pins its inner state,
-> registers the hwmon device, and unregisters it on drop. A Driver trait
-> provides callbacks for the temperature and chip attribute families; the
-> chip callbacks are optional, following the existing #[vtable] idiom used
-> by other subsystems. Channel configuration masks are derived from the
-> modeled attribute enums.
->=20
-> This is a rework of the abstraction proposed in the RFC "rust: hwmon:
-> add basic hwmon abstractions" [1], brought up to the current rust tree:
-> registration does not use devm, the sensor type enumeration covers the
-> chip family in addition to the temperature family, and the resource is
-> released explicitly on the registration error path.
->=20
-> [1] https://lore.kernel.org/all/20260512155747.10136-1-donplat@barrensea.=
-org/
->=20
-> Signed-off-by: skxby <2374604267@qq.com>
-> ---
-> =C2=A0rust/bindings/bindings_helper.h |   1 +
-> =C2=A0rust/kernel/hwmon.rs            | 491 +++++++++++++++++++++++++++++=
-+++
-> =C2=A0rust/kernel/lib.rs              |   2 +
-> =C2=A03 files changed, 494 insertions(+)
-> =C2=A0create mode 100644 rust/kernel/hwmon.rs
->=20
-please add me to CC.
-
-Also, you mentioned "v2 is being finalized" almost 2 months ago [1]. I
-haven't found it on the LKML. If it has been sent, please link me to
-it.
-
-You should also add an entry to the MAINTAINERS file in this patch.
-
-Thanks
-- Markus Probst
-
-[1]
-https://lore.kernel.org/all/tencent_3A4DA800AA0FC8C76CB748048FFA0DCC210A@qq=
-.com/
-
---=-LYWlKl6A/LvMLMn7wCPR
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsS7YMbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS2tAP/1ynJHiYCWViaxcO2fdR
-k6WGv5oUcM7SO2QNsdUMokVTBXmNOlVZpB1PRxy1GGy20Ymw5GRMjpc5oY4fFw+5
-L6mchoooXIwW70lHPZnMcV3e10o4HeytSnyk13IhkCmnKDyqizBFkbEdCgcmechZ
-mngVS/+ApGO09XBJCoIE3yv63mCgRYgxlPR4oHfbDl1Sx/vbg2mkSByXwsvenIJG
-mmzN4+b2I1AZcg6VpJyJ9NuwRxxU2zJptbEXPGgz8Id4ZwkYWHOmJV+hut7uCJXq
-dxvuOozDnodgszFIGMnyf/9KQvHM82djWQVJoDokuXagzIWQJVr2WUsNx8KrJ9iP
-JRz+9j4ADtMyp0CAlA5AHo+Poxzez4ynsTUGgQd4jVorw9KKEGQk6njMB2RF6dL/
-PDU+T4MXcS9T4U9PsVco4LTklQPYW0T8d3JAoV3fg+tQniGMhs+iZETEkmgtzpLL
-cAN61Pq/2IUoq5Rk8giXGQRmE6sO7YL3bVGkl3FBCp+HBL4FMB73rgTZh0Ya26A+
-/z2G1EjoSbUlTJGDSoXQJEYio5UJEnrw0pKzTEMuZ5dtwlOkKtIusQ2hrejhy8Uk
-lgdkN0+YkYJguexA3QnguN49lewR2QEY37pxgvjax6U4vCafoUNoPWEaEZM5dzwr
-RvI3T28g8sOoPlu0TqdhVpIA
-=E2vF
------END PGP SIGNATURE-----
-
---=-LYWlKl6A/LvMLMn7wCPR--
+Thanks Asaf :)
