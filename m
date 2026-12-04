@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390534;
-	b=cs6fkrkn+HSRJsr+4BgdYMHyMoa0VtqYwS3X0IdkbuHZVAkE3a09Vi7NxpCoHk2pHUF3
-	 tJ8x8KKb07B3Bb3NeN3j+xL8sUVy/Q2gxXvvW8djIbaXUa0ZX0g9/u7/gNk6n4FwkW9wV
-	 wP1E2l/u0pbpRobzUPrGxm6Mc+Ep+UfkS98NraGiyxa7uq7tpkXG726it31Jjs2D4x1U4
-	 GjH7HVpLPUYhq5BaGcmFOi51Ri83T4jo6nErpguLS4ksnMrcWE5JIBZLYHmFvwCqIOPvM
-	 0o/eEsuy4jcHv4XLKkvPKZxHM/mQjDi0qeE3TLpbmPxVO9MNaDcZRhp6IZIBBAlDCtQ==
+	t=1796390562;
+	b=tE9XkkD8L7jGe2CYsDx8VCbu4eGcJXtK5KXN2sLpbZlY5nfsgDuO4/J8v5J3YvjMC5LI
+	 soihQnaokARhsLXdXJX6CraY02UEB75ToRBsXk0WQA+GUhB4gHO4CvMHnw3R7cpb6ZX9J
+	 JFC6hVok7pkZfRODkUNGCxmTEUulRl+2keuoXPC6pK8yeZgWt8qsWYugXxr+jJDhjYPt9
+	 WYGaidpnqahUp7OAuAFtrgASfAlL15FLeN9J7n2wrlUSlPhkcBBxHsjbG7AR8Qu+h8E55
+	 Skf0MBHiM1N4U5f3ACaOc2BiVAMgCCsJEx98WmVB4fqsZ5ETP+60B4db80gCuL3y2AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390562;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lIibvsWB661XC+lAEOv4TgErlSAMYwaQpxM5FSJSrv0=;
-	b=jlOYvNHWYSKjktdt0YlD7Ll0NspxJmcySMP4ozfRiwcd6CPsvP4/XBIxo5gms/CWL7UR
-	 qmqLgfrCtGXpOC8/rTby9qhm7s83pQb83+uNuhrTDD+0K7iGLK1IiJqAuYWu183du/1La
-	 A6MT0eH5QD7lkGXO0SMTFiToPC8aMrnMcklCsqCWuQLAfEws+xB2UdsA0wFP+ypcEga9n
-	 yR9t+wQtaVNtQcj6TPV9jDLpXHLuJd1FW3G/TBzsUmxd7/mjWpeHTbBEjFIsjoZ1ej4Bt
-	 2g9h/nbgoonGxj/FiBcVJ9VpwukLSB4sxEYZHbWHBQWHiCR0kiVlQkq0Xzluuco2SUQ==
+	bh=+DQy4zHk9hkQsjKpbOPgm+4LJMhT7+iSwsJ/p/a2HZk=;
+	b=HRSmnMoohHMNeyUBOQdSSv6oU9bQV2ZwxGkVpPUwYYyyYGlBC50+CwXSW1WMOTGGJVOZ
+	 W/pb3CLGMSPv+oOH7nvIjlReAxpd2DLM1o7p1SoXMKVZJqQSLfWRzLPNm6wK7Ljtp0/tf
+	 brVYGSGh0y8LXLPNLlra5+a5ocApOy+L7nYqo7+5Xsgdtjll/rsi+jXJKvJTgpvvivR3O
+	 Qp1q2GsNwoGlhnF7ImUVCqekWLZA5e++MMD+kYaOEqNyLSHCVbgs/Ok/tJX/IxMuCK3dw
+	 3C7YkE85uzf+8t8SSHz3NOBCslqjzEbaErbR6fypYLJIAENrKpuMfVp5qZ2pg/nWltQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUJElrIu;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTnbEKwE;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E291606A338
-	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 13:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E291606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A2B0606A68B
+	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 13:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A2B0606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUJElrIu
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387504e1934so989918eec.1
-        for <linux-hwmon@vger.kernel.org>; Fri, 04 Dec 2026 05:22:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTnbEKwE
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-380c28f9e35so2041094eec.1
+        for <linux-hwmon@vger.kernel.org>; Fri, 04 Dec 2026 05:22:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390533; x=1796995333; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796390561; x=1796995361; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lIibvsWB661XC+lAEOv4TgErlSAMYwaQpxM5FSJSrv0=;
-        b=tUJElrIur/23rNNYVz1Sp26m5jZHviCgWgYV6hv+UKjTb5yuS0uOkrzZ9Z2opUsdXK
-         HkIGK5v/ZhOlYfh2TNPphqR1v3FqLljvh4L7G4YtLIWICgU1cBDKLTp6c03ck9CiJlGf
-         WKhTvgSrgiy9VgP/zFyM19/O+fRbgb1rjP/ehUZ/z9FeDDNQZF1mrx7CYykBTmq8lWsC
-         bF7dLvf9PWnukrvGxyTZ2KI3KBZT0tjMJx15JUaRBFKAxM+Eh9DyuO2ybF5LTSn/+xql
-         22PORd7GOWbaUW3XcTmjJYQOgLqDJaZhcUl3rI4BKP1fU/ZenX3WYSdsG1WHTm/Adm6K
-         aF4A==
+        bh=+DQy4zHk9hkQsjKpbOPgm+4LJMhT7+iSwsJ/p/a2HZk=;
+        b=TTnbEKwEeYQQJ7OSorvy77O3gJp3FddLBwsAEP3QqkIn1YCObiM7Nzhs+K5FnMwZtx
+         dJvU/tohZjm+v4xa+/J93XBPOQMD/dhyDTCarrNtDp/UfuO3eYM0vyZUmB8lMlM3856C
+         5mDMEusAsQBLx+c1VocqHH0Hg51h1lucDfclwr/PnBNFeqzhb3uO/RjEy/5xJDMjrdWQ
+         dsfxq3T5tBQYToQ3UR+OOxRfCk8h6gZBjasvHzuZ3TSqaP1zHOEB2CZE+lR99pykM8fY
+         RlLT2mEf4tol3vjyDhIldJjt77MYufW1hbuzBWWbj2hXZBk77S0mlkQsoCfWV2R74KyI
+         +gtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390533; x=1796995333;
+        d=1e100.net; s=20260707; t=1796390561; x=1796995361;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lIibvsWB661XC+lAEOv4TgErlSAMYwaQpxM5FSJSrv0=;
-        b=IA1w3wQ5n/SgW3pkQgV9ZkLr5X44HFjmCmacd0QQugR+C+7SaiF9x8ZWXox3oFyXnE
-         iRUNo8EuZS0ISiW3mMup5SQpA+LZci8EL8nQRNq/iNy+h+4jaoqVrG2rI7Zpj9fqvG6v
-         BUw/sNyfOJ0VYQg8VfppOHtZDVoiNrI8drs/4e/nbWRYUudqT5gLhFaja9DP9ZVzMTZU
-         Y7GObgwoP2Qa/hydXXMO8P46Z13win+88Rmwf5GUAyIFxTETuxK7WZXIpMkfc1cEYkfl
-         ACke4d/R1alS2Vn4zNJdwdAJSonMNy2Fr6AzPRhRpoKYWOX8hKer4/sN7r/q/dpal8lS
-         lW/w==
-X-Forwarded-Encrypted: i=1; AL+hErGhElBsvl9FLSe3jQZ1s4BysLzpm+VY3gY/cUHtDYsi7jrT+629d3LzmUEykg+4T1WLAgtWKXvkb27FSg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9TCN3qURX+UdLsJsDVoItL+MH+32SFkHbay+Fwk9X16XoePEC
-	hWWnPe5wnlt7YdQE6GMOVbMHFjsFcWbYDt345+6UlR+qCVFL29ZUQrs=
-X-Gm-Gg: AZFdTZffQ25jNzr1CpQcvzaQm7H2YsP8a9MnvXUATTfg2KG0YHcRYy8LwfX5lG6kZ63
-	jR+kCPp4jPACqu/zxmB5iT1+Q7XGYhmPcDsHWzZYP7kPi32Z7wMPPh08PU4ejNyNwRgTb7aqDrl
-	keUj0ShMXNDUUrre8IhdErva0sayA8B3T/8tc9UOb+UsK7By4zewZcBmJW31JpQeeOuMA8nVf5D
-	k54MX9mz0gNanStvOj1gXCNF2f8truIYFzVUaO/tcch7cbALK+R8+ykq/9Unos2IuUX/eujzmL7
-	DZ1Zig0HTf/pLQ7XzQ7E+lc8ySPYlqogY2JVW5PPq+OINRu+ipe+jFuj9lNF8YjhZ2tbHLnX3Bb
-	uUKVZOgPzIYiSJY9v5vOKMJersyUioOeyayWCo6HsZbeMezFjspUD4FBlKofXqtIHACJ/ku8lSY
-	BJ3a8tl+EUhx3WoX4oZJNIkSyP1J3ZL5pQbrsd3wXtrhaZujYEMBebtB0ammksYym1OcCU5emjD
-	chZgwD81yg9kHsw6VXgWkEjuKds1BmJ8a2yAAwEpq8EWkXxGfLSkcLAbzzeYAcGGI9Qt5dfcvOU
-	qU/K2e+0uZ0R4CDOGAkFnYUSTbOL/SFW1JPPdWfyov/Z82kFoCZsQCfP62Tv7wo=
-X-Received: by 2002:a05:693c:65d2:b0:386:a01f:a31e with SMTP id 5a478bee46e88-387521a0cb2mr1918718eec.29.1796390533119;
-        Fri, 04 Dec 2026 05:22:13 -0800 (PST)
+        bh=+DQy4zHk9hkQsjKpbOPgm+4LJMhT7+iSwsJ/p/a2HZk=;
+        b=r+h2AUpq9T1bmsMLVLhHbhRVO+c2/cacX89zcGsApdpGp54qmqa0+uDf/3l/USzpCj
+         hgrl+stN5N3dJwzZxue0HIXUz0AM1i6Q/sYPciT8P51A5VwWzRaJ3lPOX7engoNN00Xw
+         5kIGWNHdhTvh9Ogf8QRgamjZinpn6OXxJr8fV48SECZttqJMUnr4AehPinhlOu98B/IG
+         zkxvphZBGc8vreVOwTPM7PDyGGHdvZZOVTLhHW5dfgsrPgX7cD7gtI4kB3M6EpNhzByP
+         iF7KD9+/JJQ93aVD7kEmHlaXr9F0jdxfFfiB0nzWuRdAi6xv/T2DgGmK/7MSuC0ZZX1I
+         kEig==
+X-Forwarded-Encrypted: i=1; AL+hErE75iTVl02VeQdSWKewVGAOyawXotrV72Qn0WK5KCle3/oJ63H3I68zcPFWj/cxMrkWuKvcykF+ClL5zw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtemIql6s1YRj7Tt72TiK9rpaYSYcOjk/cRRVIfZusPMw1lFum
+	8ZQrkG0CEHAes5MsPe7JgZWVl7GvQ7sYlxp0tyi6eh6FWvMTrrrjG10=
+X-Gm-Gg: AZFdTZfrAh1D+d5Aquh/RnG7JUiPKzPbTTBdDb2OLIPRw6HCf1/vZN8+fT0P1I2Nafi
+	Lfe9CNnIyLE2zuURBfsVO3S7cTOLpn7HBtkXimRrtzwefCCjwB1Ha0BvSSQiVTW/Q3ruR9qx3bD
+	bW1+kp99/H/ud9FmhN+UwmDRwWjP3zWcHfysT3hRtVd33kxrahMJSR8UdDD+rx9nXjAaodX+uy2
+	LzUmgiVLl+sMZs3+BuLD6pSR16DDWBMSYee3GvCqnpO8xWZUwr7F/Nq1+RuZgTjs5GGpt5KWAus
+	NCKsXv2bN+V98r59E6O1ppgoR7EMvTB8n2iGoNXnKqW0uzIlbthdew93om/Ss0Mbt8KLnWnRpJ7
+	FBFLzlcuVBUU/qB/BZLPhhK5fLESlOX/rJ/Mn30k4bobSHX8QB84WS7/Lt2HrQ/OmSE42h2z8jr
+	tK94BOMbebu9O6MMYZrbOepKLGXww/+Bo9AUISMev7JV4cEtWpwauTI3IgZFi+iCUyVyuY57UNV
+	xzS4H1jTdYDH0pDqM6/JOwX21gCwU/m6x5B4ZyZCqu2YG5/l5fwjEGK/Lcm1amUhw0rSsUHpztO
+	YlNe4/34DwaDOqHtrQ+X1LUROJo57QF5CV3ZfKqknNK2Ib+s5V2WUW5yuVDVBA==
+X-Received: by 2002:a05:7300:4312:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-38742d574b9mr7045174eec.13.1796390560687;
+        Fri, 04 Dec 2026 05:22:40 -0800 (PST)
 Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.21.58
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.22.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:22:12 -0800 (PST)
+        Fri, 04 Dec 2026 05:22:40 -0800 (PST)
 From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 To: 
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
@@ -134,9 +134,9 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 08/14] treewide: Add a flag to detect the Apple T2 chip
-Date: Fri,  4 Dec 2026 08:12:48 -0500
-Message-ID: <20261204131619.5059-9-atharvatiwarilinuxdev@gmail.com>
+Subject: [PATCH 09/14] treewide: disable other rtc's in t2 macs
+Date: Fri,  4 Dec 2026 08:12:49 -0500
+Message-ID: <20261204131619.5059-10-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
@@ -151,169 +151,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a flag to detect Apple T2 chips on Intel Macs.
-Cache the result to avoid repeated checks. That will
-be used in upcoming patches.
+The CMOS RTC and the ACPI TAD clock don't work correctly on
+T2 Macs. When macsmc-rtc is enabled, turn them off on these
+machines so macsmc-rtc is the only clock.
+
+Apple also uses RTC to update NTP instead of wallclock so we
+do that also.
 
 Tested-by: Aditya Garg <aditya.garg@linux.dev>
 Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
- arch/x86/kernel/quirks.c                      | 37 ++++++++++++++++++
- include/linux/platform_data/x86/apple.h       |  5 +++
- .../platform_certs/keyring_handler.h          |  8 ----
- security/integrity/platform_certs/load_uefi.c | 38 ++++---------------
- 4 files changed, 50 insertions(+), 38 deletions(-)
+ arch/x86/kernel/rtc.c   | 5 +++++
+ drivers/acpi/acpi_tad.c | 5 +++++
+ drivers/rtc/rtc-cmos.c  | 5 +++++
+ 3 files changed, 15 insertions(+)
 
-diff --git a/arch/x86/kernel/quirks.c b/arch/x86/kernel/quirks.c
-index a92f18db9..6651e5d4d 100644
---- a/arch/x86/kernel/quirks.c
-+++ b/arch/x86/kernel/quirks.c
-@@ -664,8 +664,45 @@ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x2083, quirk_intel_purley_xeon_ras
- bool x86_apple_machine;
- EXPORT_SYMBOL(x86_apple_machine);
- 
-+bool has_apple_t2_chip;
-+EXPORT_SYMBOL(has_apple_t2_chip);
-+
-+static const char * const __initconst apple_t2_models[] = {
-+	"MacBookPro15,1",
-+	"MacBookPro15,2",
-+	"MacBookPro15,3",
-+	"MacBookPro15,4",
-+	"MacBookPro16,1",
-+	"MacBookPro16,2",
-+	"MacBookPro16,3",
-+	"MacBookPro16,4",
-+	"MacBookAir8,1",
-+	"MacBookAir8,2",
-+	"MacBookAir9,1",
-+	"Macmini8,1",
-+	"MacPro7,1",
-+	"iMac20,1",
-+	"iMac20,2",
-+	"iMacPro1,1",
-+};
-+
- void __init early_platform_quirks(void)
- {
- 	x86_apple_machine = dmi_match(DMI_SYS_VENDOR, "Apple Inc.") ||
- 			    dmi_match(DMI_SYS_VENDOR, "Apple Computer, Inc.");
-+
-+	if (x86_apple_machine) {
-+		const char *product_name = dmi_get_system_info(DMI_PRODUCT_NAME);
-+		int i;
-+
-+		if (!product_name)
-+			return;
-+
-+		for (i = 0; i < ARRAY_SIZE(apple_t2_models); i++) {
-+			if (!strcmp(product_name, apple_t2_models[i])) {
-+				has_apple_t2_chip = true;
-+				break;
-+			}
-+		}
-+	}
- }
-diff --git a/include/linux/platform_data/x86/apple.h b/include/linux/platform_data/x86/apple.h
-index 079e816c3..47b27dcea 100644
---- a/include/linux/platform_data/x86/apple.h
-+++ b/include/linux/platform_data/x86/apple.h
-@@ -6,8 +6,13 @@
-  * x86_apple_machine - whether the machine is an x86 Apple Macintosh
+diff --git a/arch/x86/kernel/rtc.c b/arch/x86/kernel/rtc.c
+index 314b062a1..90f24e6ce 100644
+--- a/arch/x86/kernel/rtc.c
++++ b/arch/x86/kernel/rtc.c
+@@ -3,6 +3,7 @@
+  * RTC related functions
   */
- extern bool x86_apple_machine;
-+/**
-+ * has_apple_t2_chip - whether the machine has the Apple T2 chip
-+ */
-+extern bool has_apple_t2_chip;
- #else
- #define x86_apple_machine false
-+#define has_apple_t2_chip false
- #endif
- 
- #endif
-diff --git a/security/integrity/platform_certs/keyring_handler.h b/security/integrity/platform_certs/keyring_handler.h
-index f92895cc5..a355f4400 100644
---- a/security/integrity/platform_certs/keyring_handler.h
-+++ b/security/integrity/platform_certs/keyring_handler.h
-@@ -45,11 +45,3 @@ efi_element_handler_t get_handler_for_code_signing_keys(const efi_guid_t *sig_ty
- efi_element_handler_t get_handler_for_dbx(const efi_guid_t *sig_type);
- 
- #endif
--
--#ifndef UEFI_QUIRK_SKIP_CERT
--#define UEFI_QUIRK_SKIP_CERT(vendor, product) \
--		 .matches = { \
--			DMI_MATCH(DMI_BOARD_VENDOR, vendor), \
--			DMI_MATCH(DMI_PRODUCT_NAME, product), \
--		},
--#endif
-diff --git a/security/integrity/platform_certs/load_uefi.c b/security/integrity/platform_certs/load_uefi.c
-index c0d694844..b4096d4c8 100644
---- a/security/integrity/platform_certs/load_uefi.c
-+++ b/security/integrity/platform_certs/load_uefi.c
-@@ -3,42 +3,16 @@
- #include <linux/kernel.h>
- #include <linux/sched.h>
- #include <linux/cred.h>
--#include <linux/dmi.h>
- #include <linux/err.h>
- #include <linux/efi.h>
- #include <linux/slab.h>
- #include <linux/ima.h>
+ #include <linux/acpi.h>
 +#include <linux/platform_data/x86/apple.h>
- #include <keys/asymmetric-type.h>
- #include <keys/system_keyring.h>
- #include "../integrity.h"
- #include "keyring_handler.h"
+ #include <linux/platform_device.h>
+ #include <linux/mc146818rtc.h>
+ #include <linux/export.h>
+@@ -101,6 +102,10 @@ EXPORT_SYMBOL(rtc_cmos_write);
  
--/*
-- * On T2 Macs reading the db and dbx efi variables to load UEFI Secure Boot
-- * certificates causes occurrence of a page fault in Apple's firmware and
-- * a crash disabling EFI runtime services. The following quirk skips reading
-- * these variables.
-- */
--static const struct dmi_system_id uefi_skip_cert[] = {
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookPro15,1") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookPro15,2") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookPro15,3") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookPro15,4") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookPro16,1") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookPro16,2") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookPro16,3") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookPro16,4") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookAir8,1") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookAir8,2") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacBookAir9,1") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "Macmini8,1") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "MacPro7,1") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "iMac20,1") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "iMac20,2") },
--	{ UEFI_QUIRK_SKIP_CERT("Apple Inc.", "iMacPro1,1") },
--	{ }
--};
--
- /*
-  * Look to see if a UEFI variable called MokIgnoreDB exists and return true if
-  * it does.
-@@ -165,10 +139,14 @@ static int __init load_uefi_certs(void)
- 	unsigned long dbsize = 0, dbxsize = 0, mokxsize = 0;
- 	efi_status_t status;
- 	int rc = 0;
--	const struct dmi_system_id *dmi_id;
+ int update_persistent_clock64(struct timespec64 now)
+ {
++	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
++			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
++		return -ENODEV;
++
+ 	return x86_platform.set_wallclock(&now);
+ }
  
--	dmi_id = dmi_first_match(uefi_skip_cert);
--	if (dmi_id) {
-+	/*
-+	 * On T2 Macs reading the db and dbx efi variables to load UEFI Secure Boot
-+	 * certificates causes occurrence of a page fault in Apple's firmware and
-+	 * a crash disabling EFI runtime services. The following quirk skips reading
-+	 * these variables.
-+	 */
-+	if (has_apple_t2_chip) {
- 		pr_err("Reading UEFI Secure Boot Certs is not supported on T2 Macs.\n");
- 		return false;
+diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
+index 45459a4ca..a13716451 100644
+--- a/drivers/acpi/acpi_tad.c
++++ b/drivers/acpi/acpi_tad.c
+@@ -28,6 +28,7 @@
+ #include <linux/ktime.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/platform_data/x86/apple.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/rtc.h>
+@@ -845,6 +846,10 @@ static int acpi_tad_probe(struct platform_device *pdev)
+ 		return -ENODEV;
  	}
+ 
++	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
++			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
++		caps &= ~ACPI_TAD_RT;
++
+ 	if (!acpi_has_method(handle, "_PRW")) {
+ 		dev_info(dev, "Missing _PRW\n");
+ 		caps &= ~(ACPI_TAD_AC_WAKE | ACPI_TAD_DC_WAKE);
+diff --git a/drivers/rtc/rtc-cmos.c b/drivers/rtc/rtc-cmos.c
+index fa04ece15..f930a36d0 100644
+--- a/drivers/rtc/rtc-cmos.c
++++ b/drivers/rtc/rtc-cmos.c
+@@ -33,6 +33,7 @@
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+ #include <linux/spinlock.h>
++#include <linux/platform_data/x86/apple.h>
+ #include <linux/platform_device.h>
+ #include <linux/log2.h>
+ #include <linux/pm.h>
+@@ -944,6 +945,10 @@ cmos_do_probe(struct device *dev, struct resource *ports, int rtc_irq)
+ 		.priv = &cmos_rtc,
+ 	};
+ 
++	if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
++			IS_ENABLED(CONFIG_RTC_DRV_MACSMC) && has_apple_t2_chip)
++		return -ENODEV;
++
+ 	/* there can be only one ... */
+ 	if (cmos_rtc.dev)
+ 		return -EBUSY;
 -- 
 2.55.0
 
