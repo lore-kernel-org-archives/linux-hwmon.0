@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796362366;
-	b=MPAtuqileX2hY0c098ov9oIAZxIpPlkjf6BR22h9qZExWaAlelYzDzfd3VdsYjxSX2a8
-	 GJapFFsjnE6GxI2jwFTQb17o0SifXijg99jWT1rdpvUwtSGFM7dV2Yzl9fP+Db1cK00RI
-	 flJxnYYMYQvU5s8Z0YtFTIL+1bBu9A1YbzdBm9MzLLgr45ZPy6+lw/8jkeM5lJyL0FGKs
-	 o5TFwQ/E0n2EZ24Yv9RlsJOB5RTaYE910JuECr9Q79PPEChyB1TBIAlbO+0aRefpmM/5Y
-	 A21+JontylQkWGgEGy4c/khDrMT3t3a1icF7w6sDNhByhzQUhbgYvDaRLj3vYC5jt6Q==
+	t=1796362395;
+	b=PlJgahrla7MMLyltSQ3ATOqLzzHWZ9WeZbtC4g5Qw6Nz1x0Z2fOa8iaOumGkNWem8pgn
+	 YzylZIaUIUWxoQR3/U0kdg0/cGNLDT+L76u3Zaq8dCup+ipXqwQ3cDO/qSvU/af+N8+s+
+	 tB9fhxhWlNIO2oukjIrUzPCRU3uAYb3O7r9bfFi95MxtpZdUkEo0mwzUBxFLPft9TmBqA
+	 35J8EvTyRS41XVH53cuKU+lo8Wxo7EcpVFpnMNkNqC34RJCjMc6JIsVb0D6iIna61ssg7
+	 jjG999GArAP8zcLoaPVP/syhBbrDbQ3VF8QhHWo2v9Y7ePpKa9cFkRnDhErpAQeAjfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796362366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362395;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
@@ -15,68 +15,62 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
 	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
 	 X-Local-Domain:X-CMAE-Envelope;
-	bh=0P79EcVopPxGOvriPgEnaPG1RM3Qdi1QPCFLyBEk9Eo=;
-	b=cfeQsbfNDrkYP/TSlLMIqOgBNZ12hHCIZ19LBf3Di9soZlvlyiFt23Z37rWIvbJuGsvs
-	 55FbVxfmOS8UTHQhciPp8Gr6KP5mzX4aysw/+nKZ/OWRyyBpj+MbabH3Ul+pKttDvfP1P
-	 +EicMb26hwS4ICCzETWVE9n0IZxLT7x/jReUHXq9RrRLmWbCamkxtmtBWlYyfA2FQbGd8
-	 w5IWp99SaN5JHblYmsgirE5wEWfRSJjP5CFurC1rXvJNSWhp2lNp62IMpTP4BumCV8lL7
-	 rEo02q7DXLlJl48Dlxx008Ar2zVBlPhqsRPv56T/iNrMqLknBaZkPJpYn/cF+SMHfCQ==
+	bh=r/F3MeC+nDux1cC+3GoXsrtvcwGPiax467CQHzrqARM=;
+	b=yi0NgZfGAJwbLOzvuE4beO1oTXtkNVckNVcsTmjV7kGe9eSXJzD9HdT7/KAKdRWYig6G
+	 Kt39sdrIPNVcKJzd3HlQck3Ikhvb8x6yn5W1TFJDLXQgbdJOM359kDw+RQ7tUt5Ok42oJ
+	 FJzqwXfbDo9qgd6rHTkrmPhZB7zooX7K9nvcySObac/vdAQXqF7O32ygc2Qc9w+qdTcev
+	 FSJPKLPhLpnjBKDxHZmjAQTa3Iui/ps8ET8hc9yCZ4uaer81V96lgW+LLoA88N4t7f+PN
+	 Qn9GWZPr80Ts6VaWuvXgDICV2XWL4M5h4R0TFjdQLQu72X6qr6NzSWl8xi1QWgVrzkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=IPBMLAw9;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Zp6AuCHz;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8BE606A322
-	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 05:32:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B8BE606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5C3606A32D
+	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 05:33:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5C3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=IPBMLAw9
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Zp6AuCHz
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
 	by cmsmtp with ESMTPS
-	id ZDuMxlXWTV16IZLuWxN5fi; Fri, 04 Dec 2026 05:32:44 +0000
+	id ZLdBxKQNPAR1iZLv0x6ELN; Fri, 04 Dec 2026 05:33:15 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id ZLuVx8HbRYsqSZLuVxTtaj; Fri, 04 Dec 2026 05:32:43 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b12507b
+	id ZLv0xONzVuGcDZLv0x5c2Z; Fri, 04 Dec 2026 05:33:14 +0000
+X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b12509a
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
- a=9MDRqcYBW4wMODXjstkA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=MjtOWmsQiHaOaQxjFKUA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
 	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
 	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=0P79EcVopPxGOvriPgEnaPG1RM3Qdi1QPCFLyBEk9Eo=; b=IPBMLAw9VIHLJHLbWgC8J5Vi1E
-	9f/XcR0Zg3GEUSAHZrw9t6XOZ8vW2yRQ0jqW0kWIsWLCF4qpVLq3GKHHjlQrT+W3nBE5CvUUPiNHN
-	oOW+AYmtPMm0YbK8spdLHPz3oVQMgaj/ZV+WeB+9jNi5DWbEZ5+JjQm85pXJhQdOIuUHvT+fO1SO0
-	CuRFkvSUthgQDekNzjMIHuTDXKsXDYYMpHwQQ5K1HnlwDagKu6+SorEC45pMLJ4VnKwZd4pgJsMQ5
-	AoGUD/YMNsU6UPexTuRGIRJ/3nCMNo5aWjOa9di30Y0GOdW1HPwftEL75KIn/hcCYqgxzjfNx5qFR
-	9kqEQP0A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40968 helo=server.roeck-us.net)
+	bh=r/F3MeC+nDux1cC+3GoXsrtvcwGPiax467CQHzrqARM=; b=Zp6AuCHz0r3/q85QbcWJGzARSr
+	nS5AcfrS7p+i/ypbE9aEwyJ2RinNDyVrsYzlolbP4AioTAsLneQeDvNFQr/Oghig2cYDOPmKmjANp
+	zbnLvJXuIJrSFbKOH9xkU7iHrhJq7cedbSh8zUZ7wYnABaz+f1acn/hpRwY6E27mHEzazI60isLHk
+	nkzg3QEnTh7y9n1Omgss/+04qW44XcWn1dgbHUFpjsHHrqyXGoXKP0xDxbmJ0BN6XJeB8KOMSX7S6
+	I4+ann2sIgU9m26HzC60MlWQ7DG2n+0vBVUqb1nzQxHt6hSpRSOcxrMLdg08bSv0/uUHXWH1R7UOo
+	e6OoVu1Q==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60008 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xZLuV-00000000b1M-0zxG;
-	Fri, 04 Dec 2026 11:02:43 +0530
-Date: Thu, 3 Dec 2026 21:32:42 -0800
+	id 1xZLv0-00000000bPQ-04PY;
+	Fri, 04 Dec 2026 11:03:14 +0530
+Date: Thu, 3 Dec 2026 21:33:13 -0800
 From: Guenter Roeck <linux@roeck-us.net>
 To: Pengpeng Hou <hppiscas@163.com>
-Cc: Liviu Dudau <liviu.dudau@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	linux-hwmon@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Subject: Re: [PATCH] hwmon: (vexpress) use IS_ENABLED() for
- CONFIG_REGULATOR_VEXPRESS
-Message-ID: <9266c6b4-b544-4403-af51-5d313f6e3a7d@roeck-us.net>
-References: <179635096045.74470.14679551183623100373@163.com>
+Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (ltq-cputemp) depend on HWMON=y
+Message-ID: <a449bfb2-4b36-4e50-b849-98962d9bac93@roeck-us.net>
+References: <179634928168.74470.5781132422211450535@163.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -88,7 +82,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179635096045.74470.14679551183623100373@163.com>
+In-Reply-To: <179634928168.74470.5781132422211450535@163.com>
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -97,31 +91,30 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xZLuV-00000000b1M-0zxG
+X-Exim-ID: 1xZLv0-00000000bPQ-04PY
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:40968
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:60008
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
+X-Email-Count: 10
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJMGCyoLtT0KbODcwEQpwGh3vf+7+Ec9JeBYFptu8f33JxrvhYgANZh6bsgBmUtfgy8q0JZn6Q1camelnW53f3pp4wc04Hhy7wmHfQVTogUf/Tfc8qS3
- 7yRnQ1Bxu/mCsm2xR1GyC5OBKoAE3AiDNtXR85BuOjdFub+dW6eNZGhZ6zTi2L+ruudvl2quqaktNer3Shr6G0HPULQVw99Rp3aQAstNXOTT0IzczgvfPep7
+X-CMAE-Envelope: MS4xfFB/hsQk9+1GkJ0Ej/9X7NojbwzxVgWKBVbRgIQnyZ7In5v5w2J5UXbdsAmJRk7qdNOzvuTY1KNpueXxq3BQ2mZ3IDONZ23xjV7EOKVtTQvDl2B3f+hR
+ Es0CJu6mKAl7Q3k//NComZev2cc4UuYTxyKeeUqrX3vH1f9JbNq6g/idyffXgD8DO9enZTJNLYqbDILc/Y5JDtdjuKAZAFClS9SPdqd/p2BG6McC4b62PHnc
 
-On Fri, Dec 04, 2026 at 10:22:40AM +0800, Pengpeng Hou wrote:
-> Both the Versatile Express regulator and hwmon drivers match the voltage
-> node. The hwmon driver is intended to expose voltage only when the
-> regulator driver is not configured; its current guard still claims
-> voltage when the regulator is modular.
+On Fri, Dec 04, 2026 at 09:54:41AM +0800, Pengpeng Hou wrote:
+> The XWAY temperature driver is selected by a boolean option under HWMON.
+> With HWMON=m the selected built-in object is not included by that
+> directory descent.
 > 
-> Use IS_ENABLED for the voltage attributes and match entry. The other
-> hwmon sensors remain available.
+> Require HWMON=y for this platform driver. This avoids advertising an
+> unbuilt sensor; it does not implement a loadable XWAY sensor.
 > 
 > The issue was found by our static-analysis tool and manually reviewed.
 > 
-> Fixes: 48ed88772446 ("hwmon: Versatile Express hwmon driver")
+> Fixes: 7074d0a92758 ("hwmon: (ltq-cputemp) add cpu temp sensor driver")
 > Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
 Applied.
