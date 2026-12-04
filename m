@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.138
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796402615;
-	b=qxJbfH6gWXhDRT/eQh3DF6+HUUCfSIemL32G2z4nTgMogEjX/n9TA6f+3bxOtMlvJMUu
-	 DjW9I4boISnoYjkjvtxbNsI39YHQUPrAY6xSKpm75lLxCxspbMFjLI9xmdLuZyBfvdkYV
-	 67XlpqlfTTUBb855ZixWVpVfqJrBvI+rvJcnaTKHUlTPyZ/agmJV7WgARa6eK6UFpHZTd
-	 jiDOX/HFahIxy2n+iIQa2TB7ZRsIba6U1bpeNqolxKKOHNMX2jkEf/8exzjmTYO7Bztxl
-	 qBvsW0Wh3uuk9y8FBSaqPUSiXDonsOzYSqttxYoH2FNo4l+r5QK9caDGwgmPh4HmprQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=TfMmPreTA+j1EKwPS+NLmQxmKnXcp5BYk0YsegKiFqQ=;
-	b=dvgJ2GLBCAXLwBoAW2FOyh6BNfdAhUopqO36SSJngP1ngQvKmERdqyPeClxU5d4UsN25
-	 1jkXC80QnXRS/gkfg4v2R4ZL3DNHmsEE30x6RT3iL8M8OQ8ZV17saImgZiOJ/EI7YM6PH
-	 9NavMwTQHl3PJZrYJ0zVug2g0IDbCYL9O1qXpQ0FZXN+ybESx8BTED55ZQhuWtShs8vTi
-	 IN6HAu2Be4hCtp8dV8BQyudklSbKHpNSBIGLJawEdmU8dzISv2z67pZGSi1dhQcUFnAhD
-	 XJp67COlrAFHtk7otqMBxJz1AtwsZpAfqovzdIkCAR5xnn9qCnFj0EkZBc8IkWst6QA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MeW7VHTn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796402755;
+	b=ZgAIPOzHEblaX3i78xVWkxmNo/y3P7DfOWLtfAR12R+GrmxizCZbvFe717vHQ/owPXsQ
+	 R3rStZ4bB6AAZTdlh0xMEwyv4BGl3/OKyO9KZp48bdkkJp2A4hCNWc4BhbE+HCHLz+QeN
+	 AiQ1Z2OPmNEDQ0GmE1U28TU3GLMqDQlInHRkqYPFm9Ex8UtNptpJVRkqWq2B5r3hgo4TL
+	 z9RJ49K9krleParliNKPTAyhT5w7txyYd9E/C1c0vcD6193dfEzOG3Oahi/XzZUP42pIm
+	 A9ccXW4ruoem/7g4oD9Q0OAsUzs1Pb9hnY9t0TI1DM8km1ZJkExM90fCDbNY8Gk6pgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402755;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	b=tgqCZKaABsARqo7ZmmJcvgmg0egEZ7MClaWamljlxrbVG/6aO39i2UAKZNJOPTTTd3T7
+	 SR4OqXqYqnxX6jgb+MSRnfFfeqxpU5Dw/jcH4/q8/OlaIufnuorpmaxkjtJ8MIC3JgCXb
+	 28JxFCo1Z+VgB55h3QiM35P3a717N3fQEAvNcPAiuSV2v/tZFM5i8Hi6DChZIYzMHMk5E
+	 6gVfpgCPnqr1LSY3eoV7EfQyGoxTuMOYudg9CHtWY0YaBhiFPiWMnR7FtY6EWCXKJUL0X
+	 mbsUwnbOic8sQTtL/fRHvSPzRELF8Y6rS9uHLfP8HW1RJ7qmVb5M9OAmPaufNFAiWTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1428A606A322
-	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 16:43:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1428A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D84606A322;
+	Fri,  4 Dec 2026 16:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MeW7VHTn
-Received: by mail-oo2-f10.google.com with SMTP id 006d021491bc7-716d85c01f6so245946eaf.0
-        for <linux-hwmon@vger.kernel.org>; Fri, 04 Dec 2026 08:43:34 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796402614; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TMS9AGw1I3ZDjS8NdoDaMgWLWClunoMEoOvcWB1w3dpsZeIU45pGe9TvnVTNfXeJLU
-         kssi6S4dpBEknsRrjVs5CRGD+hBeAcr6fVpy+jwzDtvhzvI//yZnMad7PREe+vj4XnOV
-         S8OswcgGNVSYZPNSi2jXwiGtCXkRq2EasOzWQOprEzDoWHp2h/jlGoIvKjMjh4VMklZw
-         sQH35nTNtyjnKGNbtYRi69cjLILXujag5p6uYfHzBFaNtZxUjl352ekeGshUz5IyqPqb
-         sn+vK84DTmWIGD4M7ruriWz+oa0v+KqUZ+9cy8Ze+XVw9hhQ92Q1SPHcp5a8k1PJbibs
-         Iveg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=TfMmPreTA+j1EKwPS+NLmQxmKnXcp5BYk0YsegKiFqQ=;
-        fh=KU2CqttxhD3Ia1eD3+EmHSnHPzgYhc+Tt/k4W5E1p94=;
-        b=HYDKkIbh4vrwhXMxhDswhV380xDaAa8tqnEkk50ySES9vZSlC0fLRuLrICzLflij3O
-         LhH2PIuacW/lEyyaBSFsOgJxxZfYQPDCp3h3eZ3OiarQoFnsVwtLysdlrOdKf3jtkjHC
-         ehSQJ25YIvlJID1VVA67nalyfeOs6eEDCCxN5ga67cO4c4WFLdeh3kxE2i+pNKk1AETt
-         U33v54trG/Z+Ofk6u27O5dh3zATktgYZCTsSMYGU2bsV2dfZBZ32tiHd5O677/xKu61y
-         vFTfMHlbjv/lCD5T864dNqavxNFmBA/IpH2Y41VhKlEgEgBj5OtWBwMzSnzSeeuI0x5j
-         r8CA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796402614; x=1797007414; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TfMmPreTA+j1EKwPS+NLmQxmKnXcp5BYk0YsegKiFqQ=;
-        b=MeW7VHTnNvPcDVKWzI+DEun32WauftUlPaIAkdrKl9lNUHWnp737onpYgCEQtyBdrZ
-         dCnmK8aviHm/mYdSm1kgs0zGOuu41IkHJGWUwBvEVkSvud3LhbbhugJVPHLtncpVLT9R
-         BuANSsPb0pkP1GcWq+dW3SZVuw/f3osu5YvUA0xdIeGcxDZ1hE2jeo9egAMHEI0gvEmJ
-         R9zkLpszkcgf0POi8pdxwUkJyrpoShZBIJQbQs+n7MlxljrtJmtzyIuy1cjeX71keK8I
-         DQEL770BKM8Je5HuyxtEbYlnbYb8oZCYc6ZMvc2ostzvvgqjBVTKDb92Uu4YmXuR0L4s
-         u/Ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796402614; x=1797007414;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=TfMmPreTA+j1EKwPS+NLmQxmKnXcp5BYk0YsegKiFqQ=;
-        b=VrNNoMqnlWVr3KbipTFrDjo7Lhn++p+mFOaK3ozw1GC0CI7dIZtvivv/Vk9hdo+tCS
-         Wj6b3b6Z/2SNoB9vuYT6iqZC5v63S29tb7i74moD7Tb+fbbSV+hyzeuhvbdcoJRfqb+Y
-         7wtRDd2psZrDxQO0sBRQEbrPRenf3kNujOve8dQHZe7NHsA/BBfMG9pQwepIOqmXHNuu
-         k/rFTe8h7trO7VPx8Wg9lAzsZYOjG4ovcs4N9RVUJhBJL0KmNoAMNNwWBK7QqTrPQV/Q
-         MBPCAcOFMyamaGqgH5C8jFgED4fKt/zFNt6MXh9XKA0MpHPyh7IiVuUAJ4Auc+I3vXVv
-         5FQw==
-X-Forwarded-Encrypted: i=1; AL+hErHDDg68E1ExZ3dg+igaMeLjdYB6+ismWwGnpa3ZyLPs5acBQsHrswnOTWEHVGMhPNDp/ci7rIDADqK0iw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xFz3eVuFo/5ZTqnWKIxuKGrmnHWRnkSDrW2R5QeLpgGj6jtl2
-	ovg5XxpeLATelbkyVfiEgh3ctCmLZMHiGmW7mZjhBBwaE/U35gBdO13N2OvkfDMS8XDxLPsfmD5
-	cysdu3nXHUX/A4yT6ej1rJ8vKrhwcKik=
-X-Gm-Gg: AZFdTZdS7qpMtEoYH/rf+FcwdzQ1Rj9D975sMnKWWMfmmHY5Num2PkMPPT4WXuZmRHN
-	mr3HhFB7J5skP0cRw3Duiqxwrxe6uL+eVYpDuDSKq940WhLa8R6dbM53exJd1oOWxMVGbQSwga6
-	iMF75pIgW5oXEXpwKl/J9QLZlXq4QQTmJkArbWh9r9MxI4+g9jz+YgklRX2gi1a4mmIW6SIwUya
-	AjEymlxBka2/fAeLOjpPfOIV7M3wpGNDLGexU4MwuCbmmkruxgueafQda4ir/OL7ZtnWgjywCGF
-	LMCVexEpD1ivGDfLl0J+gvYfy68nVxiLHYeDGhVhTPuQmnxcY3ojS697uXtNl0ePNM7rs8rDS1g
-	yDlXJyfGOmuApiI+qen7zbNnnP/V0pvJNXX5IDeyD6fetFY20FEOo7cu0y/H0pJ/4iwdcKm+jns
-	ToqU6zGodKw3XfF6tEA6/EEpp3LH0=
-X-Received: by 2002:a05:6820:821:b0:716:f300:6482 with SMTP id
- 006d021491bc7-71bf204ddd4mr2215788eaf.34.1796402613699; Fri, 04 Dec 2026
- 08:43:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5TyWDZW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFBD1F000C2;
+	Fri,  4 Dec 2026 16:45:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796402754;
+	bh=MW8qvPw9zl8vc+Pezycd3f9EIPvE653AK2g4Pmu6ZPA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=j5TyWDZWYLHELwIkHBCNBa4YYkd1SHW1mkA+ipGzs5votg/5OJO8kLKfaOj2vY0Ln
+	 3PCcqfNpm9vMhvdAjFJWcwn/YA7jeW/HlKFU8tGM11z4JDe99IihcOYg3daN96huAP
+	 EizPazCGI5dOHI5RjdKSq40VO9s+CWinw4FJCupHsNA7G5ifMxYWjya0hHu9IWBU3u
+	 IWPGXSc2NYf2JJ76hOXIcpv+iO+a3qFZLjLhS1SmZCiHKaDqvfo+gJxp52cHTAH9j3
+	 jF1+E8V3U5jtLtVX3paAPBQr3d5gdSOoFXWtelQpJ29o28zcJ2NxpgIV3qzEmHloij
+	 lSlAWSHaTs4zA==
+Message-ID: <a5825a4c-8a5a-46f8-b3be-1f59b35b416d@kernel.org>
+Date: Fri, 4 Dec 2026 17:45:41 +0100
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -104,19 +51,73 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205-coretemp-core-limit-v1-1-a7020e0e4208@gmail.com>
- <20261204155342.59512-1-asafbertizlioglu@gmail.com> <179640028245.321593.15348754128136494597.b4-reply@b4>
- <20261204163014.194618-1-asafbertizlioglu@gmail.com>
-In-Reply-To: <20261204163014.194618-1-asafbertizlioglu@gmail.com>
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Sat, 5 Dec 2026 03:43:22 +1100
-X-Gm-Features: Aa3M54po9k_-QNuUKCe80ODE-HZa-_rsyvZwmnzN7WUcaPWcN8hFk66XRczOQZA
-Message-ID: <CANOyQmHu1gRCNsHN_Z5y_AKc6FTyx0kCz_C=oin3x90uqBxRvA@mail.gmail.com>
-Subject: Re: [PATCH] hwmon: (coretemp) Fix missing sensors with uneven core counts
-To: =?UTF-8?Q?Asaf_Nuri_Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
-Cc: linux@roeck-us.net, linux-hwmon@vger.kernel.org, 
-	bakshansky.lists@gmail.com, sashiko-reviews@lists.linux.dev, 
-	sashiko-bot@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/14] treewide: Add backend for macsmc
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas <bhelgaas@google.com>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Language: en-US
+From: Sven Peter <sven@kernel.org>
+In-Reply-To: <20261204131619.5059-2-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thanks Asaf :)
+
+
+On 04.12.26 14:12, Atharva Tiwari wrote:
+> Split the Apple SMC driver into a common core and a backend
+> that handles the actual communication. The existing RTKit
+> code moves to its own backend, and nothing changes for
+> Apple Silicon.
+> 
+> This lets the same SMC drivers run on other kinds of
+> hardware, starting with Intel Macs, as a replacement for
+> applesmc.
+> 
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
+
+Why is this is a single patch? That makes review very hard and I'm 
+pretty sure there's no need for "treewide: " here. You probably want at 
+least few mfd patches that prepare the split, then one that moves the 
+rtkit stuff to soc/apple and then probably another patch to add the ACPI 
+specific stuff that's in this commit. And the gpio changes here probably 
+should be separate as well.
+
+
+Sven
+
