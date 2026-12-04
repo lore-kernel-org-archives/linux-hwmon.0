@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410292;
-	b=FsmfYqAVLXPVEpjEHGGACQBjdQWsxzmtUoHDUmD+nOBGYpQB28MAoO02Z2qBqlql6KeH
-	 WubmO2nMU7Pre/2EE83n+6bzjV4fVUdrfwCB8nhYtlNRs/d5mqKQa+5omsvdPmjpVq/XO
-	 KhSlmb81wOhkoDe9yG/UjWcu+AmV5+UZjpE5ohTLLyfyilws2lvLTJgL6+2mR/hAfymm/
-	 mdpzbygAsWMD8T4SYAbhyFvBzmVyXwxCpASSZzvxdYntdrJPtssq0m/QQW7t5mDNWnBKU
-	 jiGmcj7Y7iPNPeuW2hv8Jlaae6cKNjDHLAEpirLq8ssVKTxJWrG+tkPwwglpZoXLg5Q==
+	t=1796410657;
+	b=uprc9oG5zSluMLF7jPXgyeY/LyypkrKx7ukq+ZYaUI2J/hxem735xp5wN0CrJZVYV0/m
+	 7CIEK5jyEB4LpC/FNRDdmVf8k2PFDzN8j8+Zgc6YpuqKMuCZgNyextsZqOWqHQQQeVXZ2
+	 udir25Qd57bUQ90maE+ExoPFATwNcXw9y44n9cXEqyHdQDf4BisIq7S7LfnzmHvHZto/3
+	 lMGt64swuGS/vQmrjaMnBxYiFDOXEy5KPSSPtP9Mr4u3TINM4OpeFVczMaZT0ET1mz0nt
+	 1cOxoPBpeRN4e+u32FHuQ+IxDkeeZzISVqQP5H3ohi+gpwowse1Mm8DYylcwbHZdANA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
-	b=dmDkuUOffW2z7Ojl2vLizmoGfLNexj6hMxQnNLH5vGcR9tDxKOw3uYKShwVykUiGMXVx
-	 20p19DvBzJuGY/kUHmqw1Y/WNzGinMXf5rhxW/XqcUqI/0V0nh9J/NLGFExGSsnEScAlQ
-	 0HLBYUtNOoTHKoWH4/WLhDB5zUvBDlQX4BxkLKH1660zoV/J/6zNknb3VDdqSBbiH/xlK
-	 Ft4cxc9+cA9zrZ05lkwcMUZvRumEw91ognh8PcuvcIZ5RXt7okbVJh+VvkZH4JqLkSs1H
-	 2oJ1TZo/LSA81x+UgIlxJK5KKNLcfwLy77CpO/HZ7wyWA9OKvMD4zzYRECCvxsBhiLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410657;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ijnl5++btlpSdAJyS0bNyjNwUKEl+CmI2lGJV/6afNs=;
+	b=S+xlz2ATY2NrkWWtCYztwSbr/wgwkDKgF6CN/RDPDgkJmixI4u+CsR7JNHgCo1DinlAb
+	 HtU7/s5TSjnsRxXI6w5yfBq6VtdyL8DVz/Brzo0+QK/FNXPRJGoeAEy+OgeKTTNSdiqVs
+	 wAqK3rtW1YGa/GdXFphwxq3SroBkO0eT5NXM43ialDLzJeebLOPpWtCDdEGaARRBp9odR
+	 ngR8tvxcDSh8CQwRRfhYc3f0pcW/k04z38mnj3Vc/+IPbTyJCef7KeaxQIqe+ASVbFNP2
+	 tjPYciDBnTwG7+iQe+Us73UO+5Rjm7kuZ6H3I+USB2WJZaqIGJBk916dlwjUemF5cZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
-	arc=none smtp.remote-ip=95.215.58.68
-Received: from mta1.migadu.com (out-68.mta1.migadu.com [95.215.58.68])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxjvOZec;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA3B606A33F
-	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 18:51:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA3B606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE01606A322
+	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 18:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
-X-Envelope-To: linux-hwmon@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796410289; v=1; x=1797015089;
- b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
- UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
- X0GpXbdvcIcFKafxoleX2IjE=
-X-Envelope-To: linux-hwmon@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
-	Fri, 04 Dec 2026 18:51:28 +0000
-X-Mizu-Trace-ID: c914a38758e8f9c5
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxjvOZec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF4821F00936;
+	Fri,  4 Dec 2026 18:57:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796410656;
+	bh=ijnl5++btlpSdAJyS0bNyjNwUKEl+CmI2lGJV/6afNs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jxjvOZeclE5Mf78YPd1t6HBL1aYMYFits7xUw0tdGmFx4kTGxOix1kg1t41d6rtA6
+	 Id3hlewHdnrMt1Sm6m3NTEsZhMsTAvFY+twMoQjJgDOVBgPpSWq81C5QykJaxeVJ9P
+	 o5j7c3r1y3r/+rDR5qzmBSLi+AgH6/ciAIv9vzrvIegV2uybbRU+bI/bLSPpweeAC6
+	 95Wqt93JMHACLmywkesKDE1hBlL018hd/kDUEDz8EGrvGPK0dfWU1POW9PDdi/auRY
+	 GzfRnIgMrS9oFiDH7Hl0UNU4HZL8b7HnMyAJthGTC+L+0tVYX9htIuNfo3Dkvh7yNr
+	 KCh4GDQMpzSDA==
+Message-ID: <sashiko-outbox-250475@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] hwmon: (it87) Lock the device while reading the
+ temperature sensor type
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261204184447.1685572-1-praneethb2002@gmail.com>
+References: <20261204184447.1685572-1-praneethb2002@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+Date: Fri, 04 Dec 2026 18:57:36 +0000
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -58,85 +59,57 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
-Date: Sat, 5 Dec 2026 00:21:14 +0530
-Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] hwmon: (it87) redundant it87_update_device() in show_temp_type()
+--
 
+commit 1ff8697a4a76a81f49f4fdc1383612abf09626c6
+Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->>>> +        return -ENODEV;
->>>=20
->>> This is a hack. And it's even indented wrongly.
->>=20
->> Do you have a better idea to avoid using duplicate devices?
->=20
-> The commit message is poorly written to advice anything.
-> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
-ith.
-> Can MAC case be enumerated differently? When the SMS driver is not compile=
-d
-> this one is still in use, why is it not a problem? So, there are many unas=
-wered
-> questions...
+hwmon: (it87) Lock the device while reading the temperature sensor type
 
-On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
-MC reported values are more reliable so we developed a driver for that. But i=
-f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
-ther from SMC. So we need to disable it from ACPI.
+This commit acquires it87_lock() around get_temp_type() in show_temp_type()
+so direct chip register reads are serialized with other accesses and run
+with SMBus disabled.
 
-One way is to simply check is the device is a Mac and disable ACPI permanent=
-ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
-o that we don't loose battery.
+> diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+> index fa4fcd5f685f9..210927a50cd8f 100644
+> --- a/drivers/hwmon/it87.c
+> +++ b/drivers/hwmon/it87.c
+> @@ -1411,11 +1411,18 @@ static ssize_t show_temp_type(struct device *dev,=
+ struct device_attribute *attr,
+>  {
+>  	struct sensor_device_attribute *sensor_attr =3D to_sensor_dev_attr(attr=
+);
+>  	struct it87_data *data =3D it87_update_device(dev);
+> +	int type, err;
+> =20
+>  	if (IS_ERR(data))
+>  		return PTR_ERR(data);
+> =20
+> -	return sprintf(buf, "%d\n", get_temp_type(data, sensor_attr->index));
+> +	err =3D it87_lock(data);
+> +	if (err)
+> +		return err;
+> +	type =3D get_temp_type(data, sensor_attr->index);
+> +	it87_unlock(data);
+> +
+> +	return sprintf(buf, "%d\n", type);
+>  }
 
-I understand the issue with commit messages. The author's native language is=
-n't English so he is unable to communicate properly and thus is using AI to w=
-rite the messages. I'll try and help him here.=
+[Severity: Low]
+Does show_temp_type() still need to call it87_update_device()?
+
+get_temp_type() reads the hardware registers directly and does not use
+any cached fields from it87_update_device().  Keeping it takes
+data->update_lock twice on every read and, when the cache is stale, does
+an unused full-chip refresh and an extra smbus_disable()/smbus_enable().
+
+Using dev_get_drvdata(dev) directly, as set_temp_type() does, avoids the
+redundant refresh and lock round-trip.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204184447.1685=
+572-1-praneethb2002@gmail.com?part=3D1
