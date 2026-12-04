@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395757;
-	b=phCS69n9wTaEquumKLPpU6OvpBGHTXQMNvD/jMjfnRED936w4VutF4EhADf3bydoxqJ8
-	 kDWiQrgsgiuL77WMEuM+VYy/OGLemxV6LSd6USqE3mLmZN9T1r52XIelS/uKvKwAI4HXH
-	 gbllx6c9krC5t/a+usXYdSnj3nJPgcYIz783YOFU3T+T08aWzlZWW11Jpmya0WnOFV6Vo
-	 aonm5bF30E0x5bFt3ahTBNewgCVE4ctr1utLtM2cc/jBVtZv8cb3TnZb/ILwbYWX5Es1J
-	 BWT21mHJJOe69ryMyt29XHUmSU+/2a4bJcdsCA1rtCOJ5bqLDfuOCcmtpBkyJAJP1BA==
+	t=1796395796;
+	b=qeXk1BKKXtHa2i8H5ytVyL0RjFm++3O4kAfAWcF2XTJgPkljXiVhOyiBy6qncM5FIeCo
+	 wr8xZA8KtacV41Go49/BqXwx0Dk37CL8t726UzFiUm+lhi1mLDo0DlI4PHi3ZK4lDaPQd
+	 dzSZpf8FIn2EQqdWOOiYMC/b3J1GBu/1JrApZ5D0br8nI98pk0JHIaALDFDyFPKaXUcwj
+	 yiIZpMbt/z0ESTavfW2bt7Vs2YKJHHfvjZ5XjTE3CuXkzyOPBTxfQq1s8ZvE6eCM2s0rx
+	 2ndquzWLNuXeOiTo58swLEZDkKPZcW7LTv52mpO3n/G3/IrdHHsC4UCEHT+AmKN9x/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395757;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BH9PiBPSneIDGhI17JIreRLBeJhSclyLeDLml8cGOIs=;
-	b=wvM1Kcdl0THU4zMn2GCy4jMijjQEhm2c6C/kLlch4LUd3tX3ABDNj1xkUlZ3Y1kxhyfI
-	 C/dk6RRrw6lQNJJ0rFsSFN3k2fnpkvbhRihlw5AUR/oEdneFDD3vWIpbAVRfHikeXAzkZ
-	 wuzUsVX02XO7pjdgM2hmfshG/OhZ48YJLbCsF59Ld17yEZqZZRSBhhbGdNLd5173NmeYu
-	 e8xxFmAvhSpiU1SW7a/2YZXxHhMES9v2XC5bUBZoGaIPC7a5xIv3r408eo1CH7DjQVmMp
-	 sbkFOJB8o7VjCXwrQ8lvYbt3z5wghNCD2n0AS72X4VC1AiO3ZiLzjIN2dUHHHf+I++A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=/1gcgXPUOHccq8oiT1nxlAfsbQRlo1mZVnFme8W2kMg=;
+	b=ZKbWU2JqKbHXFTenjNru1Ba0l/iM5rBQouISHwsrinRxJxFvJQb1cIfYI9XFHlvB6yUh
+	 iQi4pkN6tbMequDbAnQRH98gniNuSWBQfh2rIDXFYX702K6sM6wnTjEHO/VsUcTyyPgyk
+	 MTkqbRkyQZHBVTAVj6P0kpgDxUov/X/aknJ1S75TP7HC39F+6SSoSpjrpBapJgAHsluy9
+	 8bmIpUxqykCxAb8nrCiIGyaq8lqZ3a49SGn6eIZeLXu4gZOI1kABQrCcNv5mnV5EYXjWG
+	 i+XSeAyek0emQywWr1H5BWNEBcF3MjlNWAmL14PQoWv7vIwKwaiSPIRMcYNyZ0xveHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XG1jt+nJ;
-	arc=none smtp.remote-ip=91.218.175.150
-Received: from mta0.migadu.com (out-150.mta0.migadu.com [91.218.175.150])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JQw4vfwI;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B64606A336
-	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 14:49:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5B64606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D14606A32C
+	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 14:49:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52D14606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XG1jt+nJ
-X-Envelope-To: linux-hwmon@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=FURXE7uMfn105AxWi2fNbZa/6hli5r23lurWmRvOHvI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796395754; v=1; x=1797000554;
- b=XG1jt+nJd/vJ9TlA4TIobmRGheHby6xr97ZrJKOht5quIx0DNT5Naixjp5A8H0RguznQLmeP
- u2khBuTQ/Q3mfIUVHq9fopun2355KMTaR1VPGLjXG6Zo4W7rKchSXmlqmqVX+4j95Iz49r847Xw
- dI+Tjme45pBecmXFVrmcNlvU=
-X-Envelope-To: linux-hwmon@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a6070a5bd4e6f196;
-	Fri, 04 Dec 2026 14:49:14 +0000
-X-Mizu-Trace-ID: a6070a5bd4e6f196
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <cfc2d2b7-0f7a-46ba-bee8-5cdd23ca06e1@linux.dev>
-Date: Fri, 4 Dec 2026 20:18:54 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JQw4vfwI
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3b4be95e0afso262793a91.1
+        for <linux-hwmon@vger.kernel.org>; Fri, 04 Dec 2026 06:49:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796395796; x=1797000596; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/1gcgXPUOHccq8oiT1nxlAfsbQRlo1mZVnFme8W2kMg=;
+        b=JQw4vfwIVRpVvgGkqFKqe1e5enrAVGV4ooTtFQbzYpF3bKs0xy8fgatCwzctK9zUa6
+         k3twXvXVEnSb8GbydpkjmsFD+PXDeCUsb/mGZGbZQ0NOOaxMdbfj7nZsszdyUSeacp4l
+         jU3zgLPS7rQi2uymswXa2DWLbQ4NQME4Q7KvgxvlCMFLh06YW4W9xKAZZ8Lr1fZaai6Q
+         hxOT4+AKcKyRUVHdgGjbpYvRxPw3PwwenSr/nZw+2XEJs6KBcdLLCPHG+af5bnjtkLiO
+         WKxF8uv61j0WVI3oQzNfG7mWiMi4op6LQRcm4lDeppReF6rGs/6nM1M26Mf4KmXxWP6+
+         Sw1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796395796; x=1797000596;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/1gcgXPUOHccq8oiT1nxlAfsbQRlo1mZVnFme8W2kMg=;
+        b=i3epIJ+UtBIoTjiw6p5UOK++1n9z3qphi4NTKSLqkGh+geHFKpzpd0IcVWst3sNjCo
+         GlpszgAIcXQ0MN2vZ+hh1fQudY3k8PUFj6EI0t/FHtpLpGLHFX7xHgwawYrb10Fq4gkx
+         AWkbjGN0Pzub2lk8wJse6fMA/AIVWdR0zABGv78zAXf2Xbid01Aq8k73Q5wQTS/F+asP
+         Yxjfr5vL8ZkMgclbQ3hWEb2VXkNwpTrIISoKYMaK5SvN4mt5lG6GnPH3f5nLNHPaBRNc
+         0jFkOY/nbCdsvOHjYVgQ81u7HRk2APDn9rAYIEC+MGWiY3ezSNLyXTg8qrfkOWTA6hnS
+         wgeg==
+X-Forwarded-Encrypted: i=1; AL+hErGRvGq7h4J+bIb0P/G8tRWe0GlGW3gmVyChAWBW3NoKh7DKbgttivGJVRhKhB32qdCeQRuwnAqHT+ynJg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgk6IDSmmWgKAQIo6XwOcO/bw+X4AUF/O/jGq1klNKpQwZa4Dc
+	A1vivMp4A4ev/HeJwvfw+hg45j8U8nSHxmlLOTXtkE2C2LlERhIcnGSq
+X-Gm-Gg: AZFdTZdtShE0REuAc0w6vfr/JBf8newK8JavL4KeSaZ/xYG7R6FAsMBB4eGkP0Fz7OT
+	/ZQ2Ocl2IK4dirlm+yisgx61HC9l7utRvY2DZ2eQ7cjP16jaoxd/sYpqzGa6YVfhOrf8/qT4mPE
+	GFC+6o97mEyLvX4FJqQSNCMdCDSyGY+u5Aecqqo6LnQyQDvKyTuscucoD0KZ8kPgUYt52v+vpDQ
+	SCSYjrs+zQApQeqkuENzj5d4nH902qydLDNdynk6HEMIcxseCzaVPu2QF+Qq5HnUvXUBsoxRqbg
+	4yivZysWPk95lKlZQOl9QfzULl71t5s8h6GCEkDnVhVn9IBWP7e9/LEDRtRik0VZup/wAUwoVfQ
+	kXjErw4kTNEIpmkMyYdpVo1awyV/3GuW5JxvVpuPV2mPnV4U0fwf90+EOWprrklecUK+50mgkP8
+	f/zK0LNeyYFJ+dQ6Ms0U2klPwZZNoG909Ij1VaR5alhIkd7jCcr6W7k/8EDK/8mKuyUwP/ygKyQ
+	75iinS5KwMj36oE2ghDR4GQ5H1aqJTe4veBZ1ZforCeW0dYMnf+ClysIUHIG0sjgYIjO1RaHzcx
+	fS4qAAEAaUiNGhvZQBXdt7WP24XUU1j+XsLodk8TJF1JKxnBNThYEN+fLraMMpsZfzHrS7h7d7d
+	Q3Kw4X+XZRKgrVvAIqa2wL+KxZoC8sQo6SCx+2bML4AjpECMEzJ5PM1BJLyIXZg4=
+X-Received: by 2002:a17:90b:278c:b0:3a4:ad5c:d48a with SMTP id 98e67ed59e1d1-3b5e06a6c00mr1807764a91.67.1796395795501;
+        Fri, 04 Dec 2026 06:49:55 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddb881b3sm4416310a91.2.2026.12.04.06.49.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:49:55 -0800 (PST)
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sat, 05 Dec 2026 01:46:08 +1100
+Subject: [PATCH] hwmon: (coretemp) Fix missing sensors with uneven core
+ counts
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -58,135 +92,50 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-To: Andy Shevchenko <andriy.shevchenko@intel.com>,
- Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
- <axLKYu1AxH7NJF1Z@ashevche-desk.local>
-Content-Language: en-US
-From: Aditya Garg <aditya.garg@linux.dev>
-In-Reply-To: <axLKYu1AxH7NJF1Z@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261205-coretemp-core-limit-v1-1-a7020e0e4208@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQ7CIBBEf6XZs0TAVhN/xXgAurZrBJpdNCZN/
+ 12ot3mTmbeCIBMKXLsVGD8klFMFc+ggzC5NqGisDFbbs7F6UCEzFozLHtSLIhXVY69PPowXbwa
+ oz4XxQd/derv/Wd7+iaE0VVt4J6g8uxTmVmWmidIxOinIsG0/6ghNMZcAAAA=
+X-Change-ID: 20261205-coretemp-core-limit-4e403bcd7b15
+To: linux@roeck-us.net
+Cc: bakshansky.lists@gmail.com, linux-hwmon@vger.kernel.org, 
+ sashiko-reviews@lists.linux.dev, sashiko-bot@kernel.org
+X-Mailer: b4 0.16.0
 
+topology_num_cores_per_package() only counts the cores of one package.
+If another package has more cores, e.g. because the BIOS disabled cores
+on only one CPU, the extra cores get no temperature sensors.
 
+Use num_possible_cpus() as the limit instead.
 
-On 04-Dec-26 07:42 PM, Andy Shevchenko wrote:
-> On Fri, Dec 04, 2026 at 08:12:47AM -0500, Atharva Tiwari wrote:
->> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
->> work correctly on T2 Macs, so the clock from the SMC is
->> used instead.
->>
->> On these machines the time offset is kept in the SMC instead
->> of NVMEM, and the clock rate is read from the SMC too.
-> 
-> ...
-> 
->> +static bool force_clkm;
->> +module_param(force_clkm, bool, 0644);
->> +MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
-> 
-> No, why?!
-> 
-> ...
-> 
->>  struct macsmc_rtc {
->>  	struct device *dev;
->>  	struct apple_smc *smc;
->>  	struct rtc_device *rtc_dev;
->>  	struct nvmem_cell *rtc_offset;
->> +	uint8_t shift;
-> 
-> No, use kernel types.
-> 
->> +	bool async_rtc;
->>  };
-> 
-> ...
-> 
->> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
->> +{
->> +	u64 request = 0xffffffffffffULL;
->> +	u64 response = 0;
->> +	int i, j, ret;
->> +
->> +	for (i = 0; i < 4; i++) {
->> +		for (j = 0; j < 40; j++) {
->> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
->> +			if (ret == RTC_BYTES)
->> +				break;
->> +		}
->> +		if (ret != RTC_BYTES)
->> +			continue;
->> +
->> +		msleep(20);
->> +
->> +		for (j = 0; j < 20; j++) {
->> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
->> +			if (ret == RTC_BYTES) {
->> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
->> +					return -EAGAIN;
->> +
->> +				if (response != 0xffffffffffffULL) {
->> +					*ctr = response;
->> +					return RTC_BYTES;
->> +				}
->> +			}
->> +			fsleep(1000);
->> +		}
->> +	}
->> +
->> +	return -EIO;
->> +}
-> 
-> Really, folks, read the last a year code or so to understand why the above is
-> no go (style-wise). It's your homework, you can find all of the typical issues
-> in the mailing list archives.
-> 
-> ...
-> 
->> +MODULE_ALIAS("platform:macsmc-rtc");
-> 
-> Are you sure it's a best approach?
-> 
-> ...
-> 
-> Overall impression that you copied'n'pasted AI slop without much effort made on
-> editing and understanding. Also looks like each patch requires a logical split
-> to a mini-series.
-> 
+Fixes: b89e1255c92b ("hwmon: (coretemp) replace hardcoded core count with dynamic value")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-hwmon/20260516121622.1E9DAC19425@smtp.kernel.org/
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+---
+Only tested in QEMU, with 2+4 cores.
+---
+ drivers/hwmon/coretemp.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-The whole code is being developed before AI was compatible enough to generate all this. Thanks for the AI insight. The logical split is good enough IMO. Pretty much same as what Asahi Linux did. I would be nicer if you could elaborate the split by a few examples rather than just making a statement.
+diff --git a/drivers/hwmon/coretemp.c b/drivers/hwmon/coretemp.c
+index 96d57fe12de6..2353d2d096e7 100644
+--- a/drivers/hwmon/coretemp.c
++++ b/drivers/hwmon/coretemp.c
+@@ -491,7 +491,8 @@ init_temp_data(struct platform_data *pdata, unsigned int cpu, int pkg_flag)
+ 	struct temp_data *tdata;
+ 
+ 	if (!pdata->core_data) {
+-		int nr_cores = topology_num_cores_per_package();
++		/* Packages can have different numbers of cores */
++		int nr_cores = num_possible_cpus();
+ 
+ 		pdata->core_data = kzalloc_objs(struct temp_data *, nr_cores);
+ 		if (!pdata->core_data)
+
+---
+base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+change-id: 20261205-coretemp-core-limit-4e403bcd7b15
 
