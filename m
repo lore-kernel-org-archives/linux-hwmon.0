@@ -1,59 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355741;
-	b=Ktz309bX5tgQY1ol5tIf5ePFEfzmGgFJTTj/Vzsj3nkwtQlgaHU/fjQgNT6y/LMp72a7
-	 2bVIblYy7W+W7gCVGPUaVlowairAhOTjou7gKDjKy4ONd+UJK+iGb3klMFTkKFtTOX6Rt
-	 XyD/3SrYq7uqqdxQ4gPIrj6gj2KCg5tKgf9+GXr07IwT6sTI3HLP49gteyDQNim38Ycfr
-	 wkhPvCwP2c6KqWP62pYhTcTq/d9/K7QWI14YZx7iK7D20eYg/s3EzH5pV6y2g3zl020Wp
-	 8pPs+/nJeNtR6umB2ENrzq8IaD5WrQrCg/7VLR+ZYL+h1Lh4EPO8aXgYZjkzZW6jv1A==
+	t=1796362366;
+	b=MPAtuqileX2hY0c098ov9oIAZxIpPlkjf6BR22h9qZExWaAlelYzDzfd3VdsYjxSX2a8
+	 GJapFFsjnE6GxI2jwFTQb17o0SifXijg99jWT1rdpvUwtSGFM7dV2Yzl9fP+Db1cK00RI
+	 flJxnYYMYQvU5s8Z0YtFTIL+1bBu9A1YbzdBm9MzLLgr45ZPy6+lw/8jkeM5lJyL0FGKs
+	 o5TFwQ/E0n2EZ24Yv9RlsJOB5RTaYE910JuECr9Q79PPEChyB1TBIAlbO+0aRefpmM/5Y
+	 A21+JontylQkWGgEGy4c/khDrMT3t3a1icF7w6sDNhByhzQUhbgYvDaRLj3vYC5jt6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355741;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZuigU9saXKVpKprvTK9RFSEESbyODwLi48vjprws/r8=;
-	b=Gc8MIi2BFReRlkZwAS6QuY3ANe5yiZir5GcEtjFxUK75EgxPTLlfZ+oIWaco1H78bBAg
-	 GwzgublRCTAOMf+HW6YDzzNglZXE4drbGTm6df5J10qRFSY+HLTPDjCGdGb2x2A5YrXKY
-	 EFzZFfH5qphAtFpIgZA7M0P3lC5w4AtccmamRfu8RyBOHCGsEfQtzy7IM2xRPO+dLVROE
-	 c3hsnWv/SgbYCqSfvOFzfGSoEYaE4CZgCdYMr5UrZtxeHVhJgn9Kl0xeOv/qRiYR15geR
-	 4KKKnHXHrFAk2ZZ6heWoOCHp4XIoHWqvx+/+ZWsXQ/R1uBXL6d0r+XqZJ3+Lmn2mWMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796362366;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=0P79EcVopPxGOvriPgEnaPG1RM3Qdi1QPCFLyBEk9Eo=;
+	b=cfeQsbfNDrkYP/TSlLMIqOgBNZ12hHCIZ19LBf3Di9soZlvlyiFt23Z37rWIvbJuGsvs
+	 55FbVxfmOS8UTHQhciPp8Gr6KP5mzX4aysw/+nKZ/OWRyyBpj+MbabH3Ul+pKttDvfP1P
+	 +EicMb26hwS4ICCzETWVE9n0IZxLT7x/jReUHXq9RrRLmWbCamkxtmtBWlYyfA2FQbGd8
+	 w5IWp99SaN5JHblYmsgirE5wEWfRSJjP5CFurC1rXvJNSWhp2lNp62IMpTP4BumCV8lL7
+	 rEo02q7DXLlJl48Dlxx008Ar2zVBlPhqsRPv56T/iNrMqLknBaZkPJpYn/cF+SMHfCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwZlR8Du;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=IPBMLAw9;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885F7606A322;
-	Fri,  4 Dec 2026 03:42:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8BE606A322
+	for <linux-hwmon@vger.kernel.org>; Fri,  4 Dec 2026 05:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B8BE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwZlR8Du
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E16C1F000CE;
-	Fri,  4 Dec 2026 03:42:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355741;
-	bh=ZuigU9saXKVpKprvTK9RFSEESbyODwLi48vjprws/r8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PwZlR8DuBR3CmnShnMVDoL+tyAmv36FQ2Qoev2Fdp+fxyHbSkXDUfM1bL1d3y+pQS
-	 5YUcN9YZlsp532MtDiWBCUeRSxV77r12451coOT5ULa/UZdyHiYSMDe/57tKjBSzTS
-	 3WXa1Rk5gMcNiz0DZ6Pq6alvKvzw2yUhakLnvcdOKe/xb8OU0+/FnCSxQxcS/rD0/s
-	 xRT3JzqDvSZnMyk3YQlqFe4d3Viv8TvFInxhiepj4/ZprUVzYLdT9Wz9M47kW1D3Y1
-	 4hQBbQswXUSu139elfCMEaWR84YZHF1J9A5yrBPQlyB8T2YAEPvYoa+IJXeAe4WV+X
-	 nagU3iWXliu8g==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Kees Cook <keescook@chromium.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Jean Delvare <jdelvare@suse.com>,
-	linux-hwmon@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/4] hwmon: (nct6775-platform) Explicitly initialize nct6775_sio_names indexes
-Date: Thu,  3 Dec 2026 22:42:16 -0500
-Message-ID: <20261204034157.2461916-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204034157.2461916-1-sashal@kernel.org>
-References: <2026120242-flick-armful-dbb4@gregkh>
- <20261204034157.2461916-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=IPBMLAw9
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id ZDuMxlXWTV16IZLuWxN5fi; Fri, 04 Dec 2026 05:32:44 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZLuVx8HbRYsqSZLuVxTtaj; Fri, 04 Dec 2026 05:32:43 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b12507b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
+ a=9MDRqcYBW4wMODXjstkA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=0P79EcVopPxGOvriPgEnaPG1RM3Qdi1QPCFLyBEk9Eo=; b=IPBMLAw9VIHLJHLbWgC8J5Vi1E
+	9f/XcR0Zg3GEUSAHZrw9t6XOZ8vW2yRQ0jqW0kWIsWLCF4qpVLq3GKHHjlQrT+W3nBE5CvUUPiNHN
+	oOW+AYmtPMm0YbK8spdLHPz3oVQMgaj/ZV+WeB+9jNi5DWbEZ5+JjQm85pXJhQdOIuUHvT+fO1SO0
+	CuRFkvSUthgQDekNzjMIHuTDXKsXDYYMpHwQQ5K1HnlwDagKu6+SorEC45pMLJ4VnKwZd4pgJsMQ5
+	AoGUD/YMNsU6UPexTuRGIRJ/3nCMNo5aWjOa9di30Y0GOdW1HPwftEL75KIn/hcCYqgxzjfNx5qFR
+	9kqEQP0A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40968 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZLuV-00000000b1M-0zxG;
+	Fri, 04 Dec 2026 11:02:43 +0530
+Date: Thu, 3 Dec 2026 21:32:42 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: Liviu Dudau <liviu.dudau@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	linux-hwmon@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH] hwmon: (vexpress) use IS_ENABLED() for
+ CONFIG_REGULATOR_VEXPRESS
+Message-ID: <9266c6b4-b544-4403-af51-5d313f6e3a7d@roeck-us.net>
+References: <179635096045.74470.14679551183623100373@163.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -63,86 +86,45 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179635096045.74470.14679551183623100373@163.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZLuV-00000000b1M-0zxG
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:40968
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 4
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJMGCyoLtT0KbODcwEQpwGh3vf+7+Ec9JeBYFptu8f33JxrvhYgANZh6bsgBmUtfgy8q0JZn6Q1camelnW53f3pp4wc04Hhy7wmHfQVTogUf/Tfc8qS3
+ 7yRnQ1Bxu/mCsm2xR1GyC5OBKoAE3AiDNtXR85BuOjdFub+dW6eNZGhZ6zTi2L+ruudvl2quqaktNer3Shr6G0HPULQVw99Rp3aQAstNXOTT0IzczgvfPep7
 
-From: Kees Cook <keescook@chromium.org>
+On Fri, Dec 04, 2026 at 10:22:40AM +0800, Pengpeng Hou wrote:
+> Both the Versatile Express regulator and hwmon drivers match the voltage
+> node. The hwmon driver is intended to expose voltage only when the
+> regulator driver is not configured; its current guard still claims
+> voltage when the regulator is modular.
+> 
+> Use IS_ENABLED for the voltage attributes and match entry. The other
+> hwmon sensors remain available.
+> 
+> The issue was found by our static-analysis tool and manually reviewed.
+> 
+> Fixes: 48ed88772446 ("hwmon: Versatile Express hwmon driver")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-[ Upstream commit efe86092ab316db8d3c6e98f57b193511a09a073 ]
+Applied.
 
-Changing the "kinds" enum start value to be 1-indexed instead of
-0-indexed caused look-ups in nct6775_sio_namesp[] to be misaligned or
-off the end. Coverity reported:
-
-*** CID 1571052:  Memory - illegal accesses  (OVERRUN)
-drivers/hwmon/nct6775-platform.c:1075 in nct6775_find()
-1069                sio_data->kind == nct6793 || sio_data->kind == nct6795 ||
-1070                sio_data->kind == nct6796 || sio_data->kind == nct6797 ||
-1071                sio_data->kind == nct6798 || sio_data->kind == nct6799)
-1072                    nct6791_enable_io_mapping(sio_data);
-1073
-1074            sio_data->sio_exit(sio_data);
-vvv     CID 1571052:  Memory - illegal accesses  (OVERRUN)
-vvv     Overrunning array "nct6775_sio_names" of 13 8-byte elements at element index 13 (byte offset 111) using index "sio_data->kind" (which evaluates to 13).
-1075            pr_info("Found %s or compatible chip at %#x:%#x\n",
-1076                    nct6775_sio_names[sio_data->kind], sioaddr, addr);
-1077
-1078            return addr;
-1079     }
-1080
-
-Initialize the string list with explicit indexes.
-
-Cc: Guenter Roeck <linux@roeck-us.net>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org
-Fixes: 10a0575ea09d ("hwmon: nct6775-i2c: Use i2c_get_match_data()")
-Signed-off-by: Kees Cook <keescook@chromium.org>
-Link: https://lore.kernel.org/r/20231116140144.work.027-kees@kernel.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Stable-dep-of: 73d857b33cdf ("hwmon: (nct6775) Fix target temp and tolerance for NCT6106/6116/6126")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/hwmon/nct6775-platform.c | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/hwmon/nct6775-platform.c b/drivers/hwmon/nct6775-platform.c
-index 9e68c99250afc..0631898a30703 100644
---- a/drivers/hwmon/nct6775-platform.c
-+++ b/drivers/hwmon/nct6775-platform.c
-@@ -23,19 +23,19 @@
- enum sensor_access { access_direct, access_asuswmi };
- 
- static const char * const nct6775_sio_names[] __initconst = {
--	"NCT6106D",
--	"NCT6116D",
--	"NCT6775F",
--	"NCT6776D/F",
--	"NCT6779D",
--	"NCT6791D",
--	"NCT6792D",
--	"NCT6793D",
--	"NCT6795D",
--	"NCT6796D",
--	"NCT6797D",
--	"NCT6798D",
--	"NCT6796D-S/NCT6799D-R",
-+	[nct6106] = "NCT6106D",
-+	[nct6116] = "NCT6116D",
-+	[nct6775] = "NCT6775F",
-+	[nct6776] = "NCT6776D/F",
-+	[nct6779] = "NCT6779D",
-+	[nct6791] = "NCT6791D",
-+	[nct6792] = "NCT6792D",
-+	[nct6793] = "NCT6793D",
-+	[nct6795] = "NCT6795D",
-+	[nct6796] = "NCT6796D",
-+	[nct6797] = "NCT6797D",
-+	[nct6798] = "NCT6798D",
-+	[nct6799] = "NCT6796D-S/NCT6799D-R",
- };
- 
- static unsigned short force_id;
--- 
-2.53.0
-
+Thanks,
+Guenter
