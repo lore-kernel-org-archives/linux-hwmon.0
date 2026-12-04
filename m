@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796355299;
-	b=k7qKB5agtCF9w4pl+QH4xWRWHqmsbDyCbtWvP9iRFPJ7cVM2LtcN9YRlrdpuT1klyQdj
-	 ntp/28i4IsKaJDPCFQK95W6RW1f6RDVufuYUNTH/trFVl8s/57K6UNkYdWEKNXHboskVm
-	 aiqfyqGiv94CXBQKQrN2FqSXJ44caIgbs3it2T4HzDvZR+F0NR2MCHURLqLOWtuY3g+0z
-	 ojvg/lLb4dObP5EhwVCy3QQX7JYCqoqPkuvR7uyZMyrRUp3T81eQd32Ks+7XT6CKUDedO
-	 f6nsFGcUCrdsWH9WwUgKY+X2/XUBQCvlx6MBw317yffamoQCH9Hh/twxxA9q9TjXnaA==
+	t=1796355741;
+	b=Ktz309bX5tgQY1ol5tIf5ePFEfzmGgFJTTj/Vzsj3nkwtQlgaHU/fjQgNT6y/LMp72a7
+	 2bVIblYy7W+W7gCVGPUaVlowairAhOTjou7gKDjKy4ONd+UJK+iGb3klMFTkKFtTOX6Rt
+	 XyD/3SrYq7uqqdxQ4gPIrj6gj2KCg5tKgf9+GXr07IwT6sTI3HLP49gteyDQNim38Ycfr
+	 wkhPvCwP2c6KqWP62pYhTcTq/d9/K7QWI14YZx7iK7D20eYg/s3EzH5pV6y2g3zl020Wp
+	 8pPs+/nJeNtR6umB2ENrzq8IaD5WrQrCg/7VLR+ZYL+h1Lh4EPO8aXgYZjkzZW6jv1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796355299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796355741;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5+68Im/ezpCV/J98EY0WLjwAZhlm/L+2AyxjG0SNixk=;
-	b=TGwL1FVQfkAEBxUGaJCfaCx+sTy0hi3mGJY2wqkn+RsEbEEoXmfrLITKximtCLE2S8wg
-	 bMLXr9t8GTfsiwXgGdpgdd/qE7MLSq+4vpuP/cjgq1ngQ/nDUJh/N4bf5OKptG7ZkcWnV
-	 sVbdsuA13lNHybnjch8AF9eAcCKyVxGl9KSfbBd/0C5zbf8AJI4Ld96GvGP+rCl4jbGYA
-	 Y2sQ49VYedIWeO+1T/pWXKPiJ1DS0SaMzCs4g5VKwNtj/C7LjJ+raIupG9izu11jiAmub
-	 MHh1Jdw6b2ATOK50dCGnZ4rVXuI8WD8Fd9fb9ANzSL5rKpvULsPI8O8YHSVXWU7GgEg==
+	bh=ZuigU9saXKVpKprvTK9RFSEESbyODwLi48vjprws/r8=;
+	b=Gc8MIi2BFReRlkZwAS6QuY3ANe5yiZir5GcEtjFxUK75EgxPTLlfZ+oIWaco1H78bBAg
+	 GwzgublRCTAOMf+HW6YDzzNglZXE4drbGTm6df5J10qRFSY+HLTPDjCGdGb2x2A5YrXKY
+	 EFzZFfH5qphAtFpIgZA7M0P3lC5w4AtccmamRfu8RyBOHCGsEfQtzy7IM2xRPO+dLVROE
+	 c3hsnWv/SgbYCqSfvOFzfGSoEYaE4CZgCdYMr5UrZtxeHVhJgn9Kl0xeOv/qRiYR15geR
+	 4KKKnHXHrFAk2ZZ6heWoOCHp4XIoHWqvx+/+ZWsXQ/R1uBXL6d0r+XqZJ3+Lmn2mWMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GM0xV0Ay;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwZlR8Du;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B75606A322;
-	Fri,  4 Dec 2026 03:34:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885F7606A322;
+	Fri,  4 Dec 2026 03:42:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GM0xV0Ay
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BE131F000C2;
-	Fri,  4 Dec 2026 03:34:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwZlR8Du
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E16C1F000CE;
+	Fri,  4 Dec 2026 03:42:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796355299;
-	bh=5+68Im/ezpCV/J98EY0WLjwAZhlm/L+2AyxjG0SNixk=;
+	s=k20260515; t=1796355741;
+	bh=ZuigU9saXKVpKprvTK9RFSEESbyODwLi48vjprws/r8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GM0xV0AyMh42MSwWyNYr0toskC0hIIwy/3g2I4ixaapHtoaYIAfU/+n3ASAWwssxe
-	 IfEoAz4vV1evbKEB3egP9kS0JsGK1nQlEHZ5DO0Awl96oJSBPa8SHMo2NboCl5OPjX
-	 B+jV2F6Pt6/isjiTnA0EduSEvNQk/55SsHJNz239KdQsCaFo+oMKqdDdDlQJm+IOdA
-	 q2wlzFRDO4yrItvkbZAV+dozT4X4hEVagMZJxLxN1MZIropzRXOOL8MamWp4NKPi7A
-	 z+Wx07ZtiNjqowRAXAkxDx5S4aa6JevmAJdCTh3DwSSBp4yg9s+qYo69Gag1gCLOvT
-	 VjBSYOJdiU1vA==
+	b=PwZlR8DuBR3CmnShnMVDoL+tyAmv36FQ2Qoev2Fdp+fxyHbSkXDUfM1bL1d3y+pQS
+	 5YUcN9YZlsp532MtDiWBCUeRSxV77r12451coOT5ULa/UZdyHiYSMDe/57tKjBSzTS
+	 3WXa1Rk5gMcNiz0DZ6Pq6alvKvzw2yUhakLnvcdOKe/xb8OU0+/FnCSxQxcS/rD0/s
+	 xRT3JzqDvSZnMyk3YQlqFe4d3Viv8TvFInxhiepj4/ZprUVzYLdT9Wz9M47kW1D3Y1
+	 4hQBbQswXUSu139elfCMEaWR84YZHF1J9A5yrBPQlyB8T2YAEPvYoa+IJXeAe4WV+X
+	 nagU3iWXliu8g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Kees Cook <keescook@chromium.org>,
@@ -47,12 +47,13 @@ Cc: Kees Cook <keescook@chromium.org>,
 	Jean Delvare <jdelvare@suse.com>,
 	linux-hwmon@vger.kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/3] hwmon: (nct6775-platform) Explicitly initialize nct6775_sio_names indexes
-Date: Thu,  3 Dec 2026 22:34:54 -0500
-Message-ID: <20261204033437.2433648-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/4] hwmon: (nct6775-platform) Explicitly initialize nct6775_sio_names indexes
+Date: Thu,  3 Dec 2026 22:42:16 -0500
+Message-ID: <20261204034157.2461916-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120242-pacifism-dropper-efea@gregkh>
-References: <2026120242-pacifism-dropper-efea@gregkh>
+In-Reply-To: <20261204034157.2461916-1-sashal@kernel.org>
+References: <2026120242-flick-armful-dbb4@gregkh>
+ <20261204034157.2461916-1-sashal@kernel.org>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -106,7 +107,7 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  1 file changed, 13 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/hwmon/nct6775-platform.c b/drivers/hwmon/nct6775-platform.c
-index b09fd5791db8e..33159970a3754 100644
+index 9e68c99250afc..0631898a30703 100644
 --- a/drivers/hwmon/nct6775-platform.c
 +++ b/drivers/hwmon/nct6775-platform.c
 @@ -23,19 +23,19 @@
