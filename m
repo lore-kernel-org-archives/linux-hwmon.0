@@ -1,81 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432010;
-	b=eliuYcXCZaWyRXg0X9qtVmr/UIWPlBAmso/GhP8DsVms/ASmDQR1IxSMq/Oyll8EMoHV
-	 n720y9aw0wTkxA43hUYECTPAilpY4uSXoChS/jKBntXA3fcSEPzxZX7gI4LJtm704ZShn
-	 MBL+hm6rWhTBf9h2nJakB0wn09Ppsa7ObR43arc9MRWYaDMfXWISvQ03/sLZVwH9xWmwx
-	 hQUnNl+7mCWZdpgiesaJJMbwaUviD6WymTJV1pULfglq3ClZR6J7B7dONPgjBMxlCJH4K
-	 /5fgy3u+40kv7bzYrReuawENIiHmmz6X7H0lgipgt3R5jA7AlzxlMmtrX2DeomuYFEQ==
+	t=1796433878;
+	b=JZKuUVMmzuK/nJfekY1dgPv8QWy3G3SO7qu12mjjoWwxuscQ5icx2GPJE9wZFBxjARzd
+	 Yeh+CvpnbH3zGMiamDQBV0CTYQhuv98H04HkczKbHo5a/V16CsAGzxk2luQvTpszmLEDR
+	 AhZ4MV+Ney5c0lNrRc0vedIwmkka8plD0ikxT/uK6ZcsVkL0ttcrlKIstq/8EgOufORFo
+	 xjNOSBVhg7zVfx7jpi7xnUJ/g/jzQbqAR5PpDnOAwB1/g4ayNubxJ8WTIMaOWpljt3YCj
+	 R3ovO51I07uiR7z7RtwzwsTG7Bm7u9P3NK0N2V0AljsV+gJTPhkT9XNBjKVbA2uB5IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432010;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=RUCR6mNFo+23J1RJpovHWduqg6/Mn541V04gx0TumtA=;
-	b=jYLnpgp547N4eH42RW2dGd+xN1O2S2qg766edsRFSL5zXKoaIKRBsNyfrQeLZSQIZwFV
-	 WVchkzDGulT2zZEDwH9ABH2phJT090VQ+3ZS3pgnAIWBWXUeFLMIcqS++zTqvgAh3wPvS
-	 graJs7RWYh/LhkWxtsAQTv+N/IM0UkNwhVHKPNkq8ZZC2atGZHoKIsedb+dzvjiFWNsl5
-	 YU9PT61w4xTrt0IG89/EZVC1+fD5H40NMQJQGh9AnrF9d/qiKloZh6MhQwFZqxeyS2s6r
-	 jMrYxR8gYq2F7vMSWlpj1Jy/z1iHhhT+WxZ7WDnoRyjHzc+QexpXF9rfw/ApPoT/y0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433878;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=5xq2ZxLkt5mIn6RcLB+cdNJwP5Pjj/2r8RDJtSwhpsI=;
+	b=IiiO/TdnAhaS+2rMvVXmxlwZe48qSq/wp4+qyw2Hyj97LKM01RmWn/Pb4onT13tFO12V
+	 WJMHVR41m5EDEk5fGCaZBy0XfPJ7va4RlJVTbBf1ROKh8uVByGKPUYMttBidmKrWFII0a
+	 B+RziJT+b/fsQ/ZTsL9ajzJgdIXwYngBQTLRycVtW0Qn42anHlwv5OtKSmKhSbZuNxsB3
+	 BGJkQdh7rh3Kvujo78/G3chsX0WXI7EhmAYQYf/B5DMMFqdJ/XlUM5QYEZsc4VuHYIqjA
+	 UIzwOg88jEV2556V+XD0nvOIWCeCcxxtxcTbKqe1Vfgb+DTVZNnnvoYRq2MURPA8VQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="3/5sB/Ny";
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UTYc49yR;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD01606A322
-	for <linux-hwmon@vger.kernel.org>; Sat,  5 Dec 2026 00:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD01606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E04AF606A32C;
+	Sat,  5 Dec 2026 01:24:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E04AF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=3/5sB/Ny
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
-	by cmsmtp with ESMTPS
-	id ZZELxKFWWOOJnZe1oxl309; Sat, 05 Dec 2026 00:53:28 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id Ze1oxnSHZhDA5Ze1oxp9W8; Sat, 05 Dec 2026 00:53:28 +0000
-X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b136088
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=OGDEeycC5r07cdTVyPIA:9 a=CjuIK1q_8ugA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=RUCR6mNFo+23J1RJpovHWduqg6/Mn541V04gx0TumtA=; b=3/5sB/NyERlLRb4YFUTNjI33BT
-	gh/ugxOfF5schEuDVVjoxVwKbkG0t7eJX98uUnGqF/xpOXr5H4RTTyzma0SGtxEvrX5RfW9teM4NY
-	ReudKDhj0wfsyoP68iu5Wsr79bKZQuC7kiXfACczzuVI5pHFuZB3ja3jrCK7Flm8jpbkTFl2Z0d+d
-	XktGNtYrlm2IIuuirNcsx0BYKuRojt5nJfM4uUDMPhZAcm24LGzdwRdQFUmmzZl1CxbOYIhLf0Jp1
-	KDDKIqqo74ywEKhZ4oWiyXSM6UVZoD0pn0l6Skhte38f1L2nPJ64nU8RZ7+yay8aFdYKz8A8BuHfT
-	U9ZIy8bw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48726 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZe1n-00000001HZr-39ba;
-	Sat, 05 Dec 2026 06:23:27 +0530
-Date: Fri, 4 Dec 2026 16:53:27 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: Jean Delvare <jdelvare@suse.com>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] hwmon: (it87) Lock the device while reading the
- temperature sensor type
-Message-ID: <639d12ae-9600-46ef-a4e5-1c3f5f2b446d@roeck-us.net>
-References: <20261204205016.1788907-1-praneethb2002@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UTYc49yR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=5x
+	q2ZxLkt5mIn6RcLB+cdNJwP5Pjj/2r8RDJtSwhpsI=; b=UTYc49yRh5OlcP5F/0
+	Pa39bouiSP4kSgi1jfexjUvo1yt53Js+bQDFx/7/nraOj3fer6wNFGsJZ1QuUMYq
+	S1SuDhQh//6IoTMt0NegJoudSCWKTW042/JQgiF3EKwFeCLJT8JUkXD6Mj0dJ4nD
+	QGa/qS/gIdT3qUrm9vi9Hbcxg=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3nxXBZxNri5eNJQ--.12598S2;
+	Sat, 05 Dec 2026 09:24:18 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] hwmon: (emc2305) fix division by zero for a small tach reading
+Date: Sat,  5 Dec 2026 09:24:16 +0800
+Message-ID: <20261205012416.100-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -85,61 +60,49 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204205016.1788907-1-praneethb2002@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZe1n-00000001HZr-39ba
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48726
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfNFifNE0T4C67FcXuygUtwYuQk/b5kitnulwIw4H6mIgGduJpVOgrHybZxe2Vo7hrXdlj+tdn1lBG0DiAsq3YNu54RH8TCdHsVvM+e/xEV5zaD7E1l3Z
- Ef7q/jDb2fnym2c89r4EOtWDXsyffBMUwl8rbvGHI2VZqjLWFrH5TMC1AGCeiGkcgLVQek70J1vHCMha/8CNPO8xPfYBgtQKtkLL9hxWYe7/Y3GUaExtHAwt
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgD3nxXBZxNri5eNJQ--.12598S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFWrZFW5tF4kKF4xuFyUZFb_yoW8Gr45pw
+	s8uFWUAF18Kr4jgFZrKw1kZF98XFsagry7CF9rAa4F9FW5JaySgryUCa4Yvr1kCr1Sgr42
+	vrZrG34DCan7JFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pieT5PUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7QKp52sTZ8LGOgAA3A
 
-On Fri, Dec 04, 2026 at 12:50:16PM -0800, Praneeth Balasubramanian wrote:
-> show_temp_type() calls it87_update_device() and then get_temp_type().
-> it87_update_device() drops data->update_lock before it returns. Since
-> commit 6593eac89920 ("hwmon: (it87) Add support to detect sensor type
-> AMDTSI"), get_temp_type() no longer uses the cached register values but
-> reads IT87_REG_IFSEL, IT87_REG_TEMP_ENABLE and IT87_REG_TEMP_EXTRA from
-> the chip. These reads therefore run without update_lock and with SMBus
-> access enabled, while the comment above it87_read_value() requires both.
-> 
-> it87_read_value() and it87_write_value() go through one address/data
-> port pair. If a read of tempN_type races with a sysfs store that holds
-> the lock, for example set_temp_type(), the address write of one side can
-> land between the address and data accesses of the other. The store can
-> then write its value to a different register, or the read returns the
-> wrong register.
-> 
-> Take the lock with it87_lock() around get_temp_type(), as
-> set_temp_type() does. get_temp_type() uses none of the cached values, so
-> also replace it87_update_device() with dev_get_drvdata(), again as
-> set_temp_type() does. This avoids taking update_lock twice and an unused
-> refresh of the cached registers.
-> 
-> The missing lock was found by a static check that turns the locking rule
-> in a function's comment into a Clang context-analysis requirement on its
-> callers.
-> 
-> Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+emc2305_show_fan() guards the raw 16-bit tach register value with
+`if (ret <= 0)`, then shifts it right by EMC2305_TACH_REGS_UNUSE_BITS (3)
+before dividing:
 
-Applied.
+	ret = ret >> EMC2305_TACH_REGS_UNUSE_BITS;
+	ret = EMC2305_RPM_FACTOR / ret;
 
-Thanks,
-Guenter
+A tach register value of 1..7 survives the first check but becomes 0
+after the shift, so the division is a divide by zero.  The register value
+comes from the fan controller (the driver never writes it); reading the
+read-only fan1_input attribute of a faulty or emulated controller that
+reports 1..7 therefore crashes the kernel.  Userspace only triggers the
+read; the zero divisor is device-provided.
+
+Re-check for zero after the shift.
+
+Fixes: 0d8400c5a2ce ("hwmon: (emc2305) add support for EMC2301/2/3/5 RPM-based PWM Fan Speed Controller.")
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ drivers/hwmon/emc2305.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/hwmon/emc2305.c b/drivers/hwmon/emc2305.c
+index 434e70e..770b430 100644
+--- a/drivers/hwmon/emc2305.c
++++ b/drivers/hwmon/emc2305.c
+@@ -270,6 +270,8 @@ static int emc2305_show_fan(struct device *dev, int channel)
+ 		return ret;
+ 
+ 	ret = ret >> EMC2305_TACH_REGS_UNUSE_BITS;
++	if (ret == 0)
++		return 0;
+ 	ret = EMC2305_RPM_FACTOR / ret;
+ 	if (ret <= EMC2305_TACH_RANGE_MIN)
+ 		return 0;
+-- 
+2.53.0
+
