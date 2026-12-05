@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796488589;
-	b=uHbU8li3TftsWjcpXJp8JvxWXj18z+zhG14B3xeDkAYvWvdiVSbtawgPMLZquOyn2AZ5
-	 GCroKSDVoSxcaZBoBidcL6mAaFhhktnCeD4QftRMu8f6jLTF6evBXUGvVaGPENEabAnas
-	 anH4hxFOtjotQ2NilQaYfZ+3+z3gK56VYJaM1rMIOv42KZ60u1MnjG6ZzyFX39cd59AMM
-	 /NFD7PAe2oHDqC+sW1Njmsw6JkWMLxt2JvGGQgwHGWIyM97nfMb6B0hwPhWLJcLxjKCS0
-	 q5r+KKntVvkrvCXiphPuk/yCOLGwTWVBxw0LeVXRQLtimhI34ljKBC8iwSriJOyqUdA==
+	t=1796496025;
+	b=DrhqYFc74UfehAiPUn2hx/5Q57CsWnhBctpQT3hbRsVLYQi7JqtC+VhADjo1gSx38MyY
+	 dGJ4bZP9VOgLMFdPy/sDGCGgN16BWZYy5+25Zi85glVVZyqG71kze/Omf+xXNvYcvbnvU
+	 JW+ygoyzVx5lXJQXV69A6pAErDXMYMH+rW4pbAnqNmj1ZLgzSsNct0CTySnM9zD4lTX2t
+	 4ls76ZISf/2EDl4R20/TADifhA1G++V26ahZq4C3cCSgqotp+ZbS/S3JqXPDRJ8lAfiTL
+	 EO033uoK4tljEX1WaRN4EG3Nz72/PzTPv98QHGXOzdtDsFE7KF5GGq5gNBztOomS+/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796496025;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=jVvAGOBxmoByOSzRHvnoDK2E/LSppZjix8zr9M97nyQ=;
-	b=cHudBNlqWeFupoHWG385FXGxDvFOPcYo9M/hQMBi9QGZx/CYpPb+xZiTkTIKigugq/lL
-	 n3n48ITrWlu08do+DC7nOdXmXydf8GYlAZeHt4zNKY1jjnwnrMqKXFArb0VRG6AXqAcTt
-	 10hMUEwf69gyVxeOlWEzgyIiIftRyG7NFifa4UPsWG5ivf7TfznZQLdPMD2uBR1tpd3xO
-	 6J+Q9zB6wCz7zlvHZm7u9mqCBUqyqzTWuS9gThHR9U/TZRL5QdvyTjR+Ao2MSK1NJK+XL
-	 IgDyZTXUd6NXXTJl/R+0ML6Fq0+8Sm3gr8EoK+0kjstsjgF5CXkiU/kyoguLVeNJtlw==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=FWNVVx5D0nhHW5DjxGfxquOGPRAIcCe3nfG1E17/8sY=;
+	b=p6ZkBnFRqJogB8p+VkM6j1LhcLhtk/LjlIMb483wqYximI7hlzxFLhaM1t2blH6N27sT
+	 V2aOBiz0hOWliwTUB/mtVlZGudlhSh5C+oqDIlZEXxugNEsZhKFoy42WfNtUSxMpAYWCZ
+	 qPNIqPRHjyUyM4pi7AVKa36a7Ni7C19uKl1Q2jDIVCiuwH2wbNiKgX8A7x8txKjsAc7vJ
+	 VgRTYhwbszuCWTz/UiXCuP3n4yvaH6z8X3ZVsAOnQ2bGF0B4S6AyVuU0cVdDruwklgNER
+	 fUxIxa4GDQ6DFuIHRtpoJm27TOLXrTNXC+CSE6KvOOoBe6O9T/XGb6KiCuh4vd8uu/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=KfUdccGF;
-	arc=none smtp.remote-ip=44.202.169.32
-Received: from omta033.useast.a.cloudfilter.net (omta033.useast.a.cloudfilter.net [44.202.169.32])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=wb7BWelS;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278DB606A31F
-	for <linux-hwmon@vger.kernel.org>; Sat,  5 Dec 2026 16:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 278DB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5FC606A31F
+	for <linux-hwmon@vger.kernel.org>; Sat,  5 Dec 2026 18:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5FC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=KfUdccGF
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=wb7BWelS
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
 	by cmsmtp with ESMTPS
-	id ZpdHxzaCIB830ZskIxT9M8; Sat, 05 Dec 2026 16:36:22 +0000
+	id Ze8BxvmmoVK9UZugKxg50q; Sat, 05 Dec 2026 18:40:25 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id ZskHxNMnOXtLnZskIxSqPX; Sat, 05 Dec 2026 16:36:22 +0000
-X-Authority-Analysis: v=2.4 cv=fPQ53Yae c=1 sm=1 tr=0 ts=6b143d86
+	id ZugKxJlwLhDA5ZugKxICdZ; Sat, 05 Dec 2026 18:40:24 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b145a98
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=1LpXkxCSbGVQ_iJUK5oA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8 a=3su6n6Lk4VHeWCuWlqsA:9
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=jVvAGOBxmoByOSzRHvnoDK2E/LSppZjix8zr9M97nyQ=; b=KfUdccGFBUnlETSm5ks/uhpiUx
-	XlT6q1svFaFnQ4YCbWuYfneUIgsCo9M4rpPmJeG3Z0vR9zTlclUZ4u37T3/OLmSFZmHR4meLEZwYd
-	ES+N+7ihuT5ACrXKcvTRz3sIxh/PSdVWKnc9BnOGL/P1DNbKn1GjlLKQwkLw2/wX6V9QuON24uLnE
-	Lx00U1GhFzBsIjQ6EX569qr8cgnVoYyfgVlAwj9dz5k/eor9Gwrcg9y+p8pojwO1+bEOZ4ofWdeAb
-	ydGYnqghjKHFeFUsq7yz9E26dMsAehpm55QJpDOabCn3g6WPxWAV1QFi2tG1O2TzbN4F0bPVsec25
-	tXQYQR4A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:59790 helo=server.roeck-us.net)
+	bh=FWNVVx5D0nhHW5DjxGfxquOGPRAIcCe3nfG1E17/8sY=; b=wb7BWelS0tJdUZuMSBeOPVmlYx
+	s1KA4PwDAvlzm5AsXQ7KK4oZGsYm5vWEhTvYltRRQl1FgrA3+lL6aV9M4n0qvlxbkXsaF3Fc1FLiv
+	gzCw1DyTYkfVC5SRElIfVu7Uvyfytb/yyVeACOmWeelvtSrsIXNIMC4Z47Hd6/HOH2bN/l2qvafGJ
+	dpHp4kFUR5Gl6iifXqE/N/lbOF0snWyruuOfNNlOPNcEysOJ97N74pt8R/5b8VxGDjqQV8xuqWdkb
+	EeSYGTWTEm4CJBcptMrdhdjsJ87KjCVZLH2uerB8npzusi2uydoFscI/RMrPXFj0lfq6wuTakZH/B
+	Kv2RyY6Q==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34672 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xZskH-000000000v2-2BI2;
-	Sat, 05 Dec 2026 22:06:21 +0530
-Date: Sat, 5 Dec 2026 08:36:21 -0800
+	id 1xZugK-00000000y8u-0OEM;
+	Sun, 06 Dec 2026 00:10:24 +0530
 From: Guenter Roeck <linux@roeck-us.net>
-To: Henry Burow <koinos@posteo.de>
-Cc: linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (nct6775) Add WS C246 PRO to ASUS WMI monitoring
- list
-Message-ID: <16cd3c78-cd59-4e41-af68-67e185af027f@roeck-us.net>
-References: <20261204215312.37584-1-koinos@posteo.de>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] hwmon fixes for v7.4-rc6
+Date: Sat,  5 Dec 2026 10:40:23 -0800
+Message-ID: <20261205184023.4016737-1-linux@roeck-us.net>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -81,9 +80,7 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204215312.37584-1-koinos@posteo.de>
+Content-Transfer-Encoding: 8bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -92,50 +89,88 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xZskH-000000000v2-2BI2
+X-Exim-ID: 1xZugK-00000000y8u-0OEM
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:59790
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34672
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 15
+X-Email-Count: 38
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfC0GiaV5B+sOr4iMCjMDJSfSaRTg4IVoZNlUpU1dA/25HFePnBK5GxV/AQl5lBlh7zgbXYHqyr4yecZYz1oVv5L2ZeMyTSlZCuYpd9nByv7eoWqcvZ/c
- OViEL3BwLukvpjsW93zZQmYAyZzI+UvQi1GEJ51mlpzFGq8niFX0bzTOg0CxKOgaOUOBIyXaL+EUjRrVMi61+CjNQC0AhDewZoD47OUa3OvJnu1fEo1bowZj
+X-CMAE-Envelope: MS4xfHNz+DPU7BT+VHnOklt+rca5bUNJkR/Jw7YbakLcwCSUni64pplSyFZO8OFUgiWdBb8sJYOUgIToh/snoZqI6BQGn9iZb/YHY5kW6rvBNVouWwlfgdlw
+ yKFR3FNDHOCZBuN1m9DgcOZSeJV7wFhRDtMmDMLnixM+zvVKPfWRFrlA2n96CzYypn06GnfpDE4TZG6ZZrxo8ujH+1uG1+17hjHfGxV2UlHLHJ7lG9PszGW8
 
-On Fri, Dec 04, 2026 at 09:54:49PM +0000, Henry Burow wrote:
-> The ASUS WS C246 PRO motherboard is equipped with an
->     nct6775 chip. However, there is a resource conflict with
->     the ASUS WMI interface.
-> 
->     This patch adds the board it to the WMI monitoring list,
->     resolving the conflict.
-> 
-> Signed-off-by: Henry Burow <koinos@posteo.de>
+Hi Linus,
 
-Applied.
+Please pull hwmon fixes for Linux v7.4-rc6 from signed tag:
 
-In the future, please watch formatting of patch descriptions; there should be
-no spaces at the beginning of description lines.
+    git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git hwmon-for-v7.4-rc6
 
 Thanks,
 Guenter
+------
 
-> ---
->  drivers/hwmon/nct6775-platform.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/hwmon/nct6775-platform.c b/drivers/hwmon/nct6775-platform.c
-> index 7e09fd387d96..85677a173736 100644
-> --- a/drivers/hwmon/nct6775-platform.c
-> +++ b/drivers/hwmon/nct6775-platform.c
-> @@ -1291,6 +1291,7 @@ static const char * const asus_wmi_boards[] = {
->  	"TUF Z390M-PRO GAMING",
->  	"TUF Z390M-PRO GAMING (WI-FI)",
->  	"W480/SYS",
-> +	"WS C246 PRO",
->  	"WS Z390 PRO",
->  	"Z490-GUNDAM (WI-FI)",
->  };
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+
+are available in the Git repository at:
+
+  git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git tags/hwmon-for-v7.4-rc6
+
+for you to fetch changes up to 19ed1ea2376ae7b3b36b96c0965ec1c918060360:
+
+  hwmon: (coretemp) Fix missing sensors with uneven core counts (2026-12-05 08:40:03 -0800)
+
+----------------------------------------------------------------
+hwmon fixes for v7.4-rc6
+
+This pull request contains 11 fixes for hwmon drivers, all confined to
+drivers/hwmon/:
+
+- Runtime, locking, and resource fixes for coretemp (uneven core counts),
+  tmp513 and emc2305 (divide-by-zero), it87 (missing device lock on
+  sensor type read), da9052 (tsiref regulator lifetime), vexpress
+  (modular regulator check), and pmbus/max34440 (legacy ASCII revision).
+
+- Kconfig, modular build, and OF modalias fixes for lan966x, ltq-cputemp,
+  pmbus/ltc4286, and pmbus/xdp710.
+
+----------------------------------------------------------------
+Arina Kharlamova (1):
+      hwmon: (da9052) Tie the tsiref regulator to the hwmon device
+
+Aveline Noir (1):
+      hwmon: (coretemp) Fix missing sensors with uneven core counts
+
+Pengpeng Hou (5):
+      hwmon: (lan966x) Select the MMIO regmap backend
+      hwmon: (xdp710) export the OF module alias
+      hwmon: (vexpress) use IS_ENABLED() for CONFIG_REGULATOR_VEXPRESS
+      hwmon: (ltq-cputemp) depend on HWMON=y
+      hwmon: (pmbus/ltc4286) support building the sensor as a module
+
+Praneeth Balasubramanian (1):
+      hwmon: (it87) Lock the device while reading the temperature sensor type
+
+Shirong Zhao (2):
+      hwmon: (emc2305) fix division by zero for a small tach reading
+      hwmon: (tmp513) avoid divide by zero from rounded-down current LSB
+
+William A. Kennington III (1):
+      hwmon: (pmbus/max34440): Do not treat ASCII MFR_REVISION as MAX34451ETNA6+
+
+ drivers/hwmon/Kconfig          |  4 ++--
+ drivers/hwmon/coretemp.c       |  9 +++++----
+ drivers/hwmon/da9052-hwmon.c   | 44 ++++++++++++++++++++++++++++++++++++++++--
+ drivers/hwmon/emc2305.c        |  2 ++
+ drivers/hwmon/it87.c           | 12 ++++++++----
+ drivers/hwmon/pmbus/Kconfig    |  5 ++++-
+ drivers/hwmon/pmbus/ltc4286.c  |  1 +
+ drivers/hwmon/pmbus/max34440.c |  9 ++++++++-
+ drivers/hwmon/pmbus/xdp710.c   |  1 +
+ drivers/hwmon/tmp513.c         |  9 ++++++++-
+ drivers/hwmon/vexpress-hwmon.c |  4 ++--
+ 11 files changed, 83 insertions(+), 17 deletions(-)
