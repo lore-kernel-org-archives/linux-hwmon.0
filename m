@@ -1,116 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796523335;
-	b=WotVGKkaNE/8Yfkjo22i61dODLRdf28ZuWVL3s1Ffhm89u8f3gSGsXZldIlfO9JczH7v
-	 UKT9t/77XTLK1HTp63PunwgHtwXfrS4UZEo+FTX4TP3bYEmMsOwAZuQFO6ZlVjnTd8Chw
-	 NgXi6exA7vXM02aFfjU8Scv+2G48mvDDDDq74dgWxbORKXRZ1ekLRiRRMrgUrsxLiO+f0
-	 l1D0FQjnnlCCEiHvuPX7MSIiyPCVU/vX6G9rzTNT6ewoRqGrXLi89RdcVLy/kyEkreR1t
-	 AuNXyC9WgLblPGVGXnlwguj3LwVxF4wD64QX62u7ylPLVlLHsAXU3O6UTlXZzx9n2Og==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796523335;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796540446;
+	b=kaeU/ZnMLjNUpie/bpqivkdsb71zxiGpcac/nfEjx6K+3uSbWasIq+TSQI8ofbXQqeVw
+	 bKIQ+o9zrMgeRhVzTS9FJMD3hF3naQRSMe0V9dPBQSVb+CdrYxMNAqNVQhzrqj6IeT31I
+	 yNB5KO2PIwWq9CuRhMZj/K1Qj0SU2659R80WMubUOngFNzN5jyoqLevXFo2X/y0pvPBxt
+	 S/oU6r8Ikc+MPbdj41G3jngrh3hJnufEpwl31MJ3qt3Weo7/nWFf+FnYVp0yAJRxSPR7P
+	 +sInVwGpK4V/3mbUhVl+Lv+r0lGd59NeNJM+rcU7w3m16BAMk3xQwa7R2m0E5y8vVrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540446;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=;
-	b=XpU2xUCT+r/6NbcFCTkbYU41tCX95izez654RCNTJC23fWPUPtguZAu2tdBDZ7tsV6J1
-	 rV5gUmuU64SiMhJ06omSX7j7fCFk2EWX1B3cH5vAC0N4irWo9eYt+3n6mQOX3b5AJvSom
-	 JNS8ttcvbY4drY/x1M/YsCGDZQkqyjvq1dGRXSUW1QacYfOTRYNoz4+sHxBBiRwH3YT4e
-	 rFPgOVwvmQKQmZTLyXYFtBbwF8c+oJbn7I0oPilR5rF/H1iCXJHL8rn8uya4mpFzNTHxb
-	 mMmKN94S1nXWo7kRrAgqiaxjP/HSRXAgene+NAcswlisyzV1RPpSav8POoLOF3M/+aw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=VZRDWv/pNVjK6R+VIWTtV1XmfjXTyzI0K0KKy8w3pCU=;
+	b=oC0A6hQHvwbBofJL/MqOhHSIOjdIQNnxjmiq2wvBgc8kV+NhdRb309GvOAy4rbjZcJ29
+	 /Ek2wKBR26dGcmlT9vOeNFFdYKpnLqP9ksHZ8a0q52TyDRBQhDgxdh8aFy4Qrlg/9Isnc
+	 yDggMEa8gr09X0gkbkxai+KAbDS1fLlWv9OgppoUr/VvYRwe5IAouUOhep/EKYJ7UTV+D
+	 Afa4ZPWHskWbqFlN+iq3OwwrHD97AkhAqZzJxEEE9HCZGmacoxupTZuLjcAbQT0zXoSHu
+	 n7XqTHQ4MVHAgUibwyoq7xXxsq5BOg5SutMKUAdDGktWph1jJv04+iwhxhsOt4pZSvA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7BuU2TY;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hzt4wLSz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1481E606A330
-	for <linux-hwmon@vger.kernel.org>; Sun,  6 Dec 2026 02:15:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1481E606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DAA2606A322
+	for <linux-hwmon@vger.kernel.org>; Sun,  6 Dec 2026 07:00:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DAA2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7BuU2TY
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5df1f13so2512482c88.0
-        for <linux-hwmon@vger.kernel.org>; Sat, 05 Dec 2026 18:15:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hzt4wLSz
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c527383d51eso222078366b.0
+        for <linux-hwmon@vger.kernel.org>; Sat, 05 Dec 2026 23:00:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796540444; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iE4zyl1ipDX7QmEbVt9ovmF1RSZQcfcCvCCeWleMvWGghF2v35WO34jzt93Nk+//+H
+         UmupN8F4lyfnRLQVIV79ijM2njYirGBdrAF7cPTDCVS2RcX3mAMb2x+I90zvN0LZQJA7
+         0p6McwG0B4vK/phmvkpO3mfs0l959aG+FSih0hO2zfGnSiOsQ9THrGq6O0D8DeO77ztz
+         bdeUVc5YX6t3c+xmOe3s18bJXtEilybZB36JEfyU2RujwiQYKTCU5W0CXQRpev1+apvu
+         aJxFN/apaHg3tIPB7o6hlv1SKS6w/JsmvMbjF6f2SDcCXvIV88u6xpf3Pk1Glze6WIBg
+         j8xw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=VZRDWv/pNVjK6R+VIWTtV1XmfjXTyzI0K0KKy8w3pCU=;
+        fh=49fANs9dJ4IEeE9gnAYjkxKcoPhRDGmdg9P8lH8wRVQ=;
+        b=sg9qdHqAPzepN16K2qEFlzLoho8xKbxkpbAu4Pdnn2gxe19s4C1BKi+DFx6xIWNEIB
+         e0d7BazysPPce61DJa/5qKx1bMNOydSh/ijANrGgZQNIXvcjB0T/bF/83LB02MLR8l82
+         yaacKcNE2B/d15bPcfqbueNXSfY48KwkTgTRvH0nw0p6B+FREZCqLxJiXzQcm7ZWk8UQ
+         xY4lPW+/HqxZ26LlpqMxyiD0p1R2SeCPb6GJR43W3GAE/S5eo76R7z9IaqFoI9hl07Pa
+         yJ60KSD26W3t0yrVpHVMxUDwdouqCWIQoB6vky/bVIFHKqQEYKybgD6nhfOVgPomXWPF
+         IS7Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796523334; x=1797128134; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=;
-        b=l7BuU2TY8aC0xOjIS+s06rmOq5cmWSEaxri+WiQHr59634S+b1BIc5ADxLRNmQu9HZ
-         GWByi6Y6laH7P0aRHOxcx0vJr0iBzxi5BktnMlVAA/jftEnWuKGjyKWJPNe9gOYHkzG7
-         CAik/OwBZN16HIWPo1KHszUOCf71SHKsVyd4IVq7+dgl7j+3zvbEdxLn3TuAVgbDAZ+p
-         Hm+pfOfrtJ8UyP3YRC5d71nYNQYvVPb/qAXWv8v3XvtffWNWqTooUfe8bkYWJxfI5d7S
-         aWBJqOxCgBbHIi5P6vKX3V3/y3sb08cGAAsmV71Xlsn8qVGPIpe7Nb0IgHAKTr+yBVf4
-         8QyA==
+        d=gmail.com; s=20260707; t=1796540444; x=1797145244; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VZRDWv/pNVjK6R+VIWTtV1XmfjXTyzI0K0KKy8w3pCU=;
+        b=Hzt4wLSzhcFf1snG+/og9a7svUhjsG8GRTq/ypaMLbB9Y2DOwKZ0ZRGO3qiCLoX+s7
+         c6VhXfRBReOIyvKq/H3F0TN17rl4KvGEI9oZa1tWcwmojn2EpK/0MCmuD5ycY4nN0uZ0
+         BcSPBlHJVASfXaR3KujyjA4MyF+RaXcKMVZtI7fXhCyyKtIp4VkU3zAOByDDuKdrG61L
+         QwGJG8g+l0WsOp47uQBDqdoQPcVGtxA/KekVVkJjlHPym5uXmVfhA5PoBrEBZZk2QBHD
+         vly/Tjhshut2JoEk05In6d5+88ZFbBbqizBvTnIcihAXj1Va1Xm2QncgprA6cWU60wh9
+         w3gQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796523334; x=1797128134;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+mnkn7zPmHBZDe3hkl+s4i1dPcccozTC3tsbZ0P95iE=;
-        b=htLuZy6CL9nO3uAuAo8wgxdUqny5SSaTDXky4B7VxqJ8sbMjojCzutRliCGYthoe52
-         BUXxyjZbmYe/m8HHebFVzlxGGetnT21uJ6LckgnXTomdcCwoJhUku8sagU+TnvNqMWIZ
-         2Ds/xVv7xqwj9OgL/K780y+dkw/sRyY4E1+hiV+G7PVdios9OXHk0Wn46Rhh3Jy1NKVk
-         DPmTtmWV/UxxrzvbZrIdJCVrDVMm/KNKlXe5Jm0UfjhzoVQ8ZVZ91DkDTSJMA0yn1ctd
-         aWT6uhxLd6+PLc7PXWMEXL7R45ZrKmXtPjYsNdoMZM8ydfuYJNYpAew89Gq0Pp+yy80o
-         XJxg==
-X-Forwarded-Encrypted: i=1; AL+hErFP4Gt5VfcHWijF56nyTo5b8A1nNcAr1qFQgzCdn8dLU5DShpSWlExkSjC3QEL0Ox6BjznlxQnt30jJcg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRLdM7V63hlhMS6zRH8rrX+2jg/Od+Ebt0kPhJS0v9yeL9p53B
-	qhswBg8+lreF8eVYszoVI5ZdvnRAZDc4OwxGnf1sTIf3hD7ZTE76qYM=
-X-Gm-Gg: AZFdTZfKQlkzTLRcFUrkMvKehFLJCccU/sbYbkpVqHTB/M+IpPK2y8rAZaA0ItOsqh/
-	nhPfX3X1iHkfbrsU7KLIaPX+EqqLpSJxNrHcIcCGKVLSI45F6D/doEQq1rZntH9CaWgbbjuucmh
-	l3V2KNpyTCEISAiPAHgID4k0v5EUJrFgN+dqnHgnw3AkgevyfbQvKGLyaNqf7emwNZK+rXpNJ99
-	wOSxKuXXZ7BPdvIep1iqzQUoLyRMXa0LpzBE7BDUf3frkyy75fAw7ADiLmcsONn0I6d9HpQz8BD
-	R+b9CwCJlxaElbFFW23yiz0JFalb3t6ojyVc03YhwZiR95CFR2iWPkdjiNKZL4/PbxVNULPWxph
-	euT1fYDQX10KGMj9d8wxyOD1OOQO1w/igl1KL9e8szBX1dSsoFtcMu3YAb/T+xg1pDfHgw/WxWk
-	lRG7nWXeA0P8bZ9JLNqIpWFFjHyAyQvWi1EQvZzwSylNOuuzc9P8dtmwI5Fpi0tMAbiqKErFWTg
-	2RA9f1xu0ukT+0SVVA8iE2TTH0NCtOh/bqHSji6DInAOtDKzutP3NDilmHyal3aMreUKAeJANOW
-	kdtUV0ylr452X8kKfvQleyvwbuKqcNk/B0q42cUqn0DNefez7tyLF6SYaxbMXN8=
-X-Received: by 2002:a05:7300:ac82:b0:386:b621:d8ec with SMTP id 5a478bee46e88-3875218f90fmr8161032eec.19.1796523334091;
-        Sat, 05 Dec 2026 18:15:34 -0800 (PST)
-Received: from at-Standard-PC-Q35-ICH9-2009 ([117.99.50.232])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm28483047eec.0.2026.12.05.18.15.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 18:15:33 -0800 (PST)
-From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-To: linusw@kernel.org
-Cc: andy@kernel.org,
-	antoniu.miclaus@analog.com,
-	asahi@lists.linux.dev,
-	atharvatiwarilinuxdev@gmail.com,
-	bp@alien8.de,
-	brgl@kernel.org,
-	dave.hansen@linux.intel.com,
-	dlechner@baylibre.com,
-	j@jannau.net,
-	jic23@kernel.org,
-	lenb@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux@roeck-us.net,
-	mfd@lists.linux.dev,
-	neal@gompa.dev,
-	nuno.sa@analog.com,
-	pv4k@odayny.com,
-	rafael@kernel.org,
-	sven@kernel.org,
-	x86@kernel.org
-Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
-Date: Sat,  5 Dec 2026 21:15:22 -0500
-Message-ID: <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
-References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1796540444; x=1797145244;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=VZRDWv/pNVjK6R+VIWTtV1XmfjXTyzI0K0KKy8w3pCU=;
+        b=McosK+Yt/6Hvva64tzsQYbDSw7qfE6q6fest2VNGF++P3vmCz6d3/PFkWQ3f2IXDHQ
+         SIaTFgEzmdhqARGeFRrOWmRDd6C3eQua3819ANxmpt4zpAGrz8w0IfJr6WjMElP1EZ/Q
+         WIcmS7kwvuo/af2P1960HP3MUtKDEQcMb/9XTepgk24NvoWSAagDt6sxFfpAvL79Qm0g
+         PRZMmgQxcyBjIP8sNMJJW1rWMi9ea8LmXMA51b3rn7l3OLNEXLh1CXcdNQuFAaafafvt
+         OaQRPgmoCtWSr33iP8r9xJxdP7c7FcNyA+cAfXHAzkzuiigzvd/lWj8KRN9ydtfHzBkg
+         NcgQ==
+X-Forwarded-Encrypted: i=1; AL+hErF8CFcXxRxRmAK630SxKxKcHU1QcUcdAP2RtUGhK41g5od5Q63aJkHVVsO7JWD0MBjRY3AVUh5ffSiEAQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEq233AaiHeBimphARcnUz9RAmrrsf2qvp7cD7D+bBTe//nQsT
+	jI6Gk4wlWM0OAx6a3TSn8WO03KnyPSt/iRkqSxC2mppD58suaCUJ+OJJdUcouVaLzl3IW8gqNfF
+	J58mDG3Uj5KDcB3SyPtvOXyoslZe4zYU=
+X-Gm-Gg: AZFdTZdN8ZsxnizvonQvgMImgpiguKUQPK6Lm9C2pDhTEMfa7Cecpy/cl4rfWoWEDf6
+	tcTakH/YvxwQDvgyu0VFY/XTmgL+aqGds2mzEKPUGnf/En9WWIGopi9rGFUjAPfhp6VVCnD+T9W
+	HRp0z4AdONpPbnDOt7Bu9t1XCtYYcUSoh2OlmitEGOhCv9PlUVYhNcXGiTRhZ5maKsjeGzChdHp
+	BLfrFtU6P+ja19wIX//B+rwx5231uDIuK+gqjRMdRpCbgXJQ5YBtiomFOkV+8UveLVPG5vQXdLj
+	bPFS7fWb5f9GUDF/sTiSts4CdwtgzDFneioWdQx4N+QbZMTAxyqVWvq2tjabPDm6JEnBi2dhm9m
+	CNnquk2Wn/hCbKFgurFA58PixIwfMbZVGXi0=
+X-Received: by 2002:a17:906:9fd1:b0:c52:58b1:aae4 with SMTP id
+ a640c23a62f3a-c5258b1ab7amr519571866b.21.1796540443456; Sat, 05 Dec 2026
+ 23:00:43 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -120,37 +103,37 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
+In-Reply-To: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
+From: Sander Speetjens <sander.speetjens@gmail.com>
+Date: Sun, 6 Dec 2026 08:00:00 +0100
+X-Gm-Features: Aa3M54rdb7MBrTK4f1CogygxdXq-0VsJTZ1fpuc735jcnrpDeqRbb4X4f2N5NTI
+Message-ID: <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com>
+Subject: Re: [PATCH v7 0/3] hwmon: add Raspberry Pi 5 PMIC driver
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-kernel@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org, Peter Robinson <pbrobinson@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 
-> I see there is a precedent for free-fall and shock detection being reported
-> like this in the ADXL372 driver.
-> 
-> Still I'm a bit confused: is it *crystal clear* to a userspace consumer what is
-> going on here?
-> 
-> Have you (or anyone else...) considered just adding IIO_MOD_FREE_FALL
-> and IIO_MOD_SHOCK_IMPACT? Wouldn't that be easier to understand
-> that this dubious use of IIO_MOD_X_AND_Y_AND_Z and
-> IIO_MOD_X_OR_Y_OR_Z?
-> 
-> (Really a Jonathan question but I wanna raise it, perhaps existing
-> drivers like ADXL372 would need to be changed because two wrongs
-> don't make one right.)
-> 
-> The orientation thingy I don't fully understand, we usually deduce orientation
-> from gravity and a mount matrix translating it such that you can see what
-> way is "down".
-> 
-> Yours,
-> Linus Walleij
+Hi Florian,
 
-I did some variations of what you're suggesting in the previous version of the driver:
+ > This patch is making changes in a non-hwmon include file, so I can
+ > not apply it, or at least not without an Acked-by: from a maintainer.
+ > Assuming it will be applied through some other tree,
+ > Acked-by: Guenter Roeck <linux@roeck-us.net>
+Guenter has Acked the hwmon portions but noted that the series also
+touches the non-hwmon raspberrypi-firmware header, so he prefers not
+to take it without an Ack (or for it to go through another tree)
 
-https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev@gmail.com/
+Stefan Wahren has already Reviewed-by the later patches (2/3 and 3/3).
 
-But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of custom interrupts, so I removed it.
+The series is already based on your broadcom/stblinux tree. Would you
+prefer to take the firmware property tag patch (and possibly the
+whole series) into your tree? That seems the cleanest route.
 
-And as for your orientation question, I can't really tell you because I don't know either.
-The names were taken directly from the macOS driver,
-and when testing I wasn't able to get an orientation interrupt at all,
-so I can't really tell what it means.
+Thanks,
+Sander Speetjens
