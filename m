@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544299;
-	b=NaB+Nb13QK+djA+MYr7/fbIo/PUmmL2Ki6bzRCWTK6+KtATYoiJrxn1AMLptnMMwTt0y
-	 pHmF8iKOjlSH+MPWoT5qDM83hLoitDE7NQnuqPods/pE9HIvThG0iKNBd3RqBj0AChHFL
-	 QrLMkUkt8n61c54G78tWFAt0OJB/bw4KMuv/T5PYPNBvHNql+OaJLpjHdcZQEWDKQEYN0
-	 e90BWB3PP+/UmaeKI6dNb73JcFQfQZlnOv+2m3DkKFiI8TrE8DdQ3BeXrKXgFK1q402yZ
-	 sU5pIkExRfVjv00jwp39hcV7LBjj6nUNUcMtUnnquKEVnHBfIEl7HmdELtY+VV3DvmA==
+	t=1796544489;
+	b=wNeYeeXjLdPIpsQzpz0ZkkyaVHiouABcro3reDkKUSMAx/xNPLO9YJAC/jHfDY934zJS
+	 jp0qtaJEbCzNCOHwyvhFeL94jXpuvd+BX8BqWvw2ZOpmnQ+6wyE89U91/SDhC99ozkuB6
+	 s0k7LzSQEVdlsP7JcPpPez+GSmTStrbHHoTr1LmXdCGUXvEGKxiPsIHD9L+LZ2VcN9FAr
+	 vrhprAMxw6BrKW682xjgfwmqstfsPT46pQ0/PpfYNI0pCBs/qdeweWntcEsRlKwe8E7ZU
+	 yyrzCkkqnc1jptviY3cI6bHFOqjW+LI3uAd0N6TQG2CiAJNv2rzN250LRpj4Bb7JFqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544489;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=8Uq5uE+dWn5Zz6CrAN6BcGlCT9cDums+1hlPQ2vmxac=;
-	b=5NmIm/8CvAh1xKL2bFeUtoe9p6EX/YX1Do+Q6nGfZAEN4MRWH7C5isvp6mIj4WruAA99
-	 itVFqYotUFf2Ve4TnbL/RuAbuAJiKOZrCJQXpfpHnESxRpkSgcBslYAKrVI1d0VF0p0qG
-	 2JnyWOJEV3meAZAlTELCej7CxTzuK8P6FE1G6HPk1nj/qTAkcl886aM2l/TzfXyeu+EPO
-	 /HbpLMaYZL0l7ac7qfB0nm18SRp2XlcF4bZkYAXUY2U1lD4OcqI5C0aALJj+IVHvgXBey
-	 RwCF3i7ppxG5pddZtCSpQHDNQO6B+AG4yH59V1KryIPxil4/7c0aEBjZIJbaGF7sKbA==
+	bh=+O/BlMiNXTeBOZ7kcuuktpgAAa0Nd8aN6NQkmCIwsT4=;
+	b=vdYNXfuZNhHDykLxXcA0gHP4Sx/JV+y1jxpe0zM34lqObI2poGnnMLa4jMlbJAM/cVg4
+	 dkY5xHV26pZ7wkKd4jwr7SRMRCWEuoRlYUgj77GBJTu5JX4YA8n+J5TKKd0KPEuzGnxK6
+	 YZCduuzAdQfkZmAZKrIFXQuasptO39zq0oSQ5JY2cAvPVoz+MNHm1KzPpmsWeEoiASzMM
+	 qRqTu+LOf2F5Mx/LwiTxwSOzseaGi3+UXzmHYODUUXBm+hCMgZPVN8FEXsuz+Et++cYMJ
+	 Kf0tPRkYJ56K7XZ9evqdlfjhRPYeY4dWghEbDZtCVJUUtPZkEfC6Im0ozUCAinv8CMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2ovX1atM;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="Bq3S+B/E";
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B005F606A321
-	for <linux-hwmon@vger.kernel.org>; Sun,  6 Dec 2026 08:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B005F606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9D7606A324
+	for <linux-hwmon@vger.kernel.org>; Sun,  6 Dec 2026 08:08:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9D7606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2ovX1atM
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Bq3S+B/E
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
 	by cmsmtp with ESMTPS
-	id ZlyjxwFub4vCDa7EvxwhsJ; Sun, 06 Dec 2026 08:04:58 +0000
+	id ZuzKxJACZyb4Ya7I0xcVMs; Sun, 06 Dec 2026 08:08:08 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id a7Evxo2sYuGcDa7EvxM04a; Sun, 06 Dec 2026 08:04:57 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b151729
+	id a7HzxkBTgZHbua7Hzx5Zpp; Sun, 06 Dec 2026 08:08:08 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b1517e8
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=Wi9emwvVviE9TbPQz74A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
+ a=1AbE386YxtH6bNdQQX8A:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=8Uq5uE+dWn5Zz6CrAN6BcGlCT9cDums+1hlPQ2vmxac=; b=2ovX1atM5BE0
-	yd5j1xHJjT+lBVUSI+EyYN9bFoJLTqkyaNTZuVtV7MOzJH2fXo1jgJWvVoiLAw/DkgCKjeaJR+iEB
-	6FQbXpNQCg+L/E4Bn9NG36+KeRART471Pdmh2akzoO2VhMgXPjvsSeUmqqA8HlDpMXb9H0m7ukNRM
-	7vrlH2h9Pct+ZkmmpbFS/a/Y+F1KYvWSLX20Ydd9+E6s96K+DTEciRrfXPKQ1MSR03Id6/vN5O3xY
-	MgsgVitPCojNRHVVfGP4OoiambqWL0cRUCwnIVP8q8nC78xirbMe2ngZltXsYGkZ9DTJG5W828la5
-	WWHtin81r3DKLD7yMrHbkg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60164)
+	List-Archive; bh=+O/BlMiNXTeBOZ7kcuuktpgAAa0Nd8aN6NQkmCIwsT4=; b=Bq3S+B/Ea8qq
+	VGSMyM6ueEPj0RtB3OK4GNxEQ2QvO7DMAW9oA26Dq7GMG8dXNoOHoNIaXFMtMcTgm3wL3T5sIQRyY
+	ncTz38g89PYjwF5NjzMiWhpe+BVl7KNZkdBvTUWwXu55s0XeYEFM7kQ8zaCBWfrKfKAxsyfXkEDl9
+	HiYggw4pL3b97W6x8pVL5RRNfm5mm7AcX6esFTSVi6TMW1L1O6Pve/ggjOSkFHlcx44F0mniK0zRp
+	GYuFw0x3X4OU/kj31IpxAlSn5Bl4ry4fQpWaKhKhFFwMIOm/gESXMn5xwkul5VrGmJs+JQc2zWxB7
+	N2tYzWYKmrmSSwnD5pD7YA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45136)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xa7Eu-00000002vjy-3Mss;
-	Sun, 06 Dec 2026 13:34:56 +0530
-Message-ID: <127ffc49-8561-4ec5-849d-aacf330f6318@roeck-us.net>
-Date: Sun, 6 Dec 2026 00:04:55 -0800
+	id 1xa7Hy-00000002wkh-2DJa;
+	Sun, 06 Dec 2026 13:38:06 +0530
+Message-ID: <8f39583f-b741-46c8-bfa0-984d44f4e680@roeck-us.net>
+Date: Sun, 6 Dec 2026 00:08:04 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,13 +77,18 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: dmitry.torokhov@gmail.com, linux-hwmon@vger.kernel.org,
- linux-input@vger.kernel.org, sashiko-bot@kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <fd216a85-cf51-4d70-b1d3-29b81ed5074c@roeck-us.net>
- <MW2PR12MB252325836EAE9823C329DD61A5482@MW2PR12MB2523.namprd12.prod.outlook.com>
+Subject: Re: [PATCH v7 0/3] hwmon: add Raspberry Pi 5 PMIC driver
+To: Sander Speetjens <sander.speetjens@gmail.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Stefan Wahren <wahrenst@gmx.net>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+ Peter Robinson <pbrobinson@gmail.com>
+References: <20261201-hwmon-da9091-v7-0-cfe7a426f645@gmail.com>
+ <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -128,7 +134,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <MW2PR12MB252325836EAE9823C329DD61A5482@MW2PR12MB2523.namprd12.prod.outlook.com>
+In-Reply-To: <CAAOJLPG=ryGbG-78Vxf=PeQmX3v2fGr1Hmr29iNn7oHyi0hjpg@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -139,69 +145,33 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xa7Eu-00000002vjy-3Mss
+X-Exim-ID: 1xa7Hy-00000002wkh-2DJa
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60164
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:45136
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
+X-Email-Count: 9
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfMTV8Ag/OTCPDRHLDTAACNNvCgHU4Mp9uEy8lGOsdqFnRTvI99xWtGCb+iBqkgOlQ6PTym1TvR1H+DpnuTvtriGDIc2tTiHGCye/5EIn6YazPZu35xug
- wetEEBPpLxRWjTRauSUTGgbeUsDHLIQwe0NbJM+NVs2PhoW+nsL2TByGk4IjxD0MDykSqyU6EfDGI1nJGcdcrAdHbzFQy6Wu4ShHq/rpPATm32+4ZP33tXTO
+X-CMAE-Envelope: MS4xfBNIo2x3DdXAqAONm6HW/xol9WCyk4MzE2uKt98gc3X7ISuTH67onGWLriIqTdq8KNkUgdp5ryM/nSE/b13mWgky2aV2aIVTSk7ksoe2564coSZPhoeE
+ 8XlaEeJd+35KX1BxVE2YQASLQrNTZ1K0Kf2sOqfup1JhC3dDDZvN8nGl4qcaUKu4CNLGv9lM9WNZjYWzvkDnCHOsc8CHqlP8t6gr0sSLeTWt6Aqvsz5B8WmM
 
-On 12/5/26 16:06, Victor Chernyakin wrote:
->>>>> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
->>>>> +{
->>>>> +	unsigned long timeout;
->>>>> +	int ret;
->>>>> +
->>>>> +	++d->current_sequence_number;
->>>>> +	d->current_sequence_number %= 31; /* Synapse also wraps around after 31. */
->>>>> +
->>>>> +	d->report.sequence_number = d->current_sequence_number;
->>>>
->>>> [Severity: Low]
->>>> Is there an off-by-one in the sequence number wrap-around?
->>>>
->>>> Using %= 31 wraps 31 to 0, so sequence number 31 is never emitted and the
->>>> counter wraps after 30 instead of after 31 as the comment states.  When
->>>> d->current_sequence_number wraps to 0 on every 31st transfer, an all-zero
->>>> response would also pass both the checksum and sequence_number checks and
->>>> return -EIO immediately instead of retrying.
->>>
->>> I messed up the comment, the code does match Synapse though.
->>>
->>
->> That seems unusual. It makes the sequence number space 0..30.
->> It _might_ make sense if the sequence number space is 1..31 (with 0 being
->> invalid), but that does not seem to be the case here.
->>
->> Sashiko's concern is specifically the use of sequence number 0,
->> with could result in accepting an all-zero response. Is it possible that
->> the intent is to use 1..31 for sequence numbers ?
+On 12/5/26 23:00, Sander Speetjens wrote:
+> Hi Florian,
 > 
-> It *is* weird, but Synapse really does seem to use 0..30.
-> I've looked through my packet captures again to make sure I'm not
-> missing anything, and yes, the highest sequence number is 0x1E (30),
-> after which the next packet's sequence number is 0.
+>   > This patch is making changes in a non-hwmon include file, so I can
+>   > not apply it, or at least not without an Acked-by: from a maintainer.
+>   > Assuming it will be applied through some other tree,
+>   > Acked-by: Guenter Roeck <linux@roeck-us.net>
+> Guenter has Acked the hwmon portions but noted that the series also
+> touches the non-hwmon raspberrypi-firmware header, so he prefers not
+> to take it without an Ack (or for it to go through another tree)
 > 
-> Re: accepting an all-zero packet: yes, I can see how that could
-> happen. But is an all-zero packet a particularly likely failure mode
-> that we need to guard against? We don't validate the reply packet
-> too rigorously anyway (e.g. we don't check that the .command or
-> .payload_length fields match what we sent). If you think this is indeed
-> worth guarding against though, I'm happy to add that, it's only a couple
-> extra lines.
 
-Did you try to use 1..31 and/or 0..31 for sequence numbers instead ?
+This has nothing to do with preferences. I said I _can_ not apply it.
+I did not say "I prefer not to apply it".
 
-My personal preference would be to either use 1..31 or to use 0..31
-and have an extra check to ensure that packets with 0 sequence number
-are correct. I am not convinced that the Synapse code is correct.
-
-Thanks,
 Guenter
 
