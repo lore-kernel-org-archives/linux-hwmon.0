@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574012;
-	b=Is0iB22huTv0WRJI76Lv5qhK+58JqKcksCoyC++81VTgS6SATxXkDjmdFhNWEu12upCJ
-	 5RSqJsJvmhKWw8M+fPktrVYpG1UG+65OkcLzcb5bbfC54OR3ALcw3VosbX9LVpDXFNodM
-	 wfWyp51tcbOjuWPWrBWdbjBsyHPs6G94upc6ctlepIDc/ZAI9b9wdxdVAOT27pLIL6crx
-	 Wnojrp1LEKOx9nJuddlfLZS8pn8WZ9CK6wjXi7LuZrKLxDyq9QcCt5i0+7XKj/zkFTRqd
-	 xEYl8S7AEhPFHK9NQc2qLbrXO3428ueCFigXZFfoQ6hTLKv1hsLGk3sgq8QtoUngkyg==
+	t=1796575049;
+	b=JRMUQKYZLV43yzbqHmO8t5WM6aqCs9L8PuohnwAg6smTIJmgWuqsh/d4KgpPYrvd3vss
+	 xfcRXHK9Sa4tNaYRykjbWrCDTVNC90pHpSl+Fm1X0gdOsjsw22C36DTDAy4ZjyBdjxq92
+	 qM845Mz/c1pKoKLWmPnAurxA8LXt+lsWmILLNSAMJEMpuVZrfAulpoUvGnPr2XrWtwpvE
+	 9Gg2GWnR2Ez5gMemCob2JwnPErOgMh5967TEovNefW9kE31WV0KM78KJTvNowG9WU1aT3
+	 CVT8+EA6bb4oN1MgNW2aM96770Rns0ZKHVnj3aD5T7eu+U6irjsDc50CU8L83UPc3xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574012;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=eBVelJn2mKGm9YB9w//QUbkEQ5sLCx5F3OCz4ZCYWWs=;
-	b=rKjxNHV+mokLR4PYJuJM50YOn6W3XrVmxRsd+2eyJQ8PEsqetg9Kk/j5PKx8DfHYdQrc
-	 TKyR1xsy3npoMOaX95p+MD/w9KB5/nb6SXcnXyxnAoKJNFnxGiiAc3p9GAHPWCPpe6Mfs
-	 xz+S9ZaZVESTnOvpvkvrzUUiUOWdqGQlxth9fpBEKJy3zoMlbPPAaFht0AKhXGcdPqViO
-	 lWXyEKwbZ72c79z9b/3aGHFfv7aOGqCbbSME6yyS6z09CArCahX3oc4lSVIid4z6bXjbb
-	 zRAFZd7nvzAZHDRlqEZbJAE7Gyw+tySbFJI2verN/NMdFB/gMCP0XihUWvyfho3glzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796575049;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=d0YYAtaWl5dMm1bF3k5/J8PqNzhq2fHsa10nmZGUYAQ=;
+	b=n7y57J3eMdlz2UTHGo5iVvJkpGRhUnm4wvvuXUq4zXLq9qhrQ2OGJTsoR3Y4jsnBzXqy
+	 MT0Vs+niad3G0zMu8r71cIDS0b3T3qIq3Gr+ImYqyCZa3dII/qnEFExtzcngFwg9zsUbw
+	 8sI10S044uizW4CK3k4wfToEOa/DeciyeoTsavbsIiRNCdcvLO6fv3S6sMASmFnmubnYB
+	 HqC8B2n3JEk0d+wIdre3kEEr/EtTE9nMV8D+kutIuF7F/wen1GYK3PjIGvc7M3q/IFPed
+	 sPD4BhB5BsJWIb/UBOXUJbqTJIISNeiIxmVpcLnNOTJsvrEAX8i7i3qXwG2bbqfWllg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw9hxvB1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w1tSL9sQ;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA16606A31F
-	for <linux-hwmon@vger.kernel.org>; Sun,  6 Dec 2026 16:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D49606A31F
+	for <linux-hwmon@vger.kernel.org>; Sun,  6 Dec 2026 16:37:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D49606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw9hxvB1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60DAE1F0092B;
-	Sun,  6 Dec 2026 16:20:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796574011;
-	bh=eBVelJn2mKGm9YB9w//QUbkEQ5sLCx5F3OCz4ZCYWWs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cw9hxvB14l8ImUJkwjgyCez5yCW1bwP/O6sj8lOmUMzVlpLYZbM3juUg9CsESFmIt
-	 SJf9SDdCW2r1FxAWvugLHiB7GOliD8U/yr16lnP19bq1+h/1RPc4Fd3G1W2P4G658g
-	 6DrF/rATlZH5npk72SSNR9EayBdJ6hH5zPFTLew+6zldOPFRCZusHA7MEeF493eSNy
-	 9LMM9nZxALMOkPKnl7kDpgd6kE5+eW7Mmz/G/yB7I9zCMuT6VhpDX37qDeHxMvn1+7
-	 MzaVGgNBtk+x8qHZY5zjWMh6EwOTqnU7wPkGCCP9TCtfzIyL66zFB2AShbgTpFk02e
-	 w5VjISHaT1Umg==
-Message-ID: <sashiko-outbox-252525@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] hwmon: Add Razer PWM PC Fan Controller driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Victor Chernyakin" <chernyakin.victor.j@outlook.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <SN1PR12MB25289CFE2379FCE6727E8DCAA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
-References: <SN1PR12MB25289CFE2379FCE6727E8DCAA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 16:20:10 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w1tSL9sQ
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4d28f75d62so401863466b.0
+        for <linux-hwmon@vger.kernel.org>; Sun, 06 Dec 2026 08:37:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796575047; x=1797179847; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d0YYAtaWl5dMm1bF3k5/J8PqNzhq2fHsa10nmZGUYAQ=;
+        b=w1tSL9sQI8Cr2HeCJLI7FiIQUJ03i9i4DGSKIzaa3atqN+15VXovyZu/QN4loSoB7s
+         xT5SAN80sVlHK+oKM8ogqyzKqel3dQVBH1DVm9mH6bxaMXnuSfKK7eQUKuqzRvWw8EJv
+         E+XdOaUrFsmUVl431C/iFFSnuEUruPfmTH/WdKnHomPPRpXoO8h5ymSWaSxJaJviN0Uv
+         a5kaWChW1uZkoPyy+z9V+u9ro38WyE6cEGPAj6Ly+xWDmABBq714kDb4wwP5yHQwYMcL
+         eJMKK9V+MHIyR61VTzZrrk6OheCY6smnQEwkZ6awjoKIfnvRdyWMp+lc96xFX9LJTTbg
+         N5Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796575047; x=1797179847;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d0YYAtaWl5dMm1bF3k5/J8PqNzhq2fHsa10nmZGUYAQ=;
+        b=vhrjfHwqGFHiakj4Mqd/jrDEDF7P5WsfaAsT0mvEo6m433QkIxNGpQjdGh8t1QIk0X
+         Tju24ap9qNrdpan/w/PwF4jaVT3HLUSi0rXReK1otJzaI6bnNjeHgPnu2rnhu674VKV+
+         0khTWIoEdVRWE79VFfGtBDT3ZremRDksttIj6nGtesaM9di32l4KdJN6Da6QOLHyacbP
+         q5P9SEagKa5wP3m3QU5vP5L99qfGJyGS9tMits4nAK0+OZBC+cxp1zMUWXp/e133H/vd
+         JBXX1/zlfDWTVzTQNS418+lIgE/7UyJTMmAyuieX63VoiXRnNATAKVpdnMAdV3okPfA9
+         sMvg==
+X-Gm-Message-State: APuU4Z8ELjFQBoIEYsHi7kg7kA/Gijph24hwqL7ah/S4KCu3oaJCIj+d
+	BFAc0tOrjEygF1olv7AwTWWLAaSUjZL722CEUOHvODM6TsGtUtNeP6hWhyF5xq8L
+X-Gm-Gg: AZFdTZdt/P9um/A/r1dVRYgoHaFgVlMKO1nfdxdjB0NbMgAU6rdIK+kF4J382+REbKr
+	wW0Jsyl7kItNraq7urpZ5uc8lJqbnG6ingDXAwdK01xNAys9AZDi1lRSNm/58E/eJaN/qJXrXQC
+	G+1qh7fqQGTaIC8c1Gp4nZbzWxlDo0d27SDAzWmwRLSPYB3XQ3IpcNpo6OwrpsNtgYMGtjtTz2L
+	Kdx8dEwD6RP19Gj3pRchIARMBXdKatjcZO7A2c7DwJb4N3MQMRVNOcHXAfzFKrhA147rIi8Lqkv
+	LlZNKdWXNjpLbyOxUuRaJoyYwfECeX2jNLYofnMoVPnmLaTXlAghSTeOBlfuBvb8arE9wHHHPrq
+	DJ19g3V/dCPG+CpLO2QghkhdTMEjRIz+SnOqa6KYvxtG9TopiBEbKohr/7bYFFlaUOrBTDYpIXo
+	jGO3wCehMb3UW5qbbPqYV9wwCNSAZi4vESIbP6SIGT+EZ3trHiTJnCB1vQ/BWP2NJeHe4uXjzH9
+	TaSpg7rvCcV5hXsce2FpwbYWNGVIqUDXLKUi6zMmcJjDvpNCHICyQUUE2DX0FHgnWN4iglylKqV
+	wl++HPh4hliRFWTpiioTx/qPYN3ktBjphoKyl6Fabbwz0+HDWdSm+KcxcaQsbMt5Yf7tY0rZwIp
+	Q0ruEkKHXxOI=
+X-Received: by 2002:a17:907:c08:b0:c2d:bd87:7fa7 with SMTP id a640c23a62f3a-c5262212472mr458801966b.24.1796575047202;
+        Sun, 06 Dec 2026 08:37:27 -0800 (PST)
+Received: from fedora.tux.internal (85.191.71.118.dynamic.dhcp.aura-net.dk. [85.191.71.118])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2baac1sm351042866b.1.2026.12.06.08.37.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 08:37:26 -0800 (PST)
+From: Bruno Thomsen <bruno.thomsen@gmail.com>
+To: linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org
+Cc: Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bruno Thomsen <bruno.thomsen@gmail.com>
+Subject: [PATCH v3 1/2] dt-bindings: hwmon: ti,tmp401: Add channel nodes with label property
+Date: Sun,  6 Dec 2026 17:37:16 +0100
+Message-ID: <20261206163717.13924-1-bruno.thomsen@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -58,158 +96,131 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] hwmon: razer_pwm_resume() races with sysfs I/O without
-  hwmon_lock()
-- [High] hwmon: missing USB runtime PM handling breaks Razer fan
-  controller
-- [Medium] hwmon: missing lock in razer_pwm_resume() races with hwmon
-  sysfs callbacks
-- [Low] hwmon: unnecessary hid_hw_open() in razer_pwm_probe()
---
+TMP401, TMP411, TMP431 and TMP435 have one local and one remote
+temperature channel; TMP432 has two remote channels. The local channel
+measures the board where the chip sits and a remote channel measures
+whatever diode is wired to it, so only the board design says what each
+channel is.
 
-commit bc8fa49033c42e2a23c26024dacf00ffbe85b610
-Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+kam,am335x-emperor-mini fits a TMP431 in place of the NXP SA56004 on
+kam,am335x-emperor, at the same I2C address. On both boards the local
+channel measures the baseboard and the remote channel the FPGA's
+thermal diode. national,lm90.yaml already lets the SA56004 name its
+channels through channel nodes with a label property; add the same
+nodes to ti,tmp401 so the TMP431 channels get the same names.
 
-hwmon: Add Razer PWM PC Fan Controller driver
+Signed-off-by: Bruno Thomsen <bruno.thomsen@gmail.com>
+---
+v2: https://lore.kernel.org/linux-hwmon/20261118174334.18759-1-bruno.thomsen@gmail.com/
+v1: https://lore.kernel.org/linux-hwmon/20260730133058.14731-1-bruno.thomsen@gmail.com/
 
-This commit adds a USB HID hwmon driver for the 8-channel Razer PWM PC Fan
-Controller, exposing fan speed and PWM duty cycle attributes in sysfs along
-with firmware version and serial number entries in debugfs.
+Changes in v3:
+- Drop the needless group parentheses in the channel node name
+  pattern. (Rob)
+- Drop 'items' from the channel reg property, so it describes a single
+  value. (Rob)
 
-> diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/=
-razer_pwm_pc_fan_controller.c
-> new file mode 100644
-> index 0000000000000..5fd8a13faa834
-> --- /dev/null
-> +++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+Changes in v2:
+- Rewrite commit message around the board that needs per-channel
+  labels, rather than referring to other bindings. (Krzysztof)
+- Quote '#address-cells' and '#size-cells' consistently with the
+  patternProperties key. (Krzysztof)
+- Drop the new example and extend the existing ti,tmp431 example with
+  the channel nodes instead. (Krzysztof)
+- Reword subject: the patch adds channel nodes, not just a property.
+- Rebase on the new "#thermal-sensor-cells" property, which moved
+  the patternProperties context.
 
-[ ... ]
+The "kam,am335x-emperor" and "kam,am335x-emperor-mini" device tree v2 series
+that uses this change is at:
+https://lore.kernel.org/linux-devicetree/20261118175209.20829-1-bruno.thomsen@gmail.com/
+---
+ .../devicetree/bindings/hwmon/ti,tmp401.yaml  | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
-> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
-> +{
-> +	unsigned long timeout;
-> +	int ret;
-> +
-> +	++d->current_sequence_number;
-> +	d->current_sequence_number %=3D 32;
-> +
-> +	d->report.sequence_number =3D d->current_sequence_number;
-> +	d->report.checksum =3D razer_pwm_compute_checksum(&d->report);
-> +
-> +	ret =3D hid_hw_raw_request(d->hdev, 0, (u8 *)&d->report, sizeof(d->repo=
-rt),
-> +				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
+diff --git a/Documentation/devicetree/bindings/hwmon/ti,tmp401.yaml b/Documentation/devicetree/bindings/hwmon/ti,tmp401.yaml
+index f283b567d5b6..e23fb3904221 100644
+--- a/Documentation/devicetree/bindings/hwmon/ti,tmp401.yaml
++++ b/Documentation/devicetree/bindings/hwmon/ti,tmp401.yaml
+@@ -30,6 +30,12 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
+   ti,extended-range-enable:
+     description:
+       When set, this sensor measures over extended temperature range.
+@@ -53,6 +59,25 @@ properties:
+   "#thermal-sensor-cells":
+     const: 1
+ 
++patternProperties:
++  "^channel@[0-2]$":
++    type: object
++    description: Represents channels of the device and their specific configuration.
++
++    properties:
++      reg:
++        description: The channel number. 0 is local channel, 1-2 are remote channels.
++        minimum: 0
++        maximum: 2
++
++      label:
++        description: A descriptive name for this channel, like "ambient" or "psu".
++
++    required:
++      - reg
++
++    additionalProperties: false
++
+ allOf:
+   - if:
+       properties:
+@@ -75,6 +100,16 @@ allOf:
+       properties:
+         ti,beta-compensation: false
+ 
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              const: ti,tmp432
++    then:
++      properties:
++        channel@2: false
++
+ required:
+   - compatible
+   - reg
+@@ -103,5 +138,17 @@ examples:
+         ti,extended-range-enable;
+         ti,n-factor = <0x3b>;
+         ti,beta-compensation = <0x7>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        channel@0 {
++          reg = <0x0>;
++          label = "mainboard";
++        };
++
++        channel@1 {
++          reg = <0x1>;
++          label = "fpga";
++        };
+       };
+     };
 
-[Severity: High]
-Can hid_hw_raw_request() fail with -EHOSTUNREACH once USB runtime
-autosuspend suspends the device?
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.53.0
 
-usbhid enables autosuspend via .supports_autosuspend =3D 1, razer_pwm_suspe=
-nd()
-unconditionally returns 0 for PMSG_AUTO_SUSPEND, and usbhid_raw_request()
-submits control transfers via usb_control_msg() without waking the interface
-or setting HID_CTRL_RUNNING.  Once usb_suspend_both() clears udev->can_subm=
-it
-and flushes endpoint 0 (which can also happen during the 10 ms fsleep()
-loop), every subsequent fan[1-8]_input read and pwm[1-8] write is rejected
-with -EHOSTUNREACH, and failed PWM writes leave cached_pwm_might_be_stale[]
-set so later pwm[1-8] reads return -ENODATA.
-
-Rejecting PMSG_IS_AUTO(message) with -EBUSY in razer_pwm_suspend() or
-holding hid_hw_power(hdev, PM_HINT_FULLON) across probe to remove avoids
-both -EHOSTUNREACH failures and lock-ordering deadlocks with hwmon_lock().
-
-[ ... ]
-
-> +static int razer_pwm_set_pwm(struct razer_pwm_dev *d, u8 channel, u8 val)
-> +{
-> +	int ret;
-> +
-> +	d->cached_pwm_might_be_stale[channel] =3D true;
-> +
-> +	d->report =3D (struct razer_pwm_report) {
-
-[Severity: Medium]
-Can razer_pwm_set_pwm() mutate d->report and d->cached_pwm[] concurrently
-with hwmon sysfs callbacks?
-
-During USB runtime resume, usb_resume_both() sets udev->can_submit =3D 1
-before invoking usb_resume_interface() -> hid_resume() -> razer_pwm_resume()
-while userspace is unfrozen.  Because razer_pwm_resume() does not hold
-hwmon_lock(d->hwmon_dev), razer_pwm_set_pwm() can execute overlapping CPU
-writes and USB control DMA transfers on the single shared d->report buffer,
-violating DMA-API buffer ownership rules, clobbering newly written
-d->cached_pwm[] values, or causing spurious -ENODATA on concurrent pwm[1-8]
-reads.
-
-[ ... ]
-
-> +static int razer_pwm_resume(struct hid_device *hdev)
-> +{
-> +	struct razer_pwm_dev *d =3D hid_get_drvdata(hdev);
-> +
-> +	for (int channel =3D 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
-> +		if (d->fan_type[channel] =3D=3D RAZER_PWM_FAN_TYPE_4WIRE)
-> +			(void)razer_pwm_set_pwm(d, channel, d->cached_pwm[channel]);
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: High]
-Does razer_pwm_resume() race with hwmon sysfs I/O on d->report and
-d->current_sequence_number?
-
-hwmon_attr_show() and hwmon_attr_store() serialize sysfs callbacks with
-hwdev->lock, but razer_pwm_resume() never acquires hwmon_lock(d->hwmon_dev).
-When USB runtime autosuspend is enabled, runtime resume or a failed
-autosuspend rollback can run razer_pwm_resume() while a monitoring daemon
-polls fan[1-8]_input:
-
-CPU0 (sysfs)                    CPU1 (runtime PM)
-hwmon_attr_show()
-  lock(&hwdev->lock)
-  razer_pwm_hwmon_read()
-    d->report =3D GET_RPM
-    razer_pwm_send_report()
-      hid_hw_raw_request(...)
-                                hid_resume()
-                                  razer_pwm_resume()
-                                    razer_pwm_set_pwm()
-                                      d->report =3D SET_CHANNEL_MODE
-                                      razer_pwm_send_report()
-                                        <-- corrupts in-flight DMA buffer
-
-Interleaving SET_REPORT and GET_REPORT transfers across the 10 ms fsleep()
-polling loop corrupts the shared DMA buffer and sequence numbers, resulting
-in checksum errors, -ETIMEDOUT/-EIO, or parsing another command's reply as
-fan RPM.
-
-Factoring the channel restore loop into an unlocked helper for
-razer_pwm_probe() (which calls it before d->hwmon_dev is registered) allows
-razer_pwm_resume() to serialize with hwmon_lock(d->hwmon_dev) and
-hwmon_unlock(d->hwmon_dev).
-
-[ ... ]
-
-> +	ret =3D hid_hw_open(hdev);
-> +	if (ret)
-> +		goto err_hid_hw_stop;
-
-[Severity: Low]
-Is hid_hw_open() needed here when the driver communicates only via
-hid_hw_raw_request()?
-
-razer_pwm_driver connects with HID_CONNECT_DRIVER and defines no .raw_event,
-.event, or .report callback, while usbhid_raw_request() sends
-usb_control_msg() directly on endpoint 0 without requiring HID_OPENED.  If
-interface 0 declares any HID input report, usbhid_open() sets
-needs_remote_wakeup, starts continuous interrupt IN URB polling whose
-reports are silently discarded, and adds a 50 ms msleep() during probe.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/SN1PR12MB25289CFE23=
-79FCE6727E8DCAA5482@SN1PR12MB2528.namprd12.prod.outlook.com?part=3D1
