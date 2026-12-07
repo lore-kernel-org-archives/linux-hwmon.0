@@ -1,82 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598762;
-	b=xk0HejH0yI4Ez1yNkAggL+ft0KJyWELJ9vhx7Bgotc/99oemv6/cqW7YL+tsFZhLKdVf
-	 S0e/t0UGXzB2mrDnpuvn7QCzIATF9jSLisjW9z5qrWpMQIslXPiuUF4tMQgvwGComwgiN
-	 WVF3+55MpuKd3V3pJFfriSEfX9tuZALkZuNJc75ov3uZqtiHu8RfT1kyv+LqV/crH6c38
-	 wjUTxKUxNhRRgMVbS2h1h/Rd25DkXmeA0L0xem6/YpJRQphQ9jA+FNZO49IpOsbC+TYHJ
-	 eHXkVfoxKLVePPMGxa+ZCAnFdrdKI0SLxvBwH+pEipDlbzGZj5r/q7vGbAorDqQtEgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598762;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
-	b=txig55pZceaLmpBWHb/kfk3RJWUQ6nVdO6S3yeWqSoWCYvh8fzHwe7vwXvGa0UHdaWvL
-	 CSYSNJ5TbPdmWgTKnBnz1O5tbEVY5sfuV3sO8+6/UayVkWsnPN5eSWNR31XlPHlZoroZH
-	 hLsDWTxs4KpWHu73uV3WWLIfJ29y5Qg8ZP++T1dlPBS5vS5w5rS+Qwp/NhnEyjROMQmkL
-	 fXUP81Jjcq8z0AJIctA2j170qLx1gmLNi9cow5/0N53IwP2ylZ7UgYab7ZUPrCxOQgWeG
-	 PQkdeLafEQQJE+uiXJUAqNszdoDDmXUXsZJMpDvaGCKx4lu8D4kHfqA7iu4HaILIcEw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796605423;
+	b=m/Y3C7opAsuss+k6DrcCYM5urRuAtzC5zn9FXWkl3vG0F1zNSeF8lYZ8/JJMQtffFzZf
+	 ONA4ouYsLWTwv7PKE+Yelk0TefrU6G0U/vpmxbekGmkqUI4LCIUjAejc1RdxQ5smpo2G1
+	 63zekNm2ZSaLXRpTlDR3n7lFgPBTGeCGKX4vPTMRfhrQMMydSZv/pjjBunG4mAU7DWnTx
+	 38+dAdVUYVYFSKMBQGUv1ZE6w8/He9VSRsHsieRLMBG7dI6kPp5J8p2CZhbLTfT7U77GK
+	 9RWbFL0Nj2aAmk7YITIbwcOZgBBzXwXCHMM31amLxG9GkWAoCYo6floAkZKnUapEGLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605423;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jLKupge9IgO8nTAzIKKIDmnqCEdihbZQvQ6VhTCcg+0=;
+	b=JMzVRORcmRzDE/ErBzsNkwFs4roU7chTVXvzE1M1J3trkTlc0N87ynUHFkgQ6itzrN5g
+	 c0pfEIiJhHzvSqRuK0N+WqYnVcdlzQXnkptzTTLaZHds57yrzkKLQqdiNpf0O/KDghmi9
+	 emTkts/Nws1C81b168WpD8v1uTJcbc6KuG0jQq2W5afczTzbRNNysO6y/2nbaffPQ/cQp
+	 Fwz3nmwSZNvONemKlFdyGOimw6gKJdIdOP0AFq8Q5CCvafpzbo5VDevh7rMrm49n1njaU
+	 fYnM70BLY8l3FLAiiUu4D5uRWzp8Y7z6PefH6fKimGHTLU88MLMzpOpX0GOQa0Nj2pQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flUPI+Mr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D0606A31F;
-	Sun,  6 Dec 2026 23:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF68F606A32F
+	for <linux-hwmon@vger.kernel.org>; Mon,  7 Dec 2026 01:03:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jk3WU6OM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F33D1F0092B;
-	Sun,  6 Dec 2026 23:12:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flUPI+Mr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796605422;
+	b=QZtygoEyuEgpfvXFsU8iaZ8A4KJ2vI/YXTNF5Hw7EiDgum9vKa7afgAczP/0LeJ59r1m
+	 GQhOqnEwAhv6uNlz/6fkwzo60UowMrk3dlA9qeNmf8N/nXWI8yLCJGIG9PqIMEC/GMmIA
+	 z7xaTU/garMPzXz+7XMAq+SuhOJOkwlQSk1WZ8HTdvO5ducIjOQAYVxPe1hM++N7u+WSq
+	 JDbk9Q83AZYZvEIqr5CuD/eMdo9asDu1qXFQC4nLev9BLeN/hYRrwnzLM5y+SIBGbv19a
+	 lPC3G22Gho4emJgfzSzeAN1tHCnbmBXGeYCzYNb9LKzC1dMOobfZNUDUMWi2mZP+7Ww==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796605422;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jLKupge9IgO8nTAzIKKIDmnqCEdihbZQvQ6VhTCcg+0=;
+	b=xqrInSVxSjPdun+m9S5SUOhFFJz5oXlfU7yq5dFpuMCtU8EImUo8x9hYTM9iYEuPDTsj
+	 L2VL6kXYT3BXuMwpPF5aONI1lvbswO6FCxMIMkYa94ZB6F8AwNfwlr6Ae8t+/IpBkJfRa
+	 +4jkF5EW7+suNoQGflBwbfUOnSJDenvbSoTv8P+SpL5eiUl3J+0UejAv++6Vvi1LBUCLa
+	 FFzbiBN+S6EFqkziN89/b8ZOvQ3mQ3Iz2URcDIpZFx8pvFyug3AOeym6vtEJoFJ0+1J73
+	 PLq5owRi2Ukt7PW0aDMBk9hW2LmAu9YR7kpB9ccg7pFBko1f9BfIrNikA5Nj5MuZ+kg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 02EE91F00A12;
+	Mon,  7 Dec 2026 01:03:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598762;
-	bh=EsIgpzWlmo8rgbL8n9J+AcPFKdmaKBSrI+fr5EuDZVM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jk3WU6OM9o5/nutW6Nexi98tuQke6xXyjNqW/cATRWn6q7u9K/C5uvQLKeBYUoD9/
-	 Om2bgpyvYnaHPT6xlbpZofCbKHbkXqQCp4qDdnOiVNCQz2UGz8iqrFsD4pM+CVJP0m
-	 8PtSQ5+LiB4XwI8r8PqP5gRY6Qn/Hiw0CjxTqn6RPbAPBEv7M1p4MlzfP2SbEm3AsN
-	 IhZyaYJQinq9RPEASdWRD/4OgWLu60o4GWHP7xXQM3FcdnENAaxbxclKCDjkxLLS7f
-	 Aikyu6KYv+NxKY9krS58kdHplIgr5WXCV/24cFS8dLtpyrJ7J4ixJBhg+i+uyreeCL
-	 6tVL+yTdZuKoA==
-Date: Sun, 6 Dec 2026 23:12:29 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas
- <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
- <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
- <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
- <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
- <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
- =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
- <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
- Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
- Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
- <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
- <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
-Message-ID: <20261206231229.17e0a8b6@jic23-hlaptop>
-In-Reply-To: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
-	<20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796605422;
+	bh=jLKupge9IgO8nTAzIKKIDmnqCEdihbZQvQ6VhTCcg+0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=flUPI+Mrh+CmLca1YyxfuW1DNxFcU0XEiPA/fllDGBG2Se7HKeODp1t2g0jB2XtyI
+	 KLXCKQeu8fN3ny1f8nwUvkPE6h8emMY6HhniUGp+k0SZ1F6EYa+e3bqabrG8kK+5C2
+	 F9MMHDLtosl/Y75cnsU0DNDhOa1ke7JVJe4YN4KwHGQR9Hve+lw1ij407K1aI3dzYt
+	 rrIgOSgih/iKTVwGtY0ChA9L6U3UtL/1FlV/NazZ/mXTXedM3mBXyufpW6VmDTo0pb
+	 fVONo67/9kKiwzKTD2eZkbuZdT47oo33y9bsTuS42/NkEk93kAX+PnnwjIEOZjAs1Y
+	 bToFsbHAm8uwA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 84CFB50A02;
+	Mon,  7 Dec 2026 01:03:41 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Sun, 06 Dec 2026 19:03:42 -0600
+Subject: [PATCH] hwmon: (aspeed-g6-pwm-tach) Clamp duty cycle before
+ scaling by clk_rate
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -86,74 +83,78 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-kbug-l1991-v1-1-ead3dca0b25b@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAO0FFmsC/yXMQQ5AMBBA0avIrDXRCU3qKmJBjRoEaRGJ9O6K5
+ Vv8f4Mnx+ShTG5wdLLndYmQaQJmaBZLgrtowAyVxEyJqT2smKXWUpiiwAZVp3SOEIPNUc/XN6v
+ q3/5oRzL7e4AQHlLixn5uAAAA
+X-Change-ID: 20261206-kbug-l1991-c552a26d6942
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Joel Stanley <joel@jms.id.au>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, linux-hwmon@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796605421; l=1891;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=8W3ht/WAOXE2BwiEvcM0NJq1rr7c3CzD37Dt3Qql1LE=;
+ b=OM9Scf4pUfMpDyBWc/37b4zqJc+rOTJCOasaccWRdzw9Gz5ujpGK4JJ5YeNIwaMeE0scW6jUh
+ OTuGZRi7jQJCawYYerVk5kDvpnrQpeYSPjMhdnj6wArvb4PG6QDoSP6
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 Content-Transfer-Encoding: 7bit
 
-On Fri,  4 Dec 2026 08:12:47 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
+From: Weidong Wang <weidongw@illinois.edu>
 
-> Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
-> work correctly on T2 Macs, so the clock from the SMC is
-> used instead.
-> 
-> On these machines the time offset is kept in the SMC instead
-> of NVMEM, and the clock rate is read from the SMC too.
-> 
-> Tested-by: Aditya Garg <aditya.garg@linux.dev>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+aspeed_pwm_apply() limits the period to ULLONG_MAX / clk_rate so that
+the multiplication by clk_rate cannot overflow, but multiplies the
+unclamped duty cycle by clk_rate. For a very long period and duty cycle
+the product wraps and a wrong duty point is programmed instead of 100%.
 
-One small comment below.
+Clamp the duty cycle to the limited period before the multiplication.
 
-> ---
->  drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
->  1 file changed, 112 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
-> index 8fe883066..900a46339 100644
-> --- a/drivers/rtc/rtc-macsmc.c
-> +++ b/drivers/rtc/rtc-macsmc.c
+Found by a static analysis tool.
 
-> +static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
-> +{
-> +	u64 request = 0xffffffffffffULL;
-> +	u64 response = 0;
-> +	int i, j, ret;
-> +
-> +	for (i = 0; i < 4; i++) {
-FWIW it is now generally considered fine to do
-	for (unsigned int i = 0; i < 4; i++)
-in kernel code to keep the scope of index variables tighter.
+Fixes: 7e1449cd15d1 ("hwmon: (aspeed-g6-pwm-tacho): Support for ASPEED g6 PWM/Fan tach")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-> +		for (j = 0; j < 40; j++) {
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/hwmon/aspeed-g6-pwm-tach.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/hwmon/aspeed-g6-pwm-tach.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I'd do that here as well so it is clear this j is locally scoped.
-Ideally add any info you have on why 40 times.
+diff --git a/drivers/hwmon/aspeed-g6-pwm-tach.c b/drivers/hwmon/aspeed-g6-pwm-tach.c
+index f07c9a036b69..0d3e10b34a80 100644
+--- a/drivers/hwmon/aspeed-g6-pwm-tach.c
++++ b/drivers/hwmon/aspeed-g6-pwm-tach.c
+@@ -220,7 +220,7 @@ static int aspeed_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	dev_dbg(pwmchip_parent(chip), "clk source: %ld div_h %lld, div_l : %lld\n",
+ 		priv->clk_rate, div_h, div_l);
+ 	/* duty_pt = duty_cycle * (PERIOD + 1) / period */
+-	duty_pt = div64_u64(state->duty_cycle * priv->clk_rate,
++	duty_pt = div64_u64(min(state->duty_cycle, expect_period) * priv->clk_rate,
+ 			    (u64)NSEC_PER_SEC * (div_l + 1) << div_h);
+ 	dev_dbg(pwmchip_parent(chip), "duty_cycle = %lld, duty_pt = %d\n",
+ 		state->duty_cycle, duty_pt);
 
-> +			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
-> +			if (ret == RTC_BYTES)
-> +				break;
-> +		}
-> +		if (ret != RTC_BYTES)
-> +			continue;
-> +
-> +		msleep(20);
-> +
-> +		for (j = 0; j < 20; j++) {
-> +			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
-> +			if (ret == RTC_BYTES) {
-> +				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
-> +					return -EAGAIN;
-> +
-> +				if (response != 0xffffffffffffULL) {
-> +					*ctr = response;
-> +					return RTC_BYTES;
-> +				}
-> +			}
-> +			fsleep(1000);
-> +		}
-> +	}
-> +
-> +	return -EIO;
-> +}
+---
+base-commit: ba86a5f96928105041c094242c449a3a92c5ee40
+change-id: 20261206-kbug-l1991-c552a26d6942
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
 
 
