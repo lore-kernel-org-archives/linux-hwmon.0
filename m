@@ -1,67 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.56.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626232;
-	b=Dv2ZYTUPMSnjxiHT/css+XDODYcqmYhwfwdrP/XXqC7yKCJVcRNO7K2EoAWOxZBZck9t
-	 8Q2EU0RHnJtOmcXwxKxafeIdW4GfRhlnN9N+vPiOuYX+jK7b4EZkLoBGZHqYO2vv69FV3
-	 ZffSJ0L3icmnVc8cRkHk7qb8m80D7EDoCoVy464wuhkti0PEP559uowttSEpfpaF8uYiw
-	 wvM8bDLr6axYZ7FIm+ZtOJMWA2qYTNGBgKEExFf/t/WRqOc7l3NhgfL+QqHWt5G4Rjc2j
-	 3lQa6AManSzGUyxzgqx/5eImNr+O1P6yU9E+4y80GTTWAoaeYuvZa4jFKO6ghBXRihw==
+	t=1796627088;
+	b=gyC85t9KDcYZRp2x78uT6nDEkFVLwq2WU1vWFt5iM8Io0VpMUpJ9uwfK/Qe6uW35LdxG
+	 RROf50b6fY3Q6lavZHSAiq114eKBx5l/pYWAZLWVPCt6LfMn6FOfow08oMNliF2DhlC04
+	 UqRvBkquuVwnA3RQ9q8C/kTClp5KsQP15/NOrYigY8YQV1ojvFF94oNHk3tTd1jKxfFQR
+	 Gvx0TxfbwcSI6JxFDfH/TfV62a27XXiE1Edcx1wxy2+Oeo370B3kHzfXulcpKlo0Yf5xc
+	 B4o7/3RbIiXclvl8V/pUrEYa54rIaqxEt3XcY5EQSHW350MvpPUSM2Wsc1MHzPRISRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626232;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=/wKmsg/nEJZPdypSml8HlAMDHYG2kKLM2nr8iqhWcjY=;
-	b=n7y/Ody6SPrAuLdfbsV92ujS9+YeF3l04TFZT6+vUP0Q2TrYoWL0aphWV0kWy1Ulz9kL
-	 VOCwwBlMw9qxtH/+oknOADF43/pusofm59kJRwXvSD/h2Pgwnp4iiftedLrAXd+mD8mBv
-	 gpgtjhKBe3xFtiGM8VmEhFlgnLrPXolwGZ4x4TJ+od5LIcsqyE2EW0lXrdntFegE0zkNa
-	 HP7hNUJJAFj1T0+h6KkAw4Uz49KMw6IQgTXK7qQ5u4WDUXzn/SHD+NIJSDtvn1wxUCNox
-	 ob2wJEoJ7jC3JUnht4lAaXObp/D0NIZTh1r7ksT/fXa8NgyqtXXykpu8UgV56Au0TRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627088;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=EQ2N/VTQJrv8qbtz38c+/aQws2osjNg6saEtJFn5i94=;
+	b=fQA/UtAC5Sar/GHze8qR2XEMpSMmacc9/iVhK6PsTvZUB935EXQNoU2+eP4RrmUW/2Op
+	 MuPlw3erL6CQrLH8ijrUtdsItRC6yvv7raWz0gK/sp2z0irgY45P8+zlxCbLNJ2MFFm7+
+	 rqEf4iksbY6548GgfJJZg+RyHpTLR09OXV6UCrzbNUwGs0xerB7gNadYII/O1M1C47cwP
+	 5cEyF9xwn5Tpvyf1y/ka32eY+hl3zMqgDM2UXQ2y4LFb5XDWpDTXWjqQmAD/AhhEGc3kh
+	 GZsheotcS1FVr/nHdrKr1P0Yl4DVJ0RJnyUw1cFlB0A11xlHl4P+Gh1fHHBb3SuscZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=3mdeb.com;
-	spf=pass smtp.mailfrom=3mdeb.com;
-	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=CZkurOyf;
-	arc=none smtp.remote-ip=46.105.56.233
-Received: from 8.mo576.mail-out.ovh.net (8.mo576.mail-out.ovh.net [46.105.56.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lrunppg5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99941606A31F
-	for <linux-hwmon@vger.kernel.org>; Mon,  7 Dec 2026 06:50:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99941606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=3mdeb.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=3mdeb.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D275606A31D
+	for <linux-hwmon@vger.kernel.org>; Mon,  7 Dec 2026 07:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=CZkurOyf
-Received: from director6.ghost.mail-out.ovh.net (unknown [10.110.54.143])
-	by mo576.mail-out.ovh.net (Postfix) with ESMTP id 4jjXmH55xCz5w5J
-	for <linux-hwmon@vger.kernel.org>; Mon,  7 Dec 2026 06:50:23 +0000 (UTC)
-Received: from ghost-submission-7ccd8bbbb6-vqkwn (unknown [10.109.231.97])
-	by director6.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 3EAB38016B;
-	Mon,  7 Dec 2026 06:50:23 +0000 (UTC)
-Received: from 3mdeb.com ([37.59.142.114])
-	by ghost-submission-7ccd8bbbb6-vqkwn with ESMTPSA
-	id iRpFBy9XFmsdnycAumq0tw
-	(envelope-from <filip.golas@3mdeb.com>); Mon, 07 Dec 2026 06:50:23 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-114S008461fc6a7-9a93-4257-898b-52627417aac0,
-                    36C03C0CAD89D9D46E7068658BDE17DFAC728EAD) smtp.auth=filip.golas@3mdeb.com
-X-OVh-ClientIp:213.192.77.249
-From: =?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
-To: ilpo.jarvinen@linux.intel.com
-Cc: filip.golas@3mdeb.com,
-	hansg@kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	michal.kopec@3mdeb.com,
-	platform-driver-x86@vger.kernel.org
-Subject: Re: [PATCH v4 3/3] platform/x86: dasharo-acpi: Add EC fan curve support
-Date: Mon,  7 Dec 2026 07:50:22 +0100
-Message-ID: <20261207065022.1981964-1-filip.golas@3mdeb.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <e3261eef-08d7-c3aa-601e-647decbfcf08@linux.intel.com>
-References: <e3261eef-08d7-c3aa-601e-647decbfcf08@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lrunppg5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 803701F00936;
+	Mon,  7 Dec 2026 07:04:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796627087;
+	bh=EQ2N/VTQJrv8qbtz38c+/aQws2osjNg6saEtJFn5i94=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Lrunppg5ApHLMPLSp81lhQRQNBUCPEtqnkey19l6Q4YQeHJMNHoeKYt2teRH+aDBh
+	 K6ebYHYr5p9TNF16MOYPlj8UK1CY7iC+neDwDEhWpRSHskawCUvk5EXH46pqvYUFyX
+	 0Q+ZI6Ve0mP4uKiM0m45c4qCxz8u+mQNtqjUXJdfhc0t2C5ZR/VklxVL505TD6Q8tH
+	 /yVCd8/Jcv3AVl72GjvGxtLLv99gq6BWjw/Hm5BpjZ8ztQnDtVVv3Obo2nWT0BfN5X
+	 nj+BmxFJekabqIdJoZtbW5v4GiWwfFV8nehXPnNnVCnn9pqK5vUYO+Mu1TIHIJ4RQh
+	 HRS42fSTx08AQ==
+Message-ID: <sashiko-outbox-253442@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 3/3] platform/x86: dasharo-acpi: Add EC fan curve
+ support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?RmlsaXAgR2/FgmHFmw==?= <filip.golas@3mdeb.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261207064819.1981211-4-filip.golas@3mdeb.com>
+References: <20261207064819.1981211-1-filip.golas@3mdeb.com>
+ <20261207064819.1981211-4-filip.golas@3mdeb.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 07:04:47 +0000
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -70,34 +60,178 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 6282240008986226438
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: dmFkZTEfEK2Ciin2uGfsBQkPTV2xewQr4Z3XDhC2yH6IrC6hHv+jFpr3mvmPopB5wHmOsm7Rmy//eia0iTv7loLGvk9kJKY6EXHrjPvx0wUNhXV7Y2856TGoxS9Amzmh2ULdma7KI5oH8GqBp9Cm+HaWuf9pySK6wr8QYOs+nAbGK7kVprm8ACOEGQrcqsq2CwKj5X1nmxW0Iy2lSBMH3kcfh2TjeJqI0cEq4lXh0ZrweC7/ceq/OsG9NEsAkBi3lo2cpYU+58l2MXYfvEIxOws95sco+DdCXJJpvK4NQw0nzFwJ8XcZq4vQNCa9oiStO5oQsu+VBNQMd8c9xwNcJu2jBLNzE65XHtHqFBc8wyoiH9fsmO4g7b/+LLuAB3DjkukKaxhl9+/11Lm573bB+un+jBHc9XAIv8Fx0pzaLIZaJnNsssjk0WNPTQS7Xj3STSVcRTT67KX7R8yVA5SCseQ6dmExfVdqhQbP8BMwYGjmKiXkHLmmBZd6+Ji/zrzL1OYro3QjmKkufhoCoTYm5Xd5IZwj/N+nM2jL8ydqXjfDA4XQigL9zDhJ3pV85zt0i0JHa3PJqFy/jB9W4ofCD8/zLaOffoOX7SSrYcupfVIxd8vY+QD6ajxF7XZQndoyWdHF1sp7JO+MSe29EfYGCLr/qeLvJVaYmBlsh08ixHnEgBfb3A
-DKIM-Signature: a=rsa-sha256; bh=/wKmsg/nEJZPdypSml8HlAMDHYG2kKLM2nr8iqhWcjY=;
- c=relaxed/relaxed; d=3mdeb.com; h=From; s=ovhmo3617313-selector1;
- t=1796626223; v=1;
- b=CZkurOyfR5uLBCwgPBODBShOKx8OT9cgkS4jopz2v22eXOXzFZScXmcqQG4eLzKWKMuZwTCx
- 7I5/YwuO3FUng0vgetWio/g8AOQo86YSYTcf1ap11FXytj/eKVsS+lcTmpOGXYlMvsV/HvlbPPA
- 0yPLnz1pMPPAck3bnI4grJKQFaWPcN0pmcIPibrMYPCoggRpV3uRdTho6EKCCVebwZg6m5tskHJ
- EllHRXNsaUOdKhcBHWCHIAW6u9n8jD0bp4B3sGfrAAV+XnaceNhMx9l6o7SEM+Jb15GTqimCpxq
- Ra1DvpUm52OeG3fMhMm5XbJcFaNIlFMUtocZ46Qq5A2TA==
 
-Hello Ilpo,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] platform/x86: dasharo-acpi: missing hwmon_lock in
+  dasharo_shutdown()
+- [Medium] platform/x86: dasharo_curve_point_store() does not roll back
+  staged point
+- [Low] platform/x86: dasharo-acpi: curve monotonicity validation
+  unaddressed
+--
 
-Thank you for the review. I've addressed your comments to patches 2/3
-and 3/3 in v5.
+commit 05a89933e5644d9c5477fb730f9d60e92a6430aa
+Author: Filip Go=C5=82a=C5=9B <filip.golas@3mdeb.com>
 
-> Is it legal to have a non-monotonous curve? Should driver ensure it?
+platform/x86: dasharo-acpi: Add EC fan curve support
 
-The firmware rejects non-monotonic curves on commit (CFCV),
-and dasharo_curve_point_store() returns -EINVAL in such case.
-I believe a driver-side check would be redundant. I'd be happy to add it
-if you prefer so.
+This commit exposes the four-point EC fan curve through hwmon
+pwmN_auto_pointM_temp and pwmN_auto_pointM_pwm sysfs attributes for
+supported fans, and adds a shutdown callback to persist the active curve
+in firmware.
 
-Link to v5: https://lore.kernel.org/platform-driver-x86/20261207064819.1981211-1-filip.golas@3mdeb.com/
+> diff --git a/drivers/platform/x86/dasharo-acpi.c b/drivers/platform/x86/d=
+asharo-acpi.c
+> index 9ccbc2f62c668..a6a60d8480ddd 100644
+> --- a/drivers/platform/x86/dasharo-acpi.c
+> +++ b/drivers/platform/x86/dasharo-acpi.c
 
-Thanks,
-Filip
+[ ... ]
+
+> @@ -406,6 +411,218 @@ static const struct hwmon_chip_info dasharo_hwmon_c=
+hip_info =3D {
+
+[ ... ]
+
+> +static int dasharo_curve_point_store(struct dasharo_data *data, int chan=
+nel, const char *method,
+> +				     unsigned int point, u64 value)
+> +{
+> +	u64 args[2] =3D { point, value };
+> +	u64 ret;
+> +	int err;
+> +
+> +	// set of temp/duty
+> +	err =3D dasharo_curve_point_call(data, channel, method, args, 2, &ret);
+> +	if (err)
+> +		return err;
+> +	if (ret)
+> +		return -EPERM;
+> +
+> +	// commit
+> +	err =3D dasharo_curve_point_call(data, channel, "CFCV", NULL, 0, &ret);
+> +	if (err)
+> +		return err;
+> +
+> +	// The EC rejected the curve
+> +	return ret ? -EINVAL : 0;
+> +}
+
+[Severity: Medium]
+Does dasharo_curve_point_store() leave a rejected or uncommitted point
+staged in firmware when CFCV fails?
+
+If CFCV fails ACPI evaluation or rejects the curve (for example, when
+updating points sequentially and temporarily raising point 1 above point
+2), this returns without rolling back the value staged by SFPT or SFPD.
+Unless firmware automatically discards its staging buffer on CFCV error,
+later valid writes to other points will either fail with -EINVAL or
+commit the previously rejected point.
+
+Reading the previous point value with GFPT or GFPD before staging and
+restoring it on CFCV failure (or documenting a firmware guarantee that
+CFCV discards staged changes on error) would avoid stale staged state.
+
+[ ... ]
+
+> +static ssize_t curve_point_temp_store(struct device *dev, struct device_=
+attribute *attr,
+> +				      const char *buf, size_t count)
+> +{
+> +	struct sensor_device_attribute_2 *sattr =3D to_sensor_dev_attr_2(attr);
+> +	struct dasharo_data *data =3D dev_get_drvdata(dev);
+> +	long val;
+> +	int err;
+> +
+> +	err =3D kstrtol(buf, 10, &val);
+> +	if (err)
+> +		return err;
+> +
+> +	if (val < 0 || val > U8_MAX * MILLIDEGREE_PER_DEGREE)
+> +		return -EINVAL;
+> +
+> +	val =3D DIV_ROUND_CLOSEST(val, MILLIDEGREE_PER_DEGREE);
+> +
+> +	guard(hwmon_lock)(dev);
+> +
+> +	err =3D dasharo_curve_point_store(data, sattr->nr, "SFPT", sattr->index=
+, val);
+> +	return err ?: count;
+> +}
+
+[Severity: Low]
+As reported by Ilpo J=C3=A4rvinen on v4 [1], is it legal to have a
+non-monotonic fan curve, or should the driver enforce monotonicity?
+
+curve_point_temp_store() and curve_point_pwm_store() only range-check
+individual points and rely on CFCV for cross-point validation.  If the EC
+requires monotonic curves without enforcing that in CFCV, out-of-order
+writes can install an invalid curve; if CFCV already rejects
+non-monotonic curves, documenting that contract in the commit message or
+a comment would make the expectation clear.
+
+[ ... ]
+
+> @@ -441,16 +658,27 @@ static int dasharo_probe(struct platform_device *pd=
+ev)
+>  	if (!data)
+>  		return -ENOMEM;
+>  	data->pdev =3D pdev;
+> +	platform_set_drvdata(pdev, data);
+> =20
+>  	for (unsigned int i =3D 0; i < DASHARO_FEATURE_MAX; ++i)
+>  		dasharo_fill_feature_caps(data, i);
+> =20
+>  	hwmon =3D devm_hwmon_device_register_with_info(&pdev->dev, "dasharo_acp=
+i", data,
+> -						     &dasharo_hwmon_chip_info, NULL);
+> +						     &dasharo_hwmon_chip_info, dasharo_groups);
+> =20
+>  	return PTR_ERR_OR_ZERO(hwmon);
+>  }
+> =20
+> +static void dasharo_shutdown(struct platform_device *pdev)
+> +{
+> +	struct dasharo_data *data =3D platform_get_drvdata(pdev);
+> +	u64 ret;
+> +
+> +	/* Let the firmware persist the fan curve the EC runs */
+> +	if (data->caps_found[DASHARO_FEATURE_FAN_POINTS])
+> +		acpi_evaluate_integer(ACPI_HANDLE(&pdev->dev), "SFCS", NULL, &ret);
+> +}
+
+[Severity: Medium]
+Can dasharo_shutdown() race with a concurrent sysfs fan-curve update
+because it calls SFCS without holding hwmon_lock?
+
+During reboot or poweroff, kernel_shutdown_prepare() calls
+device_shutdown() while userspace and secondary CPUs are still active.
+device_shutdown() holds device_lock(&pdev->dev) but does not unregister
+the child hwmon device or acquire hwdev->lock, so SFCS can interleave
+between SFPT/SFPD and CFCV:
+
+CPU0                            CPU1
+----                            ----
+curve_point_temp_store()
+  guard(hwmon_lock)(dev)
+  dasharo_curve_point_store()
+    SFPT (stage new point)
+                                kernel_shutdown_prepare()
+                                  device_shutdown()
+                                    dasharo_shutdown()
+                                      SFCS  <-- persists mid-update
+    CFCV (commit curve)
+
+This can race with the EC fan-curve state machine and persist a stale or
+incomplete curve.  Storing the hwmon device pointer returned by
+devm_hwmon_device_register_with_info() in struct dasharo_data and taking
+guard(hwmon_lock)(data->hwmon) in dasharo_shutdown() would serialize
+SFCS with the sysfs callbacks.
+
+[1] https://lore.kernel.org/r/e3261eef-08d7-c3aa-601e-647decbfcf08@linux.in=
+tel.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207064819.1981=
+211-1-filip.golas@3mdeb.com?part=3D3
