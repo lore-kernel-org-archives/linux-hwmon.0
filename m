@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663397;
-	b=J/RpNn5PqTCXInrq9qyWMobiDhgYLoDxSZkwohjMq671BXhE8niX8Qqy+G5HRJmlasq+
-	 m6SnYj+9Uz4EFMZA+KBYjiZSeKE5KzcNaoWqYMcmpjEwuNlwx3IxN/zOW2z0De6l5mvSl
-	 QBLnNfzjssbggNmzOlDQ/VRcCwcU3M5CxJ9u3j2Al5esROOfo4C5Tcyy8TWuTl/uod1Cr
-	 PYGSjWraGJQbXQ0eH8hayyuZo1RGjdxjbOo2mgKVHaYDW+hhqewqWREzMgqSjtVP8cYbm
-	 y4BO7iIF0MG2/mzLWCRhRm5FHLrHBIhTiXFxl8WXg9B0YprVRJ0jZgM80NvHlJDj5bw==
+	t=1796664577;
+	b=ofYoT8qjySD6KvNzgSrcORzkLsL43MTPFvMdUsAgrTklJzgrVMqVmFAq/tJj/3ERqzLd
+	 rr6ULfuKa6WIbT68SIdU34GleCjVWbK51f4Agbqrusd0OXR9K+T6/FC0u8rv1G581VE5Y
+	 uzvt5eShTwIoHUoxFIPJFNB8jqiUQx0h4FfDK74i0VNUKGai0zEfQRBkkLUMTr5RJf+YS
+	 sw/v5kx62UWuEb9E7a8gOr5f2/Gg0LpNFPzNJ7p4CELXh2qIwXprXjI77xzlJZpgd/KdS
+	 cx9Y1FANVLXw7pjvaWMqSg23PDkmVRp2CdF4nPoBkcGlCO1mD3+J+6KrUg5cUq9xMPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796664577;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=66xQLXT2f4N3P87iDPHBDU8R7HEVdQsppUQBXXJOdzA=;
-	b=ZLGNiqVw0PjeTHFZA9EAO7EZRRV0uz/Feof7pPNJxSyFW4Nja3Sw31/P9TDTVt2KiyIE
-	 Y7lrNMQlBWKeG/vZXxKmX+abmUsDxqaQTj7ImV5NsPP9E7iRFv6ghGthoEdRLJBZYGERr
-	 A96fXYL9FuX2MY5bSjCA3JV9kIedLb4MI+1UHWgZq7GXDyyCzhWu8vGAp+uZvh42jz88U
-	 F1j70fnuje4cWykjVpivykFLUnERPRyjg/F7XtnLQCEVKxpBEZJhWw/K4DbGjALq8ON6u
-	 A4XirD9xWvcI47jcHvaYsgZ3BS5UQSR8NYJR9uPa+65Dp53dHYsT8rQZIWCHZI3a6SQ==
+	bh=/PDowBGZGvR+/O/cECtsRvwFA2stz4hCl1sN4l7VSEs=;
+	b=WQWSZWqsB4cTpfBdAUkv1ydSw/cJySlYoyS2mKSbKFuxRQdphbTWzKou7hBNkQyHQ80P
+	 GzUU0okjf/K3TJxAY4f9YiUtBDRf1ki1yIMCm61HnIjgPUGOmRLaNgwt0e1024EQFJBWl
+	 i8/gXtdYzTCYPz9kOOzURb13h/iOL33nstOhTd95JqhL/kJjtapoyu8H032Ylyq9pHIaJ
+	 mSzn/fCFI/NSk+3nw22hk2IXvAPng2r6U/1b1KtMQ4+V9q9usUEUISy5gP2PXv8D9pT5s
+	 swhdPo+WomxaLvU2yl6lBu4CgSg6S5j6fyDz5lYnhjIpqZiJr8NRiFsf+pTJ63fuvqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ2qyv2K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9JruUvc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E846A606A322
-	for <linux-hwmon@vger.kernel.org>; Mon,  7 Dec 2026 17:09:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7D5606A31D
+	for <linux-hwmon@vger.kernel.org>; Mon,  7 Dec 2026 17:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQ2qyv2K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804D91F00936;
-	Mon,  7 Dec 2026 17:09:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9JruUvc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 150CF1F00936;
+	Mon,  7 Dec 2026 17:29:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796663396;
-	bh=66xQLXT2f4N3P87iDPHBDU8R7HEVdQsppUQBXXJOdzA=;
+	s=k20260515; t=1796664577;
+	bh=/PDowBGZGvR+/O/cECtsRvwFA2stz4hCl1sN4l7VSEs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UQ2qyv2KYOvVtQIYEvgDbgkJgivhi0R9J7quRsRtHAeLHmdKqLFweg4K7T+XJsOMT
-	 xBdkPxqimLJuv2YVo3vKENTBvyGYOLEjknr0WTD+2CMl7qbwppf9LISMTBV9IUfAYT
-	 EWn/jF+5gsMghi0YzD2SzlwSDvF6ne0B7aCdgue3l3lpsBZbXjet/+GRONTInHbA2x
-	 GRYPAbHBGpY0BWCjeskjKOWSqGGNs+i0cv/Pw9E5icdmtIsIiQBhdLT5KXRma7sG+O
-	 RiiC0w5EX2dQ9/E/wLz/szQO5YrZaCF/ZatjzbJ8goDeG52jt/b0fW+lLT16f4nzjZ
-	 FU//7ELlZneAw==
-Message-ID: <sashiko-outbox-254552@kernel.org>
+	b=J9JruUvc+IqScZhDCtCSARdv616w1BPlY2JH4d80LJb4wZ6izlbnn+of7MWVQb9TT
+	 jHhQNoFCWwJ6tg5Lxsa81DN5IF1DohUaw6db6ysko/aZT9U44a9xN+mYfgHsvfuukr
+	 GKTlFEi1nPpaatTE6us8+bL0+CmikBii8prVrPsHTorYJU7mnwL+Heig9fxowxTE0g
+	 z44MqFqSm2AQd7MSLR4ybKWNGrg8qjgknsWvQP7htmPESQr1UUNoO8RutFyUs+p3xe
+	 jOFY9oeaa6iJSFjCuqlMq+/8NCj7A9zhA6kOKprEJmmkHZPsDKROfdAsPJkeA+nasJ
+	 gp0oRIUPVnXTg==
+Message-ID: <sashiko-outbox-254612@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/8] platform/surface: aggregator_registry: Add base
- fans for Surface Book 3
+Subject: Re: [PATCH 7/8] power: supply: surface_battery: Add DPTF battery
+ data
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lars Schellhas van Kisfeld" <lars.schellhas-van-kisfeld@schellhasconsulting.de>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261207-surface-sb3-dptf-v1-5-491025abc4f8@schellhasconsulting.de>
+In-Reply-To: <20261207-surface-sb3-dptf-v1-7-491025abc4f8@schellhasconsulting.de>
 References: <20261207-surface-sb3-dptf-v1-0-491025abc4f8@schellhasconsulting.de>
- <20261207-surface-sb3-dptf-v1-5-491025abc4f8@schellhasconsulting.de>
+ <20261207-surface-sb3-dptf-v1-7-491025abc4f8@schellhasconsulting.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 17:09:56 +0000
+Date: Mon, 07 Dec 2026 17:29:36 +0000
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -61,61 +61,120 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] platform/surface: unconditional SB3 base fan nodes on shared
-  MSHW0117 ACPI ID
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] power: supply: surface_battery: non-standard dptf/ sysfs ABI
+  and placement
+- [Low] power: supply: surface_battery: torn bat->dptf on short response
 --
 
-commit 40cd6aa95e96bb375622a011835fd57ecf8cbd00
+commit b80aeacb2ff0c06480d09a9e17191d835dc451c8
 Author: Lars Schellhas van Kisfeld <lars.schellhas-van-kisfeld@schellhascon=
 sulting.de>
 
-platform/surface: aggregator_registry: Add base fans for Surface Book 3
+power: supply: surface_battery: Add DPTF battery data
 
-This commit adds two KIP fan speed software nodes under the base hub for
-the Surface Book 3 so that the surface_fan driver can bind to them.
+This commit requests DPTF battery data (SAM command 0x53) from the Surface
+Aggregator Module EC on devices with the has_dptf property, updates it on
+0x53 events, external power changes, and resume, and exposes six attributes
+under a new dptf/ sysfs group.
 
-Link: https://github.com/linux-surface/kernel/issues/117
+Link: https://github.com/linux-surface/surface-aggregator-module/issues/29
+Link: https://github.com/linux-surface/linux-surface/issues/2383
 
-> diff --git a/drivers/platform/surface/surface_aggregator_registry.c b/dri=
-vers/platform/surface/surface_aggregator_registry.c
-> index 24cee5a724871..1967376ae3c17 100644
-> --- a/drivers/platform/surface/surface_aggregator_registry.c
-> +++ b/drivers/platform/surface/surface_aggregator_registry.c
+> diff --git a/drivers/power/supply/surface_battery.c b/drivers/power/suppl=
+y/surface_battery.c
+> index dac19932c8317..5a90bc0b69923 100644
+> --- a/drivers/power/supply/surface_battery.c
+> +++ b/drivers/power/supply/surface_battery.c
 
 [ ... ]
 
-> @@ -250,6 +261,8 @@ static const struct software_node *ssam_node_group_sb=
-3[] =3D {
->  	&ssam_node_tmp_sensors,
->  	&ssam_node_tmp_sensors_sb3base,
->  	&ssam_node_fan_speed,
-> +	&ssam_node_fan_speed_sb3base_1,
-> +	&ssam_node_fan_speed_sb3base_2,
->  	&ssam_node_bas_dtx,
->  	&ssam_node_hid_base_keyboard,
->  	&ssam_node_hid_base_touchpad,
+> +static int spwr_battery_load_dptf_unlocked(struct spwr_battery_device *b=
+at)
+> +{
+> +	int status;
+> +
+> +	lockdep_assert_held(&bat->lock);
+> +
+> +	status =3D ssam_retry(ssam_bat_get_dptf, bat->sdev, &bat->dptf);
+> +	if (!status)
+> +		spwr_battery_check_dptf_version(bat);
+> +
+> +	return status;
+> +}
+> +
+> +/* Reload the DPTF data, which can go stale while the driver is not noti=
+fied. */
+> +static void spwr_battery_reload_dptf(struct spwr_battery_device *bat)
+> +{
+> +	int status;
+> +
+> +	if (!bat->has_dptf)
+> +		return;
+> +
+> +	mutex_lock(&bat->lock);
+> +	status =3D spwr_battery_load_dptf_unlocked(bat);
+> +	mutex_unlock(&bat->lock);
+> +
+> +	if (status)
+> +		dev_warn(&bat->sdev->dev, "failed to update DPTF data: %d\n", status);
+> +}
+
+[Severity: Low]
+Can a short EC response leave bat->dptf partially overwritten?
+
+ssam_request_sync_complete() copies payloads up to the buffer capacity into
+bat->dptf before SSAM_DEFINE_SYNC_REQUEST_MD_R checks the length and returns
+-EIO.  If spwr_battery_reload_dptf() fails on resume, the dptf attributes
+stay active and expose truncated new bytes mixed with stale old bytes.
+
+Receiving into a local struct spwr_dptf and assigning bat->dptf only when
+ssam_retry() succeeds would avoid torn state.
+
+[ ... ]
+
+> +static struct attribute *spwr_dptf_attrs[] =3D {
+> +	&dev_attr_max_platform_power_mw.attr,
+> +	&dev_attr_max_steady_state_power_mw.attr,
+> +	&dev_attr_high_freq_impedance_mohm.attr,
+> +	&dev_attr_no_load_voltage_mv.attr,
+> +	&dev_attr_available_input_power_mw.attr,
+> +	&dev_attr_rest_of_platform_power_mw.attr,
+> +	NULL,
+> +};
+
+[ ... ]
+
+> +static const struct attribute_group spwr_dptf_group =3D {
+> +	.name =3D "dptf",
+> +	.attrs =3D spwr_dptf_attrs,
+> +	.is_visible =3D SYSFS_GROUP_VISIBLE(spwr_dptf),
+> +};
 
 [Severity: Medium]
-Can unconditionally adding ssam_node_fan_speed_sb3base_1 and
-ssam_node_fan_speed_sb3base_2 to ssam_node_group_sb3 cause 3-second
-stalls on Surface Book 3 variants without two base fans?
+Should this driver create a private dptf/ sysfs subdirectory with milli-unit
+attributes under /sys/class/power_supply/<supply_name>/?
 
-ssam_platform_hub_acpi_match maps MSHW0117 to ssam_node_group_sb3 for
-all variants, including untested 13.5" models with fanless bases.
-surface_fan_probe() registers fan1_input without probing EC support, so
-hwmon tools like lm-sensors automatically poll __ssam_fan_rpm_get().
+The power_supply ABI uses micro-units and already provides
+POWER_SUPPLY_PROP_VOLTAGE_OCV (in uV) and
+POWER_SUPPLY_PROP_INTERNAL_RESISTANCE (in uOhm).  Adding no_load_voltage_mv
+and high_freq_impedance_mohm duplicates those in incompatible units.
 
-If the KIP EC ignores unsupported requests, each read blocks for
-SSH_RTL_REQUEST_TIMEOUT (3000 ms) and holds one of the 3
-SSH_RTL_MAX_PENDING slots, delaying other SSAM traffic.  Even if the EC
-replies immediately, phantom hwmon devices are exposed for absent fans.
+No other hardware driver in drivers/power/supply/ creates a driver-private
+named subdirectory under a power_supply device.  Also,
+rest_of_platform_power_mw belongs to the INT3407 platform power participant,
+not the INT3532 battery participant.
 
-Could these nodes be gated by variant or base type, or could
-surface_fan_probe() verify EC support before registering the hwmon
-device?
+Placing rest_of_platform_power_mw and available_input_power_mw on per-batte=
+ry
+devices duplicates platform-wide values on dual-battery systems like the
+Surface Book 3.
+
+Existing DPTF userspace expects the INT3407/INT3532 platform device ABI, so
+once merged this custom hierarchy becomes permanent userspace ABI that
+neither follows power_supply conventions nor interoperates with DPTF tools.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-surface-sb=
-3-dptf-v1-0-491025abc4f8@schellhasconsulting.de?part=3D5
+3-dptf-v1-0-491025abc4f8@schellhasconsulting.de?part=3D7
