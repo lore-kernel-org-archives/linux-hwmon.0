@@ -1,97 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652571;
-	b=eizJRuGluAsgLN8pObukyWdsqYwRjC5ftAvHuSspUkZS4mVBf305AV0bH9Yd7Nw15a19
-	 A0iHTjom96PjVp5QzxKLG3+Z2+2jO2FMkBgvXTqFMizJJtGhYLjVmfsc7uZxncqHh3RCE
-	 63+RKzRrRRmDyp8HjIUo77LDVj3wR2IzD/9RZlzGYxhNmEWRJd9Lnj9kx6XCIJ20cFTI2
-	 nT7HkxoNkRgkmUSAHe5U3uupdY7cqg7f2nyS436DGZLbuN+XPz9haYxkT4mCPwPdq/cT6
-	 Vo7kry0Fjgq2DcUBXQn5IM2spNv13c2msFF2mG7doTMhX6vRTev9lhEF0feV30DADtg==
+	t=1796653342;
+	b=r4MwvQUGqDdhuA9jDKK3xvVshz1Q24qDx1IfqQmwwE0CBjYDz/nPcwiizN6LPjBazcfS
+	 ClA/V08+GpvCdfgfxbIX9AdyMLgxcUoTSPU11LfhQnl3t/SpTCRFaOj0P8tGtX7tBtlJY
+	 fcC7wD+Ak8P4p+EzNHrN47AwxMqvPy5k75tg1LYbKyFzjttt9Va0vm9NX1VixX7O4CmlK
+	 FOPbjHIo58WkAXSsGGvrAgpXTnv3fX0UJM3hwEfLnH3+9lPYhThj8STClcrbkLmnLRRM7
+	 1IcbWmBnoMl3dBALCklW4tKvoF8jrqd4oh/elIP+IyHTqS8JmpsBunKBbyGggBzmtEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652571;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a9PyW3sd9Vb8Y+uCM6XV0EIP9M7EOqTtN2hIF5lTexw=;
-	b=Yznkc9zCedvmtw5fPZDO+ATVutjTNtj9NkI3uFrpwch3TtrSgINpQxd4XRIzXuT5pBNB
-	 y9A1KSwnlFUJqKkq2wLBPTcG4YweY6o1Xt9evh8zsnssd6iw/sHNPMd7NtRffFbJknUC4
-	 FtrRPVrC4jtsiX1CowXH/U1K1fN2aDbLGf+eUIA/wyITO99ZERKp89jT5bQ1+ATX//SXa
-	 2lker/clOQG+d84mBNMX9Lw922BGkqT2aGaOK66ZhkaSUvybDbwJl7c53OjAx1hZMnRVx
-	 H1iunPkb5/v+vhRDtx5eXipKZ1PRsHT6qslkJ7YWtHdVSFUeycPuidkfoD2+sCLVvSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653342;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=vBRmj/j9PauYTCbPNV7xIcR1xoh7vn73IqCz91EpUF4=;
+	b=LenOmrxIFMzJ91Uqm/epEUkLioc5NrDHuvERgFhaviS4wHaBGHdIRYCsM+cC5PayiSX+
+	 iEmQ7/sDm8Rd8Dm3KfSYh2ssdzkgfDA6xURLfi+W2DjY6kCHGDNvC7H/dvOesG+qL6qnB
+	 1KkOUNtPQdsfiHICyqXRvj32HNx2Vqgq+q0M9JI8omtx2lmgZMj5LhBQyt7L9wpKKvmVE
+	 H1SNcKjtRsDMUAV+R2c3x9+gAX62hwueZn+yWIqNokQ2SUcHMt13qF9Uc//pI690eZxgX
+	 MY74DsvtNox0vVB2fac1+vmQNKK/nlSwjwKoEMuwbhNl3zo1Q1DTZGJkb0GbRHJQ+0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2IpzM0o;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=H5SaVjCZ;
+	arc=none smtp.remote-ip=212.27.42.1
+Received: from smtp1-g21.free.fr (smtp1-g21.free.fr [212.27.42.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0727606A321
-	for <linux-hwmon@vger.kernel.org>; Mon,  7 Dec 2026 14:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0727606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF513606A31F;
+	Mon,  7 Dec 2026 14:22:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF513606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2IpzM0o
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so26177585e9.0
-        for <linux-hwmon@vger.kernel.org>; Mon, 07 Dec 2026 06:09:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796652569; x=1797257369; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=a9PyW3sd9Vb8Y+uCM6XV0EIP9M7EOqTtN2hIF5lTexw=;
-        b=c2IpzM0o3uibNMPLoSbCgG8A1ovKDlQNXbNyxdkdLB+t5yupfpppAnyen8hqcUHq19
-         2aTXerLml2gaXV96XtK0KFEDN79LcRlvISNf+RCx4Ioa5uDvsaq07il9Xi8FhKwXD6vr
-         BI9/gvUGykjI/sz9zwoY++sFW9ujux2CPe5JvCD5k/uBpApvA8jzUTMAP5BK1ossI5NU
-         dItnd+OVCW80r/he/XqUcULbV3vTIO5+irqWC0Wkmr9+aNnAdalto68Fduxb47cBB1S2
-         oH5hbIYTGK2cbfaWuE11Tsh0yVc7tF03F30eLS/944ui5ltAZhZyAzJqqySoGTpqPtMR
-         hFow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652569; x=1797257369;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a9PyW3sd9Vb8Y+uCM6XV0EIP9M7EOqTtN2hIF5lTexw=;
-        b=XM8cqGkRATYBdkA3BeXwOz8mM8jYMfNJ0nBd+u2T/Y/gxdxNr4tBRS8eWZTFYpU3+B
-         PGUxyssh6q/rkgH7cpLNJb0Yqo6ttiSZjue+SdNsIb5LSeNpcScpE6EEPifIo5oB0i/u
-         YF4cehumt0wex4MqF1Rb2DmP+QuFEERSapnNn8NhgKDH1NmJyjyA1i8pkX2X56kC+ksV
-         KbXB1gp9h13ochcDGJD131+K7dHv5lt2QJCfggrP5927wB5M09JXHV0PIZA9wIHPCpU3
-         YVSU1kZUgsPtVJxn/UMqkDSW6H7EBC/gshfJAFGYtH89+wel2BMI97wOyBlg+5km5cQg
-         Yu7A==
-X-Forwarded-Encrypted: i=1; AL+hErFY3/NpslvGQdWTwkke2nnnIiuJ9iXKFUM7PK58PhtZZgJ023jdxadeGde3zu90n2ssnUpJDrkdYI3+FA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+IDNGatuLAJQlzXEYjsW2DapsIyBLk/8gvSNMDVtk5v6rGLl+d
-	pGksZoUhVBE5R1gHcifN77/fEWwDP+YfTuLV8x6ZZOXnJQD2yD4Fbfpv
-X-Gm-Gg: AZFdTZdW2sr/y2CN5OtwLQvS0/Z1Xg0+cREsx5QuSHDnKSFwnR3hZtARAB+SxNKPla+
-	kjdJpB1FeokX241YjahJyYhXOYaAJNlEmh++MKy08rrYwO92nTA1/5X6ManP6ifx+21WbsDFDEP
-	Y3JoOadJcyYLgKKVqtGeSKd8QRdJ9XIntxnV1FSAAI5YPz7Mj07pDAD/rQVtqhU3L/zRtlnfv8m
-	YubQ5lyyhio+/3ymiPwaJ1kG1g55rZO4lYvBXYBZoWDprMmKm2no7QHzZfV7il7WFEHv/PPKcif
-	3qsq7gTgHABwWzRusn0QDzCbTegRYbrYaHpsMhJO6XmdgK94riD9bzbDmeY/6G7vO6Tm4O42wdh
-	HwRDyDE9gZnxHf7DqyyIYiOd45gBnOpVF+A+2Ug3CXHs5qKtx847UGqSnMb5mvb8SyUUB0NoJEx
-	Zzhe1Iw99+r0UvhapiA8EA7aZ3GrbfM3Zt2Qqahtdz3xAFiIlTZVsHAT33/Mvb7LiNliifn+xR5
-	30uppYaH2jTLzZsyrMfeiilHGNAI9yt3EpjRCjb1L5eQDRvz0OQfpjZ37FtIwPAZ5IrpmE11vLq
-	uD9S/SDO2zBvY7cs4Z2WehVEvQ7W4+GZSB8CjILL9x94VUi/iZZMWw==
-X-Received: by 2002:a05:600c:45c3:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bbeb876ff4mr200306485e9.7.1796652568832;
-        Mon, 07 Dec 2026 06:09:28 -0800 (PST)
-Received: from CachyOS ([176.88.127.1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm17068501f8f.6.2026.12.07.06.09.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:09:28 -0800 (PST)
-From: =?UTF-8?q?Asaf=20Nuri=20Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
-To: jm5905938@gmail.com
-Cc: linux@roeck-us.net,
-	linux-hwmon@vger.kernel.org,
-	bakshansky.lists@gmail.com,
-	sashiko-reviews@lists.linux.dev,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwmon: (coretemp) Keep core temp_data on a list
-Date: Mon,  7 Dec 2026 17:08:56 +0300
-Message-ID: <20261207140858.152531-1-asafbertizlioglu@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207-coretemp-core-list-v1-1-f8a8a5cf1dea@gmail.com>
-References: <20261207-coretemp-core-list-v1-1-f8a8a5cf1dea@gmail.com>
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=H5SaVjCZ
+Received: from L30177.local (unknown [213.36.132.10])
+	(Authenticated sender: vjardin@free.fr)
+	by smtp1-g21.free.fr (Postfix) with ESMTPSA id F140FB0054E;
+	Mon,  7 Dec 2026 15:21:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796653332;
+	bh=iaor0DSltC0wI1AJkDiC0b/oMP6EuVcdRFV6jMNZQ7o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=H5SaVjCZSUsj2n5nPrU0SXVA2MTdZtSi34UsNXY4KmDTkbGKNiHPlvV/9xuOUBwGz
+	 KfHkJodT7qKaZmoLY4mkbf1rfWFRhl0rH5H5xJJn9fThjF1uO2rFnL1lO46CMr5Tzp
+	 Lm3Gcbb1ZL6E3FFqEcchguH7jbWNfYhFHlJ8jP+qjtFqzHdyRqq0BmfoWgV1MPmavE
+	 O3MMNw8x0csEpY0Htog4fQ3IxP5SvaxWl/zisFSLLAf9A1SU91PK5HstHBQACrxfmN
+	 m3Rf9FW0m5ddkHSYezFvrT6Dq8ynx+DOYh7nuKNOZzgqigKKSsivADkt2+rASRgf2k
+	 +cqSONExSFpNQ==
+Date: Mon, 7 Dec 2026 15:21:57 +0100
+From: Vincent Jardin <vjardin@free.fr>
+To: Wensheng Wang <wenswang@yeah.net>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	linux@roeck-us.net, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, devicetree@vger.kernel.org,
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] hwmon: add MPQ8746 driver
+Message-ID: <axbBBe9pDFuN5ndu@L30177.local>
+References: <20261207084012.1430605-1-wenswang@yeah.net>
+ <20261207084202.1430938-1-wenswang@yeah.net>
+ <20261207084202.1430938-2-wenswang@yeah.net>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -101,43 +69,41 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207084202.1430938-2-wenswang@yeah.net>
 
-On Mon, Dec 07, 2026 at 05:10:48PM +1100, Aveline Noir wrote:
-> Only tested in QEMU, with 2+4 cores, with and without SMT.
+Hi,
 
-Tested on an Intel Core i7-14700F (8P+12E, SMT on the P-cores, one
-package), kernel 7.3.7-2-cachyos, with coretemp built out of tree.
-Base used: 19ed1ea2376a plus "hwmon: (coretemp) Remove unused
-for_each_sibling() and name_attr", then this patch on top.
+On Mon, Dec 07, 2026 at 04:42:02PM +0800, wenswang@yeah.net wrote:
+> +#define MPQ8746_VIN_OV_UINT	8
+> +#define MPQ8746_IOUT_OC_UINT	16
 
-With a background loop reading all temp*_{input,label,crit,
-crit_alarm,max} attributes:
-- 30 rounds of offlining/onlining one thread of a P-core, then both
-  threads of that core (Core 4), then an E-core (Core 32). In the
-  first round I checked that "Core 4" stays while one thread is
-  online, goes away when both are offline and comes back after
-  onlining, and that "Core 32" goes away and comes back.
-- 20 rounds of rmmod/insmod.
+typo: _UNIT instead of _UINT ?
 
-No warnings in dmesg. The only new taint was the expected unsigned
-module flag from the first insmod. A module built from 19ed1ea2376a
-alone also passed the same run. Not tested: multi-package systems,
-suspend/resume and the error paths.
+[...]
 
-I also went through the diff. Core entries are only added, looked
-up and removed from the cpuhp online/offline callbacks, which are
-serialized. If rdmsr or create_core_attrs() fails after the entry
-was added, create_core_data() takes it off the list again through
-destroy_temp_data(). When the last online thread of a core goes
-offline, coretemp_remove_core() does the same, so the list is empty
-by the time coretemp_device_remove() frees pdata. The sysfs names
-still come from cpu_core_id, so they don't change.
+> +	if (FIELD_GET(GENMASK(6, 5), ret))
+> +		data->vout_scale = 100;
+> +	else
+> +		data->vout_scale = 125;
 
-I used an AI assistant to build the module, write the test script
-and walk me through the code. The test runs are mine, and I checked
-the paths above in the diff myself.
+Is the register map of the MPQ8746 the one of the MPQ8785 ?
 
-Reviewed-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
-Tested-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
+The VIN, IOUT and temperature coefficients give the same 25mV, 62.5mA
+and 1C per LSB as mpq8785_info, and these two VOUT scales are the ones
+mpq8785_identify() selects. The MPQ8785 datasheet also has
+VIN_OV_*_LIMIT at 200mV per LSB and IOUT_OC_*_LIMIT at 1A per LSB, the
+8 and 16 factors used here.
+
+If so, could the MPQ8746 be a new entry of mpq8785.c instead of a new
+driver ?
+
+[...]
+
+> +static struct pmbus_driver_info mpq8746_info = {
+
+It is only copied into data->info in mpq8746_probe(): could it be const-ified ?
+
+Thank you,
+  Vincent
