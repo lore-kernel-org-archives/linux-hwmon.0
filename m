@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655367;
-	b=q0+QgkBvIuVVdtTsgbqfqEoU6XzIbc5rESaSACofO2BFyX4nRTVVCO+9FBsbTglo3m/u
-	 8mzWeTOZORxth8bHEKG5vZdL+8j3ITCYpMsOAIUJsXZuOffllpu77PHuAWA0ADUXBekv3
-	 VFa93krqH2UxfQUNDJ0Vevs/bwEw6zhc3XvcLZBcPumjM1dVYz/TG0ZP3bY0akwBkwUQ/
-	 6rLCN5CHk9JbKuKcFjZ0+6k7NUxyjMBnbEnGOox9szZneM2KHhOjLddryTuEm0/poefFD
-	 ylW5xYTe1TR8Iu2ZjLCsvcCpMxpq4nXjKpFCBWrMC/qjGISh3C++Taqh9ovBRvTvPlw==
+	t=1796655565;
+	b=nPeUWjRZ5iw7ifxCfw1QnPPtCh0sHHNQstG5+63bd/VOu/igrxoZiep7IL1OFVghYnZE
+	 0mkFJxBiPtgTRluYBmOk+cD+eMtBuQhDEAMampVtn5bhug7R22+yCS2qEPmQlX6/EIfKQ
+	 f3aLcwAnuM1TvWcciYevDcjMNrm3XZUx7Hd+TJWz/JOMkMUWMhPp4kX3rfyZQ7XyeoJ5l
+	 IMKYyZwOIaIvyQ+WKu1lV7tXEaTgx86wBWVuItlu+8pXmFa2PmiatF0B+sC+srT3DaZNh
+	 JL64abj3gGofCN5iN5TQHeZSBkeeBeYtmalHmtGASzDedB0s64MwImKcZP7++j8/69Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655565;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=heCqvm0UwSkXP0Hnx9kcxxlpiryrnE9lX7462q+dGow=;
-	b=DFO0iNSp2UO6b8O6K0BfWWaktLRug6NKTi4+N5SrPZCDwvLKvnASM6+A5vNKX1fC9TcD
-	 AqeFB9ogyu7F0EI9ksPPzbjAOr8h0MmVb52ehhZ8pS6rhGeudFAJ4G85GJs+QjzEkShoB
-	 vWZnhDcdWj/+Lh1trEclZY8EzTcZTOSIYatIlKNbIrhaFXEopsH4xhIK8t4tEUMHnKohW
-	 RN4R0OiuNWUI9E8hW16p4TL5XxSyd2aFU4dLANpLXdeIUNTOc7kebFOPLYtoNB9eRxoRa
-	 jROJjxVfXg6S/pbeDoPdIfban5qDTSnlXUQcTup+6pytsIj0WShDJP8sK3Qg5kKpLaw==
+	bh=ojy0o1zX232QzFNOBeYEI+V7NB0i2lOkuJtj4JgTKAY=;
+	b=3dHCMHCzSs6KY7n8sQ2u8wZors5/O5Ku259HbgSyz1ktk4xBrQ23DUdNDOXQ+vpboWzG
+	 sC3wNDJZEp/yQInw9o/aFjNlvY5GClGyA493wTpOQbzY6x9zJlz3g8mbjyZEagnP1Xz+r
+	 1bjbZCkKiG7AxZmmreD6UMJd/aYo9ke1K9+Ef/PmKC40eZizSRmSKHtMnzLh7p23Ul4Cw
+	 GMwjKY8nxByIhDSJTjCta8ZaOK2qTfwPuPhnJ5t1H23CaiPyHAmYcHgJ40AbraN0V7Ot9
+	 Sy316i1LwOL1BYh87aCDbxsD2+oxnYXrIf3/trL7U80rjtxKjbGiNK2No/5a/iBVemg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPpUP0Ek;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0JVFgaT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A48A606A698;
-	Mon,  7 Dec 2026 14:56:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EBD606A688;
+	Mon,  7 Dec 2026 14:59:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPpUP0Ek
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EE4E1F00A15;
-	Mon,  7 Dec 2026 14:56:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0JVFgaT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE6F1F00936;
+	Mon,  7 Dec 2026 14:59:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655367;
-	bh=heCqvm0UwSkXP0Hnx9kcxxlpiryrnE9lX7462q+dGow=;
+	s=k20260515; t=1796655564;
+	bh=ojy0o1zX232QzFNOBeYEI+V7NB0i2lOkuJtj4JgTKAY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iPpUP0EkBTku0QIv9IGFIVoysYVeWO6jW0e5OYD168K5UHzcKffp+2AeKv4eIGipv
-	 2koYAs/AN7WqEsOocAaAKEeZIfsHuu/DUIrS3EutwCOJkL/fkm8nHzFVK7iY1UUe9x
-	 XJG9PJjsdSXeYNdAWe8VLm8kjUF6/EeUj1itvec8mcY2ucMFpsHwLElKfrbpM41DU2
-	 DzU3n5qInKiCJhViDxDBpVW2Bv6zZL8LWrmq2XKx27sFDNK2FWx2B8nOcuNxgIRnC0
-	 /F1PCajXbxI9Nw7DcaIqba14QfubTO+pqT1RzfePYSVXNfV/ap9DwoDvYXmZQ3Yn1q
-	 W5eV/rmf5NAdQ==
-Date: Mon, 7 Dec 2026 22:56:03 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Daniel Balint <dbalint@google.com>, Lee Jones <lee@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] Introduce cros_ec power monitoring
-Message-ID: <axbJA6NJmPC7RLuT@tzungbi-laptop>
-References: <20261130201635.3600292-1-dbalint@google.com>
- <20261205232130.64a8889e@jic23-hlaptop>
+	b=A0JVFgaTOkyVU9J+KjYd0Xg2xfwiadbb+8g6JcP1WeFq293w8d7929+ysNFMSgRGm
+	 jn23Fglh7L5i/QATFUNFfJW6kVukSR4bqTxFUX4S1v92T/ioyYq775F9UdW5IMOa0c
+	 oD9DKf2REK+HGg1AaGWXyKYIwkWyPIxpbbMXbLDfOqLhoz8julwu1SUm07SKSniapu
+	 26iEOPop2kOQ+5G7FH/K2Hs8JOo8rTxkWaoHL47Xnz4R9FhNuOGVj5nGitX4yqxTA1
+	 J0Q/LvchijYPPOxxmTnIkLF3UXwbHtri9Dqa6nostcoPDSaWT9tLCoAhgD/U9qzEVu
+	 vn56mboKxvp4w==
+Date: Mon, 7 Dec 2026 08:59:23 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Christopher de Guzman <christopher.deguzman@analog.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Guenter Roeck <linux@sinkhole.paloaltonetworks.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>, devicetree@vger.kernel.org,
+	Frank Li <Frank.Li@nxp.com>, Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH 1/3] dt-bindings: hwmon: ltc2978: Add LT7170L and LT7171L
+Message-ID: <179665553181.4061599.15876899287640011931.robh@kernel.org>
+References: <20261125-ltc2978-lt7170l-lt7171l-v1-0-7b8d0d5f4266@analog.com>
+ <20261125-ltc2978-lt7170l-lt7171l-v1-1-7b8d0d5f4266@analog.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -64,24 +64,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261205232130.64a8889e@jic23-hlaptop>
+In-Reply-To: <20261125-ltc2978-lt7170l-lt7171l-v1-1-7b8d0d5f4266@analog.com>
 
-On Sat, Dec 05, 2026 at 11:21:30PM +0000, Jonathan Cameron wrote:
-> On Mon, 30 Nov 2026 20:16:33 +0000
-> Daniel Balint <dbalint@google.com> wrote:
-> 
-> > This series adds the ChromeOS EC On-Device Power Monitoring
-> > (cros_ec_pwrmon) driver to read onboard power-monitoring ADCs, such as
-> > PAC194x, wired through the embedded controller (EC).
-> 
-> This looks good to me, but I'm going to let it sit a while longer
-> in case any of the cros_ec related folk have time to take a look.
-> 
-> Added Tzung-Bi who has been reviewing some stuff for the
-> iio/common/cros_ec_sensors/ folder recently and may want to take
-> a look at this.
 
-Thanks for looping me in.  Sorry for the delay as I hadn't had a chance
-to look at this earlier.
+On Wed, 25 Nov 2026 00:47:35 +0800, Christopher de Guzman wrote:
+> LT7170L and LT7171L are pin compatible with LT7170 and LT7171 and add
+> a pulse-skipping mode for improved light-load efficiency. They report
+> the same MFR_SPECIAL_ID and IC_DEVICE_ID as LT7170 and LT7171 and have
+> an identical telemetry register set, so document them with a fallback
+> to the compatible base part.
+> 
+> Signed-off-by: Christopher de Guzman <christopher.deguzman@analog.com>
+> ---
+>  .../devicetree/bindings/hwmon/lltc,ltc2978.yaml    | 73 ++++++++++++----------
+>  1 file changed, 40 insertions(+), 33 deletions(-)
+> 
 
-I've reviewed and replied directly on [PATCH v3 1/2].
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
