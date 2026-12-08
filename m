@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742133;
-	b=W9CHxXBRvK4a6F53z+wRaKjSm95udQ9p04K3Z6RhELMqENfatirTaq7erm9mnOJHW7ym
-	 JrxjS2AGPRCZm5OWXwVn4XRkRyLVHwze/ox7qc+tR0sgwa2waeua3+pn67frDhsBS185K
-	 FtTURn/eCK0XZvZtaPwJSI60bK09HdbgnGi6PFSX/TkTixzB+6MalRrw8Cl/mrwrvvy0W
-	 peqSNYMFSZWgCxIffUT3Mxyj4PSTLeE45AWXibcytT9hftiY6YtOWFsYtfS9FHdmyz7u0
-	 knsxyhuPQHVN/YhnOuWUUCG/RsoIkRKzjMYb3EIcpIID48UwVolAaCSgloRufOsTZ+g==
+	t=1796745032;
+	b=VWqmLNvwm+iC2VUGHPzLBxoU4HWlFtWWkViSAecG7Hcn9LtEjUl1OxhJ1Bep07w1W+/s
+	 SmCzhHhU7/xo8P6LzLA2siqRJqCAs7lFQVkGXnF9yMdx9C3to0pDgDFmV89ajv7nMIZY3
+	 jMN1ipBz0/zpPDqR7V715+3fRAtED7R7ULOPtEMfDV3FS7+sF6pAwSI+N7ccyn81mv/W5
+	 8Ue9eB5R2GD3rA7YbguLhvAJqS6XXEm5PO8YCqL0Gzo2p1ureBjymZXW+SitIfkgbFK22
+	 AUvDj2EytHztLyNAbRCMuMM/cwOQk4sYvSdkf+tbQQ0qs7lsdxEwq6/obDkqZC0xZsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742133;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+NoNhYHUpRXfaxuvdb2uvSYMZkvebtpvvjInW91sn6c=;
-	b=yIso+9tc4bSwMfZmtcKiEwn3mXl3q0IW9+f1QRzTEzxII/IVuY++tZ5G8anQwH8RN3bL
-	 SlQEyAesN0e/Pt2NiMhzwAJZm9hra3yNM8D+LW+TnylCpGDtgLuUVNqLyogj+2CQV8VPh
-	 DIBpMPNlBbWpV/pJWZY4uP3ofy4g34y5bfLZO0BVGYLndmVxnGClzVMq2M5mWg9iL4RBN
-	 H/MSQg1Q4AEHHA63ttGDJNqpRMT9MaSFp9EfFL+Aj7gkYNcSsukAxM5UwZ0aOqLPnXwkn
-	 Jf6ksC5bdeTa4mrisOpgt8URs9bqF8IupytyhvuDnkMbTczLRIG2Jp38N0EZGODnNbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745032;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=kSHkcKDNIbBvKLxqeGnLpBO/mZZ0FmIIuQOTUB/aIF0=;
+	b=vwZxeWFYcAq0icH11mUsHNelZYdsILZLTrQpGMtTP9Bx/MVCljB2TJrUcNByLAHtGY3A
+	 MTD7ATSdqP3fnT/w0tSPTsdxLuIPieu152ez8A99j5JIIWRt34IMXVCL0gRc/eRpLTcAN
+	 XtcO7xNARA34xlhYvav7yKecZsU+TTNvAnvR4mQWkbBW69/CIFjHi3g4bKpxCUwpIVAJb
+	 sskvDMqcjr2HDX1zbW/l2XMILK2bFdXcuoCP9x64Yx4MVcT3Mu4bQEMF+y21apgSVZ6yP
+	 P7JLWR8r7/JcF9T2E42aruXmXIJZdGGd1tT245Wtu+j9tqdadA09k5Tb9cDpCcXV/BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRT38xZu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NZlyoZV4;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3596606A688
-	for <linux-hwmon@vger.kernel.org>; Tue,  8 Dec 2026 15:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FF8606A680
+	for <linux-hwmon@vger.kernel.org>; Tue,  8 Dec 2026 15:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17FF8606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRT38xZu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D21F1F00A04;
-	Tue,  8 Dec 2026 15:02:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742133;
-	bh=+NoNhYHUpRXfaxuvdb2uvSYMZkvebtpvvjInW91sn6c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FRT38xZuiyMdBdnQC5RJ2xBRQejqtH2F8SQmI41Oxn8MRTXsn62gXzlDC0nbAY7xo
-	 upSSEsxhMnjuIZGiAgGG0wnTxNfmJ4y+w1/eUVgRF0RTRsqmqrMgjZ5hS57S/z/UzR
-	 iJ97l1UCE2pszASZFgWGb1uPnKtZ1meCijBR1vDWdMYerIpXmV9EDOe8aU1oW8JVfm
-	 AXtg9Kl9yf5t/QooeSI4+OdF0X6DMSgParo6cvJohRLSrCuFvtKuqvEb+2+yCsDz3X
-	 kI/nSX7rbE+8RSFpOoJquavl1TTd/JptMe1QhwSNJCqQtuOgGxbtkjAJ6OtLSkROE/
-	 ocsw6Xt5yi7cg==
-Message-ID: <sashiko-outbox-256829@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] hwmon: (pmbus/mp9945) Add support for MP9946
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dawid Glazik" <dawid.glazik@linux.intel.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
-References: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NZlyoZV4
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id avlvxekJzOOJnaxSZx9mtB; Tue, 08 Dec 2026 15:50:31 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id axSYxeASu4QrnaxSZxikwN; Tue, 08 Dec 2026 15:50:31 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b182747
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=Bo2ZuUKFlzOLOdkHR5MA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=kSHkcKDNIbBvKLxqeGnLpBO/mZZ0FmIIuQOTUB/aIF0=; b=NZlyoZV4Bj/O
+	U+O2syOzG/siaCoP5s9jmbJg+pWZYlZPp/UcGxc/IoYFwnGV2neNsKlFA4DX7mB7hfAUTpfPH03mj
+	GZFJVM2IAHzBsDwn5MgmyeSvaj7br6fyQtgeWs/gJjii2vXA7LPIjHjY4TFFI25WoTn82CuuAc+WH
+	Tg/Lz+1y5PJhpK6kr7fJric6wP90hqxOpwzT7J9aLwvbVOmnCbctvqoOFTVrDZYrJHuiEOCqB5oMI
+	SL0ZCD+AG8ecDAVf5c+W1Pm1kmC9FQd0eyeFAf66pfkbHDSM6fRE9VE41pHOxTHkJJB8nK6J547dE
+	wiJfb0R6y5pH/n8fwn/5Dw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44262)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xaxSW-000000006ox-3jKd;
+	Tue, 08 Dec 2026 21:20:28 +0530
+Message-ID: <f53a5857-d46b-45ed-9c8e-1c3bb8615ef7@roeck-us.net>
+Date: Tue, 8 Dec 2026 07:50:26 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,10 +75,106 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:02:12 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/6] Add support for Advantech EIO MFD series devices
+To: Ramiro Oliveira <ramiro.oliveira@advantech.com>,
+ Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Helge Deller <deller@gmx.de>, Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-i2c@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ Wenkai Chung <wenkai.chung@advantech.com.tw>,
+ Francisco Aragon-Trivino <francisco.aragon-trivino@advantech.com>,
+ Hongzhi Wang <hongzhi.wang@advantech.com>,
+ Mikhail Tsukerman <mikhail.tsukerman@advantech.com>,
+ Thomas Kastner <thomas.kastner@advantech.com>
+References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xaxSW-000000006ox-3jKd
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44262
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 118
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBupQnBdrkx7Lh8eQaDPRP2h30mpgAyF/Mim51L0PGgc+kx+Tz/js/IIlJWrLtV0ELg2HPGfIUQYPUF7TY0FgPPykvT9a6Zy6EGAlTtao1XQmLk5rK8i
+ fEWe53mw2useid65O89DcMzJS+hMO5qgRcxGmZAsR+W14yetu0OMmAPuGNTaLPgKkvOOf++JXcggYeHjbAS8o38Uhww9+jwkqGqFxHzNjO1pOI36pZY2zRxG
 
-Sashiko has reviewed this 2-patch series and found no issues.
+On 12/7/26 08:31, Ramiro Oliveira wrote:
+> This series implements a set of drivers allowing to support the
+> Advantech EIO-2xx series of devices.
+> This includes GPIO, hwmon, I2C bus, backlight controller, and watchdog driver.
+> This series of patches targets several different subsystems, but the MFD
+> subsystem is the main target.
+> 
+> Change in v3
+> - Rebased on v7.4
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208154214.4116=
-969-1-dawid.glazik@linux.intel.com
+Sashiko reports a whopping number of issues against this series.
+You'll have to fix or explain all of them before I even look at the
+actual patches.
+
+Thanks,
+Guenter
+
