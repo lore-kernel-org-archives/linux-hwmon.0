@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745032;
-	b=VWqmLNvwm+iC2VUGHPzLBxoU4HWlFtWWkViSAecG7Hcn9LtEjUl1OxhJ1Bep07w1W+/s
-	 SmCzhHhU7/xo8P6LzLA2siqRJqCAs7lFQVkGXnF9yMdx9C3to0pDgDFmV89ajv7nMIZY3
-	 jMN1ipBz0/zpPDqR7V715+3fRAtED7R7ULOPtEMfDV3FS7+sF6pAwSI+N7ccyn81mv/W5
-	 8Ue9eB5R2GD3rA7YbguLhvAJqS6XXEm5PO8YCqL0Gzo2p1ureBjymZXW+SitIfkgbFK22
-	 AUvDj2EytHztLyNAbRCMuMM/cwOQk4sYvSdkf+tbQQ0qs7lsdxEwq6/obDkqZC0xZsw==
+	t=1796745704;
+	b=mkvIzthnlYkbJENbxyw5lmiKm+DtNWHALF2jueavfDGZSQFWEBxNpouiqz8Nna2dEnjp
+	 YcakZ2CiMaWF6DOMedb+dk60cN8Nb+5vNdZ1WLB+HCcFrMycI8EUoyMfig4AnQmWrP3JM
+	 h2oCxpcNK5G6/7fKaLlWU4Fy7O2VR7fE10mS8EFHjHvxUhkUhhWlcCUANwWW19nVfOJ42
+	 kgDOSUh1vo7y6YU5mViAaQvPeta4iZLfH8aOCNIw8eDo1CFn+Rupo4ggjZbu5Gcnt0v4g
+	 MXI0naGi3LqB+cgmkRQrSCZLgcALpN1p7LMzntZyTO514eUmxAtyYs8h8yhCBBRSFiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745704;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=kSHkcKDNIbBvKLxqeGnLpBO/mZZ0FmIIuQOTUB/aIF0=;
-	b=vwZxeWFYcAq0icH11mUsHNelZYdsILZLTrQpGMtTP9Bx/MVCljB2TJrUcNByLAHtGY3A
-	 MTD7ATSdqP3fnT/w0tSPTsdxLuIPieu152ez8A99j5JIIWRt34IMXVCL0gRc/eRpLTcAN
-	 XtcO7xNARA34xlhYvav7yKecZsU+TTNvAnvR4mQWkbBW69/CIFjHi3g4bKpxCUwpIVAJb
-	 sskvDMqcjr2HDX1zbW/l2XMILK2bFdXcuoCP9x64Yx4MVcT3Mu4bQEMF+y21apgSVZ6yP
-	 P7JLWR8r7/JcF9T2E42aruXmXIJZdGGd1tT245Wtu+j9tqdadA09k5Tb9cDpCcXV/BA==
+	bh=JZ+1eazO0C5cvGG4tj/MsZKSCspbv37+zvXP3qJL5aQ=;
+	b=4uXK6HkCS1lXTixQxwT/79IhiqJyck36VsLfkPfoE/JRvMk5pkZoWWeWyDnJxaqhbExp
+	 +dka8bLCa3RtYOJ8YIJvCqngqzEevMHDd7uBgrllvVze1cAGAUnuVGIPjne10FTuT/+Zl
+	 vH56zZS11JhH1jttaZEx+WtmGCiiIGcFfklFNBo75z0k3MpKUyVBew++XjqSxOZ6K76LZ
+	 9TSGTx6rY1peHitQChpYKZPh1lWc7gctWAc+OF3vltTOKSB8FV5JkciD5rcNBfKxb5Exo
+	 6DUYDydyvVj01Lv/xH8+W543NFOTtYfFZz9hD3OCMy3Sj/iDkK2myed0Q7u2XDtCpTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NZlyoZV4;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=s6oIWqYx;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FF8606A680
-	for <linux-hwmon@vger.kernel.org>; Tue,  8 Dec 2026 15:50:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17FF8606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5642F606A6B9
+	for <linux-hwmon@vger.kernel.org>; Tue,  8 Dec 2026 16:01:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5642F606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NZlyoZV4
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=s6oIWqYx
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
 	by cmsmtp with ESMTPS
-	id avlvxekJzOOJnaxSZx9mtB; Tue, 08 Dec 2026 15:50:31 +0000
+	id ab1wxKHgBX1kwaxdPxpf7y; Tue, 08 Dec 2026 16:01:44 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id axSYxeASu4QrnaxSZxikwN; Tue, 08 Dec 2026 15:50:31 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b182747
+	id axdKx44RfhDA5axdLxq90P; Tue, 08 Dec 2026 16:01:39 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b1829e7
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=Bo2ZuUKFlzOLOdkHR5MA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=KtC3Zy30AAAA:8
+ a=splp8GuQdL9PzqeNedEA:9 a=QEXdDO2ut3YA:10 a=ZiCp3jveahJobFVY1DVN:22
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=kSHkcKDNIbBvKLxqeGnLpBO/mZZ0FmIIuQOTUB/aIF0=; b=NZlyoZV4Bj/O
-	U+O2syOzG/siaCoP5s9jmbJg+pWZYlZPp/UcGxc/IoYFwnGV2neNsKlFA4DX7mB7hfAUTpfPH03mj
-	GZFJVM2IAHzBsDwn5MgmyeSvaj7br6fyQtgeWs/gJjii2vXA7LPIjHjY4TFFI25WoTn82CuuAc+WH
-	Tg/Lz+1y5PJhpK6kr7fJric6wP90hqxOpwzT7J9aLwvbVOmnCbctvqoOFTVrDZYrJHuiEOCqB5oMI
-	SL0ZCD+AG8ecDAVf5c+W1Pm1kmC9FQd0eyeFAf66pfkbHDSM6fRE9VE41pHOxTHkJJB8nK6J547dE
-	wiJfb0R6y5pH/n8fwn/5Dw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44262)
+	List-Archive; bh=JZ+1eazO0C5cvGG4tj/MsZKSCspbv37+zvXP3qJL5aQ=; b=s6oIWqYxMOeD
+	q9zbAuCawAjpOJx1fypr25/Ntwt3d7yF53qHTzwhd4RBYkWU7vy0iJqFWCAag+ZN36jyOEsj2rkio
+	ROu0Df8nb+t/aZ/sclQyzWm5W/dV1db4cIQQbQjBkw+gtyvhzmBbjdX+Z7X9cA25BDIgWMw1Iv9JS
+	WjbhxuYyJpp0s1cgjFh1bQyQoYtbQ4jMTaxX9TJMrJpIWV1xokuqQZoTWh+eHAsL9fQYX4VDx4OHf
+	QFFIDvreZI05m8Ss8VMUYDd+gDXFpHsu5Trab372TPf/3Aq89q4ag6UOISSxjIZ/ID69/gyx9D9cq
+	lhyoC93eH+yubouwsKXTtA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38798)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xaxSW-000000006ox-3jKd;
-	Tue, 08 Dec 2026 21:20:28 +0530
-Message-ID: <f53a5857-d46b-45ed-9c8e-1c3bb8615ef7@roeck-us.net>
-Date: Tue, 8 Dec 2026 07:50:26 -0800
+	id 1xaxdK-00000000CCH-1ffk;
+	Tue, 08 Dec 2026 21:31:38 +0530
+Message-ID: <e3bf2856-92f9-43d7-b43d-64f40f4708c6@roeck-us.net>
+Date: Tue, 8 Dec 2026 08:01:36 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,22 +77,15 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/6] Add support for Advantech EIO MFD series devices
-To: Ramiro Oliveira <ramiro.oliveira@advantech.com>,
- Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
- Helge Deller <deller@gmx.de>, Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-i2c@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-watchdog@vger.kernel.org,
- Wenkai Chung <wenkai.chung@advantech.com.tw>,
- Francisco Aragon-Trivino <francisco.aragon-trivino@advantech.com>,
- Hongzhi Wang <hongzhi.wang@advantech.com>,
- Mikhail Tsukerman <mikhail.tsukerman@advantech.com>,
- Thomas Kastner <thomas.kastner@advantech.com>
-References: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
+Subject: Re: [PATCH 2/2] hwmon: add MPQ8746 driver
+To: Vincent Jardin <vjardin@free.fr>, Wensheng Wang <wenswang@yeah.net>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org,
+ devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261207084012.1430605-1-wenswang@yeah.net>
+ <20261207084202.1430938-1-wenswang@yeah.net>
+ <20261207084202.1430938-2-wenswang@yeah.net> <axbBBe9pDFuN5ndu@L30177.local>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -137,7 +131,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261207-upstream-v3-v3-0-edf087ac8ae3@advantech.com>
+In-Reply-To: <axbBBe9pDFuN5ndu@L30177.local>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -148,32 +142,50 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xaxSW-000000006ox-3jKd
+X-Exim-ID: 1xaxdK-00000000CCH-1ffk
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44262
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:38798
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 118
+X-Email-Count: 3
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBupQnBdrkx7Lh8eQaDPRP2h30mpgAyF/Mim51L0PGgc+kx+Tz/js/IIlJWrLtV0ELg2HPGfIUQYPUF7TY0FgPPykvT9a6Zy6EGAlTtao1XQmLk5rK8i
- fEWe53mw2useid65O89DcMzJS+hMO5qgRcxGmZAsR+W14yetu0OMmAPuGNTaLPgKkvOOf++JXcggYeHjbAS8o38Uhww9+jwkqGqFxHzNjO1pOI36pZY2zRxG
+X-CMAE-Envelope: MS4xfFNEdUBvalNtTtJA4MoPlOaiYNDXtHOaGCWnkLfP88sDHj/F1PAfzZ2b7ZacpjHYmdoM50yoRTKxnMFY9BPs7FCyy+oxp4Q+dbnoa6hI1xaOOuvyuCt2
+ 0gn529RLwKysMAFeZ/CVFu6k5lbIXVlcFaMqg8BEPUfgF4cX9VnkYpzLVt5UnzQNcP2bJQ5POUdtJaysAm2gcb1LUa4KQnjnDs/rQVwIOhnyrHnyIuQnM4d3
 
-On 12/7/26 08:31, Ramiro Oliveira wrote:
-> This series implements a set of drivers allowing to support the
-> Advantech EIO-2xx series of devices.
-> This includes GPIO, hwmon, I2C bus, backlight controller, and watchdog driver.
-> This series of patches targets several different subsystems, but the MFD
-> subsystem is the main target.
+On 12/7/26 06:21, Vincent Jardin wrote:
+> Hi,
 > 
-> Change in v3
-> - Rebased on v7.4
+> On Mon, Dec 07, 2026 at 04:42:02PM +0800, wenswang@yeah.net wrote:
+>> +#define MPQ8746_VIN_OV_UINT	8
+>> +#define MPQ8746_IOUT_OC_UINT	16
+> 
+> typo: _UNIT instead of _UINT ?
+> 
+> [...]
+> 
+>> +	if (FIELD_GET(GENMASK(6, 5), ret))
+>> +		data->vout_scale = 100;
+>> +	else
+>> +		data->vout_scale = 125;
+> 
+> Is the register map of the MPQ8746 the one of the MPQ8785 ?
+> 
+> The VIN, IOUT and temperature coefficients give the same 25mV, 62.5mA
+> and 1C per LSB as mpq8785_info, and these two VOUT scales are the ones
+> mpq8785_identify() selects. The MPQ8785 datasheet also has
+> VIN_OV_*_LIMIT at 200mV per LSB and IOUT_OC_*_LIMIT at 1A per LSB, the
+> 8 and 16 factors used here.
+> 
+> If so, could the MPQ8746 be a new entry of mpq8785.c instead of a new
+> driver ?
+> 
 
-Sashiko reports a whopping number of issues against this series.
-You'll have to fix or explain all of them before I even look at the
-actual patches.
+Thanks for finding this.
+
+Yes, please don't introduce new drivers unless really necessary.
 
 Thanks,
 Guenter
