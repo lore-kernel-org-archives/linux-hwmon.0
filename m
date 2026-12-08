@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756356;
-	b=pVS2XqdVQaz4lnQg60ZviYNdNcSP2jnDdpLZQ0iTMB0pz10IZrx++8y/n0cEngCPXXsP
-	 mpYWdo9HmUOM8qkMpvk0XO1sRKYD+FyIFin5HrA+RQA8B51miu78UNoK+uk4QHyYTMcYU
-	 4jNF1r3wvFKE/lsi3k4upjnhwCprO/imNHAmUkK2Ere5TKXFslERfpbjuC4P7+DtsI2py
-	 tS6sJJV5gGhdyVZoPQrkFa9AZKIU/MF8dcij5knLKuU8tVkA5Tdamw6l+aqNBtv7IBAc6
-	 9Mcg0TSPr4cVU/vtiaaUGq/WC0vssIdxVLGg3bhoQBpUw7vYTGgEZiEHxRNTRzC22LA==
+	t=1796756656;
+	b=c6WkwJjfOYa1m8NapZDw12uPXusFldW+lmVg3ubmm4upgUJxI9Ii9MPfV+LBdyghvZBC
+	 kD9W4RYGw4ySr3ha3BSWEWJr6TyPxx0EjN18ZxWtFGGp4dnCst2RRpzWIiIRzH7xouaCW
+	 t4MYPcN0JCb3sFs4OShWbTDeKvpjH3sM/oV/LTjr3mMr5bPQWRMoJPcrskE7xho+ycnuR
+	 KX1+ftxv+c2yo5fnu30ETAsz965CXl+N1jNDsmMNKj9K2wX5bhNWRlP5UYCznWMmRHPMP
+	 PQ6gxpVrNt3ncgkv1+oHQ1DrqF1d65ABFRYQry/EcYpnJXCs37N8RtwdGZFiF5FYQVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756656;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hXpBG9oq3Uax/Pv8uC40OsiV0RrPD8PRMweppmJCFew=;
-	b=ea2qTlj0ZSqujjmYs5c0CJqf8vI8u/HQqzVPqLRkFoVdjF0CIdrlB8jrUvKn8NMz4CKy
-	 OSekHdU0T76cGYDw86WYClDaYrO0cnI/s3sPoVvo2IPL/47x06wH+VzRK6jmRlUU7wutY
-	 gXxv0RQm0Er1MvedroUxXODCHa8OmbNpdoA5kKwDDw1zL3YpgncZ4bdb4jeKet76M5KDT
-	 Bz+8y90m8XOcf7EPSVk2cG8AGITNhi2DpDhg8FIv/gCKBchfzjFzcKXWxa3AgYbecx972
-	 IP5cOGO9xNYkP2QijB4bjKVMdVQZHjOKOMjilPryO1UseCk5icV1zgewlrZa+jspK7A==
+	bh=vFNfmPY+RmmZexZYqY0H/QNsG6Ks82GecJMWILX+zdw=;
+	b=GFUcQ/EwAsUaBFJdoy7IXEIqSh8vIGxjLeiPtlO2d/cizYG3ofL/FjiNgEzsRKNke5PG
+	 r6kkmKZs39z3G6FnDb7jMFq4kYwNjmb3Li73mcugW++Ayzpfv67e1gsZK3lLDlBKwRHH1
+	 9u4Osn9VBjbTuDwdcw9iCgBulsExYwcjWQKBlsaA/M+3iJ8Lua/4felEZaqPx8dw7syrC
+	 7vK21Giwe/cmKSBClef1K/Z2gJbr51lY8RMUC4MxEU+9jm7Pq+NtJ/YLj541Y1nQ7MrrA
+	 tRa2qNznzzvZTu/D3/4k2m5ghtfx6YwpGQGOXE3MXAdLP38wvrrefNCz7nQncF29T0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As2gDyLr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMUqLWom;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CB8606A686;
-	Tue,  8 Dec 2026 18:59:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD9F5606A31D;
+	Tue,  8 Dec 2026 19:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=As2gDyLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6751F0092B;
-	Tue,  8 Dec 2026 18:59:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMUqLWom
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290191F00936;
+	Tue,  8 Dec 2026 19:04:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756356;
-	bh=hXpBG9oq3Uax/Pv8uC40OsiV0RrPD8PRMweppmJCFew=;
+	s=k20260515; t=1796756656;
+	bh=vFNfmPY+RmmZexZYqY0H/QNsG6Ks82GecJMWILX+zdw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=As2gDyLrYgL03VF9nJLEgHnE9u+1a+GdQnhMlnzujYKJRTK8NxiWyrCtL9V959fQg
-	 h4Sph7h8+Ym8IaF+u2/tlNJXroM7ezWi7dx7e6mOcvZdZNxzbUil1z/crsNcc6ynIx
-	 5COSCjrcMGZ4DQw4/dqDsT+TO2Np+6ODcd3/q00nYAoaHTFeR76+0sv9sBAqNStmvF
-	 QkTN/Y1L+XFlaA4Trd04Z9vsu7EZeNOP/Y9bvnJFpSyjkjPt+dTMZujgz+tw/a6vPi
-	 bAJbMgWi/S+C1BK32q+l/aPYgUeM69uBIa/GSJLeDvUVlLuTlncgOzvGaItStTg0oI
-	 N9PshylKtLBAQ==
-Date: Tue, 8 Dec 2026 12:59:14 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Michiel van Beers <michielvanbeers@gmail.com>
-Cc: Andreas Kemnade <andreas@kemnade.info>,
-	Liam Girdwood <lgirdwood@gmail.com>,
+	b=cMUqLWomMkF8Az3b0jcWjst2jHLbm5Q7WipLnfqie5XID8EBi0gyX52yEjs6p2YJG
+	 r4onzfynQx0vtbqGiFSRV5MOkanZNXHosOy79H/aEaob/5G1RaBz7yT0kObcZFUulx
+	 Im28k2e3TTgMdQBZsPYZKydJ2Ui6yTkdKE8XFNsxEHPf3utuaJqkIeOqvlYcz1G28T
+	 io0MKrHZnaxKjleL7JZFwWVUYYC8XTih/M56KbNO5rz+nFDSRno5A80ujYBkzqP9Ha
+	 iR/0QGFg0R/B6BePlMPShq7l8udtflL60XEYwovcK7jmZvt05FeNm5nhnZKNLcaElY
+	 4vVwUsTF7j+Sg==
+Date: Tue, 8 Dec 2026 19:04:11 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Dawid Glazik <dawid.glazik@linux.intel.com>
+Cc: Guenter Roeck <linux@roeck-us.net>, Cosmo Chou <chou.cosmo@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Pablo Mazzini <pmazzini@gmail.com>, Mark Brown <broonie@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>, devicetree@vger.kernel.org,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Guenter Roeck <linux@roeck-us.net>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH 1/3] regulator: dt-bindings: Add Maxim MAX17135
-Message-ID: <179675635399.1881602.15550756741801568310.robh@kernel.org>
-References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
- <20261202-max17135-v1-1-beae6b70d575@gmail.com>
+	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: trivial-devices: Add MPS MP9946
+Message-ID: <20261208-avenue-hydrant-d03f37f5c063@spud>
+References: <20261208154214.4116969-1-dawid.glazik@linux.intel.com>
+ <20261208154214.4116969-2-dawid.glazik@linux.intel.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -66,24 +64,27 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="XWTDZkxJAfa5dqpI"
+Content-Disposition: inline
+In-Reply-To: <20261208154214.4116969-2-dawid.glazik@linux.intel.com>
+
+--XWTDZkxJAfa5dqpI
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202-max17135-v1-1-beae6b70d575@gmail.com>
 
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-On Wed, 02 Dec 2026 17:43:38 +0100, Michiel van Beers wrote:
-> The MAX17135 is a power management IC for E-paper displays. It provides
-> the source and gate driver rails, a VCOM amplifier with a non-volatile
-> preset and a temperature sensor.
-> 
-> Describe the whole chip, including the pins and settings that a first
-> driver does not use yet.
-> 
-> Signed-off-by: Michiel van Beers <michielvanbeers@gmail.com>
-> ---
->  .../bindings/regulator/maxim,max17135.yaml         | 155 +++++++++++++++++++++
->  1 file changed, 155 insertions(+)
-> 
+--XWTDZkxJAfa5dqpI
+Content-Type: application/pgp-signature; name=signature.asc
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+-----BEGIN PGP SIGNATURE-----
 
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhUqwAKCRB4tDGHoIJi
+0sxGAQDx/hdSPLPTqxQkave0i4S+I+AHsk3mYnDMXRDoLPs4zAEAl3iTBj33UHQU
+hSXVlaM+mgbBWB2gt2liOV/NCr7NgQ0=
+=ZjP/
+-----END PGP SIGNATURE-----
+
+--XWTDZkxJAfa5dqpI--
