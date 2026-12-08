@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762357;
-	b=h3CuBNuLWQidwuercaGiL4zxpxI7ERJ+35onbbapxr44hKeVa60aneKa2OxjJPfo9RQv
-	 eHV/eo0EOkHAKyR3Sfc6Upg2EKYpJOqLuh6qfVWsoVUDZbkk5DPkZ7fiyxRvSlOdhXWCC
-	 U7TcZh27sy7kIVAdBm7QXiJmwRE1SN1NzDYYAoQ+FS8mX8gHsuKOVQAD+qRRXPZBt6QpN
-	 UsBP7LShIYBApEWG145jY/sOQcDuyPiDDm/RRJBM93SxU37gu9G58AdPd23ZblnqqXjSy
-	 0zhHF4xUosPcOMt8CdHiTOpQvdrGh+DudeFvuxlf/sdHatWwGqVHvvFisQQwAkjecOg==
+	t=1796765659;
+	b=FVczy7W/QSuqWkg+arGwuRVP7UXqGsd6/d0hYdQSMDkKpykT2MKFz99ju5RNvU3Xh3fT
+	 RaiwBjEHiSKHqKhp0DPbybMZufZVMcNMIwf+CUP/e7KKVC+I+sVzoPSAmbjIRfZHuuWpj
+	 rF46M/iRLKrYlXjqeUMsu8rnWAD7pvvuUg09h5ByfysNDcKVIGwypbZho6E2KJi5C/LpE
+	 ayKqJjaJFQVvEUDLcHAgd594VsDPY2ib0Pm/cNi6q23GGNC7iKKQ7iDc9ig0wuCpcp+oK
+	 L06tjEzN3w1dILk9LZTKi1/uTs74+AfSAfA/sqFEE5MCMxVTTvPlw+W1goU92fX/E3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762357;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FM4HlDAUp7NhZl838cBtfOwWZWRMtjS5TEYezBdoYwo=;
-	b=gZtrXC7gPJejru52uAmQpuZBdH0adkhAQCr0+CrRHo7qjbbKzC8dbioalRqqi+aweSyI
-	 7p7vvxdYazqn2JJ7djyp1krvZB62Ys2KArCFfH2Wf8JmhlJJZRGPHWyJ8ULKrG6AYWa/p
-	 75lFvhNPM2GJ72UNw0BLlRkWO4JCuffSwj8MZkEa3EV9Ixt2areR7ftWQdUPIutPoDT3w
-	 VFC/1L2OUM8ePUKKctrs5yh3QYurYjdB/KHsobF9cZkliUmQlAKrNatTvfTPzCVAzHXRi
-	 E1LcPQ1sOY4qi4MO0nIeU1WKcXeBR51BI6InEiD2F0m6X7TGEiajmFnMc5Xu9jFdH0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796765659;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=wJJMKC1pPkXR+/lv8nMbI4vxzTUejpi3OcgAO4WkGwY=;
+	b=fq+7DQDk0EDmiIV7iW++0qB7qiheLQOnxzerx89nBQK94YD0tZsngy/6/iNypXI6Tq2S
+	 hmRqajLPU3q1a7TnNInO/JIMJpIWRfn2ew89FBCISmpFp7ubpn7d42DHjGIwVRyVZnfIe
+	 2mtKvGgrVvvzTyA7IpugdvD0/9dPbFSy9l2Bif6yBJwkJP8sM3g2TvQ9en+mSIcURA5iO
+	 ll2RcXS0m6zQzFBwOwjQM+3VCxLtjWZlY58ozXmt8V9UXPkYpS7vERulwlZqhOfhmCpr9
+	 QxWQch1doy6GYjF9UG7X/S0IoJ9X/x1EH+BQQnVjp2NsA3Xf/eccUDQnFfwq5pmLJAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVG0g9C5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FzCSkDIw;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 184C2606A31D
-	for <linux-hwmon@vger.kernel.org>; Tue,  8 Dec 2026 20:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EE7606A681
+	for <linux-hwmon@vger.kernel.org>; Tue,  8 Dec 2026 21:34:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EE7606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVG0g9C5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97C8F1F0092B;
-	Tue,  8 Dec 2026 20:39:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796762356;
-	bh=FM4HlDAUp7NhZl838cBtfOwWZWRMtjS5TEYezBdoYwo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YVG0g9C5U04ngP+Y+UjF4QsToX26a4iJfWBYZOP5LO0hInCcYILJpeexHU6tXCDJo
-	 wt/tQizFnVMAGWuTvUl0R7YE+31IAHGtv+pKDJKaehWk8vqfj9qIhsaS6KoTiA4t7J
-	 y0J/71ZXsGdzkUsITH+gaM9NiZozvrc/Te2vsiNzEWj9WTwfcQIoGVhStHE087D+3I
-	 oKCuw80sRzzCGl1j01Xe48Jomr0epWAMwiT2zh2wGlFOvXDLm4trGlDxT+LTXUZN+U
-	 7tQOj6TKCMoxsXXdIu99tCykUZvCYKYz1zDM/QCWDv7jcXEzymzNpuLPwMKFxHOpJd
-	 qzVX7EbROqcag==
-Message-ID: <sashiko-outbox-257441@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND 0/2] hwmon: (scmi) Keep sensors on platforms
- without SENSOR_CONFIG_SET
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Buck" <jbuck2005@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FzCSkDIw
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id b25vxDLAtV16Ib2pGxwtBw; Tue, 08 Dec 2026 21:34:18 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id b2pFxopCo4Qrnb2pGxsS9u; Tue, 08 Dec 2026 21:34:18 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1877da
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=VwQbUJbxAAAA:8 a=JKehuDfFQZTrFoS_TUgA:9 a=CjuIK1q_8ugA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=wJJMKC1pPkXR+/lv8nMbI4vxzTUejpi3OcgAO4WkGwY=; b=FzCSkDIwpwuv7BfhNg5hfwWEml
+	CD2hJy+S4hAY4ZAcqd1KdBLWqH8Jk4CodI/O3F96JQP4Dd+eKHEjUD9nXh7ZI2NuhddsdG/zsE7/M
+	luPn2WH4I7H7Vk+UTRM/tBPfds3gVHDSLJs4kraAJGPCYgFDPoO4ZE5bANtfVSmb5tON4J5XL45SO
+	fTlhl2BDkqvw1hCjlKutNe0vUCBOJJg6e6mv3IupgeEkVv0rUpvEGDsD3Ku82clPUGovH7Xng2LTf
+	jIlO4ETSPOVYQLjJELoTG5i2PX89JNXA6Vw/BIyWYrRlk0FnHqlW72sywBlStZhY9VAKnrnoZqPvb
+	LLJydmbA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47056 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xb2pF-00000002uaD-2L4I;
+	Wed, 09 Dec 2026 03:04:17 +0530
+Date: Tue, 8 Dec 2026 13:34:16 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: James Buck <jbuck2005@gmail.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+	James Buck <jbuck2005+linux@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH RESEND 1/2] firmware: arm_scmi: sensors: Report a missing
+ SENSOR_CONFIG_SET
+Message-ID: <d7bd656f-6635-4be1-9531-f42a4520bfbc@roeck-us.net>
 References: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261208-scmi-cfg-v1-1-d5c3308f348d@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,10 +87,53 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 20:39:16 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-scmi-cfg-v1-1-d5c3308f348d@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xb2pF-00000002uaD-2L4I
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:47056
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 10
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfIcYsbU7x8jD7ZCpZmLHAoXFJ9Lh5iZNt8u+e9Ppa4lEA7w+8x3nHfyYBEGdWMHVZ4DkVekys+0Lx4YW/j6+WJ6gIAzBQmO45KhvxOIzZm82tMxG4ZOt
+ u11oeBfixLZXSiycVGTbwksWFC01nx1SalS/vQLE4EkGObggPi1bAbKr4HNA7bmpxMp74XVn4rtiHXlK4RTNw7hPVCBivMwOl4SyCtEKf5RTyzlwKNhGyRoj
 
-Sashiko has reviewed this 2-patch series and found no issues.
+On Tue, Dec 08, 2026 at 03:26:52PM -0500, James Buck wrote:
+> From: James Buck <jbuck2005+linux@gmail.com>
+> 
+> SENSOR_CONFIG_SET was added in version 2.0 of the SCMI sensor
+> protocol. Platforms that implement an older version of the protocol,
+> or leave the command out, still get the request from
+> scmi_sensor_config_set() and fail it with whatever error their
+> firmware picks. Callers cannot tell that apart from a real failure to
+> configure a sensor.
+> 
+> That matters since scmi-hwmon started to enable every sensor with
+> SENSOR_CONFIG_SET at probe and to drop the ones where that fails: on
+> such a platform it now drops all of them.
+> 
+> Ask the platform once, with PROTOCOL_MESSAGE_ATTRIBUTES, whether it
+> implements SENSOR_CONFIG_SET, and return -EOPNOTSUPP from
+> scmi_sensor_config_set() without sending anything when it does not.
+> 
+> Fixes: 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they can be read")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-scmi-cfg-v=
-1-0-d5c3308f348d@gmail.com
+Applied.
+
+Thanks,
+Guenter
