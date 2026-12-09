@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815709;
-	b=EDUKRJFvOox/JOOG7i+eeUuw9yx+hwMrwqD+CVPXLVG60b7BmxJWXQmrCix4L3qtNWwR
-	 tR7cClqOVl6y3Qzud6jcRWx2lJGLyoZeVozUcrjvPOHPY/0Z9o8SPEbx0jMthOFUg2l5f
-	 cW7oLig6IuoU6Dgv6XUunnBmTCU+imIhLVTtgj6MSxf/ywkPrLxTRsZT5tROP0t/g5LU7
-	 4JjlUqUJ1e/LnRgHzjzPNI5OgzlQXp3/w8QpnUFms8vw1cnjKl7q08DaEssOvwUMgDAdD
-	 P8Zz7Uglqm78I94giBlijXw1Qhm7pDdcLvy9JcWgtgWbLUhLyVAuTWVfG1dCxlvMNXw==
+	t=1796816113;
+	b=VtA9zzAHgnS4zDuVPilD3nLwbtpEQM4PHPcLb9xohz+zVfieDXGex2xVFpVmlDf7jPkL
+	 2ZlUb5gN2XmR6o8d6iR9XJFUoHjGQQq24JWqT2inID4OmHA1CjMK5l4XS4jj8TXoTCXyP
+	 F9Ku4QUTKNwmpWsNdXazF0Ek19nHao913rSGfOqiJGTWMvKGpCYSGBCPZbx7bv2koCiLg
+	 j218zJz0Fb0MpPfHGPOWJBiZUeukkNFlvcdz6gH7spZ6lF5APadMRJdAcccXmNOceH9QQ
+	 jx5yJ9uu7u1+nUejDOyDvKehDgBg27xRA7/k4d6NXWRgHzAv0r9TmH2It0Lj2DHrNMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815709;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
-	b=LOQqBv3CdHVnNSfNmUiGGVl1I9hL2wi64PFBIbbpmziN83wwSnuvpY3takODJI+Xojss
-	 2ybtZQnUKEEEHc74joMaTF/2gkaOVSNxWdTHgSK71+GQxliY68Wq295pUp/2cZLxNCmHk
-	 ZbdIocVmM/DfCjrFAPt7jbaBYhfUXX8Wb7soXMpQnofjc6cY6uXMy+aJUH6Bjk9p+KnEh
-	 adI2E8gMBOQGuF00OTktUDBZNoTDhoBos+WoZHxZNb4vOrJQ89d4K4mLbIri7uRZcO2q1
-	 75D91sDWPUpDRIR/rr6l1tmjCCkaIh9x4xMtFhTW6Hsyxibwbb0tM41oJXcVgiTRQGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816113;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qQEmXVXOGEzpIMbofzje1hQJFMz14WvS6EUTULJ4As8=;
+	b=DQ/i11wU7qveWoM+fZgdOYUBT7tqvTeq9/nMQiLVD2f/XZ8FVczXs7bHM837i7+ntNZB
+	 od/dwvYYMrBne3yiAuG+Sb3YKkVTt2wImSQlN5vFND3Xp8NkD97IXvCAxsGpBFAbt1bEJ
+	 Z8V42ymLSyVeDYM7j66MJiIa/+QtlGJzGNReEMiyF3qWuNOd/SaLQq7JSe8bNS08SU9GT
+	 oiLzUZX5Fd5/HqNtpJJ+slAdRkf0iEwV6M/X5husDg93IVb0TStHzXnv9or7w6yTpuScC
+	 WYYLhtUjfgxIW6yybLPJaw8VuPNnxljAXOMM+UGL6MivkGLBpVVH6/oxMtFUHeELCoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dB9nXyvc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90907606A330
-	for <linux-hwmon@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE778606A31D;
+	Wed,  9 Dec 2026 11:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3DF1F00A14
-	for <linux-hwmon@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dB9nXyvc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E105E1F00936;
+	Wed,  9 Dec 2026 11:35:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796815709;
-	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=eepOkVW5qnSa9md/oLPBFtUQ8ZeOG9OPokShclfKrONSoM/3lGIX9d0ogEYyFuPFN
-	 rhR/eTMB4hfbv7AbGdXUm5eJRJropoV4UDCsqnGTqSrFIbHf3+FrfLAJDj35dmX6+f
-	 NFqMcvevUExaqE1I9yeCTT8gNj6wmPYIH9+yQOGOaBvl6Fns0XSIWdYi+y6KJpW35C
-	 USYUUl7963Gn5C/OVofZN2Bo7DkdWcKc4yz5u8j/D4TnG6g/tbtXMFmxPahAEXpSsw
-	 0sr61V7+sG8ZDXnHhHHde3P+QwVxxqrb4pNLBW+5U8EqUilrqWWFjEyp7wE+Kmi1GJ
-	 QAVGEeWTY7H3A==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso7303531fa.3
-        for <linux-hwmon@vger.kernel.org>; Wed, 09 Dec 2026 03:28:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFQDuu12qszBhcCN3iPUMilbQ8lVzcgvjZc0fZE/hnN7Pkr5ZNY63KCcoP+ajkr47UC9RnK1a1YDO9ivA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOgvv1LXbXr3YAkBDSqfXIrIGPIjM2OkMKg/48ZzhL5Tu3Q4Gh
-	oXMC7HpQuMEIjoejx7Qa0axLPG/wCtyEV4gmdM8k15dRKh0aiWCF4ExqdeAKOe6m50u6BlS0Myb
-	/dDh3TNwP2Tm+X+eviK1KGwGUI1f0Gdc=
-X-Received: by 2002:a05:6512:1245:b0:5c3:3b1a:1c9 with SMTP id
- 2adb3069b0e04-5c3b4bfbecdmr678541e87.50.1796815708068; Wed, 09 Dec 2026
- 03:28:28 -0800 (PST)
+	s=k20260515; t=1796816113;
+	bh=qQEmXVXOGEzpIMbofzje1hQJFMz14WvS6EUTULJ4As8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dB9nXyvcIiECFOmNyQGZD8WpoH3uiegbX2uieNIe/cekVsHyPN96JftW5FHNtAVzQ
+	 OP+sBsc8zc4lcVgwWQ0ZG/k+jXr9+fMR1wW32Wcy4TcUqmbDhmrV0HxzQGKjSs1aW0
+	 VzMTCPLPUABd7fldjfEIbBYqRJ5459i2FdRwm5FGx1FTW++q01Scw1ya3g4nh5d6Ea
+	 H05SVBNBD1kSuetiCwpKeeRL3C/JrFPqyboOvzidG+r8vjVOeTdXOO5Goli1/bG8yY
+	 HaPgMVYt552YxqoUXcPtzxTDF9LTA82on01A32NYtqJz4jG9fChcFDxwG91Jex7P6n
+	 5GsJ4kiBtYx4Q==
+Date: Wed, 9 Dec 2026 19:35:08 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Daniel Balint <dbalint@google.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
+	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
+	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] iio: adc: add cros_ec_pwrmon driver
+Message-ID: <axk87KPkjKPdnHep@tzungbi-laptop>
+References: <20261208115556.3427527-1-dbalint@google.com>
+ <20261208115556.3427527-2-dbalint@google.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,62 +62,44 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
- <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com> <20261206230741.12ba0f93@jic23-hlaptop>
-In-Reply-To: <20261206230741.12ba0f93@jic23-hlaptop>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 9 Dec 2026 12:28:15 +0100
-X-Gmail-Original-Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
-X-Gm-Features: Aa3M54qPHZmWAfwJSCKWflfuqRMeDbNuNUkPVneQlyhIe35M-zz2aROiaj2aUH0
-Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
-Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, andy@kernel.org, 
-	antoniu.miclaus@analog.com, asahi@lists.linux.dev, bp@alien8.de, 
-	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com, 
-	j@jannau.net, lenb@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-iio@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-rtc@vger.kernel.org, linux@roeck-us.net, mfd@lists.linux.dev, 
-	neal@gompa.dev, nuno.sa@analog.com, pv4k@odayny.com, rafael@kernel.org, 
-	sven@kernel.org, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208115556.3427527-2-dbalint@google.com>
 
-On Mon, Dec 7, 2026 at 12:07=E2=80=AFAM Jonathan Cameron <jic23@kernel.org>=
- wrote:
-> Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
+On Tue, Dec 08, 2026 at 11:55:55AM +0000, Daniel Balint wrote:
+> Add the ChromeOS EC On-Device Power Monitoring (ODPM) driver to read
+> onboard power-monitoring ADCs (such as PAC194x) wired through the EC.
+> 
+> The driver interfaces with the EC via the existing EC_CMD_PWRMON host
+> command API and EC_MKBP_EVENT_PWRMON events to start/stop accumulation,
+> latch ADC accumulators, and expose cumulative per-rail energy through
+> IIO energy channels and a triggered buffer.
+> 
+> The driver is intentionally buffer-only (no single-shot RAW reads), as
+> EC_PWRMON_LATCH snapshots all rails simultaneously into a timestamped
+> frame.
 
-> > I did some variations of what you're suggesting in the previous version=
- of the driver:
-> >
-> > https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev=
-@gmail.com/
-> >
-> > But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of cu=
-stom interrupts, so I removed it.
->
-> This is how it tends to be implemented in practice though there are other
-> variants of impact detection. Freefall is always all axis acceleration ma=
-gnitudes
-> are simultaneously below some threshold.   Where possible I prefer to
-> describe what is actually being detected rather than the vague naming
-> of these events we get otherwise.  Given the conventions are old (go
-> all the way back to the first IIO accelerometer drivers) I'd hope
-> userspace figured it out by now. In practice,
+The patch looks good to me, but Sashiko raised [1] a few issues worth
+addressing:
 
-OK I believe you.
+- [Medium] iio: adc: cros_ec_pwrmon: stale MKBP events corrupt subsequent
+  latches
+  - I'm not sure there is a good way to prevent delayed MKBP events from
+    corrupting subsequent latches given the current protocol.
+  - Skipping in cros_ec_pwrmon_notify() when queued_during_suspend is a way
+    to handle the suspend/resume case.
 
-Gnome's iio-sensor-proxy does not detect it, so that would be
-an authoritative reference if someone would implement it.
+- [Medium] iio: adc: cros_ec_pwrmon: PWRMON MKBP events trigger spurious
+  wakeups
+  - Avoid treating EC_MKBP_EVENT_PWRMON as a wakeup source.
 
-> the kernel is generally
-> too slow to do anything much with these anyway (as it was about parking
-> disk heads before the laptop hit the ground) so they are kind of there
-> because the data is there rather that because it is that useful.
+- [Medium] iio: adc: cros_ec_pwrmon: missing PM ops allows latch during
+  EC suspend
+  - Stop latching during system suspend.
 
-One usecase I've heard about is a phone making a sound if you drop
-it, so you don't loose it. It doesn't require very fast response.
+- [Low] iio: adc: cros_ec_pwrmon: timeout race discards complete latch
+  snapshot
+  - Check received < st->num_channels instead of !ret, in case the last
+    event arrives right at the timeout.
 
-Yours,
-Linus Walleij
+[1] https://lore.kernel.org/all/sashiko-outbox-256451@kernel.org
