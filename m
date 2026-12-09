@@ -1,23 +1,22 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.147.86
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.143.35
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796859127;
-	b=5DF/ndFZl6XCD3tjoTWx/xidAiYywNQI/msh+2bIeNqPaMBnGFhmv10YrvxUjV9jSZcq
-	 uLGGG4/b5Q8YGYVKAhWVhoTOm+kKCr0VSotIQPtTXE09EDtUAf/RthKO6VlNWGPLy4Y4y
-	 tnafmBeI2WzmPC/aKjLmvdD9fB+kYbgbyBcSb2i7koXXLPC3GwrrYBD7YH/wwohhyz6yj
-	 eKAlpApGmjLJPokg6A/C6MHa+4lNRygg+bQFqID/It3G3PFAkrC3gQf8Faz1KErF2O/JK
-	 E9KFkELHrtQDxDR89NBx1jzoxrohYHnKqFgGwh2OsEXzwc1LRuCxN1cZWIndq7ixB4g==
+	t=1796859128;
+	b=OpqgQ0Q6Xgycb24EZlo9jU2QryPKXp+bAtJvqUYFgTaoJ5lkFobPq3ezlMA/5vJRjcUd
+	 aN6JsKCbko++v0J7Rr+HzDSYyuR/J9kczj434FFgN07aqND/5+/3gW9VG853K97P//kUd
+	 JMHLDzEHBGx23PthnJ/JJeK90ypEEQTGKvwbiw7Bgprikd13qP86UC36B54gj/NScqcVV
+	 5QZ1E8/J+jpoMHvtMZpMryukYK/flW2kLKiiBWQAI8j0f28Q+pAwcWrF2NbV0ev8kX6xP
+	 1N2ZXS53NG/L1RDiOy+W+FnKvFFY85xBSJI0LEhug1TbDB6CtIVV51B6uiAZoryvdcA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859128;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -27,58 +26,56 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-HPE-SCL:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Reason:
-	 X-Proofpoint-Spam-Details;
-	bh=+lsKSOgqDLfaG0PQiFvy3ErFJlsy0iX8iq0ygYSJjc0=;
-	b=GbE9l1zm/y4CiXvy2SEHMZlMghgOqhfOXHcFuAcRIqWPkod1GWfTzRTNLEnqzvoIU5/Y
-	 weL2uZLkDmDJaoEEBALH0UPmaUPWnx1tJsC55Xqf18RWL05xisbR+i13CLjirTTIQTVYu
-	 uV29KXQf+zd3exl1Kx2UyWuZvQPlcYJas/0sll/7oTsGzQmH/Wh+YDABvuBXVqu/+2sTO
-	 ZgIC9Oq0mr3DWn9fL1Cd6zpnjhUzetV17dTwAWzpVR0sH+PCVQEEhrkR3DFFdXiJbUVuR
-	 fQg4XHfCUCbtrHc5ScNYoQe5NjrC2i4NOOzAYV/r6UKccl/OLq2KfW7Y9+Pqm5wiUcQ==
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-HPE-SCL:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Reason:X-Proofpoint-Spam-Details;
+	bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
+	b=fIfJiS5rpzCUMBZtZ6Rs3gdODIOacxos9nKM0mxJGWSs06xY1+VrG+7+dKoWklum9D9R
+	 5WRI5zXxC0XU31JjAoX+U3BWuXYA7LKH1Gr258lVZhMBqYNlYyNKjVM4JIR8GjYuMqghP
+	 jan8/IGNvRL1OI8Q6Y3IF8kfzneHHxb+upXZh21za3sYPgUFVlmtDwFV3BTPsnSw3wR5S
+	 dcIBp2t8GjiK7hpiqt/J1+DXjIPSPpvA+BtGexwawQ7LIH2iyw3wntR7f10cF3npxsLqu
+	 5T1E49K2H9/sgFyeEJpZLz26vjtdNGPbRI8ornP0gyEfXi5+38J1/afGTBXlWbwCYhw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=juniper.net;
 	spf=pass smtp.mailfrom=juniper.net;
-	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=gzQz+QEp;
-	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=jqWxXw45;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.147.86
-Received: from mx0a-002e3701.pphosted.com (mx0a-002e3701.pphosted.com [148.163.147.86])
+	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=IPHqiFct;
+	dkim=pass header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=PKtNEstw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.143.35
+Received: from mx0b-002e3701.pphosted.com (mx0b-002e3701.pphosted.com [148.163.143.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8237606A31A;
-	Wed,  9 Dec 2026 23:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8237606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE071606A334;
+	Wed,  9 Dec 2026 23:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE071606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=juniper.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=juniper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=gzQz+QEp;
-	dkim=pass (2048-bit key, unprotected) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=jqWxXw45
-Received: from pps.filterd (m0148663.ppops.net [127.0.0.1])
-	by mx0a-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9K21Lv835366;
-	Wed, 9 Dec 2026 23:31:27 GMT
+	dkim=pass (2048-bit key) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=jnprhpepp0429 header.b=IPHqiFct;
+	dkim=pass (2048-bit key, unprotected) header.d=juniper.net header.i=@juniper.net header.a=rsa-sha256 header.s=selector2 header.b=PKtNEstw
+Received: from pps.filterd (m0148664.ppops.net [127.0.0.1])
+	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LrDip3870463;
+	Wed, 9 Dec 2026 23:31:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=juniper.net; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=jnprhpepp0429;
-	 bh=+lsKSOgqDLfaG0PQiFvy3ErFJlsy0iX8iq0ygYSJjc0=; b=gzQz+QEpik57
-	weog1Q0++WJ8+h1rzETq3D6BmavE3XyNWt70QNthSlR793RewAsN5sLAcnSX3/Jf
-	jdPfi5YCkHJMRVRMk/u3tWkBawjXqYD9y+g+ply0clttaaJ5TNpT2FK5/ZI/rfdt
-	sXCBF3FvOwfpyCDB4vuGsql3Mfwt+QRpBuK7xIgbj+8jLSBX66qQA5Xmad4pGUSU
-	vmvPeIwicK52q/XnqJaDLNqhN6+MzRqj4NtvUR3l4QZLSO4gTYUdz17HZ9wozisj
-	y7sDXKY7FtcmsoZgtd20GL8kLz7yKORJgkGQ+hhvmY0m0dzNH2E9cUCJcjOr8HEM
-	zs2d4/zuhA==
-Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11010044.outbound.protection.outlook.com [52.101.201.44])
-	by mx0a-002e3701.pphosted.com (PPS) with ESMTPS id 4jfajhwk4v-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=jnprhpepp0429; bh=k3IpFeCQr3UTez7BbI
+	Lbonmg1mi/oWDNnEbCZB/ILM4=; b=IPHqiFct+7nz7nT77HdrgbdWt7x9O93TcZ
+	R7o0VlnuhJYXHAPze0jPsojvZ38BrvkmWudDtUGx3O+kTN8xqMEkZJNh6oIkZf2R
+	oz79963DO76xl3uOoWZb1sMmedhvdFVAbj9mS+8kzR5MFSBs8031ZA4m8STAkkQL
+	5gQGQrXkjU6f0HW14O75dwBKmfnkb+DhqHlOekFmYdM9cXFMMrrcvdOz//pWhsha
+	KY27TrV5W3tqac4oFVOHtr9fses0s1nY9V6ZltwRrd+SQPygr1WenB2ySg0+RVon
+	hupaqKoDrkJTJ9YGP4gLDBwH4IMHMBGql6dKVne5B7GijUuH3Giw==
+Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012033.outbound.protection.outlook.com [52.101.48.33])
+	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jfawb5cvj-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 23:31:26 +0000 (GMT)
+	Wed, 09 Dec 2026 23:31:19 +0000 (GMT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UULt/Xssq4/sRMZ98l9qWhmoBM7U22aS0h1YdvK0/2zI3HhaTBIWK2CfBgmhcWB1o8EvjKf/n2d+/9+i+rPr3s2WRBYIxdgGAm+jUUWFux2HUs4eI5m8gHaHC7UBW+gsncW+t6ag50oWGr6onQuDXtLE/qUq51a7lXrLnd4v/v4ofgqfazspfnqSNX1L2sZXmrMy6qfJFQHFxsZJWBZFOgvBzSVHoc14XyNH+EPcCY53/Kpv3AGEIspoK/SMdIs1UQo5/OI55W4+ORG8ThNY71NJCovwy0/Zktyf6BX8+NjZpymc5IVWRjqMqbHb7uN+VvddxntEORu8kwD0/y9gSA==
+ b=Bw9dkL9pas4MR1IFrGSraiOmJpi7ZKdmh1EY8owxVNo1POe+CmKqr+WZNS7/krGJo4c7cIwOjFzptUY4WIExHoHouugogctmgXgj3601uFrBlcIV75UaIK3Vi6RwAMzKIPbGfDGViKrExTyxr9MuThPL9YN3o2HABhl7wQbkCC1UTCh/2xqIbU2KCFdDQ2LXCUV7AFjtLHfU4Xm8LZZrY4SEW0Rplz/mZiUAYhnATZJuCvjAgJwsMAPPXaPYxugtogShSjenHnrP4SohBUnAzM/ijHlTkTYGINkNrm+5/NQ8xhHAjww3UbWKZlsRkuLsTMaV8NoY87NsWX/61eK+Gw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=+lsKSOgqDLfaG0PQiFvy3ErFJlsy0iX8iq0ygYSJjc0=;
- b=k8mNnWwZzXHkoeAQiK5i5XPTofiPnvZ9pO/6SfcCknmwtkSAso+oq8cZMdH2GxtHP6Niv3Rn6mcmgtA5CzyzA6oQHflQ2OCcAhOYYaTlQSE6cDSo5dq60RrxKKv5gJIHUf1Rampg58W7Kt9+64N3TFtZcaZkllK8XGUBXZvGFXPUjgs/dwRQcVPdx+K7YVNifJzzsCAmQz9F+dEmHWmXfraQN9nFsx5NOw/faTraggoaujg9LUvWo2ysBMSfqqLlZhopJ4YSVxox9hd0lm4FdwHmGn/1HSG+bRE+Yq1F1KPs0q7NHNBe/naJYrFpy6lxBs2Vwbt/c9Al65oxTwGbzg==
+ bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
+ b=jQYMlsF8MRz/gpF8t8SpkmySgBO/W7RApogKmlYohb8NXR+0a1jqpSAwVgZYn5HsTeUxaBUg3ik55UNoald059RcWFzw/DVqUPdwt6LjQ9bEB817gGuVGA7hZquuxdfoQyxn0t9abqLDYjDbLX1KZxshcDjtAX4KdF5zKKwYkGAOL12sBGt7bMcCcjsPXpHWtI4qZqctw7ouATaeeiQTL8Sdl+BrPhgYP7PSycp2V9qpbiRVdZz6k5HLfmsrAb1W+xNf9fOw81a0x+8XxVb5ELT1jQ0GMlCPpA954V0rCyQiTbEdSIITMn+p45QDX5R1uwG86tmPUCeca/SZYN8Pnw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
  66.129.239.19) smtp.rcpttodomain=roeck-us.net smtp.mailfrom=juniper.net;
  dmarc=fail (p=reject sp=reject pct=100) action=oreject
@@ -86,18 +83,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=juniper.net;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+lsKSOgqDLfaG0PQiFvy3ErFJlsy0iX8iq0ygYSJjc0=;
- b=jqWxXw457OKSJ1D6XryiUo62gTEQPvN1s2GclSa0jizVCKYkwAoloy74eEtuZbN6i3xkpntjqQOP/lg/e3YeLMlY3P9siXqRSF3sMO00tumpsOVF659muqC2BNBLUSTITaE2VueVkRUNUp42/6k5PPRy/0nNHADu3qG0DtXf1IauGTJIEAZjy1vF0ZzjU8WiVPKg1D/PL0gU8q4vxVAp0j9OY2+sVTksLa9LbbDAH3IdByXiJIK1MXB/9bKoU8qxKuyKaEDbkqUCJGI8io/wpWsaxzlCnrW670Af70sdF/3TVulZrOapuJqjxXAB86phhEwx63UwaNcwB05ln6LUaA==
-Received: from PH7PR17CA0052.namprd17.prod.outlook.com (2603:10b6:510:325::19)
- by LV2PR05MB999083.namprd05.prod.outlook.com (2603:10b6:408:3ab::8) with
+ bh=k3IpFeCQr3UTez7BbILbonmg1mi/oWDNnEbCZB/ILM4=;
+ b=PKtNEstwUOK7i3tqp4WPQ73lkN3LT12MAZC5NB8e8x1b7tgCiMY9kW9GHeSpExglVADjtaZxX+0JrxxUeLXAvW+iw1oknHEEOffWudFFBbQird+1Ytmzzd4190vEfUdHL/aA4oLWkrFUG16Hrkt/mXQulXAKLDUwKRAgrWx3l0ELI5yq76q0ofj6KlzoXXKZpinRIJO1LJpkBLciXpLz4rBmvwajZl/tu3M1JGtucwObvV+gghnbBzNWCs1UQ2mniZt5nHnkNiH3rnEfZsfh9EugH1TjFq2OwK6/yQcs6bB6xg/FAoEc8ec9IRY6MY5+AQy9UoJtvpRYw/rlshwhhQ==
+Received: from PH7PR17CA0063.namprd17.prod.outlook.com (2603:10b6:510:325::27)
+ by DS0PR05MB11257.namprd05.prod.outlook.com (2603:10b6:8:28e::17) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 23:31:24 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
+ 2026 23:31:13 +0000
 Received: from CY6PEPF0000004B.namprd03.prod.outlook.com
- (2603:10b6:510:325:cafe::73) by PH7PR17CA0052.outlook.office365.com
- (2603:10b6:510:325::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed, 9
- Dec 2026 23:31:24 +0000
+ (2603:10b6:510:325:cafe::6b) by PH7PR17CA0063.outlook.office365.com
+ (2603:10b6:510:325::27) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 23:31:12 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 66.129.239.19) smtp.mailfrom=juniper.net; dkim=none (message not signed)
  header.d=none;dmarc=fail action=oreject header.from=juniper.net;
@@ -107,19 +104,19 @@ Received-SPF: Fail (protection.outlook.com: domain of juniper.net does not
 Received: from juniper.net (66.129.239.19) by
  CY6PEPF0000004B.mail.protection.outlook.com (10.167.247.136) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 23:31:24 +0000
-Received: from p-exchfe-eqx-03.jnpr.net (10.104.9.50) by
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 23:31:12 +0000
+Received: from p-exchbe-eqx-04.jnpr.net (10.104.9.87) by
  p-exchfe-eqx-04.jnpr.net (10.104.9.52) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37; Wed, 9 Dec 2026 15:31:13 -0800
+ 15.2.2562.37; Wed, 9 Dec 2026 15:31:08 -0800
 Received: from p-exchbe-eqx-04.jnpr.net (10.104.9.87) by
- p-exchfe-eqx-03.jnpr.net (10.104.9.50) with Microsoft SMTP Server
+ p-exchbe-eqx-04.jnpr.net (10.104.9.87) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37; Wed, 9 Dec 2026 15:31:13 -0800
+ 15.2.2562.37; Wed, 9 Dec 2026 15:31:08 -0800
 Received: from buildcontainer.juniper.net (10.104.20.6) by
  p-exchbe-eqx-04.jnpr.net (10.104.9.87) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.37 via Frontend Transport; Wed, 9 Dec 2026 15:31:12 -0800
+ 15.2.2562.37 via Frontend Transport; Wed, 9 Dec 2026 15:31:08 -0800
 From: Debjit Ghosh <dghosh@juniper.net>
 To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
         "Charles Hsu" <ythsu0511@gmail.com>, <linux-hwmon@vger.kernel.org>
@@ -130,12 +127,10 @@ CC: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
         Conor Dooley <conor+dt@kernel.org>, <linux-doc@vger.kernel.org>,
         <devicetree@vger.kernel.org>, Debjit Ghosh
 	<debjit.ghosh@hpe.com>
-Subject: [PATCH 2/2] dt-bindings: hwmon: Add mps,mpq8645p compatible
-Date: Wed, 9 Dec 2026 15:30:13 -0800
-Message-ID: <20261209233013.3461244-3-dghosh@juniper.net>
+Subject: [PATCH 0/2] hwmon: Add support for pmbus mpq8645 device
+Date: Wed, 9 Dec 2026 15:30:11 -0800
+Message-ID: <20261209233013.3461244-1-dghosh@juniper.net>
 X-Mailer: git-send-email 2.25.4
-In-Reply-To: <20261209233013.3461244-1-dghosh@juniper.net>
-References: <20261209233013.3461244-1-dghosh@juniper.net>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -149,93 +144,83 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY6PEPF0000004B:EE_|LV2PR05MB999083:EE_
-X-MS-Office365-Filtering-Correlation-Id: ba3699be-f0e4-49f8-2a7a-08df564c8a04
+X-MS-TrafficTypeDiagnostic: CY6PEPF0000004B:EE_|DS0PR05MB11257:EE_
+X-MS-Office365-Filtering-Correlation-Id: 35626d37-a3dd-4d43-6bdb-08df564c8318
 X-LD-Processed: bea78b3c-4cdb-4130-854a-1d193232e5f4,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|7416014|376014|36860700016|1800799024|23010399003|11063799006|22082099003|18002099003|10067099003|56012099006|261021121427099003|261102123227099003|261009223027099003|261026121527099003;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|82310400026|10067099003|261021121427099003|261022075727099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|18002099003|56012099006|11063799006|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	s2TU/QTbCt1RPpVgmAm/0shPJ6hiAyzbANmNKnbPlPivaETSwpiVTu6XVvton02GqRfc+JZrcdKaeNe12+V9XOX8QqOYbKK2C194qbAkzsMTipNTyiTArESBzC6O/23D/AKqa+lVXG4PN7/F+4Sb2mLPtLCtUBk9OtMtkUoNIVB59D96Tn9OuOqjnmOpE2iHquzkcgkhF2c4ajtarDOMh0zV4tiMnwWG2PBjObM8m90KgDDlAZRl5AQ0em3h0tjb2nXZYeuk7ySioWbZ9IcXzur3Rs6p0XMmYkijkmH/TLlROyTniRRVvso+jjhcUYuc6hCiFk//lyq8PQXvkSK//QoDa5dj0VcRHjJ2ugQNBK43X1Ss2szT0Jln/BVUHY43EQwFjfwMHUkGhvIBmqZr4AnsVezf1OjPrWZ+Xt3O23g7CEhs+VJiAbwWIH2UpPxNRvlvriqb8atC5Av9nk1ztP0FjlYhmlRfMG2jlN5ErksDUkXcBYcuJwm/4nvMF3k7fkpX4bc9XByoyMP+/j1bClA93Na6/zEzIJ9GhqSCAMMa/3cE+D8QyKyyE0O8Y1yl+3MbVi42EGhB3CsWoEMVsssk/eYgCkj1oq7mNyecdj6Gfjg82zj296Za7GAU14XR8390i/tBOtNxfYzBcxheXNPrwA5wvygixsmD7RBOW4fDxqRxv9kGQnvCVT3jxgT2I4qnae1vVvTUHh4GYZhL6w==
+	WTymBQx3v3h9jnR5Z9KAxVuRxD1roB4LThfQrABHpF0KargaMe3E77NjUCG0Xt88zEtuagbpTD7RVFkP9zU43CYo8lWbVD1CyRdXf/E/4FGrhZbClSZd9Hyf972U2IK76qV3K1aema9E3HH+oLnYgIgwUOnE0RTFPmHywObI9MNLAB2GQ3P6dtjw9fcZKiC+wCmlA8h/EzpemZtEfJ4G1LXZs4jgUF1Np60XDkJ5DS+kOvNLgXdq9QCR8/974X5ZGBD05dtMgkCt/f68963LQdiGJS+mHIXS61WrMFqW/78fE3PF7XiyyvW36fJ0cTyUPBwwl3GHNDDaZqV7ldUrc8D+P/sZnps4ll/ss8BcdgtWtqHJez1SmJCxOxgFZo76jFsOh51K0zblNKcpwHfUfYLbsz0npaBcQJ/sYQeqnrhPERWIKGOlMgaKFgySlo/IGsRdn2XYi9BbGDyv5FAdG9HIEJgDF/GGS5r+XuQ2wWek8Il2KKR/AcpmnlarJSSk2CmN0OTLnCW3HpnWHx2qmHuF6QGXSbIvGS2Va30n5xgJNQAdNdUNYHHR8VZwpvSUJ6gGwCY1/g7aOXAc2etD5IdDBRH9U2w+76ZfODQXLuNDrfjpsF58velBTkTMoBuJ72Vewmw0vkW303flk9NtGQ==
 X-Forefront-Antispam-Report:
-	CIP:66.129.239.19;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:juniper.net;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(7416014)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003);DIR:OUT;SFP:1101;
+	CIP:66.129.239.19;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:juniper.net;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(82310400026)(10067099003)(261021121427099003)(261022075727099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006)(11063799006)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	XeyyvsaQ/oEeh8nYDMUGuQNFtq9kDAdVaMEJ9yCCmijpPFOWOuKpFaxwyDM4CL/I0WtYg8SJhsqp/nzeYD2pEoO4JrYXoxTs9+POAOdfciOFQ3pDREDOaF+/SoyQXUqNPuCw7kzMf9EzLlOL+3vSh4wxlW4g6Ns4A+jPD2rSboHGioQlnpz9jFennHq+lyrzO+U2g8oiBkxe/qFWFP170xY3rzHIDp0EtcsJehbOTf/YNJFVEdbDtAVhcJa4nzXOX3dD+mAjEtMG/gfgk/0s9WcQM23DfYArmX2bV8e1ipP1gr9rmpVkFGbsPqZx91PsF0xUsLxNqO2iBoUUTVWp1w6IOl9OrupQfy/vcBCf9GuyQ93fwxAfj83BIFv+5T0VgolNR7ykbrkH/Isi74flL7/C+A88oZPm5yDe83BEKynN8tj2V1f0B9OKdjmInxbd
+	+yxEQaz4ZWPQ12ADN6Fv14M/En0fQB72zAMhl6fiYUf24AzALOB/UqiA4soujBPF6PIsDbgV1EPWNQ3txH8X3xdmyw4nXXcWK/JjV76CI1fToxrl6mr2rqDI9Wwm5y/G8EvenRgsOj4E5v/6CiDPcOUdNJnFHVUIgivo9t4P/amkCpFHlh+HrqS7S22hsYbH1AamdDI+wCczhcVFRxRYbr2wfVso1bFggfctVLIyA2aKrj982kbOimVbL87ctov3v/lwcrQHf15IW+hlOgU29DxTifHqHj52xE30SAYOF5w9gkDxxqtkhwyMqGPRe7nzerGJOz/UASZ2tw7JKxpXpG++YTwE2848MmK905PWvM2JfXoyaVARpqu3xmryqAOi47gQs4M27yNyYTf9LbOx4Ao1H3aYv3W6tA+xIgLEI6FChFfvtmTmmQJp3kW9iOdD
 X-Exchange-RoutingPolicyChecked:
-	cyF5s4Vf88KFYeLEGMUNn+Fx9odogCT2YlTNWc7po9bAb4fXkjaa0SjpfsI3yOe+Yses97Z+9ZPeIoG7DjcoL2RTyr58RTbQeP4lNb/L8LvDpEelQw80Th2IToywvAcJx5Lcl/WiO8f0otkre3kpqdOnU9sQFfPIVVR+WCpoRbXNs7hMpUpuhuj6J8lJQvjhvcQUgqD3gmUIA94MFLZhbrL8tBXBrkJCfrzoCjYiMXbXbnELWP2EwpxypBIjkAsFSoGRP8pv3nkM8H0kKuaKjhO5JAUKunb0x2/puQTG/SGCZLXV0sv0pu/42WQTzpFoHD3KuNfmnH9Au1hac3C27A==
+	O50VfXuPUT4KpWJfkfuBq1dtJY9RX/5aA+nYBe2cGgtcjt7tidzEbzlFxfeg5ajToUM5hj7jIgx95418QIQcZJJ4uUgzyR/v/UWDtIjKrztAn8BzMqKzh4op1MTbW1sR77zyrcKKnrED//1KSfL/H7bAT4Oeu/nmPCblv2bTqyKkhppcSs5McNTxThjaYeTxq58ZbWaKDOU9AdARsLdhnnHvE82/HsoahBjobndUuLkPMuIuJ0MmAN2l4GTWNF4lU5adLGxNfvWT4+WYH2O4e+edysgnN19gYTNcha79cE+YotSEzUwBqvCJctxeZlYzljB9Cv96N2FDZAkVFgg9SA==
 X-OriginatorOrg: juniper.net
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 23:31:24.2304
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 23:31:12.6223
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ba3699be-f0e4-49f8-2a7a-08df564c8a04
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35626d37-a3dd-4d43-6bdb-08df564c8318
 X-MS-Exchange-CrossTenant-Id: bea78b3c-4cdb-4130-854a-1d193232e5f4
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bea78b3c-4cdb-4130-854a-1d193232e5f4;Ip=[66.129.239.19];Helo=[juniper.net]
 X-MS-Exchange-CrossTenant-AuthSource:
 	CY6PEPF0000004B.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR05MB999083
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR05MB11257
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfXySDPv+LoPOaZ
- wRZftiQQJr3xdFAPPpda6WUdLOGsrkS2/1FANUcH8+qJl1DR2Qi1gamj8HRig4re3LGx35Qfb+4
- er+RqdClzS0RFiqG31UYz1nkfRgZVOU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfXy/Kapm7wciR4
- 4T/UGCLgqzPu3ZmXbBslFN0An3aGk51iYT69F04AfpVyxcS+o+h2LL1Rsq0krWg1brKyLrjIn9z
- QEkLtxIqBnowxm6fnLxuQ3EdRpyWuV+lxGDgIe7wksAuBh8HRo3ruShxd8JWtAswFBuIEe54o5K
- WO+rripP5JSx0XP0I7OHmkiRLI/nZXxEX70h0AVK/rOcHdwbvvwigT0Sk7dCS9YWMtqMbaC13T9
- 5YvFNxVvPvC37JeixAwG5pnUbQ/1Tir0cO13yH1XRMrA2KuwET5lxQJ09BaJqcvoTKgBOBv4jjU
- YetnS8xfa5GQKayJwvP0Y67lT1Y8uXua8JZSXXSeqX+i3rSoNkimC4qMGGDpKmx/aYf2uFDT/dG
- SWPPszoA2/LBcqBAmxjU1mM4HPEz4kA1Yz9WisWOUXGhvjvwhJq7xwVcPMTaF8Jcun0n+bjR4n8
- 1t9dRE57zAbr9Z2sy8A==
-X-Authority-Analysis: v=2.4 cv=ZZKIpcVA c=1 sm=1 tr=0 ts=6b19e4cf cx=c_pps
- a=BI8ydP9R2Zc1CK2A4JEEvQ==:117 a=SKdRtqzh2DBFgDMvUaaGnA==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfX9YjcIDaQ0P9j
+ Hi2tkAIX/DO2wdjV4c8+srxjDIntcnQN94ZhmpobAOlBWItJ/rLFxwiAHnWctFzbvTyzP79KfOL
+ QvNINbTQmpZw4bz2f7rG0GW3/VWmw2I=
+X-Proofpoint-GUID: 6-wfSuyZn--3D5DS9fHh_7wRFB8Z1h4Z
+X-Authority-Analysis: v=2.4 cv=SZRi5fRu c=1 sm=1 tr=0 ts=6b19e4c7 cx=c_pps
+ a=Pvk2fBMKoGc+EtVHRePnOw==:117 a=SKdRtqzh2DBFgDMvUaaGnA==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
  a=rhJc5-LppCAA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=6_mrDcixewTG61oOsKN3:22 a=MvuuwTCpAAAA:8 a=EnaVPKxAniinKX0_4eQA:9
-X-Proofpoint-ORIG-GUID: motltp-gR5gd-W4VyxYS35VNM9l1gUPw
-X-Proofpoint-GUID: WurD63fKYhyUmQEqX_oC07NQdSQ3v4-5
+ a=NCWKwCw8Xy9Og0ibBRsL:22 a=oOyOvuMWAAAA:8 a=MvuuwTCpAAAA:8
+ a=l4vcwWV4_aonDr0aqowA:9 a=G8TaXjCCXnGpTNG3tzU6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA4OSBTYWx0ZWRfXxUc+9RD2M14i
+ AsgHj3CKlRMtuiZ9qx5BdauYANF6tAzcifxLypoJp+vPMv/q6Q1sBXOY5jyk/1McqdPYKIXrCTM
+ XTRsRc9B81yfUmdMnynHzsB49wIbuaEcwDyeY7u5blgP4/n9vrC/Z4DY7tZiGQrfFPRAS+dgvyg
+ BXcO8Pluw0PQH3C1MptwePRhWNQmG8SjS1AAi2aWbCa53q+DcTYnCQo35RYrwxseeHjUdon71o7
+ 8vnWozZc8t+kGp/H46jEeI/0owWTv5R5I7ixV5w23GmTtt7BCmhiuEFL3qOfaPWdZSEIud/80Kc
+ NKfOBgjUgmIT1vg4KrU5G1Kj+xS/OKENKFG28R5NsZukhP+4B138cnEEkYUJ26+GUoMWRiH8m6X
+ wNUAGpM4IiJi+n0R4poE4vMOy28WUCdqyotfqdMzEJgpM9fdrmGCWzmyFLvXYvGgbz2i/UVEPwE
+ MRXU4ZNXMAazNKL7HBg==
+X-Proofpoint-ORIG-GUID: aomvrIx2tVKDCmn2oA6v6at3hwJuLWdN
 X-HPE-SCL: -1
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Reason: orgsafe
 X-Proofpoint-Spam-Details: rule=outbound_safe policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 suspectscore=0
- phishscore=0 spamscore=0 bulkscore=0 malwarescore=0 adultscore=0
- clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=orgsafe scancount=1 engine=8.22.0-2612040000
+ clxscore=1011 adultscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 priorityscore=1501 phishscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=orgsafe scancount=1 engine=8.22.0-2612040000
  definitions=main-2612090089
 
 From: Debjit Ghosh <debjit.ghosh@hpe.com>
 
-Add mps,mpq8645p compatible to documentation.
+This series add support for MPS mpq8645 device supporting upto 30A
+output current per phase. The 'P' variant is PMBus (1.3) complaint.
+The datasheet can be found here:
 
-Signed-off-by: Debjit Ghosh <debjit.ghosh@hpe.com>
----
- Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+https://www.monolithicpower.com/en/documentview/productdocument/index/version/2/document_type/Datasheet/lang/en/sku/MPQ8645P/document_id/4944
 
-diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-index 6257a8030e53..e592d556ada0 100644
---- a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-+++ b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-@@ -18,6 +18,7 @@ properties:
-       - mps,mpm3695
-       - mps,mpm3695-25
-       - mps,mpm82504
-+      - mps,mpq8645p
-       - mps,mpq8646
-       - mps,mpq8785
- 
-@@ -48,6 +49,7 @@ allOf:
-           enum:
-             - mps,mpm3695
-             - mps,mpm82504
-+            - mps,mpq8645p
-     then:
-       properties:
-         mps,vout-fb-divider-ratio-permille:
+Debjit Ghosh (2):
+  hwmon: pmbus/mpq8785: Add support for MPS mpq8645 device
+  dt-bindings: hwmon: Add mps,mpq8645p compatible
+
+ .../devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml       | 2 ++
+ Documentation/hwmon/mpq8785.rst                            | 7 +++++++
+ drivers/hwmon/pmbus/Kconfig                                | 5 +++--
+ drivers/hwmon/pmbus/mpq8785.c                              | 6 +++++-
+ 4 files changed, 17 insertions(+), 3 deletions(-)
+
 -- 
 2.25.1
 
