@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839743;
-	b=ZgSyG3KF/YIm3ztaO1HUatpvlbkShGk05XngYu1T6AiCkiTesLnP5C/ejxvAcnRGVIac
-	 HOUVQkh3nwkky85AMLbb2iMK1mU7pncB8Mtz/iu1X7oTUixB013mh/7Bf8AXwSJt5Ns3m
-	 h8mAwERWyI7sluMKaVU27pgzwLLh2mJSPw/OhodrW+aV3XqgE1X/xZo3pRCDzE3rE4IdK
-	 xhlpo6jTFajY5lNM+fri/1Rwbjq6hfWnvaRkvvfpJMshs5wxJgXz16U0mdPQAsHOPbWrd
-	 C4e4lore/pEdF3FqbzenIpgqbBm9CGC61sgan79G69Dm7SwF8RuWmxAnh5pY6CcoRsA==
+	t=1796840275;
+	b=bg1bvbG45Hef/mlg6/hX2sN4vBlZw2uHZKZ65X5xoG2pd5W1HbgQGF0aQk3xtPd3SFn8
+	 kVjMI3Bpks2Wm5mLWuiuTTH6Jh7dejytG6RAkhCFc76h1Ad4zU4jqWZDZ7KKnZMChrFG1
+	 R3YMCYuRRgcCxv2T/lRBvXJgPglnBRsrZku4szU7gt5zu/P7uI2kFD3XoVwPMu1DJD4UZ
+	 gSHH0d5sjGmErqyCS0ohRict0c7k1KbZGO0L/8yJnjgXpRuaBKTgshUjJ8F+94Zw+y/XY
+	 d1epp2xCRPiu+xi22v2slnp3CdfteJroZ58ZUj7A1nQI3H92QmZv/AU/VUvU2Z/vX7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840275;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=0PjVb4goHL3G00l1ckKhkTKKfL7F+jc/JFxDty3lgrU=;
-	b=DFTGa1MXd4IvfULOWXgufQVv10Z0nOMlmXZVagw/ymUXhL8oFh2ZElwYdLzeLpIU7lQV
-	 dzhYP92SqmkAe8W0dZ6exI23ou8/4s+pqzQ3IW4oPDNMaYt8sdYTWxIlyub4TsK/YzD8i
-	 NGcfYPfhqiZRK7vc+AMYO2k1/McTaJx7dX/+QjZz3fa8pVYPhj0d7IQP9vneMhJFRiEXp
-	 dGgtXC0pR7pJTK4IMnhtKsvDNYxp976po49EHTTEar0bZrKNWjQv2aBBTLjdra56PzLLK
-	 x4drekyTwZIXCcvNIolv7tWiIEbXfgYgQPhHFEs8KQalIune3UEEVuTgO/Sq/4hG+gw==
+	bh=EcmVLXbOnwmYxoRwB+VC4MyXRweVyJCvC2LVZ/IoEx8=;
+	b=s9MesSj30jckYfup18owIHIfhW5rHZrGAtzMjGu1aLlAxLZw64rpBoRPu2kCfV0GAerH
+	 5WaK6Cp9hGq4Y189zwvhydmqnGXwc1LRfku0mVK4OiiUs8UvaTxkaOPgYSz5vRCK2JZNA
+	 oMG2v3xnp3QLeV+QGwi6vWYqPF4ku5YiSOxa0C1r0F7YYUtwU2AHOrhGqCqDm1AqrH4fz
+	 XfyLkbYOoqOaBxo9EmUfGTSUs9OiHzEJOgzp1kSyan3CfW4BXsB2FIlD9Gr7Q3agI5VaF
+	 1Dv8CpVhnxQOFDhxNy3hWxgv7lDiVLX12tbUVfzZo+stt7N5ijDPJJLOXTxJvOL3D7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gLWvMZzp;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZduNAWYW;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34044606A32F
-	for <linux-hwmon@vger.kernel.org>; Wed,  9 Dec 2026 18:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34044606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CC1606A31D
+	for <linux-hwmon@vger.kernel.org>; Wed,  9 Dec 2026 18:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CC1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gLWvMZzp
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZduNAWYW
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
 	by cmsmtp with ESMTPS
-	id bCasxhT4dAR1ibM6AxoMtD; Wed, 09 Dec 2026 18:09:02 +0000
+	id bMDFxnmr3OOJnbMEexLOn1; Wed, 09 Dec 2026 18:17:48 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id bM69xiYG8DPUgbM6AxXkzl; Wed, 09 Dec 2026 18:09:02 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b19993e
+	id bMEbx3Lje2M28bMEcxQ90t; Wed, 09 Dec 2026 18:17:46 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b199b4c
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=pYP7XiRA485HzmRNkvcA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=wM3WAm_ECIvYFycARXcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=0PjVb4goHL3G00l1ckKhkTKKfL7F+jc/JFxDty3lgrU=; b=gLWvMZzpS4dE
-	uxM0UNEgpLuzW0X4DbC2EjMmDgtwJTspz4Il1obAsPUmdCaGAQRlgSS9bBhRIDGN9Os3V/VV+ttnF
-	jdwMePbcChHD29isns0T8Lo/uaEWDFhv6bVk3y1X7RunM9i4D8+56fqqTz2bolr+JCHdKWtwqWEIB
-	Rj1xETTszfkFnCudjKkk3L6sqoAKNl44uvh34h+eVfCLRRt3Nkh+3ORvWOuMHEj8wGmmO8Wr0qPvd
-	/bZfJFpuPKn8v7eY1n1dGRSTJIUPgTZiyFqwXW3ZiYk/j4huHpPo7AMbJ6JKbsUdDFHf5094+2cUg
-	KjMPKBGswKp8EwgbCTEY0Q==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51890)
+	List-Archive; bh=EcmVLXbOnwmYxoRwB+VC4MyXRweVyJCvC2LVZ/IoEx8=; b=ZduNAWYWZ7FP
+	u5RPJvtWc4vsgHvKsN0cpsoWJZivlltHVBjTxTnY8ARacuMybmhi+jCkkWTFWCZO73fx91hQ8+J4x
+	QBoCJW9bS2nV8vr/EVPup+zjb28+wtBx+l0RtyUVLKrjmA3zJmVSICtcGeMSxuUVd9eiXS+OG4VLO
+	Rt0sWdEObU44aTMtBn3NWFuDZRjzAKaiylQUFRm77+C/FzasHjbY5FgKBDTy648tfE8bz5DJx7aAl
+	vg+xlVPR60JYjodqYj1cAPBlnQYUED/apfTAVGd214xFgLEhFcetppgaS1LIXhpYvyPcOrrf2nEUe
+	Q3wJgacMYkLZJiXUAM3A0g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35780)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xbM69-00000000HUs-2XLb;
-	Wed, 09 Dec 2026 23:39:01 +0530
-Message-ID: <ae012046-d667-4244-9835-bc44b6979f7c@roeck-us.net>
-Date: Wed, 9 Dec 2026 10:09:00 -0800
+	id 1xbMEb-00000000M4u-2fAL;
+	Wed, 09 Dec 2026 23:47:45 +0530
+Message-ID: <6633145c-56f5-421b-bb06-906ffed85673@roeck-us.net>
+Date: Wed, 9 Dec 2026 10:17:44 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -77,15 +76,13 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] hwmon: Add Maxim MAX17135 temperature sensor
- driver
-To: sashiko-reviews@lists.linux.dev,
- Michiel van Beers <michielvanbeers@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
- <20261209-max17135-v2-3-83c7d4e04dba@gmail.com>
- <sashiko-outbox-259186@kernel.org>
+Subject: Re: [PATCH v3] hwmon: Add Razer PWM PC Fan Controller driver
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+ sashiko-bot@kernel.org
+Cc: linux-hwmon@vger.kernel.org, sashiko-reviews@lists.linux.dev,
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+References: <sashiko-outbox-259015@kernel.org>
+ <SN1PR12MB2528BD6208DA401917D08CF7A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -131,7 +128,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-259186@kernel.org>
+In-Reply-To: <SN1PR12MB2528BD6208DA401917D08CF7A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -142,82 +139,77 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xbM69-00000000HUs-2XLb
+X-Exim-ID: 1xbMEb-00000000M4u-2fAL
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51890
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35780
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
+X-Email-Count: 10
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfE8ga/xwjiEp+QjCLo58hSblGsSbFX3fCBll04+1xr7X1tpp5oUeiOezXiBZbOks/KJalVpBx/jqzY59skrawUdxD+q7u6e+mYyLqMKyVihA0kocPj0B
- UM+VtyGdP8pi/rzpoCUf5f5PfVfm0kiy50ZK8v5e5M/Xzr1WxtP5eDp5qJX+QlW3ZRqb+5bUu0kUdgsOfyFKd1s2Z364/znvuRm6/LvXOqyKWwYjz0LbKXLn
+X-CMAE-Envelope: MS4xfMUS+6N9yDjkrIMRZWXHa62/kBRxxp4OehnFMABOE/ruDc6nMJQCA+bYctWWxyBYbKYtPaCdqzCzqzVbsjT2zMsm3Q3PljLjSI394ErgFw20kFAGGd1a
+ 9xB7bpeI82n9Nv51xCM2PZvTVVSYBnBPtPku3OV118sRzHBj635eA+muC1dKd56/MVMiFEebRT33E5+jdRoJWE67jsQFUjG1UAEXUQf92vSys/alVFcIvuES
 
-On 12/9/26 08:49, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] hwmon: max17135_hwmon_probe() never clears
->    MAX17135_CONFIG_SHUTDOWN
-> --
+On 12/9/26 08:19, Victor Chernyakin wrote:
+>>> +static void razer_pwm_remove(struct hid_device *hdev)
+>>> +{
+>>> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
+>>> +
+>>> +	hwmon_device_unregister(d->hwmon_dev);
+>>> +	debugfs_remove_recursive(d->debugfs);
+>>> +	hid_hw_power(hdev, PM_HINT_NORMAL);
+>>> +	hid_hw_stop(hdev);
+>>> +}
+>>
+>> [Severity: Medium]
+>> Can dropping PM_HINT_FULLON before hid_hw_stop() cause a use-after-free on
+>> usbhid's URBs?
+>>
+>> During HID driver unbind or module unload with USB runtime autosuspend
+>> enabled, __device_release_driver() does not hold a runtime PM reference on
+>> the parent USB interface.  Calling hid_hw_power(hdev, PM_HINT_NORMAL) drops
+>> the interface usage count to zero and queues usb_runtime_suspend() on pm_wq.
+>>
+>> CPU0                              kworker (pm_wq)
+>> razer_pwm_remove()
+>>    hid_hw_power(..., PM_HINT_NORMAL)
+>>      usb_autopm_put_interface()
+>>                                    usb_runtime_suspend()
+>>                                      ...
+>>                                      hid_suspend()
+>>    hid_hw_stop()
+>>      usbhid_stop()
+>>        usb_free_urb(usbhid->urbin)
+>>                                        hid_cease_io()
+>>                                          usb_kill_urb(usbhid->urbin)
+>>                                            <-- use-after-free
+>>        usbhid->urbin = NULL
+>>
+>> hid_suspend() calls hid_cease_io() without taking usbhid->mutex or checking
+>> HID_STARTED, so usb_kill_urb() can access a struct urb that usbhid_stop() has
+>> already freed before clearing the pointer, risking memory corruption or a
+>> crash.
+>>
+>> Calling hid_hw_stop(hdev) before hid_hw_power(hdev, PM_HINT_NORMAL) keeps the
+>> USB interface active until usbhid_stop() has freed and cleared the URB
+>> pointers.
 > 
-> commit a1e74ac290c2b57f8c16771cad329da3adcf645e
-> Author: Michiel van Beers <michielvanbeers@gmail.com>
-> 
-> hwmon: Add Maxim MAX17135 temperature sensor driver
-> 
-> This commit adds the max17135-hwmon auxiliary driver to expose the die and
-> external diode temperature channels of the Maxim MAX17135 PMIC through hwmon.
-> 
->> diff --git a/drivers/hwmon/max17135-hwmon.c b/drivers/hwmon/max17135-hwmon.c
->> new file mode 100644
->> index 0000000000000..c49f98e8c8e35
->> --- /dev/null
->> +++ b/drivers/hwmon/max17135-hwmon.c
-> 
-> [ ... ]
-> 
->> +static int max17135_hwmon_probe(struct auxiliary_device *adev,
->> +				const struct auxiliary_device_id *id)
->> +{
->> +	struct device *dev = &adev->dev;
->> +	struct max17135_hwmon *hwmon;
->> +	struct device *hwmon_dev;
->> +
->> +	hwmon = devm_kzalloc_obj(dev, *hwmon);
->> +	if (!hwmon)
->> +		return -ENOMEM;
->> +
->> +	hwmon->chip = dev->parent;
->> +	hwmon->regmap = dev_get_regmap(dev->parent, NULL);
->> +	if (!hwmon->regmap)
->> +		return -ENODEV;
->> +
->> +	hwmon_dev = devm_hwmon_device_register_with_info(dev, "max17135",
->> +							 hwmon,
->> +							 &max17135_hwmon_chip_info,
->> +							 NULL);
->> +
->> +	return PTR_ERR_OR_ZERO(hwmon_dev);
->> +}
-> 
-> [Severity: Medium]
-> Should max17135_hwmon_probe() clear MAX17135_CONFIG_SHUTDOWN in
-> MAX17135_REG_CONFIG before registering the hwmon device?
-> 
-> In drivers/regulator/max17135.c, max17135_suspend() sets
-> MAX17135_CONFIG_SHUTDOWN and only max17135_resume() clears it.  After a warm
-> reboot from suspend, the sensor stays halted and temp1_input, temp2_input,
-> and temp2_fault silently report stale values until a suspend/resume cycle.
-> 
-> Clearing MAX17135_CONFIG_SHUTDOWN via regmap_clear_bits() during probe
-> (here or in max17135_probe()) would ensure conversions are running.
+> This initially seems plausible, but then isn't it a problem for almost
+> all USB HID drivers that call hid_hw_power(..., PM_HINT_NORMAL)?
+> This driver calls hid_hw_power(..., PM_HINT_FULLON) in probe() and
+> hid_hw_power(..., PM_HINT_NORMAL) in remove(), but is this any different
+> from the many drivers that make the same calls at the start and end of their
+> "write" routines? (e.g. appletb_kbd_set_mode() in hid-appletb-kbd.c)
+> It seems like for those drivers, a write followed by a device unload would
+> cause the same issue. I would expect the USB HID core to prevent this.
 > 
 
-Good point, but it seems to me that should be handled in the regulator
-driver since suspend/resume which sets / clears the bit is implemented
-there.
+Other similar drivers in drivers/hwmon/ don't implement calls to
+hid_hw_power(); they call hid_hw_open() and hid_hw_close() instead,
+which handles the hid_hw_power() calls. Would that be another option ?
 
+Thanks,
 Guenter
 
