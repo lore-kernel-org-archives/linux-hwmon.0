@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787447;
-	b=p7hNn81VUJKBip1bCyVu3pg0OZ8q7/OLYG3mlo/7h2S76PcxYgnhiAkPKITcIvPyTHiG
-	 9svqyvTfAb6PNafkEJxbFNhayq85pVo2jnnvoHFFf1PV1kZtHdc6fl3HGG+kWAJoWS0sw
-	 I3ORX0pqxs1qg4znyfLvknErhscKv5t2Yt0VVvtt2ZqVocwbmYgGMlXkSp2pgQDJ8dCiy
-	 Iy8d4DGW/LpS2wJKzeSiLefevGbMk2ILl9zzT6Gnh7evuskC8q1fXZsmLFbv2VW3DNnBl
-	 kDT+jFv7LaaQW0j3mTjMh5BtqFkS4t65tpi5beZpEt/9b0fW0o8eP9yeyxCOCkt+NMQ==
+	t=1796804275;
+	b=pbn5l/fXulzB9UAMySp45tsqmc2HzvcQqeSNCxBjqT3aKlQj81GJGUp0t4zWJW9uM2gx
+	 sbg/A9iDYHs4yp5ndudHGNjzNd2sxdJRbNE2l51/M1pJgjcq9wvxcqDBlVHJQsisCUhpd
+	 bW90S+8Veq726nHqmaO0dB4MT1ItL61YKS4z7MiGimgYoD4b5NgdG0F6NvvY50OQWaduq
+	 z94rl7H232roeCWpBtPA2zXjJeya4GerxmGR+9llv11TgY0mA7ZIFZHOCORqTTkjI75iy
+	 nqTtnz7gFJJWXN6Lkx5b2I8ferqaLlX74x3l0FQFnu55XigU6XdIkUri2nA4O0ew2Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787447;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=4lPZhaKPDjDzoiMBjzW9YJZgZVCZfRfmqWHvmo6+w2w=;
-	b=I1WS30I//akFp9ebQ8OQB7trWP90xasBE8e6ZOcyOFGuKTUCsK6M9+CCF0J1hXIoEBjo
-	 F/BzbAeKeGaGLf9ZC5fim5zQKTQBoBMGbb3G37CorG8XpRjN7fPD0VQ1fasw5ntVdgeZz
-	 rIGOMmNFArvJ0bjN/8Y1E+vLPdnEDUn9s/uKryDqY29JzqKK7tAbfEUUk3X2FFrBMlZ02
-	 iiAGl+29ABnXWm/SNblY9EbRxxHaxzEWJEYWG8ajpHOhcAN/vuJUu8/bNdcZC0wC0zmNB
-	 Kl0NjIjeeG8xX+8v5bGanBiqvkglADC0NwhjakHOOQV3bKygXPB2RiPwORFZQRIiSbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804275;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xRLa2N9zTSKmQl3/cPFdMFMvraO75mdny/X8yo5OcjQ=;
+	b=jhKiFgRp2ipyNN/u4a4XSTwYQtLNAP/PE5tMXiTGTYggAilu7NQSDkvgaDN45UZcTd/G
+	 XpIFik1THlQKmEJNDC/qUiFal/8h8Jy+JdPB7ANTiP11ZGLEWNkq7+OFJNA+H9A9cGNz0
+	 QmrbUJOsDotlq6z1vQHgt+Uau4bQJPcnu5fHWj6D0Ea8vSIyzyC410Cu/IzGVcycyA/gG
+	 jNBTRVwqsBvMzyqdBLX2KayrnLIj1MvlqqepdHYYlxJWKCtm1ExpwS1Px8j9CX/0SRzMn
+	 gzGNVdfgcDga203OiqPdg/NVxdi+ewkvrDN5LBarNAf1q2YqtK6oQe/HlADi1m59NWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yeah.net;
-	spf=pass smtp.mailfrom=yeah.net;
-	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=haQnbtOb;
-	arc=none smtp.remote-ip=220.197.32.17
-Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxGw7WKT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6052C606A688;
-	Wed,  9 Dec 2026 03:37:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6052C606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803A2606A31D;
+	Wed,  9 Dec 2026 08:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=haQnbtOb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=4l
-	PZhaKPDjDzoiMBjzW9YJZgZVCZfRfmqWHvmo6+w2w=; b=haQnbtObNBo3x8XI1z
-	IygKmwJZOqJZlCoiJmD4nXrQPb1nRoBAYi6Ltj3G2ilpeShB8SVojLUFpdhzk4kx
-	84N/ddVDZeVay2neJxvwN04f/xCucSpHAyWcjGt4Kf8FTWux6Y+QS5V7L2LzZTVO
-	0GkQ/iTL/rK9Rv776l83x0f+w=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with UTF8SMTPA id Ms8vCgD3V4TGzBhrgaMyBg--.42425S2;
-	Wed, 09 Dec 2026 11:36:39 +0800 (CST)
-From: wenswang@yeah.net
-To: linux@roeck-us.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	vjardin@free.fr,
-	carl.lee@amd.com,
-	ythsu0511@gmail.com
-Cc: linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Wensheng Wang <wenswang@yeah.net>
-Subject: [PATCH v2 1/2] dt-bindings: hwmon: Add MPS mpq8746
-Date: Wed,  9 Dec 2026 11:36:35 +0800
-Message-Id: <20261209033636.1481658-1-wenswang@yeah.net>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261209033521.1481417-1-wenswang@yeah.net>
-References: <20261209033521.1481417-1-wenswang@yeah.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxGw7WKT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A7E1F0092B;
+	Wed,  9 Dec 2026 08:17:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796804275;
+	bh=xRLa2N9zTSKmQl3/cPFdMFMvraO75mdny/X8yo5OcjQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bxGw7WKT+sSLRqglSmTJsiJGcee3eP/nfElNDlvzk2s6fwuj25LJRJxkt+DtfxGzg
+	 1QOCpSdU22mHaQygc5j56gbLUb0Ar7uOe6rYQzJszp0ekGRFzJt6omq2F+zbTs9rm0
+	 vv3tVfCa5U1CV7DTA8d5z0QeRJ5bcEeWL2dHpPgknSrLMNI2K14My27j0eCYSI5tyh
+	 akkXpjz1D3TgoqhfAZ/nEcm8y+yBSa62YJWJpArOVDGkhUaVoiN/P9dZhZqO4b4QOl
+	 LYjBmus9GDPSb6nrqD94sFpgsiJeBDSWKmK2HSUsto/0pFdaxBa/Bp1KA20Y7XiYKl
+	 +YCuZbPedDGfg==
+Date: Wed, 9 Dec 2026 16:17:50 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Daniel Balint <dbalint@google.com>
+Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
+	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
+	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
+Message-ID: <axkOrnpPfayH-nxZ@tzungbi-laptop>
+References: <20261130201635.3600292-1-dbalint@google.com>
+ <20261130201635.3600292-2-dbalint@google.com>
+ <axbGs0ZZAqMAOyba@tzungbi-laptop>
+ <20261207202448.2750422-1-dbalint@google.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -69,35 +64,43 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Ms8vCgD3V4TGzBhrgaMyBg--.42425S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7JryrXF15Zw1rGFWfJr4Dtwb_yoW3GFb_KF
-	47XF1DJr4rJF1Sgrs5CF4xKr1Ut3W5Ka1vkw1Iyr4kArySv398WF95Jw15Ary3Ca4j9F1f
-	ZFZ5urZ8twnrKjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xR_UUUUUUUUU==
-X-CM-SenderInfo: 5zhq24xdqjq5hhdkh0dhw/1tbiIgdF6WsYzMduOwAA3k
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207202448.2750422-1-dbalint@google.com>
 
-From: Wensheng Wang <wenswang@yeah.net>
+On Mon, Dec 07, 2026 at 08:24:48PM +0000, Daniel Balint wrote:
+> On Mon, Dec 07, 2026 at 10:46:11PM +0800, Tzung-Bi Shih wrote:
+> > More of an architectural question: why does this have to rely on MKBP
+> > events to retrieve the data?  Couldn't the EC gather the data and return
+> > it in a synchronous host command response?
+> 
+> Hi Tzung-Bi,
+> 
+> Thanks for the review!
+> 
+> Asynchronous delivery via MKBP is mandated by the existing EC power
+> monitoring interface (synced in commit b57af7f8d194 ("platform/chrome:
+> cros_ec: Sync host command header with EC")). During the architectural
+> review of the EC power monitoring subsystem, it was a specific
+> requirement from EC firmware owners that the EC has to avoid returning
+> all rails synchronously from the host command handler for latency
+> reasons: after EC_PWRMON_LATCH refreshes the power accumulators,
+> reading back up to 64 channels across multiple ADCs over I2C takes
+> non-trivial time and would block the EC host-command task, risking
+> host-command timeouts and stalling unrelated EC requests. Returning
+> immediately from EC_PWRMON_LATCH lets the EC sample/read the latched
+> rails asynchronously and emit each channel via MKBP.
+> 
+> Since this protocol is already fixed on the EC side, the driver collects
+> the async MKBP events triggered by EC_PWRMON_LATCH.
 
-Add support for MPS mpq8746 controller.
+I see.
 
-Signed-off-by: Wensheng Wang <wenswang@yeah.net>
----
- Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Just as a follow-up thought (not a blocker): sending up to 64 separate
+MKBP events per latch adds quite a bit of overhead.  If even only one
+event is dropped or delayed, the driver will timeout and discard
+everything.
 
-diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-index d7a32fb3b7af..1cb6465b2025 100644
---- a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-+++ b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
-@@ -20,6 +20,7 @@ properties:
-       - mps,mpm82504
-       - mps,mpq8646
-       - mps,mpq8785
-+      - mps,mpq8746
- 
-   reg:
-     maxItems: 1
--- 
-2.25.1
-
+If the protocol is ever revisited, having the EC accumulate the data and
+send a single MKBP notification (to notify the data are ready) might be
+worth considering.
