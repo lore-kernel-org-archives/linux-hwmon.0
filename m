@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834940;
-	b=CkKzMCKGpN1UKDDoSg0SzVTRCzggpS821csm2z4Mvdo5jnWFhZlMRJ4VI8u3eujXfhfQ
-	 7nZCqg4u5ZKmspwFYIacENnsuWzgWRQPFGFYmXVUHRxJX2wavuV306Ag1bnPjub5/H/9M
-	 9xCii+jzmwhf9dPI8l2pM7o1LzF4rMT8KzipCC5ZFUQf4VN1PHwoKQWJsOLKayC46zYwE
-	 ZRuOdUKlnWhx4bd8D4Uim7iVODpMdXpGfT50Yjv8OTVvrVRpv7e4UG0HoJQYNHCrR0e6c
-	 ltePqNXMgCqZylobMLv1iCVFbMhVGmDu0B22guvBicY9YZwFU5hhtDzwjsT8zy2m88A==
+	t=1796835075;
+	b=073Uhqyo1mU3eosIeSq2NblEAB1LTbfWYbLOiYXRKX5Qa4QttD5qKmcmgTr1NLnKdHUT
+	 9uBhUISjHM6ryu6iCNfXBaicoHfu6Tt0kE4QadwOB3iWIYCTjiUW4hh5izQ4WbaJ2t668
+	 y/ouFTB3JOSoT83RFYejDs6hsz1QCi+l1Jz+cFwtKNxncFmpfUmety3hWafz7Z0AhELCt
+	 GxLP11gsEvoCkB84LcIgkFDsaMDe7/+KExSzLwVXLmznEmGxCgyWJmrMxHAS3OAI9+s+f
+	 SWVC3Cy8FUHa9qCYD6BjANNeonGUtidG2aRkJOU9QLJB/LAxx6t5kVy4wiUbKcpsbUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835075;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oqzdWHo0ymyIwhL1e3gDTDZmGSARuFS5rxXvpbaHEKs=;
-	b=geuJ2N0IHGH9TTHGV/o7CXqFrd6jzo9P6QuIgKVzrxzDWuf+PEpzFR7xV5zZ4AzmepfV
-	 r3rE7+TsedPxNIoiC76ObzCKsKNjtk68mTsuOArdf1qtotbijmwU6yTHAeRIohjYHZXNy
-	 OhdZPRXclSmavsMn5KMYW0lGxPk07lJOUcQOAzJV/TZicikUU1N9YyAYQ7qPOb25Jabl5
-	 ir8raloTd/8Xh3K39SfpZ5+rg1vHMU2iRjTIOnB/YLP3o9R2FxrmnEqSyGFE3k7NrLczY
-	 ofpdrYWqHFWyEID6FStKIa5gYStTNAb8lg/unf29hbal2a+IJa5gPsbz1v5IILcPcTw==
+	bh=a5Th3pSxstIIm1RVZ7A7Nl+1NfLabUffU1OeBN4ynME=;
+	b=sn44TsgbA/nTRIHRDGT1GLsZFQxcx8a7H4rC2MoQAIWaSv99w1TSDf8bHlBw2rjdJDzM
+	 o8icSlDvO19AGr9mYVKUVapMKtmzJQEIIGRmzjQaHJhPSFD97W3umRGQouahZ1doRTC1H
+	 53PHE7HB4ODHu36YO7JFC5Y165TX+sHsxoAc0t7n2V53L4n3K75B39NUGsVascmCeYQLj
+	 bhacv7m7MJTs+UZQ23DENom46qQwg/+2xEpDiTPaq4kvg2ObF6Lvf7RXmoXGcZfYplVdv
+	 D/IdaO2iPLlvMLAU9W31MGgaJkXv4q1pYZZXUMsXitQYvNLms7QCcs3975oci166p4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/BJbRJB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7RPCrDB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA93606A31D;
-	Wed,  9 Dec 2026 16:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C206C60A2639;
+	Wed,  9 Dec 2026 16:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/BJbRJB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666FB1F00936;
-	Wed,  9 Dec 2026 16:49:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7RPCrDB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D0151F00936;
+	Wed,  9 Dec 2026 16:51:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834940;
-	bh=oqzdWHo0ymyIwhL1e3gDTDZmGSARuFS5rxXvpbaHEKs=;
+	s=k20260515; t=1796835075;
+	bh=a5Th3pSxstIIm1RVZ7A7Nl+1NfLabUffU1OeBN4ynME=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U/BJbRJBpFl0YhcPNTlHDiS6YfC0rsPK31nYa6v+7btCfAgI3GT8C5y0OOpjjKqKT
-	 Co1ymRc7x2zENNuWr8dLte/HNXuBzA8T4eecac79uFKVT/4q1DmJqcijeQxuKRpSX5
-	 MuZh+vhGjSXONb5wFmmLibMN+l4J5oU48Q/yXdcmvSDmgIPraV2HJBDjaZ573RQ5m3
-	 z3/jDUxJTZt7OhNTOmUoZ+lmeAATmd+135UC/SCU9MBDmdIF3aSUQgEVBU8poX8e+R
-	 M0XwMhEy+/agHitYDkCmrDtlVxM0RjKA7+/hXJReP7N/Ph83kvl5Eej/q9niMyEQKc
-	 jsCWtzik0LcAQ==
-Message-ID: <sashiko-outbox-259186@kernel.org>
+	b=I7RPCrDBTFA+XB5XLhAo3g8ZQ8WDP+col0d/mxK4OuZAn82jQtqzprips5l/mKnt0
+	 bPt9/ddbHRXw4lQdxZE9mm72OQTviC/LlRBHUk4xuUJerIUzM4P1g7E9xarbDCSKfV
+	 wMQbwkowCWlflTxdBXw+s+Qg67Az5Ts3lDGEzhV/JH+ZbNdddK2DWX6uZZfaHal1UP
+	 lgsaKbh2qgvkoqf956wpGFft0E5k0/Qzp/qY+6WGc8eRUZzzEY7tYaUnUH+JD9AIbP
+	 xiqYMRDvwpEcjEPJCz/oNP9ec2uEsXMdilL3p8C6tex4Z0rT6FQA4N4GcpiQsO4meZ
+	 RLPhKfXFL//Bg==
+Message-ID: <sashiko-outbox-259192@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] hwmon: Add Maxim MAX17135 temperature sensor
- driver
+Subject: Re: [PATCH v2 1/3] regulator: dt-bindings: Add Maxim MAX17135
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Michiel van Beers" <michielvanbeers@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261209-max17135-v2-3-83c7d4e04dba@gmail.com>
+In-Reply-To: <20261209-max17135-v2-1-83c7d4e04dba@gmail.com>
 References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
- <20261209-max17135-v2-3-83c7d4e04dba@gmail.com>
+ <20261209-max17135-v2-1-83c7d4e04dba@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,68 +60,64 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 16:49:00 +0000
+Date: Wed, 09 Dec 2026 16:51:15 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] hwmon: max17135_hwmon_probe() never clears
-  MAX17135_CONFIG_SHUTDOWN
+- [Low] dt-bindings: regulator: use items list for fixed 4-entry delay
+  properties
 --
 
-commit a1e74ac290c2b57f8c16771cad329da3adcf645e
+commit ad5ffeaf9583f66230a65b210ea470ca26fb840a
 Author: Michiel van Beers <michielvanbeers@gmail.com>
 
-hwmon: Add Maxim MAX17135 temperature sensor driver
+regulator: dt-bindings: Add Maxim MAX17135
 
-This commit adds the max17135-hwmon auxiliary driver to expose the die and
-external diode temperature channels of the Maxim MAX17135 PMIC through hwmo=
-n.
+This commit adds the Device Tree binding schema for the Maxim MAX17135
+E-paper display PMIC.
 
-> diff --git a/drivers/hwmon/max17135-hwmon.c b/drivers/hwmon/max17135-hwmo=
-n.c
+> diff --git a/Documentation/devicetree/bindings/regulator/maxim,max17135.y=
+aml b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
 > new file mode 100644
-> index 0000000000000..c49f98e8c8e35
+> index 0000000000000..a4883827e58f1
 > --- /dev/null
-> +++ b/drivers/hwmon/max17135-hwmon.c
+> +++ b/Documentation/devicetree/bindings/regulator/maxim,max17135.yaml
+> @@ -0,0 +1,155 @@
 
 [ ... ]
 
-> +static int max17135_hwmon_probe(struct auxiliary_device *adev,
-> +				const struct auxiliary_device_id *id)
-> +{
-> +	struct device *dev =3D &adev->dev;
-> +	struct max17135_hwmon *hwmon;
-> +	struct device *hwmon_dev;
+> +  maxim,power-up-delays-ms:
+> +    description:
+> +      Delays t1 to t4 of the power-up sequence, for GVEE, NEG, POS and G=
+VDD
+> +      in that order. If absent, the values preset in the non-volatile me=
+mory
+> +      are used.
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      maximum: 255
 > +
-> +	hwmon =3D devm_kzalloc_obj(dev, *hwmon);
-> +	if (!hwmon)
-> +		return -ENOMEM;
-> +
-> +	hwmon->chip =3D dev->parent;
-> +	hwmon->regmap =3D dev_get_regmap(dev->parent, NULL);
-> +	if (!hwmon->regmap)
-> +		return -ENODEV;
-> +
-> +	hwmon_dev =3D devm_hwmon_device_register_with_info(dev, "max17135",
-> +							 hwmon,
-> +							 &max17135_hwmon_chip_info,
-> +							 NULL);
-> +
-> +	return PTR_ERR_OR_ZERO(hwmon_dev);
-> +}
+> +  maxim,power-down-delays-ms:
+> +    description:
+> +      Delays t5 to t8 of the power-down sequence, for GVDD, POS, NEG and
+> +      GVEE in that order. If absent, the values preset in the non-volati=
+le
+> +      memory are used.
+> +    minItems: 4
+> +    maxItems: 4
+> +    items:
+> +      maximum: 255
 
-[Severity: Medium]
-Should max17135_hwmon_probe() clear MAX17135_CONFIG_SHUTDOWN in
-MAX17135_REG_CONFIG before registering the hwmon device?
+[Severity: Low]
+Should maxim,power-up-delays-ms and maxim,power-down-delays-ms use a
+four-element items list with per-entry descriptions instead of listing the
+rail order in the top-level description?
 
-In drivers/regulator/max17135.c, max17135_suspend() sets
-MAX17135_CONFIG_SHUTDOWN and only max17135_resume() clears it.  After a warm
-reboot from suspend, the sensor stays halted and temp1_input, temp2_input,
-and temp2_fault silently report stale values until a suspend/resume cycle.
-
-Clearing MAX17135_CONFIG_SHUTDOWN via regmap_clear_bits() during probe
-(here or in max17135_probe()) would ensure conversions are running.
+In DT binding schemas, fixed-length properties with distinct positional
+entries describe each entry in an items list (with maximum: 255 on each
+entry), which also makes explicit minItems and maxItems redundant.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-max17135-v=
-2-0-83c7d4e04dba@gmail.com?part=3D3
+2-0-83c7d4e04dba@gmail.com?part=3D1
