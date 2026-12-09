@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810607;
-	b=guo/oSodPz+ZbYe3UKfIliyeyAzcxpQt5N4z//oD9+KA3ynH4SkM356V/PRvHAAsroPz
-	 Eqsm5MwxhBtc5A7Icm2y7tAVF5JjsiTGAI7J2dOCiuKUbrJ3hdDzTlC3BRRzQRd1zuZNn
-	 wTiVp0T/8yCKf5V/XUjQe/1xCb52oYEY1F60O4bqrnCXMf3kX89+Utjm5BpJocWrPH1Mr
-	 tBZlWJwqbHAYt6HNgeXYmqiEShpkOiRAqwdk+UQ8oTHDOgwkb0Ia8GP5KU3bv9SZrqhQq
-	 pP8nxLE93pBcRNItbcUUHGVhGLIEm4VVy0He3VkRQLdV2N1RT8O0P3l3aLMhkb4O8RQ==
+	t=1796815709;
+	b=EDUKRJFvOox/JOOG7i+eeUuw9yx+hwMrwqD+CVPXLVG60b7BmxJWXQmrCix4L3qtNWwR
+	 tR7cClqOVl6y3Qzud6jcRWx2lJGLyoZeVozUcrjvPOHPY/0Z9o8SPEbx0jMthOFUg2l5f
+	 cW7oLig6IuoU6Dgv6XUunnBmTCU+imIhLVTtgj6MSxf/ywkPrLxTRsZT5tROP0t/g5LU7
+	 4JjlUqUJ1e/LnRgHzjzPNI5OgzlQXp3/w8QpnUFms8vw1cnjKl7q08DaEssOvwUMgDAdD
+	 P8Zz7Uglqm78I94giBlijXw1Qhm7pDdcLvy9JcWgtgWbLUhLyVAuTWVfG1dCxlvMNXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810607;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Pre-Result:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id:X-Rspamd-Pre-Result:X-Rspamd-Action;
-	bh=0g38A/EBOTCVfqw4EhzJ/oc+up7ULWwRGm6syXKxahE=;
-	b=C071HaLRaN4/tv5VUnzpqGPjpY2R8Ta8t83txJmT/IXhoi/29H7OwTsJFfM8NKms+czS
-	 wgKEV6E8+DkS9yWcLfHkFuYPzfxrLbs6jne4a6RMoQP8T7w6i8hGWArG2+L2JE1bWzoy4
-	 u7unNKt68OMhjUxWhH7/Jnz88WthBzyn/VuXvm1GHmDlu3/rszdVc4Ll2FWeepSBR082n
-	 Xy74yBLfG21LOlWF57nizmrhrQKzAYXPzLnbzp4xXkdqo4IhJ+mzWh/OFqNCEHDxreIog
-	 uSCnZ14AECvi1mlCDQ+cPPhQ6dLKzbEjBSmlkhy6So9d7nWT2e1OESuTfr45xar455A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815709;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
+	b=LOQqBv3CdHVnNSfNmUiGGVl1I9hL2wi64PFBIbbpmziN83wwSnuvpY3takODJI+Xojss
+	 2ybtZQnUKEEEHc74joMaTF/2gkaOVSNxWdTHgSK71+GQxliY68Wq295pUp/2cZLxNCmHk
+	 ZbdIocVmM/DfCjrFAPt7jbaBYhfUXX8Wb7soXMpQnofjc6cY6uXMy+aJUH6Bjk9p+KnEh
+	 adI2E8gMBOQGuF00OTktUDBZNoTDhoBos+WoZHxZNb4vOrJQ89d4K4mLbIri7uRZcO2q1
+	 75D91sDWPUpDRIR/rr6l1tmjCCkaIh9x4xMtFhTW6Hsyxibwbb0tM41oJXcVgiTRQGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF11606A32F;
-	Wed,  9 Dec 2026 10:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF11606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id D781A1FF42;
-	Wed,  9 Dec 2026 10:03:24 +0000 (UTC)
-Authentication-Results: smtp-out2.suse.de;
-	none
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DA7FB134AB;
-	Wed,  9 Dec 2026 10:03:23 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id R1LnKmsnGWuycQAAD6G6ig
-	(envelope-from <svarbanov@suse.de>); Wed, 09 Dec 2026 10:03:23 +0000
-Message-ID: <9df1cbb1-0fb2-4d4c-b243-d761173d7419@suse.de>
-Date: Wed, 9 Dec 2026 12:03:23 +0200
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90907606A330
+	for <linux-hwmon@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eepOkVW5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3DF1F00A14
+	for <linux-hwmon@vger.kernel.org>; Wed,  9 Dec 2026 11:28:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796815709;
+	bh=zfWXK4MajwcqwwlrZpC76hb+qaFYKwqq+c2+3cMP5GQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=eepOkVW5qnSa9md/oLPBFtUQ8ZeOG9OPokShclfKrONSoM/3lGIX9d0ogEYyFuPFN
+	 rhR/eTMB4hfbv7AbGdXUm5eJRJropoV4UDCsqnGTqSrFIbHf3+FrfLAJDj35dmX6+f
+	 NFqMcvevUExaqE1I9yeCTT8gNj6wmPYIH9+yQOGOaBvl6Fns0XSIWdYi+y6KJpW35C
+	 USYUUl7963Gn5C/OVofZN2Bo7DkdWcKc4yz5u8j/D4TnG6g/tbtXMFmxPahAEXpSsw
+	 0sr61V7+sG8ZDXnHhHHde3P+QwVxxqrb4pNLBW+5U8EqUilrqWWFjEyp7wE+Kmi1GJ
+	 QAVGEeWTY7H3A==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso7303531fa.3
+        for <linux-hwmon@vger.kernel.org>; Wed, 09 Dec 2026 03:28:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFQDuu12qszBhcCN3iPUMilbQ8lVzcgvjZc0fZE/hnN7Pkr5ZNY63KCcoP+ajkr47UC9RnK1a1YDO9ivA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOgvv1LXbXr3YAkBDSqfXIrIGPIjM2OkMKg/48ZzhL5Tu3Q4Gh
+	oXMC7HpQuMEIjoejx7Qa0axLPG/wCtyEV4gmdM8k15dRKh0aiWCF4ExqdeAKOe6m50u6BlS0Myb
+	/dDh3TNwP2Tm+X+eviK1KGwGUI1f0Gdc=
+X-Received: by 2002:a05:6512:1245:b0:5c3:3b1a:1c9 with SMTP id
+ 2adb3069b0e04-5c3b4bfbecdmr678541e87.50.1796815708068; Wed, 09 Dec 2026
+ 03:28:28 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -61,70 +59,62 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] Add Raspberry Pi's RP1 ADC
-To: Cheng-Yang Chou <yphbchou0911@gmail.com>,
- Stanimir Varbanov <svarbanov@suse.de>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org,
- Jean Delvare <jdelvare@suse.com>, Guenter Roeck <linux@roeck-us.net>,
- Rob Herring <robh@kernel.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
- Stefan Wahren <wahrenst@gmx.net>, Saenz Julienne <nsaenz@kernel.org>,
- Andrea della Porta <andrea.porta@suse.com>,
- Phil Elwell <phil@raspberrypi.com>, Jonathan Bell
- <jonathan@raspberrypi.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>
-References: <20250925000416.2408457-1-svarbanov@suse.de>
- <20261208222326.Gc84b@cchengyang.duckdns.org>
-Content-Language: en-US
-From: Stanimir Varbanov <svarbanov@suse.de>
-In-Reply-To: <20261208222326.Gc84b@cchengyang.duckdns.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[];
-	TAGGED_RCPT(0.00)[dt]
-X-Spam-Flag: NO
-X-Spam-Score: -4.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: D781A1FF42
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Action: no action
+References: <CAD++jLnvvFTbeoLuX4-Pjjn8=weLJK0y1O6bC9MXZP7uSUSCKw@mail.gmail.com>
+ <20261206021522.5225-1-atharvatiwarilinuxdev@gmail.com> <20261206230741.12ba0f93@jic23-hlaptop>
+In-Reply-To: <20261206230741.12ba0f93@jic23-hlaptop>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 9 Dec 2026 12:28:15 +0100
+X-Gmail-Original-Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
+X-Gm-Features: Aa3M54qPHZmWAfwJSCKWflfuqRMeDbNuNUkPVneQlyhIe35M-zz2aROiaj2aUH0
+Message-ID: <CAD++jLko-TGpAsXMb+U8MrGrYpJm7akVpp6JyGvZAxkYDWyzAg@mail.gmail.com>
+Subject: Re: [PATCH 05/14] iio/accel: add driver for apple SMS
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>, andy@kernel.org, 
+	antoniu.miclaus@analog.com, asahi@lists.linux.dev, bp@alien8.de, 
+	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com, 
+	j@jannau.net, lenb@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-iio@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-rtc@vger.kernel.org, linux@roeck-us.net, mfd@lists.linux.dev, 
+	neal@gompa.dev, nuno.sa@analog.com, pv4k@odayny.com, rafael@kernel.org, 
+	sven@kernel.org, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Mon, Dec 7, 2026 at 12:07=E2=80=AFAM Jonathan Cameron <jic23@kernel.org>=
+ wrote:
+> Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-On 12/8/26 4:31 PM, Cheng-Yang Chou wrote:
-> Hi Stanimir,
-> 
-> On Thu, Sep 25, 2025 at 03:04:12AM +0300, Stanimir Varbanov wrote:
->> Hello,
->>
->> The following patch-set is adding support for RP1 ADC driver,
->> and enable it for RPi5.
->>
->> Comments are welcome!
->>
->> regards,
->> ~Stan
-> 
-> Are you still working on a v2 of this series? If not, would you mind
-> if I picked it up? I happen to have a RPi 5, and have a v2 that
-> addresses Guenter's and Conor's comments on v1 and rebases these them,
-> and I would keep you as the author of the patches.
-> 
-> The v2 also adds a MAINTAINERS entry for the driver and the binding,
-> with both of us as maintainers. Is that OK with you? If you would
-> rather not be listed, that's fine too, thanks.
+> > I did some variations of what you're suggesting in the previous version=
+ of the driver:
+> >
+> > https://lore.kernel.org/all/20261029085504.3547-6-atharvatiwarilinuxdev=
+@gmail.com/
+> >
+> > But Jonathan said that I should use IIO_MOD_X_AND_Y_AND_Z instead of cu=
+stom interrupts, so I removed it.
+>
+> This is how it tends to be implemented in practice though there are other
+> variants of impact detection. Freefall is always all axis acceleration ma=
+gnitudes
+> are simultaneously below some threshold.   Where possible I prefer to
+> describe what is actually being detected rather than the vague naming
+> of these events we get otherwise.  Given the conventions are old (go
+> all the way back to the first IIO accelerometer drivers) I'd hope
+> userspace figured it out by now. In practice,
 
-Yes, I'm fine. Please take over the patch-set.
+OK I believe you.
 
+Gnome's iio-sensor-proxy does not detect it, so that would be
+an authoritative reference if someone would implement it.
+
+> the kernel is generally
+> too slow to do anything much with these anyway (as it was about parking
+> disk heads before the laptop hit the ground) so they are kind of there
+> because the data is there rather that because it is that useful.
+
+One usecase I've heard about is a phone making a sound if you drop
+it, so you don't loose it. It doesn't require very fast response.
+
+Yours,
+Linus Walleij
