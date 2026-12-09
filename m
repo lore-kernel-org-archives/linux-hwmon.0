@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804275;
-	b=pbn5l/fXulzB9UAMySp45tsqmc2HzvcQqeSNCxBjqT3aKlQj81GJGUp0t4zWJW9uM2gx
-	 sbg/A9iDYHs4yp5ndudHGNjzNd2sxdJRbNE2l51/M1pJgjcq9wvxcqDBlVHJQsisCUhpd
-	 bW90S+8Veq726nHqmaO0dB4MT1ItL61YKS4z7MiGimgYoD4b5NgdG0F6NvvY50OQWaduq
-	 z94rl7H232roeCWpBtPA2zXjJeya4GerxmGR+9llv11TgY0mA7ZIFZHOCORqTTkjI75iy
-	 nqTtnz7gFJJWXN6Lkx5b2I8ferqaLlX74x3l0FQFnu55XigU6XdIkUri2nA4O0ew2Tw==
+	t=1796808417;
+	b=D5V/1NYIOcvqB+9meCojSAAF0YipdBAACsZWUoAWxP+jV8F6jFYyAwOydeGSNp7LKCYX
+	 FF2qF/hjSsdt7doZtmzVTR7fG9l8wfexr6sUCEJDnIZ0uFMrFmj1q35/ATghgF/KwSlBc
+	 1S0tcxW4+z3F+xjfcRH6XhvNs2NVGCywjGqKocOrwXuYBQAZ21ZDXKp+M09SzmJkn6KF0
+	 YBv3WqPi1f7HiuU19UMrD908KyVrQGCOxIGVZKAdp8tLSBWzij0Fe7ta1crbKSnDyf9mh
+	 nuEmj/mv6MyGKIs/GHBLk+IiIa32h1N5vU+6rLIjNKD6QcUrS/SD7sa/tb8iyiqh5xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804275;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xRLa2N9zTSKmQl3/cPFdMFMvraO75mdny/X8yo5OcjQ=;
-	b=jhKiFgRp2ipyNN/u4a4XSTwYQtLNAP/PE5tMXiTGTYggAilu7NQSDkvgaDN45UZcTd/G
-	 XpIFik1THlQKmEJNDC/qUiFal/8h8Jy+JdPB7ANTiP11ZGLEWNkq7+OFJNA+H9A9cGNz0
-	 QmrbUJOsDotlq6z1vQHgt+Uau4bQJPcnu5fHWj6D0Ea8vSIyzyC410Cu/IzGVcycyA/gG
-	 jNBTRVwqsBvMzyqdBLX2KayrnLIj1MvlqqepdHYYlxJWKCtm1ExpwS1Px8j9CX/0SRzMn
-	 gzGNVdfgcDga203OiqPdg/NVxdi+ewkvrDN5LBarNAf1q2YqtK6oQe/HlADi1m59NWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808417;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=p2H3tDHexJj2zsyMupsYUmIyVzzi0CjSnz7hvmauk34=;
+	b=feKKBm5+wF1HtWT9emWuq7sg9PTcRWJgVUgit9LDdBLKpkjh7WS41ipcbscl1MlQ+fzb
+	 CqqTtKDzcWrlcxNWIuHZZdNzSniLSEQFNhxyaMqLNkVmYYWeyfD5eYpG9ZoLOjFeNo/eo
+	 BRSLheyjmoAodmv3CEK9Hgjkso0bmYJ0tXU+TySSPyHDW/uB8yJJqvLRROTUPS6RoqCJc
+	 ObgQooVhgwLbweldHRK8hV2W0+EJ53Q9kwp5SKQU+0VX76P6hjgiAafrfLg1/YtlWHx26
+	 3NDL/ojJbirADL8xEFGDHRcuzhrXraJUDI6/2al3K3+dFDHDVsKf1r8iWhJqsj93sWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxGw7WKT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803A2606A31D;
-	Wed,  9 Dec 2026 08:17:55 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Vd16eURb;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4DB44606A330;
+	Wed,  9 Dec 2026 09:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB44606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxGw7WKT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A7E1F0092B;
-	Wed,  9 Dec 2026 08:17:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804275;
-	bh=xRLa2N9zTSKmQl3/cPFdMFMvraO75mdny/X8yo5OcjQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bxGw7WKT+sSLRqglSmTJsiJGcee3eP/nfElNDlvzk2s6fwuj25LJRJxkt+DtfxGzg
-	 1QOCpSdU22mHaQygc5j56gbLUb0Ar7uOe6rYQzJszp0ekGRFzJt6omq2F+zbTs9rm0
-	 vv3tVfCa5U1CV7DTA8d5z0QeRJ5bcEeWL2dHpPgknSrLMNI2K14My27j0eCYSI5tyh
-	 akkXpjz1D3TgoqhfAZ/nEcm8y+yBSa62YJWJpArOVDGkhUaVoiN/P9dZhZqO4b4QOl
-	 LYjBmus9GDPSb6nrqD94sFpgsiJeBDSWKmK2HSUsto/0pFdaxBa/Bp1KA20Y7XiYKl
-	 +YCuZbPedDGfg==
-Date: Wed, 9 Dec 2026 16:17:50 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Daniel Balint <dbalint@google.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] iio: adc: add cros_ec_pwrmon driver
-Message-ID: <axkOrnpPfayH-nxZ@tzungbi-laptop>
-References: <20261130201635.3600292-1-dbalint@google.com>
- <20261130201635.3600292-2-dbalint@google.com>
- <axbGs0ZZAqMAOyba@tzungbi-laptop>
- <20261207202448.2750422-1-dbalint@google.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Vd16eURb
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CBA311476;
+	Wed,  9 Dec 2026 01:26:53 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C58363F86F;
+	Wed,  9 Dec 2026 01:26:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796808416; bh=qDeICnoY3rNjROKau1D+W8Rt+/Q0w4mltUjTE7J3lh0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Vd16eURbrY4VRqBOpMKdcfsYkfX0V9A9hA29GghY5v0d08QF9i7XRs909FiYaSBoz
+	 DCLto4cHye+9+OiRvlFhlAtk8ysA/yduOMpLYQWHFuGYYz/WCU+Wox9Ly63vA+tAX6
+	 RBrYNVVTxDrA2zrUkmMmKksZYoEtttRpw6yvNxHk=
+Date: Wed, 9 Dec 2026 09:26:52 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: jbuck2005@gmail.com
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Guenter Roeck <linux@roeck-us.net>, arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	James Buck <jbuck2005+linux@gmail.com>,
+	Marek Vasut <marek.vasut@mailbox.org>, stable@vger.kernel.org
+Subject: Re: [PATCH RESEND 2/2] hwmon: (scmi) Keep sensors the platform
+ cannot configure
+Message-ID: <axke3OytN8WCqg1Q@pluto>
+References: <20261208-scmi-cfg-v1-0-d5c3308f348d@gmail.com>
+ <20261208-scmi-cfg-v1-2-d5c3308f348d@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -66,41 +68,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207202448.2750422-1-dbalint@google.com>
+In-Reply-To: <20261208-scmi-cfg-v1-2-d5c3308f348d@gmail.com>
 
-On Mon, Dec 07, 2026 at 08:24:48PM +0000, Daniel Balint wrote:
-> On Mon, Dec 07, 2026 at 10:46:11PM +0800, Tzung-Bi Shih wrote:
-> > More of an architectural question: why does this have to rely on MKBP
-> > events to retrieve the data?  Couldn't the EC gather the data and return
-> > it in a synchronous host command response?
+On Tue, Dec 08, 2026 at 03:26:53PM -0500, James Buck via B4 Relay wrote:
+> From: James Buck <jbuck2005+linux@gmail.com>
 > 
-> Hi Tzung-Bi,
+> Since commit 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they
+> can be read") the driver enables every sensor with SENSOR_CONFIG_SET
+> and leaves out the ones where that fails. Since commit 68af85b730f9
+> ("hwmon: (scmi) Configure sensors before exposing channels") that
+> covers the hwmon channels too, not only the thermal zones.
 > 
-> Thanks for the review!
+> Platforms that do not implement SENSOR_CONFIG_SET fail the request for
+> every sensor, so they lose all of their hwmon channels and thermal
+> zones, although the sensors read fine. The CIX Sky1 firmware on my
+> Orange Pi 6 is one of them: every sensor logs "Error enabling sensor
+> ... err=-2" and no scmi_sensors channel or thermal zone is left.
 > 
-> Asynchronous delivery via MKBP is mandated by the existing EC power
-> monitoring interface (synced in commit b57af7f8d194 ("platform/chrome:
-> cros_ec: Sync host command header with EC")). During the architectural
-> review of the EC power monitoring subsystem, it was a specific
-> requirement from EC firmware owners that the EC has to avoid returning
-> all rails synchronously from the host command handler for latency
-> reasons: after EC_PWRMON_LATCH refreshes the power accumulators,
-> reading back up to 64 channels across multiple ADCs over I2C takes
-> non-trivial time and would block the EC host-command task, risking
-> host-command timeouts and stalling unrelated EC requests. Returning
-> immediately from EC_PWRMON_LATCH lets the EC sample/read the latched
-> rails asynchronously and emit each channel via MKBP.
+> The SCMI sensor protocol now reports a missing SENSOR_CONFIG_SET as
+> -EOPNOTSUPP. Keep the sensor in that case: the agent cannot change its
+> state, so it stays as the platform set it up, as it did before the
+> driver started to enable sensors.
 > 
-> Since this protocol is already fixed on the EC side, the driver collects
-> the async MKBP events triggered by EC_PWRMON_LATCH.
+> Fixes: 72804d1631b3 ("hwmon: (scmi) Enable sensors to assure they can be read")
+> Cc: Marek Vasut <marek.vasut@mailbox.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
 
-I see.
 
-Just as a follow-up thought (not a blocker): sending up to 64 separate
-MKBP events per latch adds quite a bit of overhead.  If even only one
-event is dropped or delayed, the driver will timeout and discard
-everything.
+LGTM.
+Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
 
-If the protocol is ever revisited, having the EC accumulate the data and
-send a single MKBP notification (to notify the data are ready) might be
-worth considering.
+Thanks,
+Cristian
