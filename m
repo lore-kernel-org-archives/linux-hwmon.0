@@ -1,108 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894428;
-	b=N9OohgPDwzkywIHjSpiP3T4MMQEuiDoiac0HTRL47c72wiklk/jjZ3lChSUcp7D822dy
-	 xj+tW9+RJnWJUubaSGDwwzgKYX7cb3pfoGlSBk7nvhRP2zbqP68XXAwgnLyQ7i1pL+qtE
-	 SbbFvJmqMTC8EhXQc7V/bM6nTn8TbyceVW/6VarArQQRqLrYXhhDUqCKAulaPBQvPkxNl
-	 A3lycClH/TA23CYO62+XTTHo6BLImkhavmDAa+3YqicHa94Vj275QdTkaj80s7Vo+2CHS
-	 swMKwyNhXmSp5I0t9B47U3kLF3vQSwPPEkEz31chj/e9Lmihn7vNmycOEmyO7eG1rOA==
+	t=1796894926;
+	b=UmGh4FJp8saGSDyQxt0EqNr2gKlH/Ojibw8Ux5eZ4KvrZTF+niOJHtk9X6wZ83PNp0Pw
+	 LgMZR4OVULdYdNNc9j+56Qc0uAL1AcDwc9nE4tkRRG6ZTBo1/nr95yw8U/Jek/eNW5wDg
+	 BtiIzPcpaHHnsJDpwX0iLlC2NG5PczbY3G1+o04SmtI6vnZwGfMaRiwGdVy2yckzgAcYX
+	 qW3DQIfgb9NGAPlA3FX9arekrgicx+/jyZaVCNUvwEFy9hTlWI1z9rghpMH33AFUx604p
+	 VJfDAMM4ksDWzFf3O7RscLckWNZTbKO1jtXfhyA5QumgmmgGEmetzRYzBJQW3B+gWWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-	b=tL+NKTvEIy3Bd6ycgjM5ItkRVQ6vPZKFjTNN89FuG2/SFjrxaW8uuHcLJYN1cVJCnA2S
-	 Vf3Pu+f9fwxaR0pQHQTJvi55D+ytRhU5cJSdoVL5DoWZgtIGEXgp+igBdbn1LrBEILO1h
-	 g5big3Cei6Tgh4UhrCE3X8zP8QJUfowLykqqYsNzD0yTO0I5nxXUPWBOK/7UehpGpycW2
-	 qg2oeOn3nhpIBexjfMzr/CLXCu4ZQVmoiQMiPs6moiWG092laBQot0/e0wZvomRdptnsQ
-	 521/Q+p+MxIGwN3XzZyTpRIRLf9IEPsvTSlddtxdpvQjbchnA+lxuGNgWcJHo2npDnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894926;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ARQlQ02FaMHOaTFD1N6F/jJyMG8Go1eZZH1KK+76TtY=;
+	b=ob8703aK3GswgZH8IKTQbh7jMH0MqS1bIvD9g8dhOO8205FvIE4VnINh+ngaDbwtwd6g
+	 0ZgL1Pdbhx6t1yci1F915GUYncLKl1LeOY1RxCNtmxQNcyjI9ZRYKfz7W40XV/VlAx2Sg
+	 Z5b1z6ZDsL9kSmgHC2oCeFd65DXImkE6/KNZ5QnqSRC9mQFeWQ2HrkQvB7h6Q0jhtzN1T
+	 n0/KpIBuEc7aSIXrbbss5rPyTysrIfrLs9Qi/7kGol4sSJGLGJz9kB77mWMIeAKX7a4Kg
+	 07aJh3Y5ahtTSqZt+xoRy0mCfgxy/JUfvDibPBcXyylQ99Svr4tS3g8d3gxZaV1Owrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QicVtcTd;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="G2R/ruIH";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D9fFl84H;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63722606A330
-	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 09:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63722606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BFE606A323
+	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 09:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73BFE606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QicVtcTd
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1275772a91.2
-        for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 01:20:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=G2R/ruIH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D9fFl84H
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7OCCR3749417
+	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 09:28:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ARQlQ02FaMHOaTFD1N6F/jJyMG8Go1eZZH1KK+76TtY=; b=G2R/ruIH0+dmkjKw
+	iePbB7osz1NwTeoMsRgucQbLj+5Aw/ClguRsEZlB2n3BEeRBGDfDVjSDAe3ngv7A
+	w/Qj3VkpFz6nC4s6r7l4y5qZ1iPqwRd1vrb8eeHe7fZa/Ja1HSccIKUNrxRCSk3m
+	2QhKi8CuIQDTktib++72XzfiWxKLHd1reVeHJ1TGbKpDxOzBHWl1NqhZBn2FC6fj
+	+Fl8nh3Yf0m40bpWJoOu9vLopN35jxZPi/t02DpZPMoSsDZFSpZuqs38Qixirf7u
+	mXFti16+rBYipxajDqnDqh/Ft6RkV4ya2q1Hw3c7i98lbFGfmI7Q8OFimF07oCHF
+	KbMZaw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnpgfkj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 09:28:44 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949664eec1fso45539285a.0
+        for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 01:28:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894428; x=1797499228; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-        b=QicVtcTd7n4USv9IhRAK+UeOgYqUELqKUaBCBZhJ9QcS1XVpZ/g/wxS0yzS/7wxTjP
-         GZS7t6fIPgxWYb1p72QiXDRyE9hk6QDfvJ4rPhSDQkAIe7JfJpbDLZuNvp4UEu9A1lou
-         jMIwTlaZNC5VIMnv2OZbf3mJipeB2PAxMtUy3T+Zy0+IHm2ouWcncjBcAc7PZRJtiUv7
-         1iRn47bTlNZxL1ezMoBCDDR4NzNbeP1/95m2RMDeKpWKDxHffYjsoDn9FJdIVRkOIcXc
-         NRUTTd7EZP76Ti8iq+FHNhYOYQTJIsBhU/6EekekUB1En+kLC5Xy9ZYOChIdVhHqz0/5
-         clGw==
+        d=oss.qualcomm.com; s=google; t=1796894924; x=1797499724; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ARQlQ02FaMHOaTFD1N6F/jJyMG8Go1eZZH1KK+76TtY=;
+        b=D9fFl84HvUtB97VzQ5kgmPaMcC1t7sdi+kopdtf01UtalnUL7zdecWQL+/N5aejRco
+         tNasz8quWAYrVxWdOVUpMv29cO9wtklVXWEJud+RTWdY3A4ruUdjeKmxIyVG2MgTb2DB
+         T/zxUEgmRfD38CG0ty03R3AVgYuukFodipEFR7/VF0sNsT7un9F6aDt8a51Ir4EKlmXL
+         FFgpqouO6tBYFF68xY20GcHUC95Q6TcJ4VZHNMFR4Aju9Og74ONeEaEZEowcfRvoMwAS
+         Zj8NAdZ54MQpTj78FW2+ErnrHh0OMc1nP4QzUVdPitL04yoBXU0Hvn29m3rZf5gzhjI5
+         oCOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894428; x=1797499228;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zIUoruj3MeRcIyYVlD6g/Fx6K/7NPSGWdYSuPfCwLuQ=;
-        b=1TXMwpzoeY5yk9SWWb64OooK9IcDhBbiDYLc6PAzilCtv2WSounyNwMfYSiSOiaUEP
-         4Cyr1OmnPIBJBlrIsK5u0du7kLHcxTVUfEz/L7Ys6mqLcTQkyG4ODQk+nl1w0GiX0IbJ
-         C3ObgKIB0Wz5dXshRcs9CRAdWGf7L11bIM03mu2WO/DB4CjvjArirpINEj45JupBINdt
-         VXdkubeDQ/MiPJ/Cial6fLfCyWZ/Ng1AREDlhaPbgJy6UoTTH/S0Jx6BAT606ZC31rgH
-         V1cPY69DlSzpIRjcbaudEMGbe79760Colf5m3PtwDzzUmL3/2qBiiXisU9EJ2mL+36Zt
-         0jBQ==
-X-Forwarded-Encrypted: i=1; AL+hErE35nZ2q0BocBb0nHxH9nNU820aiN/RzHy74aNsavLIkTmtWLYyQUT/dba0s9DLAYIh7atxSxwMz8DHDw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKJa/8g0VoJuoBpbhk3WayMET6zxgPdq91bhk04F8HGESr3VTz
-	tHuHYaNXsjFNsdjmTCIpo8lGY23aPeFOP7Cr0mYIuMoFZMYD05JwwTVj
-X-Gm-Gg: AZFdTZeO9z3V84/OZw12TQPqxyHcrLXjFCqnkuprJCHKR0mwQs4tgHPtv/+2cXJe8NF
-	jBplqWniMAmb9Y/5OD2cs8EF9CoIioz09wAUA973IAEEK0aAEhSGu0eK825lH/vKPyTEUydnv8q
-	/7XOHKMxAczivn5cdFd02Bbk9ZX6WDvwBCsbOiHvCV5/l4pS6T6PseAecDGV54opQQxvBMX7ZvQ
-	oBlhTHk5y8K/flQFnU/8KEdK+7ONxtMUw+TzJcevr9KcTCxxBzeMqFDXZSpkFzPc0StV3NB8Cq9
-	Z1j/HUa6sJmKzpskr29BoeAnXOT6OvJ20OKKaWS0CT7ZTdVY/dOc6gk1O7xsj+vSRXs0L3WVHmm
-	4J3/wUv0VaegkzpCe4Pn9puaNfC58A4MlSdCrjBXAZztw0won0zusayGG84u8qff928dSH+/if3
-	0/SiLqfS0W5Nfr+Xo+yLf8TuiRgtz+VnC0UMD9LP10FHtX3mvyfwbz5yt26/hSCVK9hpaLmC+S2
-	wWxp+oQT/ltu2Ee+3RZge0kvuMH3tRhdDop78sMxc1nqJqnSiq3zY5qEMQjkH7Ji4Z6CkVyhlrc
-	B5gtUxVEOTqOVIE/UFD6e4unsBm84Bijvfai7xm3q7S49jJVoJ6h5to95F30/Yvl05Oa1S8=
-X-Received: by 2002:a17:90b:48c1:b0:3b0:97b8:d6b7 with SMTP id 98e67ed59e1d1-3b86f52c46bmr5478572a91.42.1796894427663;
-        Thu, 10 Dec 2026 01:20:27 -0800 (PST)
-Received: from hcdev-d520mt2.. (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2bdsm3367425b3a.54.2026.12.10.01.20.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:20:27 -0800 (PST)
-From: a0282524688@gmail.com
-To: Ming Yu <tmyu0@nuvoton.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Ming Yu <a0282524688@gmail.com>,
-	linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH v11 06/13] mfd: nct6694: Move module type macros to shared header
-Date: Thu, 10 Dec 2026 17:18:06 +0800
-Message-Id: <20261210091813.2572606-7-a0282524688@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210091813.2572606-1-a0282524688@gmail.com>
-References: <20261210091813.2572606-1-a0282524688@gmail.com>
+        d=1e100.net; s=20260707; t=1796894924; x=1797499724;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ARQlQ02FaMHOaTFD1N6F/jJyMG8Go1eZZH1KK+76TtY=;
+        b=SttpZzDgDRYpZSHO/eW8NQjn7BzoNMJM1UslnOrwZ2ajVvAL7QlTu9CWPC0nWC9PJZ
+         XC6yOniXuqMYkIY/UD7VWKinOnb9EipXqSM5Shh+um4logJQDJkm14FJ4YFkuAwEpa7i
+         zkv1Ych/27D6oH1Sy1sePJSZr8tPJbtdzGsbri99IWnzie1i0ckWuqSEC27SetEeIGFB
+         Rf6KjckdrdfS7rQZsTePKFXtdCBNadRC93udWlVLYltxdph8NmF2DAS8SZ4pp5XO44ut
+         ypAAO4HLHK1P/qGzwx8sLkpBzG0fz6ZMrdmrBkVlZSEMqAZaVp59m52G1CIhpNOHi/5V
+         s3jg==
+X-Gm-Message-State: AB4q+uGflvqXXgOHqFzK4RYDeDe0hZhltqFUGGYX2v+i0+Rr6TxsXD/d
+	eq00taBFyaORMG+RO2RBzjnoGP48GLvC7zSLrUfrxt5dCmfQBiUaGu8V6/4ek+DNHjgyM6u5wdj
+	798uyXXtbR58X19XjiZL0RtOkeoWefGQB+mM43o9Opbxff6LhAaki222GPJECeBOKPA==
+X-Gm-Gg: AZFdTZefBLRNiejlzrVfyI29NhIpDP46mZUrBUjb2W0kRb8FDA/3z+pc3UQWCodL8Jf
+	LvmC+71MI2jvIPc+bnIriZc+2BoWtdiPi8dWhTsU2bqG2HhHA7eVTsjhl1japO/g5ZUpuDSVego
+	jT/i64dKb6eIupoyzhwfrbSKp2XLSyY/3sD1B66ymqtCBlBHQUK0qL0X2nYu4ZHKASiPwL/jxBL
+	z0AFUPTV5cgq0SpvAJd/v9JwJBSJW04ee1+vgOd/we5I//Y393nRnmdCx9OqpmBIl4xuPDT5407
+	y0HLXnYtWgIDPg9K0GR4yFUofi9/km84vwxHYLoPcQ3SqxgBEs/KrDLoR05vXrmjFMzDT7OA7m+
+	cP7ZnpzVub8a/NjOJ5jLgxqHAoD/rOT+8VC2Ce4moa3Q23nr24q8jx2EMNDPTKpLQTnJ+7hY=
+X-Received: by 2002:a05:620a:a7d5:20b0:949:afe9:5539 with SMTP id af79cd13be357-94ac9346b2bmr603428785a.2.1796894923619;
+        Thu, 10 Dec 2026 01:28:43 -0800 (PST)
+X-Received: by 2002:a05:620a:a7d5:20b0:949:afe9:5539 with SMTP id af79cd13be357-94ac9346b2bmr603425485a.2.1796894923159;
+        Thu, 10 Dec 2026 01:28:43 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66640960sm1551009a12.16.2026.12.10.01.28.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 01:28:41 -0800 (PST)
+Message-ID: <994349f7-a759-49b3-9095-2faea7d1415d@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 10:28:37 +0100
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -112,211 +113,86 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 03/12] arm64: dts: qcom: hamoa-pmic: Enable BCL sensor
+ node
+To: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
+        Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-hwmon@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        mfd@lists.linux.dev, Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261005-qcom-bcl-hwmon-v4-0-50b9a8c730b7@oss.qualcomm.com>
+ <20261005-qcom-bcl-hwmon-v4-3-50b9a8c730b7@oss.qualcomm.com>
+ <43a57f69-caa2-4943-90a5-729e0f378b21@oss.qualcomm.com>
+ <3463f5b6-e498-4d06-89e7-8b0fb873f3da@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <3463f5b6-e498-4d06-89e7-8b0fb873f3da@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfXxl5x28Eo09rn
+ 60dZjAUbXsL3mA8Ed1/lE3UNnxH/rL+ap78uXfdMccal8I3LLUwb66F0BXH4HpS5N+zIu9aMTuQ
+ 4lEaTplj7MNRMn2BI9OTk6zbs9yBxg2gqaPSo4tQLQq2Ln2mDc0M0g4ZzA3i7bH6yPBWolTCQ1l
+ MX3Zpy05frfN53YM9zEVtf5t2s4TCHo12NkXlGewYeRBh7OY3UdZlCW27ahUVxL3FEBi9pSMDqW
+ G64HS/vIiTePThzArV1XlyicX5pnXJSD58so65KCuFvwmYZe5ZcPQWXx5lKXWDqRaqmNskuEvVq
+ mAtxQ5nRXy636kVwH26cw2QX6qJ8gHkJdP/8hma1Mrrq9fijAQgieEv2AIeepKEqMKGV0aM7lA/
+ GnjLJ4DU8GSKHfQaXW6Kb3iTzta6sb1wNJvzkXC5cPluGSiIqGF2/4yT+b7UR+nNpaiVwtXv73e
+ YJfNOOZOmi02MmSIzvg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAzNyBTYWx0ZWRfX3v1McebPGDcr
+ h+TUoj/fCj9BXUKFjMucLPvUn4iuuf6a06wqebqQE8Q1gy7KCXW9PML47BaBUMTXqzkiELgnnmg
+ 9HAVaiihMxSRP1f63ZXvmBctJj82ZzU=
+X-Proofpoint-ORIG-GUID: G1c6esHO1yYOAxM6dkJf6iaCXLGCcWhk
+X-Authority-Analysis: v=2.4 cv=QtbLTlyd c=1 sm=1 tr=0 ts=6b1a70cc cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=AW15i_MncHusRlzj4UIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: G1c6esHO1yYOAxM6dkJf6iaCXLGCcWhk
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 impostorscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100037
 
-From: Ming Yu <a0282524688@gmail.com>
+On 11/4/26 1:40 PM, Manaf Meethalavalappu Pallikunhi wrote:
+> Hi Konrad,
+> 
+> On 10/19/2026 8:21 PM, Konrad Dybcio wrote:
+>> On 10/5/26 2:24 PM, Manaf Meethalavalappu Pallikunhi wrote:
+>>> Add Battery Current Limiting (BCL) hardware monitor node for
+>>> hamoa-pmic. The BCL monitors battery voltage and current, providing
+>>> hardware interrupts when configurable thresholds are violated.
+>>>
+>>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>>> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+>>> ---
+>>
+>> [...]
+>>
+>>> @@ -674,6 +685,17 @@ smb2360_0: pmic@7 {
+>>>             status = "disabled";
+>>>   +        sensor@4700 {
+>>
+>> Is it not there on the 4 other SMB2360s?
+> 
+> No. The BCL peripheral is enabled only on the first SMB2360. AFAIK, the other four are used only for USB functionality.
 
-Each sub-device driver defines the module type used by its own
-commands. The upcoming HIF transport also needs to recognise
-NCT6694_RPT_MOD, as report accesses are served from a separate
-register space rather than through the command mailbox.
+But the hardware is surely there?
 
-Move all module types into the shared header so that the transports
-and the sub-device drivers use a single set of definitions.
+What decides that? The hardware topology? Please extend the
+commit message
 
-No functional change.
-
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
-Acked-by: Guenter Roeck <linux@roeck-us.net> # hwmon, watchdog
-Signed-off-by: Ming Yu <a0282524688@gmail.com>
----
-Changes in v11:
-- Added Guenter's Acked-by for hwmon and watchdog.
-
-Changes in v10:
-- None.
-
-Changes in v9:
-- Added Andi's Reviewed-by.
-
-Changes in v8:
-- Reworded the commit message to explain why the transport needs the
-  module types.
-
-Changes in v7:
-- None.
-
-Changes in v6:
-- None.
-
-Changes in v5:
-- Split from the monolithic v4 patch to follow the single logical change
-  principle.
-
- drivers/gpio/gpio-nct6694.c         |  7 -------
- drivers/hwmon/nct6694-hwmon.c       | 21 ---------------------
- drivers/i2c/busses/i2c-nct6694.c    |  7 -------
- drivers/net/can/usb/nct6694_canfd.c |  6 ------
- drivers/rtc/rtc-nct6694.c           |  7 -------
- drivers/watchdog/nct6694_wdt.c      |  7 -------
- include/linux/mfd/nct6694.h         |  9 +++++++++
- 7 files changed, 9 insertions(+), 55 deletions(-)
-
-diff --git a/drivers/gpio/gpio-nct6694.c b/drivers/gpio/gpio-nct6694.c
-index 9d51bf52e99a..b3eba9f344ef 100644
---- a/drivers/gpio/gpio-nct6694.c
-+++ b/drivers/gpio/gpio-nct6694.c
-@@ -13,13 +13,6 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
- 
--/*
-- * USB command module type for NCT6694 GPIO controller.
-- * This defines the module type used for communication with the NCT6694
-- * GPIO controller over the USB interface.
-- */
--#define NCT6694_GPIO_MOD	0xFF
--
- #define NCT6694_GPIO_VER	0x90
- #define NCT6694_GPIO_VALID	0x110
- #define NCT6694_GPI_DATA	0x120
-diff --git a/drivers/hwmon/nct6694-hwmon.c b/drivers/hwmon/nct6694-hwmon.c
-index 32f96867635f..fde32010a66c 100644
---- a/drivers/hwmon/nct6694-hwmon.c
-+++ b/drivers/hwmon/nct6694-hwmon.c
-@@ -15,13 +15,6 @@
- #include <linux/platform_device.h>
- #include <linux/slab.h>
- 
--/*
-- * USB command module type for NCT6694 report channel
-- * This defines the module type used for communication with the NCT6694
-- * report channel over the USB interface.
-- */
--#define NCT6694_RPT_MOD			0xFF
--
- /* Report channel */
- /*
-  * The report channel is used to report the status of the hardware monitor
-@@ -38,13 +31,6 @@
- #define NCT6694_TIN_STS(x)		(0x6A + (x))
- #define NCT6694_FIN_STS(x)		(0x6E + (x))
- 
--/*
-- * USB command module type for NCT6694 HWMON controller.
-- * This defines the module type used for communication with the NCT6694
-- * HWMON controller over the USB interface.
-- */
--#define NCT6694_HWMON_MOD		0x00
--
- /* Command 00h - Hardware Monitor Control */
- #define NCT6694_HWMON_CONTROL		0x00
- #define NCT6694_HWMON_CONTROL_SEL	0x00
-@@ -53,13 +39,6 @@
- #define NCT6694_HWMON_ALARM		0x02
- #define NCT6694_HWMON_ALARM_SEL		0x00
- 
--/*
-- * USB command module type for NCT6694 PWM controller.
-- * This defines the module type used for communication with the NCT6694
-- * PWM controller over the USB interface.
-- */
--#define NCT6694_PWM_MOD			0x01
--
- /* PWM Command - Manual Control */
- #define NCT6694_PWM_CONTROL		0x01
- #define NCT6694_PWM_CONTROL_SEL		0x00
-diff --git a/drivers/i2c/busses/i2c-nct6694.c b/drivers/i2c/busses/i2c-nct6694.c
-index 158a533dfba7..d3e2316ff53c 100644
---- a/drivers/i2c/busses/i2c-nct6694.c
-+++ b/drivers/i2c/busses/i2c-nct6694.c
-@@ -12,13 +12,6 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
- 
--/*
-- * USB command module type for NCT6694 I2C controller.
-- * This defines the module type used for communication with the NCT6694
-- * I2C controller over the USB interface.
-- */
--#define NCT6694_I2C_MOD			0x03
--
- /* Command 00h - I2C Deliver */
- #define NCT6694_I2C_DELIVER		0x00
- #define NCT6694_I2C_DELIVER_SEL		0x00
-diff --git a/drivers/net/can/usb/nct6694_canfd.c b/drivers/net/can/usb/nct6694_canfd.c
-index e5f7f8849a73..262b4c26c9d4 100644
---- a/drivers/net/can/usb/nct6694_canfd.c
-+++ b/drivers/net/can/usb/nct6694_canfd.c
-@@ -18,12 +18,6 @@
- 
- #define DEVICE_NAME "nct6694-canfd"
- 
--/* USB command module type for NCT6694 CANfd controller.
-- * This defines the module type used for communication with the NCT6694
-- * CANfd controller over the USB interface.
-- */
--#define NCT6694_CANFD_MOD			0x05
--
- /* Command 00h - CAN Setting and Initialization */
- #define NCT6694_CANFD_SETTING			0x00
- #define NCT6694_CANFD_SETTING_ACTIVE_CTRL1	BIT(0)
-diff --git a/drivers/rtc/rtc-nct6694.c b/drivers/rtc/rtc-nct6694.c
-index 501c364277d8..86a03f02515c 100644
---- a/drivers/rtc/rtc-nct6694.c
-+++ b/drivers/rtc/rtc-nct6694.c
-@@ -14,13 +14,6 @@
- #include <linux/rtc.h>
- #include <linux/slab.h>
- 
--/*
-- * USB command module type for NCT6694 RTC controller.
-- * This defines the module type used for communication with the NCT6694
-- * RTC controller over the USB interface.
-- */
--#define NCT6694_RTC_MOD		0x08
--
- /* Command 00h - RTC Time */
- #define NCT6694_RTC_TIME	0x0000
- #define NCT6694_RTC_TIME_SEL	0x00
-diff --git a/drivers/watchdog/nct6694_wdt.c b/drivers/watchdog/nct6694_wdt.c
-index 57bcc1299973..94c630a9ced6 100644
---- a/drivers/watchdog/nct6694_wdt.c
-+++ b/drivers/watchdog/nct6694_wdt.c
-@@ -21,13 +21,6 @@
- 
- #define NCT6694_WDT_MAX_DEVS		2
- 
--/*
-- * USB command module type for NCT6694 WDT controller.
-- * This defines the module type used for communication with the NCT6694
-- * WDT controller over the USB interface.
-- */
--#define NCT6694_WDT_MOD			0x07
--
- /* Command 00h - WDT Setup */
- #define NCT6694_WDT_SETUP		0x00
- #define NCT6694_WDT_SETUP_SEL(idx)	(idx ? 0x01 : 0x00)
-diff --git a/include/linux/mfd/nct6694.h b/include/linux/mfd/nct6694.h
-index 2022b8fcc096..d752708c2a8d 100644
---- a/include/linux/mfd/nct6694.h
-+++ b/include/linux/mfd/nct6694.h
-@@ -8,6 +8,15 @@
- #ifndef __MFD_NCT6694_H
- #define __MFD_NCT6694_H
- 
-+#define NCT6694_HWMON_MOD	0x00
-+#define NCT6694_PWM_MOD		0x01
-+#define NCT6694_I2C_MOD		0x03
-+#define NCT6694_CANFD_MOD	0x05
-+#define NCT6694_WDT_MOD		0x07
-+#define NCT6694_RTC_MOD		0x08
-+#define NCT6694_RPT_MOD		0xFF
-+#define NCT6694_GPIO_MOD	NCT6694_RPT_MOD
-+
- #define NCT6694_VENDOR_ID	0x0416
- #define NCT6694_PRODUCT_ID	0x200B
- #define NCT6694_INT_IN_EP	0x01
--- 
-2.34.1
-
+Konrad
