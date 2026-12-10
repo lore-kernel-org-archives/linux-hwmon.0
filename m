@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913882;
-	b=fZyQo0Voop2LV2A2hoR4GQ59Cl1fQKf0jX6t3ADbZsoiGGRcWGJvUQQhSctAPsxcsirH
-	 S43X7dJWvNs9dynDKlA7h0hKqLeos4nViSqJWGCq1nFy338M/3rD0Do0H/G0Eg1SwhLAK
-	 HYsV5dIW1c4xzY3nM1WyOme/LleN5QZR0apwkIlDpirgHvZhKWWTll/hzGTGeNYwmGKPi
-	 zfaH9ctrQsEMomexEcVSWRrCNpimZh4RFy/XTkL5Y9tr8j3/N4OnxapFfRljTU7JGbiTn
-	 b0/TceJA5VorgKKJb9aWwYXFtp8DrVbOxSHXMSMohHnfq0lYbWz4JQMxZFKoLc4qL4Q==
+	t=1796914269;
+	b=Y5nbVggMr8Op6bmNqgAbqTp5ljdnWx3UUcTz2qP+xLg6ePJ/Zb4BWUbTT4/puJNrJtCe
+	 CiG4gBP3Rr93KC+RxY93lw4Z0nagITS2WTYjCJ/YBUnGvcn9oebkXfdXzmTV7rspU9nq2
+	 uwJaeLtny45YOUYXuG2cp7XeMcwC5vBEL42qcHv+PY7NEJZq+/hjx8MjnowWtFQBqlMoM
+	 EQIbt/PpYA2pMQE4xUBm/Xat19jai+DuAF3LxGcGMK72vAkBBweHigdzUs5n6g6lEkXuf
+	 XFwUecM5NX1eyEKuM1BKY1o74fGA05zZI18GPf2O0PclS0dLtgQssp11zHa7mSf+5JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913882;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=fI+ahuf4v/XViL8nTyN3LnHDZniwET9C0rx40Fq0tlY=;
-	b=Sx/S+pVBTO1NDWYBAZYrhH59Axjcc3oFEewwIcIfzRQ+7YdJOFu9q2udAcAAKcK/D/p6
-	 CdSAgxTzTwAm7G2PiCuGq8KPbBi98qu+X2IRtNIcl7xZ+3Pj1GE+xr8ZD3c2YsvMXXk/o
-	 59GQEMBdYPzYuNBUHwStynRGzrTWzLmRlIrvAkwjJAmoZzuRE3Ni/bLjXdcvHUUpBzhkT
-	 oTYv1TzKcjVEp4r78bGUCfJFzm429NbXSNcTLQ0JJ26BlW6q4lQ5+JleXEgJauQlx4I+s
-	 DiwuHtsOLPDn71BCkjjwnsMoj/vHiLIkv/9xmb5GrPhoq6iKia2UriGUMzZT/oi1UMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914269;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
+	b=q7R8BNeDY/7PXVbYPmKykTjkaeAgzRNE37Zu9zR6bjWkxpLVx9SOPEFSdmQfZmdu9teh
+	 Z4goUvxnIhuW0+u79xrhJwHWVEvv8lXcOd5cXZGeeMCaXxeCByO+rgoundlxuX0/eq2IC
+	 c17BLOdsnMnyuJKMlValOlr8Jvg9tPbhKQg/yyYcMN+YjaJ16wAJFpsHjOeoBa6E6MRlA
+	 +PIXBskaxC9qYcI/4Nfn3SejcjNaz3KTHpUHbTBV+VIKvTkCKdzMMXuytrFgtWs36Trk9
+	 JLDOQ7VmgtAavsb2y3yFr50hFlLJustrzFGitqVXSOIt3qawrXwUKhFga+of/5ora3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7HpaLhU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFF8606A31A;
-	Thu, 10 Dec 2026 14:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22A6606A33A;
+	Thu, 10 Dec 2026 14:51:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n7HpaLhU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAFF01F0092B;
-	Thu, 10 Dec 2026 14:44:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt2Baprk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A8D71F00A13;
+	Thu, 10 Dec 2026 14:51:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913881;
-	bh=fI+ahuf4v/XViL8nTyN3LnHDZniwET9C0rx40Fq0tlY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n7HpaLhUvhlxAwGTAH5LnfiBm6tsBUu3v1kvduKzRoEvwwSjbOD3a2NcYrFZyj151
-	 PfjFDyMlntYasDnzXU32RmwSTpFVLaOQDtHJDm4cdpBE3wWgRV2nYRaU0vEoJ7Y7Mn
-	 PCjTj1LaTNk7FEUpYq1/eSAZD00ghRS0Lmhk+4DBqx1OG3cA6KfhpDPWEk0spDfwRj
-	 lngEuJEXSll77/1DWn44jMHDabQPQRUZcJMe4IGoee3G+lDZ0umi5kmEkX4CHSuxP1
-	 YoXVKdqHowmWp4OOwEAYCjFKNdCVEkPttZCnIZX8obdsIInmfRhGZjZCwn48G5Mhqh
-	 rKRSk5cgiyTMQ==
-Message-ID: <sashiko-outbox-261339@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/4] iio: core: add IIO_CHARGE channel type
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ariana Lazar" <ariana.lazar@microchip.com>
-Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210-pac1711-v6-2-2be708c1376d@microchip.com>
-References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
- <20261210-pac1711-v6-2-2be708c1376d@microchip.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796914269;
+	bh=AsIh0WMMCjtZmM3IAwxmYjeMhSnVbnHX3zCoHDZJbNY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=nt2BaprkFQpkKfGAxw3r4gnwB4JoQlWtRufPWvuCtNS/WR+zxCH9tUhX2odLoSAkt
+	 Pibz06Ads91uqIeoitKUc0O2mJJlpIama/Ccz4i3JmnX3je9GVaEbq9oy5j3W+JR3O
+	 7e0V1s/5CBLe37N/CSmBg7JjJfkb6BLhUYW+3ndwtUM0679lZ+7G4dXR2B3Y8QFiBS
+	 EfyeEkC47cin2LK+3BIXEpkMozBd8jlpZOMBrVR2sFKeLBKXTg3j+UJ6KBS7cSOvSW
+	 BHqMele0KRqj82zkJ2x+xgAt47nieXJ0kML3cVqj+qoHJb6vZQFq0ql/MZWqPM9NEX
+	 ZxvmvpYimwfWQ==
+Message-ID: <38eb65a0-222f-468c-a8cd-e822b8297452@kernel.org>
+Date: Thu, 10 Dec 2026 15:51:03 +0100
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,43 +51,43 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 14:44:41 +0000
+Subject: Re: [PATCH v6 1/4] unaligned: introduce be56 unaligned accessors
+To: Ariana Lazar <ariana.lazar@microchip.com>,
+ Jonathan Cameron <jic23@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Marius Cristea <marius.cristea@microchip.com>,
+ Andy Shevchenko <andriy.shevchenko@intel.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+ <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <20261210-pac1711-v6-1-2be708c1376d@microchip.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] iio: ABI: outdated KernelVersion 7.4 for in_charge_raw
---
+On 10-Dec-26 15:34, Ariana Lazar wrote:
+> From: Marius Cristea <marius.cristea@microchip.com>
+> 
+> The MAX34417, IIO driver, is using some unaligned 56-bit registers.
+> Provide some helper accessors in preparation for the new driver.
+> 
+> Signed-off-by: Marius Cristea <marius.cristea@microchip.com>
+> [narmstrong: update commit message and move to include/linux/unaligned.h]
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+> Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
+> ---
 
-commit 36d27837ce28cb251b3e3a63b0a24208142253e3
-Author: Ariana Lazar <ariana.lazar@microchip.com>
+You can drop this patch now, as it has been merged as part of Neil's series:
+https://lore.kernel.org/linux-iio/20261130-topic-sm8x50-iio-max34417-adc-v8-2-6efef2782816@linaro.org/
 
-iio: core: add IIO_CHARGE channel type
+-- 
+Kind regards,
+Joshua Crofts
 
-This commit adds the IIO_CHARGE channel type for Coulomb counters along
-with its sysfs ABI documentation and iio_event_monitor support.
-
-> diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/=
-testing/sysfs-bus-iio
-> index a4f5595722ade..3d569a2169c21 100644
-> --- a/Documentation/ABI/testing/sysfs-bus-iio
-> +++ b/Documentation/ABI/testing/sysfs-bus-iio
-
-[ ... ]
-
-> @@ -2509,3 +2512,13 @@ Description:
->  		Raw (unscaled) volumetric flow rate reading from the channel.
->  		To convert to standard units (cubic metres per second, m^3/s)
->  		apply the channel's _scale (and _offset, when present).
-> +
-> +What:		/sys/bus/iio/devices/iio:deviceX/in_charge_raw
-> +What:		/sys/bus/iio/devices/iio:deviceX/in_chargeY_raw
-> +KernelVersion:	7.4
-
-[Severity: Low]
-Should KernelVersion be updated to at least 7.5, or omitted?  The 7.4
-merge window has already closed, so this ABI entry will not land in 7.4
-(and Documentation/ABI/README notes that KernelVersion is optional).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-pac1711-v6=
--0-2be708c1376d@microchip.com?part=3D2
