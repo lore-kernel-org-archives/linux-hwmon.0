@@ -1,100 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796924002;
-	b=wwAUBQj5+OZzPLeDEMYEAwFD7wgxLy5xLRvbWVlOgL9wJ4iNFOR42AeNV8kDoDKWN+Q9
-	 hNe4zBuJrH+8F+YRyxzq9r+OlmBSyTlZGO/0QoDxujJ2sL+TzpuzffQfyr68/yM+RgOmZ
-	 Tf88zruxcqFj60GbRJx3XWRLfCBpy9D5Xnsn8H1FtYyGeAfi9QIPJL1Mi8ky9c+qUYCt2
-	 Qusj0HvCcWHLG5ftbhN9OgL+gEOPp5V8nTaldXot2bHBuTfMjqKTXoZ2x7tMnuXZM65OI
-	 jaVfyP+NAWgBegqnQnhMsUWgN1y+CsXImh+ss9LkY6g6et7d8r4Y52tWsIv23mDxkqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924002;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796924553;
+	b=s7sSyK54RkCAr2DhqumgTB64mQsD/nK4mzuRk47q80JfHaRdIPiXNhV0FdqMkb3JUC1P
+	 UUjiKnoK4Tk+nbg4YSm6feWyWiRG9e00JDlJ9BoL1A7B0srfwJA/H8BwSng2EOybfCWw/
+	 VyeQJYDgIq64AGhYVPRpT8MBo1yGS6actVfMxqve7cFyZiDbEy7BSAtNA7sCiBcW5ZbnP
+	 yEJkaHSHfRjcOokIjXJg72R4qdhe3pqvvSJ2eatUtDFa/zVpd4rDrSgvUFCWYGwMlJAnS
+	 6acyukzFjDolz9h+GRZt29S7/WPxBO6nHylqWIeXzhg7Dn3Wym6HOBcoY+heyYs3jRQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924553;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=a4by3Z8K/D2aFl+a0EucAtlrh+qJQ0UQlI4g+5JADSE=;
-	b=AOwyFWQ+MGXcJ9QW1KRhHC9szfGsRY/7eNFKCNF5VbklP2uFphWqxVjDXsCzK0qQ9ydS
-	 AIu83rqGOoU6Ifb/8+z4TPDQBO6iPWxOw+S5UOzARlcdl8aGTXWbO7UJOU1qqltcvAj/O
-	 krAln4arxJ+yKmCnZQyBSQxF346PyASp+37q2DglXYYFEnDDH4H6LdIsZINw/mklNbzrg
-	 69J+gIFbWNL/etKh6OBWWMAzUWU16e6wrLZa5EEIoxBaee06IFUP8Eqswv1pkZ9q6OPP4
-	 fSeebyFfOR02Oase170zS338hjNbjWEUtJraysCkaOzXvPTPgCN0xZcGEWA0FmhsKSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
+	 X-Mailer;
+	bh=PudIuo1zPGv4NC4TymN9ZuqG1SLz7KBvNWpNvcJPb+k=;
+	b=WomFcneBE4NudJ17Q5+OgHZ65Eft/hk6Tak06dy4lV6laBBHIdwjNp1+lROXCeR+6E2Y
+	 tncrCsVk2UMl7k73Bsk7wxnixEC9z4BDYv2hE+zH+TyWwP1+x9FlSv7/rwNxoE5vU1FZe
+	 NEcGe337LjCkOFtaNY+LS6LvA9UljqaxNv+F9z5zgqRye7GweRs1ZIkhzH/kg3naPN1UO
+	 4r0hC4d+G4/A5EyoCgftjJ4bK8fR3wR/u3TjNj/nyzrkGIfb7YcG7qUbOv+lbxXRJFOLQ
+	 2A39uJug9NVFmPjyPVne5e+7HpaFLn9bbdRH9NuWAAuXVw7iK2eUc+PKdvoxoQ4m3xw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozY3uaKE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YeFVT4Or;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF250606A31A
-	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 17:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF250606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46504606A31D
+	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 17:42:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46504606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozY3uaKE
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so14431a91.1
-        for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 09:33:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796924001; cv=none;
-        d=google.com; s=arc-20260327;
-        b=chxQ0uSM+AQngGSL3+NgPjtNPRo/d9iM1J28V5Ak5hVKAvFRz4/QJ3c22yw26+5emq
-         5dyyKfpKGds2TEHT2p1F1G9mEjgwP1UlsSxwtdtd01G53TQnc+meOaPRHTkxwGn8QJSY
-         bNB8yU58rCviC6ll/N4ctbjj7gwzbIEONcRp7ia1OeRDCg4732c326auaOfzZ9F8YOoh
-         xwTAwbJZ2E+2PqD9T/e4OZuR2vyTB0nldVuoWvWki8ErcUy/124S/eNwi3fVB38mK+z1
-         IiUr/f4g02kAjKAhfcVurLeh/0ex++29pyqXJxzpSVJFEgXN7mb2HjeaxKzsjWBH69G8
-         73NA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=a4by3Z8K/D2aFl+a0EucAtlrh+qJQ0UQlI4g+5JADSE=;
-        fh=o9bGubyW5yJ26zfjYLROeP+Kw0raKBRIQ8sLaq3tKMI=;
-        b=ZBIkW3r9gTLNcQ1rsaJk7Lw8tp9xwUE4CmxDsx99kNOfPUUHxbkc/7qTOwR0tLSbmP
-         eVV8Vm7BeDmQpBY9vnCDc1zd3mguhbxUY6tEXlzUVvOYOD7w3/XhyGUju+u+7io7/uLx
-         DrsecGYPl60gz8BzuDQJ+zHS1Omkwx/738D9ZUSXQRMG/P5OiUbpi8qzrAtJkRIG1jmr
-         eleQ+KCiaW9efaej12wRWkKi5E593Sj8oY0+MuAsmrsFk2oZLzI4HiYEvcjGtotlbaeK
-         hLv7azALRcF2lzeRwfU87E24FDwbEQ8LRBlJaV9a5ZGAeGITmRFR7/WKleBi7SB0f322
-         4D/Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YeFVT4Or
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492690dd5daso13243f8f.1
+        for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 09:42:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796924001; x=1797528801; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a4by3Z8K/D2aFl+a0EucAtlrh+qJQ0UQlI4g+5JADSE=;
-        b=ozY3uaKEFRTR5l9B3AhV7kYg7qc1shUTevmYnbOhNjTmByoEPxoFPi/zGSjWNHp+1c
-         y4oQbSkeNR+iRtR9xgDCF3DomY0rBzzG+jbdRgFPDoo5B8H9ZZmFUCkp3spHFl1uNuuN
-         lXmgSoHvbyexfo+8ntMmB3oe51c4YzAnZftwatRa3pxT/Cpm2dgrwgIA+52CJRSN1/CK
-         K9q0LNcZtbPAlJH/U55AB9LadiKA/t6gFJb5LV6g4Bnk/SCoUTZaaI2CEcK6ze/ZQ6yY
-         JHE8rjFHIJDEFO3azv9SXlB9blDWu7pIAezp3ujLw5ld1/7z1I13E83Ft29VheghETaI
-         2j8g==
+        d=gmail.com; s=20260707; t=1796924552; x=1797529352; darn=vger.kernel.org;
+        h=to:cc:date:message-id:subject:mime-version
+         :content-transfer-encoding:content-type:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PudIuo1zPGv4NC4TymN9ZuqG1SLz7KBvNWpNvcJPb+k=;
+        b=YeFVT4Or2+5CAX9ebtgU8RDKtwUwMo2KKC6ab7dX7anV/QWwSz5oLnsLgIxwVeoqqw
+         QjA9+5lu29dM1MRlAtzfX4bpdPuCJaFZgpDRxRDHnGhQnUCx1GpV823xEsfT82ppXIvQ
+         45VL1vEscZ//BfpMu2vpEiWuorSLCqSfvAX1bYT12WSZCIlBCcu/LWDD2/wFFzsa2AXg
+         hIT/RliGNExsspqNo51Bw+7UVck5u/3z+S5evj7D21x+NqhQ3OzLsS0HT29AN0x7+z35
+         QRBSpOC8QT6tGBq7CoK0eKwhRKKkbhNyNEcu3wn5WTEcHXz04hfWL6nSAB2MVUVbb9/v
+         lQDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796924001; x=1797528801;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=a4by3Z8K/D2aFl+a0EucAtlrh+qJQ0UQlI4g+5JADSE=;
-        b=WSTwG+ENPx450sxbB3uxpjPkAeRmLWr1R7QbKUghfKMzQZQyFQt9yTOmn5lwORfE8W
-         ptRY8Sjl0SN+11xnc3iHEYCsQHvueV5bbODJaLywD9fWUQwwbTg7KkG1WUxQuXHBmcOC
-         Qr/Dxm3jtJGdRvFPTBdM98ABZqLmogXJ0mjQtSK/J5IPiD0cREE6uL+moMqh7Wy3f5DN
-         whcoYirSZKPh4dmCMROgLFixjA2imoIzcQv8dWUi1zxvMxEFc1HHS5ek2O0Q/XanJ22V
-         mY2fFbCf4MLDBOFLOGE+06kvZHWCfkqef8U+UAGhO+C6HVUu1vSnfHmxM/MqFMsnBuPe
-         WxHg==
-X-Forwarded-Encrypted: i=1; AL+hErHQ9Rrd+vkTxRrjnbnBwdEm/pm0fjG755nYUwK2v2IeHGiaXqgLxWJYxMPjxJMv/DdxMgaJl2QC0pyfEQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoWkCjiPcSyq/a1SVImmBiYali0u0U8JlhRI1Ypqb32VYbgYMz
-	rO+GP2yKVmXsEpuJ9pypgwkOustcIMBkAUhFAIz2Up1CjWMVURUlXHKMLz5YfuDXkRG2I0DKBlT
-	QfLiFPoOVjrDsF/SatXmH7O4BaB7teqU=
-X-Gm-Gg: AZFdTZexk2KyYT8/eddV5l6R+WKjzqs+JOfbuA4e6bg8S3FHFUUNI3lnIxTvYnwrkPH
-	hc9VotDed3WP/XBXKv4Jx5zmU6ShV9cphmzsslmUOIShPjEAK+9CThWZ7YPkJysQFgT8IPKiW/v
-	F86snj1uthDuwJRvUEbK+cd5UnrxTpuT+/e0bicSvKFBXoOLY5ILCR8NPBK7xICT/taQ0ZAeaCV
-	7ypDKWzUk+WsOLUozhZjaBAVREnWRIBYr5CpmZs7aG/9ZFsaoV/p5kAwaB0BJ2YZwlmt0Hmfw/L
-	8+vaszUfNyi/jnIPrcF3sPVjS+uDUPXnSJvVsTw0e0hFnQ3eOPA/Sm0SJVRDNqFAQ69Sq3yB1J9
-	MGieFTGoYomFeqJgmFDp/h54/CuE9oBtcjYj9zXBYiaqgvN97vmLDaEhDD7Hddkv1jcQ2M5qSJH
-	gL
-X-Received: by 2002:a17:90b:1d04:b0:3b0:d070:3c46 with SMTP id
- 98e67ed59e1d1-3b86f59700emr6441609a91.12.1796924001095; Thu, 10 Dec 2026
- 09:33:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796924552; x=1797529352;
+        h=to:cc:date:message-id:subject:mime-version
+         :content-transfer-encoding:content-type:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PudIuo1zPGv4NC4TymN9ZuqG1SLz7KBvNWpNvcJPb+k=;
+        b=pZmr0gddj4RkD7pSceoYPYJo7UWNjeY00GXFxRtlYaAs/nQf+UVR/yuaa5ygFi1dOK
+         3dpfIixFWly4M3SAwo4VupetW3yDfi/7IgIm6j2JjlrQOrtZtKuXRHGuQqPUY4kpViRE
+         pyVzZyiH/vbNgz8uWj1+kEKIKzZTU63SRxaOL7lDp9Bk7E2ptQQq+4jfps/U/dm+s9OD
+         b5MKINWzA+Jf2jhQ3msG4W2w6bDQ2v8KrTC8tvDAB97mJqj/mlYuFYSKEWhWjbcJq5md
+         RPOmhiVQhd6xbeQvV2NVpjIZyecmAWWNetBKhh6KvorhK8nJ/HX2E+28wqgaShXYZsgB
+         XFGw==
+X-Gm-Message-State: AB4q+uGjkw2nwlKUG8cmlb5Bsga46Y/8a+l7pPezGGL43IzDEHUWI5qB
+	t/Iu0RJhBjoItGHL8BKqMtYGZXxd/h9SDm7S8je3pYR0lhlfe1ms1iOfXiDlPMuI
+X-Gm-Gg: AZFdTZdm4CXqwMSIW7Ev0mpLuNpfm+eIwavFl1gPCDJIg6bgXNCxbPU4eBOh6AkqPRR
+	xUvPBNoWccR3Pn3AA3eWv/lRZlW4rxNFwTpECFVVG6A3x2pZUrQa8vStHwFEjj47LbA4Hv4kWPP
+	5jK6zYb/1l/ZxIxHiUdvxmfvutjyABc6iv9JYoRf3HSZkjsCixtCa/dGfQyVZltLNcBaGgryviU
+	gGv6sP3OJ8ym1nMAzIM96WkRVKzjFJjpG597EWZHdEC8SwagaIOGzaIaJQhRuQKSUITfBkb3rCJ
+	D0rA4uJCAbc910X9zZItTrdwhtGlZ2S0iz8FkBQjjAUW91tlpo3+xsq6fOswMp19FldkO3P5r8E
+	KcRJ4FVCq2BSuv9fX7ElSnFSwkLF8ieht5EfrxQ+SVJ93aCMK+HwD95AUgmeXuku1RJmP5kStYM
+	7ZXigfNSAkg3RvN2RIL41Bk6wZuzzS8PGW3uafiVC+TmDpngLGQbV0SlJwzxvOmU6HWDbEg1ASk
+	0rbE6HjNTdLEGmkQLMx0C8LU46TiwiALCo9vSVrv0FIO6/3zJhxb4h6lxBLaTUdxDeHiVBvZrd+
+	R0aMbnYg/PGv0fiYUDSMPeC3Zdau0kyAALKjwJ7dv0z3wYvB22g=
+X-Received: by 2002:a05:6000:2309:b0:48d:f99d:a0d2 with SMTP id ffacd0b85a97d-4e047ef890amr11388290f8f.15.1796924551541;
+        Thu, 10 Dec 2026 09:42:31 -0800 (PST)
+Received: from smtpclient.apple ([79.117.25.238])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1993sm14059157f8f.41.2026.12.10.09.42.30
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 10 Dec 2026 09:42:31 -0800 (PST)
+From: Mario Nuevo <marionuevo@gmail.com>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -103,38 +90,67 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <50C235A7-E60F-4C18-B775-F0FFE45E4DCD@gmail.com>
-In-Reply-To: <50C235A7-E60F-4C18-B775-F0FFE45E4DCD@gmail.com>
-From: Eugene Shalygin <eugene.shalygin@gmail.com>
-Date: Thu, 10 Dec 2026 18:33:10 +0100
-X-Gm-Features: Aa3M54qP9HALfsehAs_-ZjmHNbtOJ1sbfKyO40rQk35RXEdFdNlwviytZyvgOQM
-Message-ID: <CAB95QATBeF8cE2LeWm1oFKTPu3Baqq53skQwKdxma_G-wxJ94w@mail.gmail.com>
-Subject: Re: [PATCH] hwmon: (asus-ec-sensors) add ROG STRIX Z490-A GAMING
-To: Mario Nuevo <marionuevo@gmail.com>
-Cc: linux@roeck-us.net, jdelvare@suse.com, linux-hwmon@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.700.51.1.3\))
+Subject: [PATCH v2] hwmon: (asus-ec-sensors) add ROG STRIX Z490-A GAMING
+Message-Id: <BC9B8557-1ABD-4CE9-804E-E437E1D12B9F@gmail.com>
+Date: Thu, 10 Dec 2026 17:42:20 +0000
+Cc: linux-hwmon@vger.kernel.org
+To: eugene.shalygin@gmail.com,
+ linux@roeck-us.net,
+ jdelvare@suse.com
+X-Mailer: Apple Mail (2.3864.700.51.1.3)
 
-Hi!
+Add DMI match for the ASUS ROG STRIX Z490-A GAMING motherboard, which
+uses the same sensor configuration as the already supported ROG STRIX
+Z490-F GAMING.
 
-On Thu, 10 Dec 2026 at 18:22, Mario Nuevo <marionuevo@gmail.com> wrote:
->
-> From: Mario Nuevo <marionuevo@gmail.com>
-> Subject: [PATCH] hwmon: (asus-ec-sensors) add ROG STRIX Z490-A GAMING
->
-> Add DMI match for the ASUS ROG STRIX Z490-A GAMING motherboard, which
-> uses the same Embedded Controller layout
-I can only guess what that is. Maybe "sensor configuration"?
+Tested on ROG STRIX Z490-A GAMING (T_Sensor, chipset, CPU, MB, VRM,
+CPU_OPT and VRM_HS).
 
-> (also verified in out-of-tree zeule/asus-ec-sensors).
-I don't think this clrification is needed.
-
-> Tested on ROG STRIX Z490-A GAMING (T_Sensor, chipset, CPU, MB, VRM,
-> CPU_OPT and VRM_HS).
->
-> Signed-off-by: Mario Nuevo <marionuevo@gmail.com>
-
+Signed-off-by: Mario Nuevo <marionuevo@gmail.com>
 Reviewed-by: Eugene Shalygin <eugene.shalygin@gmail.com>
+---
+v2:
+- Reword commit message ("sensor configuration", drop out-of-tree =
+mention).
+- Collect Reviewed-by from Eugene Shalygin.
 
-Thanks,
-Eugene
+ Documentation/hwmon/asus_ec_sensors.rst | 1 +
+ drivers/hwmon/asus-ec-sensors.c         | 2 ++
+ 2 files changed, 3 insertions(+)
+
+diff --git a/Documentation/hwmon/asus_ec_sensors.rst =
+b/Documentation/hwmon/asus_ec_sensors.rst
+index 111111111111..222222222222 100644
+--- a/Documentation/hwmon/asus_ec_sensors.rst
++++ b/Documentation/hwmon/asus_ec_sensors.rst
+@@ -54,6 +54,7 @@ Supported boards:
+  * ROG STRIX X870E-H GAMING WIFI7
+  * ROG STRIX Z390-E GAMING
+  * ROG STRIX Z390-F GAMING
++ * ROG STRIX Z490-A GAMING
+  * ROG STRIX Z490-F GAMING
+  * ROG STRIX Z690-A GAMING WIFI D4
+  * ROG STRIX Z690-E GAMING WIFI
+diff --git a/drivers/hwmon/asus-ec-sensors.c =
+b/drivers/hwmon/asus-ec-sensors.c
+index 111111111111..222222222222 100644
+--- a/drivers/hwmon/asus-ec-sensors.c
++++ b/drivers/hwmon/asus-ec-sensors.c
+@@ -980,6 +980,8 @@ static const struct dmi_system_id dmi_table[] =3D {
+ 					=
+&board_info_strix_z390_f_gaming),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z390-F GAMING",
+ 					=
+&board_info_strix_z390_f_gaming),
++	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z490-A GAMING",
++					=
+&board_info_strix_z490_f_gaming),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z490-F GAMING",
+ 					=
+&board_info_strix_z490_f_gaming),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z690-A GAMING WIFI =
+D4",
+--=20
+2.47.0
+
