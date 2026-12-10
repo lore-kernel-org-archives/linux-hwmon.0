@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.165.33.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.251.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908252;
-	b=MgwrSWJNcxisHQ36ewb4npJ2ouwOVnNW4Fy/VMe/BScU32zPYzK4T7gtml4nEWXcPcxA
-	 O4xDU3JbYVKfCG4sqvXEKoVsXSNeWgZb+v/vvruECt4VneTF4Mi7u2NVDPJKK5yjpxvtN
-	 AP9lVv+JVyyru/K1L46D30pdMnL2Gc7ZqG1odJCcEZF7Qc57E+9eHVoyfBZjimFJ9vscy
-	 FzTpNkFsYsjumqrdg8/4UpesSUOHvhgDSUZATfn59VlZCEZij9qipWoKrUn12G3c/wAwP
-	 KfbYJtrOhBvPe7KKTDexRSrl3sQPhzflSl2pj1LeHi0vP99iMXRWyzegQGrss3sex1Q==
+	t=1796908382;
+	b=464pM29cW7b/RM9tnYOu3ODv1cAuXvxT1a6ENgBO2TyXLty5tHV0y4ESmrDXeCPwFp88
+	 Iaig3JK5L65w3irVS3dT7PgP1VJo0nXnmmopmwps9ERgakd3DfP0eQ/Drb+QdT1LYoHiG
+	 md/gksqoTGVUhFVWLs1jzoRxf7hbyti/wdqZQWKulCJrJvEA42nxHbJCRS+MXOHAynnSt
+	 E+bj+1ESTTKq6g+gW5AfnlTCwn5n/eJYL0L0oajZ85BnRF0jamQEEVE1pHdhOrZl49iTm
+	 t0syn/Il6P7XE8RS4fZFpL/0qyzdPzeKC1xOXRXI/L7NXBIGHKQ6txjfPNpzZK3o82A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908382;
 	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
 	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=eYuiS9aTfc9oV4PeoQlU8v14wRjHq9n767coZ//bRyo=;
-	b=UfBCGKpXXkcKkKgWx3jCHc4ocW2BktPzoiK0IwTOCHWjznNRogZqh39zQ1WAiMZDPq/H
-	 L7HOdTkink5C256pcwPnNXOvjtlCxoQnDEpEtC/wTvKkvI91M320O0zGInyglJXYG6jCU
-	 a0W4FRtgzTzqxLNy8zwQF7h9I+u0l4y7JjtyIW9fiscFOvjG8dW6ngkI8HqVh6+3DxExJ
-	 N58tFvkVtRbwasMFXIhgT51jx0A63ar/znIi/T+qZogLvuuGLz/TGgot2fJeFZXxZ3+ZQ
-	 S09DfEjrJSGtQVnT/H+tvV9mLgfy+AQLdaLTcRy6jw5l0qxjiefou3JXtsPIEJ1RFpg==
+	bh=72ntpeRkfGSz6CD0z4vOOKEknNGnzT7peRePcHheZZw=;
+	b=egHnWk9XeKplq1xcQRfJhgVPXbrATvcQVIfBTLdEbxEzBBvVUUGFvkaaPnMMoodrGJvb
+	 UMI+4h1kl+kwZTHgLD3hB0aF6cmbcDevf2FbceetQ8x6G96FbeWN+yCbXoEIKg6yVlctB
+	 GAPelqfIpYRuBKEYZN6qM+oMiWqNupp+LsOrWRpIbBoGdCrxAsCsxwZ97Dbf4p8ABCxIw
+	 vdermCUDe1zkz6SJKDTzMYieSWTjW9NNFqCMHJGZeK0K+zTxQ/NDrJ7Z6VEYiiSul+6WF
+	 MINJXJKHu0vecHV1m4hUl2PdBEVc4yk2QHuvCosZ3lWgxbC1klkT5bdPDCf3CANYsgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=3mdeb.com;
 	spf=pass smtp.mailfrom=3mdeb.com;
-	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=TqfT354U;
-	arc=none smtp.remote-ip=188.165.33.202
-Received: from 13.mo561.mail-out.ovh.net (13.mo561.mail-out.ovh.net [188.165.33.202])
+	dkim=pass header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=e1OhVSFp;
+	arc=none smtp.remote-ip=178.33.251.173
+Received: from 1.mo576.mail-out.ovh.net (1.mo576.mail-out.ovh.net [178.33.251.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6825C606A68D
-	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 13:10:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6825C606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43421606A338
+	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 13:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43421606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=3mdeb.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=3mdeb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=TqfT354U
-Received: from director8.ghost.mail-out.ovh.net (unknown [10.110.58.221])
-	by mo561.mail-out.ovh.net (Postfix) with ESMTP id 4jlY3k3bMJz5vmB
-	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 13:10:42 +0000 (UTC)
-Received: from ghost-submission-7ccd8bbbb6-tf6cn (unknown [10.110.164.244])
-	by director8.ghost.mail-out.ovh.net (Postfix) with ESMTPS id E0891C016A;
-	Thu, 10 Dec 2026 13:10:41 +0000 (UTC)
-Received: from 3mdeb.com ([37.59.142.105])
-	by ghost-submission-7ccd8bbbb6-tf6cn with ESMTPSA
-	id VB+ANM6kGmuxlS4A4PxpTw:T4
-	(envelope-from <filip.golas@3mdeb.com>); Thu, 10 Dec 2026 13:10:41 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-105G006ce6e6bfe-29b4-4664-9c14-98d04d55750b,
+	dkim=pass (2048-bit key, unprotected) header.d=3mdeb.com header.i=@3mdeb.com header.a=rsa-sha256 header.s=ovhmo3617313-selector1 header.b=e1OhVSFp
+Received: from director1.ghost.mail-out.ovh.net (unknown [10.109.231.96])
+	by mo576.mail-out.ovh.net (Postfix) with ESMTP id 4jlY6G4hhkz5y4K
+	for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 13:12:54 +0000 (UTC)
+Received: from ghost-submission-7ccd8bbbb6-7rw2q (unknown [10.110.0.72])
+	by director1.ghost.mail-out.ovh.net (Postfix) with ESMTPS id E9DA5C0F73;
+	Thu, 10 Dec 2026 13:12:53 +0000 (UTC)
+Received: from 3mdeb.com ([37.59.142.96])
+	by ghost-submission-7ccd8bbbb6-7rw2q with ESMTPSA
+	id PbVOH1WlGms7qS4AFy+lRQ
+	(envelope-from <filip.golas@3mdeb.com>); Thu, 10 Dec 2026 13:12:53 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-96R00135c49f3d-ac0d-44af-87c3-4645e30a5ceb,
                     AD663B9FAB5E71DF863D96EEC03FBF91451632FD) smtp.auth=filip.golas@3mdeb.com
 X-OVh-ClientIp:213.192.77.249
 From: =?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
-To: =?UTF-8?q?Micha=C5=82=20Kope=C4=87?= <michal.kopec@3mdeb.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
+To: ilpo.jarvinen@linux.intel.com
+Cc: filip.golas@3mdeb.com,
+	hansg@kernel.org,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Filip=20Go=C5=82a=C5=9B?= <filip.golas@3mdeb.com>
-Subject: [PATCH v6 3/3] platform/x86: dasharo-acpi: Add EC fan curve support
-Date: Thu, 10 Dec 2026 14:10:35 +0100
-Message-ID: <20261210131035.1884261-4-filip.golas@3mdeb.com>
+	linux@roeck-us.net,
+	michal.kopec@3mdeb.com,
+	platform-driver-x86@vger.kernel.org
+Subject: Re: [PATCH v5 3/3] platform/x86: dasharo-acpi: Add EC fan curve support
+Date: Thu, 10 Dec 2026 14:11:44 +0100
+Message-ID: <20261210131144.1885392-1-filip.golas@3mdeb.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210131035.1884261-1-filip.golas@3mdeb.com>
-References: <20261210131035.1884261-1-filip.golas@3mdeb.com>
+In-Reply-To: <sashiko-outbox-253442@kernel.org>
+References: <sashiko-outbox-253442@kernel.org>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -71,364 +71,31 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 11876555168634826735
+x-ovh-tracer-id: 11913709866463260422
 X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGRGWkZANpNyEzm/89FFX8xA3djtWW7P+q3N+prSkCWbzVWqRc+m3cHFHvaXu9qdSjfcQrReTUTOastOULab+kUh75cv5FevlNUbJBukJ6NCGGwMJpm4guLLzAOsoWL2RX0t1gID8WgtOLqIDBM9X/1R6RvAuQ4UrzFUji92jbSRtfHp89oGcaj2gEcmn2yufaC9f3Y3+X/9M3dtcDsjshsizBcRKTa3uoRq8gHUxAo6X8Pq4e9Z2rOks2/EKXANCFlnUUGGLvX/E2YnSBps+B/16Pcitepa79L5Y+hbLKwUxjkG8Acgq5IKAYn30GWS/3+gAtGqmTeeiRcVC+NX4T+DDoORuG+jbfGii7UtKU+mw/4XKG3xHVhyROpiegC9JfaDkYPnJk7enUlJc4uv2p8jJtsJsqK8R17CL/lXYe0F66PUYKptL99YPzXIje9SZVRy0yr7PtiS3/9U9O1J/aN025zWNnyq9fMMJeQFgQLH6O1WyWQFUQ1VFAIZzuoKMhk20XSQuXjMHGF/VhCuZ2c8yvQe4gl3yldHqM8DktrF7zegHQSSTHg2gjBXMBdtClCRBVxSR/B0AcF9Ci+P9vx17mJ47b3d1NaGhIsad804ekBV0F7zP5jD3RvxWqKuQ99U7Rv53QP9ql2SXBPD4N7HfPKrMun94saDYHYRdoNRQ
-DKIM-Signature: a=rsa-sha256; bh=eYuiS9aTfc9oV4PeoQlU8v14wRjHq9n767coZ//bRyo=;
+X-VR-SPAMSCORE: 0
+X-VR-SPAMCAUSE: dmFkZTGlzxAVDW4H7zDC7uFDwTFcZcA7pv1BGW0kWjjOq1DEfPSZMaBEXhyOzHDMbPH/z+KsUXzZEfaMoHqEiHx3ybl41HWgBnfvcagxtX4xVCpxa0FZ5fu3tmE77myr+HJjVV0IVe1cShVdokxD8oqcZGDPw2VA6XkClULt1vJqLdjXTuI25fScVLHHgpd0Ryta6E8gupCZaa2zT+pB3eCPvX4GsHsYZgh7MS0zRhACcT0aPCJ7mZtmxcA39C5ZJ24igszlDFr5w/f/bN8G3Kskq1tGSfE7yH0HOYeoBY2sbGc4uXNvzLNa2ZVFoDyqVThMz+kiiAGTRXViCSKUlsVeqQYXbwRDMaLgq3UagkrvETnebKOF2AWBA8ROCKzJmGRItNkDhxoH2yCl8gdN+pb7tHOco0OeiOTtpvL6XRZUqgyJZUCE7TVN5Y1rEdTAKOhdcOQBe/3oHPz0Gl24XwOZ6gfO7c8cQTeORIo2kb3xqUEJSExs4gjdyTGyBwqCm+xhlLCFhJlVyXyTF0VvUKNvQmR8jUi3t8fdh07ywRoftdY6XEKpCI2s7NAhuOfCSargz+/hUF4AfgLsP9UluBqzp6kNxs6FPPI7znD2SAyttPlDC/Pnv/Pb5Gq+s9MIZYqZP8UWm662k4ocBckx4H5GNxsH9S07IaSPV2ShLeNrMjLzNA
+DKIM-Signature: a=rsa-sha256; bh=72ntpeRkfGSz6CD0z4vOOKEknNGnzT7peRePcHheZZw=;
  c=relaxed/relaxed; d=3mdeb.com; h=From; s=ovhmo3617313-selector1;
- t=1796908242; v=1;
- b=TqfT354UKtlgmOY3vZwFZT0wIKC6bF2uT8ish1d+BZsMrOMli7sCPcs9oBnKghxxRpKUN8Cy
- MQX5Hiz+G8fg25EZWhTcx1AMO7UaF/gtozjnCfoWL1h3Nqc+/IoE/yVnR1dcP/mv/PZnz4Bx5H7
- 0hZ/GohOc9c+6roHPZe8SBl2Gy+XMiHZBFM+6Y7WTXLDsMWyGd/PGfgPdZuxhpmplyRb0hZDP4W
- Lv4A+rqvPyf7VBFg1HY++6aJO2zr7VWzQ3fXthKXgKhaqSfXCAhuxKj0qv1ktXt4q4+n3yaqhEj
- ZK8afaIFTMv6gnrSNColvlj12rrpimwjnoA5Y0uAaMT5Q==
+ t=1796908374; v=1;
+ b=e1OhVSFpY8EbtYK0G2qCQvSDaClw2MR8bFcnlSBvxsTZsXdtoCbODLV3mUOKirpcvRUXF/tO
+ nXCGsbKuBt5EIFJ8PxAq3CMrvjwtB9CDp9I6HO7shom0ks0sa4uDNbANkgTQUAvcUa+vi+efv/g
+ liDaZDcDxS8SSxCTgUHgXVE+6BbUeSJHYjwH0aOGTxhc0vVqnl2IafU8lk+Vac4GGpJ1U4oW658
+ CLsYDiFA1Ig1DMoFBhl18VG6CKOzx4sBWicuw0duohjtc2VgitPP4bi2tv9p5vBx9FCZjfBFrWc
+ K9/CH5kqKq6RrbTE7ih6me3yZtmddiG3llZ9N57/hLrqg==
 
-Expose the four-point fan curve run by the EC as pwmN_auto_pointM_temp
-and pwmN_auto_pointM_pwm, so that userspace can read and change it.
-The EC validates the curve on every write and keeps running the
-previous one if the new curve is invalid.
+> Does dasharo_curve_point_store() leave a rejected or uncommitted point
+> staged in firmware when CFCV fails?
 
-On shutdown, ask the firmware to store the current curve, so that it is
-restored on the next boot.
+No. When a commit is rejected by the EC it restores the applied curve.
 
-Fan curve control is only exposed for fans on which the firmware reports
-support for it.
+https://github.com/Dasharo/ec/blob/8db1cba8bbeedcdd9583082811a1013695af20b7/src/board/system76/common/fan.c#L94
 
-Signed-off-by: Filip Gołaś <filip.golas@3mdeb.com>
----
-Changes in v2:
-- Make the curve point attributes static, so DASHARO_POINT_ATTRS()
-  does not define 16 global symbols.
-- Reject negative fan curve temperatures before converting them to
-  degrees, which can round to positive.
-- Use DIV_ROUND_CLOSEST_ULL() for showing curve PWM instead of
-  DIV_ROUND_CLOSEST(), so it links on 32-bit x86.
-- Setting a curve point stages it, applying it is a separate ACPI call.
-  Add a mutex to prevent staging more changes before the first set is
-  applied.
-- Use dasharo_fan_channel to find correct channel for DASHARO_FEATURE_FAN_POINTS.
-- SFCS now takes no arguments and saves all fans. The Dasharo dev
-  build previously was accepting and ignoring the argument.
+> Can dasharo_shutdown() race with a concurrent sysfs fan-curve update
+> because it calls SFCS without holding hwmon_lock?
 
-Changes in v3:
-- Fix inconsistent use of parentheses in DASHARO_POINT_ATTRS macro
-- Create curve point attributes for all 24 PWM channels
-- Use DIV_ROUND_CLOSEST for temperature unit conversion
-- Use hwmon_lock instead of a private mutex
-
-Changes in v4:
-- Remove variable that became unused in v3 in dasharo_probe
-- Fix incomplete creation of point attributes for PWM channels 3-24
-- Fix possible overflows in curve_point_temp_store after using DIV_ROUND_CLOSEST
-
-Changes in v5:
-- Explicitly include sysfs.h, math.h and limits.h
-- Keep call and error handling together in dasharo_curve_point_call
-
-Changes in v6:
-- Use hwmon_lock in dasharo_shutdown() so SFCS waits
-  for curve point writes to finish
----
- drivers/platform/x86/dasharo-acpi.c | 242 +++++++++++++++++++++++++++-
- 1 file changed, 238 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/platform/x86/dasharo-acpi.c b/drivers/platform/x86/dasharo-acpi.c
-index 9ccbc2f62c66..8ba65a724bf6 100644
---- a/drivers/platform/x86/dasharo-acpi.c
-+++ b/drivers/platform/x86/dasharo-acpi.c
-@@ -5,9 +5,14 @@
- 
- #include <linux/acpi.h>
- #include <linux/array_size.h>
-+#include <linux/hwmon-sysfs.h>
- #include <linux/hwmon.h>
-+#include <linux/kstrtox.h>
-+#include <linux/limits.h>
-+#include <linux/math.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
-+#include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/units.h>
- 
-@@ -78,6 +83,7 @@ struct dasharo_capability {
- 
- struct dasharo_data {
- 	struct platform_device *pdev;
-+	struct device *hwmon;
- 	int caps_found[DASHARO_FEATURE_MAX];
- 	struct dasharo_capability capabilities[DASHARO_FEATURE_MAX][MAX_CAPS_PER_FEAT];
- };
-@@ -406,6 +412,218 @@ static const struct hwmon_chip_info dasharo_hwmon_chip_info = {
- 	.info = dasharo_hwmon_info,
- };
- 
-+static int dasharo_curve_point_call(struct dasharo_data *data, int pwm_channel, const char *method,
-+				    const u64 *args, unsigned int n_args, u64 *ret)
-+{
-+	int channel;
-+
-+	channel = dasharo_fan_channel(data, DASHARO_FEATURE_FAN_POINTS, pwm_channel);
-+	if (channel < 0)
-+		return channel;
-+
-+	return dasharo_call(data, method, DASHARO_FEATURE_FAN_POINTS, channel, args, n_args, ret);
-+}
-+
-+static int dasharo_curve_point_store(struct dasharo_data *data, int channel, const char *method,
-+				     unsigned int point, u64 value)
-+{
-+	u64 args[2] = { point, value };
-+	u64 ret;
-+	int err;
-+
-+	// set of temp/duty
-+	err = dasharo_curve_point_call(data, channel, method, args, 2, &ret);
-+	if (err)
-+		return err;
-+	if (ret)
-+		return -EPERM;
-+
-+	// commit
-+	err = dasharo_curve_point_call(data, channel, "CFCV", NULL, 0, &ret);
-+	if (err)
-+		return err;
-+
-+	// The EC rejected the curve
-+	return ret ? -EINVAL : 0;
-+}
-+
-+static ssize_t curve_point_temp_show(struct device *dev, struct device_attribute *attr, char *buf)
-+{
-+	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
-+	struct dasharo_data *data = dev_get_drvdata(dev);
-+	u64 point = sattr->index;
-+	u64 val;
-+	int err;
-+
-+	guard(hwmon_lock)(dev);
-+
-+	err = dasharo_curve_point_call(data, sattr->nr, "GFPT", &point, 1, &val);
-+	if (err)
-+		return err;
-+
-+	return sysfs_emit(buf, "%llu\n", val * MILLIDEGREE_PER_DEGREE);
-+}
-+
-+static ssize_t curve_point_temp_store(struct device *dev, struct device_attribute *attr,
-+				      const char *buf, size_t count)
-+{
-+	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
-+	struct dasharo_data *data = dev_get_drvdata(dev);
-+	long val;
-+	int err;
-+
-+	err = kstrtol(buf, 10, &val);
-+	if (err)
-+		return err;
-+
-+	if (val < 0 || val > U8_MAX * MILLIDEGREE_PER_DEGREE)
-+		return -EINVAL;
-+
-+	val = DIV_ROUND_CLOSEST(val, MILLIDEGREE_PER_DEGREE);
-+
-+	guard(hwmon_lock)(dev);
-+
-+	err = dasharo_curve_point_store(data, sattr->nr, "SFPT", sattr->index, val);
-+	return err ?: count;
-+}
-+
-+static ssize_t curve_point_pwm_show(struct device *dev, struct device_attribute *attr, char *buf)
-+{
-+	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
-+	struct dasharo_data *data = dev_get_drvdata(dev);
-+	u64 point = sattr->index;
-+	u64 val;
-+	int err;
-+
-+	guard(hwmon_lock)(dev);
-+
-+	err = dasharo_curve_point_call(data, sattr->nr, "GFPD", &point, 1, &val);
-+	if (err)
-+		return err;
-+
-+	return sysfs_emit(buf, "%llu\n", DIV_ROUND_CLOSEST_ULL(val * 255, 100));
-+}
-+
-+static ssize_t curve_point_pwm_store(struct device *dev, struct device_attribute *attr,
-+				     const char *buf, size_t count)
-+{
-+	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
-+	struct dasharo_data *data = dev_get_drvdata(dev);
-+	long val;
-+	int err;
-+
-+	err = kstrtol(buf, 10, &val);
-+	if (err)
-+		return err;
-+
-+	if (val < 0 || val > 255)
-+		return -EINVAL;
-+
-+	guard(hwmon_lock)(dev);
-+
-+	err = dasharo_curve_point_store(data, sattr->nr, "SFPD", sattr->index,
-+					DIV_ROUND_CLOSEST(val * 100, 255));
-+	return err ?: count;
-+}
-+
-+#define DASHARO_POINT_ATTR(ch, pt) \
-+	static SENSOR_DEVICE_ATTR_2_RW(pwm##ch##_auto_point##pt##_temp, curve_point_temp, \
-+				       (ch) - 1, (pt) - 1); \
-+	static SENSOR_DEVICE_ATTR_2_RW(pwm##ch##_auto_point##pt##_pwm, curve_point_pwm, \
-+				       (ch) - 1, (pt) - 1)
-+
-+#define DASHARO_POINT_ATTR_PTRS(ch, pt) \
-+	&sensor_dev_attr_pwm##ch##_auto_point##pt##_temp.dev_attr.attr, \
-+	&sensor_dev_attr_pwm##ch##_auto_point##pt##_pwm.dev_attr.attr
-+
-+#define DASHARO_POINT_ATTRS(ch) \
-+	DASHARO_POINT_ATTR(ch, 1); \
-+	DASHARO_POINT_ATTR(ch, 2); \
-+	DASHARO_POINT_ATTR(ch, 3); \
-+	DASHARO_POINT_ATTR(ch, 4)
-+
-+#define DASHARO_CHANNEL_PTRS(ch) \
-+	DASHARO_POINT_ATTR_PTRS(ch, 1), \
-+	DASHARO_POINT_ATTR_PTRS(ch, 2), \
-+	DASHARO_POINT_ATTR_PTRS(ch, 3), \
-+	DASHARO_POINT_ATTR_PTRS(ch, 4)
-+
-+DASHARO_POINT_ATTRS(1);
-+DASHARO_POINT_ATTRS(2);
-+DASHARO_POINT_ATTRS(3);
-+DASHARO_POINT_ATTRS(4);
-+DASHARO_POINT_ATTRS(5);
-+DASHARO_POINT_ATTRS(6);
-+DASHARO_POINT_ATTRS(7);
-+DASHARO_POINT_ATTRS(8);
-+DASHARO_POINT_ATTRS(9);
-+DASHARO_POINT_ATTRS(10);
-+DASHARO_POINT_ATTRS(11);
-+DASHARO_POINT_ATTRS(12);
-+DASHARO_POINT_ATTRS(13);
-+DASHARO_POINT_ATTRS(14);
-+DASHARO_POINT_ATTRS(15);
-+DASHARO_POINT_ATTRS(16);
-+DASHARO_POINT_ATTRS(17);
-+DASHARO_POINT_ATTRS(18);
-+DASHARO_POINT_ATTRS(19);
-+DASHARO_POINT_ATTRS(20);
-+DASHARO_POINT_ATTRS(21);
-+DASHARO_POINT_ATTRS(22);
-+DASHARO_POINT_ATTRS(23);
-+DASHARO_POINT_ATTRS(24);
-+
-+static struct attribute *dasharo_point_attrs[] = {
-+	DASHARO_CHANNEL_PTRS(1),
-+	DASHARO_CHANNEL_PTRS(2),
-+	DASHARO_CHANNEL_PTRS(3),
-+	DASHARO_CHANNEL_PTRS(4),
-+	DASHARO_CHANNEL_PTRS(5),
-+	DASHARO_CHANNEL_PTRS(6),
-+	DASHARO_CHANNEL_PTRS(7),
-+	DASHARO_CHANNEL_PTRS(8),
-+	DASHARO_CHANNEL_PTRS(9),
-+	DASHARO_CHANNEL_PTRS(10),
-+	DASHARO_CHANNEL_PTRS(11),
-+	DASHARO_CHANNEL_PTRS(12),
-+	DASHARO_CHANNEL_PTRS(13),
-+	DASHARO_CHANNEL_PTRS(14),
-+	DASHARO_CHANNEL_PTRS(15),
-+	DASHARO_CHANNEL_PTRS(16),
-+	DASHARO_CHANNEL_PTRS(17),
-+	DASHARO_CHANNEL_PTRS(18),
-+	DASHARO_CHANNEL_PTRS(19),
-+	DASHARO_CHANNEL_PTRS(20),
-+	DASHARO_CHANNEL_PTRS(21),
-+	DASHARO_CHANNEL_PTRS(22),
-+	DASHARO_CHANNEL_PTRS(23),
-+	DASHARO_CHANNEL_PTRS(24),
-+	NULL
-+};
-+
-+static umode_t dasharo_curve_point_is_visible(struct kobject *kobj, struct attribute *attr, int n)
-+{
-+	struct device *dev = kobj_to_dev(kobj);
-+	struct dasharo_data *data = dev_get_drvdata(dev);
-+	struct device_attribute *dattr = container_of(attr, struct device_attribute, attr);
-+	int channel = to_sensor_dev_attr_2(dattr)->nr;
-+
-+	if (dasharo_fan_channel(data, DASHARO_FEATURE_FAN_POINTS, channel) < 0)
-+		return 0;
-+
-+	return attr->mode;
-+}
-+
-+static const struct attribute_group dasharo_point_group = {
-+	.attrs = dasharo_point_attrs,
-+	.is_visible = dasharo_curve_point_is_visible,
-+};
-+
-+static const struct attribute_group *dasharo_groups[] = {
-+	&dasharo_point_group,
-+	NULL
-+};
-+
- static void dasharo_fill_feature_caps(struct dasharo_data *data, enum dasharo_feature feat)
- {
- 	struct dasharo_capability *cap;
-@@ -435,20 +653,35 @@ static void dasharo_fill_feature_caps(struct dasharo_data *data, enum dasharo_fe
- static int dasharo_probe(struct platform_device *pdev)
- {
- 	struct dasharo_data *data;
--	struct device *hwmon;
- 
- 	data = devm_kzalloc_obj(&pdev->dev, *data);
- 	if (!data)
- 		return -ENOMEM;
- 	data->pdev = pdev;
-+	platform_set_drvdata(pdev, data);
- 
- 	for (unsigned int i = 0; i < DASHARO_FEATURE_MAX; ++i)
- 		dasharo_fill_feature_caps(data, i);
- 
--	hwmon = devm_hwmon_device_register_with_info(&pdev->dev, "dasharo_acpi", data,
--						     &dasharo_hwmon_chip_info, NULL);
-+	data->hwmon = devm_hwmon_device_register_with_info(&pdev->dev, "dasharo_acpi", data,
-+							   &dasharo_hwmon_chip_info,
-+							   dasharo_groups);
-+
-+	return PTR_ERR_OR_ZERO(data->hwmon);
-+}
-+
-+static void dasharo_shutdown(struct platform_device *pdev)
-+{
-+	struct dasharo_data *data = platform_get_drvdata(pdev);
-+	u64 ret;
-+
-+	if (!data->caps_found[DASHARO_FEATURE_FAN_POINTS])
-+		return;
-+
-+	guard(hwmon_lock)(data->hwmon);
- 
--	return PTR_ERR_OR_ZERO(hwmon);
-+	/* Let the firmware persist the fan curve the EC runs */
-+	acpi_evaluate_integer(ACPI_HANDLE(&pdev->dev), "SFCS", NULL, &ret);
- }
- 
- static const struct acpi_device_id dasharo_device_ids[] = {
-@@ -463,6 +696,7 @@ static struct platform_driver dasharo_driver = {
- 		.acpi_match_table = dasharo_device_ids,
- 	},
- 	.probe = dasharo_probe,
-+	.shutdown = dasharo_shutdown,
- };
- module_platform_driver(dasharo_driver);
- 
--- 
-2.56.1
-
+Yes. SFCS saves only the curve the EC has already accepted, so it cannot
+store an incomplete one, but a write racing with shutdown can miss the
+save. I added hwmon_lock to dasharo_shutdown() in v6.
+Link to v6: https://lore.kernel.org/all/20261210131035.1884261-1-filip.golas@3mdeb.com/
