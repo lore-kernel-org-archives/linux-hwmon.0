@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928172;
-	b=D6/exGZ63dftvGvBibN0xxdo0fcSbszQG/mpDL/Uy/gGnt+iPArO2OJWS5C3xNzRlYZV
-	 n9Lnydh0YPMR1JCCBckGNy0l7hqGHgS2N0XPwAO31fm/5hfIoRhWgl33ryC75D9AqNaT7
-	 vJm7+GjhioCK0yPqsm+0E8fpWTFmemo92V7SArzZ5GdoW55U581/8u94rfKSgzvpP/8io
-	 7m3E3hDLi99MYmFo5Ua3ulaOEi6Ep3O1oMuoAZhCJGk7QFIQgGVd5Z1kpjBMHBc5065iV
-	 D/l7zPJI1q116DHkQw/l7FgRihEqKhPSgW5EovCNBFBvLMVQ1/L3D0gqp4h8tqsNCfw==
+	t=1796928369;
+	b=PP+qTUtCUIlh4dCxtAvQMrx4+C922wnkIva1VX/wAwfMJpXI3CDvB1UNzLnufYX6bzK1
+	 x4/K7+zYnzXl3KFeg9tulcXpojXBLbslUjMfI6ZFiVB/n7SF8Qeqb3J4hEGx/aqvhhRTU
+	 kkTbrem289RBHCH1vTvRB+OWqPu9vSE7EeNAEB4RsAs7UzmYcs9NNVrp8flvVL+Sfmk4r
+	 25Gb5Duvj32Wp11gkEmQEGzhTeNeAfFb8Ou9wBJC5U6VShyQ6nGJOEtQe8rnJdLJiqWhN
+	 SKjW9roW+cJhOjI5YoTJb6vVHhY9eK26CR4BVwYSsUxvFeGySNnMPRASOg+fZwOtvhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928172;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SwPiI2h2IcnTXovqY/TIo8kDh5stJkViqoWQECqmSag=;
-	b=fwBMXbuCl1q7frQRVJ0MdWOv1vcTSSpDaJQd6Zh2zYhQ3nlxJn1E+MjZh3xinSm16Dz/
-	 U+O1LwiEBGZdAZ3j6O9CyIr1YtubEG5YqRvKmWstehO1AVvFTWhnwO2S7ZTKc49dp45jJ
-	 +6I5EMSgH7lLLsAElf07RUzcFw3m88Nl+o8A3XqbG3BFq27Be0g8JGFKHQHnDVWnpAOHz
-	 TfnNcnX5TuHPpeHJjTPPbWMjWmyz/n6hlZW20ohm5PPvKha9GLkNinT/2PZYRoNQV9S/K
-	 lykSHb//qZbDLT9YXgmPODZiNXHjD9JHqAz4mICi80RaW3UxCY89dw54vL17+X5R1vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928369;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Transfer-Encoding;
+	bh=k08mweGlKNrUWbciNX/KZPAmysM695xN2NeNlxaFSv8=;
+	b=GheK9LVfWDoKejPvAfEuEvlWErHfK1yViVutlplUUHBIaQWwIcBTyQ8ScuvYp8yrnocc
+	 raAwIHXAUCZ7s4ld01u9jn1Mq7QfrmRfsddjONTfLLB+XXgWiqPuDP7j51NHJ1KIfhBwl
+	 G1V1+kZN/hSLjVd9IA8xierUTxAjUfEce0EisJz4+lQ3xtv1jDEzIZScYDDxE+1yQC4Wp
+	 inbDSIdNnMrMSUZ4rB3WoDgz4yagRleaNE5Yv1nUwUPYOefMAa0lMpq0cUE47Aofs9aLe
+	 /mJBzLAhpCl5BWrxQSNKXHbGGfH3+ergqZ8rnNh+FQh3HEhauadHn2yofnJqV0t/ucw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KYo/KLiT";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=WvCgUdJV;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED43606A329;
-	Thu, 10 Dec 2026 18:42:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF1C606A68C;
+	Thu, 10 Dec 2026 18:46:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF1C606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KYo/KLiT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965C81F00A06;
-	Thu, 10 Dec 2026 18:42:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928172;
-	bh=SwPiI2h2IcnTXovqY/TIo8kDh5stJkViqoWQECqmSag=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KYo/KLiTI0N0P15zVgAzQqScZOjSxuixDxYe7SF9t1PLxdgX1jhomyzD+2zDeAu0v
-	 FBVzB38+mY+C7KN0aChG8ESCAvJl+vOMcQ1AwArTiE7YZ3TiEI4Ihq7DZ4dLbl/06j
-	 QtyaQYA5ZR6QoWasCyGvWwmboZQgBait2+PoQKQpaIin6SZVaNykij0dXlz0lpno6G
-	 1Qqcmr7asIMa6RsOD2qdmLwhm7Ln5AyUPk4xwRTVh0mxqChwlR8aswE/XgD78iOlAe
-	 VkBbMOXNrn2w52DE+r7Br4vI8ZKQnZbfpb1fvc4rYDVVQHzNjIA6UvNBExFoptmS+f
-	 +7KmjqWRv9TLA==
-Date: Thu, 10 Dec 2026 18:42:48 +0000
-From: Conor Dooley <conor@kernel.org>
-To: 3514767322@qq.com
-Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Aurelien Jarno <aurelien@aurel32.net>, linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] dt-bindings: hwmon: add NXP PCF8591
-Message-ID: <20261210-entryway-chivalry-c7d6c94c4cbc@spud>
-References: <20261210-hwmon-pcf8591-v1-v1-0-c68a0f3b769b@qq.com>
- <20261210-hwmon-pcf8591-v1-v1-2-c68a0f3b769b@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=WvCgUdJV
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id BCE49FC439;
+	Thu, 10 Dec 2026 18:46:00 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LhcWCJ6-wenu; Thu, 10 Dec 2026 18:45:58 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net BF37CFCE34
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1796928358;
+	bh=k08mweGlKNrUWbciNX/KZPAmysM695xN2NeNlxaFSv8=;
+	h=From:To:Cc:Subject:Date:From;
+	b=WvCgUdJVixdjVPhLDfYiV7RAZBjQn6nU5dIPU5mtFHvwYSWay4wCN7hOhXORreK+M
+	 Ahef90lFq3NnToMcQmsJveW5hEBLzSlDQd5B302NCtEvWaFXVNJtQt3tySWH8Cd0CJ
+	 geN1TZZpXCULY92CPpHhDCzKtZZprKWzTofRG26y3XRKG2nKRyc5N0lF8C8qogyl++
+	 Haph+nRr24i43BZZqam1+lkok5AWGnKcbb5REMutrs2HS8R4KhtyzWzilxFp8n0cbf
+	 0Q3z0Ls2gcxmEIGUtURx+U/HTphpgaM01XuWuDkrn73z1LlwX6AyP1uZbF3IYDfSIv
+	 qRaQoEAa4JjDA==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Thu, 10 Dec 2026 21:45:44 +0300
+Message-ID: <20261210184549.20798-1-mfthesun@vivaldi.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,99 +72,38 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="85vPM9vF0AIFri92"
-Content-Disposition: inline
-In-Reply-To: <20261210-hwmon-pcf8591-v1-v1-2-c68a0f3b769b@qq.com>
 
---85vPM9vF0AIFri92
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
+WMI/ACPI features in huawei-wmi:
 
-On Thu, Dec 10, 2026 at 08:24:22PM +0800, Miao Tianzhong via B4 Relay wrote:
-> From: Miao Tianzhong <3514767322@qq.com>
->=20
-> Add a devicetree binding for the NXP PCF8591 8-bit A/D and D/A
-> converter, so that boards can instantiate the device from their
-> devicetree.
->=20
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
-> ---
->  .../devicetree/bindings/hwmon/nxp,pcf8591.yaml     | 39 ++++++++++++++++=
-++++++
->  1 file changed, 39 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/hwmon/nxp,pcf8591.yaml b/D=
-ocumentation/devicetree/bindings/hwmon/nxp,pcf8591.yaml
-> new file mode 100644
-> index 000000000000..b7bff64695fe
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/hwmon/nxp,pcf8591.yaml
-> @@ -0,0 +1,39 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/hwmon/nxp,pcf8591.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: NXP PCF8591 8-bit A/D and D/A converter
-> +
-> +maintainers:
-> +  - Guenter Roeck <linux@roeck-us.net>
-> +
-> +description: |
-> +  The PCF8591 is an 8-bit A/D and D/A converter with four analog inputs
-> +  and one analog output, controlled over I2C.
-> +
-> +properties:
-> +  compatible:
-> +    const: nxp,pcf8591
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
+1. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
+   and KEY_TOUCHPAD_OFF.
+2. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
+   with hardware-change notifications (0x2b1-0x2b4), suspend/resume
+   handling, and the stop_timeout sysfs attribute (\GKBT/\SKBT) with
+   ABI documentation.
+3. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
+4. Expose read-only hwmon fan speed sensors (fan1_input, fan2_input)
+   via \GFNS (0x0802).
+5. Register platform_profile ("huawei-wmi") via \STUB (0x0E04 / 0x0F04)
+   and handle Fn+P EC events (0x2a0 / 0x2a1) via platform_profile_notify().
 
-If this is all there is, surely trivial-devices.yaml would suffice?
+All patches were tested on HONOR MagicBook Pro 16 (2024, DRA-XX) and
+compile-tested against pdx86/for-next.
 
-pw-bot: changes-requested
+Denis Yakovlev (5):
+  platform/x86: huawei-wmi: add touchpad toggle keys
+  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
+  platform/x86: huawei-wmi: add refresh rate toggle key
+  platform/x86: huawei-wmi: add hwmon fan speed sensors
+  platform/x86: huawei-wmi: add platform_profile support
 
-Cheers,
-Conor.
+ .../testing/sysfs-class-led-driver-huawei-wmi |   8 +
+ drivers/platform/x86/Kconfig                  |   2 +
+ drivers/platform/x86/huawei-wmi.c             | 386 ++++++++++++++++++
+ 3 files changed, 396 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
 
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    i2c {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        adc@48 {
-> +            compatible =3D "nxp,pcf8591";
-> +            reg =3D <0x48>;
-> +        };
-> +    };
->=20
-> --=20
-> 2.56.1
->=20
->=20
+-- 
+2.53.0
 
---85vPM9vF0AIFri92
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxryqAAKCRB4tDGHoIJi
-0rVAAPsFp9vg+zLKdDJChIWL0MHOXylBoTuRv/hr/cSkwq0y6QD/WxD8wHcycWb5
-jW4MS74tKMLsp1xteIQZi21QKB6xEg4=
-=+l1X
------END PGP SIGNATURE-----
-
---85vPM9vF0AIFri92--
