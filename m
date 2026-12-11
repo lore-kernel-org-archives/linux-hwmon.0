@@ -1,87 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999657;
-	b=VazfL5FJMq5/C2vTI99SYEx37Y/LV0nNsUg+g9KOrj+YaA6TXUguA1sS4wdyykMQsq0m
-	 z849BvJT3xIHvi+Ba2sV2hGnzvWuXypCNMXBXCdyA4nWSMN/p/Sd9n0BuP5zz16sAGNe5
-	 54FhKTjH/RqZWK91TZesf+ABY59cKsyi6Jzu3t4jeqA/YhnwdCzKMzAwfcIEWpUoxAkvG
-	 6CNi6r2Sgh8XwvftVZom1tl9rH6/BBiUrpPoAZUNt3HDMXKSPdBVRNbjWlKXY4ic4dZk8
-	 bIcwbL/8ZS4axEL3pPb9q9wN20o3HqQ4r8UR8n1v4pnTpkVEswpIKmqXJDZUXbjqzRg==
+	t=1797002315;
+	b=ejqbIVbEEFmeUj7L1TvYrCa3RPPMF4HxzhFBYV6HtO8LugeLXli//zt38dVxgrB3rChj
+	 R/k8u9zzjgUGopVGHPTTtsr0lV3Kgr+tea0g7eZFROfTHsvqbXpacVFRJy0nnIoi3huTy
+	 6Ndu1/w8rQkUYc66lQGcwXq9m9bxvVw/6oLVwTM6TwaIxhcMMlVSlzGjseF8OjJ972h2k
+	 5yNkqSEtgu1y+XPMVLGoZpxJy0gK60+1z7p5X25/FQ6dWvuxYx1sqFMcvrcykIjJAgQ+k
+	 ESy+/rDQ05OANkLZ4dyzUIPRup37J6YhEbycDksfvr+vVI0dFPg+JzlKDxrXQQLipLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999657;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=wj2lIVehHDKC+UsFCfwios5/z3EOqI+OVV+f9j107hs=;
-	b=GBYl9yGbu+sGW+xos4DaB4miCRpDmGCcYlmRiwuxWcF+lFtbbki9vCctgyUdZOnKBe/Z
-	 wLZbACVXmG1og1tUtgn74czRdREKitK1B64zxh1ALcDSl0PrtgUS+zrxzRMbf+B4LKzZX
-	 sb+lzGjQignFoUIGJHOpmeLemsFEjCTe9786WYSJkSr/BA7r9KOYgCOD4DKzAcNXw1lRg
-	 6v/JaiAYDWBAUfO4g7JPk3Jw6wlQdTLOE0oqiATwa+fP1JuXOIh/aApGElD2uqgmWA3Ku
-	 uddlOgPd7401CD0jNs/5GcIDfVlMDwnOaFvCsIFFZlv4kgTe8GBS9VOvJIOVsEOgQyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002315;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eoZl/HSlpMlV7C27K+aKOFt3WBUKgT846YRvlOl3Tu4=;
+	b=Vda+I14S2PDYVTbdPtAUjsgc61sJb6gfQyQwN2DSJPOiFwv+ZsVdLZMWw5+ZK7AlRMoX
+	 gO7AIAG00eDufLhc+YBmjeF27rKrp1sX4kdCmq3a2ZJOPG1r3A0tmhjd7EAk7+F0gRkCy
+	 6n/VSRC5MomRrTgVhNqEjmq8kwXqVJBKEN9mMvWYvEByswDMqTRuXHUdKXyZKSeQSv1Ck
+	 UBzJST0KekitwJ50NpYPDlikvTYdIvrV2NANusD7NSmF0Kb5xiX0T67CHio6lgIBLqPHi
+	 uVhtBH3tnUp3uSxAZ95LwVNI4W778HQRjdBLZM8MVwP5qJ37GRQFf6qEDW95z8Y4Y6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XsEW2kcW;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IrnSAjI+;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F799606A681
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 14:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F799606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC45606A31A;
+	Fri, 11 Dec 2026 15:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAC45606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XsEW2kcW
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id btfoxjRXuX1kwc1hPxIVNN; Fri, 11 Dec 2026 14:34:15 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id c1hOxpcBGl0cZc1hPxioZ2; Fri, 11 Dec 2026 14:34:15 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1c09e7
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=NEAV23lmAAAA:8
- a=iHwBjlyiAAAA:8 a=0uyGxbwpAAAA:8 a=sIgbUyGC70J14WPuaUAA:9 a=CjuIK1q_8ugA:10
- a=FqKxDHr5ALgA:10 a=uNSKXYNwxGiU6LD0JREI:22 a=hZY3xirRavLfAPdBY7Wt:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=wj2lIVehHDKC+UsFCfwios5/z3EOqI+OVV+f9j107hs=; b=XsEW2kcWKK1NdVrj5Bj05pz/74
-	y7n6dTUHTiswjZ8omAhF+UBdGZMS8EnDPOpcFsxVr+t9uAkg/qFN7PtBUQUVK8An5/+9TpfxHPndz
-	Nals2IEPicdUE19UrehPnnZ/PIb1ilXOKik56sdytc/dbiIQvzhw0t4iELWEnmTt53N8wQxSAvLX4
-	8mYlsfPxEg0Mg7wUiJfEA0WXFvQ2XB/JC9nAmKCuHnPAfvUyh0Tglc35ZdAoFFmpog2cdH3YSTsig
-	ME+9yRwkgbBiWB8IrKFK2EveXVF5sa8/tQpQ9hLJoSLqpLh3rbJSaUSKTCwH1lZeLTAtj8IEZD5Ta
-	fO7QLGDw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:52776 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xc1hO-00000001c7q-2RI0;
-	Fri, 11 Dec 2026 20:04:14 +0530
-Date: Fri, 11 Dec 2026 06:34:13 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Cryolitia PukNgae <cryolitia@uniontech.com>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org, Antheas Kapenekakis <lkml@antheas.dev>,
-	Alexei Solcanu <alexei.solcanu@pm.me>,
-	Pei Xiao <xiaopei01@kylinos.cn>,
-	Dom Rodriguez <shymega@shymega.org.uk>, zhanjun@uniontech.com,
-	kernel@uniontech.com
-Subject: Re: [PATCH 2/2] Documentation: hwmon: (gpd-fan) Update Duo and Win 5
- documentation
-Message-ID: <ee48f671-4c7a-4dcf-ac41-af573f8341bf@roeck-us.net>
-References: <20261210-gpd-v1-0-299f1027eeec@uniontech.com>
- <20261210-gpd-v1-2-299f1027eeec@uniontech.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IrnSAjI+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797002315; x=1828538315;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=eoZl/HSlpMlV7C27K+aKOFt3WBUKgT846YRvlOl3Tu4=;
+  b=IrnSAjI+eh5Z3Mj7r6+Lp+jkHN3afTimImTrcwcLv74VwJRmnxdedeAl
+   Y/d30Nom0Z8ZwaE++zdQnJFYD1rxXTMQyMZOre7XDdOB5f8637IxmS5tt
+   TAnowLeeB2ZxUOp8A1kIZMykgcIk1V1JlKgZ64WK/JNe8ZOzWC4xCqEgP
+   IrG5n0vIjFjg7uKQtcUAWHpg5qJtwYyi5c5ZZCPplBDW+gNQWmnbJhr8Q
+   ymkc+cqhsbl2EFDDIwPE7fGRK+fLtkV9Gl7znrcHKHeLrnEqMS2Q0iLy/
+   WMkjF3OI3ftnnLE3sXQU+lYkL7ukT8goc7zCP/2LIKGewXGAEqUZQcb34
+   Q==;
+X-CSE-ConnectionGUID: rrgsxLIrS4+aohhsxWLKyg==
+X-CSE-MsgGUID: vyK0srSmR/eBjcLb2GSEVg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6098747"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6098747"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:18:35 -0800
+X-CSE-ConnectionGUID: FDroopyeQEGC7+qBjRu0iA==
+X-CSE-MsgGUID: PaGtNOrQSg2v4FzmTtmOKQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16056924"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.120]) ([10.125.109.120])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:18:33 -0800
+Message-ID: <fdc0d4a1-27f0-4141-867c-b924a8aa2936@intel.com>
+Date: Fri, 11 Dec 2026 07:18:31 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -91,42 +73,92 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-gpd-v1-2-299f1027eeec@uniontech.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xc1hO-00000001c7q-2RI0
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:52776
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 82
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfORQYGxqdZp3yHINFCShRAFZwJozKXy3uffnVfgKa59x2bN+voTA1y0kwBp9uTkFHZhitLpYyUUVXkQsadOefSDHwjq/1dryk/F4Caf5gw76nW6ManBz
- 3gspc+PD3RrHvB0GIJmgyUAUM6BysRRfSIxaeaVuBnT1R/Eopsc6cXfXQ5hzbLVQDGmwh7Km1uRnQh7+VWNKN/W0A7s1AMRIOZegSVu5MasAcLaaNIH0LCWS
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
+To: Guenter Roeck <linux@roeck-us.net>, Aveline Noir <jm5905938@gmail.com>
+Cc: Jean Delvare <jdelvare@suse.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ =?UTF-8?Q?Asaf_Nuri_Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
+References: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
+ <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 03:18:42PM +0800, Cryolitia PukNgae wrote:
-> From: Cryolitia PukNgae <cryolitia@uniontech.com>
+On 12/11/26 06:08, Guenter Roeck wrote:
+> On Fri, Dec 11, 2026 at 10:22:51PM +1100, Aveline Noir wrote:
+>> The coretemp driver is orphaned. I'd like to volunteer to maintain it
+>> and share the workload with the hwmon maintainers.
+>>
+>> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+> Sure, why not. Applied.
 > 
-> Document the duo board quirk instead of win_mini for the GPD Duo.
-> Add the GPD Win 5 to the supported devices and the duo quirk, which
-> it shares with the GPD Duo.
-> 
-> Reported-by: Dom Rodriguez <shymega@shymega.org.uk>
-> Closes: https://github.com/Cryolitia/gpd-fan-driver/issues/27
-> Signed-off-by: Cryolitia PukNgae <cryolitia@uniontech.com>
+> Asaf, if you would like to add yourself as maintainer as well,
+> please feel free to do so.
 
-Applied.
+Not my subsystem, but I was cc'd on this, so I'll offer my opinion.
 
-Thanks,
-Guenter
+Aveline, it's great you're contributing and volunteering. We as
+maintainers need *lots* of help from other humans these days. But the
+way I'd ideally like this to happen is to see a record of contributions
+over months or years _followed_ by recognition in the MAINTAINERS file.
+
+A quick git log shows a single contribution from you to the area:
+
+	 coretemp.c |    9 +++++----
+	 1 file changed, 5 insertions(+), 4 deletions(-)
+
+	commit 19ed1ea2376ae7b3b36b96c0965ec1c918060360
+	Author: Aveline Noir <jm5905938@gmail.com>
+	Date:   Sat Dec 5 17:12:43 2026 +1100
+
+	    hwmon: (coretemp) Fix missing sensors with uneven core...
+
+This is a good start, but timed a bit early for a "M:" entry. Maybe
+starting as a reviewer would be more appropriate.
