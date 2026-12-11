@@ -1,104 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796988413;
-	b=RTpbHAtWoJXmsww8Kp9kS41thXW0IwCECOjG/W/TPZbbvVTFkhcfcGVJJC/5YZ760+vq
-	 IWRRXZNa+nWGiB+nQCibSX2j30gpt7X9er+Rqd/cMv6MFhYg7+/NH1D9JoPlw9zEUJ45V
-	 hRw3N+DJ32BqqwlVJmjf++z4oIlwuSgxFesbl7QY3hcS1zG9T4junfzroNyPuXYmqkRQw
-	 qAq1D/IPzajrBFTMkTbnIEViIysjxzkM6kWaDl6EILVB+cCzOqmzu8soyPsebSN6fzvYC
-	 lFI6//M5vxfWN7LqENnCVCWgSHunC0TRBzMu2fbA/VSiIl19ESwXnqWzghwdw32FH9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796988413;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
-	b=hGuwCnDdooHbamfcSlyp1TsW7JWQDq/jpWDz5dF7h4CBnDrHXPWOsF6jI60KJl3HSKFY
-	 gB2uXUJpyBOiZ97GDthIu7zfqcmF8NFjNHX4s2+fReT3Oy696+EwWowLmllNbPfYaYBIt
-	 RtDfEVyyKzhgqPX4g94qt0vxOn29IRH8fZ21fyM6vNQjlRt5FViXhyUXoGv7SH26QaILe
-	 1MGArgp2SBnbqgrlAdbTY8F+YgFpstyqib+5hdyZCnLe7jjLtlhoJJ71zupuLAYG2+0Ys
-	 2IAjqK++gEUqNd4l76UlexCt+e0sTuztU1fNsyvqzjXnJ/th1ZnnmVemPoSAIPQBUng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=JMizs2rD;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796988590;
+	b=D2udAfsHWXhbwRea07GdSeSmJ5H4r8mRPjIn/5wDJY8RZaBoD2hp5xnEIBBkcEdKwONe
+	 6osgjXLSh0kXfR4KVfSqjkZAcyFkbEVHP8wzBnMIlCQVi8KO2JP8xMbGHWwIWPksUZchN
+	 8PdxOuM4EpoH6nrJTiGoCOzIHFNCcVv1ybdughozc9LgdtD9JMv9C6AW6iAIXw/y92oBF
+	 rmmgHFDNAySQIynsmEEA5ouPV8kOQIo+vJYGiJooLyqYvfW/hy7BaSNaGjkM/UN1ns9vT
+	 XuuaoC3y+ZpizZb4x1sN5mknaoP/5Ub9YpmO/KhUkg0SQmBPiVLZr6mP/7HLCGTlucg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796988590;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=unagWH3ssRHQcdx6XWPyDcoCUsJhDh9Dbe4Nv8eyiSM=;
+	b=kODs0vKgk1Q2tJhSeMfNS9XMCXB6AZ6CBjoWURDoRthLjox5hJTi4KGb0UhHBZlcSwKv
+	 F78RB+DATLvma+4AG16Bjki8tJJxnAkyGIy+jutTnqVflsMKChsrlj4XP2Nlp3Zsr3W23
+	 0bLZPJEIhrj5+5WbAtFKJ3wsmTerBu+8ebZ6Aw6l+z8EI+DCvag4gRssn/7eI7AKCPG0u
+	 e+J3dpDLZlPcOlqNJSzo1DAhJWSNQAbpZBYCBynnbT2wGCMhXljtuDiUH3OTDKLxCPsOk
+	 Ei1HAddUxGmnqaHEfN3FnbahulnS8SA9w7hlQvsNRYcQCxbGka4qkXvNf5eVIQo1Vqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k3ITnB4l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dNH+lJo4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B1FD606A325
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 11:26:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B1FD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFF3606A31D
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 11:29:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAFF3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=JMizs2rD
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so415850f8f.3
-        for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 03:26:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k3ITnB4l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dNH+lJo4
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pV1w2019501
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 11:29:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	unagWH3ssRHQcdx6XWPyDcoCUsJhDh9Dbe4Nv8eyiSM=; b=k3ITnB4lmGnPpSuB
+	/cvpa7I5lJdsn0V8wKDovNCQIR5RDag+2RGAXox4Zed9sjegWJTAx2bR+Q+q90sp
+	9g6iI8yl/L74GOrk8HIUpwZwzdSr55iThW9Fla0GdH0DBxSfQna3mTb41R1ucffm
+	VrUsmNTE9NZSh6y04aDpxkrMVUfJugnP71xVZUpdv9WtN4bH9sOAkHBarwFUCZll
+	IeWishBfWXpE6YgKx0+zu8nZgDtZFqXD83fy3NSLXv0De/iKiBuJUQqBeg7RXoV2
+	jvRYpGq+Oywv8DPO92sgoU3ouVqa5EamCEcIa1XxGSI3g7g/SDTgPJ9G3GvfjXUU
+	6levtQ==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2h1u3y4-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 11:29:48 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f033dc37cfso7052305ad.0
+        for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 03:29:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796988588; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XKAzJOzvszYZzcTu/aV0s+WsyCIeIk5vaTL6LmK9l41TkesRecvcr1rEftgYLaYewn
+         ynvRni6FdFybomPhM0T3+xdriGwBLTQ0LOD8BwyMuEHIIM4C2yn/dA293Wnt/yeG8rkU
+         tZvcKih1mg8cvyiawXtRLVFCDzafSobomZfe1H/jC5xC/DIqCcWzWxzonNIa99PRGZHn
+         RxRElcpuxP57vsB5HJJ0O3qeTnZ3NejJ7LmN99nJMl9WChauY1sln1H2FklXKZKiqcxi
+         g9vHQL7WRls+kzckFWWxHBa3WMJ68DKsU4xDMkMUEnOqb8ss98ORy8ha2M5m4xVyr6y1
+         kyBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=unagWH3ssRHQcdx6XWPyDcoCUsJhDh9Dbe4Nv8eyiSM=;
+        fh=9OzMyqpUmjZZ8HC1GW/lLKkv+AtYgBr8dR4yMMrMnuM=;
+        b=fHKb9vHPVnbwabONc1FVp3kTBBA8ZM1q4H5RNRH4Dj64h3Qc0vNFZzXnIs+Np2Nt/y
+         nioj0FtO/o14EhuRCs1PQaS0ZCPFVN4Y29Hl+0ETSCzTxtZ6Lal7RO7C5jX822f8750Q
+         a8vYkaT8s3WSqu6XxzeYqEZjmcSpX1eFW0bC8XdaWhiH/ICeafLpFRA9njKkE6R3hr/w
+         /QG3uRa+xfa2d7Az+W8L/x1Izw3ejNV34CyWmumjWE1CKm+/8fkmqfVOM3f8IhmNkwaO
+         5pYWrAXo6y4vhVDldG/iWUpRpopPlF3vdY1v+jL3qs4q1YRaH7eb7ibyVfpJ8Nm5dP5D
+         P1/g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796988411; x=1797593211; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
-        b=JMizs2rDTgJvBeW722zxmBqbyWAiJix4usz7nqWJ4/oZOLQT4CQcEY5KA/zbjVF03R
-         PP3Zubi027rD8cXrIbF0VPLhBVYBaMISMaquaWaFTuf90rz+Vg+/cNiqH5ytUbexXvH1
-         XPvvVK6odLMBE8OValCL9of3vEd7vNoMDk9xg2mXMYvu7kU02NbDhpOH4SNKCMdyRZ5T
-         aOBzsjsADxxnrU7260UwpqL61l1P6H/qgVmdVmQf6E9rsYTgp0i2eePdJTBeGEUZahxd
-         rNqyU+Pr7s3P7qxSPogApOKT0Dt0X04CVNOx51qbxmaywH0nqsMsRaOI61SdpZXIeAQP
-         fSTw==
+        d=oss.qualcomm.com; s=google; t=1796988588; x=1797593388; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=unagWH3ssRHQcdx6XWPyDcoCUsJhDh9Dbe4Nv8eyiSM=;
+        b=dNH+lJo4TUDMzyS9swO1ry50cggGCTCWRDAcZyhk/2I+ZlAYkmF2dp8XuBfjjCuSZh
+         b9QnL9SQ5p0GTo3qqkt4wVjtHF864JpcSA3eaZW+GXRC1I62brSwa8+u7ADQe56dS7TP
+         l0fPW8aRRGDGZzZCWFPMPy59PqUI4RfSHq/lk3ZPK0WNhJK+ghU8Mk43jsYuzT+jzsei
+         tzGawQ/qdtFra0YmQPw2MH640s7HUazVstgZ8BxoGXFV73KPyB22pUm9tLrIKfdzGrwi
+         0EBNS96RY20Q3Xw62kQU1al+X1+TK1MtwkNsAt0O7hCIS+5fSLD53cPp0ytOtfmuoa7J
+         z2vQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796988411; x=1797593211;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=51O8KRqJMKqyy/eu7X4N/QlymnqjCMoaJ4uQSdpNaiI=;
-        b=HVmihwa/9C8TL1udgzxZzp/t7TD2vnz89MNmYdU3tmVEux5xEegjQaI0vL7mrpUOw6
-         EITROOM9mVVcbeHZloUvMsUnibrCWDOpHYDGNyHnLkF5V0JJ8ZvEqpZfGfLvQrBaqRq9
-         JDhqxz2Xg3JE6/Rk7TdMQVWsElR+co+6L6l4MtxsyadqWGQ2uk4Y3iuGgQ2W7tWbHlFb
-         qrlJvAAGhrUF8wzsMER49vROUmfa6/MFFHNEoFxSJXqj8sIIzXA5FeNDlepOdrPkpQX1
-         ffBgduyFVRykOEX1IeUNc+nXfIr2+C7Ytmqe4uYmE7QDjiP6MafhP3XA7ahmJ6qVr8tn
-         eCmw==
-X-Forwarded-Encrypted: i=1; AL+hErHvIbnhqtvtez2SsD7mHQRstaIBwai9m+1X6Das1h6FRGg/oJYMsQEJft+mNSkesH3JgOKw+1WBdyv9kA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXilcObuB0rRJbALg5pp2aWFmqz85abM9cVFDY39fel0QfTOTo
-	uXGbz7+Uujp5qfEVSetyhaD3ppBsAgCDz5D2TQoouhVqttXMqUT1VbGNSpNHVASvEGI=
-X-Gm-Gg: AZFdTZesf2GjkucodSrpJ13qyNJyPM3EvxMBqnZJ+9wZRQ2R3MCFa8/Q/bCfpUuI/hc
-	jVmOy7Iwnvw5eFerF1DL7RX51wSFoyuz0fK2iSCmywPtEGGEHP0gd5392wZKUV6ehBMi4yq5594
-	iNE4parmQWYpomZGB4+fDBL4VdX2B/sZcsO2HYtRiU7rFnugQjUG0qA2eHzuEkrB8OA+c0x6icS
-	Kc7dUjEEnwKV6iKEc3KkYviD471UbVm6Axxiu7d1qNf7I9drZAmW3EQTUiP8on1WbN3xdv63KTa
-	MfzzYe3fRPB05z7KvVMwdIkO3OBEDf6sifoJmFkRv6+tbNpQWq+b6ClJ+bLevkd3kl4l9BnHW4C
-	Rl40979GCXW0GJSaODhjRiz8E7tShzouLPr3kvuK7EA6H+EtohjPjpe9H8IxZVsq6BL9o77RZrX
-	EUsXkaY8yNETl3UdyeCIXVeSvaPcgO+lR2s+aoSXo7e7dAB1RMvnk/sVHMsgM1LDsRXwbCBh7Td
-	+c33t0x1/MqlNEk88kjzzWjp3q+37iWlBzUDLFefW6/zkJTpSAIshHIRmHqE8knlLMYhscaWxTo
-	EIZtymYbVTKLyeXrR/rpqF0VRVo1yuvc7KM+2h1PKO0Ky3J8tbpkKnRwe4b19zJAzY/qcBuu
-X-Received: by 2002:a05:6000:40dd:b0:4a9:760f:1824 with SMTP id ffacd0b85a97d-4e33f8dba71mr3906456f8f.21.1796988410829;
-        Fri, 11 Dec 2026 03:26:50 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290babcsm4619390f8f.45.2026.12.11.03.26.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:26:50 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Fri, 11 Dec 2026 12:30:53 +0100
-To: Gary Guo <gary@garyguo.net>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	linux-pwm@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, devicetree@vger.kernel.org,
-	florian.fainelli@broadcom.com, rjui@broadcom.com,
-	sbranden@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	naush@raspberrypi.com, svarbanov@suse.de, linux@roeck-us.net,
-	linux-hwmon@vger.kernel.org, krzysztof.kozlowski@oss.qualcomm.com
-Subject: Re: [PATCH v14 2/3] pwm: rp1: Add RP1 PWM controller driver
-Message-ID: <axve7XJ9Ise9a7hA@apocalypse>
-References: <20261125162453.23573-1-andrea.porta@suse.com>
- <20261125162453.23573-3-andrea.porta@suse.com>
- <DN9POZ0N51IL.1ZSILRZ11NKMV@garyguo.net>
+        d=1e100.net; s=20260707; t=1796988588; x=1797593388;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=unagWH3ssRHQcdx6XWPyDcoCUsJhDh9Dbe4Nv8eyiSM=;
+        b=sU9DL/VNIER/WBw1f9PPRoAW6LBuNTQ26QcjgmboWNSd8VMG9Xk9a+wHu40FJ5aKS7
+         oH4rZwICGpvAtxz9FYvIUar2F/ZqgPGxoSwbIPIh0xzugVy2Eio8+RXG3bS6yuZdPJON
+         DqlE9oKUT8pv0FYMy82vUE9fT2pbVezrWWTVwOEfjMggAMW1QZFpAVeq4D6874JW+uTo
+         ucRlYWn28IlCBBppBHrRx89gYRy9Hdm4lvoIgQNWNItFFFnJ9FknTZfwhFS+MZ5bGtFL
+         D2WEsI9OubRrza425Y1e3JvOgFChurdFOxKpd11or5hwVldisH/CscCMPmzRAXHgUg2b
+         SPyQ==
+X-Forwarded-Encrypted: i=1; AL+hErElPozdeQSUwL8EwtwoR2mOTyOvhpW9TMnOI4j+qxcbhCkXlnaAzNvzLNbrfTndLDia3ZkyA1ylyxs8yA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkTEYciEekbtFU9mkpLlSaJZs9CpTQjcwNca/XME6d4gGLl9ov
+	xcGx/Lof9JMvZQ6a9TUcAlzFJYOwiMnhoKjHrgZ0S4/TEMjXK35Zbux51RQI2BDPC/qn+vBDAUz
+	zlhdqqhxYZqi1TLCqS6n9h75jIETAxkevrufLaB+TN5H5bnEXngL306QRfaJmd4jF3AkqH4eyCe
+	oS4gKy5WeUuCfxuWMYDTVrjvGjHgLmOU0XeGbiZt+r
+X-Gm-Gg: AZFdTZdkFCLMXIWHKhgmobWJh86KDzdqy/Ox19IRlDSJxgP0DliofBf7CwiEB1APmKA
+	4PhxfgZHQz6HfjSe/RUxeAXIgEwpdYqiT3YyzclE0NB/IOZbUNQ9B2eZmIkM7/Z43xcdNgc2GjQ
+	tz/t3hbNaxocfyir2+EPTJsqNXPMW6wFowllNtP+XvfQOhF5psI4xL0Ge3hRJp9Yn0fdZ0
+X-Received: by 2002:a17:903:3c4f:b0:2e9:6c15:6b2f with SMTP id d9443c01a7336-2f47bb202d2mr23931835ad.25.1796988588198;
+        Fri, 11 Dec 2026 03:29:48 -0800 (PST)
+X-Received: by 2002:a17:903:3c4f:b0:2e9:6c15:6b2f with SMTP id
+ d9443c01a7336-2f47bb202d2mr23931555ad.25.1796988587764; Fri, 11 Dec 2026
+ 03:29:47 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -108,321 +127,159 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <DN9POZ0N51IL.1ZSILRZ11NKMV@garyguo.net>
+References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org> <20261211090722.GH49569@kernel.org>
+In-Reply-To: <20261211090722.GH49569@kernel.org>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 12:29:36 +0100
+X-Gm-Features: Aa3M54qlIjj0vBD5NPtuSPzK9VeAEFZzrwGznMHSLV_zD6u3Pyg4rmo68rQZ33g
+Message-ID: <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
+Subject: Re: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain
+ and Reset due for the v7.5 merge window
+To: Lee Jones <lee@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        William Zhang <william.zhang@broadcom.com>,
+        Anand Gore <anand.gore@broadcom.com>,
+        Kursad Oney <kursad.oney@broadcom.com>,
+        Florian Fainelli <florian.fainelli@broadcom.com>,
+        Rafal Milecki <rafal@milecki.pl>,
+        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Guenter Roeck <linux@roeck-us.net>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>,
+        Ulf Hansson <ulfh@kernel.org>,
+        Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org,
+        linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA0NSBTYWx0ZWRfX0aU9LVMXSGCy
+ TBYBmFsUzzA/VuR/w6Vj++Xs8bcG/IeJXLgSDIx0w4kG9wpqdUpV7mNR1VfupN+/frbRwRLM77i
+ xLhtZBoIy43AcWQQ7wDwZ+zd1q+yYJrm4IxAxkqSdmu6I7lUYt2H/U5/Y2YVhOiFcgmG9v4nu5r
+ WSuZuIciPfscCLedB7A+9IVWS3OdunnDC3Vixk7BiJaK43j4XZm6bBlqwTubi6VKevf1JoVqRgC
+ N1Zsl4YzCbACcSESY7Rr4FnTQaojVakVRelIYg9aDZr3Fa8mmYdwaOvZ4H2al/8Pdmgt0c1zK3s
+ 1Xt0G6BCpthfk9Moj84P1mR2ppNeanfdPk0RPlDPYk3drg+3/mcyYjakhrmlSi8rahZquI1qjqh
+ IPLtY2cVWYBbpVVs7y+JJyLIvgmZZ0+89ox+2G40k9ctQx869CFIPQmNwCeWontYirOXjDPcFRQ
+ hvxPdkR9is7tCRqMAYA==
+X-Proofpoint-GUID: LfHbKIRI11ImPBLCnCbifQMngcSV2n6s
+X-Proofpoint-ORIG-GUID: LfHbKIRI11ImPBLCnCbifQMngcSV2n6s
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA0NSBTYWx0ZWRfX1iSDKjOoKbLX
+ uK0JKR9qSFexPDKDqYXYAN/CRXU0OoXL37PdGg50DW1zi0IGUdNJBPFnsO2GPtxns8aEZ4zWWqR
+ BlWwis3C9hRfgwJDWURkeiKdTTmA29o=
+X-Authority-Analysis: v=2.4 cv=MoLHeGae c=1 sm=1 tr=0 ts=6b1bdeac cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=Bg_4OAC9WBOiayZL:21 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
+ a=x2PwglnII_wofU0jX9sA:9 a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 clxscore=1015 priorityscore=1501 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 malwarescore=0 suspectscore=0 spamscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110045
 
-Hi Gary,
+On Fri, Dec 11, 2026 at 10:07=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+>
+> Enjoy!
+>
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7=
+e4:
+>
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+>
+> are available in the Git repository at:
+>
+>   https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-clk-=
+hwmon-pmdomain-reset-v7.5
+>
+> for you to fetch changes up to dfd4a7553060162cdc220ef82fad72e2b3133abe:
+>
+>   hwmon: Add Broadcom PMB PVTMON monitoring (2026-12-11 09:04:06 +0000)
+>
+> ----------------------------------------------------------------
+> Immutable branch between MFD, Clk, HWMON, PM Domain and Reset due for the=
+ v7.5 merge window
+> -----BEGIN PGP SIGNATURE-----
+>
+> iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsbvSAACgkQUa+KL4f8
+> d2FOXQ/8CJhtdiYI+2nkez5ldqpKgtHXpcm1EVkFVj/meZRjxkv7GxHkog3yVzyD
+> nd9mro18Ex0ZFeeSLF9J9nOORwxuAyq2DcHMJ6oou32S5ZB8QId3HUDkY4fx5dji
+> Lz9I28HnB/iYz3z0c7La6/p3a12RCeyzh3zZpd0KQaxk1/W5tz7rL3YW68L2zKh5
+> l19227qB8oAbTHwWx65dyDsaFNZy/xO8y8C5/uRiQ+Hcy0FqEbsZN8VtszuCIuPZ
+> XzgtEo556A1ld/Gq5OQ8VFLflWzo9M6kIbAoPIniLlv5T70WoGFUlLpCM0a7qD0y
+> IbEZJaGLZCqfveB00O7SB/4uMcVhZ2V5JaRamDVBDrZVY1DUjpvDAZZgM+TKg02D
+> J2JeiDyc/4kKew9zCyH7yFVTuPUra7n4BCrpmY00AiU5dk4i1rjBhbBBzKnUnuwD
+> Mr6I83KOlQO665IXGSaetu+1+mQyekxmVSZbjnPI0K2KFDqAERbY2SD16JF8pMzA
+> WMKTgTI3hTY8CL7jRegPvwLgIa8dB5Hn1hhpaZhQH5Q1YCcqC7vnIbALspb8a1EE
+> Kl34ujuBx5h3pa8fLN+qzyqqjOpOAyL06Spjn5OzQKvv6JWRMX/PedyiRfrzpzfJ
+> c9oSr7whuh01R4OHEWTbQF1UoEpttNNxmhz49gVmAGpjlR3HI+c=3D
+> =3Dz4AM
+> -----END PGP SIGNATURE-----
+>
+> ----------------------------------------------------------------
+> Linus Walleij (6):
+>       dt-bindings: mfd: Describe the BCM6846 PMC complex
+>       mfd: bcmbca-pmb: Add a shared BCMBCA PMC3 PMB transport
+>       pmdomain: bcm: Add BCMBCA PMB power domains
+>       reset: Add BCMBCA block resets through the PMB
+>       clk: bcm: Add BCMBCA PMB clocks
+>       hwmon: Add Broadcom PMB PVTMON monitoring
+>
+>  .../devicetree/bindings/mfd/brcm,bcm6846-pmc.yaml  | 238 +++++++++++++
+>  Documentation/hwmon/bcm_pmb_pvtmon.rst             |  53 +++
+>  Documentation/hwmon/index.rst                      |   1 +
+>  MAINTAINERS                                        |  15 +
+>  drivers/clk/bcm/Kconfig                            |  11 +
+>  drivers/clk/bcm/Makefile                           |   1 +
+>  drivers/clk/bcm/clk-bcmbca-pmb.c                   | 382 +++++++++++++++=
+++++++
+>  drivers/hwmon/Kconfig                              |  18 +
+>  drivers/hwmon/Makefile                             |   1 +
+>  drivers/hwmon/bcm_pmb_pvtmon.c                     | 231 +++++++++++++
+>  drivers/mfd/Kconfig                                |  12 +
+>  drivers/mfd/Makefile                               |   1 +
+>  drivers/mfd/bcmbca_pmc3_pmb.c                      | 291 +++++++++++++++=
++
+>  drivers/pmdomain/bcm/Kconfig                       |  10 +
+>  drivers/pmdomain/bcm/Makefile                      |   1 +
+>  drivers/pmdomain/bcm/bcmbca-pmb.c                  | 279 +++++++++++++++
+>  drivers/reset/Kconfig                              |  13 +
+>  drivers/reset/Makefile                             |   1 +
+>  drivers/reset/reset-bcmbca-pmb.c                   | 227 ++++++++++++
+>  include/dt-bindings/clock/brcm,bcm6846-pmb.h       |  42 +++
+>  include/dt-bindings/power/brcm,bcm6846-pmb.h       |  12 +
+>  include/dt-bindings/reset/brcm,bcm6846-pmb.h       |  11 +
+>  include/linux/mfd/bcmbca-pmb.h                     |  11 +
+>  23 files changed, 1862 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/mfd/brcm,bcm6846-pm=
+c.yaml
+>  create mode 100644 Documentation/hwmon/bcm_pmb_pvtmon.rst
+>  create mode 100644 drivers/clk/bcm/clk-bcmbca-pmb.c
+>  create mode 100644 drivers/hwmon/bcm_pmb_pvtmon.c
+>  create mode 100644 drivers/mfd/bcmbca_pmc3_pmb.c
+>  create mode 100644 drivers/pmdomain/bcm/bcmbca-pmb.c
+>  create mode 100644 drivers/reset/reset-bcmbca-pmb.c
+>  create mode 100644 include/dt-bindings/clock/brcm,bcm6846-pmb.h
+>  create mode 100644 include/dt-bindings/power/brcm,bcm6846-pmb.h
+>  create mode 100644 include/dt-bindings/reset/brcm,bcm6846-pmb.h
+>  create mode 100644 include/linux/mfd/bcmbca-pmb.h
+>
+> --
+> Lee Jones
 
-On 21:25 Tue 01 Dec     , Gary Guo wrote:
-> On Wed Nov 25, 2026 at 4:24 PM GMT, Andrea della Porta wrote:
-> > From: Naushir Patuck <naush@raspberrypi.com>
-> >
-> > The Raspberry Pi RP1 southbridge features an embedded PWM
-> > controller with 4 output channels, alongside an RPM interface
-> > to read the fan speed on the Raspberry Pi 5.
-> >
-> > Add the supporting driver.
-> >
-> > Signed-off-by: Naushir Patuck <naush@raspberrypi.com>
-> > Co-developed-by: Stanimir Varbanov <svarbanov@suse.de>
-> > Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-> > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
-> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > ---
-> >  MAINTAINERS           |   7 +
-> >  drivers/pwm/Kconfig   |   7 +
-> >  drivers/pwm/Makefile  |   1 +
-> >  drivers/pwm/pwm-rp1.c | 428 ++++++++++++++++++++++++++++++++++++++++++
-> >  4 files changed, 443 insertions(+)
-> >  create mode 100644 drivers/pwm/pwm-rp1.c
-> >
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 93abbb315065..5c7b280a2bdb 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -23376,6 +23376,13 @@ F:	drivers/clk/clk-rp1.c
-> >  F:	drivers/misc/rp1/
-> >  F:	drivers/pinctrl/pinctrl-rp1.c
-> >  
-> > +RASPBERRY PI RP1 PWM DRIVER
-> > +M:	Andrea della Porta <andrea.porta@suse.com>
-> > +L:	linux-pwm@vger.kernel.org
-> > +S:	Maintained
-> > +F:	Documentation/devicetree/bindings/pwm/raspberrypi,rp1-pwm.yaml
-> > +F:	drivers/pwm/pwm-rp1.c
-> > +
-> >  RC-CORE / LIRC FRAMEWORK
-> >  M:	Sean Young <sean@mess.org>
-> >  L:	linux-media@vger.kernel.org
-> > diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
-> > index 729776086879..523789e82355 100644
-> > --- a/drivers/pwm/Kconfig
-> > +++ b/drivers/pwm/Kconfig
-> > @@ -637,6 +637,13 @@ config PWM_ROCKCHIP
-> >  	  Generic PWM framework driver for the PWM controller found on
-> >  	  Rockchip SoCs.
-> >  
-> > +config PWM_RASPBERRYPI_RP1
-> > +	tristate "RP1 PWM support"
-> > +	depends on MISC_RP1 || COMPILE_TEST
-> > +	depends on HAS_IOMEM
-> > +	help
-> > +	  PWM framework driver for Raspberry Pi RP1 controller.
-> > +
-> >  config PWM_SAMSUNG
-> >  	tristate "Samsung PWM support"
-> >  	depends on PLAT_SAMSUNG || ARCH_S5PV210 || ARCH_EXYNOS || COMPILE_TEST
-> > diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
-> > index 5630a521a7cf..c07fd24f69f3 100644
-> > --- a/drivers/pwm/Makefile
-> > +++ b/drivers/pwm/Makefile
-> > @@ -57,6 +57,7 @@ obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+= pwm-rzg2l-gpt.o
-> >  obj-$(CONFIG_PWM_RENESAS_RZ_MTU3)	+= pwm-rz-mtu3.o
-> >  obj-$(CONFIG_PWM_RENESAS_TPU)	+= pwm-renesas-tpu.o
-> >  obj-$(CONFIG_PWM_ROCKCHIP)	+= pwm-rockchip.o
-> > +obj-$(CONFIG_PWM_RASPBERRYPI_RP1)	+= pwm-rp1.o
-> >  obj-$(CONFIG_PWM_SAMSUNG)	+= pwm-samsung.o
-> >  obj-$(CONFIG_PWM_SIFIVE)	+= pwm-sifive.o
-> >  obj-$(CONFIG_PWM_SL28CPLD)	+= pwm-sl28cpld.o
-> > diff --git a/drivers/pwm/pwm-rp1.c b/drivers/pwm/pwm-rp1.c
-> > new file mode 100644
-> > index 000000000000..30ab06b4cb75
-> > --- /dev/null
-> > +++ b/drivers/pwm/pwm-rp1.c
-> > @@ -0,0 +1,428 @@
-> > +// SPDX-License-Identifier: GPL-2.0
-> > +/*
-> > + * pwm-rp1.c
-> > + *
-> > + * Raspberry Pi RP1 PWM.
-> > + *
-> > + * Copyright © 2026 Raspberry Pi Ltd.
-> > + *
-> > + * Author: Naushir Patuck (naush@raspberrypi.com)
-> > + *
-> > + * Based on the pwm-bcm2835 driver by:
-> > + * Bart Tanghe <bart.tanghe@thomasmore.be>
-> > + *
-> > + * Datasheet: https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008370-DS-1-rp1-peripherals.pdf?disposition=inline
-> > + *
-> > + * Limitations:
-> > + * - Channels can be enabled/disabled through a global update flag, while the
-> > + *   period and duty per-channel registers are independently updatable, and
-> > + *   they are latched on the end of (specific channel) period strobe.
-> > + *   This means that period and duty changes might result in glitches if the
-> > + *   period/duty is changed exactly during an end of period strobe.
-> > + * - Since the duty/period registers are freely updatable (do not depend on
-> > + *   the global update flag), setting one of them close to the period end and
-> > + *   the other right afterwards results in a mixed output for that cycle because
-> > + *   the write ops are not atomic.
-> > + * - The global update flag prevents mis-sampling of multi-bit bus signals in
-> > + *   the PWM clock domain. This ensures that all PWM channel settings update
-> > + *   on the same PWM clock cycle. Channels start in sync only if they share the
-> > + *   same period.
-> > + * - If both duty and period are set to 0, the output is a constant low signal
-> > + *   if polarity is normal or a constant high signal if polarity is inversed.
-> > + * - When disabled the output is driven to 0 if polarity is normal, or to 1
-> > + *   if polarity is inversed.
-> > + * - Disabling the PWM stops the output immediately, without waiting for current
-> > + *   period to complete first.
-> > + * - Channels are phase-capable, but on RPi5, the firmware can use a channel
-> > + *   phase register to report the RPM of the fan connected to that PWM
-> > + *   channel. As a result, phase control will be ignored for now.
-> > + */
-> > +
-> > +#include <linux/bitfield.h>
-> > +#include <linux/bits.h>
-> > +#include <linux/clk.h>
-> > +#include <linux/err.h>
-> > +#include <linux/io.h>
-> > +#include <linux/module.h>
-> > +#include <linux/of.h>
-> > +#include <linux/platform_device.h>
-> > +#include <linux/pwm.h>
-> > +#include <linux/units.h>
-> > +#include <linux/spinlock.h>
-> > +
-> > +#define RP1_PWM_GLB_CTRL			0x000
-> > +#define RP1_PWM_GLB_CTRL_CHANNEL_ENABLE(chan)	BIT(chan)
-> > +#define RP1_PWM_GLB_CTRL_SET_UPDATE		BIT(31)
-> > +
-> > +#define RP1_PWM_CHAN_CTRL(chan)			(0x014 + ((chan) * 0x10))
-> > +#define RP1_PWM_CHAN_CTRL_POLARITY		BIT(3)
-> > +#define RP1_PWM_CHAN_CTRL_FIFO_POP_MASK		BIT(8)
-> > +#define RP1_PWM_CHAN_CTRL_MODE			GENMASK(2, 0)
-> > +enum rp1_pwm_ctrl_mode {
-> > +	RP1_PWM_CHAN_CTRL_MODE_ZERO,
-> > +	RP1_PWM_CHAN_CTRL_MODE_TE_MS,
-> > +	RP1_PWM_CHAN_CTRL_MODE_PC_MS,
-> > +	RP1_PWM_CHAN_CTRL_MODE_PD_ENC,
-> > +	RP1_PWM_CHAN_CTRL_MODE_MSB_SER,
-> > +	RP1_PWM_CHAN_CTRL_MODE_PPM,
-> > +	RP1_PWM_CHAN_CTRL_MODE_LE_MS,
-> > +	RP1_PWM_CHAN_CTRL_MODE_LSB_SER,
-> > +};
-> > +
-> > +#define RP1_PWM_CHAN_CTRL_DEFAULT		(RP1_PWM_CHAN_CTRL_FIFO_POP_MASK +  \
-> > +						FIELD_PREP(RP1_PWM_CHAN_CTRL_MODE, \
-> > +						RP1_PWM_CHAN_CTRL_MODE_TE_MS))
-> > +
-> > +#define RP1_PWM_RANGE(chan)			(0x018 + ((chan) * 0x10))
-> > +#define RP1_PWM_PHASE(chan)			(0x01C + ((chan) * 0x10))
-> > +#define RP1_PWM_DUTY(chan)			(0x020 + ((chan) * 0x10))
-> > +
-> > +#define RP1_PWM_NUM_PWMS			4
-> > +
-> > +struct rp1_pwm {
-> > +	void __iomem *base;
-> > +	struct clk *clk;
-> > +	unsigned long clk_rate;
-> > +	bool clk_enabled;
-> > +	spinlock_t lock; /* sync for RP1_PWM_GLB_CTRL RMW access */
-> > +};
-> > +
-> > +struct rp1_pwm_waveform {
-> > +	u32 period_ticks;
-> > +	u32 duty_ticks;
-> > +	bool enabled;
-> > +	bool inverted_polarity;
-> > +};
-> > +
-> > +static void rp1_pwm_apply_config(struct pwm_chip *chip)
-> > +{
-> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
-> > +	u32 value;
-> > +
-> > +	/* update the changed registers on the next strobe to avoid glitches */
-> > +	value = readl(rp1->base + RP1_PWM_GLB_CTRL);
-> > +	value |= RP1_PWM_GLB_CTRL_SET_UPDATE;
-> > +	writel(value, rp1->base + RP1_PWM_GLB_CTRL);
-> > +}
-> > +
-> > +static int rp1_pwm_request(struct pwm_chip *chip, struct pwm_device *pwm)
-> > +{
-> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
-> > +	u32 value, polarity;
-> > +
-> > +	/* init channel to reset defaults, preserving the polarity bit */
-> > +	value = readl(rp1->base + RP1_PWM_CHAN_CTRL(pwm->hwpwm));
-> > +	polarity = FIELD_GET(RP1_PWM_CHAN_CTRL_POLARITY, value);
-> > +	value = u32_replace_bits(RP1_PWM_CHAN_CTRL_DEFAULT, polarity, RP1_PWM_CHAN_CTRL_POLARITY);
-> > +	writel(value, rp1->base + RP1_PWM_CHAN_CTRL(pwm->hwpwm));
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +static int rp1_pwm_round_waveform_tohw(struct pwm_chip *chip,
-> > +				       struct pwm_device *pwm,
-> > +				       const struct pwm_waveform *wf,
-> > +				       void *_wfhw)
-> > +{
-> > +	struct rp1_pwm *rp1 = pwmchip_get_drvdata(chip);
-> > +	u64 period_ticks, duty_ticks, offset_ticks;
-> > +	struct rp1_pwm_waveform *wfhw = _wfhw;
-> > +	u64 clk_rate = rp1->clk_rate;
-> > +	int ret = 0;
-> > +
-> > +	if (!wf->period_length_ns) {
-> > +		*wfhw = (typeof(*wfhw)){
-> > +			.enabled = false,
-> > +			.inverted_polarity = false,
-> 
-> Hi Andrea,
-> 
-> I found an issue here: when testing adding a fan (with a local DT patch) to
-> enable cooling device, I found that when I set cooling state to 0, the PWM is
-> disabled and the fan becomes running at full speed instead.
-> 
-> I believe this is the intended behaviour of the PWM waveform API, so the code
+Alright, so it looks like you decided to pick up the bcm pmdomain
+changes as well. I still don't have anything queued for that, so this
+should be fine as is.
 
-Hi Gary,
-thanks for testing this!
+Rather than pulling this, I will just defer to queue anything for the
+bcm pmdomain until the next release cycle, to make sure we prevent
+conflicts.
 
-yes, the behaviour when disabling a channel is pretty much arbitrary as long
-as it saves on power, as explained by Uwe here:
-
-https://lore.kernel.org/all/aiHn5-gQMbjttrR6@monoceros/#t
-
-> above isn't wrong. However the comment at the top says:
-> 
-> > When disabled the output is driven to 0 if polarity is normal, or to 1                                                                                                    
-> > if polarity is inversed.
-> 
-> Which isn't true.
-
-Ack.
-
-> 
-> I think this should either:
-> 
-> * Skip updating the PWM polarity if the switching from enabled to disabled
->   state.
-
-This is perfectly legit to do from the PWM core perspective, but
-as stated in the above link and also here (see comment from Uwe):
-
-https://lore.kernel.org/all/alowzfIvKGFkZI1q@monoceros/
-
-the consumer should not rely on disabled channel to be low and
-should not disable the channel instead. Which makes me think that
-the preferred solution is your second proposal, here below:
-
-> 
-> Or
-> 
-> * Remove the comment about disabling behaviour, and somehow make
->   pwm_enable_reg_enable available via device tree?
-
-Seems to be the correct route, even though it would mean tinkering with
-pwm-fan driver plus bindings, which I'd like to avoid if not necessary.
-
-An opinion from Uwe about what solution is best would be great here...
-
-Many thanks,
-Andrea
-
-> 
-> Best,
-> Gary
-> 
-> > +		};
-> > +		return 0;
-> > +	}
-> > +
-> > +	period_ticks = mul_u64_u64_div_u64(wf->period_length_ns, clk_rate, NSEC_PER_SEC);
-> > +
-> > +	/*
-> > +	 * The period is limited to U32_MAX, and it will be decremented by one later
-> > +	 * to allow 100% duty cycle.
-> > +	 */
-> > +	if (period_ticks > U32_MAX) {
-> > +		period_ticks = U32_MAX;
-> > +	} else if (period_ticks < 2) {
-> > +		period_ticks = 2;
-> > +		ret = 1;
-> > +	}
-> > +
-> > +	duty_ticks = mul_u64_u64_div_u64(wf->duty_length_ns, clk_rate, NSEC_PER_SEC);
-> > +	duty_ticks = min(duty_ticks, period_ticks);
-> > +	offset_ticks = mul_u64_u64_div_u64(wf->duty_offset_ns, clk_rate, NSEC_PER_SEC);
-> > +	if (offset_ticks >= period_ticks)
-> > +		offset_ticks = period_ticks - 1;
-> > +	if (duty_ticks && offset_ticks &&
-> > +	    duty_ticks + offset_ticks >= period_ticks) {
-> > +		wfhw->duty_ticks = period_ticks - duty_ticks;
-> > +		wfhw->inverted_polarity = true;
-> > +	} else {
-> > +		wfhw->duty_ticks = duty_ticks;
-> > +		wfhw->inverted_polarity = false;
-> > +	}
-> > +	/* Account for the extra tick at the end of the period */
-> > +	wfhw->period_ticks = period_ticks - 1;
-> > +
-> > +	wfhw->enabled = true;
-> > +
-> > +	return ret;
-> > +}
-> > +
-> 
+Kind regards
+Uffe
