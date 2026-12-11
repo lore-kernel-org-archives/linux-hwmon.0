@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013592;
-	b=gJXbw2izQpZBo8VobXI5efFvCRhhgoMjl2vZSDfUPTj2buPs1DdfyrXgUnWhSzmgxi1N
-	 hMy8ynylbrJynZVJzwcE0U37uQLqJ7dk1DcJHaxb2bqJMGSPp5IzGEiTXUv/hIknvTS1p
-	 XxyLiXRcbMhDS3AaPdsPcf9piAFxiTx9EH9311Qq0ZZ66JUD+WkBXaE/uIAGVuZEjKnUK
-	 xH3wu557z1OMPYMXtvz8/GwhL3o72ahY3/1IDJRA48hp/XzTX/O2f4/0ZettiWXkxeXjc
-	 OxYo5xYQ8tc/R+mdCKDUC5EAkcd7ilC2woOVKFZ0w024teI9eZhTkTPKBxCtn2K4w8A==
+	t=1797020091;
+	b=rZKamCMbJhOCohGNhayaQWoAD0yN0czuunMA9IlMCfGnBLre89MTiARIinAXRrHxyANp
+	 alXiXFs/0X15gBRn50Xo9vSzq+6jFVY5ZYp6EnHBxF57aTVonM7NYu442htiMikpmm1T6
+	 b/Y6fYhPjel/GC8K9sWOY+ieRBY6LJmckXAm0KZEH4oiBS3jVQ6bAO3vsNaFQ/bl8BM3R
+	 sSVfq0zwsHSu0rqBbxK3E6SwgPdSMeYgO67Wk4n7yjKlkAxu2rXqz2qOtw4WDrtbzm8Mp
+	 kvBWiTSX6k/8rkbjhpVeyqFr1V3WQRRTgbdHtSv1TMuZI4IC34K1RDXhm8ICuFr1EwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UqeWzpJKKO5fyM4ZnN5+MyTcetlKq+Abe/iEZ1YDnYA=;
-	b=W4VVmq8Rle7ChPiWdasfcQ/uCZ4C2PnC+x95jJOK0ctkg23acrzHEaBFtgTc4cOuWUY8
-	 fcYp7+tVdlMu6Xyx8NtJ5SFjepvCsI1cwo9v5LU+/+O3PAbGw3nyexR7+sz8uBKDUZxgM
-	 cBisSvGXz6F05/8g2X7GvqgtyjyihBidpLjqmI+rLtR5Rs4jl732gdXWdybdPhTftLE4f
-	 2ljaW7T65IvIScA1YOud6KLClUs6pnQOmZ7vNPIFPuWExcjS16OuUxfT0pRKqnIXm3Sip
-	 Uu+6WItaw21151JEaPtOL84YjbuklW8Y/YEqvQZZ//yWjF/wXomTBI1t98OUWqRZYYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020091;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Transfer-Encoding;
+	bh=bovaqbYN42hbgcBh8/PAzuMr+LKb1atEWz7Ax28gAPo=;
+	b=v42G79j7YdXcVz28zPgOP8Ktr37GBQp2FubHceaYQHBfL9LiytzKcpSliznHTzrAZp/T
+	 QK2rr6OpBZVb3fxoBbkqzsbGV23GFoHOuzv2pPzDm9z7rqr/6fkh1ouZYKToPjD59z0QT
+	 6LO44N0OH32zfBg2QV1Za0/MPrXw5EjME7D8b+8QBDGMV7dj4Plno6UxH56kRK9RvbZ6m
+	 iNY19UbRxLZuwLAqRgKYoZG81ndgiTbV8lFAqQRyjobtR6S0XLmFL9/A/bqHfp25XVoRw
+	 tMkakxOcALcq6D1ylkq29obxnkWsIwv1wZBU4L6LSL2bG1cs6q4gmbvZjXN+Pxlkv5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Z972bWSr;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=T03ZA0QH;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA64606A31A
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 18:26:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AA64606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E67606A31A;
+	Fri, 11 Dec 2026 20:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E67606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Z972bWSr
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=T03ZA0QH
 Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmJ1g0fXSz1XMYJh;
-	Fri, 11 Dec 2026 18:26:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797013590; x=1799605591; bh=UqeWzpJKKO5fyM4ZnN5+MyTc
-	etlKq+Abe/iEZ1YDnYA=; b=Z972bWSru6V0O8qNpO9VpCqIZ1yb/McG1crhsjM8
-	RI/scA2lFXh+x8v2QU7x5K3GHkjKvwxrSmwNnDUJSydwRqAKr3FPwPZq9TZe8kAt
-	d5jAR/5HxfeXXqhfzbaBij3YqOfx7EqFsdr+WXUMqztyfnHbgRZse1ssFsgZauCO
-	ACQGIi66T7xd+MSljRM+plCTqTkXsC9R0k3UV+yijD69v0QxajfzHeAeLcAoU+h/
-	nktpwTYv2xsAAUcZ0Ixc8eNqdEDuxL5RcyKkFNGCDuvgwJBfI7bIPFOx5DC7aA0r
-	7KALqBP3ouohTg2vybSn8snttkIIrTsyF8DZ0RhtSJRfKQ==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id ju7RqTCyK4qL; Fri, 11 Dec 2026 18:26:30 +0000 (UTC)
-Received: from [100.80.227.187] (unknown [104.135.182.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmJ1f0kLNz1XM30r;
-	Fri, 11 Dec 2026 18:26:30 +0000 (UTC)
-Message-ID: <13cd26cc-bdc1-47cb-b448-37f715dc984f@acm.org>
-Date: Fri, 11 Dec 2026 10:26:29 -0800
+	by smtp.vivaldi.net (Postfix) with ESMTP id E8CAAFC312;
+	Fri, 11 Dec 2026 20:14:41 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8wcuO5ckmBsO; Fri, 11 Dec 2026 20:14:39 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 14FECFC122
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797020079;
+	bh=bovaqbYN42hbgcBh8/PAzuMr+LKb1atEWz7Ax28gAPo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=T03ZA0QHT8fi5Vqp40pUtPviQrEdFMCxCY8FP//40epxbfQiY5PTir4HxLxzLONep
+	 iY/2vmxbGo/d4Ik1Q4pUIVumOgNl84Cerqed4XpmtX9eVjhGpp9Io6gsAyQGXdI+Q5
+	 n1U/rOqnSkcWLezVJHNIzhGB3HxfeEqYwQF05x9inCgBlF4ol+o0rs7rUZgdlVolel
+	 53SkkPy6WRuYrln3PInRfuABMEpnGh+vP4uSeOvw2DVD5jcbxgkxT49zD/Td89rFHE
+	 9tPXFbwP8NNnc4pcYPPLhn1P89ULiaNNgDgdhMKsxd+AHlNzHq2fN0kxDYjA9iXyGo
+	 GiarHlO7MnrVg==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v2 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Fri, 11 Dec 2026 23:14:30 +0300
+Message-ID: <20261211201436.79072-1-mfthesun@vivaldi.net>
+In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -69,25 +74,49 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org
-References: <20261211031744.1496331-1-bvanassche@acm.org>
- <sashiko-outbox-262482@kernel.org>
- <ef4eefea-727c-44fa-96e5-2f6c2fb5805a@roeck-us.net>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <ef4eefea-727c-44fa-96e5-2f6c2fb5805a@roeck-us.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-On 12/10/26 7:37 PM, Guenter Roeck wrote:
-> I could take care of the Change-Id issue, but author and Signed-off-by:
-> must match. Please fix and resend.
+This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
+WMI/ACPI features in huawei-wmi:
 
-Thanks Guenter for the quick follow-up. I will resend this patch and I
-will make sure that v2 passes checkpatch.
+1. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
+   and KEY_TOUCHPAD_OFF.
+2. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
+   with hardware-change notifications (0x2b1-0x2b4), suspend/resume
+   handling, and the stop_timeout sysfs attribute (\GKBT/\SKBT) with
+   ABI documentation.
+3. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
+4. Expose read-only hwmon fan speed sensors (fan1_input, fan2_input)
+   via \GFNS (0x0802).
+5. Register platform_profile ("huawei-wmi") via \STUB (0x0E04 / 0x0F04)
+   and handle Fn+P EC events (0x2a0 / 0x2a1) via platform_profile_notify().
 
-Bart.
+Changes in v2:
+- Initialize device subsystems before installing WMI notify handlers,
+  unwind handlers on probe errors, and clear kbd/pp state on remove.
+- Protect keyboard LED brightness updates with led_access and preserve
+  the raw EC mode, including AUTO, across suspend/resume.
+- Make stop_timeout compatible with the Dell ABI: decimal input with
+  s/m/h/d suffixes, strict range/syntax checks, and seconds+s output.
+- Restrict fan sensor probing to DRA-XX, probe both channels, and expose
+  only working sensors through fan_mask.
+- Reuse huawei_wmi_pp_get() when probing platform_profile support.
+
+The v1 series was tested on HONOR MagicBook Pro 16 (2024, DRA-XX).
+The v2 series has been compile-tested against pdx86/for-next.
+
+Denis Yakovlev (5):
+  platform/x86: huawei-wmi: add touchpad toggle keys
+  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
+  platform/x86: huawei-wmi: add refresh rate toggle key
+  platform/x86: huawei-wmi: add hwmon fan speed sensors
+  platform/x86: huawei-wmi: add platform_profile support
+
+ .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+ drivers/platform/x86/Kconfig                  |   2 +
+ drivers/platform/x86/huawei-wmi.c             | 528 +++++++++++++++++-
+ 3 files changed, 534 insertions(+), 8 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+
+-- 
+2.53.0
+
