@@ -1,80 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960850;
-	b=G9EXNXrADein3dUOtzBNP5OZ8eYqo/Yo8B/PRjUf4fhO+ZrXWiRwk93/3nCoUFINF5gf
-	 U6v/FFGIqFzKP2NR/zQnmaObNB5rVZa+BQQjSygvAMjKwfgDPNoxO6YtUMQ9kEh1GCizN
-	 M++IAj2iIQFm615iGP7SIBMcZzuKypCAsa8mpWoS5JucXypRjq+qmkHhA5VPybzGp8Sg6
-	 aGJtrFdPf7PZJPMQIJ7CFQ6pRgkT24YevEybqHkRLDi3GFAHKoyxrgITwgqQojUmghgd2
-	 w8iaX0zQ0eaGuX9aYe9xCrNZawV4d1bKjp9VCD4Bem54Tn5Qd59ZXBwYpMQl8ZgGvPQ==
+	t=1796963084;
+	b=Mb0PLG2OmPs3fWWdlPAzdyEIS5Y+LH4h5PR2y94tJ1LQOvWb/kUheIi5wffP2ZNtFSMN
+	 BvobCnjBr9Ic3L0tsOiQAmTyEcH55R1lWSvuKnbnW1x5TzoAZRNR0IPBWODgmMueI72W3
+	 YM7qnRO41w+juhopoRfAaUYN2h15039cKOMMBnHD2CsjgyUw3gt11UaVZHD+lv5y/iV6D
+	 ZNsdyEXH0JLQtNI5Kcsg5mE4gLRTnaNzlw89LTcqI70JZyUII+okbBGWWvUHr8d/sBmR4
+	 1ixeHGp1bJDaSEaCNsKbdpOmCUZGyCynJ01sTVrEcRTWmS4mivSEg3/tF7jyJJnGC3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960850;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=phPbAGjWQz5gm3bpyEQl0mq7HjTuM+8uSt7xtUUmCs4=;
-	b=OjhCVUJp+i6xZOe01sji8CQoZ6iirfyMq5FB1fRbHyPjtRifeS9ny9ZV5fyb3spNULGF
-	 AmdpDkVwjVm2k5rmg356hyvbinU/esavCebOykmNZyk+Y7qvDfMrv+GLpqs2POBbKZXCc
-	 QDU5l+4m9jFozuLrptOFQtptZMgSG+mvpMGOvxokrkhVsDX1dPkGYOpGldlHiESQr+gH+
-	 dVTtQwn6ndo778tWv8yj8TXqB72coMj2wCu0QI6yLATMFc/hhESlOR6hoHoq+QdbSY5dW
-	 PlQNpLalmtgMPoPuBDptXtrZeI/E1EcBZ12+Su4L9vzXGLIfitWlbV5z0FtsLEWywkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796963084;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yzk7ZeViu87nn8F2KbFRmEoRbSSg9Fz01RQ+HBVdsTg=;
+	b=UiMcdFdIMNGmLTgyTzk9SOH92A6OUfrpWthJDbNhG826cQ60pQuNzNWsnDbbsAj+i/30
+	 JHI+VxfzAigmvkDjY9ou/PVZ4VYRmrSyjOgkc8CuA/w8Jzr+n39RmHVwKXiKrP+LOH7TU
+	 MthHNGbkX28mKAf3kibrtj65YhKPlzGt6+S2Yo/AQwQX3rEkXF+Tf1iwv45A6A4V2BIyX
+	 3aU+E1LSOY/duBB5yY8q3AKLxDDn0ytELbLLDq/MQlEJYAPmBXKAu1KwiD5qOIPsXa+f0
+	 r9KUuxwNXnGeY8fZVSQ/k1fVWcoNv/O0jXgbSxTBa2AXzktN20mwDBC/pMjuA4bVmfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ugwvH8Cx;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZBmHMWxO;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88D7606A32D
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 03:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88D7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E78606A31A
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 04:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47E78606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ugwvH8Cx
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id br51xrN5eAR1ibrbVx24BF; Fri, 11 Dec 2026 03:47:29 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id brbUxhxY8YsqSbrbVxQddV; Fri, 11 Dec 2026 03:47:29 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b1b7251
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=Defske_praeNIy9OCe0A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=phPbAGjWQz5gm3bpyEQl0mq7HjTuM+8uSt7xtUUmCs4=; b=ugwvH8CxBXP1Fu9DdnX2DndB8U
-	YOEpV0wu0775wGBLs1aycrmZ1G4wBgYcwujYY6lkgvIA1XuIW30cykPUlV1Dw5FjDOUGm4PR2Di9Q
-	jEX9k+svXKqzoOScquqvRMxlHuteJQPL4mWcG5EXViFZ8j2tAvVRlijY67QgiB+HothdAr70hzsYB
-	ZJw0FKT1KOG0tTr8ARbudBUBL2BId6ydTVvgccGKuawxrOMxAgA3ZZS5gkjPE2angWfAuUnFo9+6o
-	Niq+fY2nI7jeC4870FmO8IMdSNTJBLWki42ZkLVvxnkGi77zRMtsgnZkMzB64ikRgOgR7vUXjfBFl
-	yqZ7K+fA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54224 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbrbU-00000000Npl-21LO;
-	Fri, 11 Dec 2026 09:17:28 +0530
-Date: Thu, 10 Dec 2026 19:47:27 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Miao Tianzhong <3514767322@qq.com>
-Cc: Maxwell Doose <maxwell@maxwelld.cc>, linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] hwmon: (pcf8591) convert to
- hwmon_device_register_with_info()
-Message-ID: <7eee3282-c44e-49dc-bc5b-6b661488dcd6@roeck-us.net>
-References: <20261210-hwmon-pcf8591-v1-v1-1-c68a0f3b769b@qq.com>
- <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
- <tencent_7D5CD8CF7F8B643DF086639ADA8167EB3D06@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZBmHMWxO
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso580713c88.1
+        for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 20:24:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796963083; x=1797567883; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yzk7ZeViu87nn8F2KbFRmEoRbSSg9Fz01RQ+HBVdsTg=;
+        b=ZBmHMWxObxuyEirKU8PGGK/sj9jlu/oZYOOh5NYLPVKFajfwt+I2BfR7ZJ4aguzkC/
+         mQw+4/D0tuiBlaizExoMVPtCysXX+cQrnX3HTdE8DJmrfhDjcJ7j5StogB7gCUF3hgKo
+         a1ao+3fWKlQdhxscLZgsZTN63zgV37C8pAEjv5GRBc1/ySDF11wKnzKQiVl5Xc+man5c
+         9Vq3UCb5GF2CKaI2kzUsitNiZNPv0eQoOSmktChy5koczEInGwsC/GLkZeUJUtLknJnM
+         Cj8cjLyIvG9INfBMRuWfh0WztqvCnYL5OzyME10krw1iv/yCS25gdUb9AdxlZv6PpbDZ
+         qMwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796963083; x=1797567883;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yzk7ZeViu87nn8F2KbFRmEoRbSSg9Fz01RQ+HBVdsTg=;
+        b=HaiUkZgq2YRHriiS5lhIMPuuX3NIxPvKleK9YTmVg8NfYbDzmru62LkWhr5bQvTzCx
+         nD7j373WxRYWucS5RZKYSuSQvhAMfvvDd61CPiBVBC2EJOagWSSKr5K+ldhA2JhsvC2a
+         PmxORKtHpEdE4fujOYYfcr14EyV2oJh5wHOEx5O+6djhNLYO0jIlsJfWOIDIT25miEvM
+         PhmrT57r86pur4LceA++gQjA2nF78eE110vwPv0j6hMivgp1VuPQW5sFuD5QMnMBWCEf
+         YEe1a2fD4R6Ug3PCXjZYqsa/fV2N1GioxB/588nbCMXhu9vIEIM9R29jvTs7lU0uG7a0
+         RAFA==
+X-Gm-Message-State: APuU4Z+IUTOU3dWqcoetzDAZBxTw612HF5Rrd60+PnQnt/BwQ/QJevoH
+	KTpsnmWCMxCgYSxcGeOOeAvY3C3uFft9F9LYWqnu987Xq+s8WhIAeAHg
+X-Gm-Gg: AZFdTZcc7NGXFdBUHxE8um5ZziXV4D9bh3Chr+jpZN32sN4pVFGnQmAtfeMn/3DxmxQ
+	wuk7d8SMCdrNvhR2pyCcDlXRWz7IvmP2DXbUYyZtGv3vQ0zNZ2di0HwsgQkLMYPRQofUVE6IHUq
+	SieqNfGtd1wNO0rtKxqfCCisuWvyhN1ub2GrZCpm5P7pV5FzKNlXNMR4BjbqumxQBIo2zeEs8LW
+	ByWj7FgyU7ssInre3mXK5YIli4eUVo5MdJqOYZJ1bpbJfAxTEIq83fUUBnZvtQ8Gkq6epNuJuid
+	4GoeJv3B0z4othcgxdf0B6eJ2uKRhkteIN20N2+cxShNGtz0DEBWo9SllwSmoU9b8TjXK3XKmHw
+	rMsUQacDSHWEVQMquIIkg9+AUPXJMSLyj2tUk+/Sn/+j1ajC0ek//sHpOTnjG3f5t2TL3y20zHy
+	4bTjswG0hiIy6h8o70G56pCbKcsTM2e25sl7XPOeL1oGJfASSVnRQoqbCzyZSvWEvq81hC3Te0T
+	auia5npYCeslViK+6OZvSPIEUVlZmiNrELjFzOEx012s9wxhbTvb3oAlIH2mmAEV6dbVFLadPbM
+	pymc4ib8kQNs+lzdwcRLRpvVeS6OV+86dzxyVKpREGNXhMr3L/QzgXdmCO/G1LcpUNdlpJMOEd6
+	dLUpBqiCNtyE0CTZUNZZZK4NonwLglDGiEBXdsKlaz/SU5BKXIMMX7+Nzn9zzGur2ItG/7jCFMW
+	mYi0INabmvKxRD1g6gYVimRmriXdK642HZeosXZ//DRokskBHAArTFwt0QT6w=
+X-Received: by 2002:a05:701b:290b:b0:1b5:3b6e:e1ed with SMTP id a92af1059eb24-1b614dfdc81mr1436158c88.32.1796963083162;
+        Thu, 10 Dec 2026 20:24:43 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c391sm1370765c88.14.2026.12.10.20.24.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 20:24:42 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Jean Delvare <jdelvare@suse.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org
+Subject: [PATCH 0/2] hwmon: (it87) Fix limit overflows and the pwm4-6 auto attributes
+Date: Thu, 10 Dec 2026 20:24:29 -0800
+Message-ID: <20261211042431.787217-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -84,54 +94,38 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_7D5CD8CF7F8B643DF086639ADA8167EB3D06@qq.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbrbU-00000000Npl-21LO
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:54224
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 17
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfL+JYi7MGrzFTIiMvhGzEyO88DVmaD96q9nUWqkcVfjtyvVTQFy/BYknYVPxCK8LS47Cf7I4q995wY+3XEg4WMkUBIUIT0wp24U+usyNxHtsQhF6AU5s
- piplrgCNk3BFOXn1gFMyww0U4zsz73UsHcAPjibIZbKoV7z1AYrTGYp942k7b5NDeTHptSEwGlzB+cSakUyOlxkTBgf5OHCbKdSUYjNGVdQVZVoRYhmo1flp
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 11:40:44AM +0800, Miao Tianzhong wrote:
-> Hi Guenter,
-> 
-> On Thu, Dec 10, 2026 at 11:04:48AM -0800, Guenter Roeck wrote:
-> > Do you have a hardware monitoring use case for this chip ? It is a pure
-> > A/D converter which should really reside in iio. ...
-> > I would very much prefer a rewrite as IIO driver if that is possible,
-> > and declare the hwmon driver as deprecated / to be removed.
-> 
-> I use the PCF8591 on an Orange Pi Zero 2 to read analog sensors
-> (thermistor, light sensor, potentiometer) and drive a setpoint through
-> its DAC, so I agree that IIO is the right place for it.
-> 
-> I already have an IIO driver working locally: four voltage channels, one
-> output voltage channel, the input mode selected by a nxp,input-mode
-> property and an optional vref-supply. I tested it on the board and I am
-> about to send the series. I can follow up with a patch that marks the
-> hwmon driver as deprecated.
-> 
-> Max offered to do the rewrite as well; I am replying to him so that we
-> do not duplicate the work.
-> 
+Patch 1 fixes limit writes that overflow before they are clamped, so a
+huge value sets a voltage, temperature or 16-bit fan limit to the
+opposite end of its range (for example temp1_max <- LONG_MAX reads back
+-128000).
 
-Excellent.
+Patch 2 fixes the pwm4 to pwm6 automatic fan control attributes: their
+trip point temperatures read and write the registers of pwm3, and their
+auto_start attributes are hidden on chips with the newer automatic fan
+control.
 
-Thanks,
-Guenter
+Tested on a Gigabyte X470 AORUS ULTRA GAMING (IT8686E and IT8792E)
+running v7.3.8, with the driver built out of tree:
+- patch 1: the overflowing writes now clamp to the right end of the
+  range; in-range writes, including rounding, read back unchanged.
+- patch 2: before, writing pwm4_auto_point2_temp changed
+  pwm3_auto_point2_temp; after, it changes only pwm4's, and
+  pwm4_auto_start shows up and can be written. All values restored.
+Both patches build cleanly with W=1 for x86_64 and i386.
+
+Developed with the help of an AI coding assistant (Claude Opus 5.5),
+which found the bugs, wrote the patches and ran the tests; I reviewed
+the patches and am responsible for them.
+
+Rosen Penev (2):
+  hwmon: (it87) Clamp limit values before converting them
+  hwmon: (it87) Fix the pwm4 to pwm6 automatic fan control attributes
+
+ drivers/hwmon/it87.c | 43 ++++++++++++++++++++++++++-----------------
+ 1 file changed, 26 insertions(+), 17 deletions(-)
+
+-- 
+2.56.1
+
