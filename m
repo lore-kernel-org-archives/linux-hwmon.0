@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960400;
-	b=c/G4+QCgX1MAkpTzhhG6AOOAYFK9LhSQenncPlqbbEJh0W0I6lgcKu6CqMUzMeVii1TO
-	 sm0e1YR274V0ZWFG9W7+diJ/ZbJTOpDHZyhgKalF2eOQJv0UluahI9lUsztzlzf+8tvh5
-	 fYX3pS+sbFfD2vKfJX58+NJwxnKTSeIvzY677jzWhUdue+BFz+M656i7s+Kc7Rw/HtydQ
-	 EH6UM/lVfm301Qn7s3MLr/onoAgyytKcyQFhAnzzBTx/5zTkqeUgqK47Aqiq36F5M1JtV
-	 OXTWO3bLP7AAxjSMLEHmr5MME97wIeeLrJM0Zqwd2lB+peTjx4HZxXUa+4D8E/YU2GA==
+	t=1796960407;
+	b=tPpXWWuefvoBX+ucJpI2wNDqsGYIrS2atrW/VRd9iv7TiOM/FEWzdm8L8bJbJCk0UpVC
+	 dLN3XFtizqf0M4TCsYdpujlpDTgQF7PQBsTcdfrODNEBuObSPlM2BvT/2ruJaxxUeKjFG
+	 4UgSUcHiFevBo+deUiLbIUelVmqGC+z5qF9+8tNJXacPydgQuHXY/Dj0+2e8p8DEouXXh
+	 KdtnIEBC6m2MJw6/JcFHsCZR7ZDC1hRLVeWGOsOtPs/kWgmQ9ijRKhgSurnXCzMCnZsLc
+	 cU1twK9ETy/fVcfc/saQAk+X49Gugb9D1WAj5eERaFa9lRonuixQ26B2KjeYI1Asadw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960407;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 In-Reply-To:References:MIME-Version:X-Mailer:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=N0qeZ4tHHXepm24FBK6Jog6O0y/9x8wqCHTctaClDpA=;
-	b=lBQqaaDlU8gZtRTCxB1NY/+gHT0rEFHwDQPASBUvA91nT/9loBf+RMD+e0TnaDXUMsx5
-	 BRG6LTNx5EOZtaddemtZ22BjRklpG2ZfOgnp0vYGo8u/S1sMR/atS7hGDzyjIaEiIc85D
-	 Df/i35Euiqba4QQgTRQW+VRigquSM7CofE23ONTJp1rNDibYhgb6Kykut96VYT6rejAHt
-	 BI2KnnVoyd5R+EFb6Gw2PHtiH5qngYTrn1EK8EutCirU3hG/lUpXZEJOdegoO68JZ2zPR
-	 1aELrIOU2kBBTlCnvHLElKn2Vyjph+0SyAIUPFzONQVOdnTYMli97Q7wU0xC+X04PxA==
+	bh=lcFD5K6oCfPHwrO2lVOaq57TJVFmRE0TCtG1Fd5HQCY=;
+	b=IUxY1jq1vvEuexisfKRtcolurlS3uA1hWFCxIvvZDn036IU5epwDoQdwzsmoMUcXn/Bh
+	 WStzhpJHnU2mvoinJtpW5SpqHXBQCMOIXC2FjL8+BE6RuvCoZwnqT+r31qrt8LAk9mMuE
+	 zCtA0qgkMviBNV0L6ubsNPHHBGNgd7myZq8R/pxWARQCYsl9Us2fqoTY1EiLCwmBZrSpD
+	 gpqXJWeAjpvtDvbxd6HM8VujZHQUTLnMvsFgzQMHtyykd/peHcTtiGULse6jNKAM5wFzt
+	 lIQw5UcTdYyEsG11gX45R+JY8PjElxLk+hz24ev3YRpXc7mQMNG8/DAnT667V+D+RtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xx+KfAI6;
-	arc=none smtp.remote-ip=203.205.221.202
-Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com [203.205.221.202])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xs8M0JVw;
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE980606A31D;
-	Fri, 11 Dec 2026 03:39:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE980606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA542606A31A;
+	Fri, 11 Dec 2026 03:40:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA542606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xx+KfAI6
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xs8M0JVw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796960396; bh=N0qeZ4tHHXepm24FBK6Jog6O0y/9x8wqCHTctaClDpA=;
+	t=1796960398; bh=lcFD5K6oCfPHwrO2lVOaq57TJVFmRE0TCtG1Fd5HQCY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xx+KfAI6MJMvCNcj6gvZqIVjkJMlp+ssza9HQTRw/afJQle7es3l9/3LlSu9HgYy1
-	 3nWERqN3FUAYM/e8B/I4ELAyeYv0EmL8wtrk44w3yvlaHFsemAtMErzumpUsGRdbEv
-	 3/mpu862VoMehk2lWLdizPZ7E0WwWXdZCAXeFxJ8=
+	b=xs8M0JVwzfEW5kxvcWzlVa2hPyFoGbRKwfbZ2gNPIHDdKrdN4B24jxwBNdNivhQMP
+	 ooNK7HG1qdj1u9lY/uvKR0Xuug5Ql9hdvuJ6ZFVEdhuLOekvXownTHeNkYysCjAy/h
+	 PbdliY/5nEtBPUoLwvosUjxyKcDWj91gWFhjzruo=
 Received: from archlinux.localdomain ([220.189.230.34])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 9F6854FD; Fri, 11 Dec 2026 11:39:54 +0800
-X-QQ-mid: xmsmtpt1796960394tofyvroip
-Message-ID: <tencent_7D5CD8CF7F8B643DF086639ADA8167EB3D06@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3JuglNBq6ajLJDTYNk5nO4aLUHgxy1MIzgw3IB7E0aasK1k0wtpQ9
-	 O0AEatPTRd3qGPcPmuLf7vO1TNrWX2P60u/s5DvJ6ny3rfeReGHevv9PzghSIznGhgof0uwZsvOI
-	 ZGr9ukUQ+2lqWf0moZUpw0a0IamD9gpF3Kl/QBhWqCQGbaDN5JM1MavQEyEJkWSGQROyBAAJuplB
-	 TLTY+2NeGKscVQI1eMFxSY5EXcp7JMGPmVVGKvsKBXTvYMX5OkyE74oppNzDfTdX1ua9xDRx/yur
-	 ihcgZmm9JarDq/LdZF2zXE5o/cv2xwc8r+Fesh6U7KqSijhlI3YDmeoHIAeEVfh8IzUwlu2YjHFn
-	 VwX1ckfpCN9mCoVSPBVP6qu4Dy4LidutXg0zjCQgWDt+y/z8qCCRgYcXXZQAFrxVsq5VIulxSbMH
-	 nN2SRMlYPf8lNOjuTTCwczWho2rKEv0wApK8qGGXPcugARYbr9av877A1JDDqLOxtqBIdW8c3tey
-	 5MQW74XeRi3GoF2UI8ShfeUb41I+hOqqGDDwLRB3M6EgEafo+qecdXWA1z1hELYcOZIltdkmOb8V
-	 dHW6PoVTf/kz6uIW5IDxFTxRvWV7XzKHJXqW4sd7G9uq1jKgBMuBTjhkoYv73YFhDzatZEtTz5su
-	 WIM0zhxBiP8jCoU0ZMBebgXo7SB0yiEtlvVojvzgmWOHoUCcycqKN+QiJ5iFKxx4j/ElIK4hXj2x
-	 pz9ORqMHVK3+hSWGOfyp5UEoLlJihJaK7dlGONUgvdX8WfJHHwqBJ4VrM3j9aCk1fCh0a9N3VY/e
-	 tqYf+oeJpMA8DJ0V8gcLN4XLn9zuYRG1lkoDwy3usxTqq+d74W9lrQxKXgq/54FjShxeXow7BPhj
-	 AShLnXATEAKTl0kTpETs+rABy+BHhUHP5fotOybH0rJnvjQ3G/p1kBBa6WAPecfGo7Qhj4AEDcuy
-	 cJ4lv5ii3t7Cs1gxClv5iJdyhtlM3a+/+1sw750YCNw5TBo3GNW8w1c/Az7nwNEzyPeBlnJ95aho
-	 rQEOMBNcXmuWikniuMeFnv8nwxwluXdHifpPKnqrju8GkeKNbD
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 9F83FAF8; Fri, 11 Dec 2026 11:39:56 +0800
+X-QQ-mid: xmsmtpt1796960396tde5ucbzd
+Message-ID: <tencent_929202C02E8E136A4F9E09F7BF6185FF5208@qq.com>
+X-QQ-XMAILINFO: NdB5/PuY7PjGAajJacSI28xkwM2YUvhKpJA5DGaEtAMpP4+g5KpL5eGUG+Yi4t
+	 VrHbZuZUZucQsHsGn5BJqGVZ6PtljKuXZQmb7kBVPEbbB7QRyqqj4ANlrUWqv4iD8YgDFemGb4BQ
+	 dsHwc1dS1fuMpxr2K7My7fW4xaxUcYIqLfeOf2N7z5hVqYW1TaJSzCSHMfCEIGp+aCwBiYoZe66l
+	 6em/G7dFLpiEUk8Hj4hMFBGkawKyf/CanasGCkT2XgWTmXJWXwfF5AcmAnEsUIEwW2BIYhTnya/s
+	 diHWLjPKmO6dOfdFwBGCz6wqrVw3T7r1zQtC5cTfnNHufnxQUguUy6yX1HkHhY5My9tDyP8V/tnZ
+	 8NcaYuiCyNsh1S6laT5+3pAHIfH8++0dyyhHlOaAqj3oAq0OPoJ1z/2pYBmxd/EVSkesKil94bWR
+	 LL0LolNSLkeFPBWAQ8JIfQBgZE8aNuh2AQcYe2JGnDfUBl9ItTZ1AZAouft8lGM5cnT+xV8LHAgG
+	 FJiSeH/aBL73JRzNXn8LDRK9q/fWcl40ftIWvEq9bDZeIWw7jLSQqlg7S6ogiKOyZ/QQUWU30g7+
+	 ZrsAx4W0yX9FmE1mb7bC3NDWROTRt4WsqF7fnkC3LFPOjlQ/t2bwY8222PvzY3SCWU0Iiw+vAMSA
+	 a01zYuGsdHIDAqtwOb2v46O/4DD6/R8dATBy8EFheF7IDXSwDSXqQm1XSHgBk3iBbvEPaxeOtd9T
+	 9e8WE0xmykDC9IBm18hJw7gNsN2w19WA90/q1D3bViuXPl5WhWkiZhFKbvXaDIG8FET1/nL65Lbj
+	 RaLew0vtEXNXBT+fdOBzElHD99Wh1uhUxUFupBMfHdMdbqpvVGAc5AfKKRcee+X5cdyNY5DBJuBw
+	 oiGXhmd34WZNRy9cRkpk2SYxDrMWcvPhi1Bi0RfZrCel/8AAXaafQXHTe+01yFA3G/1LEyJtD35C
+	 I4KQcV3ivFNPPkCZaDZYyBzjGv6Dmu5OibBHy5BD6asy3o57kPrfkbS1uKWsq8tACI+o+zGgTgz4
+	 qHeOpfFyhYTc3oBLQB1hzFcNz14hjMds+6agRJmDUM29lqnyFJ
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 From: Miao Tianzhong <3514767322@qq.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Maxwell Doose <maxwell@maxwelld.cc>, linux-hwmon@vger.kernel.org,
+To: Maxwell Doose <maxwell@maxwelld.cc>
+Cc: Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Miao Tianzhong <3514767322@qq.com>
 Subject:
  Re: [PATCH 1/2] hwmon: (pcf8591) convert to hwmon_device_register_with_info()
-Date: Fri, 11 Dec 2026 11:40:44 +0800
-X-OQ-MSGID: <179696044411.231.11419157757629548199@qq.com>
-In-Reply-To: <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
+Date: Fri, 11 Dec 2026 11:40:45 +0800
+X-OQ-MSGID: <179696044562.232.16903282927769194294@qq.com>
+In-Reply-To: <DNHJR9WACMLN.3M4CPHTUNQF8L@maxwelld.cc>
 References: <20261210-hwmon-pcf8591-v1-v1-1-c68a0f3b769b@qq.com>
  <947c659e-f88a-49ba-8d65-cfab70f16378@roeck-us.net>
+ <DNHJR9WACMLN.3M4CPHTUNQF8L@maxwelld.cc>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -85,26 +86,22 @@ X-Mailer: send_reply.py
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
-Hi Guenter,
+Hi Max,
 
-On Thu, Dec 10, 2026 at 11:04:48AM -0800, Guenter Roeck wrote:
-> Do you have a hardware monitoring use case for this chip ? It is a pure
-> A/D converter which should really reside in iio. ...
-> I would very much prefer a rewrite as IIO driver if that is possible,
-> and declare the hwmon driver as deprecated / to be removed.
+thanks for offering to do the IIO rewrite. I started one before seeing
+your message: it works locally, with the four inputs exposed as voltage
+channels, the DAC as an output voltage channel, and the input mode
+selected by a nxp,input-mode DT property. I tested it on an Orange Pi
+Zero 2.
 
-I use the PCF8591 on an Orange Pi Zero 2 to read analog sensors
-(thermistor, light sensor, potentiometer) and drive a setpoint through
-its DAC, so I agree that IIO is the right place for it.
+Would you be OK with reviewing the series when I send it? Or, if you
+would rather take it over, I can send you the binding and the driver as
+a starting point.
 
-I already have an IIO driver working locally: four voltage channels, one
-output voltage channel, the input mode selected by a nxp,input-mode
-property and an optional vref-supply. I tested it on the board and I am
-about to send the series. I can follow up with a patch that marks the
-hwmon driver as deprecated.
-
-Max offered to do the rewrite as well; I am replying to him so that we
-do not duplicate the work.
+Two things worth knowing for this chip: it has no ID or version
+register, so probe can only check that the control byte write is
+acknowledged, and in the mixed mode (AIP = 10) the differential input is
+channel 2, not channel 3 as the old hwmon documentation says.
 
 Thanks,
 Miao Tianzhong
