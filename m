@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796963085;
-	b=D72HDXdplXVtVmaUOMfQHbXEJmWdCQ79hrB/33ObZHbbYcTLn1kw579Pi/LOx7snZSb0
-	 MoVq72yc5zXgL5qUxbsRle8a99Fq4idbq6x+F8OZFcB27TeOiG01S2ryg40ZzJ59nYk+6
-	 WGtDwVGVL2LogDXyA1yGMfaIONn/1NfALGlK6F0QfqdmBYaTxmQfBTqf9pzpkBaM7zz04
-	 KOSyXpcF/KKLGIrfOHldAPlCryV0QJTJ/Ba7rLCYKmPz5W1MsWMK3LeUY8iX9G0w9sbaq
-	 1vn4j4d3+6Ph5ItOPYY2pRES/n3NgINDl59BTIDJBpmXEFf9NQMv/2nhUjoPQka2fbQ==
+	t=1796963086;
+	b=La58PaWftG+mzzrI514dqHbnyBi7PEu/WZ6/gY1bJtpqOA3uQWVedEnc/bb8Ou/8BJ6T
+	 +s/S3WKCpoiBw/dPmnw7C4NYAEi+h/H5zeOf7CsVL36cx//0PYHwnP5tCqnKFKhIWP+nt
+	 KJnDfDEiAmkWsOsJHWs6JZiWK6D4ittZhbnTnl4Sr/j7Na6p61DoYqMBKP78p9UpX4r9R
+	 9Ln4tHBGDioCNXoUS0WHADbk40+qvxDYXnhbJViVGqsVIAnT3Wl37XAW+oQdpeKf/ta+G
+	 huG7YFOnEU2yNeSn1CSkGGYa6j7PKVhzZEG2UnrEU8J3rOfxj/mgo8DM5TGPCPXEMKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796963085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796963086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iPPYeMjItYyZQ6tsdM7hloRoA40RvaOx0ZYbn87lgfk=;
-	b=FFgQ2NfyWUidy7Vsvv4xI/yv3i24my6c0Gp5WjZ2l4szynxedeP6YRfEif6u1cL9SDZ8
-	 fOeDWeFS3SU1CGpgSA5BV62SfuWNvxXR/rJ/AQny873IsBrfzB2TRdkJ1RPNfNpy7Xc5D
-	 VxKz8BPl2aEZoHwMwKPDwg6yGAKOJiBdIzdEb/7K8CBQRlgiOr5m9ZnnxoIhQHnvuMEO8
-	 3fTguqSZ/pCuHTEdMqjuDLX3ox36VsFE5dG2iitfeCdbyA3f8vMqz+Ry9Ox0FNVY16tYC
-	 TXAwiWSWLJ0VAJJlzJe8KGkgHynLoHHmxvRQpDrDLYK5Vd90cOXjH8zQTUEqA7d7YwA==
+	bh=TM70KEjzMzgnzy2Ra2xhCS8eikTSpxbe3vvysw4g7tk=;
+	b=XBmkZA7JG0meZgiT2/Egz1szF9w0bRpAOWjwT8eW6BzWHzJ+qtrCBOn3QVIND+kII+50
+	 6IbJ1EBw8mIjr+buYVLiGRUNMIJnq7niQEQsjRTVzJk4Pags7i5zzrxdvsElNzyr0N/5A
+	 u5H9Xs5i+DahKC6zADbyrgeikFk7Cab4bvLnPhNR/ycYXiZFiWBhJGk9uoo+V0lbF/D58
+	 Gz0Ubcf7T8MkaCFqJvn3AhjmcG4WSvZkoeTuj1RaENMBpHyuNn0P/oCPsB8muG0w8Sp2P
+	 LjXs1EJDEZoKn12Cge638VuFRLUDYxhfL6GjEXkPR1vAyAAM/+jcgVUNJv1uXc9YLMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OGFau/hE";
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vb7Wn+sw;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1121B606A31A
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 04:24:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1121B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D71E606A31A
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 04:24:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D71E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OGFau/hE
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so586349c88.0
-        for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 20:24:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vb7Wn+sw
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5e3f5d4b7so141311c88.0
+        for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 20:24:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796963084; x=1797567884; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796963085; x=1797567885; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iPPYeMjItYyZQ6tsdM7hloRoA40RvaOx0ZYbn87lgfk=;
-        b=OGFau/hEDB3kDcA56BLXwjyzwU76tmZ3eb6P9wo6Bd+KZB2eHI+1fjqo3E2aWjcyoF
-         kADi6Tw2M3fUxATz0ZYJkNtp3u6n8q0RkbYq2fNehsKPKDIzv/l7ETXxgQLsZHbMPX49
-         v517oL+QasFp02TQVfY33hMxbzVcQBC6NLJ03WjdBOcw7sDjVdPhoxUU24PWWEtTS8ox
-         mY8h5WWMmli7AXM1/q9YvzbFXjhBVZIiSeWG9vpJ7TIDptIFCpLYt11g59O3hX13hkKy
-         8ANHDTHwXoK7oV4755j23AAG0JbPWrYrMIvuR5olKCT4wDYNmz9BH/EsGOQMaO85vI+n
-         +Aew==
+        bh=TM70KEjzMzgnzy2Ra2xhCS8eikTSpxbe3vvysw4g7tk=;
+        b=vb7Wn+swcMWNkwPWJNgSWmPNjoOYJnkqEQc+fS2HrFEGwXnu4yE/lHKZLQ3gAotW5T
+         xM43Zt6lrn6x61LNR75iaGGgQq0jBZnj4eypp/yk7zgUBRQnzyMFo375hsWjYmBrNK75
+         ASrQsUuEiatAw5TzSnqdpZ8DfUWGYiiQ+xQffJrBvXq0rgp6s1PE/zWQ4SvCeksG9IMf
+         X86puWiOAyAFwbcHo4x2R0M7gGFf1PvIDVCsz/eMZcFApZfd1JkGb1wRCuepfXuwVKv9
+         DZdex2hf26gatKawdlFNGC+bhcw+giSuYKKgTmL21Vapjb0FWsH5wo3meJtnquYKNMeo
+         H9Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796963084; x=1797567884;
+        d=1e100.net; s=20260707; t=1796963085; x=1797567885;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iPPYeMjItYyZQ6tsdM7hloRoA40RvaOx0ZYbn87lgfk=;
-        b=cXtXVv3ETZBjUYwM78+IzlcJWhgpUrdzaPTEE7nzaYjqwfiwLY4wkDWBVgSHM5W3cD
-         TlWWdpFv8jXeyOfJQ3922G/Ui2JBofKXpy+SuYc53ydn5XeyqHkV8sfysHIwLflNXY9s
-         yq8aC4H6huQV/e0upqIm7i1JRz9tbbDIfdvA0Bf72acZFit39ymxXqENv9R39m2cj8mS
-         /j0t0FjWSQETfbxBK0AkokrB0OZkmK1kgZdukLtLt1A5FV3h27x8CnD3v1o18djzQpzr
-         b5iJWT50BEGBNKAWtBvjSG8vpXrxWQ0rwXFvVAvabWgX/jHdWzXPZyaeFEPJsQNirRCM
-         FZKw==
-X-Gm-Message-State: APuU4Z9jKUhjOlv1OTx2X4UN7ZhHX5gCb/L4Y/Qgvv5ASbODbqJKlI0i
-	dGaqigS4A9nSj6P5oUm5BC3AoMegsfDZBHYMwbw8S0By9qK7V3cBN/a8Xr+x/Q==
-X-Gm-Gg: AZFdTZfyyErmczbmMnUMNwaJNcEfaW/tyQIcqJLWF9IguMO1RiQ47y5Z9xP3BI0B1fo
-	182OkDfwuL5iiuvdmMWdQX6uypofBiwANeby0iBkXAEpsGaaJXrFnI4Vhva6QIrkff6dB+mwe13
-	6BM9HJIj4wwnzv6QiZWBIyowQ558zmoIZqKiWDtsylFYIp5mFgJY72FYAHOY+xBIIMVt24SmlO/
-	VKZNG1d8sCtmdsTLCu0NjQcL7cKBEZGtpyUcileHdqkJtZoJ2k9TY9+QykDOEBXOK764E6cmJo5
-	Qcgxaj71uJKPrpM3DIJ0f9V20cR9Z/ahWW+Hipj/TNTNItRiNaokasM89GThQfWLkVV+daFNfxF
-	qlKZpeKPkgRHJEf2RMovII6bsc2DMtrOUjNyDuOAaBRMwZfE0YaQKN4YjsdD8wj6dcR2IhmEPTL
-	UzbsSiUig83LGmzHMD7Y9R3g56K7ZfnMc8NVCRy7jEezaeHSD0OMD4fJEB8928g0VwNIOI5Zh9M
-	gYpH5Xz5PG48NitW+FfaxumafpzhCHxhF8KUh2y7qI9jwpZ+kasT4jwHR5TwQJSOYrcfdCpnRIF
-	LJBJMh7ggBuNgH3a8ITm5UmhmwQm1IC7HtJ/m7sOcrpuqiNVeUC9snR7+LtF6i295EYmbYS1TSd
-	N9Q+QPaUBg3So1fg3eJYjEePhC13LkU2NmsOa4CY/ahG10xo0MSsjZGFB1V2LriWHPNmuRBjyC9
-	eNVABD5CG468R9ockinLtvKkclMzFQc6rN0iJwP4OaUmnZsTRsYI0Lc6xL6yM=
-X-Received: by 2002:a05:701a:cc08:10b0:1b6:19dc:e6fd with SMTP id a92af1059eb24-1b619dd076amr69211c88.13.1796963084091;
-        Thu, 10 Dec 2026 20:24:44 -0800 (PST)
+        bh=TM70KEjzMzgnzy2Ra2xhCS8eikTSpxbe3vvysw4g7tk=;
+        b=fSQuN3DgGRHlx9jWmWlFlVZq4ILAAmgF7Gi7GW0SQ+nFYLrGOqvOZngeOLigPx4DnY
+         rb/hk3fGgMOtroFHIimvDIQzyEq2dc+dZOSYQjIndEsvxBGuwAsr4TcNTmSnn0DXwffz
+         qkv8B2QAu1ldpX41BW7lAalriNk0pCd1pQiVXmKVtEc8bkqS2lhShVij1avy1blxf25d
+         HPRRzTXcY5Ul+SccKGSjwGI5eteBfMpICPmR72OxLH6kvaZlmAUSzyb/kmTFcxCeWgxM
+         ap7GUv+xIeYadb3iqgS5KMikdgIs06sjr8MMIa7Lm56LAwT7JVMd/oB493s7QMKEX9tg
+         PVrA==
+X-Gm-Message-State: APuU4Z9stmNt7qeOJKveVVQ7ppbWGHW79Ctc+Q9+9p7V+/OopG7ZAgBD
+	ofH25IMsf8IFIxMOFEbNyMfuSXVsCiGirl+8cQQ4vLyiLwAJpfmdnK/WGRocJg==
+X-Gm-Gg: AZFdTZfEKxOc2BN914mIVorFpyvXD/eXzHLY91OQPf0IFXS/gGQWPERjTrQcMWPqVVG
+	595Pzx6k6ZbWyUyG5KgjU/jiAfc04Wab8Kan4xPyuZRMJW9OoYTpWHniIihbim8Lo8I3vMRYTkG
+	gK3TGuYKG5LGfMFGBxVP+4rD2XyaPHP/SDYqkjNyixvhf8JXrRuzVdreacAEUjJ339zBqrVAxwL
+	/tV7mQMmm1HFtb+rrxidzs1/ekfdKb8uhsaaKPI/wRs9TzjSi4NYjdw5t60W8UKkpP3TVvy5NCR
+	VFy34eekgrXWBpCXSt6QZTwS4eiGR3BrNRyfTizyn1cXdi+5mbDYcCj4PRAJJC2uQlbPrQyezUn
+	1Wh7e14VevBGsXdP11HyA5Gp7fIED1Lo5SHmzPVTc1bjs9Kk5M7E7KSqfj8GIbcOTDUbyMEDaOu
+	qzUtdrqGQfCzw4a68YX8XHzxZKAOkwAeA0RYmEFyephmSVHYgxbnN2PATvUm5wNCfh2vsb1STdx
+	PZ69vkKXUH7Jnh2hLOG9Crn79u9qqbLdMEwy7K81+3taAkqxpAyguxWlMtHb66U0czXvekj68Kr
+	W5swFk7q/jLKg++gyR8NxGDS8tNm51ohqZAoKWqnjC3vK8jwOcbWgCU7I/EBAzcZKEARoKh1zWz
+	5+ENOhd2eASgwfOaHXaXgH/VhEI00migvP15F6IEyeXU4MF+4zp1jv7ZHay0GSLkVirBFhcomkr
+	pZLXpQuRppuGgVPqqgPlNrWin0Eh8SEqlMZ3q8QdoB1THXs/cgjlbgSReeFpg=
+X-Received: by 2002:a05:701a:cc06:20b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b618d8ae03mr380633c88.1.1796963085098;
+        Thu, 10 Dec 2026 20:24:45 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c391sm1370765c88.14.2026.12.10.20.24.43
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c391sm1370765c88.14.2026.12.10.20.24.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 20:24:43 -0800 (PST)
+        Thu, 10 Dec 2026 20:24:44 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Jean Delvare <jdelvare@suse.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org
-Subject: [PATCH 1/2] hwmon: (it87) Clamp limit values before converting them
-Date: Thu, 10 Dec 2026 20:24:30 -0800
-Message-ID: <20261211042431.787217-2-rosenp@gmail.com>
+Cc: linux-hwmon@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 2/2] hwmon: (it87) Fix the pwm4 to pwm6 automatic fan control attributes
+Date: Thu, 10 Dec 2026 20:24:31 -0800
+Message-ID: <20261211042431.787217-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261211042431.787217-1-rosenp@gmail.com>
 References: <20261211042431.787217-1-rosenp@gmail.com>
@@ -100,72 +101,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Writing a very large value to a voltage, temperature or 16-bit fan limit
-attribute overflows the conversion to the register value, so the limit
-ends up at the opposite end of its range:
+The automatic fan control attributes of pwm4 to pwm6 have two bugs:
 
-  in0_max   <- 1000000000000000000    reads back 0
-  temp1_max <- 9223372036854775807    reads back -128000
-  temp1_min <- -9223372036854775808   reads back 127000
-  fan1_min  <- 9223372036854775807    reads back 10
+- The auto_point1_temp_hyst and auto_point{1,2,3}_temp attributes all
+  pass channel index 2, so they read and write the trip points of pwm3
+  instead of their own. Writing pwm4_auto_point2_temp changes the fan
+  curve of pwm3, and the pwm4 to pwm6 curves can't be read or changed.
 
-in_to_reg() multiplies the value by 10 before clamping it, and values
-above LONG_MAX parsed by kstrtoul() turn negative when passed in as a
-long. TEMP_TO_REG() adds or subtracts 500 before clamping, and
-FAN16_TO_REG() multiplies the speed by 2 without clamping it at all,
-unlike FAN_TO_REG().
+- pwm4 to pwm6 have no auto_point4_temp attribute, but
+  it87_auto_pwm_is_visible() maps their attributes as if they had one.
+  pwmN_auto_start ends up on the auto_point4_temp slot, which is hidden
+  on chips with the newer automatic fan control, so pwm4_auto_start to
+  pwm6_auto_start never show up there.
 
-Clamp the values to the range the registers can hold before doing the
-arithmetic. Rounding of in-range values is unchanged.
+Use the right channel index, and skip the missing auto_point4_temp
+slot when mapping the pwm4 to pwm6 attributes.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
+Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/hwmon/it87.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ drivers/hwmon/it87.c | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index 895b934616ad..a692b612d673 100644
+index a692b612d673..d0bfc8e3fa08 100644
 --- a/drivers/hwmon/it87.c
 +++ b/drivers/hwmon/it87.c
-@@ -763,10 +763,12 @@ static int adc_lsb(const struct it87_data *data, int nr)
- 	return lsb;
- }
+@@ -2203,13 +2203,13 @@ static SENSOR_DEVICE_ATTR(pwm4_freq, S_IRUGO, show_pwm_freq, NULL, 3);
+ static SENSOR_DEVICE_ATTR(pwm4_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 3, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 3, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 3, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 3, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 3, 0);
+ static SENSOR_DEVICE_ATTR(pwm4_auto_slope, S_IRUGO | S_IWUSR,
+@@ -2222,13 +2222,13 @@ static SENSOR_DEVICE_ATTR(pwm5_freq, S_IRUGO, show_pwm_freq, NULL, 4);
+ static SENSOR_DEVICE_ATTR(pwm5_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 4);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 4, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 4, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 4, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 4, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 4, 0);
+ static SENSOR_DEVICE_ATTR(pwm5_auto_slope, S_IRUGO | S_IWUSR,
+@@ -2241,13 +2241,13 @@ static SENSOR_DEVICE_ATTR(pwm6_freq, S_IRUGO, show_pwm_freq, NULL, 5);
+ static SENSOR_DEVICE_ATTR(pwm6_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 5);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 5, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 5, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 5, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 5, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 5, 0);
+ static SENSOR_DEVICE_ATTR(pwm6_auto_slope, S_IRUGO | S_IWUSR,
+@@ -2779,6 +2779,9 @@ static umode_t it87_auto_pwm_is_visible(struct kobject *kobj,
+ 	if (index >= 33) {	/* pwm 4..6 */
+ 		i = (index - 33) / 6 + 3;
+ 		a = (index - 33) % 6 + 4;
++		/* No auto_point4_temp, so auto_start and auto_slope move up */
++		if (a >= 8)
++			a++;
+ 	}
  
--static u8 in_to_reg(const struct it87_data *data, int nr, long val)
-+static u8 in_to_reg(const struct it87_data *data, int nr, unsigned long val)
- {
--	val = DIV_ROUND_CLOSEST(val * 10, adc_lsb(data, nr));
--	return clamp_val(val, 0, 255);
-+	int lsb = adc_lsb(data, nr);
-+
-+	val = min(val, 255UL * lsb / 10);
-+	return DIV_ROUND_CLOSEST(val * 10, lsb);
- }
- 
- static int in_from_reg(const struct it87_data *data, int nr, int val)
-@@ -786,6 +788,7 @@ static inline u16 FAN16_TO_REG(long rpm)
- {
- 	if (rpm == 0)
- 		return 0xffff;
-+	rpm = clamp_val(rpm, 1, 1000000);
- 	return clamp_val((1350000 + rpm) / (rpm * 2), 1, 0xfffe);
- }
- 
-@@ -795,8 +798,11 @@ static inline u16 FAN16_TO_REG(long rpm)
- #define FAN16_FROM_REG(val) ((val) == 0 ? -1 : (val) == 0xffff ? 0 : \
- 			     1350000 / ((val) * 2))
- 
--#define TEMP_TO_REG(val) (clamp_val(((val) < 0 ? (((val) - 500) / 1000) : \
--				    ((val) + 500) / 1000), -128, 127))
-+static inline int TEMP_TO_REG(long val)
-+{
-+	return DIV_ROUND_CLOSEST(clamp_val(val, -128000, 127000), 1000);
-+}
-+
- #define TEMP_FROM_REG(val) ((val) * 1000)
- 
- static u8 pwm_to_reg(const struct it87_data *data, long val)
+ 	if (!(data->has_pwm & BIT(i)))
 -- 
 2.56.1
 
