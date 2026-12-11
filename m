@@ -1,55 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796994979;
-	b=xTpZK5gXsg00EZeMV9Kthfx6qfTzEz/ngLyjzHOa0Mlq3TJh5jEqI4Qod9ZYCI9LzwaX
-	 gcORczumscZVS/E8fMdZggZNIvkCaPZj3VMMu4osvc8WOqKpooXNpP0/odPaeXd0kgGfP
-	 Ps7tLj4qD1LtG9zHU8LetBx1q0hbHJNVqRTeMN24gyokLTBnuO8N2qNpKop22u0kTvO+n
-	 01nn5FEZyW9AND/WmTI2cDgBKDg+Qq1iazcmgjUJIdZN64QtC+sdSxItSsgSzKjgQvCcL
-	 5OSoDd+vMcS8BJMJ+WjI7mUXpYWMFTxadOjfqqdHb071uMxYrXRU6xJQUiLnCjMC6dg==
+	t=1796997415;
+	b=QMdcOoXWilAbgAkW25uZSAqdnumdFF5xCzyXfhPVn0M6t2EERTX2K39v1g294Zdhj846
+	 ib1bDZr4hZXC9csORAxwjAaLvUqzS5qFIT0Zk/v72LjmZXyESBqNOHd7jlrW+gPFYZUXq
+	 6M/hrkHaI+eHFW+kQNqUz1dRpq0CxRlzo1jLpPgw34EjJdEgvSpq99jqo4DcMU8d1TgLb
+	 xKv6DvnieQPd7dyLsPrPth7Oy4gE1V33KsPdB1PjWnJvt9Iv3//tSkimXsjC2s34tscEz
+	 gcvy42JVbCBNl0bvNqO3k5BpEnAuLf3QdHQ7wrp8IRDgi3Hi9mh7IIXLKy2OOgFQ5+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994979;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iqcQducD5lnwxJYXS+m1SrPqpC2sNdQXaq6PKmTK3xA=;
-	b=lbnEy3+Oh8qp5RlWSahWWyfi376yedwK0LoaaUlr9Tlg1VQ/80ROlVA3Oyz/NX86LF9Z
-	 VfTjTtzYOu4mwJUZFT+TFfR8gFy3ZyDQH0fvO19R4fkmPg2ZzdoAXnRcBE15n6FbBO11o
-	 CpHUOMzFJvbDSKWfc995nGVSIJhLpssZVxslNkEEGnCK4yH17Lf2a7gnz4zBYSj7JfiTI
-	 jnMw/mzZalQVx1tvVP+Pm5FYybkasUellhvpsDt+FXASAliZzrc/2CwDKpSqAXI4b5hrF
-	 FcoRcprPkK4+IOADxzxF/MlHp+ftrIAYtxpfGcCarZs4MAL61HBGi+DHM7OJRptorUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=msuHfBc5sJG81B/FW1sZPuAbQ1TVGthurkXETgUHqpY=;
+	b=mmVWPSTye2ULwqrLXdZ7Cn8wxUMbxB3k8a4H5E9w+jfxVKOa7PFabNujHgcWu/mATJ7Z
+	 X7nU3lURk8RM0J7alEcrT/S4pJiW/gjJO1CIwukvKgr57UgXTj1k+ts/n91qW8Vg+39No
+	 HZXChndLDTrHHvtSLFY3UOYZ/LNvNcZvBZOFi3cbUgaPfwGao0QwW078vQImFjJSETP9a
+	 RWmFNsYsHJCd5JV92ZmAa0OADSS8xOhDdhNjBIjAX6UgxqfM8zhXuY3Q50j+jpzRwnOh+
+	 zk5fmq1ab3LQVYFD2uwTZU20Zgdk60Wy3/Pc2HgsqcxBsRRF+Yad4hx8aB9lOk/cslA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEk2neLN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ho/V+Nqk";
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60890606A31D
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 13:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF61606A31A
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 13:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FF61606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEk2neLN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E14911F00A12
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 13:16:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796994978;
-	bh=iqcQducD5lnwxJYXS+m1SrPqpC2sNdQXaq6PKmTK3xA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jEk2neLN3ShPVk8TeULMwWkizn8V/RThidZ8R0tbXcxBmiTeh6kJFvuTFPqkIdUhX
-	 EiVdJGjg+GyQvZmGQHk1iplVbgcvOUEmeuPgdfix8wbTCboZAcpz9pWF0edSWCQkEr
-	 iXr42QLGbah7XxLPIPYwZ8wkgTNgqDOpZr4uNj3tSGq6LePDm5yf8l9F85XJljs0WO
-	 RgfPmBmCxa+5opGgmtAki2OH6HzlK3a6GaWm5lKfWPjdhqtmdKKSypEJOHP7gCU+uN
-	 rZORHE7EeVF0DTT/35XgoD3Mp4NceKB0QieY56fLY9M6mpvtNSaoBssSk1a5SuB3p4
-	 0KlYA9O2K+mHw==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b03fc6c85aso5350301fa.3
-        for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 05:16:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEvG0Z27fqTL21/WetWNCz1pglZPdX2VoxIv3ldalb+ta4NmsdGIOl/5pvTGT5zOwgkI4cpwTSaIFhITw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAnjXN3AaWaosVNKqL7lZN17SbD7xPrzp1aMpEkCemBRVc1aED
-	utOTAeOr2hnBhATXsZPuZN8ipxdMKMYgwDYCCgfF/ifZU9LcNCRLyACCFeSfP5AinjqCrWOgyT/
-	Nf9sNVAH7tKrotQ/miOZdCvW/1mPBiA0=
-X-Received: by 2002:a05:6512:b94:b0:5c3:99f8:fb6d with SMTP id
- 2adb3069b0e04-5c50552ac61mr614256e87.22.1796994977707; Fri, 11 Dec 2026
- 05:16:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ho/V+Nqk
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f14dd53363so2463025ad.1
+        for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 05:56:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796997415; x=1797602215; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=msuHfBc5sJG81B/FW1sZPuAbQ1TVGthurkXETgUHqpY=;
+        b=Ho/V+NqkewYwIlCLsRCzxWwq0vMZec4O0UEH0dvJG2wrFPi6T/PVQ4eaJ69L6nv7P2
+         2rIyVr3aiHuM8KOdZStMgOmsAKQ6Mago5m5ahgqfLFMiLwhHVA+l6ZsWuXIX+Cv4RUSZ
+         d3rOkUKyjrBKGa9uNEthjfCrGAgYq/+ekexCWd4I2rrAkZ6FGB7WJRdnwXT5ISjaoO0T
+         nPwiZ+szY8zz/xtuUuVvAaKsAepf/2ls1bqEdbe0ufJyK4YJeUHG6WHn1rYrwIWlw3C8
+         JCqTVtom2BmqKER57RsKjHqYHzcIr28oCloIPLPHONKyoxoVSohi+6ZSdXPkXBuY2ayC
+         CxIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796997415; x=1797602215;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=msuHfBc5sJG81B/FW1sZPuAbQ1TVGthurkXETgUHqpY=;
+        b=1TfW0iCR1rN+KQcnugOAxR99AsbTAS1UoddAMFQR4tlt1LVhCHxpIrvO1RbZCKG6r4
+         1F/+RYGTBLVKTpmS9exu6OL+ChfCcL76NztVBmi4gcszcSfOB9EWNta4vhzZ9K9tbZrK
+         LqNsYuf53xzpY+KaNsjFEq+t06nGeR9I3nJ+xh1YwBTG8ZflemmMAdVH6ofNTsOL0an4
+         RR0C6fNJmwOeGQX57t+2LwgZcSggeXjhc8ZOqdFCEk/Jilm7Q5ubNXf8SHEoiLidzmP9
+         DTELbAv6UVFHnQvf9S4KaKKgXfTomxRebmVqfi+RzjMxqDNgr3I6+7/PpN7/An1L7s31
+         0zjw==
+X-Forwarded-Encrypted: i=1; AL+hErGI2TLw0MxGomtEmsJwm28cUtVm+4sxb/mW39wMeZrS9WhCSFRBgz0t+WHZL8J7AfaiXxK2WtDsagC99w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFpmc+qCVDS/2vEspkO1SftxE5uJ9dDLxgWFrA6O9uEoAXS0E0e
+	QYvNOmr3H0urhYR2gpZzWy45vXZ3NSESwhyg17I8XARcesNEaMeYRO3M5kq3m7SRFSDRZKXT
+X-Gm-Gg: AZFdTZc9BTWyFAhFuwinlV1f+Kb929yh6Cvv3ZjJif6FT1xO+E8RL5/+L583Stzocmg
+	M4I6uAFsY6AVZaEkho7WP/A60NTfkmsnjF+sQjQCbhDRdV6ay4I6ilhORGS20eb0lsnO9RR8M4s
+	8NIs9iJB5bI69BG8tBxk5nddLmiLxRi5cxIVH2JTPlOuOJlJR/HuIFYhCv/AVUL80bMBzYDaCOi
+	3fH/114xJf1LRov+WxIbBK+M0PpXJccTZXSaoOcNbZVaeZL3v754gnGeR+jmxaDhdjuBod3ej2i
+	RakHj4+yI2mGNbL3TIqTO/SW8kue+5xovjTE9myJe8D6FYp/70PfqnvRP2oJ3frzrHggvN+JXrX
+	L8Jv/WLhF+XOKaL+OSdwzIIA62/C8CO0Vsjjb1KVt0Z++8sEUDlnXYN+qhSN6SzmVtNQwtgivvb
+	mMMCv1Y0eD6Mi92FBdDxRbzuXXCnk6eDRAnpEXmxzsvGQMGHfBIvVx+34aKuJbEH+Rob9uHCH80
+	2fCKcBrw1v0A1X1180W2JrqHdwzAhrXEr0zlMMYRhc9OM4RdX/+FFeq7fP1QQKMj4+NrFF0TiQ1
+	xt5Sbq9aHaUYlGFMNuANcDd68rlqc9GPyuA+WKGUuahd/iJjHAI5qQ6xrNc79mRTffvlJnqaBqf
+	KzcwHhbWQjkFafYcEBox4eQeH9fw/3vzT2qJaw5Z62XFpvXyCrgOdsPELCs3vUNc=
+X-Received: by 2002:a17:903:1a4d:b0:2ef:e20f:3edf with SMTP id d9443c01a7336-2f47bb0fcb5mr27172405ad.13.1796997414387;
+        Fri, 11 Dec 2026 05:56:54 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9760e5sm19040175ad.12.2026.12.11.05.56.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 05:56:54 -0800 (PST)
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Fri, 11 Dec 2026 22:22:51 +1100
+Subject: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,57 +91,44 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261122-xg6846b-bcmbca-xrdp-reset-v6-0-bf2104a25095@kernel.org>
- <20261211090722.GH49569@kernel.org> <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
-In-Reply-To: <CAPx+jO_QBusehuKJ8WJHxBZwHLW-ev+41SQkUTToF-UsbfTBgQ@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:16:04 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
-X-Gm-Features: Aa3M54qLbrNjaDvMPBa0nmDK9QxNSyGb3gx6oOv3nIPKmMgGdqQMVXgKNBSMvVg
-Message-ID: <CAD++jLkAAPt5Zjc8FjaFrKwVXmo-GfsK_5gJpT0PeUPwMqs5DA@mail.gmail.com>
-Subject: Re: [GIT PULL] Immutable branch between MFD, Clk, HWMON, PM Domain
- and Reset due for the v7.5 merge window
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	William Zhang <william.zhang@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Rafal Milecki <rafal@milecki.pl>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Brian Masney <masneyb@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw4CIRBErzLptUTBX+JVjAtgyqFNgEmDn2Qyd
+ xd0UYtXqXoLFQij0GVYSPDiwjk10JuBfLBpguKxMZmdOWmjtQrvmJPyWVARZxUtp9oCUYfzca/
+ h3Aijqf1nwZ0/P/f19ufydA/42oV94WyBcmKTD73KwhOnbbSlQmhdv45beW6dAAAA
+X-Change-ID: 20261211-hwmon-coretemp-maintainer-47531ebbde21
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Jean Delvare <jdelvare@suse.com>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, linux-hwmon@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-On Fri, Dec 11, 2026 at 12:29=E2=80=AFPM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
+The coretemp driver is orphaned. I'd like to volunteer to maintain it
+and share the workload with the hwmon maintainers.
 
-> Alright, so it looks like you decided to pick up the bcm pmdomain
-> changes as well. I still don't have anything queued for that, so this
-> should be fine as is.
->
-> Rather than pulling this, I will just defer to queue anything for the
-> bcm pmdomain until the next release cycle, to make sure we prevent
-> conflicts.
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+---
+ MAINTAINERS | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-The driver is pretty simplistic so I don't foresee any urgent fixes
-for it this year.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..bf51f14b1486 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -6901,8 +6901,9 @@ F:	drivers/firmware/coreboot/
+ F:	include/linux/coreboot.h
+ 
+ CORETEMP HARDWARE MONITORING DRIVER
++M:	Aveline Noir <jm5905938@gmail.com>
+ L:	linux-hwmon@vger.kernel.org
+-S:	Orphan
++S:	Maintained
+ F:	Documentation/hwmon/coretemp.rst
+ F:	drivers/hwmon/coretemp.c
+ 
 
-Maybe this was the first MFD driver with a power domain cell?
+---
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+change-id: 20261211-hwmon-coretemp-maintainer-47531ebbde21
 
-I'm kind of used to Lee's large-ish immutable branches since there
-are often GPIO and pin control in the MFDs. If I see conflicts or
-new development I just take a deep breath and pull it all in and
-put some fixes on top.
-
-The only problem is that all the other commits from that branch
-end up in my shortlog in the pull request to Torvalds, but I usually
-just write that in my pull request letter and that's fine.
-
-Yours,
-Linus Walleij
