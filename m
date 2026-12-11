@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021316;
-	b=p9v3qK6k9qo9UjCf/8MWy8QHuwugtFyMTlvQH+A10B1zoaAHFdNwuquLsqKiTk5JyaEL
-	 ugtr/vHu7LLHetzSYZKdyrdsy+NJfbT9ZNXEE5oZ5nPeGbwNvjRJ6yQxUlxsnaIo3PzOs
-	 2AfTNPfpqKx7MRlVVIEihFqy7kDpMDAR19oOY+v0hSVMdLV5qsxRIWFhzlrmzVcq1UgPe
-	 giVrXWRYLJg3ix4mDLhTLEG/gDCsDLzJFyaY5M6CXJoHphJWOlVuNUlErC/ttN+jrruN5
-	 os/2RM5sYWvT3LKwfXqmY9FcGX+Tdg0kFToANtp3CKZYwarmBwGsgOqBDf0Yp3rRDaw==
+	t=1797021909;
+	b=HEtbIs4DJA0H24ap7u6eeAQK8fLvrcch+m6Vqsjq1xCtKPYV0nSw3TCSGfi8Cbx3TJFj
+	 H2tGA3/co+HTPzW2+yhX1CSrQnFJKvULNWptM1lsHHiauYsQkWNEyOTy1haAQskpB0/TN
+	 ObGaDn+Mo4Xzif5v8V4xGiYZY4733FJz9rN3AKBWhwb8WkuHhc6P4y/NbMbUYe/qEZ+/e
+	 FbXVxJdIX56M6Kchqvvo2xCdnLW5k2f4DybipR70Tk7nfmUrqTf7CWtImF5mzihNl46Cw
+	 2UTFQkjBRMsuJKzgXTtC2Ab2f1H7HPWcfcx8bGekhlrhmGy+ACpCkkuDvdmGVoEhIVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021909;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PeG3PbnFuh0zYdf5M9AAudzU4wbFdCbU1iRtI3kmTSA=;
-	b=li9ETcy3A21Zn9OWxyxcsaJLg+BvO+oE43+d6JBAVrijVhSV/sNY0SXLpsyQolhjsx1E
-	 ZrO5j7wc7IyP5Azk01uSi67Ug58u6X61qisHkpum4PwHgyk7XMqw0eAjEzitNhMhtYm0d
-	 MMBrVc+LSHaIhBqoMdbESvcBySPAxgDM3fSVSrvpYwjHtKNdYIwaq2yI/2py7zVBuo6Sm
-	 sWxLkmrCRZ8qxgbdUoPdk8Dwu0ZegcvE+o7pxqDiFyvcvLgOeAj6igmnThqoA8eFK0bEL
-	 yy8z/BnEQbfWMHDRoKsvD/vAmM93Bv6FcxgfG/ZhNkxegm/tTNEaWrcPubFmxMBQ+XQ==
+	bh=AGcVV2zhzvu7ordVFejLjiPPeOx169FbslEznZ/Voks=;
+	b=M9oIQebGyA8OBK3jHxyYv0gMmbuasPmrimYVh3nJAfN5Z9n3RU8iCwqOC8/aLHZNJmhm
+	 DlPrBVoz/qphNLzm8eRj8M0LfS37rXb2zyo8x+1Tn86LV4890RaR9j9/jD0y3ao0gwVTe
+	 jXdm+rfIIdyX1D3x8nis3C5ugit5qSIFwYOJ4BJ79F++QehfhrZJPazEEpg9CjyUicvE0
+	 /5YaTqFUt9255RcQINPMJIJLpQZ16PzUj54emaYKixJq0fu2cEWrTsc5WbqK1ffHVovil
+	 He9ngvOPFYbdn6ifKCch7NEoyEfDj+G02dcypGxzPvTlxAkCsdeZgBztv5d0VEpwNsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+eHQH7z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I47pBrgW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9968606A31A
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 20:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5185E606A327
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 20:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V+eHQH7z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A1D51F01562;
-	Fri, 11 Dec 2026 20:35:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I47pBrgW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B761F01562;
+	Fri, 11 Dec 2026 20:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797021316;
-	bh=PeG3PbnFuh0zYdf5M9AAudzU4wbFdCbU1iRtI3kmTSA=;
+	s=k20260515; t=1797021909;
+	bh=AGcVV2zhzvu7ordVFejLjiPPeOx169FbslEznZ/Voks=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=V+eHQH7z1Y8s09WAbDBjM8/Ihrr2IRtdDDAVjhHY8GSSHkL2xjE2zG8F90oBhAP6T
-	 UC2bxWmL+hyaQEwRF/QVkwUEQtIZOROQx9dhoFOV5pZ3QJN0L2Nds7BEWCrRQHG3xL
-	 gYvqUqPeNi2O8ozoxrmXnS//S+icY0nlH1Xe6ybdfbge66VagSBSwPfRibZkV4+tuR
-	 gqVeCdRRoDR6Jww9gZ8JZ77xI8Ren4SS+86pN1dXHoC3271i8G/ht+bGzMmSVJ8Y5s
-	 Fl8naAnuUeKmuKS2ciTNnra7docrdT+ku2j8Xk46htbJ/d5OzZ8r+VuIizoPFbmTy5
-	 4RutEXSTXzMOg==
-Message-ID: <sashiko-outbox-264555@kernel.org>
+	b=I47pBrgWA7+JOMyC2jeAVFOVdt2DAuZ7FhdniW79djRDE6U5+/0LdUrJP2TZyy9sD
+	 DtqYkNZfufeHsyArWqCE7uJGy1vnYgHQZPR8Tt+d7hCK6/LZQU90BTt5zjN5ZPsBxP
+	 KJMlmslR4tzthx7rvY0+zePnoZo6G+WDKmiocQeOYtDWzIoBBybj3oBtwf2E5kJAZZ
+	 rvBpjTVf6oExHh9xFxpkglhoyEhUISFl6gRLOFaMzCacFoQKsWQX9WR7o/xaHU+a7P
+	 3+Cf/4LnyIi34Y/75p03h4eCj83NJoypqYSnGQlpjef1OTWUHJEibRk/XJxKxGYd5T
+	 bLpXirJeR+TdA==
+Message-ID: <sashiko-outbox-264572@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in
- fan_show()
+Subject: Re: [PATCH v2 2/5] platform/x86: huawei-wmi: add keyboard backlight
+ LED and timeout
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ayush Kumar" <ayushkumar2.0ds@gmail.com>
+To: "Denis Yakovlev" <mfthesun@vivaldi.net>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261211202751.72157-1-ayushkumar2.0ds@gmail.com>
-References: <20261211202751.72157-1-ayushkumar2.0ds@gmail.com>
+In-Reply-To: <20261211201436.79072-3-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net>
+ <20261211201436.79072-1-mfthesun@vivaldi.net>
+ <20261211201436.79072-3-mfthesun@vivaldi.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -60,39 +62,89 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:35:15 +0000
+Date: Fri, 11 Dec 2026 20:45:08 +0000
 
-> fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
-> which fan_show() uses for data->fan[], a 4-entry array, and also for
-> data->fan_div[], which has 2 entries and is the last member of
-> struct adm1029_data. Every read of fan1_min or fan2_min with a fan
-> reading other than 0 or 255 reads past the end of the driver's data:
->=20
->   UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
->   index 2 is out of range for type 'u8 [2]'
->=20
-> and computes the minimum with whatever follows the struct as its
-> divisor.
->=20
-> The minimums use the divisor of their fan: take fan_div[] modulo its
-> size.
->=20
-> Found by running the driver against random register contents with
-> UBSAN enabled.
->=20
-> Tested with the same change on Linux 6.8 against a simulated chip, with
-> and without it: UBSAN stays quiet and both minimums are read back. Not
-> tested on hardware.
->=20
-> The patch was written with the help of an AI coding assistant (Claude),
-> which also found the bug with a test harness that runs the driver's
-> own source against simulated chips.
->=20
-> Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
-> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] platform/x86: huawei-wmi: huawei_wmi_suspend() races with kbd
+  LED work
+--
 
-Sashiko has reviewed this patch and found no issues.
+commit fe9b01bd47acadb2b089c4ce3505535790dab904
+Author: Denis Yakovlev <mfthesun@vivaldi.net>
+
+platform/x86: huawei-wmi: add keyboard backlight LED and timeout
+
+This commit registers a platform::kbd_backlight LED class device with an
+optional stop_timeout sysfs attribute for HONOR MagicBook laptops, and
+adds suspend/resume callbacks to preserve the raw EC backlight mode.
+
+> diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/hua=
+wei-wmi.c
+> index 6671bdca1d0d3..809f03a98cd73 100644
+> --- a/drivers/platform/x86/huawei-wmi.c
+> +++ b/drivers/platform/x86/huawei-wmi.c
+
+[ ... ]
+
+> @@ -944,9 +1213,38 @@ static void huawei_wmi_remove(struct platform_devic=
+e *pdev)
+>  	}
+>  }
+> =20
+> +static int huawei_wmi_suspend(struct device *dev)
+> +{
+> +	struct huawei_wmi *huawei =3D dev_get_drvdata(dev);
+> +	int err;
+> +
+> +	if (!huawei->kbd_available)
+> +		return 0;
+> +
+> +	err =3D huawei_wmi_kbd_mode_get(&huawei->kbd_saved_mode);
+> +	if (err)
+> +		return err;
+> +
+> +	return huawei_wmi_kbd_mode_set(HWMI_KBD_MODE_OFF);
+> +}
+> +
+> +static int huawei_wmi_resume(struct device *dev)
+> +{
+> +	struct huawei_wmi *huawei =3D dev_get_drvdata(dev);
+> +
+> +	if (!huawei->kbd_available)
+> +		return 0;
+> +
+> +	return huawei_wmi_kbd_mode_set(huawei->kbd_saved_mode);
+> +}
+
+[Severity: Medium]
+Can huawei_wmi_suspend() race with pending or newly queued
+kbd_cdev.set_brightness_work?
+
+Because huawei_wmi_kbd_led_setup() omits LED_CORE_SUSPENDRESUME,
+led_suspend() does not set LED_SUSPENDED or flush set_brightness_work.
+With brightness_set_blocking, updates run on leds_wq (which is not
+WQ_FREEZABLE) and can still execute during suspend:
+
+CPU0 (suspend)                    kworker (leds_wq)
+huawei_wmi_suspend()
+  huawei_wmi_kbd_mode_get()
+  huawei_wmi_kbd_mode_set(HWMI_KBD_MODE_OFF)
+                                  set_brightness_delayed()
+                                    huawei_wmi_kbd_led_set()
+                                      huawei_wmi_kbd_mode_set(...)
+                                        <-- turns LED back on
+
+If a brightness update is queued right before suspend or by an active
+LED trigger during suspend, kbd_saved_mode can capture a stale EC mode,
+the backlight can be turned back on while suspended, and
+huawei_wmi_cmd() can run WMI/ACPI evaluations while the EC suspends.
+
+Setting LED_SUSPENDED on kbd_cdev.flags and flushing
+kbd_cdev.set_brightness_work before reading and turning off the mode in
+huawei_wmi_suspend() (and clearing LED_SUSPENDED on error or after
+restoring the mode in huawei_wmi_resume()) would close this race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211202751.7215=
-7-1-ayushkumar2.0ds@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211201436.7907=
+2-1-mfthesun@vivaldi.net?part=3D2
