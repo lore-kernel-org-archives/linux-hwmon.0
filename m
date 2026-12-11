@@ -1,72 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797020998;
-	b=Cfvswxuc4OG0OF0HLCxockUNQACSYYL1pK709YffMzybCLn0f5iQs8PT4eEmXWXPrpP4
-	 Y0ATnGwlRCYQKJx6rHLFcyafVbX8BOijtFp0bs2cYoSGXAV8YvRfz/eVlVdjE1CwRc5BF
-	 wIfduKAmr8qBEF+Pqdxb4lpCIdLRzELIllP71Y7AGTl3KAnmGBG0u7s6GcAuO92IDxZsL
-	 so1na8b4BnsdffKtY753JTvTXrIPLfHN1UZ5QwNnpZg1PohFN1//XkMIxhsUUpA2U8EqZ
-	 PcCFwnmbqC5sjxw4LRxM42E4PYTf4p7V3n4fMdL4Zppd030gt4szz2kTlR9JnGmLsbQ==
+	t=1797021299;
+	b=183AXxRp4jYt8vGIn/mRSq/bxWlpRE15AA3M8TkCVJKY4xup/+AADrAk3k0Z62luoDUg
+	 co1DOgayvTk5/5AUKShSBzRlrOiG0TWH+y+TbO24wVPt4PBEGvzJRUEYM4wxSGb/Ko20E
+	 pty3ePbLRwaiHaK4JYHTtW3OEpNwJs0MVAy6sGU3N5Dn9Aq6yn282szamQW5TZ8Z7PWRj
+	 iOi02RQy7xKSx0pmoFioBoUKcxDiTE6qb/zm239igp3mSe+tixRd4pl7U6kPvNmPs+9YM
+	 duZhFlb7upqz19H4VcOjSiGtgbhUKM5vh43CXq+2ZNy8+Sn5tqvRgM+0Th0HiLqmcbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020998;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=bOHiQF1SKNyazS1NSCQsNiC5IILdyEJTtJ2VWaWCfog=;
-	b=XfLcZqLjAKBJFELj20YlG3zbGmDIR/9x/O13kLdziRDzutRfdYtgvHzqrYqfpjJ21v1R
-	 DUgqQR8vri27DcX9Urw7HBlCFpNqDQucOhxhN+VYDIPi9lTTsp2vLdwvGu6Jxi7q5dHZu
-	 KNlp3bHo4QJmYt5HYk+5uGd3WR8jjCtUQ64xStQyScXSrDqGkRcWgeQYUbS8aRtytYSN9
-	 MrKS6Ews70zWYd50Sph0SJbizwvm3hKiXwlb70tZVz16N4aAAeSbgR9gU8eURDvuiOSX+
-	 qfYu9xkKr8ARRBsnrOn7NJDmgSZvZOMi1dX6Sbi0LfgPyp6c63oYrx+n+CMUVXqPi5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021299;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=eHtHQqOyKjnfTcHzx6XWkwCHrrp3K9SdQsHI1CbZSyo=;
+	b=DYtYZpNTK3FTBwcDtbRIMKMiNquw2YBOmU1xlGsZWZdmi0dXVG6f+t5tpORSuZstf/bp
+	 SJeRhXyfFmrv8mVFDp0szXI5z6Bieu3rHcSs7mnruRkJS1pZViLHVZmp6KdETH/aKFhuj
+	 oVtMGFYFUtxpoXHxnpIlYQEMOlKk16Y59ZWRdFrzJdB3vSzUlwua201NgDGSUJ1l+mgco
+	 mfG+Vl7lmjN/bhXOkSeCTakVyeFIXuL+1LYZ/X/W0WF3FRWfTis1Fg2FAHDgezRQ6Ukga
+	 fyNiFPSqbKZGKdl7DctZfvyMlto3CqUGvFKdUhWQSHUHRK8tvGEFqa8zRfGIPxM015g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=PY4dsPSU;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmMdy07P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B719606A31A;
-	Fri, 11 Dec 2026 20:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B719606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB092606A687
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 20:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=PY4dsPSU
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 75FF8FCC45;
-	Fri, 11 Dec 2026 20:29:55 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JwA-FeqPnxHE; Fri, 11 Dec 2026 20:29:53 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 7A6B6FC306
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797020993;
-	bh=bOHiQF1SKNyazS1NSCQsNiC5IILdyEJTtJ2VWaWCfog=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PY4dsPSUuTbeuQJtWdseRZVHXU3ZVy1NWrGxplB6ypS1eOIKcxaEDEYyPnXTmcnei
-	 49cGJGPGQDarMdDxdGTACcBxKcQ223Gn3rJGToOp7rO0biMyh3UlncwlxGggFLAwKy
-	 fmOBhkv8cwjISl1DSEk6TrDsyQeU4H9xwpi1ZeAV6cdV0rsO/m/qhvdqyapgrQ5O7h
-	 IT+9lIHErO3m3DY7k+aia2UbRyBQ6CDk1s9pcwEWIWSY3ty8RTQOFAoGx3K97ynJjI
-	 xYx80m6t1rgTyYoGdfFJbAtuCuPIeU1+x2flNHPyY/BHX2SUYl3TqGSXNW2xxnqzty
-	 76soAy9qNdb6A==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v2 5/5] platform/x86: huawei-wmi: add platform_profile support
-Date: Fri, 11 Dec 2026 23:14:35 +0300
-Message-ID: <20261211201436.79072-6-mfthesun@vivaldi.net>
-In-Reply-To: <20261211201436.79072-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net>
- <20261211201436.79072-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmMdy07P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38BF1F01569;
+	Fri, 11 Dec 2026 20:34:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797021299;
+	bh=eHtHQqOyKjnfTcHzx6XWkwCHrrp3K9SdQsHI1CbZSyo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nmMdy07Puygo59rliQdI+kfkOswa33IRGlzUenVGqzcoBNNEOOwvSFnAv86lRGrQY
+	 pqzVcsqy6DiwXf92k1WX4PSEgrTa2WWNkRjWogNNDm1P0PIKuiAq7B3dOZMbufmC0D
+	 ZbG3qaxSTcfnFyw/Sa/eh2fbjBrapk00/uJL8zisoohTPy3Rs6VALHa/HIjqUzUcsF
+	 ZKZKGiIF2L2/U5aEIHSjP8oE5/93VssJUksBZJG/PyAMXKXdF1J+MvHQ5yez2/21is
+	 HYAgrZxxZesnODYs0po+HmUKuoF/vWZFlYcKvNDaVVqM5hg0f+Ftbd9BwHe0qBeStb
+	 gToi0S1ynr7Pw==
+Message-ID: <sashiko-outbox-264553@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] hwmon: (lm93) fix out-of-bounds read of
+ lm93_interval_map
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ayush Kumar" <ayushkumar2.0ds@gmail.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261211202757.72180-1-ayushkumar2.0ds@gmail.com>
+References: <20261211202757.72180-1-ayushkumar2.0ds@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,199 +59,36 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 20:34:59 +0000
 
-On HONOR MagicBook laptops that expose ACPI \STUB and support HWMI
-commands 0x0E04 (get) and 0x0F04 (set), the embedded controller manages
-Smart (0), Performance (1), and Hunter (3) thermal/power profiles.
+> LM93_INTERVAL_FROM_REG() indexes lm93_interval_map[], which has 10
+> entries, with a 4-bit field of the PROCHOT interval register. A value
+> of 10 to 15 reads past the table, and prochot1_interval and
+> prochot2_interval report whatever follows it in kernel memory:
+>=20
+>   UBSAN: array-index-out-of-bounds in drivers/hwmon/lm93.c:706:26
+>   index 11 is out of range for type 'int [10]'
+>=20
+> With the register at 0xfb the two files read 1685091679 and 7105653.
+>=20
+> Report the longest interval for the values the table does not cover.
+>=20
+> Found by running the driver against random register contents with
+> UBSAN enabled, and checked with the register set to 0xfb: 37200 for
+> both, and no UBSAN report.
+>=20
+> Tested on Linux 6.8 with a simulated chip only, not on hardware.
+>=20
+> The patch was written with the help of an AI coding assistant (Claude),
+> which also found the bug with a test harness that runs the driver's
+> own source against simulated chips.
+>=20
+> Fixes: e46957edfb85 ("hwmon: Add LM93 support")
+> Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
 
-Register a platform_profile handler ("huawei-wmi") supporting
-balanced (0) and performance (1, also reading 3 as performance) when
-\STUB is present and 0x0E04 returns a recognized mode. Also handle
-Fn+P EC events 0x2a0 (Smart) and 0x2a1 (Performance) via
-platform_profile_notify().
+Sashiko has reviewed this patch and found no issues.
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
-
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- drivers/platform/x86/Kconfig      |  1 +
- drivers/platform/x86/huawei-wmi.c | 95 +++++++++++++++++++++++++++++++
- 2 files changed, 96 insertions(+)
-
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 4e563c4be..b961d3f99 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -26,6 +26,7 @@ config HUAWEI_WMI
- 	select INPUT_SPARSEKMAP
- 	select LEDS_CLASS
- 	select NEW_LEDS
-+	select ACPI_PLATFORM_PROFILE
- 	help
- 	  This driver provides support for Huawei WMI hotkeys, battery charge
- 	  control, fn-lock, mic-mute LED, and other extra features.
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 02f2ecb0f..d2b296fb6 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -17,6 +17,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/platform_device.h>
-+#include <linux/platform_profile.h>
- #include <linux/power_supply.h>
- #include <linux/sysfs.h>
- #include <linux/wmi.h>
-@@ -41,6 +42,8 @@ enum {
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
- 	FAN_SPEED_GET			= 0x00000802, /* \GFNS */
- 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
-+	PERF_MODE_GET			= 0x00000e04, /* \STUB */
-+	PERF_MODE_SET			= 0x00000f04, /* \STUB */
- 	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
- 	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
- 	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
-@@ -76,6 +79,7 @@ struct huawei_wmi {
- 	bool kbd_available;
- 	u8 kbd_saved_mode;
- 	struct device *dev;
-+	struct device *pp_dev;
- 
- 	struct mutex wmi_lock;
- };
-@@ -102,6 +106,9 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
- 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
-+	/* Performance mode changed by the EC (Fn+P): smart/performance */
-+	{ KE_IGNORE, 0x2a0, { KEY_RESERVED } },
-+	{ KE_IGNORE, 0x2a1, { KEY_RESERVED } },
- 	/* Touchpad disabled by the EC, see 0x283 */
- 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
- 	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
-@@ -1090,6 +1097,8 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
- 
- 	if (code >= 0x2b1 && code <= 0x2b4)
- 		huawei_wmi_kbd_led_notify(code);
-+	if ((code == 0x2a0 || code == 0x2a1) && huawei_wmi->pp_dev)
-+		platform_profile_notify(huawei_wmi->pp_dev);
- 
- 	key = sparse_keymap_entry_from_scancode(idev, code);
- 	if (!key) {
-@@ -1250,6 +1259,89 @@ static void huawei_wmi_hwmon_setup(struct device *dev)
- 			 PTR_ERR(hwmon));
- }
- 
-+/* Platform profile (\STUB / 0x0E04 get, 0x0F04 set) */
-+
-+static int huawei_wmi_pp_probe(void *drvdata, unsigned long *choices)
-+{
-+	set_bit(PLATFORM_PROFILE_BALANCED, choices);
-+	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-+	return 0;
-+}
-+
-+static int huawei_wmi_pp_get(struct device *dev,
-+			     enum platform_profile_option *profile)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(PERF_MODE_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	switch (ret[1]) {
-+	case 0:
-+		*profile = PLATFORM_PROFILE_BALANCED;
-+		break;
-+	case 1:
-+	case 3:
-+		*profile = PLATFORM_PROFILE_PERFORMANCE;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int huawei_wmi_pp_set(struct device *dev,
-+			     enum platform_profile_option profile)
-+{
-+	u64 mode;
-+
-+	switch (profile) {
-+	case PLATFORM_PROFILE_BALANCED:
-+		mode = 0;
-+		break;
-+	case PLATFORM_PROFILE_PERFORMANCE:
-+		mode = 1;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return huawei_wmi_cmd(PERF_MODE_SET | (mode << 16), NULL, 0);
-+}
-+
-+static const struct platform_profile_ops huawei_wmi_pp_ops = {
-+	.probe = huawei_wmi_pp_probe,
-+	.profile_get = huawei_wmi_pp_get,
-+	.profile_set = huawei_wmi_pp_set,
-+};
-+
-+static void huawei_wmi_pp_setup(struct device *dev)
-+{
-+	enum platform_profile_option profile;
-+	struct device *pp;
-+	int err;
-+
-+	huawei_wmi->pp_dev = NULL;
-+
-+	if (!acpi_has_method(NULL, "\\STUB"))
-+		return;
-+
-+	err = huawei_wmi_pp_get(dev, &profile);
-+	if (err)
-+		return;
-+
-+	pp = devm_platform_profile_register(dev, "huawei-wmi", huawei_wmi,
-+					    &huawei_wmi_pp_ops);
-+	if (IS_ERR(pp))
-+		dev_warn(dev, "Failed to register platform_profile: %ld\n",
-+			 PTR_ERR(pp));
-+	else
-+		huawei_wmi->pp_dev = pp;
-+}
-+
- /* Huawei driver */
- 
- static const struct wmi_device_id huawei_wmi_events_id_table[] = {
-@@ -1274,6 +1366,7 @@ static int huawei_wmi_probe(struct platform_device *pdev)
- 		huawei_wmi_fn_lock_setup(&pdev->dev);
- 		huawei_wmi_battery_setup(&pdev->dev);
- 		huawei_wmi_hwmon_setup(&pdev->dev);
-+		huawei_wmi_pp_setup(&pdev->dev);
- 		huawei_wmi_debugfs_setup(&pdev->dev);
- 	}
- 
-@@ -1299,6 +1392,7 @@ static int huawei_wmi_probe(struct platform_device *pdev)
- 	}
- 
- 	huawei_wmi->kbd_available = false;
-+	huawei_wmi->pp_dev = NULL;
- 
- 	if (wmi_has_guid(HWMI_METHOD_GUID)) {
- 		huawei_wmi_debugfs_exit(&pdev->dev);
-@@ -1321,6 +1415,7 @@ static void huawei_wmi_remove(struct platform_device *pdev)
- 	}
- 
- 	huawei_wmi->kbd_available = false;
-+	huawei_wmi->pp_dev = NULL;
- 
- 	if (wmi_has_guid(HWMI_METHOD_GUID)) {
- 		huawei_wmi_debugfs_exit(&pdev->dev);
--- 
-2.53.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211202757.7218=
+0-1-ayushkumar2.0ds@gmail.com?part=3D1
