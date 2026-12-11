@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796951233;
-	b=vfFJTSsnuLVtlt3nbcv9yTByNsYW5xtrzx3Hxjmy4dm4iC7mSX0bm40kCoe8eSj4THOm
-	 f5L+HbXswxNDfYo2hyASpTVx52AcpWnVJbjOJTGoLHi44OlHuJ34jTymZEZkklVurS0l2
-	 x3m51ZDzHi9n+7lBTvg0YOWba1bzxar2Ue/7W+l1vZh36Kvj3fX9A6YYefeTM9s5hnDPW
-	 ITkvPTyJnVLXNyY5ux7mtBbBVE71VdLrruuJYkOpt7lfqPa5bqPuGduVFhFbGdo60DzXE
-	 XGEwPaDogHuoQsDlCXQmNt7fpLCAqInB7N7hJlCieXtb8AWmsg9mngKWEcqMUo+/bRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951233;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9prSicyuHXJ9GS8IuXkzUyHZ4ANyVDlf5PhW54GFxBA=;
-	b=tbMAgMJx6ksWnFWY5TQil4Hg5t3gdjjtV/H8x7xDekg915QRDjSV3O8gCFynTX4qfaaW
-	 MN6Wk3ST3RSxe8oKTFwvZ4qwzbCTbXdL95vMzD+Ay+ug3qqEXn77dJk3bkU8dBgsyqUXm
-	 cmwWnJ/Aa/lF2E9+8yfBSZAC7cePHzpwhjvM8k0N3A0MXRpjvUNLJcYapGfN1tYTIJdvs
-	 hdKXZGASL0G9CQ68FdzTDO0ttV4AIWCmnp3GuKpt89eFqncrejaC83mQFVl6twlOUUmd+
-	 yDkIDODTb4UBq3tYZ2UKDkzBSHQCW752PxeTS0n7v64dhnVpBlH7M3vkzuq//8OrkzA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HhAsaZpn;
-	arc=fail smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796954343;
+	b=4RqQ6jKYKw6lBKtpdkXDJ3N7K+O8ivXdDZg8hp9prT9oEWUY/HfSywzsPV1tr8PEm1ms
+	 mAKRFqnVgKA4DNWB0giD4Ow8h9EeLjFjg9+6D6iOvCBTCg18mpCerZsFuKoHW0koelrPU
+	 8aGWETMrts2oOocRZVu5mGMUKoAgylVE9Y/xTEsGaPE0HMF9xGg3OSvCTo3X+H1M+2yX1
+	 D3S1PhZlozuA0IFhZvitFNr1uB/GrREiocPK2ns0Rq7caIVp9dRI4JeLXvE/fvceJRwUp
+	 C7xUuQINc3JEO3pmyygpbxqUh3WkUi+GneivFwf+58V3snNWisJq7xE/LHJVDVobgiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796954343;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RIhpHtDZ7DvU1Xhb7JRXifpvqmm+iyCdkUVpIFTdd7M=;
+	b=LXtdkn+dQe1OprK6MQRxQTsDhRenn/IOvUc9DXRWkhs8ifLWUCOq8cwgFIQXldt5f1uH
+	 1NQ541c9FJRgoh4C3/jhOEBmxdBzByoqughrNcWf2xjMOJEvG9Oh21zhl0YrZz0/5C1xJ
+	 m1A4pvwDLv1i17UUvsphxCBlavfZuzx/+TIB7jW1QzaALjsTQcMoV13kYcfAWiF6qhOEH
+	 /OSD2DHy5UN6Qie5kkTrhtGIKwBAvr7xgFG+W2Z4erYWzEQizxkfnJLwNiAEg0utxwo+Q
+	 hSqpUvvP1hjbgfJwblSuPLzJR22GQRZHHrj4Oye+A3kel50SBtL/kWYT7Ikh73uJH4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNr9pSHS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE56606A32E
-	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 01:07:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEE56606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF4C606A31D;
+	Fri, 11 Dec 2026 01:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HhAsaZpn
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so235946e87.0
-        for <linux-hwmon@vger.kernel.org>; Thu, 10 Dec 2026 17:07:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796951231; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qVerzQOjjYnDhA4+WHWlev9zZ9pt4yxp3Kb89cBCTiYQ/4zjeUWOaSBkRTiQdcabsK
-         xo74YvtR1TH8/WvLBYy8r+L5V+q+jVR9IJexKQcW4UnSJtX3HeoqSnjRInZoUAukQTjg
-         67XLTG0yqx9tM40QKrNcaRtpDzW5W9IdGjGXa7sscaunAIqvQTUfHZuULiS4vAxks4MT
-         MI917Z4LOMxMoOZPzLYqnJ8jGCselaQE6NDViHThkwtVtNVJ/gHuBJYdAtZ9LI+qW+/u
-         zz1XGB4+EvxdjkMX8J/vyhewnJxWvYXKbtuwfnaD41iqnNJYi+diN6pu3WN3Rc+RJVQ9
-         btxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9prSicyuHXJ9GS8IuXkzUyHZ4ANyVDlf5PhW54GFxBA=;
-        fh=8i4f5J5nkR82c+t59/I5bY+SAESKsdGB/iWnRXUThKM=;
-        b=Ven3/TN0WDPBx17snz7C8lnv0YM/gQfBH/Ssu6ut9SElVi4JQDhIQlwB4yOj5zmh9p
-         hJ2uprM3DjZBY1xqztmPfGmaSNr/bijduk+OSTK8k80QU5F+8iZXTRiqt3BCcpJYT70Y
-         RUJ7QQo5kZ7SpkMMnIJU/o122MCrMa5VBBM7Psxy68iSBjV5aruLuQibCszqeyIWAJdt
-         1B8+NAa/Zo1JRVCiBFomQBsLEZ1e7AbavpYwPZf8WiWXczAl+l6M2zoYd+iQGQKDUiiO
-         HAbYeC34ST5n3KlDykTzDC05c3QG4mDvpQPefzJnDVJmwXhkB3QUYBr+au2sRhHgIeRr
-         OffQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796951231; x=1797556031; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9prSicyuHXJ9GS8IuXkzUyHZ4ANyVDlf5PhW54GFxBA=;
-        b=HhAsaZpnKtNmLc72K2eWPH6so4QSx7o9XC0o4GAIwEKS3BVJ5tdNXhfmNzg9hWPAJf
-         GFDxlWIxozKKpcV+nNAIfbdfvQ+JX1qTVxgc52+tj6FQA3Mrw6u4NWU7SFylW23UFyRY
-         S3Ak+158eUMewKRfATdpRjgdP39fhXuaa5/YrU1pGbGpL2UbOID4Qfk1uVPJbhmJze0Q
-         vVwT+4xH94Msg+bepH7LZo1ZJmZedHy51gm2EXnTpM7bVuv7lL64MOA0VMgHGfdt1PzI
-         CKjnCWP2OihZM2RlQYdWZXcxXYpp067xqs6L4uX3QQDRk48MBdPzw/fVSw2UvPPSOqkK
-         ptlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796951231; x=1797556031;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9prSicyuHXJ9GS8IuXkzUyHZ4ANyVDlf5PhW54GFxBA=;
-        b=BvyBuIyi59nMNS53znXjBqr6tiqKrktstBELiF8j776i6i4OKppl1NtVYq7FTmwRBT
-         0+dmniETb90KukZ8sSqJ3XU20dcZQnk/QZWXIrb2VmIZEaxhq6tEE5ReBz+y6ToeZeRk
-         3epByPiLzO3PXWKRyW1oyPndhul/e5DDR4JA2P172x1SjM30LzsxYXp3kCNiPz01YZ7P
-         9w9Qgw70ReKjMWNuEWt1P16GJCX+/vM9r68ToDfd2/QQfmyfkc4ZOe1aiTdDwTky0QdD
-         Dv9mLgeSc1pldD4h9qLfN2vci3Go72pN4pzhseqKHXNhNMgm19/dEWUzmW/47G7vSilO
-         aHPg==
-X-Forwarded-Encrypted: i=1; AL+hErGQlXrXifKWslBgNDMElt+cZAn/TKHbBowyGVB4E/3UZCacc045MCnKqBDgl16xNipiNDepm4wm11jPRg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqiIWogq0jqozxm0tclEAL5qM+o155MBvnYufd6jDiU/SCLfYp
-	n7Fu6LjAGAt8lKWTurj5Qv3ISh0qR1AoGktW+YBd8LM+9TAaLUcmljMFQoUxMhhlGr7sFsG34YN
-	+dsgx6iCNd7lqtrEik9X3semr1aM3mI8=
-X-Gm-Gg: AZFdTZd14KSMPPdjf4UEh9IEfe9zy/rn2KcGJRnVV8dy2u6XNC0NNO4Iu6VcVfEP72g
-	33hmC1okzncEtorvSHTcJEMMmKZyz5esG20i5unNpX3W96sYl/59YTJFiBVs6HODBsJ5f619iV/
-	kO6OrMyiglM/UeoxLbVxH5MLINaBHTfknFxKQNQKZ0n5yMBfT142Sx/vXf0LHA1CsSc1y//9L51
-	uHjYXZh9lZtK8Ux/dbCVH8qAbZlyuSgWFS5En/lvegqfJ3ZLs9LDZjnRGPH1PPsbngDjMCeH6Na
-	+G7jjsS/SZjsu6sKCMXIKNnJHBFGe5ChBX7Vdm9tdLZ8HHQGJedTbdmyCPznaF9hoZlciwbtqkJ
-	ZvbKBwqahnFImEyLODbCoIp9wSzcJYQSxEytxag==
-X-Received: by 2002:a05:6512:128e:b0:5c3:99ae:a5b5 with SMTP id
- 2adb3069b0e04-5c5054e5f91mr217533e87.17.1796951230757; Thu, 10 Dec 2026
- 17:07:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNr9pSHS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F3F1F0092B;
+	Fri, 11 Dec 2026 01:59:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796954343;
+	bh=RIhpHtDZ7DvU1Xhb7JRXifpvqmm+iyCdkUVpIFTdd7M=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=XNr9pSHSuvwLbDyK4ohtVH7kmLcicclHlqzbPcTjpFieuGD9GN7VVSzO7/6zV0hs1
+	 Ch73Br94Io+lfAH96JLj9i51GCHtsxU1veQyObqZVKbiU+s0IBX9t5b6QCKNNRpw2i
+	 Yo3DpPO+osTwartieezqI3EzBSs9MV8Vd0Q+qdAsYwNwd4AsYG+dhrZRUa9kcHXGqt
+	 0nciG0QzXK/fSDu244f+2I6aFfhpRayQVu9rKze/ahqW8TbRzrxiW3XfwvHCY0VCOQ
+	 A8ijMqPPp6Yr5QDHu0mqIX05FT/Jkf/itT45R5QRh97iGdqyQ/nCflbEGa1bMmPqvd
+	 T9nSn/08OBDfQ==
+Date: Fri, 11 Dec 2026 01:58:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Tzung-Bi Shih <tzungbi@kernel.org>
+Cc: Daniel Balint <dbalint@google.com>, Lee Jones <lee@kernel.org>, Benson
+ Leung <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>, Gwendal
+ Grignou <gwendal@chromium.org>, mwojtas@google.com,
+ linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
+ mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] iio: adc: add cros_ec_pwrmon driver
+Message-ID: <20261211015759.698b4a81@jic23-hlaptop>
+In-Reply-To: <axqd7QKlal1MZ8Rt@tzungbi-laptop>
+References: <20261208115556.3427527-1-dbalint@google.com>
+	<20261208115556.3427527-2-dbalint@google.com>
+	<axk87KPkjKPdnHep@tzungbi-laptop>
+	<20261210111106.1332754-1-dbalint@google.com>
+	<axqd7QKlal1MZ8Rt@tzungbi-laptop>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -104,62 +67,62 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203084635.5694-1-syhuang3@nuvoton.com> <20261203084635.5694-2-syhuang3@nuvoton.com>
- <20261210-gifted-cinnamon-cobra-25ba1e@quoll>
-In-Reply-To: <20261210-gifted-cinnamon-cobra-25ba1e@quoll>
-From: Sheng-Yuan Huang <hsyemail2@gmail.com>
-Date: Fri, 11 Dec 2026 09:06:59 +0800
-X-Gm-Features: Aa3M54pKUkbx4OnzCEqge24IB_ZPckNePaOiU7wT_8XJDIJr8TOU7ij2W-dzXTw
-Message-ID: <CACW=pY5WmvB7j4H2S=WvYVgPSUaYSX5VgKL5Nws+0p+CpZMoog@mail.gmail.com>
-Subject: Re: [PATCH v1 1/2] dt-bindings: hwmon: tmp401: Add Nuvoton NCT7719W
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
-	Jonathan Corbet <corbet@lwn.net>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-hwmon@vger.kernel.org, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Sheng-Yuan Huang <syhuang3@nuvoton.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Krzysztof Kozlowski <krzk@kernel.org> =E6=96=BC 2026=E5=B9=B412=E6=9C=8810=
-=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=885:29=E5=AF=AB=E9=81=93=EF=BC=
-=9A
->
-> On Thu, Dec 03, 2026 at 04:46:34PM +0800, hsyemail2@gmail.com wrote:
-> >  required:
-> >    - compatible
-> >    - reg
-> > @@ -105,3 +118,13 @@ examples:
-> >          ti,beta-compensation =3D <0x7>;
-> >        };
-> >      };
-> > +  - |
-> > +    i2c {
-> > +      #address-cells =3D <1>;
-> > +      #size-cells =3D <0>;
-> > +
-> > +      sensor@4d {
-> > +        compatible =3D "nuvoton,nct7719w";
->
-> No need for new example. Also, Sashiko comments were not answered so
-> dropping from DT patchwork.
->
+On Thu, 10 Dec 2026 20:41:17 +0800
+Tzung-Bi Shih <tzungbi@kernel.org> wrote:
 
-Sorry for not responding to the Sashiko feedback earlier.
+> On Thu, Dec 10, 2026 at 11:11:06AM +0000, Daniel Balint wrote:
+> > On Wed, Dec 09, 2026 at 07:35:08PM +0800, Tzung-Bi Shih wrote:  
+> > > The patch looks good to me, but Sashiko raised [1] a few issues worth
+> > > addressing:
+> > >
+> > > - [Medium] iio: adc: cros_ec_pwrmon: stale MKBP events corrupt subsequent
+> > >   latches
+> > >   - I'm not sure there is a good way to prevent delayed MKBP events from
+> > >     corrupting subsequent latches given the current protocol.
+> > >   - Skipping in cros_ec_pwrmon_notify() when queued_during_suspend is a way
+> > >     to handle the suspend/resume case.
+> > >
+> > > - [Medium] iio: adc: cros_ec_pwrmon: PWRMON MKBP events trigger spurious
+> > >   wakeups
+> > >   - Avoid treating EC_MKBP_EVENT_PWRMON as a wakeup source.
+> > >
+> > > - [Medium] iio: adc: cros_ec_pwrmon: missing PM ops allows latch during
+> > >   EC suspend
+> > >   - Stop latching during system suspend.
+> > >
+> > > - [Low] iio: adc: cros_ec_pwrmon: timeout race discards complete latch
+> > >   snapshot
+> > >   - Check received < st->num_channels instead of !ret, in case the last
+> > >     event arrives right at the timeout.  
+> > 
+> > Hi Tzung-Bi and Jonathan,
+> > 
+> > Sashiko findings have some relevance, mostly when it comes to
+> > userspace triggers tied to suspend events, which we don't implement yet,
+> > but plan to. Since for both of you the driver looks good, should I
+> > address these findings in a separate follow-up series and apply v4
+> > as-is, or would you prefer these folded into a v5?
+> > 
+> > I was planning to send a dedicated suspend/resume-related follow-up at a
+> > later date after the initial driver lands. This would keep the initial
+> > series focused while cleanly covering wakeup filtering,
+> > queued_during_suspend handling, device PM ops separately, and let us
+> > test our userspace pre-suspend latch flow end-to-end.  
+> 
+> That plan sounds reasonable to me.  I'm fine with addressing these in
+> follow-up patches.  I'll defer the final call to Jonathan.
 
-As the driver direction is still under discussion, it has not yet been deci=
-ded
-whether this chip should be supported by a new driver or added to the
-existing tmp401 driver (tmp401.c). Since this decision may affect the DT
-binding, I held off on addressing the Sashiko feedback until the driver
-direction is clarified.
+Follow up is fine.
 
-I understand that I should have responded to the DT review in the
-meantime. I will follow up on the feedback once the driver direction is set=
-tled.
+> 
+> Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
 
-Thank you for your understanding.
+I'll queue this.  Assuming nothing shows up in build tests etc and the
+one run it should get through linux-next tomorrow it'll make the pull request
+I send out late tomorrow.  So fingers crossed :)
 
-> Best regards,
-> Krzysztof
->
+Jonathan
+
