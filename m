@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027575;
-	b=S4QBXMOAkpGOfSt5dNBhWW7vWGO1CezB1/D3JuWNZe40hu9E2i0r8+hzbkyHT5smdmTY
-	 vPhpWWaAhgex5It2w1MUnuzf5IgNXPn5qTmm4xaf3jl+nNuFxo2KTvP8aNEWlwHZNACvO
-	 gVLhWNp44ruV7lHt7Y49yc4pjgb694u+aoL5V9Qa9qS+sA5gjmmT8nC3Yhyl92yfi/Ny3
-	 T2kB0bF5EzMrpeRNv0nPIxiZTlXp8VNam3UXTZdNt7XF6N1wLf1a3WQarMEYr4RMX7Hhd
-	 5NjYOPJfSvNc0mdWnZGVwKKXIzPJe3204iS4ozPdaheRKJfegTPrHZOicETa+pzyCdg==
+	t=1797028325;
+	b=IGsMh/n/f7/uzdJNzhiu+Y0mR0q3tWx4QHjWAYBMPrJkWUGMB+It1ObU0HodRGuSjKc1
+	 9rBnkGiRgmpG+PRA7OIG75CIgXnxDICs38dNXApg5jliLdm15UNzFFeW3ZqwgVA5kSc7A
+	 XhQeJXfw2u7+k+GVIfcGmAMcQdN3jfUIsH4XdWoWH9kdhNFqdAVDgnSjTX/43fjjd2ALc
+	 xss20goY6PuDUFAIiuraoDKJ0kyGTRi+gRY2SrY/oHXpVPYCTD3o8oOOyHvebadtnGOw1
+	 ChZd51B6kJ9JHNlPqIMT/zZY+Gor3xjIdSLGc8UOADYfCb4xTBk9Wkb0JHYLLctIgQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027575;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding;
-	bh=V2jRHtVXQw3/kOwtFABFZ5mE9Yy6RitUBNncAQueA6A=;
-	b=GFXGr06siNM0b+npEDP58r7Z9NoJ/qafpe9GpL8jviC9dN/VkIk6KpEBLTAw38/oPd4m
-	 dvjdQz9M/i2f05xqGRHFZW9Mv+vwxcfhEqkXutBCz3oPuBpW6RQ5VWzoFl+Dt9duITVYV
-	 iCpydqO13iryhPJmOOacNkDN8/lSysLn40SEiYF2+FsolIBMn/H2J/fmz9z1+uy4OaWWI
-	 Tc9Fhzga4dEBctf8gG5Q6cQMxOpVm2i0zDCfkW15DU94FqC2VjXZdyaBGue1xLn9M+GKK
-	 VPNvOhjgJzAe34zP1Ceo0KdBoqaU/zHnyw3AkzbEekIc7KqOAo4dKhv1Jfm30TCROYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028325;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=iZsr2Z4Z9VUmfU4FXdv++rFJeVnmap8pwXAoFCbaiWg=;
+	b=uDNkCNcNOJYu1Hv4K2+ViJHOMJGPgCppVe2NGrBBhCLqMStNlzTniExd1mrG6vKxPRvo
+	 EEFkyfBPsei9PFahqJqAFUSfhoNp6XG2951EI7FM6GTMb1PZHfEms1Ps8U/Pi+GPF3Dv/
+	 psG/zOL2gcDScghL5QemDWPb6CI4SZPD7wAdl6ZdwUr3iL4OL8bVZSr+6Hi/gmtC02VBT
+	 hYv5UzUzJoBYFv7QFlAGnl+LLRTwXcIYKvLRFrRy9ajaMToA3gvsdk68ThJ/rDcqoNbTK
+	 SpSS+X+zxFHMGHNXJyFeQsyrzHpvSn0n2lzzJG/CcDpur9rwo1I3NMCH0da9OPNB/eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b="kMBH/WYE";
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LKQKrj/t";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9462606A31A;
-	Fri, 11 Dec 2026 22:19:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9462606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAFF606A31A
+	for <linux-hwmon@vger.kernel.org>; Fri, 11 Dec 2026 22:32:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=kMBH/WYE
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 66A94FC2C8;
-	Fri, 11 Dec 2026 22:19:32 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5Q5UBsGgc2Pl; Fri, 11 Dec 2026 22:19:30 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 43517FC227
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797027570;
-	bh=V2jRHtVXQw3/kOwtFABFZ5mE9Yy6RitUBNncAQueA6A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kMBH/WYE4t96d2+pGwzj8e6EXSpwB2LxVqZKinF3/ZZepICQt6H2JBbkmIR1IdxFz
-	 naMUE0Us7nzif/zE6Ek6RbCDJfYOe+MTmeB1/zt659616fG1XH712lOg8cSFFKG2zY
-	 y1T1u0jA1+pmd3mHr5qW3g4IYZ7JVGyP0FdWjV9fea6zNMINtu3J/zzUSiK791u3Bz
-	 H/bB5qGxD6YBj1FVO/X7h9T69I34ny9J3/1ZLcuLFH1MHgcSzZgLHGPpGtzsrol5r5
-	 EUlCUE13YkqCYh5zMnreCyK6Mu6I8Zir/+d4fxJZS9uY1LWWIt6srr2aDqejXJ+wbB
-	 1EeAzMK1AqdBg==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: =?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>
-Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Date: Sat, 12 Dec 2026 01:19:27 +0300
-Message-ID: <20261211221927.111452-1-mfthesun@vivaldi.net>
-In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net> <20261211201436.79072-1-mfthesun@vivaldi.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKQKrj/t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54F821F01562;
+	Fri, 11 Dec 2026 22:32:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797028325;
+	bh=iZsr2Z4Z9VUmfU4FXdv++rFJeVnmap8pwXAoFCbaiWg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LKQKrj/tLPyCXeGrtZ602ZwCypNlg7jHbJdED8jiTPAvKTxgLLk2h6mJqDuLDBa9I
+	 aX3x0PPmfMzgT1ebC5ggnkwaGDZsyuJlJZZH3ciAZ8fkpVgcoXivkbfkCKDmaeVB+C
+	 iyakAEoD0u3yrQHTVv9/AGbd0fBk3l2rcAZd9l1Zuw+sveLv0bW/eZ9MxWIVRGHCTE
+	 GbP9W7j0PVvWYnMD88Phb7L7tjhUc9KpXYK50RwYHeeP59V+EtpGrl/PEIYubvy9n2
+	 OlyZqvOPPbul6FD1tbaD4xTpZfly2NLSxIKkfhh/6dc1+2EF4bDlvYiboG2M1D5J6w
+	 MSkOpE5XYDyug==
+Message-ID: <sashiko-outbox-264680@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] hwmon: Add Razer PWM PC Fan Controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Victor Chernyakin" <chernyakin.victor.j@outlook.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <MW2PR12MB25233A60C1A04F42E3663EF7A5532@MW2PR12MB2523.namprd12.prod.outlook.com>
+References: <MW2PR12MB25233A60C1A04F42E3663EF7A5532@MW2PR12MB2523.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -77,53 +58,75 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 22:32:04 +0000
 
-Hi Eren,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: missing hwmon_lock() serialization in
+  razer_pwm_resume()
+--
 
-Thank you again for pointing out the overlap and for adding Fuwei.
+commit 764848e2ced8c6e2c842d2f9cdfbfc893ae1c797
+Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 
-I have read and tested Fuwei's v5 series on DRA-XX. The test module used
-only compatibility adjustments for the older Ubuntu 7.0 WMI length APIs;
-the profile implementation was unchanged for these tests:
+hwmon: Add Razer PWM PC Fan Controller driver
 
-- GTUB/STUB registration succeeded with balanced and performance choices;
-- balanced and performance reads/writes worked;
-- battery, Fn Lock, and Huawei WMI input worked;
-- Fn+P switched balanced -> performance -> balanced;
-- performance was preserved across s2idle suspend/resume.
+This commit adds a HID-based hwmon driver for the Razer PWM PC Fan
+Controller, exposing fan RPM readings and PWM duty cycle controls over
+sysfs along with firmware version and serial number attributes in debugfs.
 
-Fuwei, I also found one robustness issue. With a separate instrumented
-test module I forced firmware mode 3. The DRA-XX EC accepted it and a
-subsequent read returned 3. After reloading the module, v5's initial
-profile read failed with -ENODATA and platform_profile was not
-registered.
+> diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/=
+razer_pwm_pc_fan_controller.c
+> new file mode 100644
+> index 0000000000000..df74b18b1ca40
+> --- /dev/null
+> +++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
 
-This is a non-NVIDIA model, so the test does not show that mode 3 is used
-during normal Fn+P operation. Nevertheless, accepting 3 as performance,
-or otherwise handling it without losing profile registration, would make
-the implementation more robust.
+[ ... ]
 
-I have now dropped my patch 5 from the upcoming v3. If your series lands
-first, I will rebase my remaining patches onto its WMI bus and reply
-interface changes.
+> +static int razer_pwm_resume(struct hid_device *hdev)
+> +{
+> +	struct razer_pwm_dev *d =3D hid_get_drvdata(hdev);
+> +
+> +	for (int channel =3D 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
+> +		if (d->fan_type[channel] =3D=3D RAZER_PWM_FAN_TYPE_4WIRE)
+> +			(void)razer_pwm_set_pwm(d, channel, d->cached_pwm[channel]);
+> +	}
+> +
+> +	return 0;
+> +}
 
-Regarding \GFNS, the DRA-XX restriction in my patch is intended only to
-avoid overlapping with honor-fmi on FMI-XX; it is not meant to imply
-that the interface is HONOR-specific. Your MateBook 16 result is useful
-in that regard.
+[Severity: Medium]
+Can razer_pwm_resume() race with hwmon sysfs callbacks on d->report and
+d->current_sequence_number?
 
-I have also fixed the Sashiko finding where a transient -EAGAIN during
-probing could permanently hide a working fan channel. The channel now
-remains registered when probing returns -EAGAIN, allowing later reads to
-succeed.
+hwmon_attr_show() and hwmon_attr_store() serialize sysfs callbacks under
+hwdev->lock, but razer_pwm_resume() calls razer_pwm_set_pwm() without
+acquiring hwmon_lock(d->hwmon_dev).  When CONFIG_SUSPEND_FREEZER is
+disabled, userspace tasks remain unfrozen during dpm_resume_end(), so a
+fan[1-8]_input read can run concurrently with resume:
 
-The current patch remains DRA-XX-only to avoid the FMI-XX conflict, but
-I agree that the final location should be settled with Guenter and Ilpo
-so that we can consolidate the implementations. Guidance on whether it
-should stay in huawei-wmi or move to drivers/hwmon/ or honor-fmi would be
-welcome.
+CPU0 (resume)                     CPU1 (sysfs read)
+razer_pwm_resume()
+  razer_pwm_set_pwm()
+    razer_pwm_send_report()
+      hid_hw_raw_request(...)
+                                  hwmon_attr_show()
+                                    mutex_lock(&hwdev->lock)
+                                    razer_pwm_hwmon_read()
+                                      d->report =3D ...  <-- DMA buffer race
+                                      razer_pwm_send_report()
 
-A MateBook 16 test would be very useful; thank you for offering.
+Because hid_hw_raw_request() passes &d->report directly to usb_control_msg()
+without copying, concurrent writes mutate a buffer actively DMA-mapped by
+the USB host controller, causing DMA data corruption or interleaved control
+transfers with sequence-number mismatches and spurious -ETIMEDOUT errors.
 
-Thanks,
-Denis
+Factoring out an unlocked helper for razer_pwm_probe() (which runs before
+d->hwmon_dev is registered) and taking guard(hwmon_lock)(d->hwmon_dev) in
+razer_pwm_resume() would serialize these accesses.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/MW2PR12MB25233A60C1=
+A04F42E3663EF7A5532@MW2PR12MB2523.namprd12.prod.outlook.com?part=3D1
