@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069674;
-	b=GjJtG40B3+3blMUNY9bG2WMxMu/WT+N4V02fUS4dE6u+wCaxcqIDw//0CDQtLHdig8Xx
-	 CXmV+0Tu0xdHN4AD+0wNFKpu+kqkVz1gqeyhNI+mM6R8YmOVvKNFvpfdlz9isJKaw7kon
-	 Rh8uJRNeWil48cIoshE5EjUb2QbtBm/x/8HpFrPdkQzHHhLkIT+9W7xJ6e9RUEi41HmJE
-	 PikOO+KgmnSCXHJxmlMpGpVqhGsk24nBgiMCdINaNtVLyGc4EERdJ/Tm0LEZ8XtcRd1TZ
-	 qjEpbS/5un5UlQSyWPCjPHMP0tt7b9TC3a155Qei+a9iKiYWYSJrx+Pxdbm4XNpz/nA==
+	t=1797069769;
+	b=y3yQBU5+NUpP25ycj2LrP5CstursaqNi97IWdXMrndRilVEnh6JCSCuFwHz/gVmK2LYt
+	 4cEUi9j2QZYADCbLicv2ead1FDnWCHhjpltFKoTYzWDEB/11x31lhDqbmncz9X+p/bw1I
+	 Bjtnrh4N9L9HyDOAr7FRwvwJrP84lw6Mmdy7buWKCekr1xYwjWKUvJXqi9w8adrF347nu
+	 99Al5bHWD3jqufIyRvlJE2XyOWeFv6vMTHIpmTG/PajmazS1RF5WK2mN1WEj3PUgo8X61
+	 D2r4RM6mgJswG07+l0wTiru3R8l1mvYCLuBgsdZ+5PhJDlbPkVHXeV/4Al7szWVM4Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069769;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
 	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Sender:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=XNfXemxorXwKnJK7UeAOQodMEuw+of0jqGxKOf+/+lQ=;
-	b=n8KbJErOSOXaTOzcH8RHU4/RePm5QdQS75yDK/gZx3FJHyIVNBgXfn5p47OFGTNUOOhp
-	 N2nLoQ3Gf2x1sW7qWGdT6BALWSNPEeBUJ9mGxVDwahJ79MH49IJPhEus72i9uusEffm2g
-	 a6nS6Rpu7jTxeFwZMkJDEDUc1UZeghuMHvkFVz6FRepswAnj6qugCY+nFsAENpp0eXdsQ
-	 CgqKFTF1gt7BG31LFiPxHYCjTc9StxU/fP0Ez3tuDznVBpONoFA8Rbu+bDBbI1n/1t7Jg
-	 t3GKaVSRrGQ8HSGBIbPVQCAd50glsp4OznJmzhpw1XAdqOAM0sNyyTqri9ZvSC0vZ6A==
+	bh=7PteEjYmbkStWDXAE0RkEEzR8QWHA4RlAKH1qAGjEtY=;
+	b=kJIqYBX5MkbeBaWgxX6JtG4lInt+AvR7+uV9EBvjXYyNCdauXF1J62zrHGt6X64z3Lun
+	 /ks+U8mfVHNNrCAJidANWfPxmq33fPfmEgVAdnp55Xk3O1XhAUeuT/hQJSIreWutHXS2y
+	 8RcrxJWGHRck1lguD4FBsDeGLIPYf9FPrcmmfPaqmTbJggB/FESEbGkm+5dU8KOvYsjI8
+	 DriQkxXPLMBdWFG0UnqDA25+e2z/YqhDnP2oo2/R7E+seJ3/5VzB3oHzAD65J6fy6Gn6E
+	 LcUx2GOfiIGBS/9xpHYwodp6U3Ge7n+w0iTI9cJuC4ucjUPNZGSut8OmpieUG30rnRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=vivaldi.net;
 	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b="FZB/jQyQ";
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ssf5tEm4;
 	arc=none smtp.remote-ip=31.209.137.12
 Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB46606A31A;
-	Sat, 12 Dec 2026 10:01:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB46606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EB3606A31A;
+	Sat, 12 Dec 2026 10:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81EB3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=FZB/jQyQ
+	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ssf5tEm4
 Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id B0126FCE1D;
-	Sat, 12 Dec 2026 10:01:11 +0000 (UTC)
+	by smtp.vivaldi.net (Postfix) with ESMTP id A17D1FCE20;
+	Sat, 12 Dec 2026 10:02:46 +0000 (UTC)
 X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
 Received: from smtp.vivaldi.net ([127.0.0.1])
  by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cDaTX811ZjKS; Sat, 12 Dec 2026 10:01:09 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 78DE5FCE25
+ id 8qX1-gsW0CgF; Sat, 12 Dec 2026 10:02:44 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 6F8ECFCE1D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797069669;
-	bh=XNfXemxorXwKnJK7UeAOQodMEuw+of0jqGxKOf+/+lQ=;
+	s=default; t=1797069764;
+	bh=7PteEjYmbkStWDXAE0RkEEzR8QWHA4RlAKH1qAGjEtY=;
 	h=Date:From:To:Cc:Subject:From;
-	b=FZB/jQyQ7dpa3nG20iW4CguG8U5TxV3u1hDHx2tjiCMS3PB8jUnVQ/oXyWWefSQIa
-	 42fqsbQh6V/phWGqN6+QQjSSL6bs8AKc0xeXBJFeinR5vYYFl47zmQQmhm5u1kNPvU
-	 5NwNvYntmTroO+MDNaOSBV/mDH1ZjoZ107O/YIILHjxEEyUlpxExpUdqw0+JAzVUx3
-	 m3htsdIQp88vCdvOVgPWfeQJzknNzwA6hhjgVy/0RhHFqBxCKr6oHrA8ZGEGX1G9AQ
-	 uKUwjqzCz1NFqVqVBG+Vau54XvKHUfbb73//Meg5qMeLQf1jBd++sSfoUNK7nG7qVu
-	 aIrJcn/HMItFA==
-Date: Sat, 12 Dec 2026 10:01:09 +0000
+	b=ssf5tEm4xqCzsnYr9tsNgu9dexbf6WEKSz1BCrrYi53m57/8H6SK78lhro8rpqVma
+	 6iVlF3uNpFm6BAqWf54hYrR7fqywcoVmy3hFgRLFlpGYEqUldV5h6vYHKVLYIVtLP0
+	 8XlwxVOW6przZo5xQaZnNnaa6vLCwsCMph6BhT/nRx6EGRLZn4u3kC9YRqG1SvdOhD
+	 OwUrAB66TxqUWJdlhrQ30lEZXBh6ISL7rWC4JHLatUFE0ibj3Z4gMMhrHNCZcGya4R
+	 o8IWVV799mMvaeNrLhxAD6RVPmpcdGrxdSgwIntFH6MxpNioFE8to4zwLJgtByyS/6
+	 z44Xm+0VJ6dfQ==
+Date: Sat, 12 Dec 2026 10:02:44 +0000
 From: =?UTF-8?Q?=D0=94=D0=B5=D0=BD=D0=B8=D1=81_=D0=AF=D0=BA=D0=BE=D0=B2?=
  =?UTF-8?Q?=D0=BB=D0=B5=D0=B2?= <mfthesun@vivaldi.net>
 To: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
@@ -61,8 +61,8 @@ Cc: Ayman Bagabas <ayman.bagabas@gmail.com>, Guenter Roeck
  Fuwei Xie <12313607@mail.sustech.edu.cn>,
  platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: [PATCH v4 3/4] platform/x86: huawei-wmi: add refresh rate toggle key
-Message-ID: <063be69bc6cc8de0db58b2fabad44496@vivaldi.net>
+Subject: [PATCH v4 4/4] hwmon: honor-fmi: add DRA-XX fan support
+Message-ID: <0cf34113373c343b2e68164997230b5e@vivaldi.net>
 X-Sender: mfthesun@vivaldi.net
 Content-Type: text/plain; charset=US-ASCII;
  format=flowed
@@ -76,39 +76,80 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 
- From 836aee0177f61672b38c1bb978c8aa33aa829390 Mon Sep 17 00:00:00 2001
+ From f9362d9a32252544e13d125f6ac2288f454fbb94 Mon Sep 17 00:00:00 2001
  From: Denis Yakovlev <mfthesun@vivaldi.net>
-Date: Thu, 10 Dec 2026 09:20:41 +0300
-Subject: [PATCH v4 3/4] platform/x86: huawei-wmi: add refresh rate 
-toggle key
+Date: Thu, 10 Dec 2026 09:21:46 +0300
+Subject: [PATCH v4 4/4] hwmon: honor-fmi: add DRA-XX fan support
 
-On the HONOR MagicBook Pro 16 (2024, DRA-XX) pressing Fn+R emits
-HWMI event 0x2a7 to toggle the display refresh rate.
+The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
+interface as the FMI-XX. Fan index is passed in byte 2 and RPM is 
+returned
+as a little-endian 16-bit value.
 
-Map 0x2a7 to KEY_REFRESH_RATE_TOGGLE so userspace can switch
-panel refresh rates.
+Extend the existing honor-fmi driver and its DMI table instead of adding
+a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
+keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
+name without introducing a competing userspace ABI.
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
+Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
 
 Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
 ---
-  drivers/platform/x86/huawei-wmi.c | 1 +
-  1 file changed, 1 insertion(+)
+  drivers/hwmon/Kconfig     |  4 ++--
+  drivers/hwmon/honor-fmi.c | 10 ++++++++--
+  2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/platform/x86/huawei-wmi.c 
-b/drivers/platform/x86/huawei-wmi.c
-index 19c3bcbf3..2793dd541 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -104,6 +104,7 @@ static const struct key_entry huawei_wmi_keymap[] = 
-{
-  	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
-  	/* Touchpad disabled by the EC, see 0x283 */
-  	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
-+	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
-  	/* Keyboard backlight mode changed by the EC (Fn+Space) */
-  	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
-  	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a..f437673a5 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2867,11 +2867,11 @@ config SENSORS_ASUS_EC
+  	  will be called asus_ec_sensors.
+
+  config SENSORS_HONOR_FMI
+-	tristate "HONOR FMI-XX fan monitor"
++	tristate "HONOR FMI-XX/DRA-XX fan monitor"
+  	depends on X86 && ACPI
+  	help
+  	  If you say yes here, you get support for fan speed monitoring on
+-	  the HONOR FMI-XX laptop through its firmware ACPI method.
++	  HONOR FMI-XX and DRA-XX laptops through the firmware ACPI method.
+
+  	  This driver can also be built as a module. If so, the module
+  	  will be called honor-fmi.
+diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
+index c43a736b9..0f596cb18 100644
+--- a/drivers/hwmon/honor-fmi.c
++++ b/drivers/hwmon/honor-fmi.c
+@@ -1,6 +1,6 @@
+  // SPDX-License-Identifier: GPL-2.0-only
+  /*
+- * Read-only fan monitoring for the HONOR FMI-XX.
++ * Read-only fan monitoring for the HONOR FMI-XX and DRA-XX.
+   *
+   * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
+   * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
+@@ -29,6 +29,12 @@ static const struct dmi_system_id 
+honor_fmi_dmi_table[] = {
+  			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
+  		},
+  	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
++		},
++	},
+  	{}
+  };
+  MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
+@@ -174,5 +180,5 @@ module_init(honor_fmi_init);
+  module_exit(honor_fmi_exit);
+
+  MODULE_AUTHOR("Nikita Dubrovskih <testname142@gmail.com>");
+-MODULE_DESCRIPTION("HONOR FMI-XX fan speed monitor");
++MODULE_DESCRIPTION("HONOR FMI-XX/DRA-XX fan speed monitor");
+  MODULE_LICENSE("GPL");
 -- 
 2.53.0
 
