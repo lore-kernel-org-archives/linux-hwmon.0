@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034469;
-	b=khciF7/0P9UurF0HCkZva4o1shSJP9xYF8+wI2xsv55m5cJX+QmX2cWj1qsYMcBNcbLF
-	 tKIuin7RVzmFcMm6GG5BqORt7mrXYIUSSzf5GqE0RmUUo4vdSeXWyWKeeMDYcWtCySuPz
-	 iof6oZeqAf4T0ORwGEQ2CEcGr06FmLK/u1/bM8Zd3uBkff6SCaXNwyfWsrMoHHxyVAAEj
-	 bhTHrtr/rgB8gSBZlAd/Dep5lkiuSGa0Ps0N/R/cf89bJ/HqGDk6I8IfVIT8S/mUT4SRg
-	 /TwSygTOUGGssQmxO6CbVWbTfYlYugXDyqM6nFuewUG46POYyagb9NymirgYakR/mTA==
+	t=1797034470;
+	b=2Nhx2nYXnuvQxpLlq1OLpfgSuyJu2BC9zUxJKiOqr9BxZFVBuiWHTq3J7lVJDusSJye8
+	 xd+DqO8QmY28/80ThHSVI3AE29VdXcTB6UfdW6ZvK+TVuGlC9CLdR2+t0jCTajnkqkQwL
+	 Nc+Od7dn9azHtL9vLlP7I42K/iQa8hvlMDRg1oNMvRt7kFgqe4FsV4TuhruESHTDg6Qqr
+	 qTeLT1ErRdIJmL0678e7rC1Yut+h94Hz8pQmcylMvo7LNm+TDpQUhIfBoLqIMZTxFqTEC
+	 S951uddG8+4gXXT8MfGrSTqH9KJ34BobVKRaT9TQyiDuzvwyqd18CLEjiK4LS4urElg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034470;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=d/WTDodcW8Ff7adanJdoFWomz493Z4eSmeLadScx1jA=;
-	b=lq+UHgjMx9KNe6HYYtgJWMOjH7T2qXmakrRLOuTncFT4OSnv86lKicMnVdVxI/KuRMmZ
-	 tXpEUf1ECRijwBm2zMDMBStgfhxq1vhfOd0joJ39/074MbClTc+Wl9vCg6I1jI01zvnfm
-	 bBsLRm5m+/zLe6dyay41mzw3ePvlvflEEtZJfEyCLXTgSjEdsFUUjZ8AQvOcAnoTAppaf
-	 ak9Hu7/sAxJtDJwSj5/rusFbAleMOh4Lc+9yqJwD6SnGpd+B0PNRsr/l/lhYRk7lznAOc
-	 vMcWyE61n8Wv5Xl3uLsz3WoklNbIKKYEitK/5OStEFFFQ2A/3nQJ7qSLG94TUG0Tdvw==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=FBYxtatQ6TihEJFuEtQ68DurTjDthF4bVjvFwGO6Qx4=;
+	b=pE6QDZ1+nZumnYSR+vNkH8S5cUDVI3xWNUCsrhiohNxn4UQRQ6UKQqsejlGWOzIDfJEP
+	 jCzqYCiOtMRf6EycdsyiZGgf1G+JNBb2Y9TWCySkP5V1cKbVWEKSA/miN+CU8BaOhRww5
+	 5PP25zay9fz6n3KWgj3UR9co53WEApJor53O8flCnzmMTEUrlLRKcCGRoy9B5qWb4EhEH
+	 sID9Ex+LALUh7ln53/6T2496zW43dkXev6ebcPPn06RnuMDVoFynq4P/G3c+65tV0wKfc
+	 bInHsVaRgC0x8xAVUzrGZ9I5KnWB+rTeJ0Z7JtV24onN6srWilJiMyCly4bLdK8kHjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rqamCmCk;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Q+ludMrK;
 	arc=none smtp.remote-ip=199.89.1.14
 Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6573D606A32D
-	for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 00:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6573D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD9B606A31D
+	for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 00:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FD9B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rqamCmCk
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Q+ludMrK
 Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmRl35Ts7z1XMlX7;
-	Sat, 12 Dec 2026 00:14:23 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jmRl65km8z1XMlXK;
+	Sat, 12 Dec 2026 00:14:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:mime-version:x-mailer:message-id:date
-	:date:subject:subject:from:from:received:received; s=mr01; t=
-	1797034458; x=1799626459; bh=d/WTDodcW8Ff7adanJdoFWomz493Z4eSmeL
-	adScx1jA=; b=rqamCmCkneCegujV1gD6uMbhsoMbMQw9CCqTeRGDlkxWCrY9T0b
-	q+izGpiDylK8kyCmz9XSYafZjdQsE44Pe/VGwTJPpHaOu+1rfMPVHbaf3VDgd2Fy
-	/NkrRrpJURVgcGnUT1r88Q4ZxT2GIZX8JuB/ZKlN8GNO425KVez3wzQpO31C/tIk
-	Sxg7FuIFK/vraCOSRs+BuTpB4bLUfO9k1LnWZAR1fDcwXCInSUuS3YhVGiD/Lj9d
-	Kp697uRnxiSMV2qAs5V/rJQRPJRNk/x5vkXvGle+LzYdNe/OAKwENrHiH2THkXAs
-	XmQybpvXl02CZa06PCbHWk5yH2UYgttLabA==
+	content-transfer-encoding:mime-version:references:in-reply-to
+	:x-mailer:message-id:date:date:subject:subject:from:from
+	:received:received; s=mr01; t=1797034463; x=1799626464; bh=FBYxt
+	atQ6TihEJFuEtQ68DurTjDthF4bVjvFwGO6Qx4=; b=Q+ludMrK+Bt2ep0CChcxS
+	0R0ikE06Lz8BbwtYxN0joA/gUiVGqkzYywadyD4x0syoGXkOBJEZ62liErSc2WlI
+	Pb6ETwEJ71uputsBGgWRNDQudxFc0Y5SRbgVAsF7vDZbhVh4YlND9u0TCNY+pl4U
+	DiOatVqvxN0Qa8hU9gjrVn/qoCv8SQ2dO0+XuQX2KzmT1ZgzfDeblvnh47lrtaxO
+	y58TACu94fmTj5qT3ubVFwP7Az/M0YiV0c1CA0SIaMpSBIZeuHDtq2QR0mmWhH9z
+	HexHIo34z7dcCHyOrSXAUxuPgxeaazyQiC8e+thTRFoY6Jkom3MktM0/mzsaIewO
+	g==
 X-Virus-Scanned: by MailRoute
 Received: from 011.lax.mailroute.net ([127.0.0.1])
  by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id b4ZQGnLQnhOC; Sat, 12 Dec 2026 00:14:18 +0000 (UTC)
+ id d3lDgsivnRlo; Sat, 12 Dec 2026 00:14:23 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmRkx4WQzz1XM30w;
-	Sat, 12 Dec 2026 00:14:17 +0000 (UTC)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jmRl01jzdz1XMfrq;
+	Sat, 12 Dec 2026 00:14:20 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
@@ -69,10 +70,12 @@ Cc: linux-hwmon@vger.kernel.org,
 	Benjamin Fair <benjaminfair@google.com>,
 	openbmc@lists.ozlabs.org,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH 00/23] hwmon: (npcm750-pwm-fan) Fix bugs, clean up, and enable context analysis
-Date: Fri, 11 Dec 2026 16:13:41 -0800
-Message-ID: <cover.1797033821.git.bvanassche@acm.org>
+Subject: [PATCH 05/23] hwmon: (npcm750-pwm-fan) Set cooling device fields before registration
+Date: Fri, 11 Dec 2026 16:13:46 -0800
+Message-ID: <0a500e066737900c0b89bbdd307dcd9dd1d385b7.1797034230.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <a069dd5c4cd061ec1a7b8e5a7380decf3152f0a5.1797034230.git.bvanassche@acm.org>
+References: <a069dd5c4cd061ec1a7b8e5a7380decf3152f0a5.1797034230.git.bvanassche@acm.org>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -84,94 +87,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Hi Guenter,
+npcm7xx_create_pwm_cooling() assigns cdev->data and cdev->pwm_port after
+calling devm_thermal_of_child_cooling_device_register(). Because the
+thermal core can invoke cooling callbacks such as
+npcm7xx_pwm_cz_set_cur_state() immediately upon registration, those
+callbacks can dereference a NULL cdev->data pointer.
 
-This patch series fixes several bugs and locking races in the Nuvoton
-NPCM7xx/NPCM8xx PWM and fan driver (drivers/hwmon/npcm750-pwm-fan.c),
-cleans up the driver and W=3D2 compiler warnings, and enables
-compiler-based lock context analysis.
+Initialize cdev->data and cdev->pwm_port before registering the thermal
+cooling device.
 
-Bug and locking fixes:
- - Patch 1 replaces a reused stack buffer passed to devm_request_irq()
-   with persistent per-IRQ strings allocated via devm_kasprintf().
- - Patches 2-4 and 10 serialize fan_cnt and fan_pls_per_rev reads in
-   npcm7xx_read_fan(), register clears and capture setup in
-   npcm7xx_fan_polling(), and fan channel enabling in
-   npcm7xx_en_pwm_fan() under the per-module spinlock.
- - Patch 5 initializes cdev->data and cdev->pwm_port before registering
-   the thermal cooling device.
- - Patch 6 parses 4-byte-aligned cooling-levels DT properties as 32-bit
-   cells per the DT binding, falling back to 8-bit reads only for
-   legacy /bits/ 8 nodes.
- - Patches 7-8 bounds-check DT PWM channel (reg) and fan-tach-ch
-   indices and widen the fan-tach-ch loop counter from u8 to int.
- - Patch 9 skips cooling device setup when CONFIG_THERMAL_OF is disabled
-   so probe does not fail with -ENODEV.
- - Patch 13 passes &data->fan_module[i] as the IRQ dev_id instead of
-   computing module =3D irq - data->fan_irq[0].
+The bug was found by code inspection and has not been reproduced.
 
-Cleanups and warning fixes:
- - Patches 11-12 convert npcm7xx_fan_isr() to guard(spinlock_irqsave)
-   and group each fan module's spinlock and comparator state into
-   struct npcm7xx_fan_module.
- - Patches 14-15 free the temporary fan_ch buffer on return with
-   __free(kfree) and drop the write-only cdev[] array.
- - Patches 16-21 fix W=3D2 -Wshadow and -Wunused-macros warnings, use
-   dev_err_probe() for clock lookups and dev_info()/%u for the probe
-   log, fix identifier typos, and clean up header inclusions.
+Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+---
+ drivers/hwmon/npcm750-pwm-fan.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Compiler context analysis:
- - Patches 22-23 add __guarded_by(&lock), __must_hold(), and
-   scoped_guard(spinlock_init, ...) annotations and enable
-   CONTEXT_ANALYSIS_npcm750-pwm-fan.o :=3D y in drivers/hwmon/Makefile.
- - Enabling context analysis lets Clang verify at compile time that
-   lock/unlock calls match function annotations and that __guarded_by()
-   members are accessed only while holding the protecting lock (see
-   Documentation/dev-tools/context-analysis.rst).
-
-Note that the bugs and races fixed in patches 2, 4-9, and 13 were found
-by code inspection and have not been reproduced on hardware. An AI coding
-assistant has been used to prepare these patches and also this cover lett=
-er.
-
-Please consider this patch series for the next merge window.
-
-Thanks,
-
-Bart.
-
-Bart Van Assche (23):
-  hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-  hwmon: (npcm750-pwm-fan) Serialize fan_cnt reads in npcm7xx_read_fan
-  hwmon: (npcm750-pwm-fan) Return early in npcm7xx_fan_start_capture()
-  hwmon: (npcm750-pwm-fan) Serialize fan polling register and state
-    updates
-  hwmon: (npcm750-pwm-fan) Set cooling device fields before registration
-  hwmon: (npcm750-pwm-fan) Parse cooling-levels as 32-bit DT cells
-  hwmon: (npcm750-pwm-fan) Validate DT PWM channel index
-  hwmon: (npcm750-pwm-fan) Validate fan-tach-ch indices and loop counter
-  hwmon: (npcm750-pwm-fan) Skip cooling device setup when THERMAL_OF is
-    off
-  hwmon: (npcm750-pwm-fan) Hold fan_lock when enabling fan channels
-  hwmon: (npcm750-pwm-fan) Use guard(spinlock_irqsave) in
-    npcm7xx_fan_isr
-  hwmon: (npcm750-pwm-fan) Group per-module fan state in a struct
-  hwmon: (npcm750-pwm-fan) Pass fan_module pointer as IRQ dev_id
-  hwmon: (npcm750-pwm-fan) Free temporary fan_ch buffer on return
-  hwmon: (npcm750-pwm-fan) Remove write-only cdev array
-  hwmon: (npcm750-pwm-fan) Rename _data parameters to fix -Wshadow
-  hwmon: (npcm750-pwm-fan) Remove unused register and bit macros
-  hwmon: (npcm750-pwm-fan) Use dev_err_probe() for clock lookup failures
-  hwmon: (npcm750-pwm-fan) Use dev_info() and %u for probe log
-  hwmon: (npcm750-pwm-fan) Fix identifier typos
-  hwmon: (npcm750-pwm-fan) Clean up header inclusions
-  hwmon: (npcm750-pwm-fan) Add lock context annotations
-  hwmon: (npcm750-pwm-fan) Enable compiler context analysis
-
- drivers/hwmon/Makefile          |   1 +
- drivers/hwmon/npcm750-pwm-fan.c | 448 +++++++++++++++++++-------------
- 2 files changed, 267 insertions(+), 182 deletions(-)
-
-
-base-commit: 4ec72f133408234710423aa2978cb6645137ea93
-
+diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
+fan.c
+index 3c7c472eb568..a01933018936 100644
+--- a/drivers/hwmon/npcm750-pwm-fan.c
++++ b/drivers/hwmon/npcm750-pwm-fan.c
+@@ -871,6 +871,9 @@ static int npcm7xx_create_pwm_cooling(struct device *=
+dev,
+ 	snprintf(cdev->name, THERMAL_NAME_LENGTH, "%pOFn%d", child,
+ 		 pwm_port);
+=20
++	cdev->data =3D data;
++	cdev->pwm_port =3D pwm_port;
++
+ 	cdev->tcdev =3D devm_thermal_of_child_cooling_device_register(dev, chil=
+d,
+ 								    cdev->name,
+ 								    cdev,
+@@ -878,9 +881,6 @@ static int npcm7xx_create_pwm_cooling(struct device *=
+dev,
+ 	if (IS_ERR(cdev->tcdev))
+ 		return PTR_ERR(cdev->tcdev);
+=20
+-	cdev->data =3D data;
+-	cdev->pwm_port =3D pwm_port;
+-
+ 	data->cdev[pwm_port] =3D cdev;
+=20
+ 	return 0;
