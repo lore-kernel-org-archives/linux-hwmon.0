@@ -1,69 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797102735;
-	b=Vx70RVGqcY7Rtu6fWLdVrsrbtdKXRDvcSx5bgmpucdLDcrIGm9pAOP8JONE7o8rG7Zn6
-	 NRASvvgYOztjqev27Iq7YFoAE5kYt2xiitTm40es9bWu54/1bm5JUrDigtmWNytNXUi94
-	 5u6St5diPgtaioPGRvcrOcVeULZ1xneqRRa9J4RGLZDXEypkW+YlLRSW1ZJyjq5IwYOSy
-	 nS+tFY74WKw8/uucElZHoUZlX5LKVXYFIqlqEXZWi4NETTuznkALpIFGDEgKP+m6Wcud2
-	 A5FYMztd2QltPUduM9GWz69U3RKOWe8v3e0fSnsJ//E0kEgVcQIhocwMbz/3DnzKTWw==
+	t=1797102845;
+	b=Og8iAAt5vkXcONTC6DvJ7Z1MKZTDoeeT7FqZa9t68G1P9Ys3zL3RF3VS/QmXVYasMA4q
+	 UJErxFt64h0O7poY8xVK0qjsrXfXossF1ejAdXBOfIKzUEexWCXC4xUOFfdCfOaT9aGgV
+	 JGMGYB2/L34N0p/ViXxGl4C13YhBDd2lGMk0c0R9SMegNV8rm07unb1+9lCQyMpTeWN9Q
+	 a9rFJio7zsN7fP3GISjyOqqT/4be9ujJWz+Knyr4loRUG6+V4rAFNxAGgOepe1Gdyof0M
+	 rN9JijvmDGVB0iMdsaprFg7+VIJ9lbnY68cUDmc79AyeVOxc7rA17TE03R5uiq3jeBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797102735;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=C5Zbmg65kSOeDiw4xu+G1Ylwi/Xvfc91g/ylPa90xZE=;
-	b=EUut3pKNcDHGNVQSKUbUqTkF/z5cKXWYss/DZbZdbfEbsAGMEqhS9F2W8yYzu82S3PWY
-	 VpQ/w0aOQ1pMxHBT2kuIQhcCow+69tNdtgUa8JTSwB7R/WfgiGHWJuYWnhfCdbD4asNJg
-	 0zTnBhvu9IZETh6Kzf3sqt4829VZzFWTJuU7s1foeglwAUXtEoZFZSX2731+neQgV/VXR
-	 IROISuFADXcMGmqeXU8mo+grS1qBtupX0N3lXoGoj2BLSXnkuOYYMmCdJjH+fw3ihgU0a
-	 loHvb+JphsSb/4tMgwfCglm6oc78LHFffkr5TSpiIw8b8D8H32+ML3W2oVpku4HqJrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797102845;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DynP0Mvo0z69cmde3MiP9ueqsX53FiFbwlobSFnrJL8=;
+	b=cbSEGqe59ZcUFlIPUDM/25tpctlxOEwxrpy9+thmLKFtx9dPLsQU9NRSycpQEt6m033Y
+	 K3NaAVfxEDAx/s49W3WnIApZA0hcVbrcCwFTbkSci2NkM1mGwIjF+enmhV9jtilQwMNdx
+	 1J0NkPTENDAk/4Oe73PaN6VIg29dFkR96DdfvTH2Ew1loSC1ebfHQIcMCFpKbUn3CRZgP
+	 4ktGB9+02zsGtYM/X9YZJJBK5v6TPpHWcD6uUWl1AcE0b2qKZkKd4rKnj4GPAvkcuHiug
+	 aBZFlEQDhacv1OH/o751z7+31nGG9Zl8WU/GRgBwTRbTWYnYdwrjUNXuh/mIhlMhH8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=UAE5TyK0;
-	arc=none smtp.remote-ip=31.44.14.19
-Received: from forward503d.mail.yandex.net (forward503d.mail.yandex.net [31.44.14.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uD1kYgTZ;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 009B8606A33A;
-	Sat, 12 Dec 2026 19:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 009B8606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D339A606A31D
+	for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 19:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D339A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=UAE5TyK0
-Received: from mail-nwsmtp-smtp-production-main-65 (mail-nwsmtp-smtp-production-main-65.yp-c.yandex.net)
-	by forward503d.mail.yandex.net (postfix) with ESMTPS id BE8D6100042;
-	Sat, 12 Dec 2026 22:12:11 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-65 with ESMTPSA id 8CbgUngt1a60-Wikqht70;
-	Sat, 12 Dec 2026 22:12:11 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797102731; bh=C5Zbmg65kSOeDiw4xu+G1Ylwi/Xvfc91g/ylPa90xZE=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=UAE5TyK0oqHX1GhSVR6j5D52gfTgDD7wFKZhG4ZQHwBQZ6q/qCsW9LTVcepSt3aad
-	 CyDkw9jl8AMomv1pyl+3wNxCrvdWppgoyQW1xvsuf3ChkpdQln1cPSWWncxnbKQ5Gr
-	 +VpJ+e+JGQ/FtKQpJ6DUim1ZumveuVpAFG53V1eQ=
-Authentication-Results: mail-nwsmtp-smtp-production-main-65; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Nikita Dubrovskih <testname142@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uD1kYgTZ
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38190551625so3056736eec.1
+        for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 11:14:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797102844; x=1797707644; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DynP0Mvo0z69cmde3MiP9ueqsX53FiFbwlobSFnrJL8=;
+        b=uD1kYgTZJhZCdsQxBfvGJGf5sk4idfyoMAGu7Te3IWdr098aM8OZI5TtakIshfLvkn
+         /jE/l4qwIeXNThe1vAmpCGriwG2zJh5cq2wpAeQwJiuuJY3cwQpq27miOTE7rRGTCbzo
+         c21aEoaY+hBflztitG1n51ZWxh4r0dT77OMrIkNGROxvG7YCVHJW5JkBd/9D6gbkr8uB
+         Lb1MCFQTpt3FSwhm3H8T43gJIq2ON0IuikhTWS2lQxxTjZjSghWYztJKO4sL7d+1dLcC
+         VZWqWxD0Xj5j4uP29VaEI7ezXb4WR9F0VODeQf9Nwg73Q72497e1GkvJ2exu/fEdK/lA
+         qZXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797102844; x=1797707644;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DynP0Mvo0z69cmde3MiP9ueqsX53FiFbwlobSFnrJL8=;
+        b=LjDI66p15IetrcAdhGoqpAx1e+KFCn4XY/reNIQvLNePFb2cEhROQhFXMhPVJL/SBs
+         A4MedzvhPVYUmNXaHWV2HOP9/cMHzzjgdYy67/rZ5yVPGErAFbjcsLSmiieNsQYPRB8f
+         D28mgZO5E75V8FGw9GqqHXRuni9BXMr/wuO3JYtVHZWUKu/XYvkB7bqjpTM8JrgXwI4d
+         zRw95XJDNj1JM1x4xtVNgayb67TW6MtFMGorkIbgZkyg5/wXm0Q9uLcYP/u2VuspTB+N
+         JknzyTnX+Osey5WWPvjtVHYLl/fEl6X1K0/qxZlCqB22SBHk6w48Zr438Jxd/W5byqaN
+         FgVA==
+X-Gm-Message-State: AB4q+uFZG2bXI0uZbwjSXFvaaJ5OeKnXmkST9NlEQEmoWqQBk5xaPQeo
+	sgM3Km1Njn1AKnQEG/YwV/0ciuTSL/K25P/NRB4HbZ4xjy7yoAv1yTHZ4swOZrvx
+X-Gm-Gg: AZFdTZdAtc3IOkTasMwRfwwD7YwrwaCOzsVpzEA3q/ZYoJDiFzaFj/IzjP8YIINYabJ
+	CrBFtFlTythw3En1rXCnYqkDgxTqyLE6daATN7GqNvmjKsmHETzuLzuADbk+FDsjCIHmQoCP+yO
+	a+VV8Wfit1HUUyRXhesuuOyDnxNIU37cB/PXAfaVE5MFtCo+dAjZgjEnZZuJo4g6cq/Sv6MRt8X
+	ClTpotBzl46tL8dOp5OOr6xtG1yc10c3momiSAJ6TazEYd2HTg3WwCRQqEBMgGW4AkJAnW+f3kK
+	L6RZThgiyC1ZCDDqoCoWA+BpyIO3jXX9y1yHyPKHD4oQwXFYNS6GZLi0RPJyFnym3QMnjg/TmYm
+	e2k7W7HHk+zbDjG1XzSoyGUU4gwjsgihLFj2KkPYHjZoHPVgDzJhx09FOzKeDkOIBW96WNah6yD
+	Gf+MkusxVeck5LkPoUWWblCpwPQxWlNCOgngjJym6Fe7NyyU4SLwuYB+StKcVi3ZuwxZ0pPs0Hl
+	k2GGaXRVQI0fhP0u7HcjZml5pkSS1tx0s4wCIogrMgRmVOuRqAvjSCcbPT0u/zyRBqeYD6HTgb+
+	IIO3luKryeAGqs57bGrLc8J30CSeg9p9ensAVdOt/6W82BhClV/9w36tUZKp2zz09u1kvdDR3Hb
+	4eiF3IucutOMSl6UCnYARJ5XMGA52tgE4RoRUEtZ/hVSrhxa4Esq4ghN7aeKlvapl1Kg+MS0627
+	ul3OEarDiSOGmnvc8mpXHFa6ScX06MMANk42GNmNS573DLfu8mYm1a9ULzfsxYcCaTUM7V0+I2s
+	+9SJkjdwaYaf+A=
+X-Received: by 2002:a05:7301:2c84:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-389f6457741mr2673310eec.31.1797102843735;
+        Sat, 12 Dec 2026 11:14:03 -0800 (PST)
+Received: from seppy (wsip-184-191-139-12.ph.ph.cox.net. [184.191.139.12])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm11047542eec.26.2026.12.12.11.14.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 11:14:03 -0800 (PST)
+From: Ethan Jimmy <duhxu0@gmail.com>
+To: linux-hwmon@vger.kernel.org
+Cc: linux@roeck-us.net,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v8 2/4] platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-Date: Sat, 12 Dec 2026 22:05:58 +0300
-Message-ID: <20261212190600.370177-3-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212190600.370177-1-denis@mfthesun.ru>
-References: <20261212190600.370177-1-denis@mfthesun.ru>
+	Ethan Jimmy <duhxu0@gmail.com>
+Subject: [PATCH v2] hwmon: (acer-aspire14-ec) Add platform profile support
+Date: Sat, 12 Dec 2026 12:14:00 -0700
+Message-ID: <20261212191400.6926-1-duhxu0@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,398 +99,336 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
+The embedded controller has a performance profile setting that selects
+the firmware fan curves. The EC reports one of three modes: silent,
+normal or performance.
 
-HONOR MagicBook laptops such as the MagicBook Pro 16 (2024, DRA-XX)
-control keyboard backlight via the HWMI methods \GKBM (0x1306), \SKBM
-(0x1406), \GKBT (0x1206) and \SKBT (0x1106), and emit WMI events
-0x2b1-0x2b4 when Fn+Space cycles modes (off, low, high, auto).
+Register a platform profile handler with quiet, balanced and
+performance profiles, mapped to those modes. Reading the profile sends
+a GET command for the performance mode; writing it sends a SET command
+with the mode as argument.
 
-Register a platform::kbd_backlight LED class device with max_brightness=2
-(0=off, 1=low, 2=high) using LED_BRIGHT_HW_CHANGED when \GKBM/\SKBM
-are present and report a known mode, and expose stop_timeout when
-\GKBT/\SKBT are present.
+Fan and profile access both talk to the EC with a SET_REPORT followed
+by a GET_REPORT, and their callbacks can run concurrently. Move the
+exchange into a shared helper and serialize it with the hwmon lock.
 
-The driver has no PM callbacks and leaves the EC state untouched during
-suspend/resume. The firmware preserves raw modes, including AUTO, across
-s2idle. The stop_timeout ABI accepts decimal values with s/m/h/d suffixes
-and reads back in seconds with an s suffix.
+The new code depends on ACPI, so add that dependency and select
+ACPI_PLATFORM_PROFILE.
 
-Tested on HONOR MagicBook Pro 16 DRA-XX, including HIGH, OFF and AUTO
-across suspend/resume.
+Runtime tested on an Acer Aspire A14-52MT.
 
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+Signed-off-by: Ethan Jimmy <duhxu0@gmail.com>
+
 ---
- .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
- drivers/platform/x86/huawei-wmi.c             | 280 +++++++++++++++++-
- 2 files changed, 284 insertions(+), 8 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+Changes in v2:
+- Use the hwmon lock instead of a private mutex.
+- Unregister the platform profile handler before stopping the HID device.
+---
+ Documentation/hwmon/acer-aspire14-ec.rst |  30 ++++-
+ drivers/hwmon/Kconfig                    |   8 +-
+ drivers/hwmon/acer-aspire14-ec.c         | 143 ++++++++++++++++++++---
+ 3 files changed, 161 insertions(+), 20 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-new file mode 100644
-index 000000000..11757daa7
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-@@ -0,0 +1,12 @@
-+What:		/sys/class/leds/platform::kbd_backlight/stop_timeout
-+Date:		December 2026
-+KernelVersion:	7.5
-+Contact:	platform-driver-x86@vger.kernel.org
-+Description:
-+		Read/write keyboard backlight auto-off timeout, provided by
-+		the huawei-wmi driver. Accepted values are 0..65535 seconds,
-+		with an optional suffix: 's' (seconds), 'm' (minutes),
-+		'h' (hours), or 'd' (days). Values are parsed in decimal.
-+		Writing 0 or 0s disables automatic turn-off. Reading returns
-+		the timeout in seconds followed by 's' (for example, "30s").
-+		Exposed only when the ACPI \GKBT and \SKBT methods are present.
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 6671bdca1..13c820b41 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -39,6 +39,10 @@ enum {
- 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
- 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
-+	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
-+	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
-+	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
-+	KBDLIGHT_MODE_SET		= 0x00001406, /* \SKBM */
+diff --git a/Documentation/hwmon/acer-aspire14-ec.rst b/Documentation/hwmon/acer-aspire14-ec.rst
+index 73acfb181c39..fd81b441cba6 100644
+--- a/Documentation/hwmon/acer-aspire14-ec.rst
++++ b/Documentation/hwmon/acer-aspire14-ec.rst
+@@ -28,7 +28,35 @@ Aspire A14-52M and A14-52MT this driver provides both the keyboard and
+ the fan sensor.
+ 
+ Fan speed is reported in RPM through the standard hwmon attribute
+-``fan1_input``. The driver does not change fan speed.
++``fan1_input``. The driver does not set fan speed directly.
++
++The driver also exposes the performance profile of the embedded
++controller as a platform profile handler. The available profiles are
++``quiet``, ``balanced`` and ``performance``, mapped to the EC's
++``silent``, ``normal`` and ``performance`` modes. The mode selects the
++firmware fan curves used by the EC.
++
++Platform profile
++----------------
++
++The handler is registered as a platform profile class device named
++``acer-aspire14-ec``. Its ``choices`` attribute lists the supported
++profiles and its ``profile`` attribute reads or changes the active
++one::
++
++  /sys/class/platform-profile/platform-profile-X/choices
++  /sys/class/platform-profile/platform-profile-X/profile
++
++The platform profile core also exposes the registered handlers
++through the ACPI interface::
++
++  /sys/firmware/acpi/platform_profile_choices
++  /sys/firmware/acpi/platform_profile
++
++When more than one handler is registered, the ACPI interface only
++lists the profiles common to all of them, and shows ``custom`` while
++they are set to different profiles. See
++Documentation/userspace-api/sysfs-platform_profile.rst for details.
+ 
+ Sysfs entries
+ -------------
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index cd1478ada259..287f8dcb2465 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -68,11 +68,13 @@ config SENSORS_ABITUGURU3
+ 	  will be called abituguru3.
+ 
+ config SENSORS_ACER_ASPIRE14_EC
+-	tristate "Acer Aspire 14 AI EC fan sensor"
++	tristate "Acer Aspire 14 AI EC fan sensor and performance profile"
+ 	depends on HID
+ 	depends on X86 || COMPILE_TEST
+ 	depends on DMI || COMPILE_TEST
+ 	depends on I2C_HID_ACPI || I2C_HID_OF || COMPILE_TEST
++	depends on ACPI
++	select ACPI_PLATFORM_PROFILE
+ 	help
+ 	  If you say yes here you get support for reading the fan
+ 	  speed from the embedded controller on the Acer Aspire 14 AI
+@@ -80,6 +82,10 @@ config SENSORS_ACER_ASPIRE14_EC
+ 	  device (vendor 0x1025, product 0x174b) that also provides the
+ 	  keyboard. Fan speed is read-only.
+ 
++	  The embedded controller also provides the performance profile
++	  (quiet, balanced or performance), which selects the firmware
++	  fan curves.
++
+ 	  The same product id is used by other Acer keyboards. This driver
+ 	  registers only on the Aspire A14-52M and A14-52MT, where it also
+ 	  provides the keyboard. Other machines stay with hid-generic.
+diff --git a/drivers/hwmon/acer-aspire14-ec.c b/drivers/hwmon/acer-aspire14-ec.c
+index 58a60f1c6d4d..1fe2bb870330 100644
+--- a/drivers/hwmon/acer-aspire14-ec.c
++++ b/drivers/hwmon/acer-aspire14-ec.c
+@@ -13,10 +13,12 @@
+  * reply carries a little-endian status word, command id, and RPM.
+  */
+ 
++#include <linux/bitops.h>
+ #include <linux/dmi.h>
+ #include <linux/hid.h>
+ #include <linux/hwmon.h>
+ #include <linux/module.h>
++#include <linux/platform_profile.h>
+ #include <linux/string.h>
+ #include <linux/unaligned.h>
+ 
+@@ -24,30 +26,39 @@
+ #define ACER_ASPIRE14_PID 0x174b
+ #define ACER_ASPIRE14_REPORT_ID 0xa0
+ #define ACER_ASPIRE14_PREFIX 0xa0
+-#define ACER_ASPIRE14_CMD_MARK 0x02
+ #define ACER_ASPIRE14_RPM_OFFSET 8
+ #define ACER_ASPIRE14_MIN_REPLY (ACER_ASPIRE14_RPM_OFFSET + sizeof(u16))
+ #define ACER_ASPIRE14_STATUS_OK 0xe000
++#define ACER_ASPIRE14_CMD_PERF_MODE 0x0001
+ #define ACER_ASPIRE14_CMD_FAN_RPM 0x0008
+ 
++#define ACER_ASPIRE14_OP_SET 0x01
++#define ACER_ASPIRE14_OP_GET 0x02
++#define ACER_ASPIRE14_FAN_TACH 0x02
++
++#define ACER_ASPIRE14_MODE_PERFORMANCE 0x00
++#define ACER_ASPIRE14_MODE_NORMAL 0x01
++#define ACER_ASPIRE14_MODE_SILENT 0x02
++
+ struct acer_aspire14_data {
+ 	struct hid_device *hdev;
+ 	struct device *hwmon_dev;
++	struct device *ppdev;
+ 	u8 *buf;
+ 	u32 report_len;
  };
  
- union hwmi_arg {
-@@ -65,6 +69,8 @@ struct huawei_wmi {
+-static int acer_aspire14_fan_rpm(struct acer_aspire14_data *data, long *val)
++static int acer_aspire14_exchange(struct acer_aspire14_data *data, u16 command,
++				  u8 op, u8 arg)
+ {
+-	u16 status, command_id;
+ 	int ret;
  
- 	struct huawei_wmi_debug debug;
- 	struct led_classdev cdev;
-+	struct led_classdev kbd_cdev;
-+	bool kbd_available;
- 	struct device *dev;
+ 	memset(data->buf, 0, data->report_len);
+ 	data->buf[0] = ACER_ASPIRE14_REPORT_ID;
+ 	data->buf[2] = ACER_ASPIRE14_PREFIX;
+-	put_unaligned_le16(ACER_ASPIRE14_CMD_FAN_RPM, &data->buf[3]);
+-	data->buf[5] = ACER_ASPIRE14_CMD_MARK;
+-	data->buf[6] = ACER_ASPIRE14_CMD_MARK;
++	put_unaligned_le16(command, &data->buf[3]);
++	data->buf[5] = op;
++	data->buf[6] = arg;
  
- 	struct mutex wmi_lock;
-@@ -94,6 +100,11 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
- 	/* Touchpad disabled by the EC, see 0x283 */
- 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
-+	/* Keyboard backlight mode changed by the EC (Fn+Space) */
-+	{ KE_IGNORE, 0x2b1, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b2, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b3, { KEY_KBDILLUMTOGGLE } },
-+	{ KE_IGNORE, 0x2b4, { KEY_KBDILLUMTOGGLE } },
- 	// Ignore Ambient Light Sensoring
- 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
- 	{ KE_END,	 0 }
-@@ -311,6 +322,236 @@ static int huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
- 	}
- }
+ 	ret = hid_hw_raw_request(data->hdev, ACER_ASPIRE14_REPORT_ID, data->buf,
+ 				 data->report_len, HID_FEATURE_REPORT,
+@@ -67,12 +78,23 @@ static int acer_aspire14_fan_rpm(struct acer_aspire14_data *data, long *val)
+ 	if (ret < ACER_ASPIRE14_MIN_REPLY)
+ 		return -EIO;
  
-+#define HWMI_KBD_MODE_OFF	0x02
-+#define HWMI_KBD_MODE_LOW	0x03
-+#define HWMI_KBD_MODE_HIGH	0x04
-+#define HWMI_KBD_MODE_AUTO	0x10
+-	status = get_unaligned_le16(&data->buf[1]);
+-	command_id = get_unaligned_le16(&data->buf[3]);
+-	if (status != ACER_ASPIRE14_STATUS_OK ||
+-	    command_id != ACER_ASPIRE14_CMD_FAN_RPM)
++	if (get_unaligned_le16(&data->buf[1]) != ACER_ASPIRE14_STATUS_OK ||
++	    get_unaligned_le16(&data->buf[3]) != command)
+ 		return -EIO;
+ 
++	return 0;
++}
 +
-+static int huawei_wmi_kbd_mode_to_brightness(u8 mode)
++static int acer_aspire14_fan_rpm(struct acer_aspire14_data *data, long *val)
 +{
++	int ret;
++
++	ret = acer_aspire14_exchange(data, ACER_ASPIRE14_CMD_FAN_RPM,
++				     ACER_ASPIRE14_OP_GET,
++				     ACER_ASPIRE14_FAN_TACH);
++	if (ret)
++		return ret;
++
+ 	*val = get_unaligned_le16(&data->buf[ACER_ASPIRE14_RPM_OFFSET]);
+ 	return 0;
+ }
+@@ -106,6 +128,80 @@ static const struct hwmon_chip_info acer_aspire14_chip_info = {
+ 	.info = acer_aspire14_info,
+ };
+ 
++static int acer_aspire14_profile_probe(void *drvdata, unsigned long *choices)
++{
++	set_bit(PLATFORM_PROFILE_QUIET, choices);
++	set_bit(PLATFORM_PROFILE_BALANCED, choices);
++	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
++
++	return 0;
++}
++
++static int acer_aspire14_profile_get(struct device *dev,
++				     enum platform_profile_option *profile)
++{
++	struct acer_aspire14_data *data = dev_get_drvdata(dev);
++	u8 mode;
++	int ret;
++
++	guard(hwmon_lock)(data->hwmon_dev);
++
++	ret = acer_aspire14_exchange(data, ACER_ASPIRE14_CMD_PERF_MODE,
++				     ACER_ASPIRE14_OP_GET, 0);
++	if (ret)
++		return ret;
++
++	mode = data->buf[5];
++
 +	switch (mode) {
-+	case HWMI_KBD_MODE_OFF:
-+		return 0;
-+	case HWMI_KBD_MODE_LOW:
-+	case HWMI_KBD_MODE_AUTO:
-+		return 1;
-+	case HWMI_KBD_MODE_HIGH:
-+		return 2;
++	case ACER_ASPIRE14_MODE_SILENT:
++		*profile = PLATFORM_PROFILE_QUIET;
++		break;
++	case ACER_ASPIRE14_MODE_NORMAL:
++		*profile = PLATFORM_PROFILE_BALANCED;
++		break;
++	case ACER_ASPIRE14_MODE_PERFORMANCE:
++		*profile = PLATFORM_PROFILE_PERFORMANCE;
++		break;
 +	default:
 +		return -EINVAL;
 +	}
-+}
 +
-+static int huawei_wmi_kbd_mode_get(u8 *mode)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(KBDLIGHT_MODE_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	*mode = ret[1];
 +	return 0;
 +}
 +
-+static int huawei_wmi_kbd_mode_set(u8 mode)
++static int acer_aspire14_profile_set(struct device *dev,
++				     enum platform_profile_option profile)
 +{
-+	union hwmi_arg arg;
-+
-+	arg.cmd = KBDLIGHT_MODE_SET;
-+	arg.args[2] = mode;
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
-+static enum led_brightness huawei_wmi_kbd_led_get(struct led_classdev *led_cdev)
-+{
++	struct acer_aspire14_data *data = dev_get_drvdata(dev);
 +	u8 mode;
-+	int b;
 +
-+	if (huawei_wmi_kbd_mode_get(&mode))
-+		return 0;
-+
-+	b = huawei_wmi_kbd_mode_to_brightness(mode);
-+	return b < 0 ? 0 : b;
-+}
-+
-+static int huawei_wmi_kbd_led_set(struct led_classdev *led_cdev,
-+				  enum led_brightness brightness)
-+{
-+	static const u8 modes[] = {
-+		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW, HWMI_KBD_MODE_HIGH,
-+	};
-+
-+	if (brightness >= ARRAY_SIZE(modes))
-+		return -EINVAL;
-+
-+	return huawei_wmi_kbd_mode_set(modes[brightness]);
-+}
-+
-+static int huawei_wmi_kbd_timeout_get(u16 *seconds)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(KBDLIGHT_TIMEOUT_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	*seconds = ret[1] | (ret[2] << 8);
-+	return 0;
-+}
-+
-+static int huawei_wmi_kbd_timeout_set(u16 seconds)
-+{
-+	union hwmi_arg arg;
-+
-+	arg.cmd = KBDLIGHT_TIMEOUT_SET;
-+	arg.args[2] = seconds & 0xff;
-+	arg.args[3] = (seconds >> 8) & 0xff;
-+	return huawei_wmi_cmd(arg.cmd, NULL, 0);
-+}
-+
-+static ssize_t stop_timeout_show(struct device *dev,
-+				 struct device_attribute *attr, char *buf)
-+{
-+	u16 seconds = 0;
-+	int err;
-+
-+	err = huawei_wmi_kbd_timeout_get(&seconds);
-+	if (err)
-+		return err;
-+
-+	return sysfs_emit(buf, "%us\n", seconds);
-+}
-+
-+static ssize_t stop_timeout_store(struct device *dev,
-+				  struct device_attribute *attr,
-+				  const char *buf, size_t count)
-+{
-+	u32 multiplier = 1;
-+	u32 seconds = 0;
-+	size_t len = count;
-+	u32 max;
-+	int err;
-+	size_t i;
-+
-+	if (len && buf[len - 1] == '\n')
-+		len--;
-+
-+	if (len) {
-+		switch (buf[len - 1]) {
-+		case 's':
-+			len--;
-+			break;
-+		case 'm':
-+			multiplier = 60;
-+			len--;
-+			break;
-+		case 'h':
-+			multiplier = 3600;
-+			len--;
-+			break;
-+		case 'd':
-+			multiplier = 86400;
-+			len--;
-+			break;
-+		}
++	switch (profile) {
++	case PLATFORM_PROFILE_QUIET:
++		mode = ACER_ASPIRE14_MODE_SILENT;
++		break;
++	case PLATFORM_PROFILE_BALANCED:
++		mode = ACER_ASPIRE14_MODE_NORMAL;
++		break;
++	case PLATFORM_PROFILE_PERFORMANCE:
++		mode = ACER_ASPIRE14_MODE_PERFORMANCE;
++		break;
++	default:
++		return -EOPNOTSUPP;
 +	}
 +
-+	if (!len)
-+		return -EINVAL;
++	guard(hwmon_lock)(data->hwmon_dev);
 +
-+	max = U16_MAX / multiplier;
-+	for (i = 0; i < len; i++) {
-+		u32 digit;
-+
-+		if (buf[i] < '0' || buf[i] > '9')
-+			return -EINVAL;
-+
-+		digit = buf[i] - '0';
-+		if (seconds > max / 10 ||
-+		    (seconds == max / 10 && digit > max % 10))
-+			return -ERANGE;
-+		seconds = seconds * 10 + digit;
-+	}
-+
-+	err = huawei_wmi_kbd_timeout_set(seconds * multiplier);
-+	if (err)
-+		return err;
-+
-+	return count;
++	return acer_aspire14_exchange(data, ACER_ASPIRE14_CMD_PERF_MODE,
++				      ACER_ASPIRE14_OP_SET, mode);
 +}
 +
-+static DEVICE_ATTR_RW(stop_timeout);
-+
-+static umode_t huawei_wmi_kbd_attr_is_visible(struct kobject *kobj,
-+					      struct attribute *attr, int n)
-+{
-+	if (!acpi_has_method(NULL, "\\GKBT") || !acpi_has_method(NULL, "\\SKBT"))
-+		return 0;
-+
-+	return attr->mode;
-+}
-+
-+static struct attribute *huawei_wmi_kbd_attrs[] = {
-+	&dev_attr_stop_timeout.attr,
-+	NULL
++static const struct platform_profile_ops acer_aspire14_profile_ops = {
++	.probe = acer_aspire14_profile_probe,
++	.profile_get = acer_aspire14_profile_get,
++	.profile_set = acer_aspire14_profile_set,
 +};
 +
-+static const struct attribute_group huawei_wmi_kbd_group = {
-+	.is_visible = huawei_wmi_kbd_attr_is_visible,
-+	.attrs = huawei_wmi_kbd_attrs,
-+};
-+
-+static const struct attribute_group *huawei_wmi_kbd_groups[] = {
-+	&huawei_wmi_kbd_group,
-+	NULL
-+};
-+
-+static void huawei_wmi_kbd_led_setup(struct device *dev)
-+{
-+	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-+	u8 mode = 0;
-+	int err;
-+
-+	huawei->kbd_available = false;
-+
-+	if (!acpi_has_method(NULL, "\\GKBM") || !acpi_has_method(NULL, "\\SKBM"))
-+		return;
-+
-+	err = huawei_wmi_kbd_mode_get(&mode);
-+	if (err || huawei_wmi_kbd_mode_to_brightness(mode) < 0)
-+		return;
-+	huawei->kbd_cdev.name = "platform::kbd_backlight";
-+	huawei->kbd_cdev.max_brightness = 2;
-+	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_led_set;
-+	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_led_get;
-+	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED;
-+	huawei->kbd_cdev.groups = huawei_wmi_kbd_groups;
-+
-+	if (!devm_led_classdev_register(dev, &huawei->kbd_cdev))
-+		huawei->kbd_available = true;
-+}
-+
-+static void huawei_wmi_kbd_led_notify(int code)
-+{
-+	static const u8 modes[] = {
-+		HWMI_KBD_MODE_OFF, HWMI_KBD_MODE_LOW,
-+		HWMI_KBD_MODE_HIGH, HWMI_KBD_MODE_AUTO,
-+	};
-+	int b;
-+
-+	if (!huawei_wmi || !huawei_wmi->kbd_available)
-+		return;
-+
-+	b = huawei_wmi_kbd_mode_to_brightness(modes[code - 0x2b1]);
-+	if (b < 0)
-+		return;
-+
-+	led_classdev_notify_brightness_hw_changed(&huawei_wmi->kbd_cdev, b);
-+}
-+
- static void huawei_wmi_leds_setup(struct device *dev)
+ static const struct dmi_system_id acer_aspire14_dmi_table[] = {
+ 	{
+ 		.matches = {
+@@ -144,7 +240,6 @@ static int acer_aspire14_probe(struct hid_device *hdev,
+ 			       const struct hid_device_id *id)
  {
- 	struct huawei_wmi *huawei = dev_get_drvdata(dev);
-@@ -827,6 +1068,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
- 		kfree(response.pointer);
+ 	struct acer_aspire14_data *data;
+-	struct device *hwmon_dev;
+ 	long rpm;
+ 	u32 report_len;
+ 	int ret;
+@@ -187,18 +282,30 @@ static int acer_aspire14_probe(struct hid_device *hdev,
+ 	else
+ 		hid_dbg(hdev, "initial fan speed %ld RPM\n", rpm);
+ 
+-	hwmon_dev =
++	data->hwmon_dev =
+ 		hwmon_device_register_with_info(&hdev->dev, "aspire14_ec", data,
+ 						&acer_aspire14_chip_info, NULL);
+-	if (IS_ERR(hwmon_dev)) {
+-		ret = PTR_ERR(hwmon_dev);
+-		hid_warn(hdev, "failed to register hwmon: %pe\n", hwmon_dev);
++	if (IS_ERR(data->hwmon_dev)) {
++		ret = PTR_ERR(data->hwmon_dev);
++		hid_warn(hdev, "failed to register hwmon: %pe\n",
++			 data->hwmon_dev);
+ 		goto stop;
  	}
- 
-+	if (code >= 0x2b1 && code <= 0x2b4)
-+		huawei_wmi_kbd_led_notify(code);
+-	data->hwmon_dev = hwmon_dev;
 +
- 	key = sparse_keymap_entry_from_scancode(idev, code);
- 	if (!key) {
- 		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
-@@ -902,28 +1146,46 @@ static int huawei_wmi_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, huawei_wmi);
- 	huawei_wmi->dev = &pdev->dev;
- 
-+	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-+		mutex_init(&huawei_wmi->wmi_lock);
-+
-+		huawei_wmi_leds_setup(&pdev->dev);
-+		huawei_wmi_kbd_led_setup(&pdev->dev);
-+		huawei_wmi_fn_lock_setup(&pdev->dev);
-+		huawei_wmi_battery_setup(&pdev->dev);
-+		huawei_wmi_debugfs_setup(&pdev->dev);
++	data->ppdev = platform_profile_register(&hdev->dev, "acer-aspire14-ec",
++						data,
++						&acer_aspire14_profile_ops);
++	if (IS_ERR(data->ppdev)) {
++		ret = PTR_ERR(data->ppdev);
++		hid_warn(hdev, "failed to register platform profile: %pe\n",
++			 data->ppdev);
++		goto unregister_hwmon;
 +	}
-+
- 	while (*guid->guid_string) {
- 		if (wmi_has_guid(guid->guid_string)) {
- 			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
- 			if (err) {
- 				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
--				return err;
-+				goto err_input;
- 			}
- 		}
  
- 		guid++;
- 	}
+ 	return 0;
  
--	if (wmi_has_guid(HWMI_METHOD_GUID)) {
--		mutex_init(&huawei_wmi->wmi_lock);
-+	return 0;
++unregister_hwmon:
++	hwmon_device_unregister(data->hwmon_dev);
+ stop:
+ 	hid_hw_stop(hdev);
+ 	return ret;
+@@ -208,8 +315,8 @@ static void acer_aspire14_remove(struct hid_device *hdev)
+ {
+ 	struct acer_aspire14_data *data = hid_get_drvdata(hdev);
  
--		huawei_wmi_leds_setup(&pdev->dev);
--		huawei_wmi_fn_lock_setup(&pdev->dev);
--		huawei_wmi_battery_setup(&pdev->dev);
--		huawei_wmi_debugfs_setup(&pdev->dev);
-+err_input:
-+	while (guid > huawei_wmi_events_id_table) {
-+		guid--;
-+		if (wmi_has_guid(guid->guid_string))
-+			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
- 	}
- 
--	return 0;
-+	huawei_wmi->kbd_available = false;
-+
-+	if (wmi_has_guid(HWMI_METHOD_GUID)) {
-+		huawei_wmi_debugfs_exit(&pdev->dev);
-+		huawei_wmi_battery_exit(&pdev->dev);
-+		huawei_wmi_fn_lock_exit(&pdev->dev);
-+	}
-+
-+	return err;
+-	if (data && data->hwmon_dev)
+-		hwmon_device_unregister(data->hwmon_dev);
++	platform_profile_remove(data->ppdev);
++	hwmon_device_unregister(data->hwmon_dev);
+ 	hid_hw_stop(hdev);
  }
  
- static void huawei_wmi_remove(struct platform_device *pdev)
-@@ -937,6 +1199,8 @@ static void huawei_wmi_remove(struct platform_device *pdev)
- 		guid++;
- 	}
- 
-+	huawei_wmi->kbd_available = false;
-+
- 	if (wmi_has_guid(HWMI_METHOD_GUID)) {
- 		huawei_wmi_debugfs_exit(&pdev->dev);
- 		huawei_wmi_battery_exit(&pdev->dev);
+
+base-commit: a0206908803175ddfeed4aff7aba930418c7a438
 -- 
-2.53.0
+2.56.1
 
