@@ -1,81 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.174.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095822;
-	b=HhrFhGV0USgUXSrKTAGyxnGwVvle8IG01uldE8pUhfPe6Iexb9D683MwM2in6Ufq0Efh
-	 hMzLwF10A7orNlvAucw232SNSmdvx0nlg0FPC7hmgb+k2nrORziObBOhjxFFuMqM8cWy2
-	 uAq7IBxStRLPdPhV6400kuOyPb2qzIwrSl87grXRLDxct6TpQc5GAEOt6118c/VJiwhw8
-	 HcGF/k6nUsAJKbOdYCx15hgZMFOeAJ2Xcb1lJcITCwQZDkE7JNsqrlEBJZoi7DaXQ36ZO
-	 J6WsYF4Kijt7l3YlsZ4MoG4h8CFjLsXBvY2GEMQaUHbm+RXVLevoaoLXvwWgTU8kTlg==
+	t=1797095837;
+	b=sFRgF2XA4G61ufosTFnIEWmmNlQrDpB9IFrDcBggIE5VLSnJF1KzbXhrw7wB5SznsgYG
+	 qP06sULgRWn2lSsn1guoMxhIJ7KP7OoXPTLLrpopZZ0aN42Qw5Qsah2vlyV6o77M4nlLS
+	 thZVYvw7gxZcotd7SiEwlVhgl05R/PF4kgIHalJPDorFSgizpdhupneerjPDbLfziAdId
+	 jk55gF1qfkEO22tt+ZFPsEN+qcTBFw7YAGO2pJazV2xxEg5ImWzc0yD6Cmgz1eVEqUpZI
+	 4uXDh7lelvh0sz6q7xAgePbnoqNOhyBMBpLu84MASefdzATvKVnxHCebm6XS5mO+ysw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095822;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=QtAkpu8HlAeM/a/SZwckEh2m7h+PuXOr6rKLxXKkxY4=;
-	b=5RyOiZap1JCqB/eQpNuHRxKK7C9DnS+ndE5UdGNlVwuBWn4+OqolUGEKTarIf3yhpR/L
-	 tIFgbVtJygRWhu7aG7lIZDTVz2Nrn7r5yaOpelvpxqd0psrQiVtnrgDt7t0iFkl1XD72J
-	 ogADrEFoQuASzpmoi7ku3PfvklD2XWbIN0zLUVV7nNunhwU4ce4bXR83jAZvz+PGR2bgm
-	 dge4hVIGiORTLOEY8TWHEq6xyNmPGWe1xJw038+0uKSXCBn2deS3u0pnmi6BcHUkfoRKs
-	 OfC3Gs6ZtgaMGJZGrIOIln/X+U2ICmWYHw5bOBsI+N1bqHlMPSulCr3ta0cFuk8TLfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095837;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
+	b=b34yrwUqDASYv/xOoTKYiFg6LL11DmTBc9BF+vJn3e1PJp73xNtdiQ1Mer4pHR5S1i3g
+	 U2z4ZPYNREvZ2EZYHhe/q+jQHIRXkZqWc6C7utbyyjgg7AHprHaDJcYc8qk4vqCI5h8yk
+	 EJRJigpSBEnKR40a2Q8ksQkxxhZnQAiduwy8hraye/OeOHMsodlLhymNI7P+Wo+5i0JRN
+	 3alhC5f7/agO3+xB52fRP76tjqyymU+/35uCwfkP44DjNj0AlY0BcdTQD9PMBdMJ21JkK
+	 xwuCcRIyvSBv/ZFuXaQShUcMlw6jC4jS2x3L3hHeiSzcx91HOC97US0YhJdla+VTTCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vBG4lj0h;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=c7uuDHfN;
+	arc=none smtp.remote-ip=37.230.174.43
+Received: from forward503a.mail.yandex.net (forward503a.mail.yandex.net [37.230.174.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D15E606A31D
-	for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 17:17:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D15E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D16606A31A;
+	Sat, 12 Dec 2026 17:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D16606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vBG4lj0h
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id cAWzxnChEyb4YcQiTxVjLT; Sat, 12 Dec 2026 17:17:01 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cQiTxuxZXkya2cQiTxEz7t; Sat, 12 Dec 2026 17:17:01 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1d818d
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=96nURY37bDirP3XOfnoA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=QtAkpu8HlAeM/a/SZwckEh2m7h+PuXOr6rKLxXKkxY4=; b=vBG4lj0hR+jDtugau/2+rkfIpc
-	soclzglQ3lnw0xj7QIUl4mll2H0WPMEtkdO8sf5T7c1l1GOJ2z8FRzgfTRJiyM4fbMeGmGwadxBz4
-	df5qYSqSo6O6o/rNm76IS/GD0F0FODndl18HAFrTgLo8mjE80vPYbGZ3Q/Wtv3Z3HU0+IUk/bUkcx
-	y0GE5jYjv6HzD/zQKIfcyuD6e/eiFaFvUfQFS/ZAH9h4q2lCPQPkVhwKwmBCoX1bw1SDRNw+DPI4z
-	57s9kc7xZaJ4Cz3juMY5QdeLUFnbzDZ97Cxu9G8OFiwrZfYdjkMHPSGLWHVmX0opNwudjMNvqnpNM
-	bE8c0BhQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57642 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcQiS-00000001DyJ-2rZZ;
-	Sat, 12 Dec 2026 22:47:00 +0530
-Date: Sat, 12 Dec 2026 09:16:59 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-hwmon@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org, joel@jms.id.au,
-	andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
-	billy_tsai@aspeedtech.com, c_mykolak@mellanox.com,
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
- publishing
-Message-ID: <386a1f6b-ba06-4b0f-a477-00adb394e888@roeck-us.net>
-References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=c7uuDHfN
+Received: from mail-nwsmtp-smtp-production-main-17 (mail-nwsmtp-smtp-production-main-17.yp-c.yandex.net)
+	by forward503a.mail.yandex.net (postfix) with ESMTPS id 97C8A1400C5;
+	Sat, 12 Dec 2026 20:17:08 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-17 with ESMTPSA id 4HZbV4cagKo0-BCYWsddn;
+	Sat, 12 Dec 2026 20:17:07 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797095828; bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=c7uuDHfNXqG1UQk/TTCrv6ebeItJNecfMBDhSCqTED6iNWFuSANh+u3p0ZFbZNgnF
+	 sWoDXGYYQ7x6HUBbpUQLuD0QNcmwkmrplpdvQhx113mTPgNNTbCBL0l1sO89vhZvOA
+	 9LwIpa/LLkfopFf2e/4+0Sg2mXcYvjoG2/y8f8vU=
+Authentication-Results: mail-nwsmtp-smtp-production-main-17; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v6 4/4] hwmon: honor-fmi: add DRA-XX fan support
+Date: Sat, 12 Dec 2026 20:04:47 +0300
+Message-ID: <20261212170447.339840-5-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212170447.339840-1-denis@mfthesun.ru>
+References: <20261212170447.339840-1-denis@mfthesun.ru>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -85,65 +73,98 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcQiS-00000001DyJ-2rZZ
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:57642
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 24
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfGa+35aOQEyIE1TGnsQtCfnWCeMy8Cz+DasMXmSPrlGkaRyzPz0r07As7CKo05EvAPt6oOq75CcWBXk/Eg7m2k/n8YWtiStv5wSp1YOC1txq+NGcsR+9
- s5k6kCbeMzHLyFfuUaEjnf4/vcGydXz7q9zN3HwannraZkT0CC6XFPjtJ/0k1xvM0M3eECMPQh5lLwcRED8H0+/Q3Zzi8PciDpbeRvrk02tdHUPPht//XhhU
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 12:19:15PM +0800, Yuanfu Xie wrote:
-> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-> core with devm_thermal_of_child_cooling_device_register() before assigning
-> cdev->priv and cdev->pwm_port.  The registration reaches
-> thermal_cooling_device_add() and completes device_add(), so
-> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-> cdev->priv is still NULL: cdev is a zeroed devm allocation
-> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-> dereferences cdev->priv to store the fan control value and crashes:
-> 
->   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
->   Write of size 1 at addr 000000000000004e by task sh/81
-> 
->   Call Trace:
->    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
->    cur_state_store+0xe1/0x140
->    kernfs_fop_write_iter+0x1f3/0x2b0
->    vfs_write+0x5fd/0x7d0
->    ksys_write+0xc9/0x160
-> 
-> The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-> pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-> uninitialized priv pointer.
-> 
-> Move the two assignments ahead of the registration call.  They depend
-> only on the function arguments, not on the registration result, and no
-> failure path between them needs to undo them, so this only removes the
-> window without changing any other behavior.
-> 
-> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-Applied.
+The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
+interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
+as a little-endian 16-bit value.
 
-Thanks,
-Guenter
+Extend the existing honor-fmi driver and its DMI table instead of adding
+a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
+keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
+name without introducing a competing userspace ABI.
+
+Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
+
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ Documentation/hwmon/honor-fmi.rst |  3 ++-
+ drivers/hwmon/Kconfig             |  4 ++--
+ drivers/hwmon/honor-fmi.c         | 10 ++++++++--
+ 3 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/hwmon/honor-fmi.rst b/Documentation/hwmon/honor-fmi.rst
+index a42a1dd53..ca4f5b355 100644
+--- a/Documentation/hwmon/honor-fmi.rst
++++ b/Documentation/hwmon/honor-fmi.rst
+@@ -6,13 +6,14 @@ Kernel driver honor-fmi
+ Supported systems:
+ 
+   * HONOR FMI-XX
++  * HONOR DRA-XX
+ 
+ Author: Nikita Dubrovskih <testname142@gmail.com>
+ 
+ Description
+ -----------
+ 
+-The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX.
++The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX and DRA-XX.
+ The system firmware implements a ``GFNS`` ACPI method which returns the speed
+ of one of two firmware fan channels in RPM. Embedded Controller access and
+ serialization are handled by the firmware method.
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a..f437673a5 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2867,11 +2867,11 @@ config SENSORS_ASUS_EC
+ 	  will be called asus_ec_sensors.
+ 
+ config SENSORS_HONOR_FMI
+-	tristate "HONOR FMI-XX fan monitor"
++	tristate "HONOR FMI-XX/DRA-XX fan monitor"
+ 	depends on X86 && ACPI
+ 	help
+ 	  If you say yes here, you get support for fan speed monitoring on
+-	  the HONOR FMI-XX laptop through its firmware ACPI method.
++	  HONOR FMI-XX and DRA-XX laptops through the firmware ACPI method.
+ 
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called honor-fmi.
+diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
+index c43a736b9..0f596cb18 100644
+--- a/drivers/hwmon/honor-fmi.c
++++ b/drivers/hwmon/honor-fmi.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+- * Read-only fan monitoring for the HONOR FMI-XX.
++ * Read-only fan monitoring for the HONOR FMI-XX and DRA-XX.
+  *
+  * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
+  * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
+@@ -29,6 +29,12 @@ static const struct dmi_system_id honor_fmi_dmi_table[] = {
+ 			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
++		},
++	},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
+@@ -174,5 +180,5 @@ module_init(honor_fmi_init);
+ module_exit(honor_fmi_exit);
+ 
+ MODULE_AUTHOR("Nikita Dubrovskih <testname142@gmail.com>");
+-MODULE_DESCRIPTION("HONOR FMI-XX fan speed monitor");
++MODULE_DESCRIPTION("HONOR FMI-XX/DRA-XX fan speed monitor");
+ MODULE_LICENSE("GPL");
+-- 
+2.53.0
+
