@@ -1,69 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=37.230.174.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797095837;
-	b=sFRgF2XA4G61ufosTFnIEWmmNlQrDpB9IFrDcBggIE5VLSnJF1KzbXhrw7wB5SznsgYG
-	 qP06sULgRWn2lSsn1guoMxhIJ7KP7OoXPTLLrpopZZ0aN42Qw5Qsah2vlyV6o77M4nlLS
-	 thZVYvw7gxZcotd7SiEwlVhgl05R/PF4kgIHalJPDorFSgizpdhupneerjPDbLfziAdId
-	 jk55gF1qfkEO22tt+ZFPsEN+qcTBFw7YAGO2pJazV2xxEg5ImWzc0yD6Cmgz1eVEqUpZI
-	 4uXDh7lelvh0sz6q7xAgePbnoqNOhyBMBpLu84MASefdzATvKVnxHCebm6XS5mO+ysw==
+	t=1797095913;
+	b=R4RQFHvVJ0x3RyDvCIcFovnOfBth9oh/xpuxXJEURvutylRMjZGvTQhOROLPqM250H/a
+	 f1eQ7/TBNTmadaDi0HXmEhym/5Peli8zO13iDgiWBOAKhTYtmaNsT/RxVd7IDCTijxGoI
+	 ZJwO1juWr2bsDz/+NZKrYU+B6adA36FTy2i2sfHcoadRZrqmJ3Qg4+0QIH/XX9n1pAOwW
+	 BeRyamWzSb6xSNzFZMKBD2ybba/T+jCghKqZfPly3SxFDaxaGxcu0rv3oIgXOu0992nbv
+	 O702GKh42u/qJtOJlhYQUrGvK+HpMzX1oGyvkB9z7fAo5UZpLPtojiQ4NZYTLLlucVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797095837;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
-	b=b34yrwUqDASYv/xOoTKYiFg6LL11DmTBc9BF+vJn3e1PJp73xNtdiQ1Mer4pHR5S1i3g
-	 U2z4ZPYNREvZ2EZYHhe/q+jQHIRXkZqWc6C7utbyyjgg7AHprHaDJcYc8qk4vqCI5h8yk
-	 EJRJigpSBEnKR40a2Q8ksQkxxhZnQAiduwy8hraye/OeOHMsodlLhymNI7P+Wo+5i0JRN
-	 3alhC5f7/agO3+xB52fRP76tjqyymU+/35uCwfkP44DjNj0AlY0BcdTQD9PMBdMJ21JkK
-	 xwuCcRIyvSBv/ZFuXaQShUcMlw6jC4jS2x3L3hHeiSzcx91HOC97US0YhJdla+VTTCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797095913;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
+	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=TFCkIRON9Q9M0CCS/9sb49RN5G0G0dd5CNC+BG71A7I=;
+	b=kOO/gUgJrzU0k5QMf8g2lGRXUFeavxHvSQeDImsUXdBExVc7WosLbND+Ibp/MZPGzhhM
+	 EfEZgT3h8UM6NFSE4+GnqsMNZjJKWQqSPaBG34mfIoVw1HvGi9xYc7sgvq/NqN/RET+N/
+	 4OLw3H88by01TIdiwYlvOq2sNhl0bj2k1MGIjZ+uABfq7sMgAVkFCru15t09QZSaoKsxc
+	 N3e3rrLd1RlHjH9AOCgEkDwT0x3Sy4b08GqvSpVeFJlXZQmIhN+F+veKfFRswkEeB5J94
+	 lK1f69E9un7ojb/WF0GFNt567HCdemvTWi+0juRCw46j9SdtzatQpRJKnoU42gkwnHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=c7uuDHfN;
-	arc=none smtp.remote-ip=37.230.174.43
-Received: from forward503a.mail.yandex.net (forward503a.mail.yandex.net [37.230.174.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=titg73Uc;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D16606A31A;
-	Sat, 12 Dec 2026 17:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D16606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32052606A31A
+	for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 17:18:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32052606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=c7uuDHfN
-Received: from mail-nwsmtp-smtp-production-main-17 (mail-nwsmtp-smtp-production-main-17.yp-c.yandex.net)
-	by forward503a.mail.yandex.net (postfix) with ESMTPS id 97C8A1400C5;
-	Sat, 12 Dec 2026 20:17:08 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-17 with ESMTPSA id 4HZbV4cagKo0-BCYWsddn;
-	Sat, 12 Dec 2026 20:17:07 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797095828; bh=70G847+upNyqVvPYEA//gXWHZghrfrxx85OPzX8cUb4=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=c7uuDHfNXqG1UQk/TTCrv6ebeItJNecfMBDhSCqTED6iNWFuSANh+u3p0ZFbZNgnF
-	 sWoDXGYYQ7x6HUBbpUQLuD0QNcmwkmrplpdvQhx113mTPgNNTbCBL0l1sO89vhZvOA
-	 9LwIpa/LLkfopFf2e/4+0Sg2mXcYvjoG2/y8f8vU=
-Authentication-Results: mail-nwsmtp-smtp-production-main-17; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Nikita Dubrovskih <testname142@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v6 4/4] hwmon: honor-fmi: add DRA-XX fan support
-Date: Sat, 12 Dec 2026 20:04:47 +0300
-Message-ID: <20261212170447.339840-5-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212170447.339840-1-denis@mfthesun.ru>
-References: <20261212170447.339840-1-denis@mfthesun.ru>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=titg73Uc
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id cNcKxd34NV16IcQjwxUVkv; Sat, 12 Dec 2026 17:18:32 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cQjvx2r4f2M28cQjwx0GYH; Sat, 12 Dec 2026 17:18:32 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1d81e8
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=_jlGtV7tAAAA:8 a=pGLkceISAAAA:8 a=hmhv6PKXBbWYU2HFYpMA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=TFCkIRON9Q9M0CCS/9sb49RN5G0G0dd5CNC+BG71A7I=; b=titg73UcR5NZ
+	gfxCbUvSgKskjgBEc9RdZ8HgyjNX4iiyE/EDiNl9XRZKdfvHhz/cE2fSJM/33AJ8cy8Li5WRz7PzW
+	3n1KE32r1tsu2x5u5F22IakpyKMGOPRPAcqghYTFFSpRIQTSCZLj7Nh2WVXgmT2hNHC+u+PUwxCxP
+	RpKrfZS00PBrrUrwN8Tin+wQsBWj1J7DBOjBr8nYk13AM/znZrWkjYtNkNpO44//gXGrCaCOeb0Zg
+	asGRX8/NbxrozUIePqCzy3BX2OBaLbKBBADlCBbYDv8ISRoba2KxCCG11bqv5qTrZ+wQIPJ/Zkcd3
+	aLx2/IF3zNhxgAtcTbO0Zw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56836 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcQjv-00000001EWm-2FE2;
+	Sat, 12 Dec 2026 22:48:31 +0530
+Date: Sat, 12 Dec 2026 09:18:30 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Asaf Nuri =?utf-8?Q?Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
+Cc: jm5905938@gmail.com, linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] MAINTAINERS: Change my coretemp entry from reviewer to
+ maintainer
+Message-ID: <71765ea5-8f55-4661-98ce-c33896630e1f@roeck-us.net>
+References: <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net>
+ <20261211211400.537276-1-asafbertizlioglu@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -73,98 +84,43 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261211211400.537276-1-asafbertizlioglu@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcQjv-00000001EWm-2FE2
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:56836
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 27
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDZ5JhCSGUbqj0jxJrgN5Spg1mgHXKK1vJHvn9Fxaiyjbl67PYwSa9/WGafrAt/SmwjmOVhrjrbmbWUzyoJeh3w5Wurl2oeFoikXNX9lfwUBM1iKa2Gu
+ 8stYCgC6s57XVw7h+y63FhFb2nAKulVWXuhd2F9h1fxStzpqIIpXj9HHUWVRJDYAVgxIzHnUNupsCc9s1b/BtpxOmT0eOw+OJFoxrRkS8SZa2RI+RIboaGPS
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
+On Sat, Dec 12, 2026 at 12:14:00AM +0300, Asaf Nuri Bertizlioğlu wrote:
+> Guenter invited me to add myself as a coretemp maintainer when he
+> applied Aveline's maintainer patch. Change my entry from R: to M: so
+> that I can help maintain the driver alongside Aveline.
+> 
+> This changelog was drafted with an LLM-based coding assistant and
+> reviewed by me.
+> 
+> Link: https://lore.kernel.org/linux-hwmon/bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net/
+> Signed-off-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
 
-The HONOR MagicBook Pro 16 (DRA-XX) provides the same direct ACPI \GFNS
-interface as the FMI-XX. Fan index is passed in byte 2 and RPM is returned
-as a little-endian 16-bit value.
+Applied.
 
-Extend the existing honor-fmi driver and its DMI table instead of adding
-a second hwmon implementation to drivers/platform/x86/huawei-wmi.c. This
-keeps fan monitoring in drivers/hwmon/ and preserves the honor_fmi chip
-name without introducing a competing userspace ABI.
-
-Tested on HONOR MagicBook Pro 16 DRA-XX (fan1_input and fan2_input).
-
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- Documentation/hwmon/honor-fmi.rst |  3 ++-
- drivers/hwmon/Kconfig             |  4 ++--
- drivers/hwmon/honor-fmi.c         | 10 ++++++++--
- 3 files changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/Documentation/hwmon/honor-fmi.rst b/Documentation/hwmon/honor-fmi.rst
-index a42a1dd53..ca4f5b355 100644
---- a/Documentation/hwmon/honor-fmi.rst
-+++ b/Documentation/hwmon/honor-fmi.rst
-@@ -6,13 +6,14 @@ Kernel driver honor-fmi
- Supported systems:
- 
-   * HONOR FMI-XX
-+  * HONOR DRA-XX
- 
- Author: Nikita Dubrovskih <testname142@gmail.com>
- 
- Description
- -----------
- 
--The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX.
-+The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX and DRA-XX.
- The system firmware implements a ``GFNS`` ACPI method which returns the speed
- of one of two firmware fan channels in RPM. Embedded Controller access and
- serialization are handled by the firmware method.
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a..f437673a5 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -2867,11 +2867,11 @@ config SENSORS_ASUS_EC
- 	  will be called asus_ec_sensors.
- 
- config SENSORS_HONOR_FMI
--	tristate "HONOR FMI-XX fan monitor"
-+	tristate "HONOR FMI-XX/DRA-XX fan monitor"
- 	depends on X86 && ACPI
- 	help
- 	  If you say yes here, you get support for fan speed monitoring on
--	  the HONOR FMI-XX laptop through its firmware ACPI method.
-+	  HONOR FMI-XX and DRA-XX laptops through the firmware ACPI method.
- 
- 	  This driver can also be built as a module. If so, the module
- 	  will be called honor-fmi.
-diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
-index c43a736b9..0f596cb18 100644
---- a/drivers/hwmon/honor-fmi.c
-+++ b/drivers/hwmon/honor-fmi.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * Read-only fan monitoring for the HONOR FMI-XX.
-+ * Read-only fan monitoring for the HONOR FMI-XX and DRA-XX.
-  *
-  * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
-  * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
-@@ -29,6 +29,12 @@ static const struct dmi_system_id honor_fmi_dmi_table[] = {
- 			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "DRA-XX"),
-+		},
-+	},
- 	{}
- };
- MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
-@@ -174,5 +180,5 @@ module_init(honor_fmi_init);
- module_exit(honor_fmi_exit);
- 
- MODULE_AUTHOR("Nikita Dubrovskih <testname142@gmail.com>");
--MODULE_DESCRIPTION("HONOR FMI-XX fan speed monitor");
-+MODULE_DESCRIPTION("HONOR FMI-XX/DRA-XX fan speed monitor");
- MODULE_LICENSE("GPL");
--- 
-2.53.0
-
+thanks,
+Guenter
