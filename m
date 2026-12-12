@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080519;
-	b=W2BlibcjhUdUGbfQvvTYn/gKh6WR6QEDWM4NbgUhOhjGk3k3eGJV5kuwkfUwSFhsd10F
-	 mgtKdgUSKL14t7wktmGhbdUIH5A+fwu1sUwv3l8sUOBu8qGXMGTFHBrSu8VRPjEpk3AoE
-	 JXbrd4TT2FNtcHhfsfeGYO9YyfNAguC5xOn3LYY5NTSrqMvX5BoVv0DIIlYOOVm0KjxXt
-	 81v7gOhHyzNVaLzGdhqJVooIodnzk9kJm/JJVsH4CbtQes8Stxo3ng3ZT+ed2MbyJTxkj
-	 w9GeEOIWH3iBlTvlRce9+SXn4GabEqe0GmH9pC+eK6umiyN6WEMJ8toS9rc27W1WR6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080519;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7SMXZnLrTFXid1oymxetJpOAP8OKxbuIUKD1nlZ0/fg=;
-	b=YNs6pigg77zrmDQ2gUEYPmXbN3YSmwpegjq29eUIUCAfBTuxZ3xKFq+fSX0Wo34IWK/l
-	 x4NUm/XzU0oERbl4mDcSz5yIBrUNLGifxMPuT2EN5iwIycC0SO5qVXJfvwE9jFs78r3ZV
-	 mlF6/9yAAjJQikVtBFYDE3g3UU7kG8Eb6wcTKqeI0h5E1QMU4ICajadKwmKMJz++1pgmn
-	 oPPiIkYh9KdRriajCiZ5FrgGfmUoDY0NnJ8DDje371i86E3TFq3wXIfxUQGrQajUKPExa
-	 pmsAaaUlNC8r9hQrkxzdR+lVvJaJHClxcRGNnX9uC0ighepJH6PwE2EAD5gHeY6+GjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJ4CLems;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797087838;
+	b=3FaLCsoTDTgzHGt+WveRH/E/1XDhJzQWFyXr7kpvu6mI98zIybT/YhisBHOGFNvqKseT
+	 Vuu2fGNwU34CM9ha8zf//Em8Xw/B0yagh3DKD6vj0dzMh7HfSHqFfuVUan5ywaxp7vZj0
+	 W0VF61kvUAIm0n+vdlQd5ya7q+5/YgM2jWKDA7CdEmCvhsPIepuKLjlOsLOrs9GdOMD7O
+	 O6C4JkUpD2WyByd5bzmn4OnEwx/OpVt2qEHLJEbGiT8FnPabgsTBm1MbAWCYffuXztKP3
+	 Jwkir28BP99kfYEZx+AfSJpfhVdLhbf1nAs9nKql8wvwA4+P0WVS4LO09pAQ0p0foBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gDLsMjfWysFhymn+ZDF7ogQ9cLwttKlFLBxDaL18a9U=;
+	b=YevA2mtNof8xPda//207rwZtb7y2TF9r0dLlPNYCQQQNbyrYI+xVQBe7QdioBYDY90wn
+	 Z8p10o+gwHQjw1QP3KDuuvn799u8POvQg2qbQ4loNqMjiC7k/JwPkpvY2sV0mv5DlvRpQ
+	 2heUt99xasgirlVnwb7H3LqiKISNadYH+NJ/Nu9aDH3Cp98J5BApXqbRueQDjlrlt9hvV
+	 jmQ4wgxIXumq5sxwNBtXAzTXfjp2llwBcqGQasX7vE0r9hMn1zm+G3dIaOSChNGs1/2SV
+	 Gencb0/bseLNg1Xzh98lUEuSpWSX9duyEIdCmDR/Nr6XIA1c+dt8R2Wk8qhV40Vuc/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmcNosJr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79911606A31A
-	for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 13:01:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B958606A329
+	for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 15:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B958606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJ4CLems
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241D71F00936;
-	Sat, 12 Dec 2026 13:01:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797080519;
-	bh=7SMXZnLrTFXid1oymxetJpOAP8OKxbuIUKD1nlZ0/fg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mJ4CLemsE9QQ+lzt28w0xQWUGVGWgprA/6NelNfw1ESToFWqzqdJo7ERn1ToTtL4M
-	 WywmzN1c9pJFxvO8g1gqPupsjEL8JU+UAHLuMbGaYJYVA/Kf5fyjhCPi5fJXtl+m63
-	 Y0UtKVds6aEuJRHLLazQ6qPp9JPWM9eKK7wjTRA2WqWxcPW3Wp+z/VscPmTysKb3Ia
-	 vLHebOedoFqpTjkScaSvnakzbUI6ip0xktYyDoOLIKrjq5WVgsNKHs9SWtok9H6D+8
-	 2nZQ1DbL/lAPrhOz0mrzxffprVZV4LyBzRrd1CwS3Og+niQewzGEGW5yULbNAkZ0cz
-	 EPeZEr9SofVuA==
-Message-ID: <sashiko-outbox-265563@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18.y] hwmon: (pmbus/core) honor vrm_version in
- pmbus_data2reg_vid()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dickson Wu" <dickson.wu@certik.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261212-pmbus-618-v1-1-61745785de37@certik.com>
-References: <20261212-pmbus-618-v1-1-61745785de37@certik.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmcNosJr
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4fb5d96b3so20794457b3.1
+        for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 07:03:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797087837; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JZC12vU1WHCxtrjy5n3MeLf2/eAZ/2ewEaN8Z1ys6MRzHoYgXrFj54ccq677P7lHHM
+         YEYMUiuk314Y1JxynqwkZpyWxotUnnWYOG+w4r/Tj4F+fNcAgX9nZ632x2CbqUN80TkT
+         /DeUgxFGmDQBd/0IDN+cvyuiB7xOpWyuOdHGEWzBbJqzAs/n2taj3h9j0BSMhwHft+8D
+         /Ty6inZknGnA58TUyvZemXg++zJPToMpgGApjaV1RCqzrGTxD30iykows7lSHfYZ4nRn
+         SJow5rgX3v87wX40YD1g55v0MqOhh//vD3OmNrZHSqDTSlO1BWZKD5j0SRuOaduNqaUg
+         evFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gDLsMjfWysFhymn+ZDF7ogQ9cLwttKlFLBxDaL18a9U=;
+        fh=rGScBEK75OLze0M1aazyOzW1ARAgndmFWnsYNRuZW2Y=;
+        b=c93M4fyJQXVvWydB+UCHr1Pj+yR2i+wuO3v6/WDWoox/LLkvLpYytkXzAdXq3kpEcF
+         EVIj1AEOJPVk7Qfxtel38YvvQgFCvEhq+c+dNjWj5kG4M+9XDpCapmmq89lv+yafrXgZ
+         YM49lrYsmtxDvmqnk4khTUaCd2+GxcoMp5qsm6xP3aKQPwOpwgKzqAjDW5UvEO1Pw7F+
+         HMgnq6GPRO7qRWkrUZIIghGQJ4b9GaGZDKsgIeudpvS/gVGuyN3mwRfk2ZS23NKz8/9P
+         CzqZghCgI8gdlcswSIIIFaOW/ZuSxtzcyasY3bkXc3cX47YUgQwpFWCRDvKboRrLcOUe
+         P9xw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797087837; x=1797692637; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gDLsMjfWysFhymn+ZDF7ogQ9cLwttKlFLBxDaL18a9U=;
+        b=DmcNosJrTx24jwGQr8mvFFM1vQcW3DYIWQCaE6yDavBKb7yWYA7b2ke2dxmowyuM3P
+         bhx+9HfkEnajc/3SubnE5/pLtDiCuVJoH+j8R9ZS2b3k/bspjig88T+LJxkwTmFXQdt/
+         rky/8v0cnd0EkGJfuhwOhaZXrl4w5d5VJ9VWKCIGujDpirIcepCRG0wbTiv5zHuxPFic
+         HKnaDETo4oDArsj6hQQUde4yGocuvpftSwtBWZ4k9j5SZQr1/apJWg7lee2ux8ZV3dy2
+         ZWzfN9b148yYCA7SKJweZMCVVDtUuaskj1IPtoW80N7dOLQG4MhuJrg68aVE1n8LImG/
+         kfCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797087837; x=1797692637;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gDLsMjfWysFhymn+ZDF7ogQ9cLwttKlFLBxDaL18a9U=;
+        b=saRMNcP8PqwLOqPxamrrxeKxqOE+RdpWmsuk3A9rZUXAq/F+KuL8xpXu6YkvhELuIH
+         eKUko8iOIFuNyg1AntSynELuRTcDn2sH76ufiJ21t9taZZOD5YshiSeWViVR0AxAtCWe
+         NtmX8BCeXGwILu/egbD1Jvtna1NMDmBZeOiZmiHR3QOISjRBJyfEc4m+KKYpswUfpxE+
+         rgvzRWttuy+BttU4Fz6t+0IcBV0IpJOIvCdwm7LtCaOWp30JB8TwDOqhe6WEsyAOYM7y
+         p7YCFVfcbRqjfJmH78/hCsfRgBr+AvO70Twcg0BerdFF7A+C4a371cF0snX1MRfzpOh/
+         9Ifw==
+X-Forwarded-Encrypted: i=1; AL+hErGqwwthiaicQrBCT0+vdgUkteW+L0HSils0q6VIaLpMdVZk/voduIQ090s7XgjtneKVn1vTz6kdfAsAaw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSFNP2qku8W9KszYAxzqmr4d8XUrkRSVQYGYEjgxung3YhMc/C
+	YRgal/b8G/SnTb/Vp2MQSSlZUSejb3DoARHbSlzGhoLwr9uIWOFiRBnMfzV/B58l/ZiqHILTadz
+	uO8P1n5K61dbLX5QllMN/0vIdwbN8DGc=
+X-Gm-Gg: AZFdTZdvzRQhTO4G8HHpLmXuVumI9Xqr0c2I6TXaMKvHWC5yD1JlNIdh++WWbS+vxJN
+	h6La4fSdL4nH8izRk5bDkD8eaq4DE39PMDvqtVnp1MQpLZfbAT20BlgZ4C+sH6IfR5dOcQQAcUq
+	sDaH2CqDIzMaV857mnmy9a4dKXRhdMBv5cHfPZYDnDrVxQERTtkGU1ayMkXrdxoRHO2JeAxr4r/
+	wNoCpvjwdey9hL4VpdrVwipYQQ2e9dwHgPTsX6e7t8Cx2rrcJW9s6xT/hoFqWoQIXfTI9RqXc53
+	RoeEDxiQvyETNq0TH8Osa0kkgpglJKHTyin2LAepj6KcVi+iyzKIuB7HK3TKHEeUasPidPxerQk
+	pJLdl4Hz9TZNgZ+BczXWfnEKnTP06phj+VrXeGx/h0a2PBZBU78rzSf43PG6WV8WOFjzj
+X-Received: by 2002:a05:690c:397:b0:87e:645c:182b with SMTP id
+ 00721157ae682-8b76fd6afb6mr7432777b3.26.1797087837246; Sat, 12 Dec 2026
+ 07:03:57 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,39 +104,35 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 13:01:58 +0000
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+ <20261209-max17135-v2-1-83c7d4e04dba@gmail.com> <179685379813.65207.1340494861916028450.b4-review@b4>
+In-Reply-To: <179685379813.65207.1340494861916028450.b4-review@b4>
+From: Michiel van Beers <michielvanbeers@gmail.com>
+Date: Sat, 12 Dec 2026 16:03:45 +0100
+X-Gm-Features: Aa3M54pglJBo3MosaPJLJhKw3gZ_YWPERcUIOWCjr9w2t82YmrCkJuP1qxYCv_A
+Message-ID: <CALcvxfEHg6LO6CHNg5An0tVAuPY8bkbkc0e7k-KwvaPfQVDy=A@mail.gmail.com>
+Subject: Re: [PATCH v2 1/3] regulator: dt-bindings: Add Maxim MAX17135
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> From: Abdurrahman Hussain <abdurrahman@nexthop.ai>
->=20
-> commit 828cd614e2af053ca5e1d6da767bbd8a1b5cabfb upstream.
->=20
-> pmbus_data2reg_vid() hardcoded the VR11 encoding regardless of the
-> vrm_version configured by the driver, while pmbus_reg2data_vid()
-> already switched on it. Any driver that selects a non-VR11 VID mode
-> and exposes a regulator (or hwmon vout setter) sent dangerously
-> wrong codes to PMBUS_VOUT_COMMAND -- e.g. an nvidia195mv part asked
-> for 200 mV got the VR11 clamp to 500 mV encoded as 0xB2, which the
-> chip interprets as 1080 mV.
->=20
-> Mirror pmbus_reg2data_vid() so writes round-trip with reads.
->=20
-> Signed-off-by: Abdurrahman Hussain <abdurrahman@nexthop.ai>
-> Assisted-by: Claude:claude-opus-4-7 [Claude Code]
-> Link: https://lore.kernel.org/r/20260620-pmbus-data2reg-vid-v1-1-55180304=
-32c4@nexthop.ai
-> Fixes: 068c227056b92 ("hwmon: (pmbus) Add support for VR12")
-> Fixes: d4977c083aeb2 ("hwmon: (pmbus) Add support for Intel VID protocol =
-VR13")
-> Fixes: 9d72340b6ade9 ("hwmon: (pmbus/core) Add support for Intel IMVP9 an=
-d AMD 6.25mV modes")
-> Fixes: 969a4ec86ca5f ("hwmon: (pmbus/core) Add support for NVIDIA nvidia1=
-95mv mode")
-> Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-> [ adapted to 6.18.y: omit the unsupported nvidia195mv encoding ]
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+On Wed, Dec 9, 2026 at 11:03=E2=80=AFPM Mark Brown <broonie@kernel.org> wro=
+te:
 
-Sashiko has reviewed this patch and found no issues.
+> The datasheet shows two pins, IN and INN:
+> [...]
+> which don't appear tied together.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-pmbus-618-=
-v1-1-61745785de37@certik.com?part=3D1
+Good point. v3 will keep vin-supply for IN and add vinn-supply for INN,
+both required.
+
+Warm regards,
+
+Michiel
