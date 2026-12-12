@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049714;
-	b=IA55hpCxeJy4H0oMHKd7PR2sR2JyVJgy6n7yoYOaDA4Nkhw3D0xu87wVulgePh7hSNW3
-	 7fm/TjbFPY4oPZdpjfrShSubLOmkRhCTxKbAvdoZkv7E1SF6xz4vJxWSWNS1To5Jrbktu
-	 UscBpUSJ2npBbESSuPt9F+WGwnBsNTVUlnvrsO6MJk/z8nL6xjEC8HLpB8TCmoaK+l1ll
-	 DdSXoUb1P6/kYu/atXUhTlghOZRmzc/QNQBOk8sU3SuZcHDqfzWcIQuJrMjvC9aVne2Gm
-	 +bQAMaAYJ09hlD+GE7rlqCVUUD2pVSzWSS0O6Ab2psNpv8LCd/tp/PqRLsPZfz/4Ozg==
+	t=1797061401;
+	b=0iOZ3AzstpIhpZmvxSjFOpuNWzRiAcyuLnApy/a8ynxPPyZZtS6awSovTZFQUDQw64qP
+	 mW6jLMiXeqeiH2X/6+tov/n/YVYMjPYVrvWKxT6HTN0mcii2hpODuV5YcWKeAuP0V9lH6
+	 eoo3h86woRLewglqtt71t/pdLAExC9SPwrfalkzxMouVUKb6QpUAeLVsfNnTEh/DKnh8u
+	 i7wAueouTuvKUQ/szDun+6xAhxiKzuRpyJrH00fGSFTEW2hBkH2Itg3hqohwN9A92J8HS
+	 wp84CBwFSd94Ksk13J2r4J1qUWf5fJBIAt+dLELgU/zjOt4Kexdu7VLP66UhE+H2YEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049714;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pZY+7X0G4hIDjRhonHh8XrqZenj4u/FFdEvazeVkIyw=;
-	b=g8ts7k1MlNlf0bEgLkcafHE6JeH4i4sDpI6ifE7tIxQnudV43vSy/U8OpkU8fBvivU0L
-	 GBkUOgOOep46B7wWJncOi6/fNKIlhTZwk4kp/R6wjYyFyCJKsoQAYQHGhMF/frZAd+5Vf
-	 ThIBn7NC7i+UsB2lIzu4oSzQAVMb5xjqn4enJz9L7nYqR2xoJUy25zMMrnfuoK/H9fBX6
-	 N0ctuOi5Prjy5vbrzWZ3a2I2H9VdSXtSss6ajXUpj863ebJ95DzdXGMixtdHn1IOzsVZr
-	 Isr0Olai3vjXIlL9WhKooJocyhZRu2aDTwxhUETtvgQe+z9iffPyBltFYKU9DkYviZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797061401;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding;
+	bh=nXGaCb0ImEhXqev27KPHtDnm4wjzGzFtyjntB0uZsWY=;
+	b=OHk7c5yCupc2inNaxQnbhcnGnh6uQ8COs3ZaUZwUeaERUbIFFLYrzVkMHTD5uVn/UUu5
+	 qbwisMMKw6TljhOeehO8p+ZSLIHmqnnIigoRA6oR8iA2UtbfaecZ5owVmgC1Dc79B1gha
+	 FyYJtjxCnZ/NHTBD6vZB3gAXA2qAngGGtVUC/WFLWCC2gVwCCRKhJmcaIVpf1Q/KXkUrz
+	 R2kw8MzS5Ni3bzW6V2P9zB+wyQj8v+CvjVcyOMp8a6/IUMjTDSHOHH1OCBDSj0t+Krx05
+	 9Szj/oBz8uGt7fC81l2lmbPZDv7LIv0O30pCNlJ4SQ3NUn5aPnkjneHobXu/n88AMSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2DNoRU7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vivaldi.net;
+	spf=pass smtp.mailfrom=vivaldi.net;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=oLV5GCDa;
+	arc=none smtp.remote-ip=31.209.137.12
+Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D402606A334
-	for <linux-hwmon@vger.kernel.org>; Sat, 12 Dec 2026 04:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8C6606A31A;
+	Sat, 12 Dec 2026 07:43:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8C6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2DNoRU7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BB7D1F01566;
-	Sat, 12 Dec 2026 04:28:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797049713;
-	bh=pZY+7X0G4hIDjRhonHh8XrqZenj4u/FFdEvazeVkIyw=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=k2DNoRU7iUP85ZjnRfJmHh/iXt2/cLSJm+qI23iZIRf410nBEj5uf9duTdTNYCa2r
-	 d9iVjuV4y5VmgenY3JYEQF9HdgxVb6opBnqyoweeQrWUzVX17eFqaqGJ8J/apkdJXr
-	 WlRdivD7WkvsLpBxGoWTOANnnEJcFUAu7/v7Jq4+lL29QwM43W56p0cGFH6nAjwo9c
-	 699rLfvaGv/jnL8FZWk4AGJ3aDuG4N+TIDv1KYNhsSTovnuT93XeXieKgn2XhCn5LL
-	 FbaffvH3NuomflfbOPC4CU/th5ibfF++t2f3BEQfdnvS5Ue2FuNsH1XXWr2GWww5hc
-	 hHz83D8w87WMQ==
-Message-ID: <sashiko-outbox-265010@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
- publishing
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-hwmon@vger.kernel.org
-In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=oLV5GCDa
+Received: from localhost (localhost [127.0.0.1])
+	by smtp.vivaldi.net (Postfix) with ESMTP id 319DFFC309;
+	Sat, 12 Dec 2026 07:43:18 +0000 (UTC)
+X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
+Received: from smtp.vivaldi.net ([127.0.0.1])
+ by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id psfNezJ3sKQs; Sat, 12 Dec 2026 07:43:16 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net 0F042FC123
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
+	s=default; t=1797061396;
+	bh=nXGaCb0ImEhXqev27KPHtDnm4wjzGzFtyjntB0uZsWY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=oLV5GCDaMSr39H56dEvUBVJ5/ZlaTPCIpigc+MZ3A0cE9YviiU4x8xJMSHuntSbDR
+	 lFt5w24hNikYWMddvYJ0QviSC+/hr7BYIAXGu2mUPw/4cFEennEQiBiUvKjtBr9hWd
+	 WGHjCJ36CjFyDEXwYVMSMdT4haW6n6B0vV6jfnak3h3hSZovm1qrgVZRli5CwdwUIH
+	 dAPLHNjtfbAEx8QoUNZxrU6A1c9yfGjA7T3zW+DgZtS4K7RBNgTCAkUhPixvJaGhP2
+	 POu2iH7lGR3uh55nkCz3YUeQXkzcgOA4X3UjEJQXTTbjfTBerSfEI3XKY0ylJLkiep
+	 iI3VdA7G4/pqg==
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+To: =?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>
+Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Sat, 12 Dec 2026 10:43:13 +0300
+Message-ID: <20261212074313.173820-1-mfthesun@vivaldi.net>
+In-Reply-To: <20261210184549.20798-1-mfthesun@vivaldi.net>
+References: <20261210184549.20798-1-mfthesun@vivaldi.net> <20261211201436.79072-1-mfthesun@vivaldi.net> <20261211223404.113450-1-mfthesun@vivaldi.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -58,33 +77,23 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 04:28:33 +0000
 
-> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-> core with devm_thermal_of_child_cooling_device_register() before assigning
-> cdev->priv and cdev->pwm_port.  The registration reaches
-> thermal_cooling_device_add() and completes device_add(), so
-> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-> cdev->priv is still NULL: cdev is a zeroed devm allocation
-> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-> dereferences cdev->priv to store the fan control value and crashes:
->=20
->   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
->   Write of size 1 at addr 000000000000004e by task sh/81
->=20
->   Call Trace:
->    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
-> [ ... ]
-> window without changing any other behavior.
->=20
-> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Hi Eren,
 
-Sashiko has reviewed this patch and found no issues.
+A short update on the \GFNS placement.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212041915.2913=
-945-1-yuanfuxie@stu.pku.edu.cn?part=3D1
+I tested the direct ACPI \GFNS interface on DRA-XX using the existing
+honor-fmi driver, changing only the DMI match for the test. Both channels
+worked: fan1_input reported 1560 RPM and fan2_input 1320 RPM.
+
+I have therefore moved my fan patch for the upcoming v4 to
+drivers/hwmon/honor-fmi.c. It now adds DRA-XX to the existing DMI table
+and preserves the honor_fmi chip name. No HWMI wrapper and no competing
+huawei_wmi hwmon device are introduced. This also removes the temporary
+channel-mask probing issue from my previous implementation.
+
+Your MateBook 16 result suggests that additional models can be added to
+the same driver after testing. A test there would still be very useful.
+
+Thanks,
+Denis
