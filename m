@@ -1,74 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062610;
-	b=cmmEDCP3isAjEQtoN0kZKcI81eZBZnfVylhFPK46q508Yupw3AxsnnUozjtmLZKA8+72
-	 0MQNicqEdckI7FUjUzW8oFwSjXHBQe+d5UHyjBviyBBoNRJHJgOYMA+BLUeH9qPe5CySn
-	 kZ0lNq8YY9EE3pXlOt2tHsU+RGCYsk8JVzZhgD1MnzwjRDpok6lXZ8fod3jpr6T+7pEpQ
-	 UufgAYvcuA8PitlULYCPoE3DZGtksf2TxSgUckcbyT8dIiE62sYeNpYDGZu8lSNleDAyp
-	 RuI+8lwBxVKoG2l0OMLmEBa7OjbR/wQwqYDta02Ex5gaaeuredq4JGCJftYLQHHrBiw==
+	t=1797069205;
+	b=CsmDJMqSBEr1oDmo0F76Qj42QJpjHq7MHbJTDm1Haetngz2kKkTi7HhrLhq/yYAE0yvn
+	 JPRcEikXPaQBVz/dMb5MJTZQ4CjBnWhwpIf2EL6vZI4TU0pourUq0xbs2iCVHCBFLhdYe
+	 IRQ/dG4eR0Irucq4mptXjZPlfzkHduYgUHohDksbLRxiYf5ieKnfZpoS++yYxdxW+dl7d
+	 /xw2h0FH/WS+66d2jIlGAOmwBKCuL1uOxZrjGaZ3vCpTOP7y14e2H7+gRJmRKEAE+dxiM
+	 haZTapbuvEmCYE+syx8MzY6qH14O4r6X77Cn/i7BvdMrrEcHe6SNqvB+DnywdUwDAOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797069205;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=RPYyXdVqnuBEXJ8wzCvrUPm0wOFI4y+e4Z9AB7mDuLA=;
-	b=Uf+bUew6INheaSH8cn7Jpv0CGqWzrDktA8zPKFW6w5lcxLufg8jF2+JMFdiW3dFdCsC2
-	 j0F/ata51lOvGohAxTe7juuziJ7fSRVW2intV7ehgfcU8o9w1/4oJVW+ycLERq7c+n7Az
-	 sSP9cx+JW4BGydD3YHZQhaipxRcPZkGK4hLyiq3AREEpNgxlBSYuyV3amG+kg64+dc5RL
-	 J3K1N7hqU5VIYjmXry0Estwa1QP20hxDJXNVqM8khtQBrQ79rhJnEMunzIIVAaH0LZpCu
-	 JSp1fhQ1fjDt76GXfK+SI1MVqssEaoIkKXZwZkA0GDnbzuTs7gIEXp3JCklgC3WmVIw==
+	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Sender:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nF91WNEc8mW95N5jVqbpHw3hKqa5N8fr76QuxTxF2OQ=;
+	b=h5Mz6hbANIv6G25X15CRpR03LUFAxWaUmRnffVpKVHg/nFWOBXtm+TX+tO+OqrB8waYE
+	 IYHA6DQU4Kd+uxgpyAQaOhc5WnQmcwjrb0DLBGPVWiz8UHOLhER4rzFodkzuWmns75fb0
+	 C9DuDgwJTnZ/EByy3dcV7n1ouryVvk0GYM8RMkyrzO+qbvDTpP7iKriEh3/lDRo22B3YE
+	 lQiDrF6kOVQpJRLxxM03hshHdvnuRMaymO71FqC2g5p/TqoZ09ikvNb7lox5fBJ0Un8Kf
+	 9DnZTWYBFFz/ewFffNxZbeMO6vdnX+AlJiEahvUS+AKmzYzgQQG64wLTZ20n2P/FlYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=vivaldi.net;
 	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=BpwHUhk6;
+	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ACpDC0Ts;
 	arc=none smtp.remote-ip=31.209.137.12
 Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46AF0606A31A;
-	Sat, 12 Dec 2026 08:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46AF0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD74606A31D;
+	Sat, 12 Dec 2026 09:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AD74606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=BpwHUhk6
+	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=ACpDC0Ts
 Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 06EC1FC312;
-	Sat, 12 Dec 2026 08:03:28 +0000 (UTC)
+	by smtp.vivaldi.net (Postfix) with ESMTP id 166E8FCE20;
+	Sat, 12 Dec 2026 09:53:23 +0000 (UTC)
 X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
 Received: from smtp.vivaldi.net ([127.0.0.1])
  by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id J4JDWZc3PXnf; Sat, 12 Dec 2026 08:03:25 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net E1508FC2C4
+ id 2fTRgIDKx4jy; Sat, 12 Dec 2026 09:53:21 +0000 (UTC)
+DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net E9C7DFCE14
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797062605;
-	bh=RPYyXdVqnuBEXJ8wzCvrUPm0wOFI4y+e4Z9AB7mDuLA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BpwHUhk6JcRkSg66cOjGfpnWf/a5H8Lnlg+myg/En7eI0gUZw6weplfvGEZlVbVXF
-	 kI1O3UeuVU11fjRnK/wYKFY1g9KZbaUlM7hljte1LJa6pOsMoMX31plyUf1MyNN/Fh
-	 Hp6rF+9lcSzTSI92qn3eLbjrJkEvp5efoKJwnNTy4Pl0/if91Iq7vNjlbVmu0RT1X6
-	 W/5tgyro7FQTdA7euJtm2kHYA4KeyQjZZ836LJlLcFu6uGpYWzlwe0eDxk6DitcwhY
-	 J7S38xTL41ewKm0ChvSM70JbA2tFAQhPeQWmPlHdSW26vR3T1f/iBD1x4pZ63nhRIh
-	 6D3sWP+9ITDOw==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	=?UTF-8?q?Eren=20=C3=96zen?= <erenozen@protonmail.com>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v4 1/4] platform/x86: huawei-wmi: add touchpad toggle keys
-Date: Sat, 12 Dec 2026 11:00:18 +0300
-Message-ID: <20261212080021.182584-2-mfthesun@vivaldi.net>
-In-Reply-To: <20261212080021.182584-1-mfthesun@vivaldi.net>
-References: <20261211223404.113450-1-mfthesun@vivaldi.net>
- <20261212080021.182584-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	s=default; t=1797069200;
+	bh=nF91WNEc8mW95N5jVqbpHw3hKqa5N8fr76QuxTxF2OQ=;
+	h=Date:From:To:Cc:Subject:From;
+	b=ACpDC0TsUAF1Nj3AAh96n0M1M5HISlBswaCbtlIv8NqM5bx/xa6e5zfrJ6K7kqHJF
+	 NzZJ5pcEWzuWKEsLa7UTc0iJVyT+YNaJtDPF9MXMXdLdgf7Z1pvk5T5kjY2juhuroY
+	 EMSQjOomBCSb/CxGuwyXlHOmwvInyeH5UhClC5Z6FYNfHLoaZ5nq3Ct0hSTp78+NwR
+	 u8ffqH5yuSHY18r1iDKUnU6cCqdWqAPb7mREZYR0CHce7wnwh5m5p7FkKmDpm0iRtk
+	 9l0A0S8/qnkQwECW37dB6a3z09Th4taXs8F/UMULF3mDDpnGmqmfnhfq6qd+enU3qb
+	 w93c4AkiDYmig==
+Date: Sat, 12 Dec 2026 09:53:20 +0000
+From: =?UTF-8?Q?=D0=94=D0=B5=D0=BD=D0=B8=D1=81_=D0=AF=D0=BA=D0=BE=D0=B2?=
+ =?UTF-8?Q?=D0=BB=D0=B5=D0=B2?= <mfthesun@vivaldi.net>
+To: Fuwei Xie <12313607@mail.sustech.edu.cn>
+Cc: =?UTF-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>, Hans de Goede
+ <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Ayman Bagabas <ayman.bagabas@gmail.com>,
+ Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v5 3/3] platform/x86: huawei-wmi: expose native firmware
+ power profiles
+Message-ID: <e41a20c878ae9606acf35be9b9b4c7ed@vivaldi.net>
+X-Sender: mfthesun@vivaldi.net
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -78,42 +76,34 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 
-On the HONOR MagicBook Pro 16 (2024, DRA-XX) the touchpad key (F3)
-is handled by the embedded controller: it enables or disables the
-touchpad itself and then reports the new state through the HWMI
-event GUID as 0x2a3 (touchpad off) or 0x283 (touchpad on).
+Hi Fuwei,
 
-Map them to KEY_TOUCHPAD_ON and KEY_TOUCHPAD_OFF so userspace can
-reflect the touchpad state (e.g. desktop OSD).
+I tested your v5 series on the HONOR MagicBook Pro 16 DRA-XX.
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
+Using only compatibility adjustments for the older Ubuntu 7.0 WMI
+length/min_event_size API, with explicit length checks, the unchanged
+profile code passed these tests:
 
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- drivers/platform/x86/huawei-wmi.c | 3 +++
- 1 file changed, 3 insertions(+)
+- GTUB/STUB registration exposed balanced and performance;
+- balanced/performance reads and writes worked;
+- battery, Fn Lock, and Huawei WMI input worked;
+- Fn+P switched balanced -> performance -> balanced;
+- performance was preserved across s2idle suspend/resume.
 
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 96ee9a97c..6671bdca1 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -75,6 +75,7 @@ static struct huawei_wmi *huawei_wmi;
- static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_KEY,    0x281, { KEY_BRIGHTNESSDOWN } },
- 	{ KE_KEY,    0x282, { KEY_BRIGHTNESSUP } },
-+	{ KE_KEY,    0x283, { KEY_TOUCHPAD_ON } },
- 	{ KE_KEY,    0x284, { KEY_MUTE } },
- 	{ KE_KEY,    0x285, { KEY_VOLUMEDOWN } },
- 	{ KE_KEY,    0x286, { KEY_VOLUMEUP } },
-@@ -91,6 +92,8 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
- 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
-+	/* Touchpad disabled by the EC, see 0x283 */
-+	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
- 	// Ignore Ambient Light Sensoring
- 	{ KE_KEY,    0x2c1, { KEY_RESERVED } },
- 	{ KE_END,	 0 }
--- 
-2.53.0
+I also found a robustness issue. A separate instrumented test module
+forced EC mode 3. The EC accepted it, and the next read returned 3. 
+After
+reloading the module, the initial v5 read returned -ENODATA and
+platform_profile was not registered.
 
+This non-NVIDIA model may never use mode 3 during ordinary Fn+P
+operation, so this is not evidence of a normal failure scenario.
+Nevertheless, accepting 3 as performance, or otherwise handling such an
+EC response without dropping the entire platform_profile interface,
+would make the driver more robust.
+
+I have dropped my competing platform_profile implementation. If v5 lands
+first, I will rebase the remaining work on its WMI bus/reply interface.
+
+Thanks,
+Denis
