@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141274;
-	b=xSXsszODq/m/+agND/R5PTn4SbfWGQx2SPT6v7sWKYNwrI29nkXlb+cORVI2QVmA+n3V
-	 zaTagfyAXD4S9uQ0Ih1WiCKA8j0eKk6GfT0LrUUdOtgwsn9hRcVEwZwIo7/oG6aCR1Trk
-	 ifiRNofHJCQi1rBVx5mmviwsJGKbBY865KW2eJmlisjRmUdlT1FWEtVC/Ic93Z5mf/OFh
-	 GYvHXPk0e6dkcVAanIiY5j2CwACZSzAaosnHGOCoumXwxmjaqXp4+n3aQt7uP1Ik//Cin
-	 +C9TlNxLmNm4Ihdk6IRP7NxjOIsitdy1nk3eq+wUoAynvExbZ4HfAOFWHNU1s8SP3BA==
+	t=1797141778;
+	b=hCOldOQUaV9+9RSuQzUAgfqYprf6mjApl3QHlgRgV3gLUucfUsdPTzjCPnAWcGkUqD5T
+	 ZxfumDBHpN2OHMGBy3PYu4DcFDQ+qIT0NksziV1TXoCOFX9bY4a/KLwGyFfWpMTz+HqVR
+	 ikOBCrzc3Fx8T0gJItFnzXagRglmR9HOpzXQ3X35Um54EjUoL4JErUaf9QSDEuWmITBHu
+	 TdyRen/mi851xBAgq6XqoDrQnDaRc43e3pnKNK2hUC8k+1i3CX8v1N5gVuibFEZqWMJFZ
+	 4Ehln2dDpzdbhXhwj+UoNiHKs8E27KxPPYkKyhFORybvXryU+8PW2Xz44HzKANryWfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141274;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Debian-User;
-	bh=JvqtRfh/hWM3/C8VXMEgp/yAw5TMLXyeT6rljy4uuFw=;
-	b=n1YNGLuhAp1Ka+mhvuXFp4TTrofIm8hvrT+jKrX5A+RFsaBSSoYLab8OCZVEYjeczoDS
-	 YSnEpNNzDnXFm7D+d82pVnZGA6NYPuQj3a43Max4buSjjqzv7GybECKbZJSbwyGMMnJbY
-	 egQPxMdLatRct/nfhXhCVfFVJ4nQkz6zxRQehWIKTyE9EKHYb87JpCUrwi1m0PkESDDkj
-	 ajRF7uOYisvJMGlh0u3RjTy1Kz2kHjp64XRJXyIZPCfruIR6jr/v2eMakVGAQETP79yfT
-	 Z4pNg+Bnb4o6dTWz5CVu9ubo6PdV7ibiaARUxz0zlhtirdzgrT/+MxGPBYt2Ojo4Abw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141778;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QtL48sJ0sohP7v2OmxFmDYcN9MWDCCVzEhH++P1z6w0=;
+	b=AZtH33gclLogQuvtbXPE5HB4SPLQbpnqRg+OrW0tKyz2fU2Yqf5S4zMQQIcXIKcxV57K
+	 b3WAM1VLUObzPlcYoAxSfKzV5bPUVf4yzyDdJXoHNbIlsC0uPGaL2q+g4KqDhQt5q75nJ
+	 kDlinsSGDE/mTSkBgLRSJfdMEfD5N0NOXUdRlqQfZEGmWD/aVnOZCQ/QVFDp13BzabCbn
+	 09BNFUZSZ9R1AU2Aeix/RV/DApXMuQ21K9Osl6JpiNln9NSQrztwRzFT+axOiqh3ZNOY1
+	 5RgqL+ueDYzTUIRYqTVwPDMRV4rm8RSOdnU5uF5nIu1rVH43KF+Ra8yzebe23jBYnxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WaYVlRPH;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9Fl32N6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18D6606A31D;
-	Sun, 13 Dec 2026 05:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18D6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E53606A31D
+	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 06:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=WaYVlRPH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=JvqtRfh/hWM3/C8VXMEgp/yAw5TMLXyeT6rljy4uuFw=; b=WaYVlRPHEVtg1WP1P4KPGjpiW2
-	thN0qzZWYTR1d66gbb5dFGZUe1kgqbhSMunf85d6Tpwy1CueuoHg3xwPizN7yVN2mwSaA8nK28zC6
-	UQGWXEjpr+VQPvPkbxAOV9P4MNpvB3AvyIV+GrKZkbP19pZqEpb7HsoweFBmWApd4CizBJR5e0/h4
-	tg6lBr9AB0onAc+BQO5N+WS+pAY0Q2HsRYjEO8D6q+3Qjxh0hbAkKllacH1/PxtHn1r+n1ivMVk09
-	IV9xJLCG+zajoARYo4YunrnLtMYDj0d5FegF3JNfrR7i2uIlXiaUcoG6SB4eB1e+35ecuxoStKE65
-	rckZwp9Q==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xccXV-002fNr-2E;
-	Sun, 13 Dec 2026 05:54:30 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Maximilian Luz <luzmaximilian@gmail.com>,
-	Ivor Wanders <ivor@iwanders.net>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
-Date: Sun, 13 Dec 2026 13:54:23 +0800
-Message-ID: <20261213055423.2066831-1-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9Fl32N6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07BC1F00936;
+	Sun, 13 Dec 2026 06:02:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797141778;
+	bh=QtL48sJ0sohP7v2OmxFmDYcN9MWDCCVzEhH++P1z6w0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W9Fl32N6E0tnapGOBEod/g9fPFWflvIUEKt/R40/ImfvD366zxySVIh8u7GsOhJUi
+	 zap+s+Lp7A+ZIUzkmSdEznUuVrDwIxE06+Jz2doPg7iE6pEEeX8QIeOpYda8i/tdzu
+	 te5hmZnsKKhC3R1pEdyGXqhmRRg1Dz/8ugY4cHCmoMrQ/Do6ESedTjOj8dq1xjgvih
+	 9nr37sQ4LYdAGx3qObRJp+Gg6crwVusq5PeWD8Kpm3TaCXBbGY5mcjpzf/FfdMzVnQ
+	 7aWz2efbPGDkQvCjJBwONyrlQWgTq6H7zabydfNyEecnbxWNrgRnJrJCn7axOrQ4jZ
+	 TEoDH20nQibOA==
+Message-ID: <sashiko-outbox-266333@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] hwmon: (surface_fan) Expose fan1_min when minimum-speed
+ command is supported
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Emfox Zhou" <emfox@debian.org>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261213055423.2066831-1-emfox@debian.org>
+References: <20261213055423.2066831-1-emfox@debian.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -70,197 +60,121 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+Date: Sun, 13 Dec 2026 06:02:57 +0000
 
-The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
-default.  Expose it as fan1_min, gated by the has_fan_min property
-added by the platform/surface patch (Message-ID:
-<20261213055006.1963587-1-emfox@debian.org>).
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] hwmon: (surface_fan) cached min_rpm desyncs across PM and
+  module reload
+- [Low] hwmon: (surface_fan) Kconfig help text contradicts new fan1_min
+  control
+--
 
-This is a floor, not a target: the EC keeps its own curve.  Reads
-return the last value written; FAN 0x17 has no response on the tested
-Surface Pro 8.  The payload is __le16; values outside 0..U16_MAX are
-rejected.
+commit 93821cd5cf1f63ce2b288514bf07ab14ddffdb78
+Author: Emfox Zhou <emfox@debian.org>
 
-Tested on a Surface Pro 8: writing 3000 reads back 3000 and fan1_input
-stays around 3000; writing 0 clears the request.
+hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- Documentation/hwmon/surface_fan.rst | 18 +++++-
- drivers/hwmon/surface_fan.c         | 87 +++++++++++++++++++++++++++--
- 2 files changed, 99 insertions(+), 6 deletions(-)
+This commit exposes a writable fan1_min hwmon attribute using the SSAM
+FAN 0x0b command when the device advertises the has_fan_min property, and
+updates Documentation/hwmon/surface_fan.rst accordingly.
 
-diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
-index 07942574c..05d5ab6ac 100644
---- a/Documentation/hwmon/surface_fan.rst
-+++ b/Documentation/hwmon/surface_fan.rst
-@@ -5,7 +5,11 @@ Kernel driver surface_fan
- 
- Supported Devices:
- 
-+  * Microsoft Surface Pro 8
-   * Microsoft Surface Pro 9
-+  * Microsoft Surface Pro 10
-+  * Microsoft Surface Pro 11
-+  * Microsoft Surface Pro 12 (Intel; same SSAM group, untested)
- 
- Author: Ivor Wanders <ivor@iwanders.net>
- 
-@@ -13,7 +17,9 @@ Description
- -----------
- 
- This provides monitoring of the fan found in some Microsoft Surface Pro devices,
--like the Surface Pro 9. The fan is always controlled by the onboard controller.
-+like the Surface Pro 9.  The fan is normally controlled by the onboard
-+controller; on devices that support it, ``fan1_min`` can request a minimum
-+speed floor through the EC.
- 
- Sysfs interface
- ---------------
-@@ -22,4 +28,14 @@ Sysfs interface
- Name                    Perm    Description
- ======================= ======= =========================================
- ``fan1_input``          RO      Current fan speed in RPM.
-+``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
- ======================= ======= =========================================
-+
-+``fan1_min`` is available only where the fan node advertises support
-+for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
-+restores the EC default.  Reading it returns the last value written by
-+the driver.  No ``fan1_min_alarm`` attribute is provided: this is a
-+control setting, not an alarm threshold.
-+
-+The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
-+only ``fan1_input`` is available.
-diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
-index aafb4ac92..82fbbdc9e 100644
---- a/drivers/hwmon/surface_fan.c
-+++ b/drivers/hwmon/surface_fan.c
-@@ -18,15 +18,40 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
- 	.command_id      = 0x01,
- });
- 
-+SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
-+	.target_category = SSAM_SSH_TC_FAN,
-+	.command_id      = 0x0b,
-+});
-+
-+struct surface_fan {
-+	struct ssam_device *sdev;
-+	u16 min_rpm;
-+	bool has_fan_min;
-+};
-+
- static int surface_fan_hwmon_read(struct device *dev,
- 				  enum hwmon_sensor_types type, u32 attr,
- 				  int channel, long *val)
- {
--	struct ssam_device *sdev = dev_get_drvdata(dev);
-+	struct surface_fan *fan = dev_get_drvdata(dev);
- 	int ret;
- 	__le16 value;
- 
--	ret = __ssam_fan_rpm_get(sdev, &value);
-+	if (type != hwmon_fan)
-+		return -EOPNOTSUPP;
-+
-+	if (channel != 0)
-+		return -EOPNOTSUPP;
-+
-+	if (attr != hwmon_fan_input && attr != hwmon_fan_min)
-+		return -EOPNOTSUPP;
-+
-+	if (attr == hwmon_fan_min) {
-+		*val = fan->min_rpm;
-+		return 0;
-+	}
-+
-+	ret = __ssam_fan_rpm_get(fan->sdev, &value);
- 	if (ret)
- 		return ret;
- 
-@@ -35,14 +60,58 @@ static int surface_fan_hwmon_read(struct device *dev,
- 	return 0;
- }
- 
-+static int surface_fan_hwmon_write(struct device *dev,
-+				   enum hwmon_sensor_types type, u32 attr,
-+				   int channel, long val)
-+{
-+	struct surface_fan *fan = dev_get_drvdata(dev);
-+	__le16 value;
-+	int ret;
-+
-+	if (type != hwmon_fan || channel != 0 || attr != hwmon_fan_min)
-+		return -EOPNOTSUPP;
-+
-+	if (!fan->has_fan_min)
-+		return -EOPNOTSUPP;
-+
-+	if (val < 0 || val > U16_MAX)
-+		return -EINVAL;
-+
-+	value = cpu_to_le16((u16)val);
-+	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
-+	if (!ret)
-+		fan->min_rpm = val;
-+	return ret;
-+}
-+
-+static umode_t surface_fan_hwmon_is_visible(const void *drvdata,
-+					    enum hwmon_sensor_types type,
-+					    u32 attr, int channel)
-+{
-+	if (channel != 0)
-+		return 0;
-+
-+	if (type != hwmon_fan)
-+		return 0;
-+
-+	if (attr == hwmon_fan_min) {
-+		const struct surface_fan *fan = drvdata;
-+
-+		return fan->has_fan_min ? 0644 : 0;
-+	}
-+
-+	return attr == hwmon_fan_input ? 0444 : 0;
-+}
-+
- static const struct hwmon_channel_info *const surface_fan_info[] = {
--	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MIN),
- 	NULL
- };
- 
- static const struct hwmon_ops surface_fan_hwmon_ops = {
--	.visible = 0444,
-+	.is_visible = surface_fan_hwmon_is_visible,
- 	.read = surface_fan_hwmon_read,
-+	.write = surface_fan_hwmon_write,
- };
- 
- static const struct hwmon_chip_info surface_fan_chip_info = {
-@@ -52,10 +121,18 @@ static const struct hwmon_chip_info surface_fan_chip_info = {
- 
- static int surface_fan_probe(struct ssam_device *sdev)
- {
-+	struct surface_fan *fan;
- 	struct device *hdev;
- 
-+	fan = devm_kzalloc(&sdev->dev, sizeof(*fan), GFP_KERNEL);
-+	if (!fan)
-+		return -ENOMEM;
-+
-+	fan->sdev = sdev;
-+	fan->has_fan_min = device_property_read_bool(&sdev->dev, "has_fan_min");
-+
- 	hdev = devm_hwmon_device_register_with_info(&sdev->dev,
--						    "surface_fan", sdev,
-+						    "surface_fan", fan,
- 						    &surface_fan_chip_info,
- 						    NULL);
- 
+> diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
+> index aafb4ac92e6c6..82fbbdc9e37dc 100644
+> --- a/drivers/hwmon/surface_fan.c
+> +++ b/drivers/hwmon/surface_fan.c
+> @@ -18,15 +18,40 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __l=
+e16, {
+>  	.command_id      =3D 0x01,
+>  });
+> =20
+> +SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
+> +	.target_category =3D SSAM_SSH_TC_FAN,
+> +	.command_id      =3D 0x0b,
+> +});
+> +
+> +struct surface_fan {
+> +	struct ssam_device *sdev;
+> +	u16 min_rpm;
+> +	bool has_fan_min;
+> +};
+> +
+>  static int surface_fan_hwmon_read(struct device *dev,
+>  				  enum hwmon_sensor_types type, u32 attr,
+>  				  int channel, long *val)
+>  {
+> -	struct ssam_device *sdev =3D dev_get_drvdata(dev);
+> +	struct surface_fan *fan =3D dev_get_drvdata(dev);
+>  	int ret;
+>  	__le16 value;
+> =20
+> -	ret =3D __ssam_fan_rpm_get(sdev, &value);
+> +	if (type !=3D hwmon_fan)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (channel !=3D 0)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (attr !=3D hwmon_fan_input && attr !=3D hwmon_fan_min)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (attr =3D=3D hwmon_fan_min) {
+> +		*val =3D fan->min_rpm;
+> +		return 0;
+> +	}
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+[Severity: Medium]
+Can fan->min_rpm fall out of sync with the EC across hibernation or
+driver reload?
+
+surface_fan_hwmon_read() always returns the cached fan->min_rpm, which
+surface_fan_probe() zero-initializes, and surface_fan registers neither
+.driver.pm nor .remove callbacks.
+
+Across hibernation, the Surface EC loses volatile runtime configuration
+(as noted in ssam_serial_hub_pm_poweroff()), so after restore fan1_min
+still reports the old floor while the EC has reset to default.  Reloading
+surface_fan instead leaves the old EC floor active while fan1_min reads 0.
+
+Saving drvdata on sdev and adding .driver.pm callbacks to restore
+fan->min_rpm (synchronized with hwmon_lock()) plus a .remove callback or
+devm action to reset the EC floor to 0 on unbind would keep them in sync.
+
+[ ... ]
+
+> +static int surface_fan_hwmon_write(struct device *dev,
+> +				   enum hwmon_sensor_types type, u32 attr,
+> +				   int channel, long val)
+> +{
+> +	struct surface_fan *fan =3D dev_get_drvdata(dev);
+> +	__le16 value;
+> +	int ret;
+> +
+> +	if (type !=3D hwmon_fan || channel !=3D 0 || attr !=3D hwmon_fan_min)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (!fan->has_fan_min)
+> +		return -EOPNOTSUPP;
+> +
+> +	if (val < 0 || val > U16_MAX)
+> +		return -EINVAL;
+> +
+> +	value =3D cpu_to_le16((u16)val);
+> +	ret =3D __ssam_fan_min_rpm_set(fan->sdev, &value);
+> +	if (!ret)
+> +		fan->min_rpm =3D val;
+> +	return ret;
+> +}
+
+[Severity: Low]
+Should the SENSORS_SURFACE_FAN help text in drivers/hwmon/Kconfig also be
+updated?
+
+It currently states that the driver does not provide control over the fan
+and merely provides monitoring, which contradicts the new fan1_min
+control attribute and Documentation/hwmon/submitting-patches.rst asks for
+Kconfig to be kept up to date when adding functionality.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213055423.2066=
+831-1-emfox@debian.org?part=3D1
