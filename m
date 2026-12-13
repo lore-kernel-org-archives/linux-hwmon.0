@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797172276;
-	b=OoBadXbk3UWG3LrjBzomvXw6guwfy0z1166ejy/+60S9x+IaMZ9VuBZagTY/mxx/VUVn
-	 TrVLOFoRV0mkIfPYDXHJXWebOxyGLBSjxPsR7TujY9kbO9MTftasupJmhWCdjwkDdjWJf
-	 nzWGwCE5EvtXHSUKz8yRy1ENFpDJ/N60yaIWhOSfmWtc79qvpaTiqp5hWZwmFzzoa1g5n
-	 hxoljF/7lnfwJNTtdQ5TjGoNkMLstuKl8BBpZFr+7YKFS19AGHl8ByEi69vSCB4HQUzM0
-	 /nrhQ0Eb0v0fvodHzzpPIN7SXlBLLFZ7SI2l3mNHUaVfuWojZwHkT3x6h4PAhYD0TcA==
+	t=1797172757;
+	b=eP0QQNn1njwVBLCYEL9F+AAVd5HO7K1Tt27PG43h5YZjKLsbeAwSHGJ5BdKnSkVuBodb
+	 sm/joBjx9atclY7xOZ5tXtVdoZTCet9ZAr8fh/jE6WjzJrxB3i3LEkV5shf6Zx1u3vGPH
+	 CqvwV2kGNLl8FvdUthPaZFd2hn2ofUfR1hIe9Lz9JZoZbzhhc99ILpX0ZcqXGhrAGJDhN
+	 tl2qBt0ZZIywQcapStz9vAHnsAIWvP1dKNUQlPgYB8JPUwP23y++frz6aP6E7zJkXKc3a
+	 hdMNiJ4xMt42iiRHeikNCDl8hGzI2NrvBtXOEm+sBLJr8/dkTvHdJs8AkvQQToIbKqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797172276;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 MIME-Version:X-Mailer:Content-Type:Content-Transfer-Encoding;
-	bh=FWUmGMcEnSItC/tRg3JIXxzaVSJqy7GogT9ytdjQfIU=;
-	b=kRA+xml0WohfGVLqPio726EE/vDjY2YBaF6H+tjCfFSGXo427mFO5K8na9w4T/ybmKG5
-	 LC/C+9iO+ujyCkHz0YzXcOnixxWczEI+6Tj1+3WTMTehs8/iIrlMuWcU08ekLOKVkobY5
-	 siqZlx3sNkJlNRJTbaiGW5An9sPJticP04IjXwAcApUAOvwxkcJdoHo3/DqGdGb3L3ysj
-	 6/iMUhPzZ6biKRnKAUm7C+Daw4QJVJoevUHK886UcNLUS4cYPCMgoa6jVgXRpBOW7Iq4W
-	 MTPalCkRBK5o5zdW5wtSht4KVK+ZhBC04L7HKYrJSFZ8AwRoRu56unNs+HQw7r5G7Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797172757;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Edjn2TJUA+2I0KQoDcQ+cBkwpEIJtCeDJVtVJz8RQWk=;
+	b=eYx3rhnDuBaK5MAsYy48kEorAq+FCLEot1Z/2hTyYEFEw1UnCah3nYr338FHdoGefnMa
+	 BOk1/Hpg0IR9TXTQ3cuvjWky2kTXmQkcTCOmzzve1i71NMQq5GCHZu+g3TWK5ZzhpI6t2
+	 QPBPPn6d6+m/MBGhENKm9A/QdByTPPJx+/xkaYfa9WUPKhIldc87Ch/OPwk6TEy97h32I
+	 RU1S451E2OlxdVPWM+Qpbb9I+S9uEesITgn6ENh0FcZWYrpXzJLKpQ8soP9NxFqUK2rud
+	 mvUonVv4cx6ApPwWyFdvLiVGGe6vc7mdWG9dmSKOzloIz3piwNacg8KRA+tbqdhP96A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gybNUi4U;
-	arc=none smtp.remote-ip=203.205.221.191
-Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBf6Rk7X;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5320606A31D;
-	Sun, 13 Dec 2026 14:31:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5320606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB92606A31D
+	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 14:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gybNUi4U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797172271; bh=FWUmGMcEnSItC/tRg3JIXxzaVSJqy7GogT9ytdjQfIU=;
-	h=From:To:Cc:Subject:Date;
-	b=gybNUi4U0U9DrxnnFTI2Iio54R8jcQKDa6kFxThsrAC7byKJkdax1cPVyiUkZwJuV
-	 JD1/USj5cBvb3CQUPo18AMSgP9CWzl212IYywvXsKk7uoEngfnUQ4n6I3ll2G/YzES
-	 Wwf1MFtzk0TN5J1l/K2+iMRSYfzeKV7W/dRrqO80=
-Received: from archlinux.localdomain ([115.205.249.148])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 7C91A443; Sun, 13 Dec 2026 22:31:09 +0800
-X-QQ-mid: xmsmtpt1797172269tpkov8ee2
-Message-ID: <tencent_AFC2E4FF51249F80FD1CBBD4CC3C55EFEB09@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJgumYPsf1iRSTC2ldgI7YUOPhO7tGDJ1Ptdo904R6nRUOaA+88h
-	 pu6qqmuzRonJ9S4z4IEN7iOdjRngDSMnh393F5KYIxg6Td2QCU2aSX3vbKOvGswZMNJ6bwDEsfwG
-	 149Sa0+I7uf0G/IyAw89MW27CYh0g4q1/S3pjsdqgHopAZB8SVyHGj7orcPlhSqr4QqqRUYpclHr
-	 sRIlyHagNOp87MIBOSJqLMZZhGopc5FEon3PvrdQ4Q+fqUT3vZvj30/R8Ojt71TPaXLFAh4Fh94y
-	 L2aen46ztTr1LThYEiuRn5HCC7PllYqc3SpRuVinXtL+d+K+/z4dJc8GU6EJnbZbjz+l/ZxhQbWE
-	 2PW9U8QAr9D+/Mqk1O0gU+avcWTw+c3Vob2hELGUzTKItFOI1xSF4G/1GJPKpKIlpirzq09IGWtF
-	 uFhT7MmL4W2PiFeTLMprzCUQiB0cMt4KWeT/AkwZUkMQ/9gU5d3Qg9CknKaOCWFeylgO7nYnyHD1
-	 Tp+1ZZpvInr2mtqEE6YPBDAdVyiCr8apTHG9/XzRG/Ru9rFx+IPaOPyITLxokmmOw2CcOdDFLn5I
-	 S1+Pe9PcQ2assAVTenKFU0aQzexzhGzIZ/HGvmjxVaE64rau01xdBJ0yH+YECOmCMao1avapW0Pr
-	 YrNr8RU7kP1vAq2TfEEPsKN4WqbiiNoAxydLW9HPx4bmNnQjzjI6/0xyhS5Uf3VvNNkoPdLrda5i
-	 2yjubN8uuxcHO1HOoeVy8la4cVJgLc+1FsoOX1q7v8FusFpOLIemQ03O+IoqrPWS5yi5R/89z263
-	 7QhRk+bnqnXA2MtfGGfpGt0jzSCqohy9VBHCucy09B9qSYZjpC42ZMbHJepOUzItKA/bgrasZ5/1
-	 k7zenhKX8rZ+c8v5ttTI+8Nc49ZuZ7fj6f19PmA5r5vCYjnTjVLrDmWLPmEqOQOvjyOXyr/J4+e2
-	 JxnlSn0mA+Qero6y/19A192YcIHh8VR8DZ3x/X7hXkUxMN8SKIVEGsexTBP4PS12Qsc7VldV8+Pg
-	 t+EalqQJUi47aaxHQ5nW/8Z/zB0z78FhE4GGynPcUJ8keyAX10
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Miao Tianzhong <3514767322@qq.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-hwmon@vger.kernel.org,
- Guenter Roeck <linux@roeck-us.net>, Miao Tianzhong <3514767322@qq.com>
-Subject: SHT15: move to IIO or keep in hwmon?
-Date: Sun, 13 Dec 2026 22:32:02 +0800
-X-OQ-MSGID: <179717232246.241.6745231885757948032@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBf6Rk7X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A251F01562;
+	Sun, 13 Dec 2026 14:39:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797172756;
+	bh=Edjn2TJUA+2I0KQoDcQ+cBkwpEIJtCeDJVtVJz8RQWk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KBf6Rk7X9hwkPuwR53W37XljVRCASaVPfUam35nHmdvKEHNEdSkZpKA6rWJig2QBu
+	 GAcn8CJG5364eAZ0VQU2auEzSiPbEIAN//5ekOZUIIJEZHsI+zLyrhHnKQ/jW0Cj/C
+	 EWF88MFUd8HYZ6e8V/vlyEw2ykL5BEO1bDeNaWpjSYg454S8By/FY9oY3zzK7+HVeU
+	 TOwjwq12Zs+OG8D7BNl9HuB24NgSqsKpMhfRqmtjWVe38ICbbwA9rxGDuYBmR9MV3+
+	 1H5eefzDDMxRLejGTv51WfePdwz4VUSsNewq945T7c/7HwqkqwlyvEgxiLB7LMzskK
+	 RD5bV8KCYn61g==
+Message-ID: <sashiko-outbox-266867@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] platform/x86: bitland-ec: Add driver for Lenovo
+ ThinkBook 16p Gen 2
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?THVpcyBGZWxpcGUgRG9tw61uZ3VleiBWZWdh?= <ldominguezvega@gmail.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261213142924.1736593-1-ldominguezvega@gmail.com>
+References: <20261213014233.901273-1-ldominguezvega@gmail.com>
+ <20261213142924.1736593-1-ldominguezvega@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,29 +61,110 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: send_mail.py
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Date: Sun, 13 Dec 2026 14:39:16 +0000
 
-Hi Jonathan,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] platform/x86: bitland-ec: direct hwmon registration outside
+  drivers/hwmon/
+- [Low] platform/x86: bitland-ec: unvalidated end in
+  bitland_ec_battery_set()
+--
 
-I am planning to refresh a couple of older sensor drivers and would like
-to ask about the preferred subsystem for the Sensirion SHT15
-(drivers/hwmon/sht15.c).
+commit c85eab3dd6d412b6f0a0e97fa73c6c933731f123
+Author: Luis Felipe Dom=C3=ADnguez Vega <ldominguezvega@gmail.com>
 
-The temperature-only drivers (e.g. DS1621, LM77) clearly belong in
-hwmon, so I plan to keep them there. For the SHT15 I am less sure: the
-chip provides both temperature and humidity, and hwmon has no humidity
-class, so the driver exposes humidity through custom attributes. The
-device is connected via a bit-banged two-wire interface (GPIO), not I2C.
+platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
 
-Under the current subsystem split, would you prefer a refreshed SHT15
-driver to move to IIO (drivers/iio/humidity/) with a proper DT binding,
-or should it stay in hwmon and be converted to the modern hwmon API?
+This commit adds a platform driver for the Bitland embedded controller on
+the Lenovo ThinkBook 16p Gen 2, exposing fan monitoring and full-speed
+override through hwmon and battery charge thresholds through an ACPI
+battery power supply extension.
 
-I can do either; I would just like to avoid a rewrite in the wrong
-direction. If IIO is preferred, I would send it as a separate series.
+> diff --git a/drivers/platform/x86/bitland-ec.c b/drivers/platform/x86/bit=
+land-ec.c
+> new file mode 100644
+> index 0000000000000..5e475ea8f579a
+> --- /dev/null
+> +++ b/drivers/platform/x86/bitland-ec.c
 
-Thanks,
-Miao Tianzhong
+[ ... ]
 
+> +static int bitland_ec_battery_set(struct power_supply *psy,
+> +				  const struct power_supply_ext *ext,
+> +				  void *data, enum power_supply_property psp,
+> +				  const union power_supply_propval *val)
+> +{
+> +	struct bitland_ec *ec =3D data;
+> +	int start, end, ret;
+> +	u8 flags;
+> +
+> +	if (val->intval < 0 || val->intval > 100)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&ec->mb_lock);
+> +
+> +	ret =3D bitland_ec_get_charge_limit(&flags, &start, &end);
+> +	if (ret)
+> +		return ret;
+> +
+> +	switch (psp) {
+> +	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
+> +		if (end =3D=3D 100)
+> +			return 0;	/* no active limit: nothing to adjust */
+> +		start =3D val->intval;
+> +		break;
+> +	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
+> +		if (val->intval =3D=3D 100)
+> +			return bitland_ec_clear_charge_limit(ec, flags);
+> +		end =3D max(val->intval, BITLAND_EC_CHARGE_END_MIN);
+> +		if (!start || start > end - BITLAND_EC_CHARGE_HYSTERESIS)
+> +			start =3D end - BITLAND_EC_CHARGE_HYSTERESIS;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	start =3D clamp(start, BITLAND_EC_CHARGE_START_MIN,
+> +		      end - BITLAND_EC_CHARGE_HYSTERESIS);
+> +
+> +	return bitland_ec_set_charge_limit(ec, start, end);
+> +}
+
+[Severity: Low]
+Can bitland_ec_get_charge_limit() return an out-of-range end value here?
+
+bitland_ec_get_charge_limit() reads BITLAND_EC_LIMIT_FLAGS and
+BITLAND_EC_LIMIT_STOP in separate EC transactions and returns the raw u8
+stop byte in end.  In the start-threshold branch, an unexpected or
+transient read with end < 45 passes lo (40) > hi (end - 5) to clamp().
+
+When end < 5, clamp() returns a negative start value that wraps to
+251..255 when narrowed to u8 in bitland_ec_mb_command(), and any end
+outside 50..99 is forwarded unvalidated to bitland_ec_set_charge_limit().
+
+Checking that end is in [BITLAND_EC_CHARGE_END_MIN, 99] and returning
+-EIO otherwise before clamping would prevent this.
+
+[ ... ]
+
+> +	hwmon =3D devm_hwmon_device_register_with_info(dev, "bitland_ec", ec,
+> +						     &bitland_ec_chip_info, NULL);
+> +	if (IS_ERR(hwmon))
+> +		return PTR_ERR(hwmon);
+
+[Severity: Low]
+Should this new driver register its hwmon device from an auxiliary device
+driver under drivers/hwmon/ instead of directly in drivers/platform/x86/?
+
+Hwmon maintainer policy is that new drivers should not register hwmon
+devices outside drivers/hwmon/, as doing so breaks subsystem layering and
+bypasses hwmon maintainer review (the new MAINTAINERS entry also routes
+this driver only to platform-driver-x86@vger.kernel.org).
+
+Splitting the fan monitoring part into an auxiliary driver under
+drivers/hwmon/ would keep it within the hwmon subsystem.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213142924.1736=
+593-1-ldominguezvega@gmail.com?part=3D1
