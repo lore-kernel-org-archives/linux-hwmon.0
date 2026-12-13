@@ -1,103 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173864;
-	b=WCwek9G4yta64XaFDqap3lBjj/H0rfjYXlNmFbFn/VKuSCxRdEGiJLjvDvojhjczjDyO
-	 xkjyjwua2n5hBMPZTFtiDxLkAZOC5a9j4wsmznxRyrNDJmgexO9v0lhvYOqTm40iX5SG/
-	 G5+FlR8P2aZkz2IryJTpF/lwogwr0FAZrDJAocOFYq0VZPu1un0sFuorJwZ7ZYVoFToI6
-	 qEaWBEdNSBUnpxg4BphzRJOEWL/btQF4zrcZKqe8r01zgNP1pB/fIIbxdMNvLR7PD3cY2
-	 HU0oUGth/W/ccLtwiYg1txoTwjpibzAyT1r/giImeWxkRrayBBPi+3Aq9FVOe7vUKog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173864;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
-	b=Rnl5EMG7KjuokDqC61KluyTLR5Jde+jcfGtvDSIXtC9em3vydR6Yf2RcGb4vvVsQ/3qH
-	 C1fSuQvXk+RwW/l9AURntV7G39x/DaTUkHvtyURzcUA5Wd5G0TbFG4Jxu+yI1WJOE2i6C
-	 CFF0JT5TL6YuE9Xrgk2AuTJwVs9ZNGm0svulIFyERRdh1jSszkeQ1ul8Tzys8beU6QCcg
-	 ajFVU19uprqps+jE/uI8RmQu4iK1ffrlvlX29ehzTATKHFWvnMW71zQgtXkw5jpiOOSHO
-	 u7rt/jO6wKRjB5aNH3ScyBWTqMasKbBcsyS6RKXzIqC8bgMhEwTDvJ7Y55EqVsz6Nrw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+3IBlfZ;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797174286;
+	b=EFZCqGFtlt9TA4cIsWg7N19/kVql/5SbzgugkZE2cuMA0lFg9JhJcIrTD7nH9OPDzk3d
+	 uHkfRJyyVVtOmznDya1xwz9Dsd2N3oX0ejdJWqRifF+G5lX8wyJTFjVtLavFixS8Te/cF
+	 okXGFE4AiTvVka9UVbymgAmRdMqs0iOUrKw7wF0Juoy/rHsQeLidAxMx+Ji/uRheLlNr/
+	 +cWHcip/bEZ7EiM7a3KtBg1XNgcf18RVMCsV90arvGFchbbww+pIdp1rO5imyVvSwGP28
+	 XZj4lVO3PG19y31TGETyXrhQ76wc3MpuQjwWvfo4fdw4GBimPZEyXfx7RXth6k2sRSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174286;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7T6F+hJMPkXlGsJlYiDXA4qAJA4HsoHmNgO9PwqgWxE=;
+	b=W1ak4gmk+NS+FLj/+Y18jqE02UgZQxK0y/CXjECB8xv74T6v5/r2JGyT9CfoMr56hQ3r
+	 GxM0zfHG7v3Le9/nroY0EnuMib9z85521cYifQgAjZPSNMHEq2cR77qbQsAPamfyn6d2M
+	 ppsdl77LUHRNEs5085fRZzVKhcyx6Q/tBz4tMWPF19XfSOFAH1a0I60BwZk5FKJWIkDNI
+	 NSjg6PCjY1tRos264ebMS76H7MXc+s0ucd/wNV03D2dJv2uOGmNyrvRjveMgxKlQixMu1
+	 rNGo8UYtRJmR6SH2REZ1zhQV6OUlmfmaQf0bBr1yhbHhW4qMTs3Zxu/jQSE0stCDRNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=rvzsi+sl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.18
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010018.outbound.protection.outlook.com [52.103.2.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FF5606A334
-	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 14:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7FF5606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C87606A31D;
+	Sun, 13 Dec 2026 15:04:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17C87606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+3IBlfZ
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-387486ad5abso4576962eec.0
-        for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 06:57:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797173863; x=1797778663; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
-        b=f+3IBlfZzi8Q+mWwm+4FTsOANV7SbtMrKhdmCqL3M8I7aOnWu6ZbxW0/mtV+PNulqn
-         QoKJmUcQEiuOm+B4P1hAaQPtjqQM74fENhRjKkEPhICbGt+fZaCKIjbrL97OY/yp/Sup
-         QYsyIWZYQ4s4WZ9XGYr1cFl1K/qPUvdtRfmtMkzDMk1EUepXMMFiRa5e4ecrcaI1BOlY
-         tw0wXpOvyQ68bTBeBv5v6Y039NapJxyTub6GrdJvzBFA+Blxs8HvNajJH/Mgj+EOjcqI
-         c4w3t3D8/I0QMSktGeSaafYQH/Slufs7e6dnwOGxuGVqSz69clKwCNFmmGh8Zv4t/Lox
-         6uUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797173863; x=1797778663;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JqUmeOlURvh/aMgm7MtNmp+gyGpHd9AHB/GNX09W3ts=;
-        b=OzEFjvMSlpIjVDRE8kUulIC1jOzts3Iy0EkUjbrDS/5tFqU8a4HT+YRliTV+qdKTXv
-         YmA5EqbbeCFAKuMWVtLa5r+sfwXqdaX2+w782AtccEIqfwU2D9N68AL9jxtOOIXbJQ3+
-         97b++v8dIeYaocSwCx9p7V9iEo02s4oYX51yg3zEqkBA+JkpqW+Ef/pfSZGmrOF1LfVY
-         ZnYgDMv59lKFU7We4GGMghnkWfEA/9MoWoL3GZt8z4rpEs53gIbBMPt4O5+lYEeSXsGT
-         TcwTemM+1xUD2wSFnvnf0Ra/3oMXxVCTgZURcP1m6hyOrMcifjxmLiDkYjGl1jkN23b7
-         zwNA==
-X-Forwarded-Encrypted: i=1; AL+hErH2tPUQpAxzMkB3oOcZyut9Z/4Wyg1B+47TJkpIFda2AYXtHY8LYblFTJWsMz4UZoknMyU6dk5NQSwq/Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwY1Wu2Fzawjqv4GRhTdazDmZEzxWp+/tuyjEvOAlefNjyapiU
-	T/Pvz8J6HSlKmmr+WhkvHRfdpXiiBJ031DnYai3gDDAjQDgz055Y/Nbn
-X-Gm-Gg: AZFdTZf9NBcecGyZlm8KJRy/qUrIlJIaijzekbzlP/4RbH54iRK/3GjhtDACTElzduw
-	abE+8mvJyd4b9hISoamCKtf6SyjVh2oXElMkwyppAkQ7XPLWW2atUOhGoaccj3IWlV8wdlD+BA+
-	qVNVV6rGsLdYcOCnzjbbwNp3p7+uFtFJYlZ7+26MaO6PTEcXpKDNVlYocivGLQ/eB0qqmpoQPbm
-	C/g2qkzRSmroISZJjs4XtSDiR2PTH9EptVa/vOhb/y3xVKiaBFZt0OqOVIJz22UnpF6xliBv883
-	SenkY11knvIIKKIcn3jAN/qP5WSAWNZtlJgUH8BNgcQOkmSgLRAeQuuijG87B6sP+tw2b5UnNrv
-	UdwN+yHYohssGV22YZWZ70vji5k09DyAKKKfeuOKicZK1Gp8RjitdnEZrtGNOTzdP/IzYxEVDZE
-	aB46kIwoB4Si43JEI8JB8LgzhtnK80GJykeTpYEiNZO6FAeQaivRElM/I9cg6VpzOMX7zb3xlYC
-	dJ09a9lS9lxN9ZdJG1elI4f/nV6aZsjGUZWYZfgFWS61wB9G/9h5N+z0A/Ii8bWN8DPzqo/LHAr
-	4wY12BE3AVBxkIi2Ee9715NXIFvgUCpeJfGCPPlTu5/HR9VuEHGQi+tPZwxTagE/tDrFXVlTCJV
-	vHmzF5kkvl8x7bC+sRLHHn1OWQiNDqTx8LNX65pQbWcHdG7Cw8GiZf2mxUUFEFuGIvWeeH1e87u
-	eeeS3i2Q==
-X-Received: by 2002:a05:7300:2152:b0:372:14fb:2573 with SMTP id 5a478bee46e88-389f63ef317mr6316378eec.20.1797173862581;
-        Sun, 13 Dec 2026 06:57:42 -0800 (PST)
-Received: from lenovo (r186-48-169-199.dialup.adsl.anteldata.net.uy. [186.48.169.199])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7736b59sm20096096eec.29.2026.12.13.06.57.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 06:57:41 -0800 (PST)
-From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: Guenter Roeck <linux@roeck-us.net>,
-	linux-hwmon@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=rvzsi+sl
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BxP0paGEd+Qk5l3YUF1XazWinBjvG/hKlIMR8d6NpAcbBEICWVcaEcGX5gnySdi4/X73rBpOb/WI3fVJe4pWNVrPYtcl+wB8V6mTC/0u0NMOy7GtZZ9MF+a53Kx4Z0MbTZNog+wgbk4VPMLDecFoG22BYu+AqR85P6NF+M3vH3sMOICp2glEx/pLmfp323MYB7kCrK9A5pv4F+VfWlIzny6b51M6AkN/7DAot3oMHNE8esvWk5CwDUlyE8LNjc4Xk0UTcAWi+2oZK4DTQTyobcjYhDofA6YmDSfgRHe8QGL8A1nZYvLj+Bo0BhyB6N9aYa6fOcFn2EvYsTOIu9jvrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7T6F+hJMPkXlGsJlYiDXA4qAJA4HsoHmNgO9PwqgWxE=;
+ b=CAqUN9qD1qfxz4JyrlfCwj+5VJVdQ19g8lWI6aLyFMgOYcwZn7LaOPpzFGJcsQ6QhXa9UmWlqfhaF0popq8CmXrzIdX9U7O/+wpfSSw+GSwtLV3Af2RjGvMMhVoZ1SkB+3wWx7dJoq6khYs8mnVwuD9ocOvPf//h9RtasstRIixEje4P28hY2T2qlgv1Ov+KiPI8H+tESnTJRjf10P6Gc8+1x21PI3I8Y6BhkPKZVF1w4J49LWhMasVkutz1JBKnvA9213gU3Wr8q6RrypL2uq75Rhak0/U3qljK61NN6wGjzpaURbx3XADR0x2RlhGVFGbEBCtytzGeCagL0Q+l/Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7T6F+hJMPkXlGsJlYiDXA4qAJA4HsoHmNgO9PwqgWxE=;
+ b=rvzsi+slWb/OzZvdMDqOm2+6kZXCghDtv/6mndL+Wa27W3lWdFGgo6xCtiXSr94985sC0MRR8JOlTDq3kq6utaAcjJEDSDxm+DJngnI/5kXAYLVti0Y4MgabJdQRrezbfudeAG2s++Qcc6kFi2wGycT8CtJzwwKaSAuvoy7vK28+ymt0S5qddFMA5daQlep/SlFl/bVUkYQG3url5RyzKPNgq8k+PxLT0RcvQBOGlAm1VSdvwKHE1Pb44cgJ+/3flI3FQe0/kJ4t2WEKEhTxAx3dgQuy6EGvjp7hT8ZZwTXAyFLhfHkLVaLURI2tVSyE3WlwSALvcRoq/MdBxO0qVQ==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by LV0PR12MB008041.namprd12.prod.outlook.com (2603:10b6:408:3f0::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 15:04:43 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 15:04:43 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+	linux-hwmon@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
-Date: Sun, 13 Dec 2026 11:57:30 -0300
-Message-ID: <20261213145730.1770845-1-ldominguezvega@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261213142924.1736593-1-ldominguezvega@gmail.com>
-References: <20261213142924.1736593-1-ldominguezvega@gmail.com>
+Subject: [PATCH v7] hwmon: Add Razer PWM PC Fan Controller driver
+Date: Sun, 13 Dec 2026 09:04:26 -0600
+Message-ID:
+ <SN1PR12MB25285BEAE784C35DE6B4CBBBA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH5P221CA0002.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:610:1f2::27) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261213150428.435386-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -107,922 +98,833 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|LV0PR12MB008041:EE_
+X-MS-Office365-Filtering-Correlation-Id: 858544cf-12e3-4667-dd1a-08df592a6908
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|15080799012|24021099003|4140399003|25010399006|51005399006|260925184616899003|19110799012|8060799015|5072599009|23021999003|41001999006|5062599005|22091999003|24121999003|12121999013|1602099012|10035399007|40105399003|26121999007|3412199025|4302099013|440099028|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?G1lN0ka3isp5YkPab2GDg4cCegp3FU+XAPHGRc/8KpoQtKVj60QiM2/6Dr/T?=
+ =?us-ascii?Q?WdDT/13dVP1RV1WMyW/XQDJ4f5eyMYP76YxFd/K0DxhQXUh5VZ/GOscVtG8z?=
+ =?us-ascii?Q?V5IX3+MWpaEzPu5r3+GkmEBhmHO7/WvT3ekGzROKeharl3ySYsxy1Pxt31vg?=
+ =?us-ascii?Q?G8xrTEwKQRNlBu+PlobIjeqXdrZyi5kTFmNhfpc8C/3geN4el1dSDLn5VwK8?=
+ =?us-ascii?Q?J5L1F55IhroqZpQpI63oUc/VlC6R2MhEIzun1EFRkoViQPXEKEHQy0niQdEo?=
+ =?us-ascii?Q?7uIGZYwgbzfIisF6UZPOYtjANcHRUcB4GsDYlHx4z4nbWiva85YmT51OSY4u?=
+ =?us-ascii?Q?vVXS9ZxEsCIXzJ0X6McX7QLoCUxBfr6uswXj2P0+xKRyM+v91k3+7dDWR2gS?=
+ =?us-ascii?Q?xnATXjQMenmkksiShdiyJlSUdakkKgPAROvSt3SyB2QMDA/dacnFvK0Vg6tF?=
+ =?us-ascii?Q?prO9Ak/Nd6Lv0NjRVIz0EgMqVI4msfag4oaup6BAC3PpdIuaWV3uBDYQd12l?=
+ =?us-ascii?Q?UJVoCQ+haqPVyjooAHvgp6gr20zZeimHIpxps2ZD4yrzFHs1Bn8Z94tiwTit?=
+ =?us-ascii?Q?7b1RRGKuZtHoTb8zMPS0w7rfHytHOsD4NgIo9uX+4RNf/ON1PrVId8kYQx4z?=
+ =?us-ascii?Q?7Xb5WjhHrLetbJsOid/avtzOtk3T15nmz7eZlQovGB2nrYIbFwsCcdJps6UL?=
+ =?us-ascii?Q?TaKKKb+d5M2pJaluv6y1PhCrH7HDSvY/6WPjM/N/7tzpFe+7y/KtteP9wCLL?=
+ =?us-ascii?Q?FNjccqxGMprmXdYwG9OuF50+MI1G0Wh0uU7twYJhAePFxZPKkc7PvtSKqaG+?=
+ =?us-ascii?Q?3l83lHU4RRyJCtLnkyDGDG0C8IjOp9x0OjeFye9rFAN7ECsUETmU0bggRjVu?=
+ =?us-ascii?Q?lNvQTl8SAn8D2qVof+0r+EVU+EpmRBjRBZtYn7zRWV9Cegy9cjVcZLNFV/fK?=
+ =?us-ascii?Q?bTwdFUstZk0YA66/mylxS2RIz7TREqSTYHD7Xoed/mJewtDJZbmPwiTugpeF?=
+ =?us-ascii?Q?xltkh7lXLhUxPzPPISKzr8r0Cmj3pZIF8+BpkYa3cOBf1dPAJtsRk9zMK9Dn?=
+ =?us-ascii?Q?wBpkzpE1uQDkFNgwqo//mkm3juw4Ayt5Z8flQTdyDEJftRzX13X1RCZLvtem?=
+ =?us-ascii?Q?WgJ0DSNuJd+T12jEaDlFWBtDIoV1nx1JiJfI+0+7SEdUQImbZth9r+KEcw8H?=
+ =?us-ascii?Q?ZWMlxfw4hLX+A514?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ieNPeDpc/JG20VWFin1Rq8mKQ/TC87QnlCd7XV340A8e4sxJpC+2T9XLD3OX?=
+ =?us-ascii?Q?X8abGteGEoZhlERUkK+lEs985e7u8Uus29TU3sqIM6Jfa1J0H8uhRPO8SHUQ?=
+ =?us-ascii?Q?8ahefKIRJnUrL9Bt/BWlWsqWjDkGqtT+3eV93NAMvm6s0u2KCgZzMF87681t?=
+ =?us-ascii?Q?b43AaV2oY3/bI8qRckdgV0eCkhbTO3qmHGSMjPXH1Y8emP97X315cOGoDnJl?=
+ =?us-ascii?Q?bySjjsCK4o30udmbsMPsAnYoKcdzK8ZehodEn1rwYR/jhH/MQRkwvmGGWCIM?=
+ =?us-ascii?Q?Wi6AU878P9/90UALYmL2CZ4NWR5PaDBlVtY7D8UN7gWRm9KlUGSJ1nzm8dtX?=
+ =?us-ascii?Q?7JoF4p/T/Poq0o+FJQVOOGU3+3lAheIZ/XiFeDIhnBqb458FrW+kOtUDeCQz?=
+ =?us-ascii?Q?/0bhFN4i9MyNYQqO7eZVv+qWovgUC8ucpSHmlIiYHp5EJOqF4C1DVWYVbMSA?=
+ =?us-ascii?Q?63bWm0VaSsy6+k0+od7i10BJpdod+7gVFhwhG8mrSIE/bVqn8e/sjNGd74+q?=
+ =?us-ascii?Q?Cqa/p8xD5h2EilKoQ//D63s6ONxFWWjoQp+ldiy116RMjNypOacqNYm+6U3t?=
+ =?us-ascii?Q?Saoc6X3kXAeaeR2WRyYjnhR3gy7gTjdl9oZPiDZpjRwjzrwc+LPIfMLe8jot?=
+ =?us-ascii?Q?qCEzAmHNQOBZnnfU6JwSdNnxpk2LJCy5FlrH0hV4Oe3gFtsw9z4xQmvZNIfq?=
+ =?us-ascii?Q?aeHiOU/OpgPnqiv4lrKzzyh5cLmm4f+TAZPK/wkL/q3myxJDyWPnqvYGMZoJ?=
+ =?us-ascii?Q?6QJ9Utesmhf0jcse4gouHbjWo0li8kQxFgVtvYSX+/SIHVSng8uUw11JGu4t?=
+ =?us-ascii?Q?VaKxDLE4fUwtlMpS/vPqCbIYhaN5e/cEMA/CVVja77EoZVs587uBl8R7fyai?=
+ =?us-ascii?Q?SJkxOnUU4ZUDdkxOYr7zRfSCRbHcWf2t1szIvVtabwug7rQbHsGzKLbrFSCo?=
+ =?us-ascii?Q?6DBdyTiny3iJjLeK5EAWDArody+AEjN3rcHsV2d+H/H1hCRnmvn8153R3ez8?=
+ =?us-ascii?Q?eUTbzrdOIjceuWvHPsGdZGE2kxNwOLcGgrrtozVIMmy/cQuF3dzmCYbJp2mK?=
+ =?us-ascii?Q?qe7mPHN2xJdAaSfQjeNuSTnQXISAlf4ARyXx4HRzqC7bNIFWhmFY4uNG6czY?=
+ =?us-ascii?Q?4D3hTETFNwLUDu1nGAwJ3gkI1cy3J0+pL9et1hpMmJ5X3wOC1eODRP92ML/a?=
+ =?us-ascii?Q?O/eNHGwVRVohqk27Ir/6UcCLveWBeqWW8W383FLiQzry3gRVdADJIDX83DcA?=
+ =?us-ascii?Q?sGMw/2vwxuEcZOYl4fjmoY+sb0idoDT3tSmlTjbYGCpcLfP2dA96JlYPYjSo?=
+ =?us-ascii?Q?1EF3gKLkmCcHebIsniFx8DvEnowL0EFU9zHQPlYqpeTJu4aeYg9wIwn4gXK7?=
+ =?us-ascii?Q?CysMEVTx9Rilb3byykoefPreNCDuVG2XSj5/L5v48mZCtPl0Wg=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 858544cf-12e3-4667-dd1a-08df592a6908
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 15:04:43.1060
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB008041
 
-The Lenovo ThinkBook 16p Gen 2 (AMD) uses an ITE embedded controller
-running Bitland firmware. Its fan and battery charge control state lives
-in EC RAM outside the ACPI EC address space: ACPI only exposes a fixed
-60/55 conservation mode (through ideapad-laptop) and the platform
-profile, with no fan speed reporting and no way to choose a charge
-limit.
+This is a USB fan controller (VID 0x1532, PID 0x0F3C) that supports
+up to 8 connected fans. The driver exposes their RPM readings and allows
+setting their PWM duty cycles.
 
-The EC firmware implements two vendor commands on the ACPI EC ports
-that read (0x92) and write (0x93) a byte of EC RAM. Use them, through
-ec_transaction(), to provide:
+The controller can report which of its ports actually have fans connected,
+and whether those fans are 3-wire or 4-wire. The driver uses this
+information to limit the exposed sysfs attributes to meaningful ones.
 
- - hwmon fan[1-2]_input (RPM) and pwm[1-2] (current duty),
- - hwmon pwm[1-2]_enable to switch each fan between the EC fan curve (2)
-   and full speed (0). A lower manual duty is deliberately not offered:
-   once the duty override is set, the EC firmware has no thermal
-   fallback and only sleep or power-off clears it. Suspend, shutdown and
-   unloading the driver return both fans to the EC curve.
- - the power supply charge_control_{start,end}_threshold properties on
-   the ACPI battery, through the EC command mailbox (group 0x10;
-   sub-command 0x0D sets a limit, 0x0F clears it), which the firmware
-   also uses for its own charge limit presets. Values are rounded into
-   what the EC supports (end 50-100, start 40 to end - 5, the gap the
-   firmware presets use); end 100 removes the limit. A limit set this
-   way takes precedence over the conservation mode while it is set, and
-   stays in the EC after the driver is unloaded. The driver clears the
-   mailbox status byte before each command and confirms the result by
-   reading back the stored thresholds and the limit flags.
+Although the controller supports hotplugging fans (it can generate an event
+when this happens), I've chosen to not implement this in the driver,
+because it seems like a big headache (manually tracking and dynamically
+adding/removing all those sysfs files) for little gain (is anyone actually
+hotplugging their fans?). Instead the driver just queries which fans are
+present once at startup and goes with that.
 
-No ACPI table accesses the mailbox: AML reaches EC RAM only through the
-0xFE00D400 and 0xFE00DA00 memory windows (EC RAM 0x8400 and 0x8A00
-onwards), while the mailbox is at 0x8150-0x8154. SMM code was not
-analysed.
+Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+--
+Changes in v7:
 
-The EC RAM addresses and the mailbox protocol were found by static
-analysis of the EC firmware contained in Lenovo's BIOS update GXCN50WW
-(the final BIOS release for this machine) and checked on hardware. The
-driver binds only to that BIOS and EC firmware release, and at probe
-checks read-only that the EC answers and reports plausible fan state.
+- Reverted v6, it didn't do what I thought it did.
+- Switched to setting the razer_pwm_driver.driver.pm instead
+  of razer_pwm_driver.{suspend,resume,reset_resume}
 
-Tested on a ThinkBook 16p G2 ACH (20YM) with BIOS GXCN50WW: switching a
-fan to full speed raises its duty to 255 and its reading to the
-firmware's 4000 RPM cap, and switching back returns it to the EC curve;
-an 80/75 limit starts charging from 60% and stops at 80%; threshold
-writes round into range, out-of-range values are rejected, and end 100
-clears the limit, after which conservation mode applies its 60/55
-again; unloading restores the EC fan curve. The suspend and shutdown
-fan reset was not tested on hardware. Built with W=1 and checked with
-sparse and checkpatch --strict.
+Link to v6: https://lore.kernel.org/SN1PR12MB25284B286818EC8F2C86779AA5512@SN1PR12MB2528.namprd12.prod.outlook.com
 
-Tool use: the EC firmware analysis (radare2 disassembly of the 8051 EC
-image, cross-checked against the DSDT), the driver and this changelog
-were produced by an AI coding assistant, Claude Opus 5.5 through Claude
-Code, working interactively with the submitter, who directed the work,
-ran every hardware test above, reviewed the code and is responsible for
-it. The patch was then reviewed for correctness and for security by
-Claude Fable 5.2; its findings (a swallowed EC error in the mailbox
-poll, an unverified mailbox status, an unlocked threshold read-modify-
-write, threshold ABI range handling, missing suspend and shutdown
-handling, the EC firmware release match and the probe check) are
-addressed in this version, as are the valid findings of the Sashiko AI
-reviews of v1 and v2.
-
-Signed-off-by: Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
 ---
+Changes in v6:
 
-Notes:
-    Changes in v3:
-    - Reject an out-of-range end threshold read back from the EC before
-      deriving a new start threshold from it, instead of writing a limit
-      based on it (Sashiko review of v2)
-    
-    Not changed: the hwmon device stays in this driver, as in ayaneo-ec,
-    msi-ec and oxpec; happy to split it if the hwmon maintainers prefer.
-    
-    v2: https://lore.kernel.org/all/20261213142924.1736593-1-ldominguezvega@gmail.com/
-    
-    Changes in v2:
-    - Clear the mailbox status byte before each command and verify the limit
-      flags as well as the thresholds after setting a limit (Sashiko)
-    - Only clear a user limit, and verify the clear; writing only the start
-      threshold without an active limit no longer touches the EC (Sashiko)
-    - Clamp the end threshold to 50 before deriving the start threshold, so
-      end=49 gives 45/50 instead of 44/50 (Sashiko)
-    - Block pwm_enable writes from shutdown onwards under the hwmon lock, so
-      a racing write cannot leave a fan at full speed across a reboot (Sashiko)
-    - Move the Makefile entry out of the WMI drivers section (Sashiko)
-    
-    Not changed: devm_battery_hook_register() exists in
-    include/acpi/battery.h (pdx86 for-next) and is used by ayaneo-ec.c; the
-    v1 build was clean. The hwmon device stays in this driver, as in
-    ayaneo-ec, msi-ec and oxpec; happy to split it if the hwmon maintainers
-    prefer.
-    
-    v1: https://lore.kernel.org/all/20261213014233.901273-1-ldominguezvega@gmail.com/
+- Changed hid_hw_power() calls into pm_runtime_{resume_and_get,put_autosuspend}
+  calls on the controller's usb_device, because we don't want these calls to
+  result in calls to our suspend() and resume()
 
- .../admin-guide/laptops/bitland-ec.rst        |  66 ++
- Documentation/admin-guide/laptops/index.rst   |   1 +
+Link to v5: https://lore.kernel.org/SN1PR12MB2528DA7C9D0B2771173955A6A5522@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+Changes in v5:
+
+- Took the hwmon lock in resume()
+
+Link to v4: https://lore.kernel.org/MW2PR12MB25233A60C1A04F42E3663EF7A5532@MW2PR12MB2523.namprd12.prod.outlook.com
+
+---
+Changes in v4:
+
+- Made hid_hw_power(hdev, PM_HINT_NORMAL) be called only after hid_hw_stop()
+
+Link to v3: https://lore.kernel.org/SN1PR12MB2528AFCFA9CF8CFDF73DECE2A5552@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+Changes in v3:
+
+- Removed hid_open, it's unnecessary if we don't care about hotplug events
+- Disabled runtime PM by adding hid_hw_power(hdev, PM_HINT_FULLON) to probe()
+- Wrapped PM callbacks in pm_ptr()
+
+Link to v2: https://lore.kernel.org/SN1PR12MB25289CFE2379FCE6727E8DCAA5482@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+Changes in v2:
+
+- Made the driver a HID USB instead of USB driver
+- Moved nonstandard sysfs attributes into debugfs
+- Made packet sequence numbers go from 0 to 31 instead of 0 to 30
+- Fixed checkpatch warnings (added empty line, msleep(10) -> fsleep(10 * USEC_PER_MSEC))
+- Ensured padding bytes in razer_pwm_report are zero-initialized
+- Added reset_resume
+- Set cached_pwm_might_be_stale to true when PWM initialization in probe() fails
+
+Link to v1: https://lore.kernel.org/SN1PR12MB25286AB7CB896D4B92FD8914A5492@SN1PR12MB2528.namprd12.prod.outlook.com
+
+---
+ Documentation/hwmon/index.rst                 |   1 +
+ .../hwmon/razer_pwm_pc_fan_controller.rst     |  45 ++
  MAINTAINERS                                   |   7 +
- drivers/platform/x86/Kconfig                  |  16 +
- drivers/platform/x86/Makefile                 |   3 +
- drivers/platform/x86/bitland-ec.c             | 659 ++++++++++++++++++
- 6 files changed, 752 insertions(+)
- create mode 100644 Documentation/admin-guide/laptops/bitland-ec.rst
- create mode 100644 drivers/platform/x86/bitland-ec.c
+ drivers/hwmon/Kconfig                         |  10 +
+ drivers/hwmon/Makefile                        |   1 +
+ drivers/hwmon/razer_pwm_pc_fan_controller.c   | 560 ++++++++++++++++++
+ 6 files changed, 624 insertions(+)
+ create mode 100644 Documentation/hwmon/razer_pwm_pc_fan_controller.rst
+ create mode 100644 drivers/hwmon/razer_pwm_pc_fan_controller.c
 
-diff --git a/Documentation/admin-guide/laptops/bitland-ec.rst b/Documentation/admin-guide/laptops/bitland-ec.rst
+diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+index 9955a525436a..ebe686e9547f 100644
+--- a/Documentation/hwmon/index.rst
++++ b/Documentation/hwmon/index.rst
+@@ -235,6 +235,7 @@ Hardware Monitoring Kernel Drivers
+    q54sj108a2
+    qnap-mcu-hwmon
+    raspberrypi-hwmon
++   razer_pwm_pc_fan_controller
+    sbrmi
+    sbtsi_temp
+    sch5627
+diff --git a/Documentation/hwmon/razer_pwm_pc_fan_controller.rst b/Documentation/hwmon/razer_pwm_pc_fan_controller.rst
 new file mode 100644
-index 000000000..2b2510877
+index 000000000000..6a6fb7886687
 --- /dev/null
-+++ b/Documentation/admin-guide/laptops/bitland-ec.rst
-@@ -0,0 +1,66 @@
++++ b/Documentation/hwmon/razer_pwm_pc_fan_controller.rst
+@@ -0,0 +1,45 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +
-+Bitland embedded controller on the Lenovo ThinkBook 16p Gen 2
-+=============================================================
++Kernel driver razer_pwm_pc_fan_controller
++=========================================
 +
-+The Lenovo ThinkBook 16p Gen 2 (AMD, "ThinkBook 16p G2 ACH") uses an
-+embedded controller running Bitland firmware. Its fan and charge control
-+state lives outside the ACPI EC address space, so neither ACPI nor the
-+``ideapad-laptop`` driver exposes it. The ``bitland-ec`` driver reaches it
-+through two vendor EC commands that read and write the controller's RAM.
++Supported devices:
 +
-+Module loading
-+--------------
++* Razer PWM PC Fan Controller (USB HID, VID 0x1532, PID 0x0F3C)
 +
-+The driver loads automatically through a DMI table. It only binds to BIOS
-+version GXCN50WW (EC firmware release 1.50), the final BIOS release for
-+this machine, whose EC firmware was analysed. The EC firmware ships inside
-+the BIOS update and other BIOS versions were not analysed. At load the
-+driver also checks, read-only, that the EC answers and reports plausible
-+fan state, and refuses to bind otherwise.
++Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 +
-+Fans
-+----
++Description
++-----------
 +
-+The driver registers a hwmon device named ``bitland_ec`` with two fans:
++This driver provides hwmon support for the Razer PWM PC Fan Controller, a USB
++fan controller that supports up to 8 3-wire or 4-wire fans.
 +
-+``fan[1-2]_input``
-+  Fan speed in RPM. The EC firmware clamps the reading at 4000 RPM, so
-+  any higher speed reads as 4000.
++At startup, the driver queries which of the controller's ports have fans
++connected, and doesn't query this again. This means that if a fan is hotplugged,
++the change will not be detected until the controller itself is disconnected
++and reconnected, or the system is rebooted.
 +
-+``pwm[1-2]``
-+  Current PWM duty, 0-255 (read only).
++Sysfs entries
++-------------
 +
-+``pwm[1-2]_enable``
-+  ``2`` lets the EC fan curve drive the fan (default), ``0`` runs the fan
-+  at full speed. No other value is accepted: once a manual duty is set the
-+  EC has no thermal fallback, so a lower manual speed is deliberately not
-+  supported. After switching back to ``2`` the EC lowers the duty one step
-+  at a time, which takes about 40 seconds. Suspend, shutdown and unloading
-+  the driver return both fans to the EC curve; set ``0`` again after resume
-+  if needed.
++================= ==== ========================================================
++fan[1-8]_input    RO   Fan speed in RPM. Only exposed for those ports that
++                       have a fan connected (whether 3-wire or 4-wire).
++pwm[1-8]          RW   PWM duty cycle (0-255). Reads return the last
++                       successfully written value. Initialized to 127.
++                       Only exposed for those ports that have a 4-wire fan
++                       connected. Because the controller's firmware doesn't
++                       allow setting a duty cycle less than 33%, any values
++                       below 85 are rounded up to 85 (expect for 0, which
++                       disables the fan).
++================= ==== ========================================================
 +
-+Battery charge limit
-+--------------------
++Debugfs entries
++---------------
 +
-+The driver adds the standard ``charge_control_start_threshold`` and
-+``charge_control_end_threshold`` attributes to the ACPI battery. The EC
-+stops charging at the end threshold and resumes below the start
-+threshold. Both attributes accept 0-100 and round into what the EC
-+supports: the end threshold to 50-100, the start threshold to 40 up to
-+end - 5. Writing only the end threshold keeps the current start threshold
-+when that leaves a 5 point gap, otherwise it sets start to end - 5. When
-+raising both, write the end threshold first.
-+
-+Writing 100 to the end threshold removes the limit. Without an active
-+limit the attributes read 0 and 100, and writing only the start threshold
-+changes nothing.
-+
-+A limit set here takes precedence over the conservation mode exposed by
-+``ideapad-laptop`` (the ``Long_Life`` charge type, a fixed 60/55 limit):
-+while it is set, conservation mode neither overrides nor clears it. After
-+removing the limit, conservation mode applies again if it is enabled, and
-+the attributes then show its 60/55 limit.
-+
-+The limit stays in the EC when the driver is unloaded. The EC may lose it
-+when it loses power completely, so userspace should set it at every boot.
-diff --git a/Documentation/admin-guide/laptops/index.rst b/Documentation/admin-guide/laptops/index.rst
-index c0b911d05..e6324db71 100644
---- a/Documentation/admin-guide/laptops/index.rst
-+++ b/Documentation/admin-guide/laptops/index.rst
-@@ -9,6 +9,7 @@ Laptop Drivers
- 
-    alienware-wmi
-    asus-laptop
-+   bitland-ec
-    disk-shock-protection
-    lg-laptop
-    samsung-galaxybook
++================= ===== =======================================================
++firmware_version  RO    The controller's firmware version in the format
++                        "%u.%u.%u.%u".
++serial_number     RO    The controller's serial number as an ASCII string.
++================= ===== =======================================================
 diff --git a/MAINTAINERS b/MAINTAINERS
-index ba7650cb8..6f11876ba 100644
+index 4d926c47ad8d..4483023994e1 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -4781,6 +4781,13 @@ S:	Odd Fixes
- F:	Documentation/block/bfq-iosched.rst
- F:	block/bfq-*
+@@ -22834,6 +22834,13 @@ F:	drivers/clk/clk-rp1.c
+ F:	drivers/misc/rp1/
+ F:	drivers/pinctrl/pinctrl-rp1.c
  
-+BITLAND EC DRIVER
-+M:	Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>
-+L:	platform-driver-x86@vger.kernel.org
++RAZER PWM PC FAN CONTROLLER DRIVER
++M:	Victor Chernyakin <chernyakin.victor.j@outlook.com>
++L:	linux-hwmon@vger.kernel.org
 +S:	Maintained
-+F:	Documentation/admin-guide/laptops/bitland-ec.rst
-+F:	drivers/platform/x86/bitland-ec.c
++F:	Documentation/hwmon/razer_pwm_pc_fan_controller.rst
++F:	drivers/hwmon/razer_pwm_pc_fan_controller.c
 +
- BITMAP API
- M:	Yury Norov <yury.norov@gmail.com>
- R:	Rasmus Villemoes <linux@rasmusvillemoes.dk>
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 78e39cafe..6c68c3d2e 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -129,6 +129,22 @@ config BITLAND_MIFS_WMI
- 	  To compile this driver as a module, choose M here: the module will
-           be called bitland-mifs-wmi.
+ RC-CORE / LIRC FRAMEWORK
+ M:	Sean Young <sean@mess.org>
+ L:	linux-media@vger.kernel.org
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index fecff8610ea8..c37b39815d03 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -1981,6 +1981,16 @@ config SENSORS_RASPBERRYPI_HWMON
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called raspberrypi-hwmon.
  
-+config BITLAND_EC
-+	tristate "Bitland EC driver for Lenovo ThinkBook 16p Gen 2"
-+	depends on DMI
-+	depends on ACPI_EC
-+	depends on ACPI_BATTERY
-+	depends on HWMON
++config SENSORS_RAZER_PWM_PC_FAN_CONTROLLER
++	tristate "Razer PWM PC Fan Controller"
++	depends on USB_HID
 +	help
-+	  This driver supports the Bitland embedded controller of the
-+	  Lenovo ThinkBook 16p Gen 2 (AMD). It reports the speed and duty
-+	  of both fans and allows switching each fan between full speed
-+	  and the EC fan curve via hwmon, and sets the battery charge
-+	  thresholds via the power supply class.
++	  This driver provides support for the 8-channel Razer PWM PC Fan
++	  Controller.
 +
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called bitland-ec.
++	  This driver can also be built as a module. If so, the module
++	  will be called razer_pwm_pc_fan_controller.
 +
- config ACERHDF
- 	tristate "Acer Aspire One temperature and fan driver"
- 	depends on ACPI_EC && THERMAL
-diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-index 405e487a4..4ebbf581f 100644
---- a/drivers/platform/x86/Makefile
-+++ b/drivers/platform/x86/Makefile
-@@ -31,6 +31,9 @@ obj-$(CONFIG_APPLE_GMUX)	+= apple-gmux.o
- # Ayaneo
- obj-$(CONFIG_AYANEO_EC)		+= ayaneo-ec.o
- 
-+# Bitland
-+obj-$(CONFIG_BITLAND_EC)		+= bitland-ec.o
-+
- # Cisco/Meraki
- obj-$(CONFIG_MERAKI_MX100)	+= meraki-mx100.o
- 
-diff --git a/drivers/platform/x86/bitland-ec.c b/drivers/platform/x86/bitland-ec.c
+ config SENSORS_SL28CPLD
+ 	tristate "Kontron sl28cpld hardware monitoring driver"
+ 	depends on MFD_SL28CPLD || COMPILE_TEST
+diff --git a/drivers/hwmon/Makefile b/drivers/hwmon/Makefile
+index 1229b6b3996d..abf23654a3a5 100644
+--- a/drivers/hwmon/Makefile
++++ b/drivers/hwmon/Makefile
+@@ -207,6 +207,7 @@ obj-$(CONFIG_SENSORS_PT5161L)	+= pt5161l.o
+ obj-$(CONFIG_SENSORS_PWM_FAN)	+= pwm-fan.o
+ obj-$(CONFIG_SENSORS_QNAP_MCU_HWMON)	+= qnap-mcu-hwmon.o
+ obj-$(CONFIG_SENSORS_RASPBERRYPI_HWMON)	+= raspberrypi-hwmon.o
++obj-$(CONFIG_SENSORS_RAZER_PWM_PC_FAN_CONTROLLER) += razer_pwm_pc_fan_controller.o
+ obj-$(CONFIG_SENSORS_SBTSI)	+= sbtsi_temp.o
+ obj-$(CONFIG_SENSORS_SCH56XX_COMMON)+= sch56xx-common.o
+ obj-$(CONFIG_SENSORS_SCH5627)	+= sch5627.o
+diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
 new file mode 100644
-index 000000000..926514bb3
+index 000000000000..502c3b9a3da8
 --- /dev/null
-+++ b/drivers/platform/x86/bitland-ec.c
-@@ -0,0 +1,659 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+@@ -0,0 +1,560 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Bitland embedded controller driver for the Lenovo ThinkBook 16p Gen 2
++ * Razer PWM PC Fan Controller driver
 + *
-+ * The embedded controller (ITE, Bitland firmware) keeps its fan and charge
-+ * control state in internal RAM outside the ACPI EC address space. Its
-+ * ports 0x62/0x66 command handler implements two vendor commands:
++ * Based on a userspace C# driver by Evan Mulawski, a kernel driver
++ * derived from it by SlimRG, and partly on code from the OpenRazer project.
 + *
-+ *   0x92 hi lo       -> returns the EC RAM byte at hi:lo
-+ *   0x93 hi lo data  -> writes data to EC RAM hi:lo
++ * Copyright (C) 2026 Victor Chernyakin <chernyakin.victor.j@outlook.com>
 + *
-+ * Fans:
-+ *   0x8830-31 / 0x8832-33  fan 1 / fan 2 speed in RPM, big-endian. The
-+ *                          firmware clamps the reading at 4000.
-+ *   0x883E / 0x883F        fan 1 / fan 2 duty override. 0 selects the EC
-+ *                          fan curve; any other value makes the EC drive
-+ *                          the PWM at min(value, cycle).
-+ *   0x1805 / 0x1804        fan 1 / fan 2 PWM duty, 0x1841 PWM cycle.
++ * As with all Razer device drivers, this driver was developed by reverse
++ * engineering Razer's config program Synapse. The controller's protocol
++ * is still not 100% understood, hence some fields here have funny
++ * names like "always_1".
 + *
-+ * Only full speed (0xFF) or the EC curve (0x00) is ever written to the
-+ * overrides. A lower manual duty is deliberately not supported: once an
-+ * override is set the EC firmware has no thermal fallback, and only sleep
-+ * or power-off clears it.
-+ *
-+ * Battery charge thresholds go through a command mailbox polled by the EC
-+ * main loop: group 0x8150, sub-command 0x8151, status 0x8152 (0x55 = done),
-+ * arguments 0x8153-0x8154. Group 0x10 sub-command 0x0D stores stop/start
-+ * percentages at 0x83A9/0x83AB and sets the "limit active" (0x83C0 bit 3)
-+ * and "user limit" (bit 6) flags; sub-command 0x0F clears the flags. While
-+ * the user limit flag is set, the fixed 60/55 Lenovo conservation mode does
-+ * not override it. No ACPI table accesses the mailbox: AML reaches EC RAM
-+ * only through the 0xFE00D400 and 0xFE00DA00 memory windows (EC RAM 0x8400
-+ * and 0x8A00 onwards).
-+ *
-+ * The addresses were found by static analysis of the EC firmware contained
-+ * in Lenovo's BIOS update GXCN50WW, the last release for this machine, and
-+ * verified on hardware. The driver only binds to that BIOS version.
++ * This driver was developed against firmware version 1.1.0.0. If you're seeing
++ * issues, one thing to check is whether your firmware version differs.
 + */
 +
-+#include <acpi/battery.h>
-+#include <linux/acpi.h>
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/container_of.h>
++#include <linux/debugfs.h>
++#include <linux/delay.h>
 +#include <linux/device.h>
-+#include <linux/dmi.h>
-+#include <linux/err.h>
-+#include <linux/errno.h>
++#include <linux/dma-mapping.h>
++#include <linux/hid.h>
 +#include <linux/hwmon.h>
-+#include <linux/init.h>
-+#include <linux/iopoll.h>
-+#include <linux/lockdep.h>
-+#include <linux/minmax.h>
++#include <linux/jiffies.h>
 +#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
 +#include <linux/pm.h>
-+#include <linux/power_supply.h>
-+#include <linux/types.h>
++#include <linux/usb.h>
 +
-+#define BITLAND_EC_CMD_RAM_READ		0x92
-+#define BITLAND_EC_CMD_RAM_WRITE	0x93
++#define RAZER_PWM_CHANNEL_COUNT		8
 +
-+#define BITLAND_EC_FAN_OVERRIDE_FULL	0xFF
-+#define BITLAND_EC_FAN_OVERRIDE_AUTO	0x00
-+#define BITLAND_EC_PWM_ENABLE_FULL	0
-+#define BITLAND_EC_PWM_ENABLE_AUTO	2
-+#define BITLAND_EC_PWM_CYCLE		0x1841
++#define RAZER_PWM_STATUS_BUSY		0x01
++#define RAZER_PWM_STATUS_SUCCESS	0x02
++#define RAZER_PWM_STATUS_ERROR		0x03
++#define RAZER_PWM_STATUS_TIMEDOUT	0x04
++#define RAZER_PWM_STATUS_INVALID	0x05
 +
-+#define BITLAND_EC_MB_GROUP		0x8150
-+#define BITLAND_EC_MB_SUB		0x8151
-+#define BITLAND_EC_MB_STATUS		0x8152
-+#define BITLAND_EC_MB_ARG0		0x8153
-+#define BITLAND_EC_MB_ARG1		0x8154
-+#define BITLAND_EC_MB_GROUP_BATTERY	0x10
-+#define BITLAND_EC_MB_SUB_SET_LIMIT	0x0D
-+#define BITLAND_EC_MB_SUB_CLEAR_LIMIT	0x0F
-+#define BITLAND_EC_MB_STATUS_OK		0x55
-+#define BITLAND_EC_MB_POLL_US		20000
-+#define BITLAND_EC_MB_TIMEOUT_US	2000000
++#define RAZER_PWM_CMD(_command, _payload_len)	\
++	.command = cpu_to_be16(_command),	\
++	.payload_len = (_payload_len)
 +
-+#define BITLAND_EC_LIMIT_FLAGS		0x83C0
-+#define BITLAND_EC_LIMIT_ACTIVE		BIT(3)
-+#define BITLAND_EC_LIMIT_USER		BIT(6)
-+#define BITLAND_EC_LIMIT_STOP		0x83A9
-+#define BITLAND_EC_LIMIT_START		0x83AB
++#define RAZER_PWM_CMD_GET_SERIAL_NUMBER		RAZER_PWM_CMD(0x0082, 16)
++#define RAZER_PWM_CMD_GET_FIRMWARE_VERSION	RAZER_PWM_CMD(0x0087,  4)
++#define RAZER_PWM_CMD_GET_FAN_INFO		RAZER_PWM_CMD(0x00B5, 80)
++#define RAZER_PWM_CMD_SET_CHANNEL_MODE		RAZER_PWM_CMD(0x0D02,  4)
++#define RAZER_PWM_CMD_SET_DUTY_CYCLE		RAZER_PWM_CMD(0x0D0D,  3)
++#define RAZER_PWM_CMD_GET_RPM			RAZER_PWM_CMD(0x0D81,  6)
 +
-+#define BITLAND_EC_CHARGE_END_MIN	50
-+#define BITLAND_EC_CHARGE_START_MIN	40
-+#define BITLAND_EC_CHARGE_HYSTERESIS	5	/* as in the firmware's own presets */
++#define RAZER_PWM_CHANNEL_MODE_MANUAL		0x04
++#define RAZER_PWM_CHANNEL_MODE_QUIET		0x05
++#define RAZER_PWM_CHANNEL_MODE_NORMAL		0x06
++#define RAZER_PWM_CHANNEL_MODE_PERFORMANCE	0x07
 +
-+#define BITLAND_EC_RPM_MAX		4000
++#define RAZER_PWM_FAN_TYPE_NOT_PRESENT	0
++#define RAZER_PWM_FAN_TYPE_4WIRE	1
++#define RAZER_PWM_FAN_TYPE_3WIRE	2
 +
-+static const u16 bitland_ec_fan_rpm[] = { 0x8830, 0x8832 };
-+static const u16 bitland_ec_fan_override[] = { 0x883E, 0x883F };
-+static const u16 bitland_ec_fan_duty[] = { 0x1805, 0x1804 };
-+
-+struct bitland_ec {
-+	struct device *dev;
-+	struct device *hwmon;
-+	bool shutdown;		/* set under the hwmon lock; no more fan writes */
-+	struct mutex mb_lock;	/* serializes the EC command mailbox */
-+	struct acpi_battery_hook hook;
++struct razer_pwm_firmware_version {
++	u8 major;
++	u8 minor;
++	u8 patch;
++	u8 hotfix;
 +};
 +
-+static int bitland_ec_read(u16 addr, u8 *val)
-+{
-+	const u8 wdata[] = { addr >> 8, addr & 0xff };
++struct __packed razer_pwm_report {
++	u8 report_id;
++	u8 status;
++	u8 sequence_number;
++	__be16 remaining_count;
++	u8 protocol_type;
++	u8 payload_len;
++	__be16 command;
++	union {
++		u8 payload[80];
 +
-+	return ec_transaction(BITLAND_EC_CMD_RAM_READ, wdata, sizeof(wdata), val, 1);
++		char serial_number[16]; /* ASCII string, null terminated. */
++
++		struct razer_pwm_firmware_version firmware_version;
++
++		struct __packed {
++			u8 always_5; /* Is this why the channels below are + 5? */
++			u8 always_8; /* The number of channels? */
++			u8 fan_type[RAZER_PWM_CHANNEL_COUNT];
++			u8 unused[70];
++		} fan_info;
++
++		struct __packed {
++			u8 always_1;
++			u8 channel_plus_5;
++			u8 percent;
++			u8 unused[77];
++		} set_duty_cycle;
++
++		struct __packed {
++			u8 always_1;
++			u8 channel_plus_5;
++			u8 mode;
++			u8 unused[77];
++		} set_channel_mode;
++
++		struct __packed {
++			u8 always_1;
++			u8 channel_plus_5;
++			__be32 rpm;
++			u8 unused[74];
++		} get_rpm;
++	};
++	u8 checksum;
++	u8 reserved;
++};
++
++static_assert(sizeof(struct razer_pwm_report) == 91);
++
++struct razer_pwm_dev {
++	__dma_from_device_group_begin();
++	struct razer_pwm_report report;
++	__dma_from_device_group_end();
++	struct hid_device *hdev;
++	struct device *hwmon_dev;
++	struct dentry *debugfs;
++	char serial_number[16];
++	struct razer_pwm_firmware_version firmware_version;
++	u8 cached_pwm[RAZER_PWM_CHANNEL_COUNT]; /* [0, 255] */
++	bool cached_pwm_might_be_stale[RAZER_PWM_CHANNEL_COUNT];
++	u8 fan_type[RAZER_PWM_CHANNEL_COUNT];
++	u8 current_sequence_number;
++};
++
++static u8 razer_pwm_compute_checksum(const struct razer_pwm_report *report)
++{
++	u8 checksum = 0;
++
++	/* Not all the report's bytes participate in the checksum. */
++	for (int i = 3; i < 89; i++)
++		checksum ^= ((const u8 *)report)[i];
++
++	return checksum;
 +}
 +
-+static int bitland_ec_write(u16 addr, u8 val)
++static int razer_pwm_send_report(struct razer_pwm_dev *d)
 +{
-+	const u8 wdata[] = { addr >> 8, addr & 0xff, val };
-+
-+	return ec_transaction(BITLAND_EC_CMD_RAM_WRITE, wdata, sizeof(wdata), NULL, 0);
-+}
-+
-+static int bitland_ec_set_fan_override(int channel, u8 val)
-+{
-+	u16 addr = bitland_ec_fan_override[channel];
-+	u8 back;
++	unsigned long timeout;
 +	int ret;
 +
-+	ret = bitland_ec_write(addr, val);
-+	if (ret)
++	++d->current_sequence_number;
++	d->current_sequence_number %= 32;
++
++	d->report.sequence_number = d->current_sequence_number;
++	d->report.checksum = razer_pwm_compute_checksum(&d->report);
++
++	ret = hid_hw_raw_request(d->hdev, 0, (u8 *)&d->report, sizeof(d->report),
++				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
++	if (ret < 0)
 +		return ret;
-+
-+	ret = bitland_ec_read(addr, &back);
-+	if (ret)
-+		return ret;
-+
-+	return back == val ? 0 : -EIO;
-+}
-+
-+/* The EC updates the two bytes separately; re-read until the high byte is stable. */
-+static int bitland_ec_read_rpm(int channel, long *val)
-+{
-+	u16 addr = bitland_ec_fan_rpm[channel];
-+	unsigned int tries = 3;
-+	u8 hi, lo, hi2;
-+	int ret;
-+
-+	do {
-+		ret = bitland_ec_read(addr, &hi);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr + 1, &lo);
-+		if (ret)
-+			return ret;
-+		ret = bitland_ec_read(addr, &hi2);
-+		if (ret)
-+			return ret;
-+	} while (hi != hi2 && --tries);
-+
-+	if (hi != hi2)
++	if (ret != sizeof(d->report))
 +		return -EIO;
 +
-+	*val = (hi2 << 8) | lo;
-+	return 0;
-+}
++	timeout = jiffies + msecs_to_jiffies(500);
++	for (;;) {
++		/* Synapse seems to use approximately this delay. */
++		fsleep(10 * USEC_PER_MSEC);
 +
-+/* Current PWM duty scaled to the hwmon 0-255 range. */
-+static int bitland_ec_read_pwm(int channel, long *val)
-+{
-+	u8 duty, cycle;
-+	int ret;
++		ret = hid_hw_raw_request(d->hdev, 0,
++					 (u8 *)&d->report, sizeof(d->report),
++					 HID_FEATURE_REPORT, HID_REQ_GET_REPORT);
++		if (ret < 0)
++			return ret;
++		if (ret != sizeof(d->report))
++			return -EIO;
 +
-+	ret = bitland_ec_read(bitland_ec_fan_duty[channel], &duty);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &cycle);
-+	if (ret)
-+		return ret;
++		if (d->report.checksum != razer_pwm_compute_checksum(&d->report))
++			return -EIO;
 +
-+	*val = cycle ? min(255, duty * 255 / cycle) : 0;
-+	return 0;
-+}
++		if (d->report.sequence_number != d->current_sequence_number ||
++		    d->report.status == RAZER_PWM_STATUS_BUSY) {
++			if (time_after(jiffies, timeout))
++				return -ETIMEDOUT;
 +
-+static umode_t bitland_ec_hwmon_is_visible(const void *drvdata,
-+					   enum hwmon_sensor_types type,
-+					   u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_fan:
-+		return attr == hwmon_fan_input ? 0444 : 0;
-+	case hwmon_pwm:
-+		if (attr == hwmon_pwm_input)
-+			return 0444;
-+		if (attr == hwmon_pwm_enable)
-+			return 0644;
-+		return 0;
-+	default:
-+		return 0;
++			continue;
++		}
++
++		switch (d->report.status) {
++		case RAZER_PWM_STATUS_SUCCESS:
++			return 0;
++		case RAZER_PWM_STATUS_TIMEDOUT:
++			return -ETIMEDOUT;
++		case RAZER_PWM_STATUS_INVALID:
++			return -EINVAL;
++		default:
++			return -EIO;
++		}
 +	}
 +}
 +
-+static int bitland_ec_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+				 u32 attr, int channel, long *val)
++static int razer_pwm_set_pwm(struct razer_pwm_dev *d, u8 channel, u8 val)
 +{
-+	u8 override;
++	int ret;
++
++	d->cached_pwm_might_be_stale[channel] = true;
++
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_SET_CHANNEL_MODE,
++		.set_channel_mode = {
++			.always_1 = 1,
++			.channel_plus_5 = channel + 5,
++			.mode = RAZER_PWM_CHANNEL_MODE_MANUAL,
++		},
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		return ret;
++
++	/*
++	 * The controller's firmware refuses to set any duty cycle lower
++	 * than 33% (it rounds up any lower values to 33%, expect of course for
++	 * the value 0, which disables the fan). Reflect that behaviour here.
++	 */
++	if (val != 0)
++		val = umax(val, 255 / 3);
++
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_SET_DUTY_CYCLE,
++		.set_duty_cycle = {
++			.always_1 = 1,
++			.channel_plus_5 = channel + 5,
++			.percent = DIV_ROUND_CLOSEST(val * 100, 255),
++		},
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		return ret;
++
++	d->cached_pwm_might_be_stale[channel] = false;
++	d->cached_pwm[channel] = val;
++	return 0;
++}
++
++static int razer_pwm_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
++				u32 attr, int channel, long *val)
++{
++	struct razer_pwm_dev *d = dev_get_drvdata(dev);
 +	int ret;
 +
 +	switch (type) {
 +	case hwmon_fan:
-+		if (attr == hwmon_fan_input)
-+			return bitland_ec_read_rpm(channel, val);
-+		break;
++		switch (attr) {
++		case hwmon_fan_input:
++			d->report = (struct razer_pwm_report) {
++				RAZER_PWM_CMD_GET_RPM,
++				.get_rpm = {
++					.always_1 = 1,
++					.channel_plus_5 = channel + 5,
++				},
++			};
++			ret = razer_pwm_send_report(d);
++			if (ret)
++				return ret;
++
++			*val = be32_to_cpu(d->report.get_rpm.rpm);
++			return 0;
++		default:
++			return -EOPNOTSUPP;
++		}
 +	case hwmon_pwm:
 +		switch (attr) {
 +		case hwmon_pwm_input:
-+			return bitland_ec_read_pwm(channel, val);
-+		case hwmon_pwm_enable:
-+			/* Report the EC state: resume clears the override. */
-+			ret = bitland_ec_read(bitland_ec_fan_override[channel], &override);
-+			if (ret)
-+				return ret;
-+			*val = override ? BITLAND_EC_PWM_ENABLE_FULL : BITLAND_EC_PWM_ENABLE_AUTO;
++			if (d->cached_pwm_might_be_stale[channel])
++				return -ENODATA;
++
++			*val = d->cached_pwm[channel];
 +			return 0;
 +		default:
-+			break;
++			return -EOPNOTSUPP;
 +		}
-+		break;
 +	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int bitland_ec_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-+				  u32 attr, int channel, long val)
-+{
-+	struct bitland_ec *ec = dev_get_drvdata(dev);
-+
-+	if (type != hwmon_pwm || attr != hwmon_pwm_enable)
 +		return -EOPNOTSUPP;
-+
-+	/* The hwmon core holds the hwmon lock, which shutdown also takes. */
-+	if (ec->shutdown)
-+		return -ESHUTDOWN;
-+
-+	switch (val) {
-+	case BITLAND_EC_PWM_ENABLE_FULL:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_FULL);
-+	case BITLAND_EC_PWM_ENABLE_AUTO:
-+		return bitland_ec_set_fan_override(channel, BITLAND_EC_FAN_OVERRIDE_AUTO);
-+	default:
-+		return -EINVAL;
 +	}
 +}
 +
-+static const struct hwmon_ops bitland_ec_hwmon_ops = {
-+	.is_visible = bitland_ec_hwmon_is_visible,
-+	.read = bitland_ec_hwmon_read,
-+	.write = bitland_ec_hwmon_write,
++static int razer_pwm_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
++				 u32 attr, int channel, long val)
++{
++	struct razer_pwm_dev *d = dev_get_drvdata(dev);
++
++	switch (type) {
++	case hwmon_pwm:
++		switch (attr) {
++		case hwmon_pwm_input:
++			if (val < 0 || val > 255)
++				return -EINVAL;
++
++			return razer_pwm_set_pwm(d, channel, val);
++		default:
++			return -EOPNOTSUPP;
++		}
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static umode_t razer_pwm_hwmon_is_visible(const void *drvdata,
++					  enum hwmon_sensor_types type,
++					  u32 attr, int channel)
++{
++	const struct razer_pwm_dev *d = drvdata;
++
++	switch (type) {
++	case hwmon_fan:
++		switch (attr) {
++		case hwmon_fan_input:
++			switch (d->fan_type[channel]) {
++			case RAZER_PWM_FAN_TYPE_3WIRE:
++			case RAZER_PWM_FAN_TYPE_4WIRE:
++				return 0444;
++			default:
++				return 0;
++			}
++		default:
++			return 0;
++		}
++	case hwmon_pwm:
++		switch (attr) {
++		case hwmon_pwm_input:
++			switch (d->fan_type[channel]) {
++			case RAZER_PWM_FAN_TYPE_4WIRE:
++				return 0644;
++			default:
++				return 0;
++			}
++		default:
++			return 0;
++		}
++	default:
++		return 0;
++	}
++}
++
++#ifdef CONFIG_DEBUG_FS
++
++static int firmware_version_show(struct seq_file *seqf, void *unused)
++{
++	struct razer_pwm_dev *d = seqf->private;
++
++	seq_printf(seqf, "%u.%u.%u.%u\n",
++		   d->firmware_version.major, d->firmware_version.minor,
++		   d->firmware_version.patch, d->firmware_version.hotfix);
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(firmware_version);
++
++static int serial_number_show(struct seq_file *seqf, void *unused)
++{
++	struct razer_pwm_dev *d = seqf->private;
++
++	seq_printf(seqf, "%.*s\n", (int)sizeof(d->serial_number), d->serial_number);
++
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(serial_number);
++
++static void razer_pwm_debugfs_init(struct razer_pwm_dev *d)
++{
++	char dir_name[64];
++	int ret;
++
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_GET_FIRMWARE_VERSION,
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		return;
++
++	d->firmware_version = d->report.firmware_version;
++
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_GET_SERIAL_NUMBER,
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		return;
++
++	memcpy(d->serial_number, d->report.serial_number, sizeof(d->serial_number));
++
++	scnprintf(dir_name, sizeof(dir_name), "razer_pwm_pc_fan_controller-%s",
++		  dev_name(&d->hdev->dev));
++	d->debugfs = debugfs_create_dir(dir_name, NULL);
++
++	debugfs_create_file("serial_number", 0444, d->debugfs, d, &serial_number_fops);
++	debugfs_create_file("firmware_version", 0444, d->debugfs, d, &firmware_version_fops);
++}
++
++#else
++
++static void razer_pwm_debugfs_init(struct razer_pwm_dev *d) {}
++
++#endif /* CONFIG_DEBUG_FS */
++
++static const struct hwmon_ops razer_pwm_hwmon_ops = {
++	.is_visible = razer_pwm_hwmon_is_visible,
++	.read = razer_pwm_hwmon_read,
++	.write = razer_pwm_hwmon_write,
 +};
 +
-+static const struct hwmon_channel_info *const bitland_ec_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
++static const struct hwmon_channel_info *const razer_pwm_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(fan,
++			   HWMON_F_INPUT, HWMON_F_INPUT,
++			   HWMON_F_INPUT, HWMON_F_INPUT,
++			   HWMON_F_INPUT, HWMON_F_INPUT,
++			   HWMON_F_INPUT, HWMON_F_INPUT),
 +	HWMON_CHANNEL_INFO(pwm,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
++			   HWMON_PWM_INPUT, HWMON_PWM_INPUT,
++			   HWMON_PWM_INPUT, HWMON_PWM_INPUT,
++			   HWMON_PWM_INPUT, HWMON_PWM_INPUT,
++			   HWMON_PWM_INPUT, HWMON_PWM_INPUT),
 +	NULL
 +};
 +
-+static const struct hwmon_chip_info bitland_ec_chip_info = {
-+	.ops = &bitland_ec_hwmon_ops,
-+	.info = bitland_ec_hwmon_info,
++static const struct hwmon_chip_info razer_pwm_chip_info = {
++	.ops = &razer_pwm_hwmon_ops,
++	.info = razer_pwm_hwmon_info,
 +};
 +
-+/* Run one EC mailbox command. Caller holds mb_lock. */
-+static int bitland_ec_mb_command(struct bitland_ec *ec, u8 sub, u8 arg0, u8 arg1)
++static void __razer_pwm_resume(struct razer_pwm_dev *d)
 +{
-+	int ret, err;
-+	u8 val;
-+
-+	lockdep_assert_held(&ec->mb_lock);
-+
-+	ret = bitland_ec_read(BITLAND_EC_MB_GROUP, &val);
-+	if (ret)
-+		return ret;
-+	if (val)
-+		return -EBUSY;
-+
-+	/* The EC sets the status on completion; clear any earlier result. */
-+	ret = bitland_ec_write(BITLAND_EC_MB_STATUS, 0);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_SUB, sub);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_ARG0, arg0);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_write(BITLAND_EC_MB_ARG1, arg1);
-+	if (ret)
-+		return ret;
-+	/* Written last: the EC acts on a non-zero group. */
-+	ret = bitland_ec_write(BITLAND_EC_MB_GROUP, BITLAND_EC_MB_GROUP_BATTERY);
-+	if (ret)
-+		return ret;
-+
-+	err = read_poll_timeout(bitland_ec_read, ret, ret || !val,
-+				BITLAND_EC_MB_POLL_US, BITLAND_EC_MB_TIMEOUT_US,
-+				true, BITLAND_EC_MB_GROUP, &val);
-+	if (ret)
-+		return ret;
-+	if (err) {
-+		dev_warn(ec->dev, "EC mailbox command %#x timed out\n", sub);
-+		return err;
++	for (int channel = 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
++		if (d->fan_type[channel] == RAZER_PWM_FAN_TYPE_4WIRE)
++			(void)razer_pwm_set_pwm(d, channel, d->cached_pwm[channel]);
 +	}
-+
-+	ret = bitland_ec_read(BITLAND_EC_MB_STATUS, &val);
-+	if (ret)
-+		return ret;
-+
-+	return val == BITLAND_EC_MB_STATUS_OK ? 0 : -EIO;
 +}
 +
-+/* Without an active limit the battery charges to 100%, reported as 0/100. */
-+static int bitland_ec_get_charge_limit(u8 *flags, int *start, int *end)
++static int razer_pwm_resume(struct device *dev)
 +{
-+	u8 stop, resume;
-+	int ret;
++	struct razer_pwm_dev *d = dev_get_drvdata(dev);
 +
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, flags);
-+	if (ret)
-+		return ret;
-+	if (!(*flags & BITLAND_EC_LIMIT_ACTIVE)) {
-+		*start = 0;
-+		*end = 100;
-+		return 0;
-+	}
++	guard(hwmon_lock)(d->hwmon_dev);
 +
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_START, &resume);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_STOP, &stop);
-+	if (ret)
-+		return ret;
-+
-+	*start = resume;
-+	*end = stop;
-+	return 0;
-+}
-+
-+/* Caller holds mb_lock and passes a validated pair. */
-+static int bitland_ec_set_charge_limit(struct bitland_ec *ec, int start, int end)
-+{
-+	const u8 want = BITLAND_EC_LIMIT_ACTIVE | BITLAND_EC_LIMIT_USER;
-+	u8 flags, stop, resume;
-+	int ret;
-+
-+	ret = bitland_ec_mb_command(ec, BITLAND_EC_MB_SUB_SET_LIMIT, end, start);
-+	if (ret)
-+		return ret;
-+
-+	/* Confirm the EC stored the pair and enabled the limit. */
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, &flags);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_STOP, &stop);
-+	if (ret)
-+		return ret;
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_START, &resume);
-+	if (ret)
-+		return ret;
-+
-+	if ((flags & want) != want || stop != end || resume != start)
-+		return -EIO;
++	__razer_pwm_resume(d);
 +
 +	return 0;
 +}
 +
-+/*
-+ * Caller holds mb_lock. Only a user limit is cleared; conservation mode,
-+ * when enabled, re-applies its own limit afterwards.
-+ */
-+static int bitland_ec_clear_charge_limit(struct bitland_ec *ec, u8 flags)
++static DEFINE_SIMPLE_DEV_PM_OPS(razer_pwm_pm_ops, NULL, razer_pwm_resume);
++
++static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *id)
 +{
++	struct usb_interface *intf;
++	struct razer_pwm_dev *d;
 +	int ret;
 +
-+	if (!(flags & BITLAND_EC_LIMIT_USER))
-+		return 0;
-+
-+	ret = bitland_ec_mb_command(ec, BITLAND_EC_MB_SUB_CLEAR_LIMIT, 0, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = bitland_ec_read(BITLAND_EC_LIMIT_FLAGS, &flags);
-+	if (ret)
-+		return ret;
-+
-+	return flags & BITLAND_EC_LIMIT_USER ? -EIO : 0;
-+}
-+
-+static const enum power_supply_property bitland_ec_battery_props[] = {
-+	POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD,
-+	POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD,
-+};
-+
-+static int bitland_ec_battery_get(struct power_supply *psy,
-+				  const struct power_supply_ext *ext,
-+				  void *data, enum power_supply_property psp,
-+				  union power_supply_propval *val)
-+{
-+	struct bitland_ec *ec = data;
-+	int start, end, ret;
-+	u8 flags;
-+
-+	guard(mutex)(&ec->mb_lock);
-+
-+	ret = bitland_ec_get_charge_limit(&flags, &start, &end);
-+	if (ret)
-+		return ret;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
-+		val->intval = start;
-+		return 0;
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
-+		val->intval = end;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+/*
-+ * The EC takes both thresholds at once, so the other one is kept. Values are
-+ * rounded into what the EC supports: end 50-100, start 40 to end - 5. End 100
-+ * removes the limit; while no limit is active, start alone changes nothing.
-+ */
-+static int bitland_ec_battery_set(struct power_supply *psy,
-+				  const struct power_supply_ext *ext,
-+				  void *data, enum power_supply_property psp,
-+				  const union power_supply_propval *val)
-+{
-+	struct bitland_ec *ec = data;
-+	int start, end, ret;
-+	u8 flags;
-+
-+	if (val->intval < 0 || val->intval > 100)
-+		return -EINVAL;
-+
-+	guard(mutex)(&ec->mb_lock);
-+
-+	ret = bitland_ec_get_charge_limit(&flags, &start, &end);
-+	if (ret)
-+		return ret;
-+
-+	switch (psp) {
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
-+		if (end == 100)
-+			return 0;	/* no active limit: nothing to adjust */
-+		/* end was read back from the EC: do not build on a bad value. */
-+		if (end < BITLAND_EC_CHARGE_END_MIN || end > 99)
-+			return -EIO;
-+		start = val->intval;
-+		break;
-+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
-+		if (val->intval == 100)
-+			return bitland_ec_clear_charge_limit(ec, flags);
-+		end = max(val->intval, BITLAND_EC_CHARGE_END_MIN);
-+		if (!start || start > end - BITLAND_EC_CHARGE_HYSTERESIS)
-+			start = end - BITLAND_EC_CHARGE_HYSTERESIS;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	start = clamp(start, BITLAND_EC_CHARGE_START_MIN,
-+		      end - BITLAND_EC_CHARGE_HYSTERESIS);
-+
-+	return bitland_ec_set_charge_limit(ec, start, end);
-+}
-+
-+static int bitland_ec_battery_writeable(struct power_supply *psy,
-+					const struct power_supply_ext *ext,
-+					void *data, enum power_supply_property psp)
-+{
-+	return true;
-+}
-+
-+static const struct power_supply_ext bitland_ec_battery_ext = {
-+	.name = "bitland_ec",
-+	.properties = bitland_ec_battery_props,
-+	.num_properties = ARRAY_SIZE(bitland_ec_battery_props),
-+	.get_property = bitland_ec_battery_get,
-+	.set_property = bitland_ec_battery_set,
-+	.property_is_writeable = bitland_ec_battery_writeable,
-+};
-+
-+static int bitland_ec_battery_add(struct power_supply *battery,
-+				  struct acpi_battery_hook *hook)
-+{
-+	struct bitland_ec *ec = container_of(hook, struct bitland_ec, hook);
-+
-+	return power_supply_register_extension(battery, &bitland_ec_battery_ext,
-+					       ec->dev, ec);
-+}
-+
-+static int bitland_ec_battery_remove(struct power_supply *battery,
-+				     struct acpi_battery_hook *hook)
-+{
-+	power_supply_unregister_extension(battery, &bitland_ec_battery_ext);
-+	return 0;
-+}
-+
-+static void bitland_ec_fans_auto(struct device *dev)
-+{
-+	unsigned int ch;
-+
-+	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_override); ch++)
-+		if (bitland_ec_set_fan_override(ch, BITLAND_EC_FAN_OVERRIDE_AUTO))
-+			dev_warn(dev, "fan %u left at full speed\n", ch + 1);
-+}
-+
-+static void bitland_ec_fans_auto_action(void *data)
-+{
-+	bitland_ec_fans_auto(data);
-+}
-+
-+/* Read-only check that the EC answers and its fan state looks as expected. */
-+static int __init bitland_ec_check(void)
-+{
-+	unsigned int ch;
-+	long rpm;
-+	u8 val;
-+	int ret;
-+
-+	ret = bitland_ec_read(BITLAND_EC_PWM_CYCLE, &val);
-+	if (ret)
-+		return ret;
-+	if (!val)
++	if (!hid_is_usb(hdev))
 +		return -ENODEV;
 +
-+	for (ch = 0; ch < ARRAY_SIZE(bitland_ec_fan_rpm); ch++) {
-+		ret = bitland_ec_read_rpm(ch, &rpm);
-+		if (ret)
-+			return ret;
-+		if (rpm > BITLAND_EC_RPM_MAX)
-+			return -ENODEV;
-+	}
++	intf = to_usb_interface(hdev->dev.parent);
++	if (intf->cur_altsetting->desc.bInterfaceNumber != 0)
++		return -ENODEV;
 +
-+	return 0;
-+}
-+
-+static int __init bitland_ec_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct device *hwmon;
-+	struct bitland_ec *ec;
-+	int ret;
-+
-+	ret = bitland_ec_check();
-+	if (ret)
-+		return dev_err_probe(dev, ret, "unexpected EC state\n");
-+
-+	ec = devm_kzalloc_obj(dev, *ec);
-+	if (!ec)
++	d = devm_kzalloc(&hdev->dev, sizeof(*d), GFP_KERNEL);
++	if (!d)
 +		return -ENOMEM;
 +
-+	ec->dev = dev;
-+	ret = devm_mutex_init(dev, &ec->mb_lock);
++	d->hdev = hdev;
++	hid_set_drvdata(hdev, d);
++
++	ret = hid_parse(hdev);
 +	if (ret)
 +		return ret;
 +
-+	/* Registered first so it runs after the hwmon device is gone. */
-+	ret = devm_add_action_or_reset(dev, bitland_ec_fans_auto_action, dev);
++	/*
++	 * We keep the controller fully powered for as long as the driver
++	 * is bound, because fans are important for system health and should
++	 * not be suspended as long as the system is running.
++	 */
++	ret = hid_hw_power(hdev, PM_HINT_FULLON);
 +	if (ret)
 +		return ret;
 +
-+	hwmon = devm_hwmon_device_register_with_info(dev, "bitland_ec", ec,
-+						     &bitland_ec_chip_info, NULL);
-+	if (IS_ERR(hwmon))
-+		return PTR_ERR(hwmon);
-+	ec->hwmon = hwmon;
-+	platform_set_drvdata(pdev, ec);
++	ret = hid_hw_start(hdev, HID_CONNECT_DRIVER);
++	if (ret)
++		goto err_hid_hw_power;
 +
-+	ec->hook.name = "bitland_ec";
-+	ec->hook.add_battery = bitland_ec_battery_add;
-+	ec->hook.remove_battery = bitland_ec_battery_remove;
++	d->report = (struct razer_pwm_report) {
++		RAZER_PWM_CMD_GET_FAN_INFO,
++	};
++	ret = razer_pwm_send_report(d);
++	if (ret)
++		goto err_hid_hw_stop;
 +
-+	return devm_battery_hook_register(dev, &ec->hook);
-+}
++	memcpy(d->fan_type, d->report.fan_info.fan_type, sizeof(d->fan_type));
 +
-+/* The firmware clears the overrides on S3; do it for every sleep state. */
-+static int bitland_ec_suspend(struct device *dev)
-+{
-+	bitland_ec_fans_auto(dev);
++	/* Set fans to 50% by default. */
++	memset(d->cached_pwm, 127, sizeof(d->cached_pwm));
++	__razer_pwm_resume(d);
++
++	razer_pwm_debugfs_init(d);
++
++	d->hwmon_dev = hwmon_device_register_with_info(&hdev->dev,
++						       "razer_pwm_pc_fan_controller",
++						       d,
++						       &razer_pwm_chip_info,
++						       NULL);
++	if (IS_ERR(d->hwmon_dev)) {
++		ret = PTR_ERR(d->hwmon_dev);
++		goto err_remove_debugfs;
++	}
++
 +	return 0;
++
++err_remove_debugfs:
++	debugfs_remove_recursive(d->debugfs);
++err_hid_hw_stop:
++	hid_hw_stop(hdev);
++err_hid_hw_power:
++	hid_hw_power(hdev, PM_HINT_NORMAL);
++	return ret;
 +}
 +
-+static DEFINE_SIMPLE_DEV_PM_OPS(bitland_ec_pm_ops, bitland_ec_suspend, NULL);
-+
-+/* Block further fan writes, then restore the EC curve, under the hwmon lock. */
-+static void bitland_ec_shutdown(struct platform_device *pdev)
++static void razer_pwm_remove(struct hid_device *hdev)
 +{
-+	struct bitland_ec *ec = platform_get_drvdata(pdev);
++	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
 +
-+	guard(hwmon_lock)(ec->hwmon);
-+	ec->shutdown = true;
-+	bitland_ec_fans_auto(&pdev->dev);
++	hwmon_device_unregister(d->hwmon_dev);
++	debugfs_remove_recursive(d->debugfs);
++	hid_hw_stop(hdev);
++	hid_hw_power(hdev, PM_HINT_NORMAL);
 +}
 +
-+/*
-+ * Only the firmware whose EC was analysed; GXCN50WW is the final release.
-+ * The EC firmware ships inside the BIOS update and SMBIOS reports its
-+ * release separately.
-+ */
-+static const struct dmi_system_id bitland_ec_dmi_table[] __initconst = {
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, "ThinkBook 16p G2 ACH"),
-+			DMI_EXACT_MATCH(DMI_BIOS_VERSION, "GXCN50WW"),
-+			DMI_EXACT_MATCH(DMI_EC_FIRMWARE_RELEASE, "1.50"),
-+		},
-+	},
++static const struct hid_device_id razer_pwm_table[] = {
++	{ HID_USB_DEVICE(0x1532, 0x0F3C) },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(dmi, bitland_ec_dmi_table);
++MODULE_DEVICE_TABLE(hid, razer_pwm_table);
 +
-+static struct platform_driver bitland_ec_driver = {
++static struct hid_driver razer_pwm_driver = {
++	.name = "razer_pwm_pc_fan_controller",
++	.id_table = razer_pwm_table,
++	.probe = razer_pwm_probe,
++	.remove = razer_pwm_remove,
 +	.driver = {
-+		.name = "bitland_ec",
-+		.pm = pm_sleep_ptr(&bitland_ec_pm_ops),
++		.pm = pm_sleep_ptr(&razer_pwm_pm_ops),
 +	},
-+	.shutdown = bitland_ec_shutdown,
 +};
 +
-+static struct platform_device *bitland_ec_pdev;
-+
-+static int __init bitland_ec_init(void)
++static int __init razer_pwm_init(void)
 +{
-+	if (!dmi_check_system(bitland_ec_dmi_table))
-+		return -ENODEV;
-+
-+	bitland_ec_pdev = platform_create_bundle(&bitland_ec_driver, bitland_ec_probe,
-+						 NULL, 0, NULL, 0);
-+
-+	return PTR_ERR_OR_ZERO(bitland_ec_pdev);
++	return hid_register_driver(&razer_pwm_driver);
 +}
-+module_init(bitland_ec_init);
 +
-+static void __exit bitland_ec_exit(void)
++static void __exit razer_pwm_exit(void)
 +{
-+	platform_device_unregister(bitland_ec_pdev);
-+	platform_driver_unregister(&bitland_ec_driver);
++	hid_unregister_driver(&razer_pwm_driver);
 +}
-+module_exit(bitland_ec_exit);
 +
-+MODULE_AUTHOR("Luis Felipe Domínguez Vega <ldominguezvega@gmail.com>");
-+MODULE_DESCRIPTION("Bitland EC driver for the Lenovo ThinkBook 16p Gen 2");
++/* When compiled into the kernel, initialize after the HID bus. */
++late_initcall(razer_pwm_init);
++module_exit(razer_pwm_exit);
++
++MODULE_AUTHOR("Victor Chernyakin <chernyakin.victor.j@outlook.com>");
++MODULE_DESCRIPTION("Razer PWM PC Fan Controller driver");
 +MODULE_LICENSE("GPL");
 -- 
-2.56.1
+2.53.0
 
