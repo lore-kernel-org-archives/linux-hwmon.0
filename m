@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797141778;
-	b=hCOldOQUaV9+9RSuQzUAgfqYprf6mjApl3QHlgRgV3gLUucfUsdPTzjCPnAWcGkUqD5T
-	 ZxfumDBHpN2OHMGBy3PYu4DcFDQ+qIT0NksziV1TXoCOFX9bY4a/KLwGyFfWpMTz+HqVR
-	 ikOBCrzc3Fx8T0gJItFnzXagRglmR9HOpzXQ3X35Um54EjUoL4JErUaf9QSDEuWmITBHu
-	 TdyRen/mi851xBAgq6XqoDrQnDaRc43e3pnKNK2hUC8k+1i3CX8v1N5gVuibFEZqWMJFZ
-	 4Ehln2dDpzdbhXhwj+UoNiHKs8E27KxPPYkKyhFORybvXryU+8PW2Xz44HzKANryWfg==
+	t=1797146307;
+	b=T9Ybi6lGtIZqLB+6e3GJMDOHaISWJcOQMaanNBcjFa1kj5izniQztlwkSg5tYY/z9e0i
+	 WcRuytjwK3yWjPybtc+3qpqCUAtSwG6Gj/tC5/gDrU/VmTxm0W6O7ZuxPgUBUmayGVxAt
+	 x4IfLLvYwENJfIuTbsttYTtOwiGlJ52/DEp+XmWbcw5wW696nmS3iRSSxxB/B7ZWxxLcU
+	 5XB2vp9USjh+Pud3kDDMf8nej1vT/5gCtDsulgWNrGTdem224CRR+kDGRMoGYgv0OOm5D
+	 o4x0xj92ythInjUo8sM1l75Skq7SPIyNROF+nnEig0hRtUZP+4KbcXc4MhT/bCrQH6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797141778;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=QtL48sJ0sohP7v2OmxFmDYcN9MWDCCVzEhH++P1z6w0=;
-	b=AZtH33gclLogQuvtbXPE5HB4SPLQbpnqRg+OrW0tKyz2fU2Yqf5S4zMQQIcXIKcxV57K
-	 b3WAM1VLUObzPlcYoAxSfKzV5bPUVf4yzyDdJXoHNbIlsC0uPGaL2q+g4KqDhQt5q75nJ
-	 kDlinsSGDE/mTSkBgLRSJfdMEfD5N0NOXUdRlqQfZEGmWD/aVnOZCQ/QVFDp13BzabCbn
-	 09BNFUZSZ9R1AU2Aeix/RV/DApXMuQ21K9Osl6JpiNln9NSQrztwRzFT+axOiqh3ZNOY1
-	 5RgqL+ueDYzTUIRYqTVwPDMRV4rm8RSOdnU5uF5nIu1rVH43KF+Ra8yzebe23jBYnxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797146307;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=pWUWVrQ8TaKK6zcaQcWELf0P/0FpVzQv1CbvSQSw998=;
+	b=LVZ7TFCJGuTEQOn2uzcpS9Jxv+yDGh45WEVXnhefbhDOPw6D56MByeVu7c1K4CrG9RaU
+	 L1Wbc42HfOTcM/TWeqS6wDM3S2JW4ikvdNNmb1Y7+UW4mywHgvAkQ4oH5yXrqXJce5ZBk
+	 5EV10SmQT2Qu/WK2hzDp+R4e4vkYytwkYgU9WAsi2NfNTrzJajHcazsp38jymlcMocO8g
+	 PQ6GDNyUBelPurAtxRodR1ScCiZay4PgfN90/9GaI0KGoVJSUz7FFzVJrrRg0rdS9fHWi
+	 tnq5qJ+wE8YEE6UZ/f91U2WMeNFOU7j2MrocvXKQXfSm5NAuR0NtuZUtNN4T2ooRrcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9Fl32N6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rEkT2ucB;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E53606A31D
-	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 06:02:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99A2606A31D
+	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 07:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99A2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9Fl32N6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07BC1F00936;
-	Sun, 13 Dec 2026 06:02:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797141778;
-	bh=QtL48sJ0sohP7v2OmxFmDYcN9MWDCCVzEhH++P1z6w0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W9Fl32N6E0tnapGOBEod/g9fPFWflvIUEKt/R40/ImfvD366zxySVIh8u7GsOhJUi
-	 zap+s+Lp7A+ZIUzkmSdEznUuVrDwIxE06+Jz2doPg7iE6pEEeX8QIeOpYda8i/tdzu
-	 te5hmZnsKKhC3R1pEdyGXqhmRRg1Dz/8ugY4cHCmoMrQ/Do6ESedTjOj8dq1xjgvih
-	 9nr37sQ4LYdAGx3qObRJp+Gg6crwVusq5PeWD8Kpm3TaCXBbGY5mcjpzf/FfdMzVnQ
-	 7aWz2efbPGDkQvCjJBwONyrlQWgTq6H7zabydfNyEecnbxWNrgRnJrJCn7axOrQ4jZ
-	 TEoDH20nQibOA==
-Message-ID: <sashiko-outbox-266333@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwmon: (surface_fan) Expose fan1_min when minimum-speed
- command is supported
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Emfox Zhou" <emfox@debian.org>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261213055423.2066831-1-emfox@debian.org>
-References: <20261213055423.2066831-1-emfox@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rEkT2ucB
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id cG9LxwGBZAR1icdqkxFueL; Sun, 13 Dec 2026 07:18:26 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cdqjxuurZl0cZcdqjxVFOA; Sun, 13 Dec 2026 07:18:25 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1e46c1
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=Qe0cMr92QNFmlkXPyN8A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=pWUWVrQ8TaKK6zcaQcWELf0P/0FpVzQv1CbvSQSw998=; b=rEkT2ucBY03AMdotC1T9NuBX3g
+	87bGxa/eZEfGSsxZ5QZGh4it7suH/AIxMgao8R+dsyBA/D8Yn5TX/tN/qmg0fBh8iLqpjcDqeWYNr
+	3Fm8pshH602giBFg58IkGuWzDMi216b5vd8HqD2O0o5cEDG0qA+vcil+SIlvEERMNlAvMJhDvoIZz
+	cqntgU55H/dGKXsM+f2tlMsptvGZOLrxlgNJ5RFZAoCCzGJvQmVdKygUqHW/A1vJ4zbz+mfD+UDxq
+	7wghYT7F7xlZFrJm3ZySfpAYeePkmue7dzoZ8H8HWOTFiQZ1hvUew+OerKKaowzMskVkqjl/vjIX+
+	3FwdSmmg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55742 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcdqj-00000003RN0-0lmh;
+	Sun, 13 Dec 2026 12:48:25 +0530
+Date: Sat, 12 Dec 2026 23:18:24 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Cc: linux-hwmon@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v5] hwmon: Add Razer PWM PC Fan Controller driver
+Message-ID: <4fb18a33-6a0b-43cc-8752-e7361b9dcc6f@roeck-us.net>
+References: <6794b92e-f805-4f91-b6eb-cd3c76ffbc41@roeck-us.net>
+ <SN1PR12MB252807AA350D1E2D729CB98DA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,121 +81,165 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 06:02:57 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <SN1PR12MB252807AA350D1E2D729CB98DA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcdqj-00000003RN0-0lmh
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:55742
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfCV5PnWJXY7U16d7ZOkL/lZIjstL4t1oMYeXH2U8Er1H8GVOaT1uGGuLXyN2+96zyJu0H1W277xFCY2CkgtiTb9eqMNRmnmaFwfjUK2c1WnfowjW6RHC
+ S4h6n9pKLubt/cu57O1anlUcyBBxSJLP2PGinkwYii84WFRnqe3Qw3XZllrGJ+wjNdg/ZvvpWX7X2V1Q53CIqnXkk8u/4Jzcw+mQgdW70mkFHpIZM9KmOXwN
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] hwmon: (surface_fan) cached min_rpm desyncs across PM and
-  module reload
-- [Low] hwmon: (surface_fan) Kconfig help text contradicts new fan1_min
-  control
---
+Hi Vitor,
 
-commit 93821cd5cf1f63ce2b288514bf07ab14ddffdb78
-Author: Emfox Zhou <emfox@debian.org>
+On Sat, Dec 12, 2026 at 11:22:19PM -0600, Victor Chernyakin wrote:
+...
+> > 
+> > Honestly, I was never able to figure out how power management in the Linux kernel
+> > actually works. Nowadays I pass the output of Sashiko back into Gemini and let
+> > the two sort out the details. Let me know if you want me to do that with v6
+> > (or v5) of your driver (Sashiko still isn't happy with it); it would either find
+> > a solution while using the hwmon subsystem lock, of introduce a local lock if
+> > that doesn't work. I could also do it with both v5 and v6, and we could then
+> > decide which solution we like more. Let me know.
+> 
+> I just read the Sashiko comment under v6: turns out that PM-resuming
+> a usb_device also PM-resumes all its interfaces, so v6 is still broken
+> in exactly the same way as v5. >_<
+> 
+> At this point I don't even know what a working solution looks like, so if
+> you could try and get the bots to come up with one, that would be great :)
+> (since v5 and v6 have the same problems, probably doesn't matter which
+> one you base it on.) Thank you for offering! I feel like I'm just walking
+> around in circles here...
 
-hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+See below patch, to apply on top of v5. At least according to Gemini,
+turns out the fix was quite simple. Please test, and feel free to append
+to v5 and send as v7.
 
-This commit exposes a writable fan1_min hwmon attribute using the SSAM
-FAN 0x0b command when the device advertises the has_fan_min property, and
-updates Documentation/hwmon/surface_fan.rst accordingly.
+Thanks,
+Guenter
 
-> diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
-> index aafb4ac92e6c6..82fbbdc9e37dc 100644
-> --- a/drivers/hwmon/surface_fan.c
-> +++ b/drivers/hwmon/surface_fan.c
-> @@ -18,15 +18,40 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __l=
-e16, {
->  	.command_id      =3D 0x01,
->  });
-> =20
-> +SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
-> +	.target_category =3D SSAM_SSH_TC_FAN,
-> +	.command_id      =3D 0x0b,
-> +});
-> +
-> +struct surface_fan {
-> +	struct ssam_device *sdev;
-> +	u16 min_rpm;
-> +	bool has_fan_min;
-> +};
-> +
->  static int surface_fan_hwmon_read(struct device *dev,
->  				  enum hwmon_sensor_types type, u32 attr,
->  				  int channel, long *val)
->  {
-> -	struct ssam_device *sdev =3D dev_get_drvdata(dev);
-> +	struct surface_fan *fan =3D dev_get_drvdata(dev);
->  	int ret;
->  	__le16 value;
-> =20
-> -	ret =3D __ssam_fan_rpm_get(sdev, &value);
-> +	if (type !=3D hwmon_fan)
-> +		return -EOPNOTSUPP;
-> +
-> +	if (channel !=3D 0)
-> +		return -EOPNOTSUPP;
-> +
-> +	if (attr !=3D hwmon_fan_input && attr !=3D hwmon_fan_min)
-> +		return -EOPNOTSUPP;
-> +
-> +	if (attr =3D=3D hwmon_fan_min) {
-> +		*val =3D fan->min_rpm;
-> +		return 0;
-> +	}
+---
+Subject: [PATCH] hwmon: (razer_pwm_pc_fan_controller) Fix resume races during
+ probe/remove
 
-[Severity: Medium]
-Can fan->min_rpm fall out of sync with the EC across hibernation or
-driver reload?
+hid_driver.{suspend,resume,reset_resume} callbacks are invoked from the
+parent USB HID interface via hid_driver_{suspend,resume,reset_resume}()
+without holding hdev->dev's device lock. Meanwhile, __hid_device_probe()
+assigns hdev->driver before calling probe(), and hid_device_remove() keeps
+hdev->driver set across remove(), devres_release_group(), and
+hid_close_report().
 
-surface_fan_hwmon_read() always returns the cached fan->min_rpm, which
-surface_fan_probe() zero-initializes, and surface_fan registers neither
-.driver.pm nor .remove callbacks.
+This causes two issues in razer_pwm_resume(), which passes d->hwmon_dev to
+hwmon_lock():
 
-Across hibernation, the Surface EC loses volatile runtime configuration
-(as noted in ssam_serial_hub_pm_poweroff()), so after restore fan1_min
-still reports the old floor while the EC has reset to default.  Reloading
-surface_fan instead leaves the old EC floor active while fan1_min reads 0.
+1. During probe, if the driver core's unchecked pm_runtime_get_sync() on
+   the parent USB interface fails transiently and leaves the device
+   runtime-suspended, hid_hw_power(hdev, PM_HINT_FULLON) (or a concurrent
+   runtime resume) can invoke razer_pwm_resume() while d is still NULL,
+   d->hwmon_dev is NULL, or d->hwmon_dev holds an ERR_PTR on the error
+   path, resulting in a NULL or invalid pointer dereference in
+   hwmon_lock().
 
-Saving drvdata on sdev and adding .driver.pm callbacks to restore
-fan->min_rpm (synchronized with hwmon_lock()) plus a .remove callback or
-devm action to reset the EC floor to 0 on unbind would keep them in sync.
+2. During driver unbind or module removal (where usbhid stays bound),
+   razer_pwm_remove() calls hwmon_device_unregister(d->hwmon_dev) before
+   hid_hw_power(hdev, PM_HINT_NORMAL). Dropping the interface runtime PM
+   reference allows USB autosuspend to start while hdev->driver is still
+   set. If usb_suspend_both() rolls back on failure or a runtime resume
+   runs before hid_device_remove() clears hdev->driver,
+   hid_driver_resume() invokes razer_pwm_resume() after d->hwmon_dev has
+   already been freed (and racing with devres_release_group() freeing d),
+   causing a use-after-free.
 
-[ ... ]
+Since the driver holds PM_HINT_FULLON for its entire bound lifetime to
+prevent USB runtime suspend and only needs to restore PWM settings on
+system resume, move resume handling to driver.pm using
+DEFINE_SIMPLE_DEV_PM_OPS() and pm_sleep_ptr(), and drop the no-op
+razer_pwm_suspend() callback. System resume callbacks on hdev->dev run
+after the parent USB device and usbhid have resumed (including
+reset-resume) and are serialized with probe() and remove() by
+device_lock(&hdev->dev).
 
-> +static int surface_fan_hwmon_write(struct device *dev,
-> +				   enum hwmon_sensor_types type, u32 attr,
-> +				   int channel, long val)
-> +{
-> +	struct surface_fan *fan =3D dev_get_drvdata(dev);
-> +	__le16 value;
-> +	int ret;
-> +
-> +	if (type !=3D hwmon_fan || channel !=3D 0 || attr !=3D hwmon_fan_min)
-> +		return -EOPNOTSUPP;
-> +
-> +	if (!fan->has_fan_min)
-> +		return -EOPNOTSUPP;
-> +
-> +	if (val < 0 || val > U16_MAX)
-> +		return -EINVAL;
-> +
-> +	value =3D cpu_to_le16((u16)val);
-> +	ret =3D __ssam_fan_min_rpm_set(fan->sdev, &value);
-> +	if (!ret)
-> +		fan->min_rpm =3D val;
-> +	return ret;
-> +}
+Fixes: df50f21342f7 ("hwmon: Add Razer PWM PC Fan Controller driver")
+---
+ drivers/hwmon/razer_pwm_pc_fan_controller.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-[Severity: Low]
-Should the SENSORS_SURFACE_FAN help text in drivers/hwmon/Kconfig also be
-updated?
+diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+index 3bfc58beea01..502c3b9a3da8 100644
+--- a/drivers/hwmon/razer_pwm_pc_fan_controller.c
++++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+@@ -24,6 +24,7 @@
+ #include <linux/hwmon.h>
+ #include <linux/jiffies.h>
+ #include <linux/module.h>
++#include <linux/pm.h>
+ #include <linux/usb.h>
+ 
+ #define RAZER_PWM_CHANNEL_COUNT		8
+@@ -420,11 +421,6 @@ static const struct hwmon_chip_info razer_pwm_chip_info = {
+ 	.info = razer_pwm_hwmon_info,
+ };
+ 
+-static int razer_pwm_suspend(struct hid_device *hdev, pm_message_t message)
+-{
+-	return 0;
+-}
+-
+ static void __razer_pwm_resume(struct razer_pwm_dev *d)
+ {
+ 	for (int channel = 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
+@@ -433,9 +429,9 @@ static void __razer_pwm_resume(struct razer_pwm_dev *d)
+ 	}
+ }
+ 
+-static int razer_pwm_resume(struct hid_device *hdev)
++static int razer_pwm_resume(struct device *dev)
+ {
+-	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
++	struct razer_pwm_dev *d = dev_get_drvdata(dev);
+ 
+ 	guard(hwmon_lock)(d->hwmon_dev);
+ 
+@@ -444,6 +440,8 @@ static int razer_pwm_resume(struct hid_device *hdev)
+ 	return 0;
+ }
+ 
++static DEFINE_SIMPLE_DEV_PM_OPS(razer_pwm_pm_ops, NULL, razer_pwm_resume);
++
+ static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ {
+ 	struct usb_interface *intf;
+@@ -538,9 +536,9 @@ static struct hid_driver razer_pwm_driver = {
+ 	.id_table = razer_pwm_table,
+ 	.probe = razer_pwm_probe,
+ 	.remove = razer_pwm_remove,
+-	.suspend = pm_ptr(razer_pwm_suspend),
+-	.resume = pm_ptr(razer_pwm_resume),
+-	.reset_resume = pm_ptr(razer_pwm_resume),
++	.driver = {
++		.pm = pm_sleep_ptr(&razer_pwm_pm_ops),
++	},
+ };
+ 
+ static int __init razer_pwm_init(void)
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-It currently states that the driver does not provide control over the fan
-and merely provides monitoring, which contradicts the new fan1_min
-control attribute and Documentation/hwmon/submitting-patches.rst asks for
-Kconfig to be kept up to date when adding functionality.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213055423.2066=
-831-1-emfox@debian.org?part=3D1
