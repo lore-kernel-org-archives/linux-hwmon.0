@@ -1,77 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797174623;
-	b=lBSxd/Uwv+5Hj4w1voh8+WbSwGST9w9Mh07HNWGkoWfvS3iszgFi3/IkIHLEB2OgL6vG
-	 OUa3uuFmLzvbiUZClbftbQ+Wp1iI6sFbHXZFoZ62h+m6veelEVh+soW1OeDyM7qO04lIY
-	 oXiAFgs7si5XXebaX8kcdGGRM1RO3j6ikhmbab/gK13PJJFXQNX0dhZpc74JD1zc8gY6e
-	 y3pyhBPWD6lISW/jwoNzrT1jufs2Ko0az+jOfgTZpt5pvE06FWx9H7U+1Rq15n4KDLQ+c
-	 XV+zcQUnz8keN6SwjJXepz+gbyt6R6OvnEqirrg26eteZCZNeHyPUPg2DGRve8dqLNg==
+	t=1797174921;
+	b=THYYJfb4VlzQReY2/pJ4PM60KRD7gSZR6Mc7unG6lggR2suc6d4mhzQbYM12hzldLo9r
+	 XMNk4C1Kqwn2G58UWH/7dKjrSUf/9S1MVcj55YwUFWZRXUmL/tHQchb9O+yaDbkUOVal2
+	 ZmerSG1ovNRhdmIRUI/CncpJytaBkbh7pYEArg2TlJ+JXnZlzDy/XkA7zSbzOKEnpCvxX
+	 a7YY/wt519rcxl5mWHiQ/C/4yz/xCGHMAv75M3IGv0M6Rfgj+ZttGORUriUViIAnD+nND
+	 EnaLDGzu6mqagyWou+iJgl1VkQay4b2v+sf0U+gBrkm/FabTqv/Bk/Ii0YdkjWggWMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797174623;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=9nSccjcdEjrbW9jtRb7dXgLZhTUj+W+lgL5xMj84XFo=;
-	b=XDqlzJb6fE8oq0eNcalXkcDljjadEBfH+9UfYFQtY3lMPy+QODzZcrUrt8PjIjMFzIfe
-	 h1v5LdYN0M6ISfKj6xFm0UOXDH6a9CwChwCURb4E9Zf4uzEFEkfDVnJGc54bVg73+o9xw
-	 7eoUWFwlSgiQC/UUU7tznJkvitarspiuLNPr1BusjzOXyVgPNuGGzeqKZ1YYvDYOMjIka
-	 dR7fKelZ14hKLJmiZEXN+WscpmBFEEDkLzwpUbuOMUgdbVuAydNjlIFA/x+eyY+gb9Lo8
-	 +BjKUhk1xBKA5y+kpzQ+SBtFawGvcG9GfK0VPX13/Oq9xcQhkNvYc88KFgjkqZohK3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174921;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GKmdDzTrYhKsUyQr3omeNMKhFJOP+GTw26Ns4QRsml8=;
+	b=D833KH4B5I/AIz9lJWldPIJkDKcKuYuMRCHAKC/ofDz+iuVkckOGO1gAKRRnWx2TwjpB
+	 EpKBWD6+VrGSaLRTFa6rkXCNSBhnBqF6QfsNko4eA4VSMkyajMkkIf8dRck/qaRYdxoU5
+	 4RozPL/vRnLmWneEfnO3+SWEmgb6q8VEYvCbDmLxxVgEw8EvSJxU5dNVjtJcqy57YjQW/
+	 bREcH35jSd08vHMYLtvdhO9kDmSRc/g0YIcmJPD0VQBS7VGKrSKMU1Jv/JNIxUxKfNZ1U
+	 ADuGHfS0drC9d4HwR+6XZCP/kMRJct31XT6MM7364CIDyXfO2m+578BAidmZC9nBXJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OzH6owE0;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oz+XrMJJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1957606A31D
-	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 15:10:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1957606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FF2606A327
+	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 15:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OzH6owE0
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id cYsdxtogrX1kwclDMxTw4Z; Sun, 13 Dec 2026 15:10:16 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id clDLxNgdwZHbuclDLxwcdU; Sun, 13 Dec 2026 15:10:15 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b1eb557
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=xMuVnn1iFIHWjrb05jwA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=9nSccjcdEjrbW9jtRb7dXgLZhTUj+W+lgL5xMj84XFo=; b=OzH6owE0zJmZ89VEtbbbOx6vsk
-	6p78GYWPRvXl/xbZVHM4EcZLAQd660kyQNG45Jt3OXQbst0F4oK6X36jccg4p0KnxPMJ1GhzciKz9
-	rkOAz+XJGipF1Qkr0xxhnunQYzgi1G80Xt1d7xFQFDIxQrsBN/JqoTKG8ijzNxBbcl4FlUOy0IK2B
-	lvgFQgHx+dJGoPX6xdTAnonhI2XWkPV1V/yhAZVwvwulkCUaOHvrFL86ASHuL42wah4JnLRQFdnbr
-	io2HvD/thNBAAiot2oogh2LoHFAZaIQZWILwrlpaa4jcgtaV3H1La1eyjZ7r0fbuipxQ0GXIUBPh1
-	TPcR3XBw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51094 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xclDL-000000036EQ-12md;
-	Sun, 13 Dec 2026 20:40:15 +0530
-Date: Sun, 13 Dec 2026 07:10:14 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Miao Tianzhong <3514767322@qq.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org
-Subject: Re: SHT15: move to IIO or keep in hwmon?
-Message-ID: <8d8857ec-ca45-4fe3-a18b-f47ef83a80d9@roeck-us.net>
-References: <tencent_AFC2E4FF51249F80FD1CBBD4CC3C55EFEB09@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oz+XrMJJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49311F00936;
+	Sun, 13 Dec 2026 15:15:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797174920;
+	bh=GKmdDzTrYhKsUyQr3omeNMKhFJOP+GTw26Ns4QRsml8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Oz+XrMJJuRu4zxFmQp/vAQqsaBW/BuMlURxQLmNaA3Bmpoh1mOd/PwelkLvIDQnwN
+	 tzbeQibn2DIdW5S9vtsC8Apv/4aMNj1F5JvQyo8bK6Mcks8bPBkDZjZz6pgYutB3xZ
+	 qzGyzr+xahJOigtu4QWAceazxngA4LmVODNwWG/Jo6vgKXCmCULGWqonUatVzunX9n
+	 26iO1a9zooTqRLSFcA/U+KvW2SPKg/18jLX75ZzQaHDUoL8BFgUQ6YePXgCVdd7iRJ
+	 DYPZW4fvyvEsGOvBPxsNhJvGsSc8N01wR9pjYRdoOn4efbO45nGlhRou1ddp1FcZse
+	 DFFwwNVHfcDbQ==
+Message-ID: <sashiko-outbox-266883@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7] hwmon: Add Razer PWM PC Fan Controller driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Victor Chernyakin" <chernyakin.victor.j@outlook.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <SN1PR12MB25285BEAE784C35DE6B4CBBBA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+References: <SN1PR12MB25285BEAE784C35DE6B4CBBBA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -81,62 +59,64 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_AFC2E4FF51249F80FD1CBBD4CC3C55EFEB09@qq.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xclDL-000000036EQ-12md
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:51094
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJO3YBHg55lWpcxs6JKTD+H9WbozCYV1MvXYy7qXYmdnpNljJsRgJfay5ZGdBKvgj1QWcWjyZr2przgPtV6i6Cix8MufAV8XyKa6ScG7JUQ+CPC3LTU5
- +DLj7KJ0UtcoMmeEFJ70FycXggJC/Q2opMOiiecVZe26XroBI8xsCfdlFhlcSu7s7HEWnNgLSt6djAhvEXoOUjiI+iYML8ND82q1QkTBwvB6v1iMCCnlAx2C
+Date: Sun, 13 Dec 2026 15:15:20 +0000
 
-On Sun, Dec 13, 2026 at 10:32:02PM +0800, Miao Tianzhong wrote:
-> Hi Jonathan,
-> 
-> I am planning to refresh a couple of older sensor drivers and would like
-> to ask about the preferred subsystem for the Sensirion SHT15
-> (drivers/hwmon/sht15.c).
-> 
-> The temperature-only drivers (e.g. DS1621, LM77) clearly belong in
-> hwmon, so I plan to keep them there. For the SHT15 I am less sure: the
-> chip provides both temperature and humidity, and hwmon has no humidity
-> class, so the driver exposes humidity through custom attributes. The
-> device is connected via a bit-banged two-wire interface (GPIO), not I2C.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: razer_pwm_driver hooks private driver.pm bypassing HID
+  PM callbacks
+--
 
-Please do not make up reasons for moving drivers to iio. From
-include/linux/hwmon.h:
+commit 255786791ec9c61907c92ac4019a9e1f71ab8d1e
+Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 
-enum hwmon_humidity_attributes {
-        hwmon_humidity_enable,
-        hwmon_humidity_input,
-        hwmon_humidity_label,
-        hwmon_humidity_min,
-        hwmon_humidity_min_hyst,
-        hwmon_humidity_max,
-        hwmon_humidity_max_hyst,
-        hwmon_humidity_alarm,
-        hwmon_humidity_fault,
-        hwmon_humidity_rated_min,
-        hwmon_humidity_rated_max,
-        hwmon_humidity_min_alarm,
-        hwmon_humidity_max_alarm,
-};
+hwmon: Add Razer PWM PC Fan Controller driver
 
-If you have a preference for iio, or dislike hwmon, please just say so.
+This commit adds a USB HID hwmon driver for the Razer PWM PC Fan
+Controller, exposing fan RPM readings, PWM duty cycle controls, and
+debugfs attributes for firmware version and serial number.
 
-Guenter
+> diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/=
+razer_pwm_pc_fan_controller.c
+> new file mode 100644
+> index 0000000000000..502c3b9a3da84
+> --- /dev/null
+> +++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+> @@ -0,0 +1,560 @@
+
+[ ... ]
+
+> +static struct hid_driver razer_pwm_driver =3D {
+> +	.name =3D "razer_pwm_pc_fan_controller",
+> +	.id_table =3D razer_pwm_table,
+> +	.probe =3D razer_pwm_probe,
+> +	.remove =3D razer_pwm_remove,
+> +	.driver =3D {
+> +		.pm =3D pm_sleep_ptr(&razer_pwm_pm_ops),
+> +	},
+> +};
+
+[Severity: Medium]
+Should razer_pwm_driver use struct hid_driver's public .resume and
+.reset_resume callbacks instead of hooking the private .driver.pm field?
+
+In include/linux/hid.h, struct device_driver driver is marked private and
+HID drivers are expected to use .suspend, .resume, and .reset_resume.
+Bypassing them skips usbhid's resume and hid_post_reset() gating.
+
+If the controller is disconnected while suspended, usb_resume() turns
+-ENODEV into 0, so device_resume() still calls razer_pwm_resume().  It
+then sends HID feature reports for each 4-wire channel to a disconnected
+device and marks cached_pwm_might_be_stale on failure.
+
+Hooking .driver.pm also relies on hid_bus_type.pm remaining NULL, since
+device_resume() only falls back to dev->driver->pm when dev->bus->pm is
+unset; adding bus-level PM ops would silently shadow razer_pwm_resume().
+
+Using hid_driver's .resume and .reset_resume callbacks (wrapped with
+pm_ptr()) avoids both issues, as long as razer_pwm_resume() guards
+against d->hwmon_dev not being registered yet during probe.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/SN1PR12MB25285BEAE7=
+84C35DE6B4CBBBA5512@SN1PR12MB2528.namprd12.prod.outlook.com?part=3D1
