@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190934;
-	b=Lmb5SGDcS4j6/z2TCUUZuZJQvYREZUrLnVuwtrKqgWc/trOlChK/NN+4TW9jqoIXHHW1
-	 7rVYSRf/y+dUvHHxIq+ahGucJm3KAn3cuD49grJh5sSPNhjW0E80RIZBPqH464rcHaEtn
-	 IgLawMc8J2keB1Atx6k+4Bxq2b6fMfj+dkPNXm/DuxpckyJb7Gp1ewDaf71vJg6Lbc8V1
-	 FAGp3zEpbqfOzSMwR/OdHT2GY9RSquE1AM9l9unRRFONQxeCHvxmioRewrqCNJBwwNIBF
-	 4T248CE8PaJgeq4o+Fqp+AQ6lxsodz4j++gmIUGnlOQAoQUogRfcbM9vW/UOMwDQSPA==
+	t=1797191197;
+	b=d+hZ5eaXxGhyPO+LZDnydVzs4TU9PIv0c2zEk2yLhpOubFx1ZadWk60nojErDNwMjjUs
+	 poP7+iiO/Y6jCoLIgJOLiwiIaqliA89MzXxUbhFxNZ3MiBS69KME928n1i1I3qfBZgNQT
+	 YtuBKa1315vhd0GdpOpZZ0/+lt1vfQE3lErrVbtKahlNg1GLyo/V5+LqkHfz9wFkVJZMe
+	 iTsvXc41junP1Xq+868aVmEM5f28XisMOeWr+l2xVYev0HPSh+6tr78bmbW/3XUQkhTr2
+	 Rh34ANPbMbNFOZJ21s4pMRJspOiIocg8L4+PTIRLw0dQyt2MlIITNBzlCmH/ZRyylsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190934;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
-	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=IZrR4KMmYvz6wIaF/jceprnyhsjEAEhQDXq6BJYjwpk=;
-	b=mVxeYc9Ja3DEelJaHPaj3wxfyD4Kd8W20+croBrh/1sZHRTpFxsDgzlOJ+kb+mfVsbKY
-	 Jj7MW8ZLaP5OeuQ4UUI0Iyl+zzo/dIdn3pydUu8ZfZQI6jfV3lyj0mNi2Uc+cVnSRLqvA
-	 +d5fpIpB+uiZNTSFk8iKKnrn/7CX34jLX6K/JvdMK7HZOqTG9fmSXWTWLnBgTP7GXDMaO
-	 PZNmc+J+YK0wuO1AGCO/hBWoa9DUBjz4xaECmtw4V+CYptS0hUKU2r3kMpdWf6XhRidEH
-	 2lybMtpWzuWVUIdK+Cnq/BgfTd4PEo4Vgdv0LjXjMG087ebOJ6bYk/iDt0O/Lvmgayg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=efcSSxbJZFQigKvG9pia5FWfWmpXB473hTgJThiYcJk=;
+	b=OljBPi+0MR4ryVoPtVCMkAWdk3SmKjX9HUKFsOgUYgr1BTlIMx0K+PEpU1DBSUlVvWf5
+	 tGRWwEbytW9p0nFosh2FX37ohs0ZLUJMo7Z8lqqZaKnAMIKdIDnFv8WT0aheCWzarplCE
+	 bdKBRGPQ6+jnUq0nA9J/qYn1/7TsKTrd7xzF8nhUTVULiz1vXyDRLrJkbyth/ScuP1d1S
+	 HloqrA7AlQKqrMPBXpr9Aj79uLNqbR8/gDjYIrtGd1dUQKt4E5Hl5kimKcrBnaZco04FY
+	 CU3bWqXtuIa6mg1uh9S7Hq21dQggEpClVfGcMtaQHxa8eEhOcl2SqXE6Sohhqer2iBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZCgSNuWJ;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhAcryrI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BDBE606A681
-	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 19:42:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BDBE606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52FDE606A327;
+	Sun, 13 Dec 2026 19:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZCgSNuWJ
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id cm0ZxDoFPOOJncpSWxp73H; Sun, 13 Dec 2026 19:42:12 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cpSWxUFPdZHbucpSWx1bbQ; Sun, 13 Dec 2026 19:42:12 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b1ef514
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=UqCG9HQmAAAA:8 a=PN0R7hEQWUzzIMu6twoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=IZrR4KMmYvz6wIaF/jceprnyhsjEAEhQDXq6BJYjwpk=; b=ZCgSNuWJBa6f
-	Y5WVCTeNUaigequxRGjozPh2m9YphnY3Hr0lZl71z95ZS8X5Mo4UHz4edJu8nnDLQgup2bPSkGzFc
-	HqYF1hucL8FdwU6SGW25+/dTU9RLbtAZDz1QEXb16CImn22vlDdPakKLH5acXSF3kTo/OKm0zOulM
-	OOeJ2aJRqvx1kk1oZhEqcDhmbwmK4AIOf2naoOxW4WuezW1ivQEwDekAWW0mTxyeEO9Ys3mu1/iTP
-	dAcF5pSnSBMgBZ1iP0N+8f9l4EODF5Kbf6CzswlZqEogj7rEu0x0x9VD4yXgcO4tUsNxgyAlUZTR5
-	/TBJFAIUZVFiDHfeQA7Ukg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34238 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcpSV-00000000xF8-3GKr;
-	Mon, 14 Dec 2026 01:12:11 +0530
-Date: Sun, 13 Dec 2026 11:42:11 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: sashiko-bot@kernel.org, linux-hwmon@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v8] hwmon: Add Razer PWM PC Fan Controller driver
-Message-ID: <fbc79a9b-3542-40ff-b47d-e00a04fa6cfc@roeck-us.net>
-References: <sashiko-outbox-267163@kernel.org>
- <SN1PR12MB25283B9E1DA1DFCDA3465901A5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhAcryrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1AF81F01562;
+	Sun, 13 Dec 2026 19:46:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797191197;
+	bh=efcSSxbJZFQigKvG9pia5FWfWmpXB473hTgJThiYcJk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mhAcryrIRR9L2K3Z6cA76N3qSxXmcUX4tc0GGFiOd4pxbDGZvubG6Xw7ZfUU7DxWl
+	 1xE14JPvZghu3+Ch9EbtiW254Is9kLlziMA97M+Xk5iYjJyOuSi8WiQvlSxRU6gmg7
+	 TUdcVyXJ483S6Hpxhcb887WNtYkBTkMPfSbNmWrmWrv7Y92kJzi7QFNySs461fkJIK
+	 RO6gFfuLmnK0yx4HD+SIgJchuHdO5fRQBbBgYrUslot4tx/nmVCWJZmTdGq3xZUomz
+	 ioyYijmeJJXDaGPsDgfgxw81pfRpTIqat12R3/qi2VbOYQMWcKxZTfJAndVRmpbJAj
+	 KWQjKtNnObn8A==
+Date: Sun, 13 Dec 2026 19:46:32 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ariana Lazar <ariana.lazar@microchip.com>
+Cc: Guenter Roeck <linux@roeck-us.net>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-hwmon@vger.kernel.org>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Marius Cristea
+ <marius.cristea@microchip.com>
+Subject: Re: [PATCH v6 4/4] iio: adc: add support for PAC1711
+Message-ID: <20261213194632.50c06b92@jic23-hlaptop>
+In-Reply-To: <20261210-pac1711-v6-4-2be708c1376d@microchip.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+	<20261210-pac1711-v6-4-2be708c1376d@microchip.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -83,168 +66,172 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <SN1PR12MB25283B9E1DA1DFCDA3465901A5512@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcpSV-00000000xF8-3GKr
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34238
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 5
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBbzrNi67eicPZoUHkBaNzHpIu4nQXKspufiu14MHmkmNsxKWeu3Amzfj8bv5vWoJzFWmOeZsvotJ26iwc3+3hQWJ4xXgrkmoY09ayIpiVPMWo/hZHwC
- YSbP1XnugmGn+PegQs7FU1XzuGVeytG6bIZ44tM4AsIVHHL9QKlt1vaNe9hB0lw3eCA+bURmW8W3nyQHL6233b/uAxx/4PYak0VDlgACkpeNTDhzfnywpUg2
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 13, 2026 at 01:26:50PM -0600, Victor Chernyakin wrote:
-> > 
-> > Because hwmon_lock() takes no reference on d->hwmon_dev,
-> > hwmon_device_unregister() frees the hwmon_device while hwdev->lock is still
-> > held, and devres_release_group() frees d while __razer_pwm_resume() is still
-> > using it and issuing HID requests after hid_hw_stop().
+On Thu, 10 Dec 2026 16:34:08 +0200
+Ariana Lazar <ariana.lazar@microchip.com> wrote:
+
+> This is the iio driver for Microchip PAC1711, PAC1721, PAC1811 and
+> PAC1821 single-channel power monitors with accumulator. The PAC1711 and
+> PAC1721 devices use 12-bit resolution for voltage and current measurements
+> and 24 bits for power calculations, while PAC1811 and PAC1821 have 16-bit
+> resolution and use 32 bits for power calculations. The 56-bit accumulator
+> register accumulates power (energy) or current (Coulomb counter).
 > 
-> This is a repeat of a problem reported on v5, see my response there [1].
-> I don't think this is something a driver should be responsible for handling.
-> 
-> [1] https://lore.kernel.org/linux-hwmon/SN1PR12MB25288BFD12739FAAAB874D24A5512@SN1PR12MB2528.namprd12.prod.outlook.com/
+> PAC1711 and PAC1811 measure up to 42V Full-Scale Range, respectively 9V for
+> PAC1721 and PAC1821.
+https://sashiko.dev/#/patchset/20261210-pac1711-v6-0-2be708c1376d%40microchip.com
+Has quite a bit to say on this one.  I wasn't entirely convinced by some
+of the points, but I didn't look into them in much detail.
 
-Possibly, but it is what it is. Gemini suggests that we'll need another
-lock to protect against the problem. Here is what it said:
+Other than that I only spotted a few minor things to add to Andy's more
+thorough review.
 
-Q: Would a local lock instead of hwmon_lock() be simpler?
-  
-A:  No. Switching from hwmon_lock() to a per-device d->lock inside struct
-    razer_pwm_dev would be more complex and does not solve the race in
-    sashiko.log (me: that was Sashiko's feedback) on its own:             
-  
-  • The root cause is not hwmon_lock(), it is that HID core's
-    hid_driver_resume() / hid_driver_reset_resume() do not serialize
-    against hid_device_remove(), which runs razer_pwm_remove() and
-    then immediately frees d via devres_release_group().
-  • Putting a mutex inside d still leaves a UAF window if
-    razer_pwm_resume() reads d = hid_get_drvdata(hdev) and gets preempted
-    before mutex_lock(&d->lock) while hid_device_remove() completes and
-    frees d.
-  • Closing that with a per-device lock would require dropping
-    devm_kzalloc_obj() in favor of kzalloc_obj() + kref + a static spinlock
-    around hid_get/set_drvdata() + a removed flag + redundant locking in
-    razer_pwm_hwmon_read() and razer_pwm_hwmon_write().
+> diff --git a/drivers/iio/adc/pac1711.c b/drivers/iio/adc/pac1711.c
+> new file mode 100644
+> index 0000000000000000000000000000000000000000..162432724ff4af5c5e421dcee777f8005286281c
+> --- /dev/null
+> +++ b/drivers/iio/adc/pac1711.c
 
-See below for the suggested changes. 
+> +static int pac1711_read_regs(struct pac1711_chip_info *info)
+> +{
+> +	struct i2c_client *client = info->client;
+> +	struct device *dev = &client->dev;
+> +	u8 *offset_reg_data_p;
+> +	int ret;
+> +
+> +	ret = i2c_smbus_read_word_swapped(client, PAC1711_CTRL_LAT_REG_ADDR);
+> +	if (ret < 0) {
+> +		dev_err(dev, "cannot read latched control register\n");
+> +		return ret;
+> +	}
+> +
+> +	info->chip_reg_data.ctrl_lat_reg = ret;
+> +
+> +	ret = i2c_smbus_read_i2c_block_data(client, PAC1711_ACC_COUNT_REG_ADDR,
+> +					    PAC1711_MEAS_REG_SNAPSHOT_LEN,
+> +					    info->chip_reg_data.meas_regs);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (ret != PAC1711_MEAS_REG_SNAPSHOT_LEN) {
+> +		dev_err(dev, "cannot read measurement registers\n");
+> +		return -EIO;
+> +	}
+> +
+> +	offset_reg_data_p = &info->chip_reg_data.meas_regs[PAC1711_ACC_REG_LEN];
+> +
+> +	ret = pac1711_update_acc(info, offset_reg_data_p);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	offset_reg_data_p += PAC1711_VACC_REG_LEN;
+> +
+> +	/* VBUS */
 
-Thanks, and sorry that this is dragging along so much.
+The variable names make these obvious. Are the comments useful?
 
-Guenter
+> +	info->chip_reg_data.vbus = get_unaligned_be16(offset_reg_data_p);
+> +
+> +	if (info->vbus_mode != PAC1711_FULL_RANGE_UNIPOLAR)
+> +		info->chip_reg_data.vbus = sign_extend32(info->chip_reg_data.vbus, 15);
+> +
+> +	offset_reg_data_p += PAC1711_VBUS_SENSE_REG_LEN;
+> +
+> +	/* VSENSE */
+> +	info->chip_reg_data.vsense = get_unaligned_be16(offset_reg_data_p);
+> +
+> +	if (info->vsense_mode != PAC1711_FULL_RANGE_UNIPOLAR)
+> +		info->chip_reg_data.vsense = sign_extend32(info->chip_reg_data.vsense, 15);
+> +
+> +	/* Skip VBUS_AVG and VSENSE_AVG registers */
+This one seems much more useful than the others.
+> +	offset_reg_data_p += PAC1711_VBUS_SENSE_REG_LEN * 3;
+> +
+> +	/* VPOWER */
+> +	info->chip_reg_data.vpower = get_unaligned_be32(offset_reg_data_p);
+> +
+> +	if (info->vbus_mode != PAC1711_FULL_RANGE_UNIPOLAR ||
+> +	    info->vsense_mode != PAC1711_FULL_RANGE_UNIPOLAR)
+> +		info->chip_reg_data.vpower = sign_extend64(info->chip_reg_data.vpower, 31);
+> +
+> +	/* Register data retrieval timestamp */
+> +	info->chip_reg_data.jiffies_tstamp = jiffies;
+> +	info->snapshot_is_read = true;
+> +
+> +	return 0;
+> +}
 
----
-Subject: [PATCH] hwmon: (razer_pwm_pc_fan_controller) Serialize resume against
- probe/remove
+> +
+> +static int pac1711_reg_snapshot(struct pac1711_chip_info *info, bool *refreshed)
+> +{
+> +	u32 sample_rate;
+> +	int ret;
+> +
+> +	if (refreshed)
+> +		*refreshed = false;
 
-hid_driver_resume() and hid_driver_reset_resume() do not hold hdev's
-device or input locks, so razer_pwm_resume() can race with
-razer_pwm_remove() (for example via hid_bpf_reconnect() ->
-device_reprobe() -> hid_device_remove() running concurrently with
-dpm_resume()). Clearing drvdata in razer_pwm_remove() does not wait for
-an in-flight razer_pwm_resume(), allowing hwmon_device_unregister() to
-free d->hwmon_dev while hwmon_lock(d->hwmon_dev) is still held and
-devres_release_group() to free d while __razer_pwm_resume() is still
-using it and issuing HID requests after hid_hw_stop().
+This seems more painful than just adding a throwaway variable at the
+one call site that passes NULL.
 
-Add a static razer_pwm_pm_lock mutex to serialize hid_get/set_drvdata()
-and razer_pwm_resume() against razer_pwm_probe() and razer_pwm_remove().
-razer_pwm_remove() now clears drvdata under razer_pwm_pm_lock before
-tearing down hwmon, debugfs, and the HID transport, ensuring any
-in-flight razer_pwm_resume() finishes first and any subsequent resume
-sees NULL drvdata and returns early.
----
- drivers/hwmon/razer_pwm_pc_fan_controller.c | 27 +++++++++++++++++----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+> +
+> +	if (!time_after(jiffies, info->chip_reg_data.jiffies_tstamp +
+> +					msecs_to_jiffies(PAC1711_MIN_POLLING_TIME_MS)))
+> +		return 0;
+> +
+> +	sample_rate = pac1711_samp_rate_map_tbl[info->sample_rate_idx];
+> +	ret = pac1711_send_refresh(info, pac1711_compute_wait_time_us(sample_rate));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret = pac1711_read_regs(info);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (refreshed)
+> +		*refreshed = true;
+> +
+> +	return 0;
+> +}
 
-diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-index 8e2aab6663f0..90f418110ce5 100644
---- a/drivers/hwmon/razer_pwm_pc_fan_controller.c
-+++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-@@ -16,6 +16,7 @@
-  * issues, one thing to check is whether your firmware version differs.
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/debugfs.h>
- #include <linux/delay.h>
- #include <linux/device.h>
-@@ -24,6 +25,7 @@
- #include <linux/hwmon.h>
- #include <linux/jiffies.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/pm.h>
- #include <linux/usb.h>
- 
-@@ -429,14 +431,24 @@ static void __razer_pwm_resume(struct razer_pwm_dev *d)
- 	}
- }
- 
-+/*
-+ * Serializes hid_get/set_drvdata() and razer_pwm_resume() against
-+ * razer_pwm_probe() and razer_pwm_remove(), since hid_driver_resume() and
-+ * hid_driver_reset_resume() do not hold hdev's device or input locks.
-+ */
-+static DEFINE_MUTEX(razer_pwm_pm_lock);
-+
- static int razer_pwm_resume(struct hid_device *hdev)
- {
--	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
-+	struct razer_pwm_dev *d;
- 
- 	/*
- 	 * hid_hw_power() can trigger a resume before probe finishes
--	 * registering hwmon_dev or while remove is tearing down the device.
-+	 * registering hwmon_dev, and remove can run concurrently with resume.
- 	 */
-+	guard(mutex)(&razer_pwm_pm_lock);
-+
-+	d = hid_get_drvdata(hdev);
- 	if (!d)
- 		return 0;
- 
-@@ -508,7 +520,8 @@ static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *
- 		goto err_remove_debugfs;
- 	}
- 
--	hid_set_drvdata(hdev, d);
-+	scoped_guard(mutex, &razer_pwm_pm_lock)
-+		hid_set_drvdata(hdev, d);
- 
- 	return 0;
- 
-@@ -523,9 +536,13 @@ static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *
- 
- static void razer_pwm_remove(struct hid_device *hdev)
- {
--	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
-+	struct razer_pwm_dev *d;
-+
-+	scoped_guard(mutex, &razer_pwm_pm_lock) {
-+		d = hid_get_drvdata(hdev);
-+		hid_set_drvdata(hdev, NULL);
-+	}
- 
--	hid_set_drvdata(hdev, NULL);
- 	hwmon_device_unregister(d->hwmon_dev);
- 	debugfs_remove_recursive(d->debugfs);
- 	hid_hw_stop(hdev);
--- 
-2.56.1.987.g2ec0ab4260-goog
+
+> +static ssize_t pac1711_write_shunt_resistor(struct iio_dev *indio_dev, uintptr_t private,
+> +					    const struct iio_chan_spec *ch, const char *buf,
+> +					    size_t len)
+
+I can't really remember why we concluded it made sense on any of
+the previous drivers to allow shunt resistor to be written.
+Why does it make sense here given it 'should' be a fixed property
+of the board and coming from firmware?
+
+> +{
+> +	struct pac1711_chip_info *info = iio_priv(indio_dev);
+> +	int ret, val, val_fract;
+> +	u64 sh_val_uohm;
+> +
+> +	ret = iio_str_to_fixpoint(buf, MICRO / 10, &val, &val_fract);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	if (val < 0 || val_fract < 0)
+> +		return -EINVAL;
+> +
+> +	sh_val_uohm = (u64)val * MICRO + val_fract;
+> +	if (!sh_val_uohm || sh_val_uohm > INT_MAX)
+> +		return -EINVAL;
+> +
+> +	guard(mutex)(&info->lock);
+> +
+> +	if (info->shunt == sh_val_uohm)
+> +		return len;
+> +
+> +	info->shunt = sh_val_uohm;
+> +
+> +	return len;
+> +}
+
+
+
+
 
