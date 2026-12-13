@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797126843;
-	b=3210+aN67WdeX4Aw+uDZdDJkua/XEaEi3XXoed2IQ4RhSvTCx9sLDWzbeUSclFGgQ1TR
-	 bdUCaxxoDX3/7Eacj7XngqVX/wzboy6sUbfmPJdIr/VEV9pAk+BVDwLNd8EoGr7eozb+v
-	 wQDZYgreBTuqPhJ2ma+spXnrpHDhKRayGZZ2glJzjgSGQI+1K0ju1xWKjeUCkXoqHbaNR
-	 dgHrevdKaQAEEOjPfHetQ9tIkJ/djVvr+9JKuL3rfleGTFw5YRVNREcDT08OKvsfAPw7A
-	 dWiedlJ2eGSX+PNG5KJJogbgN+csTdqADAnrnhfyg7zt0DYkx0dfzHGelc8M1zJriqQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797126843;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=x5Oxma6HjFPQGC1PYUt39ded3f/OexpuVDN7fj3QzOE=;
-	b=BM5K21lYAnnzfwFqXOiKFJ5K3NG6It64kF6YVvIMCGg4xoun6gb3NWNzxhHwqfS71C14
-	 wO3lI/GWSKfS52n6VKalkAiDbV/Fd9GLkRwiY3EfRDHzgYH1PTsS8cYqxj41hUfsmR+Lm
-	 s6JPLAZVNZhs3P/nsreOE3yYjoA+Iujp5Ricp9zi3402MLgDGmmd0ySabFSQiMo2Zg7gL
-	 liNHYoyiQFdiTUBWCtpfELXy5sywGLm2oEsHE5iz2cLUFJDyt4mwx/0LR4Jqqh6sehK1P
-	 jAs/rrTtxouUX5qvbcA26ynVX9+fqyBruDhkePGOR/rxalCwH4TmMoO9LleXHCOLzaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FG9ttO1l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.13.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797134259;
+	b=OV0ic6+agmVBkR8MSHy9d74X22aOHJEgXnqy+DJ3UQ3M9ZsI3HFz09B0M+7wViitPcyU
+	 cXZk/fOsVihvhlZorlxPAEH/1mdtbOV02ZuSO29/pa7GrfWVFIu8zo1kn9raWz06htr+z
+	 YVnT+70hDVl8YzimVtoyexoLTp0CY85CXooOx3s53UI5psB6M9SMesDj3rpz/QC/G+t41
+	 hWq9C9NQuwgmsH0bqWLTa/7TBO12Sri0tRa9zw1QkqRfLxe3ahfED18yULuKkcNRQZpfg
+	 xFkUp14Pwy8y4X8nzGkBUju28dH004p+NJLuRBKi2Np4yka92F2ZuwpjRPcva/K3Upw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797134259;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pYCKa7mI0fExrwd9Co77xBZ6rYlkNoTBtVieNF3+S4A=;
+	b=aK2pooTC9Gl6xn2nGuzHV0V1sEAMTEfWx9+aR1tWOVw5kQgB2bp6Gp+Jr+0CPxT8UpXD
+	 BoSpo3FutAk0pMUs1BYWKKexLMWm8FHZvdT5eqMoHhYHxrkZf1DY6SGouVbHYY9F3p9Hh
+	 9DumFVsQvop5LxxipoK5i9GGHp/D7rHkAcRFy6uWp3Wi5KIP35jQPo70cGxHKrfTJJBER
+	 laCl0iVckNFnIl/n/DTiEl3zhFUCCrSNV4V1di5s9lJKJEriVxN6vDi7Bb/ec+JfHiilQ
+	 ensqSy8tE21q5Ku/Awps8qKxwFWZ/iPkuK449FDkN+7QqnT1bdsX/vUZTaAb+kGTSKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=STemuYWA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.13.19
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazolkn19010019.outbound.protection.outlook.com [52.103.13.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18491606A31A
-	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 01:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C27D606A329
+	for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 03:57:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C27D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FG9ttO1l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 929F61F00936;
-	Sun, 13 Dec 2026 01:54:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797126842;
-	bh=x5Oxma6HjFPQGC1PYUt39ded3f/OexpuVDN7fj3QzOE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FG9ttO1lKdE5r+AB51c6lH0hvA2FrnWXCXAPeFxjtgfr3/ie9P8STznHzzVlsoqLI
-	 7tk5EjIBqD8PCM7cOZWbp+U2QEe3O8iNGLxcXIJHHsGKFpBWAiBIhA3Pe1VSPenlAW
-	 N/SRzQEAfv6o0YdhX6jINyT1bsDrxccInRFE4TIMgmo2No/kTHdjNEEolcHG45DGRD
-	 b/rnej4hp4BPI/HMRQOmSHHhk3JCzQlt1izOW2EjI/pl6erkoedvDnznNLkQxCYoau
-	 efYRgYcB/1XTMAtZMalFs5oGEPLabn9Oz8hbtSGSjM9aM9HNbxab4Z5WdFjC5ZbaKk
-	 I/iL3SlB+aqcg==
-Message-ID: <sashiko-outbox-266187@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] platform/x86: bitland-ec: Add driver for Lenovo
- ThinkBook 16p Gen 2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?THVpcyBGZWxpcGUgRG9tw61uZ3VleiBWZWdh?= <ldominguezvega@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261213014233.901273-1-ldominguezvega@gmail.com>
-References: <20261213014233.901273-1-ldominguezvega@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=STemuYWA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=knGycUbW5u0bMCoq9Zma71ihGBsKBZebrmdZtajUdpWX3XAMoKK5sjkQH3RLyPFT+zYg7A9GarIYfL31QDcbbmOkC7FuWnParserf7QaxBAIeW6yn55rV4YGw3CrE7/ejlt6h/Smj7w3QnGvSO9K9TLP/niKdmRJPmjbCO1I02Y9se4/jN9MOdto8Wgi+SeyuQ2kUwPBDWmFElXCtdnEA0Nafdlbd0/Pnv/USJmH+qkZ3oyTCwRq4TXBf0XSIAl3DhKJ3Jo5UIsTKAvH4JTjs/T3Ok43TdhpK6Ws0gzbuwEYNk38K2Kgv0ttZgmln1rBRjVRwPvfnWabNiuFrCKV9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pYCKa7mI0fExrwd9Co77xBZ6rYlkNoTBtVieNF3+S4A=;
+ b=WRi9YzAkhhPE/ZktqPKcpwFkJE5OXXNJP3+ve14KhA1J+eOt3eFfFOyM4+C0R/UvFZ2erixbYYmndPoaSrAsDPerpsZ4XcqKUAZYOudQu+f4lrvTL43R7uZkpCztPJkhvyXjlFg63mSt1zBjDaFM5APLBq3nr5v4OzKLhUU+FRyVyNfNWOrv2imk7JYxVvRUiv2esoWWmw5SS6cKXo4NpjyPgs+r6SvS+3NaCb8sWJ1EReWnp1d9opqE69Ennwv2UkWqZ0ySMmJ0cSNU7eLz7ZZsE4PevhxcXR+W53yzlm5YvNbwyMmic+Z85krBN7+nYlKTKjDAm1ch/m91SOq3Cw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pYCKa7mI0fExrwd9Co77xBZ6rYlkNoTBtVieNF3+S4A=;
+ b=STemuYWAJ4MRnx/ApXxR1cMv7FTA2rXkLRJksJrEvkoZ46Nh72rg3cZX9eGeD+aP2IIKEPJt52OofqZeqs+B4nbFgCoi+zBLU9Hh2pk23ix+e+q8vQ7XjCMahJ6sPnGznpPsRoloa34wUq+Nl44gfeooHQf1kpSlvd++Z9cnecsjCS47EtDH2FC/bOdAclmmfGrA4+XtFVMBCx6F9l8inr1+kbxIlLHmEmVG8VPtwicjK3NZcSA+0rzsA4vKPFYSAYbmzJG3U/+3iduC+I94KCsDryzrFPxGDChIV2GHAzRWicSzqQetnchtDP93t5Phw01Q1Sy5ki4YIUWGjnyqbg==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by LV2PR12MB5918.namprd12.prod.outlook.com (2603:10b6:408:174::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Sun, 13 Dec
+ 2026 03:57:36 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 03:57:36 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: linux@roeck-us.net
+Cc: chernyakin.victor.j@outlook.com,
+	linux-hwmon@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v5] hwmon: Add Razer PWM PC Fan Controller driver
+Date: Sat, 12 Dec 2026 21:57:26 -0600
+Message-ID:
+ <SN1PR12MB25288BFD12739FAAAB874D24A5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <70bd4d8f-0d1b-4b5c-8303-3a5114ac673d@roeck-us.net>
+References: <70bd4d8f-0d1b-4b5c-8303-3a5114ac673d@roeck-us.net>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH5P221CA0013.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:610:1f2::10) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261213035726.408206-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,266 +97,169 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 01:54:02 +0000
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|LV2PR12MB5918:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9ade6e23-c63d-4fa2-07d0-08df58cd37dc
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|5072599009|41001999006|23021999003|260925184616899003|15080799012|22091999003|24121999003|51005399006|25010399006|4140399003|8060799015|19110799012|24021099003|26121999007|3412199025|440099028|12091999003|40105399003|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?QPSChxUTgAFawJrljdac5r2i/n2XZ+D3bFipaAAJIu57YDMHpAKdYC0gvF8v?=
+ =?us-ascii?Q?WwRuNjH7f39ARAZy+tDiirsNkNmzetzzd4PzYuxvVXsKabruTDPVz+HJIEJK?=
+ =?us-ascii?Q?4zSvKJRe6A0PgP7icE3MyDadEP2ymBbOt4DaMAVYxtSQRZqY5KJMJVtVA6pc?=
+ =?us-ascii?Q?zkO+b1Q2CsGIZ4PanPgSsH/cJrgzyGwrPyl2mD3mctTO9BDWDXGAqZYxIKow?=
+ =?us-ascii?Q?kHckQ1+NHtIwDk5iyKsaky7lvSQ3s4hOZpw2n85uCz06jeKKBwTQgVCm1e3j?=
+ =?us-ascii?Q?pf+TjZthVrVgPgkLzwI1nfcLdr6NghsfD3I5rGnjure4E+U8FZ3f80K3DQXM?=
+ =?us-ascii?Q?vdPJLG9Y+qPYBRwzUejhAgD22E6XXtVlUJZMUO2dVY2eWHQPcWxDw9yKsgGm?=
+ =?us-ascii?Q?KPGXSAPBuiU+M4YDEYCdTNlvKBp38Bo1S6BgW4LN95TsgVhrX/WJQ+WfOv/g?=
+ =?us-ascii?Q?/I37HduOprenOvV4oXfIygTAo6Cs0p8iqGuU/Y/0RK01cEbbEgUgNE3INZRq?=
+ =?us-ascii?Q?CsRaysYmp+PMb9pjuOUuhRwFdt6vQdzwiZLfSZggGkz5jDnLGlN8jR+BezYN?=
+ =?us-ascii?Q?eyox0uEYbfkQ2yXGsPOqlJgEWE+g/p2BVojd7e4u5DUFskGyBhvpWlUvCz/1?=
+ =?us-ascii?Q?5+KccvlvsQRHeu4hn/hCTdqE6q1b2iaIRorAxchr4JucE5SBrw/9SsnUxYV5?=
+ =?us-ascii?Q?psrcO9KYTz+5bU2iEtj3VHlEQiVTb4lhQ/fvkooczFfUcnlOfaNxXpxXYBz4?=
+ =?us-ascii?Q?CJShTCj4RrG7XKFyn5MCWMY2cb+1oCE5JJDGFwnutQ1Gx6N2M+hGzfnMaiZ+?=
+ =?us-ascii?Q?iuMm9dhN04CzohTUAXXsWV//ovWebZ8HTxKCFYVYS3sqC7Ew2Xq/LQRwzar0?=
+ =?us-ascii?Q?QLgmtSPcTrxkxdAU5qzPM71rFye8eBb8Z1nC+YSllhqG41sQZNAoN/0jG9yo?=
+ =?us-ascii?Q?D1Ymhg7dxGx49DdpkqWJ05yYH3e7Wq5zCfS5CXTXYIUtL/2g0po4SBMGNib6?=
+ =?us-ascii?Q?jQ+R4Au0QOPDR0a8t9zbt/en+PHgpDJ4/yYWpxbG7QmfHN/roIudas09W/Aw?=
+ =?us-ascii?Q?l32asMoVyMsVVvg/i28b6Hthrjqn7aLFm5uCK7SxaK9wRihSqOQwtrGKT5tD?=
+ =?us-ascii?Q?Pye2exNStCOr?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?6/vK9Hqa1b9ZXL1jUm8fH7aVPdr4r6c8e0vzOAHLzK18Krqt1RvssmlVJPeb?=
+ =?us-ascii?Q?cTbHVNMxx1IArueTltmyJ4ToLbB7cAtJlQ8tT4D1Ja0X09M3jRlY3BaUH4LD?=
+ =?us-ascii?Q?wdey/DjN1PGWOnor6FVWsaN34t+CcyMWlkSLvWjhPmU1LRv1mPjJ1H93Md8W?=
+ =?us-ascii?Q?Sl/9XXKJc2ySbTQ7sw6Ew5jDne8obixu8xQQvPmOeiveNxOnBlMGrAgQ+7Mk?=
+ =?us-ascii?Q?z8MpD2MoC8pyHgL23KGnBdTRVMhyIA8l8o/YyezqUFdVXZFSVJ9ilr+P3ZmU?=
+ =?us-ascii?Q?JQ+6jJPy4j5oHYA89gMeT+WVbeAPYfMmxyf8yYgYocz7zHDhLCyR95dHbYzD?=
+ =?us-ascii?Q?sEAdJAn0INjYoKScgwuSBPNd0ZhUwL/IUC1eUMPvQ/iQDI1mYwl2QGni/r4J?=
+ =?us-ascii?Q?DN4ROaZh5njX4YBbB7H8sfosDH6CjzhmsBxE65Ej/F0DzkUc7qb279jba2HI?=
+ =?us-ascii?Q?VNQZ9K4gcAxUB7CTveiayPIs0kTGUEtpS7Wa2UXECAWIxt8L3JQPtzsOOEgb?=
+ =?us-ascii?Q?MUvKGC7wQoiJizM7XfaPNUGUUfhwoRSqkyr41UlMHnRq8Gry2jOuiFrkZXa7?=
+ =?us-ascii?Q?bIY675WL+IHNv2DpWoEh0yLU2LtK/J7RM4NLnu8t5dl1Jgn8FDKEUbPjRyH7?=
+ =?us-ascii?Q?qeuBWJgoHul/Hj5QCxdejgauoGqMCgrVSLyyGxBdXiUHWypdteNXHzsLiHYJ?=
+ =?us-ascii?Q?FsDtPv1MN6fUAdoszW8twwPai/QxuCFItz6w3fmajMdBwdzTeaLWoBPovDBx?=
+ =?us-ascii?Q?4HTeeZwSATlpGh7ekEwtO/cHNV2wb1220Z0tfjPpCSs6jQY4kOC7C7egyUbY?=
+ =?us-ascii?Q?DBZnkqJosa5Wd0EmUtvHtPNl2atzAeFJBdIJez+EJcS01hh0PDnqQ2jsdcHa?=
+ =?us-ascii?Q?HmRatxAHhSd0MAMEr7tWCyTR+yeCiGCxBfBFnkU3aOhyqlDKVDOpuqDSjWvD?=
+ =?us-ascii?Q?JuJjCgVQ2tux4DThX6rKZQoZRMlhKp83Mjv7DScWbMlQoVcix+K28ein/TCR?=
+ =?us-ascii?Q?FHWIx6DE5FHV2w3LQQi/fRpImSlFY1g9tgUnq2ZqaOryk0FTXCCYMtC45tcz?=
+ =?us-ascii?Q?4EceOX9S7UcHUfI8x4SPUg2nARX6XxD0d/Ij+3w0h5+Tp26hplFKNdQ4JWd9?=
+ =?us-ascii?Q?7fUI0fg4bEQUTDdr2D8g+/bD7PKlJON8b+sdhPzRnPKw/tRU5GnaKfSjdmwB?=
+ =?us-ascii?Q?SNLDwVRfP0lJ0HxDn5VDzGRxHCaBl45UkfjEDWhfPOVWYTS0ejip2EX9gN4k?=
+ =?us-ascii?Q?ZFAe9ptkNs3pOUgvY6vZF0p+/MZ+7xHaCOb5uq2cC2euE/IN1yz5n7QmFqek?=
+ =?us-ascii?Q?wLXO4p9qtMhPhDVyZeJupYptu54B/TLrfhk0j+9BLpUD4W4m2me7XFKnbIEH?=
+ =?us-ascii?Q?WRqE3WPYMUrwTEEcbUNgLGpamuaeSu35Nro4h7XrSU2BfrYqgA=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9ade6e23-c63d-4fa2-07d0-08df58cd37dc
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 03:57:35.9646
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5918
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] platform/x86: bitland-ec: call to nonexistent
-  devm_battery_hook_register()
-- [Medium] platform/x86: bitland-ec: incomplete EC mailbox status reset
-  and readback
-- [Medium] platform/x86: bitland-ec: bitland_ec_battery_set() uses
-  unclamped end < 50
-- [Medium] platform/x86: bitland-ec: spurious CLEAR_LIMIT and unverified
-  clear
-- [Low] platform/x86: bitland-ec: direct hwmon registration outside
-  drivers/hwmon/
-- [Low] platform/x86: bitland-ec: non-WMI driver placed under WMI
-  drivers in Makefile
-- [Low] platform/x86: bitland-ec: race between bitland_ec_shutdown() and
-  hwmon write
---
+> > +static int razer_pwm_resume(struct hid_device *hdev)
+> > +{
+> > +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
+> > +
+> > +	guard(hwmon_lock)(d->hwmon_dev);
+> > +
+> > +	__razer_pwm_resume(d);
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *id)
+> > +{
+> 
+> [ ... ]
+> 
+> > +	ret = hid_hw_power(hdev, PM_HINT_FULLON);
+> > +	if (ret)
+> > +		return ret;
+> 
+> [ ... ]
+> 
+> > +	d->hwmon_dev = hwmon_device_register_with_info(&hdev->dev,
+> > +						       "razer_pwm_pc_fan_controller",
+> > +						       d,
+> > +						       &razer_pwm_chip_info,
+> > +						       NULL);
+> > +	if (IS_ERR(d->hwmon_dev)) {
+> > +		ret = PTR_ERR(d->hwmon_dev);
+> > +		goto err_remove_debugfs;
+> > +	}
+> 
+> [Severity: High]
+> Can razer_pwm_resume() dereference a NULL or ERR_PTR d->hwmon_dev during
+> probe?
+> 
+> __hid_device_probe() assigns hdev->driver before calling razer_pwm_probe().
+> When hid_hw_power(hdev, PM_HINT_FULLON) runs before
+> hwmon_device_register_with_info(), it calls usbhid_power() ->
+> usb_autopm_get_interface().  If the USB interface is runtime-suspended at
+> probe time, that synchronously invokes hid_resume() -> hid_driver_resume() ->
+> razer_pwm_resume(), which passes the still-NULL d->hwmon_dev to hwmon_lock()
+> and crashes in mutex_lock(&hwdev->lock).
+> 
+> Because hid_bus_type does not set .need_parent_lock and hid_driver_resume()
+> is not serialized against probe, a concurrent USB resume or reset_resume can
+> also call razer_pwm_resume() while d is NULL before hid_set_drvdata(), while
+> d->hwmon_dev is NULL, or while d->hwmon_dev holds an ERR_PTR on the probe
+> error path.
+> 
+> Additionally, hid_hw_power(hdev, PM_HINT_NORMAL)
+> runs after hwmon_device_unregister(d->hwmon_dev); if the
+> resulting runtime suspend fails on another interface and usb_suspend_both()
+> rolls back, it synchronously calls hid_resume() -> razer_pwm_resume() with
+> the already-freed d->hwmon_dev.
 
-commit 299618d4df485f09d6fd45e5135fadb9cb1878c0
-Author: Luis Felipe Dom=C3=ADnguez Vega <ldominguezvega@gmail.com>
+hid_hw_power() calls *our* suspend() and resume()? That's not at all what I
+intended, I thought it simply powered on and off the USB device. 
+I guess I'll go and and change the hid_hw_power() calls into
+pm_runtime_{resume_and_get,put_autosuspend} calls on the usb_device of
+the controller then. I don't like it, but it should be the behaviour 
+I intended.
 
-platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
+> Guess that explains why using the hwmon subsystem lock is at least difficult.
+> I don't have an immediate idea how to resolve this. Feel free to
+> use a local lock after all, but add a comment explaining the reason.
 
-This commit adds the bitland-ec driver for the Lenovo ThinkBook 16p Gen 2
-to expose fan speed, PWM duty, and full-speed override through hwmon, and
-battery charge thresholds through an ACPI battery hook.
+I think with these direct pm_runtime_* calls, we can make the single
+hwmon lock work. Who knows though, maybe Sashiko will find some problem
+with that too...
 
-> diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-> index 405e487a458e2..d6453ce70af0f 100644
-> --- a/drivers/platform/x86/Makefile
-> +++ b/drivers/platform/x86/Makefile
-> @@ -12,6 +12,7 @@ obj-$(CONFIG_XIAOMI_WMI)		+=3D xiaomi-wmi.o
->  obj-$(CONFIG_XIAOMI_WMI_KEYS)		+=3D xiaomi-wmi-keys.o
->  obj-$(CONFIG_GIGABYTE_WMI)		+=3D gigabyte-wmi.o
->  obj-$(CONFIG_BITLAND_MIFS_WMI)		+=3D bitland-mifs-wmi.o
-> +obj-$(CONFIG_BITLAND_EC)		+=3D bitland-ec.o
-> =20
->  # Acer
->  obj-$(CONFIG_ACERHDF)		+=3D acerhdf.o
 
-[Severity: Low]
-Should bitland-ec.o live outside the "# WMI drivers" section of this
-Makefile?  This driver does not use ACPI_WMI; it relies on DMI matching
-and direct ACPI EC transactions via ec_transaction(), so a vendor section
-(similar to ayaneo-ec.o or msi-ec.o) fits better.
+> [Severity: High]
+> Can razer_pwm_resume() access d->hwmon_dev and d after they are freed during
+> device removal?
+> 
+> hid_device_remove() keeps hdev->driver set across razer_pwm_remove() and
+> devres_release_group(), and hid_driver_resume() is not serialized with
+> removal because hid_bus_type does not set .need_parent_lock.  hwmon_lock()
+> also takes no reference on d->hwmon_dev:
+> 
+> CPU0                                CPU1
+> hid_driver_resume()
+>   razer_pwm_resume()
+>     hwmon_lock(d->hwmon_dev)
+>     razer_pwm_send_report()
+>                                     hid_device_remove()
+>                                       razer_pwm_remove()
+>                                         hwmon_device_unregister(...)
+>                                       devres_release_group() (frees d)
+>     d->report = ...  <-- use-after-free
+>     hwmon_unlock()   <-- use-after-free
+> 
+> This causes use-after-free accesses on both struct razer_pwm_dev and the
+> freed struct hwmon_device mutex.
 
-> diff --git a/drivers/platform/x86/bitland-ec.c b/drivers/platform/x86/bit=
-land-ec.c
-> new file mode 100644
-> index 0000000000000..5120c08d1b6c3
-> --- /dev/null
-> +++ b/drivers/platform/x86/bitland-ec.c
-
-[ ... ]
-
-> +/* Run one EC mailbox command. Caller holds mb_lock. */
-> +static int bitland_ec_mb_command(struct bitland_ec *ec, u8 sub, u8 arg0,=
- u8 arg1)
-> +{
-> +	int ret, err;
-> +	u8 val;
-> +
-> +	lockdep_assert_held(&ec->mb_lock);
-> +
-> +	ret =3D bitland_ec_read(BITLAND_EC_MB_GROUP, &val);
-> +	if (ret)
-> +		return ret;
-> +	if (val)
-> +		return -EBUSY;
-> +
-> +	ret =3D bitland_ec_write(BITLAND_EC_MB_SUB, sub);
-> +	if (ret)
-> +		return ret;
-> +	ret =3D bitland_ec_write(BITLAND_EC_MB_ARG0, arg0);
-> +	if (ret)
-> +		return ret;
-> +	ret =3D bitland_ec_write(BITLAND_EC_MB_ARG1, arg1);
-> +	if (ret)
-> +		return ret;
-> +	/* Written last: the EC acts on a non-zero group. */
-> +	ret =3D bitland_ec_write(BITLAND_EC_MB_GROUP, BITLAND_EC_MB_GROUP_BATTE=
-RY);
-> +	if (ret)
-> +		return ret;
-> +
-> +	err =3D read_poll_timeout(bitland_ec_read, ret, ret || !val,
-> +				BITLAND_EC_MB_POLL_US, BITLAND_EC_MB_TIMEOUT_US,
-> +				true, BITLAND_EC_MB_GROUP, &val);
-> +	if (ret)
-> +		return ret;
-> +	if (err) {
-> +		dev_warn(ec->dev, "EC mailbox command %#x timed out\n", sub);
-> +		return err;
-> +	}
-> +
-> +	ret =3D bitland_ec_read(BITLAND_EC_MB_STATUS, &val);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return val =3D=3D BITLAND_EC_MB_STATUS_OK ? 0 : -EIO;
-> +}
-
-[ ... ]
-
-> +/* Caller holds mb_lock and passes a validated pair. */
-> +static int bitland_ec_set_charge_limit(struct bitland_ec *ec, int start,=
- int end)
-> +{
-> +	u8 stop, resume;
-> +	int ret;
-> +
-> +	ret =3D bitland_ec_mb_command(ec, BITLAND_EC_MB_SUB_SET_LIMIT, end, sta=
-rt);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* The status byte is not reset per command: confirm by reading back. */
-> +	ret =3D bitland_ec_read(BITLAND_EC_LIMIT_STOP, &stop);
-> +	if (ret)
-> +		return ret;
-> +	ret =3D bitland_ec_read(BITLAND_EC_LIMIT_START, &resume);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return stop =3D=3D end && resume =3D=3D start ? 0 : -EIO;
-> +}
-
-[Severity: Medium]
-Can a stale BITLAND_EC_MB_STATUS (0x55) mask a failed mailbox command?
-
-bitland_ec_mb_command() never clears BITLAND_EC_MB_STATUS before triggering
-the command, so after any earlier command succeeds, a later command that
-fails without updating 0x8152 still reads 0x55 and returns 0.
-
-In bitland_ec_set_charge_limit(), reading back only BITLAND_EC_LIMIT_STOP
-and BITLAND_EC_LIMIT_START does not close that gap: because
-BITLAND_EC_MB_SUB_CLEAR_LIMIT clears only the flags in
-BITLAND_EC_LIMIT_FLAGS, re-applying the previously stored thresholds can
-match stale stop/start bytes even if the EC did not re-enable the limit
-flags.  Clearing BITLAND_EC_MB_STATUS beforehand or also verifying
-BITLAND_EC_LIMIT_FLAGS on readback would catch this.
-
-[ ... ]
-
-> +	switch (psp) {
-> +	case POWER_SUPPLY_PROP_CHARGE_CONTROL_START_THRESHOLD:
-> +		start =3D val->intval;
-> +		break;
-> +	case POWER_SUPPLY_PROP_CHARGE_CONTROL_END_THRESHOLD:
-> +		end =3D val->intval;
-> +		if (start > end - BITLAND_EC_CHARGE_HYSTERESIS || !start)
-> +			start =3D end - BITLAND_EC_CHARGE_HYSTERESIS;
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	if (end =3D=3D 100)
-> +		return bitland_ec_mb_command(ec, BITLAND_EC_MB_SUB_CLEAR_LIMIT, 0, 0);
-
-[Severity: Medium]
-When no charge limit is active (end =3D=3D 100), does writing
-charge_control_start_threshold fall through here and issue a
-BITLAND_EC_MB_SUB_CLEAR_LIMIT mailbox command?
-
-Documentation/admin-guide/laptops/bitland-ec.rst states that writing only
-the start threshold without an active limit changes nothing, yet this path
-polls the EC mailbox and can fail with -EBUSY, -ETIMEDOUT, or -EIO instead
-of returning 0 immediately.
-
-In addition, when clearing an active limit (end =3D=3D 100), this path retu=
-rns
-without reading back BITLAND_EC_LIMIT_FLAGS to confirm the clear took
-effect, contradicting the commit message and leaving a failed clear
-unnoticed if BITLAND_EC_MB_STATUS still holds 0x55.
-
-> +
-> +	end =3D max(end, BITLAND_EC_CHARGE_END_MIN);
-> +	start =3D clamp(start, BITLAND_EC_CHARGE_START_MIN,
-> +		      end - BITLAND_EC_CHARGE_HYSTERESIS);
-
-[Severity: Medium]
-Does computing start against end - BITLAND_EC_CHARGE_HYSTERESIS before
-clamping end to BITLAND_EC_CHARGE_END_MIN program the wrong start
-threshold whenever end < 50?
-
-With no active limit (start =3D 0, end =3D 100), writing end =3D 49 sets st=
-art
-to 44 before clamping end up to 50, programming 44/50 instead of 45/50.
-Similarly, an existing start of 45 gets lowered to 40 when writing
-end =3D 45, contradicting the documented behavior of keeping start when it
-already leaves a 5 point gap below the clamped end.  Clamping end to
-BITLAND_EC_CHARGE_END_MIN before adjusting start fixes both cases.
-
-[ ... ]
-
-> +	hwmon =3D devm_hwmon_device_register_with_info(dev, "bitland_ec", ec,
-> +						     &bitland_ec_chip_info, NULL);
-> +	if (IS_ERR(hwmon))
-> +		return PTR_ERR(hwmon);
-
-[Severity: Low]
-Should the hwmon registration live in drivers/hwmon/ rather than directly
-in drivers/platform/x86/?
-
-Per hwmon subsystem policy, new drivers should not register hwmon devices
-directly from outside drivers/hwmon/.  For a multi-function platform
-driver, the hwmon part should be split out as an auxiliary device driver
-in drivers/hwmon/ (or the core driver should live in drivers/hwmon/ with
-secondary functions exposed as auxiliary devices).
-
-> +
-> +	ec->hook.name =3D "bitland_ec";
-> +	ec->hook.add_battery =3D bitland_ec_battery_add;
-> +	ec->hook.remove_battery =3D bitland_ec_battery_remove;
-> +
-> +	return devm_battery_hook_register(dev, &ec->hook);
-
-[Severity: High]
-Does devm_battery_hook_register() exist in the kernel tree?
-
-include/acpi/battery.h declares this helper as
-devm_acpi_battery_hook_register(), so building with CONFIG_BITLAND_EC
-enabled fails with an undeclared function error (which also contradicts
-the commit message claim that the patch was built with W=3D1 and checked
-with sparse).
-
-[ ... ]
-
-> +static void bitland_ec_shutdown(struct platform_device *pdev)
-> +{
-> +	bitland_ec_fans_auto(&pdev->dev);
-> +}
-
-[Severity: Low]
-Can bitland_ec_shutdown() race with a concurrent userspace write to
-pwm[1-2]_enable and leave a fan stuck at full speed across a warm reboot?
-
-kernel_restart_prepare() calls device_shutdown() without freezing
-userspace, and devres does not unregister the hwmon device on shutdown.
-device_shutdown() holds device_lock(&pdev->dev), while hwmon_attr_store()
-serializes writes under hwdev->lock on the hwmon child device:
-
-CPU0                              CPU1
-device_shutdown()
-  bitland_ec_shutdown()
-    bitland_ec_fans_auto()
-      bitland_ec_write(addr, 0)
-                                  hwmon_attr_store()
-                                    bitland_ec_hwmon_write()
-                                      bitland_ec_write(addr, 0xFF)
-      bitland_ec_read(addr, &back)  <-- reads 0xFF, returns -EIO
-
-A userspace write arriving right after bitland_ec_shutdown() returns can
-also re-write 0xFF before machine_restart() completes.  Storing the hwmon
-device pointer and serializing a shutdown flag with bitland_ec_fans_auto()
-under hwmon_lock()/hwmon_unlock() would close both windows.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213014233.9012=
-73-1-ldominguezvega@gmail.com?part=3D1
+I refuse to believe this is a problem with the driver and not with
+HID itself. I mean come on, remove() can come in and *wipe out the whole
+device* while resume() is executing? Is this not a problem for every
+HID driver that implements resume()? How would you even guard against this?
+Add pm_runtime_barrier() at the start of remove()?
