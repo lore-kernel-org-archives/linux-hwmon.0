@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272616;
-	b=BNo3QugiXSAeWrMNeX1bpVcsQ42HoS0sPuE/kM3dQ1zDgLRNPqSYJHQnml63j2PJFP/N
-	 cqUsUle1RCr9gIkeM7LeJjY1RrhAPSjR53uQOxSFohlmhr3HRbS4b043uGJe8BP25HQZp
-	 7lXLDkEV/QdTZ6O0lEvSV26XaHYu3JSn5HplSpAvUDj1U2D3fpjpvoNd3TsDLgE3OSdAW
-	 L4GIXwAd4vQMvVSPJI6Ikru3wLYQDyTCniLCm4SCEAAWUruNMXs7SET2q+Epjb6yRDWpF
-	 w5xJElCmqDKcITEOY/fD157hyG7zZeSUmM4n5FcY95vaXp3GX+3nM4fLc6MGn0smykA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272616;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=7FBVtd8Z5HnGL4iyHgtAlq/cVTtnhfwuU3N73STm1js=;
-	b=JjpL5G13+7K6XFlVbzkPY+F6l26rSTdWF9J2B1PlSxFSgOtG4UwSTX53gvCFIAYf1gzO
-	 F3X6+WRm5jeuOwe76wCUhIyFKRHkcPySxoU2VfU6d9F2Zu79xUS2ahHojQuX8e2t+J4qs
-	 aCucmr+1+I/I+9MK3h2DRSI3yE8pY4tqLYj6HdT73F6GeaAetOedx0nQ2h6sLb6PxskEF
-	 TNmxSmQPg9IwQmc0C4bE0tQ0/umyWtF1t3zzJ3cNgWtLHtek7pgaXMOcnoOxF5jRGT+gX
-	 kG6WdRS58lmt+lWzz2Gbvh6DZbDV7QG2dODIzA8WiTvVpDGH7GN2bO7eUaVpdG2gXcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=N4K73zkU;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.136
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797272633;
+	b=F9A+NN8OCUui/1+uYBbqDUO0IL0HbYFxdOgei//LPOq3eS7T8gb8rg2/aPmD2DKK460V
+	 FtwFBHWyAhAHmAeM+du6BOVHwIc9DG99deZZ98DmTCnHHXelu4Ze5qP/pfW3M8HKfXVe5
+	 ne5KlQY7ABLxQRvm7wZu8jfcjv6ZZDTgMdkU4y5XzsSuaemYMP/QYJrn4EIhCxQZuF2I9
+	 hQ75exK+N0GBYmfHdScnZ8XeYXdNKBjRBqA7WpgAG3x6SNuv3A2pFgxgd4Uq3H/w/dlJX
+	 I/WSkagLCdoxk7jdlrjmpp156QvMJpAz5ZeOObFO3Cy2aLG11M0MncqLXGVi9wj90kg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272633;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1VOPH2wr2hsQaN3l4hxuzmCymrRm9Du6oRk40qtSUpo=;
+	b=2pNVJXSIPYfR1pGdeZr+b3DU8QP/zYmHCgnkzIrqiatIXOsHvAhil5/b1WBuVs86jiG4
+	 Pf9URp8+dm5K8EyXZy1orc35bp/9ujbPteQQO+LxmvxRTUttW1Uc1UxBSHmuLumlSTgz4
+	 56MdKg9sz6F/j6zd8JfmYSZvlzWqTPKia0HTEZ4i1iQqU+ANR7SFwr51LjEdefTZULtMW
+	 3k8xKuyjbHFFV0g8BKDGxsjBEhQW7T2/tNY4of+9LAFqDY/7snFbGREmumxLbZkpA2Qrb
+	 tnuUliNpZTLbhCn6e8+chwKmYMG6PjiAOdooMG+QH7j5pqfoyasU0xQ9UNCLFvngrgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOx58LG9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.136
+Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D75B606A31F
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 18:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D75B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3092606A31F
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 18:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3092606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=N4K73zkU
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id d8jqxm16OV16IdAhzxgalb; Mon, 14 Dec 2026 18:23:35 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dAhyxiQtn4QrndAhzxr9Zo; Mon, 14 Dec 2026 18:23:35 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b203427
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=RF00TdSWAAAA:8
- a=4ZQzykjy01Nzo7osAX4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=_nx8FpPT0le-2JWwMI5O:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=7FBVtd8Z5HnGL4iyHgtAlq/cVTtnhfwuU3N73STm1js=; b=N4K73zkUD0t1
-	mil1b+scGIBOHfv2LX0ORDvaJYOQgn253O2wjTpoGCp4S9rvi/OM4nRrxyS9hjQo3+W07BkQ5hD41
-	rGk+6SrY45TuH/YpO4AhTEOtgsR7DDdDd7GkGwhPufHyy3gIaxk8TyY3bpNoGJx/S1Ji9FAZl3hWa
-	SaM+k+dmm0QIFQut8NOJByIMKwz6YQ9bWNSK/09n2R3EqhGHLuWHPl1yi67Z2TkQwo8l6jsXxgDk3
-	JCywd//wd5kfXbqKjnlzt1agVZplpGkTFEqY6KLoBAQmc5nS9IsJddvyn8/ZmufCcNd2LVDaDFiEA
-	5hd8s8dEwyK0g/vEm8Crsg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35832)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdAhx-00000003CBy-2dCS;
-	Mon, 14 Dec 2026 23:53:33 +0530
-Message-ID: <d77a3995-f0c2-46f1-8598-1a5a7723e37c@roeck-us.net>
-Date: Mon, 14 Dec 2026 10:23:31 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pOx58LG9
+Received: by mail-oo2-f8.google.com with SMTP id 006d021491bc7-71702e8143cso1208373eaf.0
+        for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 10:23:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797272631; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jJgOcbUgrJZbscvqg/Rntkk1n+EoqPVfcP/k8X30RicTMqjagxPM7ZxO/fvCT4/mB9
+         yOoJiBpvlAx/1daixOjoC7MipL9Ns7vtANVnBz8JreKWVTge288C8OlsuF8OJLyhiMub
+         wxicNINOjTthigEiHawXkL3DE0QHATZrUNk47yctrHl+rkZLrBEVVP2vNOwSyyglkbnJ
+         +/MbbecZeeusAKuizzG61paerFAGfWDgjl4XAjCCYkSOrzQXYPuW0UrqmywOFlArOh4g
+         tOdJVs1ePQzKLAx68g+X9dgtlIDVUPg171v1XkmBXCvCDPfZn2KPz3xyWqDl4MdhZqRM
+         KICA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1VOPH2wr2hsQaN3l4hxuzmCymrRm9Du6oRk40qtSUpo=;
+        fh=vL8X19Ve8iUfsOZ6V7EFtge1VNOXw2Jot+GlwGnwtMI=;
+        b=eI9EaZ3sTRDe5FzUKj6pMRDPP7kFFezGVYp+hwJVAjopXyjSVHVwVS8CI9343M640Q
+         eF+KdiMz4QViBocWOHAKIS/Oo6r8pQVlNLLnBJaEhFbXzFM4Xr6mO0/HZ5QLnMkjRaLX
+         X1Inu9NlGQ28kujjwQjb6kja7oqWGBjcgofpJ9m36g0FYluHbB5E4Vr7WV6SzjF/5tHx
+         SbQWCwPZfXJEZVOeDlFMmzDfxv0m2+vq7yOjFgbhAFvI/kr15QioIWlV+muk1YoxgExZ
+         Iexo6gb9Ray0B0bxQYews6LXQUqSjcoMzsfKlbYUQTQfM/l6C8jyYs4WTicOjvUKFRVN
+         W0lg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797272631; x=1797877431; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1VOPH2wr2hsQaN3l4hxuzmCymrRm9Du6oRk40qtSUpo=;
+        b=pOx58LG9Z3DyyBfnNz63aqTu2nm7LFqLd6Z3Y0hCeoqDvGEcdg3dbk6xkAPEraQ9hE
+         j0ARAy5n4AWtIAmZWqWk3petrpUvKQtzbS89rbbjsKRgD/475fE7bq4shmRAoFOKHgso
+         T9JVaaCXJUSIlW5jVopPcPwTteq8hUQ9e9CCz1GpbidxtDmms4P15pKSDMlJeFGt26e8
+         NoM7g31LQ69B8M/IvojCDBXSE+Eq4TvDwFdW/Ff+GA5+yTWfVV+2lNeXiyRn7c1b0Iak
+         ovWzrByAO8zMQ3pRrfE4Rn6oilu/+2diQa7P/oKYeVj1jvKv1za8fpqhxE2OF7M+ZTp+
+         kHWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272631; x=1797877431;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1VOPH2wr2hsQaN3l4hxuzmCymrRm9Du6oRk40qtSUpo=;
+        b=EU/nGcqyFlRU/VtUgJGBuY+8HbI/YM2VBpDoxXrZt+UbCBLScu+WRzlEXbZKDn/8Hk
+         wBprjtRKg1v1KFKwpTIIrPaNGoPAmO/TYKi5BRpkXVao+sQdRn9BdsmWUsIsr/s2cx0v
+         CtZjLVw0yj5WLsEPVglIj3GXaisZvj3+mDPRkbBjo3MFGp4ueQ8G/HQaBYZxeyCDOHYG
+         SxoYv8uWw3PnFGvnBtfnYD7SdofxvlskG9yZ7X7dtHR9BNITMqpTexz0bpAuG1Vt53mw
+         XdSJpG6HAGAzwxmh5aSkZZfXqPi9FKdr2OotkfR8Oea/1cHEkPVcMp1lHBNLRQdzwa4T
+         CXVg==
+X-Forwarded-Encrypted: i=1; AL+hErGcQDYjA2lTlK6keOHoSECuN61FMV7nyZ3Xg9iG2ppXv5bLHXqBtSylnNiJ4+1+Dh81NLTXb72Zk8xayA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+65/ScWXkt3KuMrpkHjzFWCl6MWdwHe07k1ZtARzdVsmMTfHS/
+	ZXhFPf8t0hrKlIcGAQg7IJ7fMvtupIma/ktOpn0Jvs8U7WZZBMxPB6EKDmqCceYf/eTl3h4XAmP
+	Ua/z46/z0Z0CxCN+eikRl4oMA24VrAcI=
+X-Gm-Gg: AZFdTZcBIjpsYu0M87vGh4MLCwLM3ZErfHoAkZpmHKnnCeyHqvNHpReB21j6DDF+gOk
+	O1PZM6QRPPuHnoK6LnEMjzm+25GZCVmAiWXXl6OEVR9R+WG0VSByREOW6oiCYPpIiMBKH5Tm8Ps
+	cgkjUg2xenAZ1b9Z0cHqcKTujoTDNKBgwxN++uxUUqxIkRArx9WgkXmHJtoU4JarACC/LPIi+9V
+	pWLDFt+0ITWoY7DGSk2mHM1KOlV5/0ZWhuDorl/2os7aWCY/qOhKYE0hrCMI+hn+VUPUvqglATx
+	Up2DWmLnojLKo7yW9YBqTCuA6mnqsMZg+JJr+2A/mTVMq7/b/5uBc3ZQItcl9R5ZIs3FkPMB7Xb
+	T+H8EmulADi/zH4kxcbbj5Umvt3ghfzJ5nQSeG55sBKJAjsTMQY04VMoEq9g62ntYOpk4fRhurA
+	d+crCAGb9fg/Qeam7/nxDn/bDt9SQ=
+X-Received: by 2002:a05:6820:8598:10b0:71d:804:2aa4 with SMTP id
+ 006d021491bc7-71d08043257mr353323eaf.7.1797272631330; Mon, 14 Dec 2026
+ 10:23:51 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,167 +105,29 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
-To: Stefan Wahren <wahrenst@gmx.net>,
- Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Stanimir Varbanov <svarbanov@suse.de>,
- Andrea della Porta <andrea.porta@suse.com>,
- Phil Elwell <phil@raspberrypi.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org,
- devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
- Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com,
- Jonathan Bell <jonathan@raspberrypi.com>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-1-cheng-yang.chou@linux.dev>
- <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
- <20261214155220.1137@ccyhp.duckdns.org>
- <f4651a65-cd71-49da-9a17-b23ef9d6dd29@gmx.net>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <f4651a65-cd71-49da-9a17-b23ef9d6dd29@gmx.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdAhx-00000003CBy-2dCS
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35832
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 21
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfPYu+fBvMTJFqESeRPN+NlednGZEMK6pgdRn/Pg9ktPqayg0yDDtLTUeLMG5Cl9jg572JAGi6PbD0c4R+57CUj0Pk9zq0ieoU1STyTsB7z8nODnOWB9x
- Z8SBqshyXvW/sQxjsQveEpDvKwgFC/TR6UuDNc1HJecs36V6GDFHI8njAtpFFLwwwsaFVVyShyt0oxPsZr9fx8B7n57OzuX+P9b930QVap1uiukZ98xPFABd
+References: <20261211-hwmon-coretemp-maintainer-v1-1-1aeca7b6cbe2@gmail.com>
+ <bcc7ec3b-71c0-4146-82cf-05e4d9414faf@roeck-us.net> <fdc0d4a1-27f0-4141-867c-b924a8aa2936@intel.com>
+ <6e9a4414-49e6-401f-aa13-e2dda0dee936@roeck-us.net> <ayAE0GURvcfXbmrC@black.igk.intel.com>
+ <CANOyQmGYR_UVak0be-SRq86n8i_535u77n4ZGAmSKFSz4QaBog@mail.gmail.com> <22b42931-a0b8-4535-a5a2-0e694d9fe9ea@roeck-us.net>
+In-Reply-To: <22b42931-a0b8-4535-a5a2-0e694d9fe9ea@roeck-us.net>
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Tue, 15 Dec 2026 05:23:38 +1100
+X-Gm-Features: Aa3M54rl2BPBqcgfldASTYWFKFSPF-nEZ7ItWh09OJd38KAPZvOU-eGXi-IP-dM
+Message-ID: <CANOyQmEYNrEhKGjme2c7qUEfJXaUt+WD3pHfAjuFYiL=KxphRw@mail.gmail.com>
+Subject: Re: [PATCH] MAINTAINERS: Add Aveline Noir as coretemp maintainer
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: andriy.shevchenko@intel.com, dave.hansen@intel.com, jdelvare@suse.com, 
+	dave.hansen@linux.intel.com, linux-hwmon@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, asafbertizlioglu@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/14/26 10:13, Stefan Wahren wrote:
-> Hi Cheng-Yang,
-> 
-> Am 14.12.26 um 09:28 schrieb Cheng-Yang Chou:
->> Hi Stefan,
->>
->> On Sun, Dec 13, 2026 at 09:16:59PM +0100, Stefan Wahren wrote:
->> [...]
->>>> +++ b/Documentation/hwmon/rp1-adc.rst
->>>> @@ -0,0 +1,35 @@
->>>> +.. SPDX-License-Identifier: GPL-2.0
->>>> +
->>>> +Kernel driver rp1-adc
->>>> +=====================
->>>> +
->>>> +Supported chips:
->>>> +
->>>> +  * Raspberry Pi RP1 (on the Raspberry Pi 5)
->>>> +
->>>> +    Prefix: 'rp1_adc'
->>>> +
->>>> +    Datasheet: https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf
->>>> +
->>>> +Authors:
->>>> +
->>>> +  - Phil Elwell <phil@raspberrypi.com>
->>>> +  - Stanimir Varbanov <svarbanov@suse.de>
->>>> +
->>>> +Description
->>>> +-----------
->>>> +
->>>> +The RP1 I/O controller contains a successive-approximation ADC with 12-bit
->>>> +resolution (ENOB 9.5 bits) at 500 kSPS. It has four external inputs and an
->>>> +internal temperature sensor. Each reading starts a single conversion, scaled
->>>> +by the voltage of the vref supply.
->>>> +
->>>> +Sysfs entries
->>>> +-------------
->>>> +
->>>> +======================= ======================================================
->>>> +in[0-3]_input        Voltage of ADC input ain0 to ain3 in millivolts
->>>> +in[0-3]_label        "ain0" to "ain3"
->>> It would be nice to document somewhere if and to which signal ain0 ... 3 is
->>> connected on a Raspberry Pi 5.
->> Well, i couldn't find this in any public document. On my rpi5, ain0 and
->> ain1 read steady values (about 1.47V and 2.59V), and ain2 and ain3 drift
->> as if they were not connected.
->>
->> Phil, or other rpi folks, do you know what ain0 and ain1 are connected
->> to? If that can be shared, i will add it to doc, thanks.
-> please slow down before sending a new series, I don't think the new series has a chance to hit v7.5. We should give them a realistic amount of time to answer.
-> 
-> Since ain2 and ain3 are not connected, I think this driver should be an IIO ADC driver and we should map the really wired channels in the board device tree:
-> 
->      iio-hwmon {
->          compatible = "iio-hwmon";
->          io-channels = <&rp1_adc 0>, ...
->      };
-> 
-> AFAIU a hwmon driver should know about the function of its channels. This doesn't seem to be the case here. This also refers to this older discussion [1].
-> 
+Sure :)
 
-Does it ? Why ? Many hwmon drivers are chip drivers, and the driver
-has no clue what its sensor pins are connected to. The question is
-if a chip is typically used for hardware monitoring, not what
-specifically it is connected to.
-
-There may be reasons for making this an iio driver if it is known
-that the ADC inputs are (or may be) not associated with hardware
-monitoring, but your argument, without context, is just bogus, sorry.
-
-Guenter
-
+On Tue, Dec 15, 2026 at 3:05=E2=80=AFAM Guenter Roeck <linux@roeck-us.net> =
+wrote:
+> Oh, I will most definitely do that. Either case, as you may have noticed,
+> I suggested to Andy to send an official NACK to your patch. We'll see
+> how to proceed if/when he does that.
+Thanks,
+Aveline
