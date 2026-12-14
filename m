@@ -1,89 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259289;
-	b=JbnE+qjAzQSZ58qDY2oCcdA/9jWa4mZvK+3X06wyTGe8e9+M+7rTcjwxKmn3lyqvKklw
-	 6BbWkeJAQALVmGzTkdqMoSlp9Ef6i/bgTgg861HGkHR1+oey51eYzVTug0ZvScWkqpxxZ
-	 6soStVUzINcqmbZ3nIj24SD1qoLGZdMSE0xYN/B9bs3Mn/qvPfCUmpBVNUuhHuiQJDGxe
-	 mxiLwc8MLybR9Wa6xdSD1tkoWGtBbZsEI6XDJJ/gzqczk/iJ1xBq3u2ZQkx7p+PJRuVU5
-	 fBiKd0tP5PCjrhslqjPvYMHGJw7ProSE3v7C2AfpZ9wkp3C9coRDHtJDJfMCx/PgcKw==
+	t=1797259290;
+	b=spT5cpmcwm+KuMjeUQXnCMclBSM+LJPtI0UuPCGpjQqHOWJcWt6QzyrOhXAHUpG/ysFL
+	 m0oBc6iZQEbJXhm2yIynsEJRTTZBu9phm1nJbzy5M6s1XaH8ZSljgABbnFk7iSut0Swmo
+	 vuzPDnqlO3kJ6eoD2ZRlINd5iEZ3uhPWuZZy2ThEb8N3ZzupKoPQ9zZQ6IGdeH3YEL77O
+	 OlGSK7OTM+0VXv+wmIAzXn33EUbpbDLwypoaKJPCVkZ8YsgBjxxrmfWw7ygTSVSTUNJ87
+	 uNvjt6enAhHRpEfkgE74PBmq0takFTgmPBpJ+NxKQFujvHFEqNIJU3v3idez0pmOFig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=02LPja0nqZRPua4df/uEj0fPrXTg/bv7PRAc9TAlgvQ=;
-	b=CJMR7Dsl7mRPMrwgQaif8F/MivlliqeCmnVQOzzHj6+N9yujbLk6qZMyrKpzODpupkDi
-	 +nqC4V2bdkqaCevMz42Nhbkze/bhQRdhoIRqUrn2DNix+gN3TKbnhGINAJvduJhA9uLid
-	 ClEAG+EDrPtkEW7X3oPu5YashSMGx+Sg5b6Uc9z0zsSvLOrZsbZucP8/M98emF198iznf
-	 KzR+z7xk1JqH4E2HUVfiOolq5WdVu+gzWF9sCs6hi8pBm3xByhQluWlXAkzSA0sB2wNQS
-	 1hDHRQhvLkclCaLvULtT3Use6nmhwzco5QDQHtPx9ajDg4OHkEbg1HyKHd6ilxYgG9Q==
+	bh=FStHv9H+GyS+pEt1ilPmNcfP2WwY+r8DwRY3KWkNN8E=;
+	b=qWmvybX/NVeCldiSqffdWOARkRulMWA5It0cK4YguAKdL5avKXeWi20hSXckIGiHtgF8
+	 Bl7My5WDfk6cX+uJp7Gc/HAzzBFfrJ3h+75r1FpWJVUB5N6GY+juiQoJcNMnwFZeEcWuQ
+	 ERExI6y9oLRg1OsEx+z7BwvJSCmwnfgzRSZQAUnjfdMfypVOESr1nz+gpIkcBRdo0Euqd
+	 9LpG2E/Qsy2iK76uEQ4hJ3WWEzNkINYgj6ilKb6NG9t/L9IPlHlpaccRlipsAbGo78kHJ
+	 cg8y28USupElvkcsgrCls3q3IWLP+sfTNzbbmoq4FW9CGV9kX1xBw+A+dN7HNrlH7Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DbGIZqdI;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lwghEG9P;
 	arc=none smtp.remote-ip=209.85.221.45
 Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4ED606A32F
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 14:41:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4ED606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FB5606A339
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 14:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3FB5606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DbGIZqdI
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2300946f8f.0
-        for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 06:41:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lwghEG9P
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so2481018f8f.1
+        for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 06:41:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797259287; x=1797864087; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797259288; x=1797864088; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=02LPja0nqZRPua4df/uEj0fPrXTg/bv7PRAc9TAlgvQ=;
-        b=DbGIZqdIOUS6stDCTKJ6FqjolhLRRxCp5pnD52V8p/uAhjdoFDGT+K7Va+XZPGWWoS
-         lYyIsmjGV0cVQwqZm184jZN/bWhDNLsiQT0x/ssWYbizgR/Zk3AoDEWqXmrw5b1cedx2
-         KKeE+XuKSIEt43WCX/ArEXtQJjOuJ1DBvVzms/b/OGIh9xZsoYqoMS6uK44aSQziWkZ+
-         y90KEeSRhhXFpWdDz2J4fhwUIzyz98UbvpZ4tmZv4peH6gQfeH13JzPpILmfWqG9lM//
-         VIFH64tYNPCoeCE+OopsIO1bZ9juTIeRgY013w2Prx642eehqN8KjHTwG9X31BZ6WOJN
-         3YDA==
+        bh=FStHv9H+GyS+pEt1ilPmNcfP2WwY+r8DwRY3KWkNN8E=;
+        b=lwghEG9PnADRWAYeG7oMPGs076GGIjkreEJeWcVFueTEWvKCWejPYTckxHHrXb4ofJ
+         V0/Nosk9DzG7046jKTBmIY+KF+0iCoe1cohK1f7Apyp7OnZ5geI3VlmA0W5eVD5ynyw5
+         Dli2CkY6Ezfh8wN9eJHWhFehW3jrfhKmC/1CORWZY/bKH58bPjPJck7wRJW5v13dF3xe
+         YEdCZaS8Oyt2OP+uKl9L1NYkLb+fapXt4fTTCsMWQeU1zQ8D0dXOfrl8IAM1QoyvXIRm
+         YGYap59W8g7w6uHDOt9HQZ32jokh6vaji/yAIhNsiOCKSTL/nsIGH9UFdtoWTg0gP0lk
+         bysw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259287; x=1797864087;
+        d=1e100.net; s=20260707; t=1797259288; x=1797864088;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=02LPja0nqZRPua4df/uEj0fPrXTg/bv7PRAc9TAlgvQ=;
-        b=x6y22VZ06Q/K13doFZPnPqoJykvOHwz7ospo6vXy/lFk1V6CsnE+5kWJx41RChMrew
-         pGdTmG8QVBrpNlEBKOQ9qj9yvA28JNQFLRYQeualvSADhJ1VydSQAlDCCxKDnfI0VfCn
-         zeP3AKJi5OE4UcAojg7oogOLZPTVFgNDhe7Cs7BLwur74Qldz/z9U+BSG5fCx4Puw+fQ
-         yBLhHdqJEyaB8Y18DzT9P8QDBST6gmohs9UG+Q7XI7dCbkrTk33jsEUwg/90QYBdcqz5
-         w//0VnzL14di+EpIAC5z4O2ik9YsnalzfecnoifYp8l6NzWAIqA56+j1Ny98IIy4kpig
-         IyVQ==
-X-Gm-Message-State: AB4q+uGDvAFp8W0HbbNmWzWYRyjeslZZlOlp3ZRJW/tDzIMrJe1XanmP
-	q8O+RstFTuhGzknnVqEZ+dl+gq60SJzSmpz1fXipFT9CIqPpfaGViAhguqySDdvEAME=
-X-Gm-Gg: AZFdTZfuLacavkd37pK8CDgoPXecoBp4Eg/9hG6bx0vwhpVdtCBM1y8/pbPufDA76iA
-	x7qPZnvl9hS++rpCiLWFwxzQ3TXgke/Gg2heibkK/eOFPmJmf/Bai8l+J3wb6afA5bDi8wxN9sD
-	Y6j8D/9VTYTJtdOzNBRMlgZrfV2DXvVr2hMe7xNQTT3oCUwZI5Bknxyr/1Qre11vx907u9YCWpC
-	f4PHOTif4dpFW0vhZWy4G+nu2Cpim3hbLijbGkaJGsc+h8/W3jCcTH2jD4g5B9jMRrJJiHqKEF6
-	jaHf0Di9sjKKWg2OLkQBp0INo5rNnk7DXSWLMgn9vnyQvRYyBPRyMsyvWbrtggCe5kH9Ha6qP+X
-	xIF86IxD+hHAJcN1jxmT3L6km7gMdLbimvk4syqC/neqCicr4mvJRc0vRV+SvsSZt7opBVw61Bs
-	TVpGqM9PpE+WoFMnDdJPp5bKuRHHP2AqSqCeJtA1exf0JIfL7IwYf2E0Jn2GKxZbozzUyvM+6Vc
-	k0AXsw3u42Vez3+CQXOQj/dwLNLHDYNFHfgo1gDb5nS+zsrxlZ+ZSbDChKQPSMLybKP53WBMRqH
-	MikxueYXYqr0Wi6/pV/1MAEolXknUMQ+ZjvwtwhdjHlUnTZBOpKE5RGGk47dCPUB07eEgyCvUZn
-	7ENKkwH5zirDbuixaXAreSXHp2RpeWLb6GHI6RQ==
-X-Received: by 2002:a05:6000:2907:b0:4a3:d1d0:a38a with SMTP id ffacd0b85a97d-4e55a8ce702mr11207857f8f.14.1797259287293;
-        Mon, 14 Dec 2026 06:41:27 -0800 (PST)
+        bh=FStHv9H+GyS+pEt1ilPmNcfP2WwY+r8DwRY3KWkNN8E=;
+        b=E8tmP5hKTuN108VJ+5zbgbws1NdUdGqxLV5Gp4Q4ZxuGN590igSBz7MMleQ0MhjaeJ
+         FNUCkBxJ1UIksbQBDlUzenhL9Vj891pK9ElGACWj3D0RR7TbyHz0FFUT5GqGLOZEu6yg
+         0rYBVw8Gr7EbbL9r4itTidj+WTQJ/T0uAZDwQSyHCCrRWsz0znDxgX/80Yhhtq/z3eAQ
+         Zvm04JlG2RP90lrgxU22oe0Wj3ZM4HLKsLQgs6NdMJRoy8RmpPwYzwHvf1aplcyrLO/w
+         2HcBK53ZVcg4EzIKDvHDjylupgUzyqYGJvQMittJo65w+GMlJ0NvtWEJGdCiKDFDPn4h
+         z3BQ==
+X-Gm-Message-State: AB4q+uEOGDJmtzVQRtRGNKKSiklYd8hKwxLtmeqZeYMbyNufKcjvzoYC
+	JWhIiNbnK6/N+X1d1xvmB6hjCkJD1lquddQHppOxSQrAa+ARY91YSLphM9eDiX+y+2vpQI6COuA
+	UORhz
+X-Gm-Gg: AZFdTZf4MMYK7pSh16sl/ddRZJoIUdnS6+t43SVkxfLDkhNQfEcIQO8iieoCmvabWE3
+	4pw3/es+Uu+cJPolsJnEAtoqcbguaiwodyDr+l6yqWAPxHwTXfkOTUkxvz5c7mvDu+h+4cJ0fOW
+	y5EoOxgLScxOPCegJE0Ii0+KYFTyhiQvjHKBvkvy1x/ecLYjYO/LyuyM28eZ9PiZiANl2gNTzwu
+	hizxpkq5HZeU1uQTbHJBFTeIsUbNR1QtFcTZGLJ/Yvz31jtF5CBPgc7/GyPN4330CPOfDvBXOyo
+	QuiB81ajuXk/Px4PntRa5w8FCjJjsz/HQrWe8GwD93rb0f5BStJoVNcxQE6FQjx/8qs6V9bw4uW
+	6bEyl27De71E0hYpxHiypP3tObZnO71fEW2+tXwtvDcCJVkjmUhPK5Sx3IRtLgSv7+oPRWELukq
+	P73VwSOLEZno8C33I32Lp//XNqW2c5iWLWHmoWJlhxjHdvoATp1138giWW9WnZXlEDNaTQg+xBL
+	5vXAs9leZHe+kklS4TQCH3XsdWDYWEND+EF2Yi8I3I0cXJd0NDN8tB5+ahjrX2BwJ9W5Q1fYw51
+	f2Y3LyTMujz6Hb6s1cxemyUlG7EjH9nxbr5EZ1MPGwQNmGLF/5QFO7dA+8T47hkVoQAzqAel1+V
+	zCY+lBj0djAmpCBu1YzW7bPvqz9jiAmF/21AHgA==
+X-Received: by 2002:a5d:5886:0:b0:48d:db77:d124 with SMTP id ffacd0b85a97d-4e55710067amr11261484f8f.6.1797259288451;
+        Mon, 14 Dec 2026 06:41:28 -0800 (PST)
 Received: from [127.0.1.1] (2a02-842a-aa82-f701-f108-e3a8-38fb-79a8.rev.sfr.net. [2a02:842a:aa82:f701:f108:e3a8:38fb:79a8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10951910f8f.51.2026.12.14.06.41.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm10951910f8f.51.2026.12.14.06.41.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:41:26 -0800 (PST)
+        Mon, 14 Dec 2026 06:41:28 -0800 (PST)
 From: "Julien Panis (TI)" <jpanis@baylibre.com>
-Date: Mon, 14 Dec 2026 15:41:03 +0100
-Subject: [PATCH 08/10] hwmon: (pmbus/lm25066) Export LM5066Hx status
- registers to debugfs
+Date: Mon, 14 Dec 2026 15:41:04 +0100
+Subject: [PATCH 09/10] hwmon: (pmbus/lm25066) Export LM5066Hx config and
+ actions to debugfs
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -95,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-lm5066h-support-v1-8-d8d49ec150d3@baylibre.com>
+Message-Id: <20261214-lm5066h-support-v1-9-d8d49ec150d3@baylibre.com>
 References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
 In-Reply-To: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
 To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
@@ -111,74 +112,104 @@ Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
  Guenter Roeck <guenter.roeck@ericsson.com>, linux-doc@vger.kernel.org, 
  linux-omap@vger.kernel.org, "Julien Panis (TI)" <jpanis@baylibre.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259274; l=3620;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797259274; l=10424;
  i=jpanis@baylibre.com; s=20230526; h=from:subject:message-id;
- bh=lhAtVSbScZ7NcHIL5yjFO/UGj+AaowXhRU/r8wpnmKE=;
- b=rR6EPhXSXE3EUMSq5HR6TT0IVv5bY2Ryp4YnVA6Gc/BUNPV7B0dxaDkhFiyG9ZgHnwaZQ4Vd0
- HrEQa3v0Z2zAtc1keCqZOhAbhUpCr8iN8o6Mo0jeEaotAblm8ctONlU
+ bh=s13G49FXEP3yDQUw7njVwJacEi01ffahqOiEaxZiLbs=;
+ b=B9YZxFqRkIvW1sBdJ1o7E+YdXDba1BqKP1qQF/OthHpnNT/mmYnO9zQSnCJ/FM1vh/cfw2tZz
+ d+h8rkmQIf2Bs7EvZJWkY8/pAcWI3S9r2uLVji93UfmelaaiFIpK/Qr
 X-Developer-Key: i=jpanis@baylibre.com; a=ed25519;
  pk=8eSM4/xkiHWz2M1Cw1U3m2/YfPbsUdEJPCWY3Mh9ekQ=
 
-Besides STATUS_MFR_SPECIFIC, which the PMBus core already exports as
-status0_mfr, the LM5066Hx reports a second manufacturer specific status
-word covering the watchdog, short circuit, VIN transient, EEPROM
-programming, retry recovery and initialisation events, and a diagnostic
-word which collects all fault and warning bits in a single transaction.
+The LM5066Hx has a large set of manufacturer specific configuration
+registers - gate pull down strengths, overcurrent blanking and
+regulation timers, retry and insertion delays, watchdog and power limit
+blanking, ADC sampling, black box recording, alert masking and input
+current offset calibration - and a set of send byte commands to power
+cycle the output, save and restore the configuration to and from the
+internal EEPROM, and manage the black box.
 
-None of these map to a standard hwmon alarm, so export them as debugfs
-attributes next to the ones the core creates.
+None of these have a hwmon equivalent, so make them reachable through
+debugfs. Configuration registers are read/write, action commands are
+write only and execute on any value written.
 
 Assisted-by: LLM
 Signed-off-by: Julien Panis (TI) <jpanis@baylibre.com>
 ---
- drivers/hwmon/pmbus/lm25066.c | 70 ++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 69 insertions(+), 1 deletion(-)
+ drivers/hwmon/pmbus/lm25066.c | 193 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 183 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
-index 8f0fba02fe46..1100d30fdcea 100644
+index 1100d30fdcea..59bcc9b4f256 100644
 --- a/drivers/hwmon/pmbus/lm25066.c
 +++ b/drivers/hwmon/pmbus/lm25066.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/bitfield.h>
- #include <linux/bitops.h>
-+#include <linux/debugfs.h>
- #include <linux/kernel.h>
+@@ -14,6 +14,7 @@
  #include <linux/module.h>
  #include <linux/init.h>
-@@ -60,9 +61,11 @@ enum chips { lm25056, lm25066, lm5064, lm5066, lm5066i, lm5066h };
+ #include <linux/err.h>
++#include <linux/fs.h>
+ #include <linux/slab.h>
+ #include <linux/i2c.h>
+ #include <linux/log2.h>
+@@ -52,20 +53,44 @@ enum chips { lm25056, lm25066, lm5064, lm5066, lm5066i, lm5066h };
+ 
+ /* LM5066Hx only */
+ 
++#define LM5066H_RESTORE_FACTORY_DEFAULTS	0x12
++#define LM5066H_STORE_USER_ALL		0x15
++#define LM5066H_RESTORE_USER_ALL	0x16
+ #define LM5066H_READ_VIN_MIN		0xa0
+ #define LM5066H_READ_VIN_PEAK		0xa1
+ #define LM5066H_READ_IIN_PEAK		0xa2
+ #define LM5066H_READ_PIN_PEAK		0xa3
+ #define LM5066H_READ_VOUT_MIN		0xa4
++#define LM5066H_USER_DATA		0xbc
+ #define LM5066H_READ_TEMP_AVG		0xc7
  #define LM5066H_READ_TEMP_PEAK		0xc8
++#define LM5066H_POWER_CYCLE		0xca
  #define LM5066H_DEVICE_SETUP1		0xcc
++#define LM5066H_DEVICE_SETUP4		0xcd
++#define LM5066H_DEVICE_SETUP5		0xce
++#define LM5066H_GATE_MASK		0xd7
++#define LM5066H_ALERT_MASK		0xd8
  #define LM5066H_READ_VAUX_AVG		0xd9
-+#define LM5066H_DIAGNOSTIC_WORD		0xe1
++#define LM5066H_BB_CLEAR		0xe0
+ #define LM5066H_DIAGNOSTIC_WORD		0xe1
++#define LM5066H_BB_ERASE		0xe3
++#define LM5066H_BB_CONFIG		0xe4
++#define LM5066H_OC_BLANKING_TIMERS	0xe5
++#define LM5066H_DELAY_CONFIG		0xe7
++#define LM5066H_WD_PLB_TIMER		0xe8
  #define LM5066H_PK_MIN_AVG		0xe9
++#define LM5066H_P2T_TIMER		0xea
++#define LM5066H_FETCH_BB_EEPROM		0xeb
++#define LM5066H_READ_BB_RAM		0xec
++#define LM5066H_ADC_CONFIG_1		0xed
  #define LM5066H_ADC_CONFIG_2		0xee
  #define LM5066H_DEVICE_SETUP2		0xef
-+#define LM5066H_STATUS_MFR_SPECIFIC_2	0xf3
++#define LM5066H_DEVICE_SETUP3		0xf0
++#define LM5066H_IIN_OFFSET_CAL		0xf2
+ #define LM5066H_STATUS_MFR_SPECIFIC_2	0xf3
++#define LM5066H_READ_BB_EEPROM		0xf4
++#define LM5066H_BB_TIMER		0xf6
++#define LM5066H_PMBUS_ADDR		0xf7
  
  /*
   * DEVICE_SETUP1 uses the same current limit setting and current limit
-@@ -1061,6 +1064,64 @@ static int lm5066h_setup(struct i2c_client *client, struct lm25066_data *data)
- 	return 0;
- }
+@@ -1072,8 +1097,41 @@ struct lm5066h_debugfs_entry {
+ struct lm5066h_debugfs_reg {
+ 	const char *name;
+ 	u8 reg;
++	umode_t mode;
++	const struct file_operations *fops;
+ };
  
-+struct lm5066h_debugfs_entry {
-+	struct i2c_client *client;
-+	u8 reg;
-+};
-+
-+struct lm5066h_debugfs_reg {
-+	const char *name;
-+	u8 reg;
-+};
-+
-+static int lm5066h_debugfs_get_word(void *data, u64 *val)
++static int lm5066h_debugfs_get_byte(void *data, u64 *val)
 +{
 +	struct lm5066h_debugfs_entry *entry = data;
 +	int ret;
 +
 +	scoped_guard(pmbus_lock, entry->client)
-+		ret = pmbus_read_word_data(entry->client, 0, 0xff, entry->reg);
++		ret = pmbus_read_byte_data(entry->client, 0, entry->reg);
 +	if (ret < 0)
 +		return ret;
 +
@@ -186,59 +217,184 @@ index 8f0fba02fe46..1100d30fdcea 100644
 +
 +	return 0;
 +}
-+DEFINE_DEBUGFS_ATTRIBUTE(lm5066h_debugfs_word_ro_ops, lm5066h_debugfs_get_word,
-+			 NULL, "0x%04llx\n");
 +
-+/*
-+ * Manufacturer specific status words. STATUS_MFR_SPECIFIC is already exported
-+ * by the PMBus core as status0_mfr.
-+ */
-+static const struct lm5066h_debugfs_reg lm5066h_debugfs_status[] = {
-+	{ "diagnostic_word", LM5066H_DIAGNOSTIC_WORD },
-+	{ "status_mfr_2", LM5066H_STATUS_MFR_SPECIFIC_2 },
-+};
-+
-+static void lm5066h_init_debugfs(struct i2c_client *client)
++static int lm5066h_debugfs_set_byte(void *data, u64 val)
 +{
-+	struct dentry *dir = pmbus_get_debugfs_dir(client);
-+	struct lm5066h_debugfs_entry *entries;
-+	int i;
++	struct lm5066h_debugfs_entry *entry = data;
 +
-+	if (!dir)
-+		return;
++	if (val > U8_MAX)
++		return -EINVAL;
 +
-+	entries = devm_kzalloc_objs(&client->dev, *entries,
-+				    ARRAY_SIZE(lm5066h_debugfs_status));
-+	if (!entries)
-+		return;
++	guard(pmbus_lock)(entry->client);
 +
-+	for (i = 0; i < ARRAY_SIZE(lm5066h_debugfs_status); i++) {
-+		entries[i].client = client;
-+		entries[i].reg = lm5066h_debugfs_status[i].reg;
-+		debugfs_create_file(lm5066h_debugfs_status[i].name, 0444, dir,
-+				    &entries[i], &lm5066h_debugfs_word_ro_ops);
-+	}
++	return pmbus_write_byte_data(entry->client, 0, entry->reg, val);
 +}
++DEFINE_DEBUGFS_ATTRIBUTE(lm5066h_debugfs_byte_ro_ops, lm5066h_debugfs_get_byte,
++			 NULL, "0x%02llx\n");
++DEFINE_DEBUGFS_ATTRIBUTE(lm5066h_debugfs_byte_ops, lm5066h_debugfs_get_byte,
++			 lm5066h_debugfs_set_byte, "0x%02llx\n");
 +
- static int lm25066_probe(struct i2c_client *client)
+ static int lm5066h_debugfs_get_word(void *data, u64 *val)
  {
- 	struct pmbus_driver_info *info;
-@@ -1117,7 +1178,14 @@ static int lm25066_probe(struct i2c_client *client)
- 	}
- #endif
+ 	struct lm5066h_debugfs_entry *entry = data;
+@@ -1088,16 +1146,129 @@ static int lm5066h_debugfs_get_word(void *data, u64 *val)
  
--	return pmbus_do_probe(client, info);
-+	ret = pmbus_do_probe(client, info);
-+	if (ret)
+ 	return 0;
+ }
++
++static int lm5066h_debugfs_set_word(void *data, u64 val)
++{
++	struct lm5066h_debugfs_entry *entry = data;
++
++	if (val > U16_MAX)
++		return -EINVAL;
++
++	guard(pmbus_lock)(entry->client);
++
++	return pmbus_write_word_data(entry->client, 0, entry->reg, val);
++}
+ DEFINE_DEBUGFS_ATTRIBUTE(lm5066h_debugfs_word_ro_ops, lm5066h_debugfs_get_word,
+ 			 NULL, "0x%04llx\n");
++DEFINE_DEBUGFS_ATTRIBUTE(lm5066h_debugfs_word_ops, lm5066h_debugfs_get_word,
++			 lm5066h_debugfs_set_word, "0x%04llx\n");
++
++/* Writing any value to an action attribute executes the command */
++static int lm5066h_debugfs_exec(void *data, u64 val)
++{
++	struct lm5066h_debugfs_entry *entry = data;
++
++	guard(pmbus_lock)(entry->client);
++
++	return pmbus_write_byte(entry->client, 0, entry->reg);
++}
++DEFINE_DEBUGFS_ATTRIBUTE(lm5066h_debugfs_action_ops, NULL,
++			 lm5066h_debugfs_exec, "%llu\n");
+ 
+ /*
+- * Manufacturer specific status words. STATUS_MFR_SPECIFIC is already exported
+- * by the PMBus core as status0_mfr.
++ * Block reads are dumped as hex bytes. The chip reports the block length
++ * itself, so there is no need to know it up front.
+  */
+-static const struct lm5066h_debugfs_reg lm5066h_debugfs_status[] = {
+-	{ "diagnostic_word", LM5066H_DIAGNOSTIC_WORD },
+-	{ "status_mfr_2", LM5066H_STATUS_MFR_SPECIFIC_2 },
++static ssize_t lm5066h_debugfs_block_read(struct file *file, char __user *buf,
++					  size_t count, loff_t *ppos)
++{
++	struct lm5066h_debugfs_entry *entry = file->private_data;
++	char out[3 * I2C_SMBUS_BLOCK_MAX + 1];
++	char data[I2C_SMBUS_BLOCK_MAX];
++	int ret, i, len = 0;
++
++	scoped_guard(pmbus_lock, entry->client)
++		ret = pmbus_read_smbus_i2c_block_data(entry->client, entry->reg,
++						      data);
++	if (ret < 0)
 +		return ret;
 +
-+	if (data->id == lm5066h)
-+		lm5066h_init_debugfs(client);
++	for (i = 0; i < ret; i++)
++		len += scnprintf(out + len, sizeof(out) - len, "%02x ",
++				 (u8)data[i]);
 +
-+	return 0;
++	/* Overwrite the trailing separator, if any, with the newline */
++	if (len)
++		len--;
++	out[len++] = '\n';
++
++	return simple_read_from_buffer(buf, count, ppos, out, len);
++}
++
++static const struct file_operations lm5066h_debugfs_block_ops = {
++	.owner = THIS_MODULE,
++	.open = simple_open,
++	.read = lm5066h_debugfs_block_read,
++	.llseek = noop_llseek,
++};
++
++#define LM5066H_DEBUGFS_RO_BYTE(_name, _reg) \
++	{ (_name), (_reg), 0444, &lm5066h_debugfs_byte_ro_ops }
++#define LM5066H_DEBUGFS_RO_WORD(_name, _reg) \
++	{ (_name), (_reg), 0444, &lm5066h_debugfs_word_ro_ops }
++#define LM5066H_DEBUGFS_RO_BLOCK(_name, _reg) \
++	{ (_name), (_reg), 0444, &lm5066h_debugfs_block_ops }
++#define LM5066H_DEBUGFS_RW_WORD(_name, _reg) \
++	{ (_name), (_reg), 0644, &lm5066h_debugfs_word_ops }
++#define LM5066H_DEBUGFS_RW_BYTE(_name, _reg) \
++	{ (_name), (_reg), 0644, &lm5066h_debugfs_byte_ops }
++#define LM5066H_DEBUGFS_ACTION(_name, _reg) \
++	{ (_name), (_reg), 0200, &lm5066h_debugfs_action_ops }
++
++/*
++ * Manufacturer specific status, configuration and action commands which have
++ * no hwmon equivalent. STATUS_MFR_SPECIFIC is already exported by the PMBus
++ * core as status0_mfr, and SAMPLES_FOR_AVG and PK_MIN_AVG are reachable
++ * through the samples and reset_history attributes.
++ */
++static const struct lm5066h_debugfs_reg lm5066h_debugfs_regs[] = {
++	/* Status */
++	LM5066H_DEBUGFS_RO_WORD("diagnostic_word", LM5066H_DIAGNOSTIC_WORD),
++	LM5066H_DEBUGFS_RO_WORD("status_mfr_2", LM5066H_STATUS_MFR_SPECIFIC_2),
++	/* Configuration */
++	LM5066H_DEBUGFS_RW_BYTE("adc_config_1", LM5066H_ADC_CONFIG_1),
++	LM5066H_DEBUGFS_RW_BYTE("adc_config_2", LM5066H_ADC_CONFIG_2),
++	LM5066H_DEBUGFS_RW_WORD("alert_mask", LM5066H_ALERT_MASK),
++	LM5066H_DEBUGFS_RW_BYTE("bb_config", LM5066H_BB_CONFIG),
++	LM5066H_DEBUGFS_RW_BYTE("delay_config", LM5066H_DELAY_CONFIG),
++	LM5066H_DEBUGFS_RW_BYTE("device_setup1", LM5066H_DEVICE_SETUP1),
++	LM5066H_DEBUGFS_RW_BYTE("device_setup2", LM5066H_DEVICE_SETUP2),
++	LM5066H_DEBUGFS_RW_BYTE("device_setup3", LM5066H_DEVICE_SETUP3),
++	LM5066H_DEBUGFS_RW_BYTE("device_setup4", LM5066H_DEVICE_SETUP4),
++	LM5066H_DEBUGFS_RW_BYTE("device_setup5", LM5066H_DEVICE_SETUP5),
++	LM5066H_DEBUGFS_RW_BYTE("gate_mask", LM5066H_GATE_MASK),
++	LM5066H_DEBUGFS_RW_BYTE("iin_offset_calibration", LM5066H_IIN_OFFSET_CAL),
++	LM5066H_DEBUGFS_RW_BYTE("oc_blanking_timers", LM5066H_OC_BLANKING_TIMERS),
++	LM5066H_DEBUGFS_RW_BYTE("p2t_timer", LM5066H_P2T_TIMER),
++	LM5066H_DEBUGFS_RW_BYTE("pmbus_addr", LM5066H_PMBUS_ADDR),
++	LM5066H_DEBUGFS_RW_BYTE("user_data", LM5066H_USER_DATA),
++	LM5066H_DEBUGFS_RW_BYTE("wd_plb_timer", LM5066H_WD_PLB_TIMER),
++	/* Actions */
++	LM5066H_DEBUGFS_ACTION("bb_clear", LM5066H_BB_CLEAR),
++	LM5066H_DEBUGFS_ACTION("bb_erase", LM5066H_BB_ERASE),
++	LM5066H_DEBUGFS_ACTION("fetch_bb_eeprom", LM5066H_FETCH_BB_EEPROM),
++	LM5066H_DEBUGFS_ACTION("power_cycle", LM5066H_POWER_CYCLE),
++	LM5066H_DEBUGFS_ACTION("restore_factory_defaults",
++			       LM5066H_RESTORE_FACTORY_DEFAULTS),
++	LM5066H_DEBUGFS_ACTION("restore_user_all", LM5066H_RESTORE_USER_ALL),
++	LM5066H_DEBUGFS_ACTION("store_user_all", LM5066H_STORE_USER_ALL),
++	/*
++	 * Black box records. bb_eeprom returns the contents of the shadow
++	 * registers, which fetch_bb_eeprom loads from the internal EEPROM.
++	 */
++	LM5066H_DEBUGFS_RO_BLOCK("bb_eeprom", LM5066H_READ_BB_EEPROM),
++	LM5066H_DEBUGFS_RO_BLOCK("bb_ram", LM5066H_READ_BB_RAM),
++	LM5066H_DEBUGFS_RO_BYTE("bb_timer", LM5066H_BB_TIMER),
+ };
+ 
+ static void lm5066h_init_debugfs(struct i2c_client *client)
+@@ -1110,15 +1281,17 @@ static void lm5066h_init_debugfs(struct i2c_client *client)
+ 		return;
+ 
+ 	entries = devm_kzalloc_objs(&client->dev, *entries,
+-				    ARRAY_SIZE(lm5066h_debugfs_status));
++				    ARRAY_SIZE(lm5066h_debugfs_regs));
+ 	if (!entries)
+ 		return;
+ 
+-	for (i = 0; i < ARRAY_SIZE(lm5066h_debugfs_status); i++) {
++	for (i = 0; i < ARRAY_SIZE(lm5066h_debugfs_regs); i++) {
++		const struct lm5066h_debugfs_reg *reg = &lm5066h_debugfs_regs[i];
++
+ 		entries[i].client = client;
+-		entries[i].reg = lm5066h_debugfs_status[i].reg;
+-		debugfs_create_file(lm5066h_debugfs_status[i].name, 0444, dir,
+-				    &entries[i], &lm5066h_debugfs_word_ro_ops);
++		entries[i].reg = reg->reg;
++		debugfs_create_file(reg->name, reg->mode, dir, &entries[i],
++				    reg->fops);
+ 	}
  }
  
- /* This is the driver that will be inserted */
 
 -- 
 2.43.0
