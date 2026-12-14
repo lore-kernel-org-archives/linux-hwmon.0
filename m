@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797215904;
-	b=jFAVKIM/HuPawqN61QHZR9L1IcAy26YN/VCeoFNwqk75cKgy/rzl/p1AZrEImCNi/w2O
-	 iM/O4YSXNYrJ7hJ7W9K0Mf5OLQ8n5nSfTfVqBuX7HAkF4mjaXxRz+JSOQXo1PY/EfkwjN
-	 mnnItxOYPMTYN4jnf2+vm7JdBcMIZ9uY/dqfiaCZUlMFmbCMKR9YipE44Vkru8okq77jV
-	 tNQ+SErs2eeAJgn1bgxOY69AEjl8ZuA1s5CEsjdJ/ItAIi/rnw5tggrFa8xXs8Ai86AH0
-	 iMsc88EQHufKwxi3PDJsKtZXnA1CQ4vHAtvJH2DWB1PfQqwFJ60FljW/IfzaJlXjiAQ==
+	t=1797217176;
+	b=f4d94iXuEWHwWDb3r24nG89gxqM1iK94q1uw3PfA9k012WXrbGADsYJ8atl2WK0+ePIT
+	 ksSe4+CLIdqqBWcaFGw6bR8YPHFoKdxTcjtJRIKeFmMIutqrnrCR3wUkO0M5ux4p15LTA
+	 ncy+fnHZHjVPEKFzfV15tiTQ6ISvDNr92q4DvgP7It3xemRQkRSZKzduh4V4ER0dYzZCQ
+	 nM0xqrrsb7cNztC2jN7vu7dlABPhQNj4Ju9xAc4XQ8KgkH2uvbSrQe4rKsT6bKz4W1X/z
+	 Y83RAsu9+H2tVdGKNmf8Bme+9r7c4o7XJtmzQwWP6taXPqdJv5zqo44D3ECzdTJbWjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215904;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mkSgXSMVCN+67LoHQNjqOehICHmBNTbqpvBaxQhhUac=;
-	b=rnUkAiugfBiHRTgO53v44tQlmVp3cY5fKVHMCNqwIuiPg7YOEXZmFJRwfmA95rVOBVRo
-	 fmug/pWMXd3hFoaS8Y9+5qrPDbWXf8tNILANYEo8NHyzYVDOCQFqvnxw4FiP30CzhBOOD
-	 2uhKoRTrxsjMWH3ooVUeIpUOz0ki/udz5+Q8zdbJtCOQIrAYDTqfhzxDpe9fneLE/QDeC
-	 BsTLk5Am4TNlU+CS6N9agHP1rS86SLJOVzQAEC2x4L1eGxPldB12L+5SDG5iUu58Ld6fn
-	 UiI6lh9WzkcIDiFfhEHc/MPZAM6F/FVSu2q0u6z1YsERVJKDRzQAwcgzLwWRdxF4CqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797217176;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:X-Debian-User;
+	bh=dXpBjZnbudJ3ytHwQdu7Aj+Nu3oUmW08rCd+BBdh9rc=;
+	b=I6gwnQuxhMhqgGyAJ4fKiU3sKZ0qS7F+FWAu0bvJ8+ayi1BJlfb2dQ02zjWkYqPp8bZ6
+	 x1rNhUqMeUTeg0MDLzR/V2CLAVSopJlziYQEOCQz3IINbAMd3b/UGjTGIh5BWBsdRntZg
+	 +S4cgdWjPwQTKuocBwl7IrOUKwh3lQ4rTxZLOkHBADDgjj95gegK3OwUzgGEBB/6znvZF
+	 fQFczirjvDUc42BXd2aE6yfiroxsD2R5vjUqXPCAWh4MG61eB413ldIPQIsX9ri0AvgCc
+	 ZXDoOIb019lpr6RK2dM+nzmjC9RZftqqirkmcxPRERoHS/npMnGZ0gNrIql9pw4BxNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYxGuP3B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="aXLl/ujo";
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F6C606A32D
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 02:38:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3285D606A32D;
+	Mon, 14 Dec 2026 02:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3285D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYxGuP3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4001F01563;
-	Mon, 14 Dec 2026 02:38:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797215904;
-	bh=mkSgXSMVCN+67LoHQNjqOehICHmBNTbqpvBaxQhhUac=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=MYxGuP3B78ki+oxNfBtB4zCEDlMm4L4ILg0v6Ojcev8zQWTviM0DPSZklWNjg/kWr
-	 W7Qy2pWfV9/ECQKo5p7uVjTQJ/9xySkKHVTeODyjliF9mppkZisb3mRvtNsZwZ72RN
-	 IcGtHI9MV+lypxgQ8CtUXhiVR9bq8dK0pqNhJtYeJ71foWD5bghu/nUJjL6tOAEKyZ
-	 btUUt7RBZYUUY+Cu9sOkdT/gRR7W01eU8r2r3ZlFm1cWXwQteYTQqou3m+vcToqTZ6
-	 n8d8gUNSZxGRTnDWOf07kb+3+vZV0mveVgwzyMfPozwDfd2rOy28WoL5q5zxShwkBj
-	 yjTfWxTYfhScw==
-Message-ID: <sashiko-outbox-267681@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/2] Add Bitland EC driver for Lenovo ThinkBook 16p
- Gen 2
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?THVpcyBGZWxpcGUgRG9tw61uZ3VleiBWZWdh?= <ldominguezvega@gmail.com>, linux-hwmon@vger.kernel.org
-In-Reply-To: <cover.1797215076.git.ldominguezvega@gmail.com>
-References: <20261213145730.1770845-1-ldominguezvega@gmail.com>
- <cover.1797215076.git.ldominguezvega@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=aXLl/ujo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:References:In-Reply-To:Subject:Cc:To:
+	From:Message-ID:Date:Reply-To:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=dXpBjZnbudJ3ytHwQdu7Aj+Nu3oUmW08rCd+BBdh9rc=; b=aXLl/ujoKuSAPonuMY9KNiLRpE
+	WeXfleLLw0k6ZtJJEhy1wQLa4Y6Uchw/6EBP62ctYOMipGM9qDjH7taiswAKjNc8YEJl9MVeYCO7F
+	GMOvSoc/n5AgIQTF+T77Z1vcwEozloopiqfL79meYB9rs4/ZxfwEG9Twpe5JgQraq6N9l0H+w1kWI
+	lWf9tRhaUc3UvXWWPp10FaMH3sN0UZffyApunfvlwGE4lmBQ3tNzNsNrbRTBvtFiYZf6zglLXYryP
+	sYG6acmJA9At1FGDj8CytlUHWzJx7zzTdmPQLCNZIcIDRdhim/ll9bRXbdy783g3QyPtpMkzK9FLS
+	vwIJmi/g==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xcwHd-003NEv-1s;
+	Mon, 14 Dec 2026 02:59:26 +0000
+Date: Mon, 14 Dec 2026 10:59:19 +0800
+Message-ID: <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
+From: Emfox Zhou <emfox@debian.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+In-Reply-To: <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
+References: <20261213163100.1193405-1-emfox@debian.org> <sashiko-outbox-266975@kernel.org> <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net> <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
+X-Debian-User: emfox
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,17 +65,25 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 02:38:23 +0000
 
-Sashiko has finished reviewing this 2-patch series:
+On Sun, Dec 13, 2026 at 06:18:45PM -0800, Guenter Roeck wrote:
+> I didn't look into the code, but does that mean that min_rpm is
+> 0 until it is set by a write into a sysfs attribute ? That would be,
+> at the very least, undesirable. I guess it can't be helped if there
+> is no means to extract it from the EC. If it can't be extracted,
+> I don't think there is a reason to use has_fan_min. Instead, just
+> document that min_rpm can't be retrieved from the EC (or that it is
+> unknown how to do it), and that the limit can and should only be
+> updated if set from userspace. Checking for has_fan_min would be
+> unnecessary / pointless in this case because min_rpm != 0 would imply
+> has_fan_min.
 
-- Patch 2: no issues found.
-- Patch 1 ("platform/x86: bitland-ec: Add driver for Lenovo Thin..."): 1
-  potential issue (1 Low)
+After reading the code again, you are right: min_rpm is only updated
+after a successful FAN 0x0b write, so it stays zero on devices that do
+not support the command.  clear_floor and resume only need to check
+min_rpm; I will drop the has_fan_min checks.  has_fan_min stays only in
+is_visible().
 
-A detailed review has been sent as a separate reply to patch 1.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797215076.gi=
-t.ldominguezvega@gmail.com
+I will send a v4 that only updates the documentation to say that the EC
+cannot read the floor back, and that the cached value is the last value
+successfully written through the attribute.
