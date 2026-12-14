@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797241240;
-	b=bwMQWHroW61ZiwNNWs8X9WN1onNg3ZP7kMbNZ9yIUMLigGx1aYGXkZaP7YVeXlKadYYr
-	 MvE3D1xdcrV7k0YuUOtwY9k4+Rxp/9QeBdmqgyhhNuoDJpXYME7P5I7QzHhRYJpdoAgYm
-	 YDNGGIHwIyXKV/WY1ZVZ7HChyqh2AKrsHNoKSzwyByJESv2TulY5oFdxL6Yf9J5m9wKKg
-	 x7I5g64jQ07imMb7RZ+kzlnRuSgxWCIwvBCmKP+870N9xpR11Zto1Bi3LjBtumaKs94s8
-	 bCnRLXfbjn72TUOrP0X3ZZg4Hzf+YKSlbIoZdnlgK1CB6lhXLnV+/sIEmIRmRpqqXfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241240;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=c75zTdz/bobVphpdfmLF2+5zc5Iz0lBveM/Nex6JFvE=;
-	b=yuB5SmGbP0A3LSM/04nDmoR88fNIOytu6BNMnIRKKqpTpUOa1LkqGdXil1S2v6ZauzJ9
-	 86fLzVw0YP93SGwL+rGX1whTerY8+CQ71qgH2UwlXAmjT6Xq8r5ufrdZSWtXrdCQObyh2
-	 RB/peekk6CmR8SMo5a2ZFM8WT7qZlGbT5Y8A2k+3c7YduySAAwQcQilTYITE/GxnuyB7q
-	 4XCcONiq0BDcDCYG/qxGEwSmwyu9qRKIMBiNWIGyKlgbWEFML+FLJav/W//loHwnf9eVF
-	 p4Hjhj7wD15QQeRIBrNXQNtEZUN2M0xprE97Pg6YbV8MgARVPxp/qr3uDQtflbxfDsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iIGf2o/g";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797244885;
+	b=p9pf0WcXnrEfV2ZEKfoT21WPBThu6BSsJt4e0LnCJn1pg7w8uq9Pe6ntZu/4Zm1mY5G0
+	 2jqjFPR/QrAHwFbYLIC5WEhqd4Uam64uRj/y60fv9x7XWcbCwTmMrSUMIK8tzgCE6xaw2
+	 BjMsrUJSkNl3Tscv/vCX6P2jYOfhL8rm0EucRSuYmIYi3WyZZMCuA1wT7dM2F9MGFANTu
+	 TsW5OEoXgJV4gw1VnvSR+3D45I0cnb5atba+4S7h5xki+/p8Cxvhh6kHvNjjjXB0CvtEX
+	 +Yk2Gn9P9QJ2mtM+81SBzO+wVCZZJ/ooSrHzHhWpN/WCFJ1rtJKcbFxEcIjF84KxesA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244885;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HacCkEUqvTlSFlsI63Ky33H06zpRrMpQE2cSLiMPYWY=;
+	b=RtUxV9zYyLT+JZ/SkiDL9wj3Rd1goEc0j5PNHetMNJ3xdqUkRvFXjw4ir0rYBHZWX8Q4
+	 s/bgOTAj1WYtVJwwzTbi0zHUeGLw2w1MxNZbc+CocnrIV2Xaa/7ujNnSJIPbe8y6HwViq
+	 B8u+qKHPXZRmgpIU95iObTo2HgRP+kpNqE9JxXqJLTwyP1bjzBfZN4lIqQ8QjlieJCy+3
+	 2hM9QB2/H3I/XVwfvFy3pPI/KXHuH99o5F33ysU1S3UlLMbawtdNuZXlFoQR2foGyspZx
+	 khEquHRf5/7sfPfPsyr8vpL0XPEayqHaLwATA4SlI1ESYHLqyt7Qz53JZDaPoiTpWkA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b="AbwV03/4";
+	arc=none smtp.remote-ip=92.121.32.54
+Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBB8606A327
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 09:40:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FBB8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCB6606A33E;
+	Mon, 14 Dec 2026 10:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADCB6606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iIGf2o/g
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-6804a308d57so2459833d50.3
-        for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 01:40:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797241239; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GTVw2RVxq6yi5QKksQXMZvzSGR/bv0X0AGyFAzh9fCLQMWli7Shot1dUhF2errGafS
-         FsMyisdC5hLGNEpZNmZHViXYIdm5ZfMbBRFVUfHycA59+w4o24OJcWaVICSeQ1NBMf7R
-         SvIJCqHJ1CTUwwHzZZNrdT3pQ/sSsA5jfozcLI4R+I2gKjj21bEILWWGpvGZTsWY9R1k
-         SCMB5Vz0Cid1BfQFdsGLlQV9k3jNWeN/Wu6hT9Gxzw9dGotMEXxCa4fX3qPdqs08Ce6t
-         JUhK3FX/yOl1w/4c5BKKt+6TFyT/8TZ1WOVcLLNDr0o21i82PJ2RoSj6OCTrFOYghufO
-         9UOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=c75zTdz/bobVphpdfmLF2+5zc5Iz0lBveM/Nex6JFvE=;
-        fh=K2ZAg2EXlPurjJLwZ6Jjnx7nHOaxHa1Dnf9/ZNQs+ys=;
-        b=GPqHlUn0DSwh726PMDt6u6x6hNnIPba67bTnBsGeI+9nnOOHV/z6nPI2qvOfGw4j1A
-         PvEkb2z8v4p2wlzlZSOJGcb3iG0wP2LG9FnkLoHOLGTk7KkMZgTGjEP4cw4LyxkglrKt
-         Lsh6Jz5qGL2Xvv78AK2KF6QpbvTSfPN7XyWLydAFxICIkutdBtNsodHod/9naSDAepcb
-         dFtUOe8z0Zus9Ba9EEtgUUPKcA+45ImkNVJElHSYKCvmZPkMA2zHZtS+UOGbkRwLf4FA
-         0yU3FkUbvUTCkjA4A1Zf3KHMd2/sMf0WqAE0kbMcR5JsLPqOTSEW39yVMg5+CKkMDi7J
-         oJNw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797241239; x=1797846039; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c75zTdz/bobVphpdfmLF2+5zc5Iz0lBveM/Nex6JFvE=;
-        b=iIGf2o/gFajDr1EkoVogtshiVvV3QhmpTxrtueAw9+MhmPbbQ10HdU512ffRrZNc3t
-         T13vuoTSyiieauBNkvcO31aPU5Arq7Li6auvJKpYvelJncwJ8DSxcXAYWyhvhd9xFY4n
-         F2hqTk2a/vYAS5Bp1nAZoiZPfnb4lG3XUjLWP4XbtFYm89Z8ezq2fTApDom8LwK9Lat0
-         RCcw0Uy9/uG8XNBSuqQnKwpltJih4IuGYleuErWKIpdFuRBR3raTdflOllvKHW2dM40B
-         BNGUBP5mr8/Z7/68s9B8xHijEHBH7VYbQeMqRPXk8lG4pyNqbNtvThNK9Wq/STz9Xrcp
-         jI/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797241239; x=1797846039;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c75zTdz/bobVphpdfmLF2+5zc5Iz0lBveM/Nex6JFvE=;
-        b=ds6X5E8RpwBcEvibVERNM39jkj3RDeCHFz5kWBZQXBpOHgSEWoYwxb1SuTVKMINsIo
-         rS903keepy6DYzeODAcZJA/SNY97mxAj9YrhjtQr1LpS9eBBz/uMuLgiaz63hjeuhWl3
-         VUCVULrdTI5oohY40q8J7AgkICpxfYvSytZvgxEN2TIJLTnpC8Rh9Z5ewdmPApcLdHKX
-         OGqgnACx5AJj76wnwpI0W6r9h00eBwQ6dXiBwdPJptcQOryZ8soXnhfUHLD+QUpueovI
-         vnJczJiElmE3D29M5Vvz9TerW/rFj+mvHbfWGnCFEs4Ey7a1TdQFdBmPSBmfMe4mL/Cd
-         D7Fg==
-X-Forwarded-Encrypted: i=1; AL+hErFrxo91AVzuZ2iTolrgdCSR5xq2c5apIhJhffRb62njFItZP+aDOak+sKd4DaFhxITDAhRoy58huthfYg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNaXJwkKdWsr3NyAQmjfhgAQYOz9d1F1iS51kFN6RB/vCRz02T
-	K8aZImL/Cao2PSA+bSFx0PlcN6SlVyJH4gRIamOx8OOWokEKxSIlKfhS3EDKkfjwfxqWC/wL1Jm
-	5NDAAeEsXt0wWS9ccnTcWH1I7BXzfeTo=
-X-Gm-Gg: AZFdTZcEUDvGXwlvNlsMNAsD3ySc7Ki6RmaabkThF5kw4sDSAX2gw+bbBlLu+1wqP00
-	EEIZkXQoold/Z3t1sqeMo9DgVhNQJeO0dLxj7tP7RcqL/VlGwSWS7QDb/9bgpZaICd/pV5rfhjU
-	YgEbHZK9NJHHInoz/DEIFmXhBN+CEz5CeWzfpXcZFjCTQAnCgL4Q+FAkkfMeCT6qT71DlZBe0/5
-	b/5gapoI3Pqdp2ofOTHK3AYShXyLBZj98RCkokSiqUDLZSw9bB4YxCRMkhsOkDSMroVoxk399Gq
-	tkOq+s2bGezJmI6YcAZrR+kTgWHIdYG4cPadJSef271aHr0wI6mmINV6vPHFm3HfXKiSogjCNkb
-	H2LdVwI/fh6H4ILib1G2GfQoSRoxzZWRKYDAOEPNwxV2VRWLLs7Yq/VwllxravxteKPJD+A==
-X-Received: by 2002:a05:690e:1699:b0:680:3741:9723 with SMTP id
- 956f58d0204a3-68067cc1d69mr2418142d50.3.1797241239129; Mon, 14 Dec 2026
- 01:40:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=AbwV03/4
+Received: from localhost (localhost [127.0.0.1])
+	by inva129.nxp.com (Postfix) with ESMTP id 2212760000B0;
+	Mon, 14 Dec 2026 11:41:23 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva129.nxp.com ([127.0.0.1])
+ by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dhQxiLrM3bH4; Mon, 14 Dec 2026 11:41:22 +0100 (CET)
+Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
+	by inva129.nxp.com (Postfix) with ESMTP id 390146000087;
+	Mon, 14 Dec 2026 11:41:22 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 390146000087
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1797244882;
+	bh=HacCkEUqvTlSFlsI63Ky33H06zpRrMpQE2cSLiMPYWY=;
+	h=From:To:Cc:Subject:Date:From;
+	b=AbwV03/41OKbA9VjxanoQAqUrFDmzTgyNrl1Cas5htfr8Ohza6Q9Sb1ZKS9vRpedB
+	 I2lrK+HFpsQhSWHr0O+FD9aLTcDAv+8vd4rt00fjBUbhVZOBAvU5lLDrG4qk3+sY6X
+	 +Up6kLRKOuhr6Ej/gqeu+Yf3hwrOWwxB49HOEQb1oPsEKZ/dHaDst/5olgz7UiF9Bo
+	 yE7EXm9FjaErq8t+2JZ3q6pxVaAV4/D/o8Kp9aw6wzo9Eol7Is+5QT3QENc7qJP1dG
+	 l5ikuGgGi2Pj4U0PFBk6AldevPqb1I27vuNQzTVEUOZ9tcYcJf1r+CmA/kbCmLc7CI
+	 WfQebEIXKH8tw==
+Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id CB8C818000A6;
+	Mon, 14 Dec 2026 18:41:18 +0800 (+08)
+From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+To: linux-kernel@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	alexandre.belloni@bootlin.com,
+	krzk+dt@kernel.org,
+	robh@kernel.org,
+	conor+dt@kernel.org,
+	linux@roeck-us.net,
+	wim@linux-watchdog.org
+Cc: vikash.bansal@nxp.com,
+	priyanka.jain@nxp.com,
+	lakshay.piplani@nxp.com,
+	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Subject: [PATCH v9 0/4] rtc: Add NXP PCF8525 RTC support
+Date: Mon, 14 Dec 2026 16:11:12 +0530
+Message-Id: <20261214104116.8216-1-shivprakash.gupta@nxp.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -104,29 +86,197 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
- <20261209-max17135-v2-2-83c7d4e04dba@gmail.com> <179685379814.65207.2456386783788588697.b4-review@b4>
- <CALcvxfGgeYzXB0hpvrnk83ByoaUBm2cgsS3B_BM9wrLStrdb-w@mail.gmail.com> <20261212182723.10b9f120@kemnade.info>
-In-Reply-To: <20261212182723.10b9f120@kemnade.info>
-From: Michiel van Beers <michielvanbeers@gmail.com>
-Date: Mon, 14 Dec 2026 10:40:27 +0100
-X-Gm-Features: Aa3M54q1lEQ7O0IYCnLCfNnbn-JRu9n-2XKPdXQW4tSP9_x2cb4K0FIxs71LWyg
-Message-ID: <CALcvxfGBD_fB49EPPpn7M2yMyCBubHCV0fARYP9LAeD6Do4=Kw@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] regulator: Add Maxim MAX17135 driver
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
-	Pablo Mazzini <pmazzini@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 6:27=E2=80=AFPM Andreas Kemnade <andreas@kemnade.in=
-fo> wrote:
-> There are differences here, while FP9931 and SY7636a do not have
-> calibrated values in nvmem. TPS65185 has.
+The PCF8525 is an NXP I2C real-time clock using an external
+32.768-kHz crystal. It provides alarms, external timestamp capture,
+recording of the last calendar write, backup battery switch-over,
+a hardware watchdog timer, and an on-chip temperature sensor.
 
-Thanks, good point. I'll use the TPS65185 as the reference then.
+This series introduces DT bindings, the core RTC driver, watchdog
+support, and optional hardware-monitoring (temperature readout) via
+the hwmon subsystem.
+
+Changes in v9:
+- Drop the binding condition that required INTA with wakeup-source.
+- Document the initial watchdog timeout-sec in the binding.
+- Serialize all register accesses with one driver mutex, so that the
+  chip is not accessed during the OTP refresh. Retry a failed refresh.
+- Disable the regmap internal lock and debugfs, as the driver mutex
+  covers every access.
+- Report the oscillator stop and low voltage flags in RTC_VL_READ.
+- Fix the wakeup setup for wakeup-source and I2C_CLIENT_WAKE clients,
+  and do not use INTB as the RTC wake IRQ.
+- Require an adapter that supports multi-byte I2C transfers long
+  enough for the calendar registers.
+- Propagate errors from the named INTA and INTB interrupt lookups.
+- Rename timestamp1 to last_set_time and document the sysfs attributes.
+- Use signed arithmetic for the timestamp start-year offset.
+- Do not clear the timestamp flag on an I2C error, and report invalid
+  timestamp data separately from I2C errors.
+- Try to restart the clock if setting STOP fails, retry clearing STOP
+  once, and keep a valid timestamp if acknowledging the timestamp flag
+  fails.
+- Resolve INTB only when CONFIG_WATCHDOG is enabled.
+- Disable INTB across suspend and keep an active watchdog running if
+  the resume fails.
+- Clamp update_interval and fix its name in the Kconfig help.
+
+Changes in v8:
+- Move the allOf block in the binding after the required properties and
+  before unevaluatedProperties.
+- Simplify the interrupt-names schema while still allowing a single
+  inta or intb entry, or both in the order inta, intb.
+- Drop the start-year and wakeup-source property declarations, as both
+  are already provided by rtc.yaml.
+- Use unevaluatedProperties instead of additionalProperties in the
+  binding.
+- No functional changes to the RTC, watchdog and hwmon patches.
+
+Changes in v7:
+- Keep the INTA sources masked while stale interrupt flags are drained
+  and the threaded IRQ is requested, and unmask them only after the RTC
+  core has completed device registration.
+- Do not report stale alarm flags to the RTC core during probe, and call
+  rtc_update_irq() only when the alarm interrupt enable bit is set.
+- Drop the unneeded linux/mod_devicetable.h include and rely on
+  linux/i2c.h for the I2C and OF device ID definitions.
+- Wait a fixed 100 ms after the OTP refresh sequence and verify the OTPR
+  bit with a single read, instead of polling it every millisecond.
+- Keep RTC_FEATURE_UPDATE_INTERRUPT when INTA is available so RTC_UIE
+  uses the RTC core's alarm-backed timer path; clear it when no INTA
+  IRQ is available.
+
+Changes in v6:
+- Set up the INTA IRQ or wakeup-only interrupt path before registering
+  the RTC device, so stale interrupt state is drained and the final IRQ
+  mode is established before RTC userspace interfaces are exposed.
+- Treat -EOVERFLOW from the optional unnamed second interrupt lookup as
+  an absent INTB, allowing Device Tree nodes with a single unnamed INTA
+  interrupt to probe successfully.
+
+Changes in v5:
+- Remove the reset-source property and its example entry from the
+  binding; watchdog expiry is reported through INTB as an alarm-only
+  watchdog.
+- Remove the quartz-load-femtofarads property, as the crystal load
+  capacitance is fixed and Control_5 bit 1 is reserved. Allow a single
+  named inta or intb interrupt, or both in the order inta, intb, and
+  use level-low interrupts in the example.
+- Reject wakeup-source in the binding when only the intb interrupt is
+  described, as the wakeup line is INTA.
+- Program and read back the month and year alarm fields using the
+  Rev. 3.0 alarm enable bit positions, and keep the alarm interrupt
+  disabled while the alarm is rewritten.
+- Use one helper for the CTRL2 write-0-to-clear flags.
+- Mask the unused INTA sources and drain stale TSF/AF/MSF flags before
+  unmasking INTA, failing probe if the drain fails. The runtime
+  handler uses the same bounded drain and no longer claims an event
+  whose acknowledge failed.
+- Propagate I2C errors from the Timestamp1 read; only an invalid or
+  empty timestamp is acknowledged so INTA cannot stay stuck low.
+- Refresh the OTP after setting the time clears the oscillator-stop
+  flag, even if clearing STOP fails.
+- When interrupt-names is present, do not take INTA from the first
+  interrupt if only INTB is named.
+- Use RTC_FEATURE_ALARM_WAKEUP_ONLY when only wakeup is wired, and do
+  not repeat the wakeup setup the I2C core already did.
+- Set up wakeup before registering the RTC so that wakealarm is exposed
+  without a wakeup-source property.
+- Apply the start-year offset to the sysfs timestamps, make timestamp1
+  read-only, and clear just TSF on a timestamp0 write instead of
+  issuing the CTS command.
+- Rate-limit the VLF and interrupt warnings, and use devm_mutex_init(),
+  guard(mutex) and the regmap bit helpers.
+- Register the watchdog only when the INTB interrupt is described,
+  advertise WDIOF_ALARMONLY and clear WDTF in the handler.
+- Mask all INTB sources before touching watchdog state, start from a
+  stopped counter with the 1/4 Hz source, clear a stale WDTF and
+  switch the nINTB pin last; on start, load the counter before
+  enabling WD_CD and unmasking INTB, undoing it on error.
+- Keep the watchdog counter and WD_CD across suspend and only mask the
+  INTB route, re-arming on resume. On teardown leave the INTB route
+  intact if the watchdog is still running (nowayout).
+- Clear TEMP_RD_EN to enable the digital temperature readout, and drop
+  the cleanup action since the bit only gates the readout register.
+- Select the closest supported update_interval instead of failing with
+  -EINVAL.
+
+Changes in v4:
+- Rework timestamp handling to serialize sysfs clear and IRQ
+  processing, read Timestamp1 before clearing TSF, and restore TSM
+  after the CTS command.
+- Correct Timestamp2 handling to report the last calendar write
+  instead of treating it as a second external timestamp capture.
+- Rework the INTA threaded IRQ handler to drain pending AF/MSF/TSF
+  events and re-read status registers, avoiding missed events on an
+  edge-triggered IRQ.
+- Preserve all CTRL2 Write-0-to-Clear status flags, including WDTF,
+  across register read-modify-write operations.
+- Rework watchdog support to use nINTB as the watchdog output without
+  a Linux watchdog IRQ or pretimeout notification; remove unsupported
+  pretimeout handling and write-only watchdog-value read.
+- Establish a known watchdog state at probe, clear stale WDTF before
+  enabling the watchdog output, and report the hardware-achieved
+  timeout.
+- Fix RTC feature and time-setting handling, including
+  update-interrupt capability reporting and writing the
+  hundredths-of-a-second register when setting the calendar.
+- Improve interrupt/wakeup and device-managed cleanup ordering so
+  hardware interrupt sources are safely masked on probe failure and
+  driver removal.
+- Rework hwmon registration and power-management handling so the
+  temperature readout is enabled before exposure to userspace and
+  cleanly disabled on failure, suspend, and removal.
+
+Changes in v3:
+- patch 2: protect the Write-0-to-Clear (W0C) status flags in the
+  CTRL2/CTRL3 read-modify-write cycles so concurrently asserted
+  interrupt events are not silently cleared
+- patch 2: replace the timestamp spinlock with a mutex and re-read
+  CTRL4 under it, closing the TOCTOU race between the threaded IRQ
+  handler and the sysfs timestamp store
+- patch 3: configure the nINTB/CLKOUT pin (CLKOE=0) before requesting
+  the watchdog IRQ to avoid a spurious interrupt storm
+- patch 3: add suspend/resume PM ops to stop and re-ping the watchdog
+  across system sleep
+- patch 3: add WDIOF_PRETIMEOUT so the watchdog core attaches a
+  pretimeout governor
+- patch 3: re-mask INTA/INTB interrupts on driver unbind via devm
+  cleanup actions
+- patch 4: enable TEMP_RD_EN before registering the hwmon device and
+  add a devm cleanup to disable it on unbind
+
+Changes in v2:
+- Fix include: use <linux/pm_wakeirq.h> instead of <pm_wakeup.h>
+- Add spinlock_t ts_lock to protect ts[]/ts_valid[] from IRQ/sysfs race
+- Fix W0C ordering: clear AF/TSF flags before acting on alarm/timestamp
+  events
+- Use dev_pm_set_wake_irq() for suspend wakeup wiring
+- Clear stale WDTF before unmasking watchdog interrupt on INTB to prevent
+  boot loop when battery-backed flag persists across resets
+- Add watchdog_notify_pretimeout() call in INTB IRQ handler
+- Set WDOG_HW_RUNNING if bootloader left watchdog running at probe time
+- Register hwmon device first, then enable PCF8525_CTRL5_TEMP_RD_EN only
+  after successful registration
+
+Shiv Prakash Gupta (4):
+  dt-bindings: rtc: Add NXP PCF8525 RTC
+  rtc: pcf8525: Add NXP PCF8525 RTC driver
+  rtc: pcf8525: Add watchdog support
+  rtc: pcf8525: Add temperature sensor support via hwmon
+
+ .../ABI/testing/sysfs-class-rtc-pcf8525       |   16 +
+ .../devicetree/bindings/rtc/nxp,pcf8525.yaml  |   80 +
+ MAINTAINERS                                   |    9 +
+ drivers/rtc/Kconfig                           |   24 +
+ drivers/rtc/Makefile                          |    1 +
+ drivers/rtc/rtc-pcf8525.c                     | 1677 +++++++++++++++++
+ 6 files changed, 1807 insertions(+)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-rtc-pcf8525
+ create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
+ create mode 100644 drivers/rtc/rtc-pcf8525.c
+
+-- 
+2.34.1
+
