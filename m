@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797287665;
-	b=rdKyhzJGv6YEjo+cVMDIhR63WadBOt9E+wgM/m/gj1Hzr/+tJ/OXfsIXbwqOr0v0LBhd
-	 gCFL5Kiaar5uNHW9936kr+rIgSJ5ks3hEoINFG5F5uRQqDTICwPlOVZmG977noyB8SxMh
-	 Utbesde2fvs7L+R1V8NDwaRLVlbMp42Uum32AkhZxCb9D2jxyYwIaiKrw48cegDrXQru+
-	 qbTRcRoZ+6u3ADvEseTbbooT5q9MnLlo6nzedFDkLKAYk00PkbX3vpH8JYmsnwVKwqprt
-	 5Mlxym+xHqxLRZZrmmniZ9sKpm//77G4koTjCiy3rWUdWwxVMJXMX0q10zpfEAaRR0A==
+	b=vQjO0Pu77xPazSK29CZNnAgTrXfUhfyKcvolAAYZfRBLS0lLFd2yNXsg/t8o0JW/mtKx
+	 4/T1PW4EzPs5sPqbar9VtNFTd5D+MQwV33A2vMfUqwiOlfk+ObvTwhl4AIsz/z9veq7G/
+	 Deermz58WsLt4TFoTRHjxiT8mrfC7fUGWOM6DKUpftpRPtp7pASlGM+GXGkCMhcXchQFB
+	 LSIB4Nn5CsD/R09Er/vVB26bOlPJ7w55T6uETl6ty0JPyAA3/UE8Fh9wjkZbivAuD1Yc6
+	 famPgFGbY2xg3XZvFLtCtiwXaU+T/voRB/VeRWmeGnFuZ2taHkMTRn2XanooW6o/+iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797287665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=hI2msnQKuBnMUd2v4ycPoWUirxd/zJ2s7wNidiCCzh8=;
-	b=TVBRAL/D7N5YZGc1/Y45JvNIL0r5H4ePmaVKxQrNsywtFtChqdvL4RKSXD+YVlAmWyhz
-	 rSWk9GyLY+B84h1ktHyhA7OwtjAD8JpSuIlltAs8bQQixekWAoP1e+/RFyYDgdap4wKHN
-	 Bf1fBNOqV8r6fWhNBCW4ym9lkJOclylX7oVetGLI8e4iy/glBtAixLvcYS4viM93Bhd/b
-	 mG/YTWvSRcDrSSClYL7tLM/yw7HhqOjIU/NN7o/d73wi8fG1/1cn5d68QM1NfIFo3nIdA
-	 tiV0YvIYEZasHcIoPX/eR7K15YlTPP2sMA8ZcFxE2nn2c2kvKG5eVuTDWUJG8lq+Wkw==
+	bh=gOpMUjIqzYxJliCg/QjzeppMwThRvBq6LwRC4qmxFSw=;
+	b=amkqw0YeRkCZrzEIeyT+MzCJMFZSr/0ROU4V6ZtAel2I/IvVvKtWc+k8Eb4zZNXvzIcj
+	 h9Aq3y1bNs0REZ+FDyYv25fDuDbhZDO9AjgZFRLY6Rlwdb1tlD6aw60C5eDUX1UQdvpz8
+	 VqjRTMV32SHjjAUzDbnX9e6v88VfiWaoSoNzdOByOI/k1+o9c3a8wNvXJG9s9ECdQldks
+	 BJcfnPFopDxKAv1JnjGoejSDeQD8PYCXc17KxwpT2KQFLqtrN0dxX34spbgkZB5Ptr2ES
+	 lKjF7DgDXBW5e/52nQfF//4jpERxxLQDnEIo3qvCWLIuYQONLmkuuThs1hSzzCe9EFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=tqIYZ9ln;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OPnI942p;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C0E606A32C
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C0E606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CD8606A324
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44CD8606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=tqIYZ9ln
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=OPnI942p
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNJ3lDkzlfpMn;
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNJ6gqBzlpJ4d;
 	Mon, 14 Dec 2026 22:34:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797287661; x=1799879662; bh=hI2ms
-	nQKuBnMUd2v4ycPoWUirxd/zJ2s7wNidiCCzh8=; b=tqIYZ9lnvctgGu7F69/We
-	dMoLMwaphw9C5DlZaUrEGbZ6GPKh81FbLQgzp/jcmso+qPHlscdDJTap8rPrI7mA
-	TTQIMbO0aALWVe1+pELCIZ6fz8AVtNXTBXTutxMEplv6OrIpJVoFBY7/ftj+JhFo
-	PITR7NiAzRUcwJQr1S0rAH43EwqEQfEeAFem6RQ2rjkkpEJh6vqmMkM4fHA3LvEo
-	nLb0iN9Dl94p/qw109cZsi/xeg0zlikfJA9fFEDSIGqZt3WnYGz/knd+buacgBj0
-	kDtoxEuIteW2BV7qPokiMm6FrVGaQp8mPElpEmd4dP2YGT4UO5ii2pJBxdnlGUst
-	g==
+	:received:received; s=mr01; t=1797287661; x=1799879662; bh=gOpMU
+	jIqzYxJliCg/QjzeppMwThRvBq6LwRC4qmxFSw=; b=OPnI942pfQJPyoH7ujL93
+	9wF7Hhr+KJh6YRbmZVQeMW2snAWe7ojfWKDVmKGQ6NEx4wXntY77e12Xr/Ul0jDM
+	XgEMuqnWLlW1Q2CZhshnjYXErUY7B7l0ApM+egcoz5QyLJka+Y9hhIaz80usooRp
+	1Whnwe25+J5rW77/ix5f18NprEHiH0o5DUluBJIikynKAAiJM6ozJuQeqIcEMSTa
+	4DyzujheKJfUDy6SSJnRRixPm4nDyWZOdiMDLzj6ilpah/MWSqyCROG6GAEbiHca
+	tLWUUw/eWrdWMBlyVFcwWhhb+JcxHhV+i2LmaAqLKD27WLK6M/RsTl51vqozSrBm
+	w==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id 7bkLQv7ps4LJ; Mon, 14 Dec 2026 22:34:21 +0000 (UTC)
+ id 3ETJ0aetjv79; Mon, 14 Dec 2026 22:34:21 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNB3pd3zlfvps;
-	Mon, 14 Dec 2026 22:34:18 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNC1XRtzlfcsN;
+	Mon, 14 Dec 2026 22:34:19 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
@@ -70,9 +70,9 @@ Cc: linux-hwmon@vger.kernel.org,
 	Benjamin Fair <benjaminfair@google.com>,
 	openbmc@lists.ozlabs.org,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH v2 07/23] hwmon: (npcm750-pwm-fan) Validate DT PWM channel index
-Date: Mon, 14 Dec 2026 14:33:48 -0800
-Message-ID: <ef807d532b17f49bbe5819b845b8d382dd0a96ef.1797287344.git.bvanassche@acm.org>
+Subject: [PATCH v2 08/23] hwmon: (npcm750-pwm-fan) Validate fan-tach-ch indices and loop counter
+Date: Mon, 14 Dec 2026 14:33:49 -0800
+Message-ID: <e84cde6197d126314447cd7270a23904ab97c140.1797287344.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <cover.1797287344.git.bvanassche@acm.org>
 References: <cover.1797287344.git.bvanassche@acm.org>
@@ -87,33 +87,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-npcm7xx_en_pwm_fan() indexes data->pwm_present[], data->pwm_lock[], and
-data->cdev[] using the "reg" device tree property without bounds
-checking.
+npcm7xx_en_pwm_fan() indexes data->fan_present[] and data->fan_dev[]
+using entries from the "fan-tach-ch" device tree property without
+bounds checking, and iterates over fan_cnt using a u8 loop counter
+that wraps at 256.
 
-Validate pwm_port against data->info->pwm_max_channel and
-NPCM7XX_PWM_MAX_CHN_NUM before using it.
+Validate every fan-tach-ch entry against NPCM7XX_FAN_MAX_CHN_NUM
+before updating driver state, and widen ch to int.
 
-The bug was found by code inspection and has not been reproduced.
+The bugs were found by code inspection and have not been reproduced.
 
 Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/hwmon/npcm750-pwm-fan.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
 fan.c
-index 3a11a7d6b3f3..cafc6a58ebdf 100644
+index cafc6a58ebdf..fa5daca38d4e 100644
 --- a/drivers/hwmon/npcm750-pwm-fan.c
 +++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -987,6 +987,9 @@ static int npcm7xx_en_pwm_fan(struct device *dev,
+@@ -981,8 +981,8 @@ static int npcm7xx_en_pwm_fan(struct device *dev,
+ {
+ 	u8 *fan_ch;
+ 	u32 pwm_port;
+-	int ret, fan_cnt;
+-	u8 index, ch;
++	int ret, fan_cnt, ch;
++	u8 index;
+=20
  	ret =3D of_property_read_u32(child, "reg", &pwm_port);
  	if (ret)
+@@ -1013,6 +1013,11 @@ static int npcm7xx_en_pwm_fan(struct device *dev,
+ 	if (ret)
  		return ret;
-+	if (pwm_port >=3D data->info->pwm_max_channel ||
-+	    pwm_port >=3D NPCM7XX_PWM_MAX_CHN_NUM)
-+		return -EINVAL;
 =20
- 	data->pwm_present[pwm_port] =3D true;
- 	ret =3D npcm7xx_pwm_config_set(data, pwm_port,
++	for (ch =3D 0; ch < fan_cnt; ch++) {
++		if (fan_ch[ch] >=3D NPCM7XX_FAN_MAX_CHN_NUM)
++			return -EINVAL;
++	}
++
+ 	for (ch =3D 0; ch < fan_cnt; ch++) {
+ 		index =3D fan_ch[ch];
+ 		data->fan_present[index] =3D true;
