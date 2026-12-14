@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797209834;
-	b=aGTtPykfLeI0mlK8nMydq/SA6mJVb5axAuyqtc4aGyXaQZ8dBrVYZiEqkQEUh6hidAFv
-	 2S8CgzbdJodJX4EurA+Du9tmW+cW2R3UdK6pc9xY4yflUXk95pH61GpijbsHhgykIS6W0
-	 z5pzOTYvx3/d1FHppXkSPdjdpjSx9rIlruFWoMnW2Elzfv1rjUQv1VNQSULdZXwSxQM1p
-	 Qtd/yeDvhAO1Hvah3y+M24joY5KlJfpLYExYDQiSMtj0N2uz0wiLNjKzLToKRSZD36rDT
-	 /CH5+NaE5ybCc3QDdZIxUCkuNnOzP+SNwGKK0E6A3BfTspSkvLxCqMdzaDFiYelzdgw==
+	t=1797209936;
+	b=bRST/5BVm97ba7DaxI0f5jqpzDmtOfikuYq+OTD2fww2ORKVqMO1tR6ZFBtzIpeuXpaQ
+	 9suCMAiXRDUCMVhPYieXqzCGHIFkU8M1g1Wztwp5XQwWO6wjHOEa7EpfSloj/OBD/Mt8L
+	 uWyoj15yppfwwuQHoXy4lLdXernfcHs+MwXLOn1rr7ca2JqOwQOkSTCqDO+2Lx//HBevO
+	 fIZYpM2shB9OY4wrmWKxVpJxkc0kXQGpLE3V9ZitMhZnzdqhDmOk29ixM5gCwUwovka1O
+	 +EIthrJ7YJQvecduyjvqLtt61mAt6JEMV6cxB9mo/lleXgK3OgrlNhXRO1zN8wQnMcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797209834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797209936;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tT2HLVsKYB1ulR+/Y4zQ7rd1jOUgIP8yXdbGbj+Q1sw=;
-	b=DBLut9MMcXnCNE+DtmLrl7gqdUVJE54HBUZ0PbZ/aUB91JJyZGQmgwSNh0/rESaLIPMD
-	 h7PCM6TESxKS41D8JFy6Hyk3p/CQA4qt3tMqMlJPpq2P5HAAJDuyiynf6Vg2CoR0AkR2j
-	 qmhwuo1pfFH3a00Bi6SjojuryExaGQ9fYZd4QJWBP5nw4yUGQZT9x02nr2PbKeTylwUUV
-	 590+HLAJZCGbpnra1XfpVUVWikU6yhYgGH/e5UacsdaZXrH4gAO6Tbq2UGK9Eb15QMiY2
-	 4wooVztc+S61355dBxUasr05MRtWggZQR8j0CwagEyqhn14TrqTbfFr2Y8FHy3dWkYA==
+	bh=SjV0GQliSK2DF0euwudTqMz7P5nZ4B6HB57sPMsOIrs=;
+	b=Dk7XGPKpFhxm+2bIaxETxvayM+2H+y1GiLv91qO3mWfP3etZNwvU/ZFb5M8K8xNeVEJN
+	 3wOz7OtKrVtoKRMA6aZMT9vO3ozJaOQtQe4dDauUOT4kmYPPfTLc2EOd1ltCTeOvD7+ow
+	 uXl0vb6nEbcwi9s00DSTbAHFOFuwIIM9v0zEicFDZGvaevuV1ninvJ1e6hS2DMtUhAld8
+	 jczLC1xDcA3ykwqRX7kumjGooL2J3uSELQ2axZpVAFyMmMjLVEy+iFYAiZpW3UcKTj9Yg
+	 NYK8LoZb0Ujqj2CpJ6wtyW/krbo0H5qkWAG94+f9hSyEuDNLYtP4n6kMzRLn3k5LqDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSUEKLPR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgUp4fQC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190D5606A31D
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 00:57:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7F5606A327
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 00:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSUEKLPR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967171F00936;
-	Mon, 14 Dec 2026 00:57:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgUp4fQC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69E691F00936;
+	Mon, 14 Dec 2026 00:58:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797209833;
-	bh=tT2HLVsKYB1ulR+/Y4zQ7rd1jOUgIP8yXdbGbj+Q1sw=;
+	s=k20260515; t=1797209936;
+	bh=SjV0GQliSK2DF0euwudTqMz7P5nZ4B6HB57sPMsOIrs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OSUEKLPR6sYaw0PLssfDVHm6utadkMb2wO1x9PvyMTLXpF/ECsmi0rjYAEif04g/G
-	 o37qkVenPKRVXKCFFfifuBZnT0QYXBPUabrQwZ11ZqA/unZeHTV1UwgHdab+F0AC05
-	 W/kW/UJNlHgruAeQXZ4aVZQwLljN/LvT/BCbSLOkHOqExQxACfcih8Lsa+wofTnyS/
-	 6OMt2bRQ4AmRST4kZWjQK2Sff8JdYUdd9pZJccOLYooSSN/7g1qkmE5ZIQfMZYiAD2
-	 F4PvuJ0AXVtAe6OuiEIBC+0/P044fzrKZ4GdqDGP4yBVBauO4mKq7tft2pHn3CrC5x
-	 eCRQvpXzLGr9g==
-Message-ID: <sashiko-outbox-267546@kernel.org>
+	b=HgUp4fQCX9Hcxdx+DIrBu9iCS4LzkZ/AHhqXloYzlxoUajGkEt8hN+Jf1Uj2pZmNx
+	 IA4pXOhBP/yuMPvy0cZuhOkmXzkdWZRMN9ZRlD26X+tu4qjdwFbE1wDwQv91ji9FoR
+	 hY/F/QF6+pCKmrX4lTWylyZ4Ou0lyhjCcdp4busGcf3+suZYJkR8kzKkOVMM3RAP2r
+	 Y1M8cPyTEAIrrbSeAwitiP9LtAq44tGSsu4SmGL7eTfHtnGJPfRKsj9R7H6xTsY6G0
+	 SKNUj6iGeLHVa9UQIswRFirxG2NXX9qneBvqQt4tjLfMNlROwB2KCR0EM2eq++Az2h
+	 YqYhSHja32CPg==
+Message-ID: <sashiko-outbox-267550@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/7] hwmon: w83627hf: use pm_sleep_ptr() and
+Subject: Re: [PATCH 2/7] hwmon: jc42: use pm_sleep_ptr() and
  DEFINE_SIMPLE_DEV_PM_OPS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Victor Chernyakin" <chernyakin.victor.j@outlook.com>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <SN1PR12MB25286C520A760BDBE2C991C8A5502@SN1PR12MB2528.namprd12.prod.outlook.com>
+In-Reply-To: <SN1PR12MB2528772F0CC56E989C656A4CA5502@SN1PR12MB2528.namprd12.prod.outlook.com>
 References: <SN1PR12MB2528AE7ADF2DF0F438CBE64BA5502@SN1PR12MB2528.namprd12.prod.outlook.com>
- <SN1PR12MB25286C520A760BDBE2C991C8A5502@SN1PR12MB2528.namprd12.prod.outlook.com>
+ <SN1PR12MB2528772F0CC56E989C656A4CA5502@SN1PR12MB2528.namprd12.prod.outlook.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,61 +61,55 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 00:57:13 +0000
+Date: Mon, 14 Dec 2026 00:58:56 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] hwmon: w83627hf: undisclosed hibernation ops from
+- [Low] hwmon: jc42: undisclosed hibernation callbacks via
   DEFINE_SIMPLE_DEV_PM_OPS
 --
 
-commit cdc6102fcc51e0b083eee2d6bb529b475b4b1cd4
+commit da82f5941693be8e71fd8d2e8d273edd590a3744
 Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 
-hwmon: w83627hf: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
+hwmon: jc42: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
 
-This commit drops the CONFIG_PM #ifdefs in the w83627hf driver and
-converts its PM ops to DEFINE_SIMPLE_DEV_PM_OPS() with pm_sleep_ptr().
+This commit replaces the #ifdef CONFIG_PM guard and manual dev_pm_ops
+definition in the jc42 driver with DEFINE_SIMPLE_DEV_PM_OPS() and
+pm_sleep_ptr().
 
-> diff --git a/drivers/hwmon/w83627hf.c b/drivers/hwmon/w83627hf.c
-> index a26f4cdfb8e2e..b880a6e75a6a1 100644
-> --- a/drivers/hwmon/w83627hf.c
-> +++ b/drivers/hwmon/w83627hf.c
+> diff --git a/drivers/hwmon/jc42.c b/drivers/hwmon/jc42.c
+> index 3a0308a5c656f..f57e42386d502 100644
+> --- a/drivers/hwmon/jc42.c
+> +++ b/drivers/hwmon/jc42.c
 
 [ ... ]
 
-> @@ -624,15 +621,7 @@ static int w83627hf_resume(struct device *dev)
->  	return 0;
+> @@ -567,15 +565,7 @@ static int jc42_resume(struct device *dev)
+>  	return regcache_sync(data->regmap);
 >  }
 > =20
-> -static const struct dev_pm_ops w83627hf_dev_pm_ops =3D {
-> -	.suspend =3D w83627hf_suspend,
-> -	.resume =3D w83627hf_resume,
+> -static const struct dev_pm_ops jc42_dev_pm_ops =3D {
+> -	.suspend =3D jc42_suspend,
+> -	.resume =3D jc42_resume,
 > -};
 > -
-> -#define W83627HF_DEV_PM_OPS	(&w83627hf_dev_pm_ops)
+> -#define JC42_DEV_PM_OPS (&jc42_dev_pm_ops)
 > -#else
-> -#define W83627HF_DEV_PM_OPS	NULL
+> -#define JC42_DEV_PM_OPS NULL
 > -#endif /* CONFIG_PM */
-> +static DEFINE_SIMPLE_DEV_PM_OPS(w83627hf_dev_pm_ops, w83627hf_suspend, w=
-83627hf_resume);
-> =20
->  static int w83627thf_read_gpio5(struct platform_device *pdev)
->  {
+> +static DEFINE_SIMPLE_DEV_PM_OPS(jc42_dev_pm_ops, jc42_suspend, jc42_resu=
+me);
 
 [Severity: Low]
-Is enabling the hibernation callbacks here intentional?
+Should the commit message mention that DEFINE_SIMPLE_DEV_PM_OPS() also
+enables the hibernation callbacks?
 
-Before this patch, w83627hf_dev_pm_ops only set .suspend and .resume
-under CONFIG_PM.  DEFINE_SIMPLE_DEV_PM_OPS() also populates .freeze,
-.thaw, .poweroff, and .restore, and pm_sleep_ptr() changes the gating
-from CONFIG_PM to CONFIG_PM_SLEEP.
-
-The commit message presents this strictly as an #ifdef cleanup for
-CONFIG_PM=3Dn.  If wiring up hibernation support is intended, the commit
-message should mention it; otherwise only .suspend and .resume should
-remain populated.
+Previously jc42_dev_pm_ops only set .suspend and .resume, leaving
+hibernation as a no-op.  DEFINE_SIMPLE_DEV_PM_OPS() also wires .freeze,
+.poweroff, .thaw, and .restore, so hibernation will now shut down the
+sensor and run regcache_sync() on thaw and restore.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/SN1PR12MB2528AE7ADF=
-2DF0F438CBE64BA5502@SN1PR12MB2528.namprd12.prod.outlook.com?part=3D6
+2DF0F438CBE64BA5502@SN1PR12MB2528.namprd12.prod.outlook.com?part=3D2
