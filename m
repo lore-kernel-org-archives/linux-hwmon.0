@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287668;
-	b=YS3cu+1UG4IuEFv1tOOV09ZactKxjFbTq1HXfNfViHEPR0zCve4kujhn1lFydlADSMRi
-	 gFAVxPcCrnCOhQoX8uFW3X6d7+WEiBDkdhN6P5u/bhPkPajfEOqG+u6J03+SolCWf/3Dc
-	 Of7Jr1zhVSKIuETg69pP1kDpv/P2pPIM2hdd/1TUgxnGDWEcqOa8K93a+gT2SYjds666z
-	 LeDPwphBJXa9AZ5ZqgdTEA2WS5qQ3QE/mDt1m/HECivMYUJqATWxqt1TS2cl88Jr/74+S
-	 74DzJRCwAKedZUfqJ4yQ/91u6Ay+UOYw/Z8ZPEXSifUOjvJgAReN6V0XY6TSdVLB1iw==
+	t=1797287670;
+	b=1h4uVj5dUn61VX6U7O58+OcOMEIKN1//KFm0p5oOcfX7E7RBoT0EkZPLbcqBJjMeHr18
+	 1PK3EYmj0Csj7va8mSqUJyaAw5C77jE4NeCrjU85uKpRAmlSizypz5NZ9vLYV5+VGceP7
+	 Ld5CJ6CjUdkwvS0ayQpvHpAgb0iyPj7UhozVqz3rI/FnImEhXbFmEuW0B/zkhGqKsHB5s
+	 zVLOv0RGghdC9Vad3tbS+FmHaFTIifPOl5EUpm00GO7Znr8jDKXVjekicw3C/2q+MdfNU
+	 96qJMV9LfgQSiCQoeWqmnowjywMUTf0BACMJHhl8pPbZolUZTgYxVGGxZcEcLPxW8EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287670;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=7MolpEVsCdaF1p0WPNI7SXZENd19bSNzEFSB3JQ5sQM=;
-	b=KJ8MJYHntJN+w7li5zEfGv2XwrkP96kKoi/k79Od0yxKbTUDX/Uf4QjMLqRvFuzZSU91
-	 br5YGkpueMNsWvTVmyptXmMo/w09Y/xNq6yYeOUjXpFXSZjGc3eaO5QLRp8Q0VwIl6XsB
-	 O5Weq2B+ssuNiFIeVyUQ291kG8lkOY1u+H+/e+lAmGjJWWaHTNXcR+GgzhN1QklvmNgK8
-	 XXc3z/rag2hFqJvZwSnP1LrBAAsSc9fqLm8AaCWEfGriO9l1+3cWUsZSzPdcRQ0XmMvVt
-	 mTzhwBm+IYVWTEpJdaFL4b831q5RDKTYJI1W6h9AHPKsoUDvRltUYNeuaIYS1m6nYDA==
+	bh=QxqZhhza3Fb7FjqZ77ClbV8xpWkrfDX1plAufpKg3zg=;
+	b=wQ7fXH9Fqkfp1yBBhfoB8X0f/U/pCHt4JBdOSAc0DdKr3Rlm/ctzGTtk3fHDF0HJ57a/
+	 GZBSefB/KZKTQp8cCwvWmaJXsVVRD8wyQwp3XQ0z82I8hA/J/R3KWyKJDId3t0LW7fiFp
+	 0e1dV+xaBTzAOnxPeyejbF083mEb4DuJ5fbpyP3wOu06sMR6syWQWycOta4YKExav3s+X
+	 1RifFy94VOxstJlaz88KVlHHmevUDwReCu1lW70iNawUcwPYEFvJ8rdgFpFVgkQpUpGHB
+	 gL8qwhxRSLiR7xcYKxwNiQVq6f6Xj5sYk8iJRO9HSYuq3qZTVvr2CIH0uGZQ746WTfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rAcJAJGC;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=2vSUFqKY;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC98606A31D
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC98606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47C1606A31D
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A47C1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rAcJAJGC
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=2vSUFqKY
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNM6mlGzlfvps;
-	Mon, 14 Dec 2026 22:34:27 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNP2Xwfzlfl5y;
+	Mon, 14 Dec 2026 22:34:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797287664; x=1799879665; bh=7Molp
-	EVsCdaF1p0WPNI7SXZENd19bSNzEFSB3JQ5sQM=; b=rAcJAJGC87b9Fjd5eAp8d
-	6nrt8F2M0jqxM1053q+3PAEXl3F6gks0bfgoPTjMAMmMohbeW054keyfMdsVGNcg
-	0rUAQE8QAn6zV9K4fw5nd76AcvWbR3wAz3A8MQPqwN7WVfyR5lkblE26JswsscLd
-	S02WOImajaPIWMKJ+De9GeG+NhcYVQ7U0P5SG4OTJChV8UU9GyIFBYwKyz4NXJsi
-	rFvUKC1A/g576tC6IGwOlBY/e0xzyDDn4s2GzBdZqmkksyx9zRgOxoHSYHClGOZl
-	kyCkUnFLzp0peCUaEtIvxHtu8K56kqdkt7B5juIcRy4VngRbs6XmrFV/kWxWUZGJ
-	g==
+	:received:received; s=mr01; t=1797287666; x=1799879667; bh=QxqZh
+	hza3Fb7FjqZ77ClbV8xpWkrfDX1plAufpKg3zg=; b=2vSUFqKY/qkExCF1Hkg7y
+	PaBYJ5acUpcxDV4K6m7CRkn/WugvCWMqkDPWPnagt7R66cpO0vJ8/lYfcmfP5rLj
+	2IrbUqUeJ2gDKmP3lJC/ISWDe9ml0KzzxvwNqADk9gJu7GhqXT7cnVZBI4n1MPRI
+	IutsdBk7b80nnobCV3e6d/GVUWOA/weWNvsxgnAF0Fe8GkZpMWbbEXy+3usM8C48
+	dxMHUnlDlx504d/M4Dm6RPMFqR/wRGX4WNezOfA8iYs0mO/Um5/OuKDiL0AqO/1C
+	tlt+foo0sXWag+4WhxcyAkDiOMhbFeSBk5qg0wd/iNsnpbUniA4xiDtfBgUD9qe4
+	w==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id nH5JeCIOyfmf; Mon, 14 Dec 2026 22:34:24 +0000 (UTC)
+ id hGOeWtdbQVEA; Mon, 14 Dec 2026 22:34:26 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNG4ZmNzlfvq2;
-	Mon, 14 Dec 2026 22:34:22 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNL0Z1czlfl5h;
+	Mon, 14 Dec 2026 22:34:26 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
@@ -70,9 +70,9 @@ Cc: linux-hwmon@vger.kernel.org,
 	Benjamin Fair <benjaminfair@google.com>,
 	openbmc@lists.ozlabs.org,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH v2 13/23] hwmon: (npcm750-pwm-fan) Pass fan_module pointer as IRQ dev_id
-Date: Mon, 14 Dec 2026 14:33:54 -0800
-Message-ID: <5e35ebea24b32e882da6ef225c1549e27fd8ca4d.1797287344.git.bvanassche@acm.org>
+Subject: [PATCH v2 18/23] hwmon: (npcm750-pwm-fan) Use dev_err_probe() for clock lookup failures
+Date: Mon, 14 Dec 2026 14:33:59 -0800
+Message-ID: <954747892f4d1fee7e6b92c407a54a7f3b33bba5.1797287344.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <cover.1797287344.git.bvanassche@acm.org>
 References: <cover.1797287344.git.bvanassche@acm.org>
@@ -87,92 +87,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-npcm7xx_fan_isr() computes the fan module index as irq - data->fan_irq[0]=
-,
-which assumes Linux virtual IRQs returned by platform_get_irq() are
-assigned sequentially starting at data->fan_irq[0]. If virtual IRQs are
-non-contiguous or lower than data->fan_irq[0], the interrupt handler
-indexes out of bounds or locks and services the wrong fan module.
+Replace dev_err() and PTR_ERR() returns on devm_clk_get() failures in
+npcm7xx_pwm_fan_probe() with dev_err_probe() so deferred probe attempts
+are handled quietly and consistently.
 
-Store the parent npcm7xx_pwm_fan_data pointer and module index in struct
-npcm7xx_fan_module, initialize both before devm_request_irq(), pass
-&data->fan_module[i] as dev_id, and drop fan_irq[] from struct
-npcm7xx_pwm_fan_data.
-
-The bug was found by code inspection and has not been reproduced.
-
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ drivers/hwmon/npcm750-pwm-fan.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
 fan.c
-index ad4b8786ac6a..c06b40a3ab9f 100644
+index 923e64246834..0626642d6226 100644
 --- a/drivers/hwmon/npcm750-pwm-fan.c
 +++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -182,8 +182,10 @@ struct npcm7xx_fan_dev {
- };
+@@ -1042,10 +1042,9 @@ static int npcm7xx_pwm_fan_probe(struct platform_d=
+evice *pdev)
+ 		return PTR_ERR(data->pwm_base);
 =20
- struct npcm7xx_fan_module {
-+	struct npcm7xx_pwm_fan_data *data;
- 	/* serializes @dev and fan tach register updates */
- 	spinlock_t lock;
-+	u8 module;
- 	struct npcm7xx_fan_dev dev[NPCM7XX_FAN_MAX_CHN_NUM_IN_A_MODULE];
- };
+ 	data->pwm_clk =3D devm_clk_get(dev, "pwm");
+-	if (IS_ERR(data->pwm_clk)) {
+-		dev_err(dev, "couldn't get pwm clock\n");
+-		return PTR_ERR(data->pwm_clk);
+-	}
++	if (IS_ERR(data->pwm_clk))
++		return dev_err_probe(dev, PTR_ERR(data->pwm_clk),
++				     "couldn't get pwm clock\n");
 =20
-@@ -206,7 +208,6 @@ struct npcm7xx_pwm_fan_data {
- 	/* serializes CMR/CR updates from hwmon and the cooling devices */
- 	struct mutex pwm_lock[NPCM7XX_PWM_MAX_MODULES];
- 	struct npcm7xx_fan_module fan_module[NPCM7XX_FAN_MAX_MODULE];
--	int fan_irq[NPCM7XX_FAN_MAX_MODULE];
- 	bool pwm_present[NPCM7XX_PWM_MAX_CHN_NUM];
- 	bool fan_present[NPCM7XX_FAN_MAX_CHN_NUM];
- 	u32 input_clk_freq;
-@@ -491,11 +492,11 @@ static inline void npcm7xx_check_cmp(struct npcm7xx=
-_pwm_fan_data *data,
+ 	res =3D platform_get_resource_byname(pdev, IORESOURCE_MEM, "fan");
+ 	if (!res) {
+@@ -1059,10 +1058,9 @@ static int npcm7xx_pwm_fan_probe(struct platform_d=
+evice *pdev)
+ 		return PTR_ERR(data->fan_base);
 =20
- static irqreturn_t npcm7xx_fan_isr(int irq, void *dev_id)
- {
--	struct npcm7xx_pwm_fan_data *data =3D dev_id;
--	int module;
-+	struct npcm7xx_fan_module *fan_mod =3D dev_id;
-+	struct npcm7xx_pwm_fan_data *data =3D fan_mod->data;
-+	u8 module =3D fan_mod->module;
- 	u8 flag;
+ 	data->fan_clk =3D devm_clk_get(dev, "fan");
+-	if (IS_ERR(data->fan_clk)) {
+-		dev_err(dev, "couldn't get fan clock\n");
+-		return PTR_ERR(data->fan_clk);
+-	}
++	if (IS_ERR(data->fan_clk))
++		return dev_err_probe(dev, PTR_ERR(data->fan_clk),
++				     "couldn't get fan clock\n");
 =20
--	module =3D irq - data->fan_irq[0];
- 	guard(spinlock_irqsave)(&data->fan_module[module].lock);
-=20
- 	flag =3D ioread8(NPCM7XX_FAN_REG_TICTRL(data->fan_base, module));
-@@ -1097,19 +1098,22 @@ static int npcm7xx_pwm_fan_probe(struct platform_=
-device *pdev)
-=20
- 	for (i =3D 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
- 		const char *name;
-+		int irq;
-=20
- 		spin_lock_init(&data->fan_module[i].lock);
-=20
--		data->fan_irq[i] =3D platform_get_irq(pdev, i);
--		if (data->fan_irq[i] < 0)
--			return data->fan_irq[i];
-+		irq =3D platform_get_irq(pdev, i);
-+		if (irq < 0)
-+			return irq;
-=20
- 		name =3D devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
- 		if (!name)
- 			return -ENOMEM;
-=20
--		ret =3D devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
--				       0, name, (void *)data);
-+		data->fan_module[i].data =3D data;
-+		data->fan_module[i].module =3D i;
-+		ret =3D devm_request_irq(dev, irq, npcm7xx_fan_isr, 0, name,
-+				       &data->fan_module[i]);
- 		if (ret)
- 			return ret;
- 	}
+ 	output_freq =3D npcm7xx_pwm_init(data);
+ 	npcm7xx_fan_init(data);
