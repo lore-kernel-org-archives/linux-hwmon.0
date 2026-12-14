@@ -1,77 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267254;
-	b=bp89EmYi0tS/P2uqXxH6ZY7gGqQiei1w42piWRF89ZXFtY3KMOtylhGKYDmpV9bubfoT
-	 UIPXSPPnuhI/vnxJyx0qI3+FDPnqFEDY7GV7G6a6zsRrVqAXDEI10WsD6WGVoC+rDtgyR
-	 Yf2VpTutPyzTPt80NhwiaVtqQ1eGwXsNvx4UTPShDoWfA8ZFSHyMyQxXxM1u0dELmaRqF
-	 esrx7pSATaL0IcGl3HMuXDKz98LzoFCliY0/L00PH3hibCghPJ7bAFj35KlMPTz25+Tov
-	 NbDjaClxC4f5uWignacXiSh1pfkLuDUV8hNDLSkslg54tj5MRWB6JJtcmwrvl3olHKg==
+	t=1797267610;
+	b=RNYs/JtY0GajV7d5YGJAqnxbuALvbQFmD9o2/rqmwwwugrlxigM2lWAB2bO5rOUSGY3R
+	 WX4UoSE8v8fcWBLtZsoj24l3kk3aO9F6cf/T7DmO9ey7CDyNZIRUPoB+Z8LmXMbF4CbRe
+	 +rIwx3bxwu6skSesQgwX9tHRUpv9Rg9waTpxi3p7Qpr+s8UN8434gY1Qn3bf8JFowSWXp
+	 2klMPM53Dub0sV1Km4ZU7bLvO8O5tuvVB+nBY8zFiqzvB9SZl/JfV+ivijdZsig9dX7Md
+	 lSvQDT5w/QoxDlH2k6R0IOlvwSdruld+jQ/soFU8Nl/qpuIyyp4inCZ7dmRbbAVJnZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267254;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qLvjUcx/o3K3HxXvuFaKnkumlrAJ8j8IdGdGF5oVI9Y=;
-	b=ANtX/rGAxwOkIE77w/KYtTQvGrrJ4aIvKl2mTMqj1/UTM3vrbahE4N8FIUjgRLiDtDTW
-	 HKZ5QdjZDj8U7X30K18f5t6oIGSgEpo8lQdo9JLHZFrl/0VpcoSHleAQQ5FXDzbfvUA/1
-	 tlOCKWDh/5mgikPD6TuvNNBEljmo93UppYDuYH6kfGfJPP1oj2Fmwa8MaMH8hvjw3Eu+h
-	 bJCETC1Uk8DBTRTchE7gXhuNoxM+FHoATfFE7FV81+Jv5wjZtD4p2xu9nb33QtqdrlLKJ
-	 Hvj2LwxBPof/EI98wvJhgmVBWIkHvxHkJmkszyuL6LEQl1VuO/oZUlQeMJHYX0nRIjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267610;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9e1E/wpXaGBnjXjXvFM/sr3gIyMQ+85lZpVbRzpBkUk=;
+	b=ZB53Dlh/ggjArOMOd4PVosgE8hbXz+OXwLh4x3VmNV7HaMOQyHY3forKZQieghG+Ar0T
+	 E21mV9xWzBJMkOWQUkP2fxiBYaf0dAz4yzEokNKBRd4opJaSPuXBiO6fsF0jDsPUPVsSz
+	 m9WzertoGhFJUpc46w5/7HuT8QOfpJ5wdv/8S8HMHZ4MmYalkBbdjbvEcG0iPKcmF/83B
+	 Qw5kAsgJrbBVM/d+uy486cKqu9pEIDMFgcR3UtQHC4sDLghLiZP+JxVXZqMM1TRiqnACE
+	 IUiHDUIxlT+e4h9gVtF3xxNTh6/oBXeAP3vDkJ7bWkcez6eNpfYHkHfZ2QsjuIs2qfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xCBPcO+W;
-	arc=none smtp.remote-ip=95.215.58.64
-Received: from mta1.migadu.com (out-64.mta1.migadu.com [95.215.58.64])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZIEbSmW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C60F606A329
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 16:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C60F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E30D606A334;
+	Mon, 14 Dec 2026 17:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xCBPcO+W
-X-Envelope-To: linux-hwmon@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RratADHA7AlWPdH0dvsvA0HZedcJu/OLouOw+1qNVKg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797267252; v=1; x=1797872052;
- b=xCBPcO+WJvmXLJbTxqT9GRx/Z+Wy/mSPjEB6xiZzLV9EI+x3ajnX8K48sIUWZf13r4kLFnFW
- 5ilx0JAQ/z13tCNBtKCfoG9+TS4psVfipYzwLy5gj2Zmwf1mDWfCrbpqnko7VNIy+ubRSggxxkg
- eepe4DhtROcZfaxvCsQBnqFY=
-X-Envelope-To: linux-hwmon@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 170830bce145d655;
-	Mon, 14 Dec 2026 16:54:12 +0000
-X-Mizu-Trace-ID: 170830bce145d655
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Stanimir Varbanov <svarbanov@suse.de>,
-	Andrea della Porta <andrea.porta@suse.com>
-Cc: Stefan Wahren <wahrenst@gmx.net>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>,
-	Chia-Ping Tsai <chia7712@gmail.com>,
-	yphbchou0911@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH v3 4/4] arm64: dts: broadcom: rpi-5: Enable RP1 ADC
-Date: Tue, 15 Dec 2026 00:52:55 +0800
-Message-ID: <20261214165301.24998-5-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZIEbSmW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 903521F01569;
+	Mon, 14 Dec 2026 17:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797267609;
+	bh=9e1E/wpXaGBnjXjXvFM/sr3gIyMQ+85lZpVbRzpBkUk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OZIEbSmWqj7ObvGR61xslBEDBXQdwa6c4Z/gYy5vpm8iz6DW5ySvW1a5Odb6eqXeS
+	 QF7ObWxaKYaDDsGPufViTm+rwlTGPp6a0MJQEi4rWgBcU5gk9nGFJFoPgZNqqGZpx/
+	 QBUNzAc1atplrw7g9s5crVu+gqWIb+7VF3yk2KND6Pl5ZUti5Zg5HaqhuLVji5UgzY
+	 2UtkxvdFCA6DS099QuyUjozFiAAWTtxhOovTls4RzTnCmUNRxKZY6VJwkSH+pZBFbM
+	 oPy04HQ0nYBGu+9+HRkyUxvLX0/kza2Q8CTsXiqBANxXv2lR9yyisSBWvxjBIlrwj8
+	 XcT/m1UDr8WVw==
+Message-ID: <sashiko-outbox-269096@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/4] dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Cheng-Yang Chou" <cheng-yang.chou@linux.dev>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261214165301.24998-2-cheng-yang.chou@linux.dev>
 References: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
+ <20261214165301.24998-2-cheng-yang.chou@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -81,55 +60,78 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 17:00:09 +0000
 
-From: Stanimir Varbanov <svarbanov@suse.de>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: hwmon: list clocks before interrupts in rp1-adc
+  binding
+--
 
-The RP1 ADC on the Raspberry Pi 5 takes its reference from the VREF_3V3
-rail of the PMIC. The PMIC is controlled by the VideoCore firmware, so
-describe that rail as a fixed regulator, and enable the ADC.
+commit 1df7dae1c4cd3649c5032e764ed231593b970911
+Author: Stanimir Varbanov <svarbanov@suse.de>
 
-Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
----
- .../arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
 
-diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-index 75b262e292cd..aafd95e1f385 100644
---- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-+++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts
-@@ -16,6 +16,18 @@ / {
- 	aliases {
- 		ethernet0 = &rp1_eth;
- 	};
-+
-+	/*
-+	 * The PMIC is controlled by the VideoCore firmware, so the RP1 ADC
-+	 * reference rail is described as a fixed regulator.
-+	 */
-+	vref_3v3: regulator-vref-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VREF_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-always-on;
-+	};
- };
- 
- &pcie2 {
-@@ -41,6 +53,11 @@ dev@0,0 {
- 	};
- };
- 
-+&rp1_adc {
-+	vref-supply = <&vref_3v3>;
-+	status = "okay";
-+};
-+
- &rp1_eth {
- 	assigned-clocks = <&rp1_clocks RP1_CLK_ETH_TSU>,
- 			  <&rp1_clocks RP1_CLK_ETH>;
--- 
-2.56.0
+This commit adds a Device Tree binding schema for the Raspberry Pi RP1
+ADC and a corresponding maintainer entry.
 
+> diff --git a/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.=
+yaml b/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
+> new file mode 100644
+> index 0000000000000..5058af2cd2143
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
+> @@ -0,0 +1,66 @@
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: raspberrypi,rp1-adc
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    maxItems: 1
+
+[ ... ]
+
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +  - vref-supply
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/raspberrypi,rp1-clocks.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    adc@400c8000 {
+> +      compatible =3D "raspberrypi,rp1-adc";
+> +      reg =3D <0x400c8000 0x4000>;
+> +      interrupts =3D <52 IRQ_TYPE_LEVEL_HIGH>;
+> +      clocks =3D <&rp1_clocks RP1_CLK_ADC>;
+> +      vref-supply =3D <&vref_3v3>;
+> +      #io-channel-cells =3D <1>;
+> +    };
+
+[Severity: Low]
+Should clocks be listed before interrupts in properties, required, and
+the adc@400c8000 example node?
+
+DT binding schemas and examples follow the canonical property order
+(compatible, reg, clocks, interrupts, ...), placing interrupts after
+clocks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214165301.2499=
+8-1-cheng-yang.chou@linux.dev?part=3D1
