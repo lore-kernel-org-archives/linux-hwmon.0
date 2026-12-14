@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271223;
-	b=bP963d5ExcqfmczWlX6azgF0r/sKm0bc4Fwuw+jdgv0x3a8zdcCctkv2iS8W4O+1UpHI
-	 Ut9gD+K3ok55JogE276hNM4lODkRWTqhOQQU8cZXBx/gzbambnnoYgHVDzrb9TRuzfefe
-	 /MdFIXZTfwKoV+rX8s/qjGU97ajhVHCCku786RB3F7xatS/z3RUq/0iCViKL3mXiJPZE/
-	 ifbDhgnFe9W5U32NFwaxyeVjG4yzuLxQNYAfmJHxQt58Kkx2ULfXOwoYcbULWCRM37Hg/
-	 QEWctZYHCoWoa5xlwu1Ulck7jCsHvbvOJ16mCLi8Ky92ZFx55dxI0uyYGXKoHKAXhqg==
+	t=1797271934;
+	b=Dk+V62irsLDJyDRWOEQ0OloxmqkWDBya2idizLQjdpokvkhI7tdXGk1iol7sSl7h+b48
+	 IoCHn6RAqv0AZ1LgO7MuzbkUAtOpdOGFJnbvW6XPLx21FoPdqaS2T1gmFxixl7ow4sk5q
+	 xHfZUjOkUdc85dgLY8gB9du1A7/uFt0obeNbJwHuwLH+pkdjlxVtvSag66lWxYE2obsnE
+	 WfGnzPIVvCP9atO4cHTxuS8LMRRtQHDbioXoQFeJbuUsB72KYTQjQqk0GRCmrhS+X2M67
+	 lYT+2KbnP/xTYF22SH5XfwIdD0UBDPQ8fLt9GtmzKOtM41pqpdlhNZ84KesMhTPCyig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271934;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=bg9eYc4JxRMIKVG0csVQR/3kcztU7sStE0FEYOXH4MQ=;
-	b=hpfnTsaPfwvUXpcIztqQ8K1+GFhPJur2Ubety5fOUsnPJJq762WKxcz24IPh4caHaZkI
-	 PkFGB7Q0LkKMPX7Pp1opwginjFpGCqQOk0S1DTd8o4pIal5Tahywkst+r2TpSA37yZ5sA
-	 lWDWN7E+wgCP8bUw4IDUyxGBPNI02JPH641ifvfPfQpBklN6fmKsJOgQhxNiAppHjHipd
-	 awgwiO9PT/FrnXrv0gilLwGj4pQcZkZHa1DlHUC/E4JtHjKQ5ztLhC9Tr/BL5DLzczxBQ
-	 yHf2I1qJlqQKVB7VcBsOdhZlsIPOvh3VLZgmzK6V+QmXff5DaOkXKe1JQi9MW8BilQA==
+	bh=KJ8kNfh9y55V1NUmiJZqx8fZUOB57kR7f33h2V76dyY=;
+	b=M0gKs13oGQRT9caQsuAI/SDP9DKVsXdok6/Jx9sWSVtFnbQeJx/cEJgqhDsyI0rEU0DQ
+	 Vl+oHfQOiw5OiQhFppLxrjLfYUTo5HXvTm1GtAfklBjvfyUXrrCNxNSYdWIkqs02mZKOu
+	 G3V/iIHjzvvEfKw++nH4c94lkXAlwwoE8wvcwTDIALILxqT9+ZTgrfhoXrmyoHgg2bd7h
+	 ZfgYBLAE80cdbbmUvm87mf9VV4ASYfpuNlLhfod4zt3XXV2EwALybkcimyAv84QFTdPwA
+	 j1zqb98kO7A4kvmjBUTGDrnemuW89yrp24c6l+ihBJJxJ0T4qL8FtgTJ+c1DNc3rNsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="V/z5/DtN";
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=uVtVX5R8;
 	arc=none smtp.remote-ip=44.202.169.37
 Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F24606A31F
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 18:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2F24606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2CD606A324
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 18:12:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D2CD606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=V/z5/DtN
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=uVtVX5R8
 Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
 	by cmsmtp with ESMTPS
-	id d1udxkAiRV16IdALVxgLky; Mon, 14 Dec 2026 18:00:22 +0000
+	id d8T5xluUJV16IdAWzxgU9g; Mon, 14 Dec 2026 18:12:13 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id dALTxY2HiqJ31dALUx3mlM; Mon, 14 Dec 2026 18:00:20 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b202eb5
+	id dAWyxYLNvqJ31dAWyx448S; Mon, 14 Dec 2026 18:12:13 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b20317d
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=IpJZQVW2AAAA:8 a=cSAr89xWK6P6ZLBlDc4A:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=IawgGOuG5U0WyFbmm1f5:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=BbyR_qLwAIE10cYx0eIA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=bg9eYc4JxRMIKVG0csVQR/3kcztU7sStE0FEYOXH4MQ=; b=V/z5/DtNBb5B
-	E3aFeOzkNhgiiswywFY4ePII2TQrsmO6uij6OqOPurjT2J5SMWu6RE7I/EOYwB86w70iMPMQhixSU
-	dxYWf04tLV3b8ZBkCV5MnrzEOl/F9ItRJFuvW2JzkncYcKo8aMr0aFj0AfFFBUm+R0t/kmOpOjgOD
-	1AsPpDJoutNHt+0yBZhg+5+0iHxcVPe1nPv4ZouCtykwf8r/UiucvG9dfFJTUCJZwSkjjyhPMtkSg
-	opBdjPtbx2nUvTbAOivByfNTTDCsd1d6JssYh0hwyVL4+2IRhG2v9gqLdyENKFHQx+g7iC5AOb5Rh
-	sVBcOSvdSTvq90VRYk//mw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:49216)
+	List-Archive; bh=KJ8kNfh9y55V1NUmiJZqx8fZUOB57kR7f33h2V76dyY=; b=uVtVX5R8EQDr
+	724C9OCsjyj1/h/556nz3HlHpgzaBpuvzXTszNqUR0uR//FuCXAv688ij7kdpvVEbVk0qsQxfKGo7
+	bT0AkTxZJt352flgHToQFgy3DkqyAKQ7cSab9h8ENQ2koiHfnOscc43kbOw5rTPlW4I4P2PVWoVUB
+	yiVYc/ImO2/7Jyj4tst62EOnGstwO1rhNhMatauZosS+D/JppI803iLjS5w3RbfrH2as2ZozPShj3
+	L64wPqbfAeN52wDVomxTVrp6ZxJ++ogzlfbnaoJ1lWFxsEeS2/hzG8X4aXvl7d14zfeeS0Xhc/W5z
+	v0qhYM4ee5zwtZkmKx1CFw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:59018)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xdALT-000000032O1-1yWB;
-	Mon, 14 Dec 2026 23:30:19 +0530
-Message-ID: <fcf627d6-1b10-47a0-a437-4fde46d4577e@roeck-us.net>
-Date: Mon, 14 Dec 2026 10:00:18 -0800
+	id 1xdAWy-000000036y2-1zHo;
+	Mon, 14 Dec 2026 23:42:12 +0530
+Message-ID: <4c6ca573-eb15-4563-9947-560f9b872548@roeck-us.net>
+Date: Mon, 14 Dec 2026 10:12:11 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -77,14 +76,11 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 09/10] hwmon: (pmbus/lm25066) Export LM5066Hx config and
- actions to debugfs
+Subject: Re: [PATCH 00/10] LM5066Hx hotswap controller support
 To: sashiko-reviews@lists.linux.dev, "Julien Panis (TI)" <jpanis@baylibre.com>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
+Cc: linux-hwmon@vger.kernel.org
 References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
- <20261214-lm5066h-support-v1-9-d8d49ec150d3@baylibre.com>
- <sashiko-outbox-268780@kernel.org>
+ <sashiko-outbox-268783@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -130,7 +126,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-268780@kernel.org>
+In-Reply-To: <sashiko-outbox-268783@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -141,97 +137,41 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xdALT-000000032O1-1yWB
+X-Exim-ID: 1xdAWy-000000036y2-1zHo
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:49216
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:59018
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
+X-Email-Count: 8
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOSIknIGzRVysh7JkZxf+2QS/cXmG8/yJyvxOImqIicSjgSLJGbhXNgcLzqGYnFubWSOKJ8JaCar7RRZzdXSkuQAYiMUVcN2HshdWOpDde48Tfc7yyaP
- g5p7K4lydWN/iz2Ut3Xo0UhLpTekLij0VyrYE+MuLzPA8KNVwdrhCt5hqTKMSZd/9tF1G9IaAZaMYPal4DCOI9k8N7DCXGAfAJIiPcjUNxTQxesFKxQKmweN
+X-CMAE-Envelope: MS4xfHYTbih7occn1N+5OIknoXxC6ZRfkk/Tyhos5hu7g92us4CYAA+nSybzYNOpMSwslvGT+ZD8cxcuql8p2FejIWVjhHe0rXfUUogmUEQrKSzmAVG14lzz
+ wXHsBzeqrFPnBq5vciJPUEOWjyCkXAvnvCSWmY3NsgffkchTClP5v/0+Xlu6vd5UmgqpwmBx5Pis71oqYRvsPJDOP1cskgLv0Hmy37p8FRDvd9WTfOwaVw8m
 
-On 12/14/26 06:53, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] hwmon: pmbus: stale coefficients and limit cache after
->    lm5066h debugfs writes
-> - [Medium] hwmon: pmbus: writable pmbus_addr debugfs file mutates slave
->    address
-> --
+On 12/14/26 06:54, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 10-patch series:
 > 
-> commit 717936bddfc50ce3872c5a59959becf7b1ba0f92
-> Author: Julien Panis (TI) <jpanis@baylibre.com>
+> - Patches 1, 4, 6, and 8: no issues found.
+> - Patch 2 ("hwmon: (pmbus/lm25066) Do not scale telemetry with a..."): 2
+>    potential issues (2 Low)
+> - Patch 3 ("hwmon: (pmbus/lm25066) Fix VAUX to VIN telemetry con..."): 1
+>    potential issue (1 Medium)
+> - Patch 5 ("dt-bindings: hwmon: ti,lm25066: Add LM5066H1 and LM5..."): 1
+>    potential issue (1 Low)
+> - Patch 7 ("hwmon: (pmbus/lm25066) Add support for LM5066H1 and..."): 5
+>    potential issues (3 Medium, 2 Low)
+> - Patch 9 ("hwmon: (pmbus/lm25066) Export LM5066Hx config and ac..."): 2
+>    potential issues (2 Medium)
+> - Patch 10 ("docs: hwmon: lm25066: Document the LM5066H1 and LM50..."):
+>    1 potential issue (1 Low)
 > 
-> hwmon: (pmbus/lm25066) Export LM5066Hx config and actions to debugfs
+> Detailed reviews have been sent as separate replies to patches 2, 3, 5,
+> 7, 9, and 10.
 > 
-> This commit exports LM5066Hx manufacturer-specific configuration
-> registers, send-byte action commands, and black box block reads through
-> debugfs.
-> 
->> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
->> index 1100d30fdcea0..59bcc9b4f2561 100644
->> --- a/drivers/hwmon/pmbus/lm25066.c
->> +++ b/drivers/hwmon/pmbus/lm25066.c
-> 
-> [ ... ]
-> 
->> +static int lm5066h_debugfs_set_byte(void *data, u64 val)
->> +{
->> +	struct lm5066h_debugfs_entry *entry = data;
->> +
->> +	if (val > U8_MAX)
->> +		return -EINVAL;
->> +
->> +	guard(pmbus_lock)(entry->client);
->> +
->> +	return pmbus_write_byte_data(entry->client, 0, entry->reg, val);
->> +}
-> 
-> [ ... ]
-> 
->> +/* Writing any value to an action attribute executes the command */
->> +static int lm5066h_debugfs_exec(void *data, u64 val)
->> +{
->> +	struct lm5066h_debugfs_entry *entry = data;
->> +
->> +	guard(pmbus_lock)(entry->client);
->> +
->> +	return pmbus_write_byte(entry->client, 0, entry->reg);
->> +}
-> 
-> [Severity: Medium]
-> Can writing device_setup1, device_setup2, or adc_config_2, or triggering
-> restore_factory_defaults or restore_user_all, leave the driver's scaling
-> coefficients and limit cache out of sync with the chip?
-> 
-> lm5066h_setup() computes the shunt-scaled direct-format current and power
-> coefficients in data->info once at probe time from those three registers.
-> Changing them via debugfs without refreshing data->info mis-scales hwmon
-> current and power reads by up to 10x and writes wrong limit thresholds.
-> 
-> In addition, restore_factory_defaults and restore_user_all do not call
-> pmbus_clear_cache(), so pmbus_core keeps returning stale cached limit
-> values until they are rewritten.
-> 
-> [ ... ]
-> 
->> +	LM5066H_DEBUGFS_RW_BYTE("pmbus_addr", LM5066H_PMBUS_ADDR),
-> 
-> [Severity: Medium]
-> Should pmbus_addr be read-only (LM5066H_DEBUGFS_RO_BYTE) instead of
-> writable?
-> 
-> Writing to LM5066H_PMBUS_ADDR changes the chip's target address without
-> updating client->addr or coordinating with i2c-core, which breaks
-> subsequent driver transfers to the stale address and can collide with
-> another device on the bus.
-> 
-I don't see the value of this attribute in the first place. The device
-I2C address seems obvious.
+Please address those issues.
 
+Thanks,
 Guenter
 
