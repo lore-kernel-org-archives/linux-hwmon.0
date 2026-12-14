@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797287666;
-	b=VmCceh17dldAFzbvHZCnFpdISnG2WzemHdWGbMAcTlSkETAnj7BhrYE4CaSMwCT1XDlD
-	 XMKSxEmiIGd/JPaupDMYMVicQCVYYFu4yzGAHzDmmr1Yv06GX3cHuFSNe9w59IuI7jcNT
-	 zDDqqOkLowpCJM1N/v5sL7pwDZaMJEEJIIm4FJ/2TKj8s7Yl3csDch8CnrqwkqYVZZRyg
-	 SB0OBto6OnrXW2tUsoFaNoQwYZiErK/PqVQU7XRD1CNSTfq/SkUFFZZdBYZ3cIRvcTf7z
-	 Xd52SdqetKJ5P6De7o6qw67PkO+FBxgW73tRjzbEZVVMVuilh7z8NrEmUmmySTY8FTw==
+	b=BWPHqwQd3IOogY5q+ZJt0sB/PmE+YuL5PMp+9LHbIyMuktcG7VIyZhLX9doC+EsTdx2x
+	 z5/O/golDMalcQU6ez9NHmAARu4Z7zHJSxdNesBd7hLaRnGgjuVT6slHj2nKeZDL9mkzF
+	 7nPlQDXJNpFbcXZo+4IoKnugsIBg5cphDGZOUoTYBY+2li1OImw4CYy7dFGKz5axMbXHZ
+	 6gJdj/Jrga4i8y+duZKy4AtyCA68bb1j6KnubaVvyeGc6pbS/RwhEt2fwpc/0URdnpN3p
+	 K4hoxz9ZiZ/BgK/ixGZhNCbo5GhAmiic0dWkg8ZQqh7rE5AZ9i2F+ty8EEto7rHmUgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797287666;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=qu0UH7ls+V5O6SVp6/SawWRymXpOomxRMdgSNwthqzA=;
-	b=QLnze9gRrrAsq9w3/6GPCUAruqBQRWEwJXKOq/IEqpCIvRiuqSkiw2JFVS7n7jmwX4+0
-	 gbtEjtFt5aJxvsiZywboSy1leprhEL1pPyABfFVeZxwqiP6hUcvdzF3AXeoqFtFLtoGqq
-	 63+bkAQBXfkQ7uygdmVAX8ljLuM8aAeSJJ6K9dwOolSJ82iKZmGjpi1n1vd1D8PgiYITu
-	 hWs8Jc4p8m7dS1P34FPvQ1rlpvoP7+8FhLLTcuczKim9Uaq9enrV/84z0dSuahdQggKHy
-	 TzklCKO0hkwlhveaADH55Mzgl9OCtlzud4RlV2jdBZZVGF4LPToKVheZNA/HLkYHbRA==
+	bh=EpM0gy4watbn2t7oOW4W9qBoBZqsmPi+EcDET1y8+BI=;
+	b=i3GtUpxC0vklNvWSBnymR5DR6rhYBhy6aJzP7i1bag3cMAInsKnuGNZUD3pFYRotDcI/
+	 LXe38gu8R69Yd5cj+JOPNabBcjObkOjOs+9gR6zeSlBLjK8cNACQqnqPN/1xScqP8RKTi
+	 7JNLGlJ3jd2WlXL/YMuujLvu/St/IkJkIWgvmHduriQvdw+Hrq1kCZLaVkXHp/HLkZAY1
+	 v7l91plMsxHWpY2WW5GfXPsHGuPIt52s5w01VLAbq+ExJdKYg4Pue3r0PHmUxPdnwFYh1
+	 SwnfRd1T1yeAxbrnkOIIxhnTivY1DLH/ZGW8EsaVhQcM2Z7GRehGX1CTgNTqyumhnUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=0rl5HNP4;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b="nneLI6g/";
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA24606A321
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA24606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A8D606A32E
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A8D606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=0rl5HNP4
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=nneLI6g/
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNK35CQzlfftZ;
-	Mon, 14 Dec 2026 22:34:25 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNL0Vf3zlfl5d;
+	Mon, 14 Dec 2026 22:34:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797287662; x=1799879663; bh=qu0UH
-	7ls+V5O6SVp6/SawWRymXpOomxRMdgSNwthqzA=; b=0rl5HNP4s5nBnXnjYpQBQ
-	P9OjEuvzbyUYPAL8yDUV9vHzYuqMIFkf1F/TdHl+IRY9ytQjavsH1GqZ2ZjLQuZ4
-	T+pwfO7f3MLJ9t5XM4YnXoBIYo9P/yS54IVBCajyl/gwj+hoJgEUyxvHHLttR/kc
-	cv0G/lRzKxGIqRxmyUUooxI1V7ItqFfMXBU+m4PKUEkksrVFPV7u2gKiwSeGF6uc
-	oETpLzI2DLPgtmTSlRFwTixIUYthD9NMp3TYc1AZqtriEBKbpyN4eZ44Dp8QhEYm
-	M72spQXTVOeRZIAFbUMwJ93Alac50gW8EPt1OItvYSA/0P4ZDTwo7gjBE0E7lfNp
-	Q==
+	:received:received; s=mr01; t=1797287663; x=1799879664; bh=EpM0g
+	y4watbn2t7oOW4W9qBoBZqsmPi+EcDET1y8+BI=; b=nneLI6g/BRXXJLyJrYa3o
+	s5b6QoVFC9j9cpMX2IWe7dRcxZBJkGigGVBC+EFjjc+W3jyTTVIxP368h5wRZco3
+	k+sZadI2+TlDGX7Yj2BoYM1LqmXEeXGqQxV2uoj3vNpVr8bgrdsZiheKyvljMSM3
+	43d2dam7M8GNTr3BfP845sDStjcbYrcVKBfwqcAQxAbt/SddDmjJh1gLpHnsapDs
+	WB/eMLhSI/TZIv05dQj9RrNCFtMZdb/Hdwow9FdgpwVGNgHB77tRPJPlTiBXMely
+	3n6uC8r0p655gDTb7CdwbxuRl04I/rHEY36CnwzZSHqe+zcea3rs/xmt4RJbb7n8
+	w==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id PH9QFzkX_hKB; Mon, 14 Dec 2026 22:34:22 +0000 (UTC)
+ id ItM93h13tgz3; Mon, 14 Dec 2026 22:34:23 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNC6MXdzlfvpq;
-	Mon, 14 Dec 2026 22:34:19 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNF1wjlzlfvqD;
+	Mon, 14 Dec 2026 22:34:21 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
@@ -70,9 +70,9 @@ Cc: linux-hwmon@vger.kernel.org,
 	Benjamin Fair <benjaminfair@google.com>,
 	openbmc@lists.ozlabs.org,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH v2 09/23] hwmon: (npcm750-pwm-fan) Skip cooling device setup when THERMAL_OF is off
-Date: Mon, 14 Dec 2026 14:33:50 -0800
-Message-ID: <381ad5b23b455327657a3ba306236d52349cce47.1797287344.git.bvanassche@acm.org>
+Subject: [PATCH v2 11/23] hwmon: (npcm750-pwm-fan) Use guard(spinlock_irqsave) in npcm7xx_fan_isr
+Date: Mon, 14 Dec 2026 14:33:52 -0800
+Message-ID: <065fca3e7a05d09df358104c5725667a748bb275.1797287344.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <cover.1797287344.git.bvanassche@acm.org>
 References: <cover.1797287344.git.bvanassche@acm.org>
@@ -87,41 +87,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-SENSORS_NPCM7XX only implies THERMAL, so kernels can be built with
-CONFIG_THERMAL or CONFIG_THERMAL_OF disabled. In that configuration
-devm_thermal_of_child_cooling_device_register() returns -ENODEV, which
-causes npcm7xx_create_pwm_cooling() to fail npcm7xx_pwm_fan_probe() on
-every device tree that specifies cooling-levels and disables all hwmon
-PWM and fan tachometer support.
+Simplify npcm7xx_fan_isr() by replacing manual spin_lock_irqsave() and
+spin_unlock_irqrestore() calls across both return paths with
+guard(spinlock_irqsave). No functional change.
 
-Guard npcm7xx_create_pwm_cooling() with IS_ENABLED(CONFIG_THERMAL_OF) so
-the hwmon driver still probes without thermal cooling device support.
-
-The bug was found by code inspection and has not been reproduced.
-
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/hwmon/npcm750-pwm-fan.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
 fan.c
-index fa5daca38d4e..91b39646948d 100644
+index de73112f13c2..7bfcaa9d73a6 100644
 --- a/drivers/hwmon/npcm750-pwm-fan.c
 +++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -997,9 +997,11 @@ static int npcm7xx_en_pwm_fan(struct device *dev,
- 	if (ret)
- 		return ret;
+@@ -492,23 +492,19 @@ static inline void npcm7xx_check_cmp(struct npcm7xx=
+_pwm_fan_data *data,
+ static irqreturn_t npcm7xx_fan_isr(int irq, void *dev_id)
+ {
+ 	struct npcm7xx_pwm_fan_data *data =3D dev_id;
+-	unsigned long flags;
+ 	int module;
+ 	u8 flag;
 =20
--	ret =3D npcm7xx_create_pwm_cooling(dev, child, data, pwm_port);
--	if (ret)
--		return ret;
-+	if (IS_ENABLED(CONFIG_THERMAL_OF)) {
-+		ret =3D npcm7xx_create_pwm_cooling(dev, child, data, pwm_port);
-+		if (ret)
-+			return ret;
-+	}
+ 	module =3D irq - data->fan_irq[0];
+-	spin_lock_irqsave(&data->fan_lock[module], flags);
++	guard(spinlock_irqsave)(&data->fan_lock[module]);
 =20
- 	fan_cnt =3D of_property_count_u8_elems(child, "fan-tach-ch");
- 	if (fan_cnt < 1)
+ 	flag =3D ioread8(NPCM7XX_FAN_REG_TICTRL(data->fan_base, module));
+ 	if (flag > 0) {
+ 		npcm7xx_check_cmp(data, module, NPCM7XX_FAN_CMPA, flag);
+ 		npcm7xx_check_cmp(data, module, NPCM7XX_FAN_CMPB, flag);
+-		spin_unlock_irqrestore(&data->fan_lock[module], flags);
+ 		return IRQ_HANDLED;
+ 	}
+=20
+-	spin_unlock_irqrestore(&data->fan_lock[module], flags);
+-
+ 	return IRQ_NONE;
+ }
+=20
