@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239277;
-	b=MFr1ikZ9zIj95bMD2SgdB8dDnE65n6aJUi4d0bqKehg5Tqmh25arRelN7RTgSYrKC/4q
-	 rrWPhBEZ5dC1AfaRKkVXel+KX7Sw/XRrKG8uXBAO/gBHw41VsUwgeM6UXpvhXL0JiCfyq
-	 +lSgdrrm1UKXBkqH99qJeycw7q54g+oVEJ8T2p1s2jKkKzVRFMPjLlbjkaShkNb9D7n/K
-	 ushZz1ik0UQ8Uogh08vp1N20rlAe1x8MxtTP9W72d3iFh46QoEVHbiod7PSb6Txq8M5e0
-	 +/kaeHcInGSRymy5u7AkXrEQt6Scy3rZwm3lBOg/lgOVBtWcC7JhmoxA6k9xCp7xKAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239277;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
-	b=JxcpdeJ18//IEnGudK3Pi8WvxtD53y53IdytrSGG8HnGsRO5SoPg6l5DcqEZLZYa5LWo
-	 /ZXlV0JUTr180hsIoscjXG3FMkBe4SdMCQMD7V7BnJtBXJ8V3tbsFcefvt/yL7qielbuI
-	 uzYAWq0ISLJNVXxUx8tt3Iyw52VN8OiOR82qgXz0QLUAKo7vshQyVS3fzYrpYE845BlL+
-	 C3buu3VyNKezqbIBnjHXdp0FpQzUmCwfA29bvoKZ0UiX2oJdVWLVij8px5DL0H5m9vGKs
-	 18eaIE1j42Ps/4wAJnKLV0GeV/PPmAuI+ioQdrgGzM2eAVRi3LCMehgCbIGKVeEAQ+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797241240;
+	b=bwMQWHroW61ZiwNNWs8X9WN1onNg3ZP7kMbNZ9yIUMLigGx1aYGXkZaP7YVeXlKadYYr
+	 MvE3D1xdcrV7k0YuUOtwY9k4+Rxp/9QeBdmqgyhhNuoDJpXYME7P5I7QzHhRYJpdoAgYm
+	 YDNGGIHwIyXKV/WY1ZVZ7HChyqh2AKrsHNoKSzwyByJESv2TulY5oFdxL6Yf9J5m9wKKg
+	 x7I5g64jQ07imMb7RZ+kzlnRuSgxWCIwvBCmKP+870N9xpR11Zto1Bi3LjBtumaKs94s8
+	 bCnRLXfbjn72TUOrP0X3ZZg4Hzf+YKSlbIoZdnlgK1CB6lhXLnV+/sIEmIRmRpqqXfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241240;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=c75zTdz/bobVphpdfmLF2+5zc5Iz0lBveM/Nex6JFvE=;
+	b=yuB5SmGbP0A3LSM/04nDmoR88fNIOytu6BNMnIRKKqpTpUOa1LkqGdXil1S2v6ZauzJ9
+	 86fLzVw0YP93SGwL+rGX1whTerY8+CQ71qgH2UwlXAmjT6Xq8r5ufrdZSWtXrdCQObyh2
+	 RB/peekk6CmR8SMo5a2ZFM8WT7qZlGbT5Y8A2k+3c7YduySAAwQcQilTYITE/GxnuyB7q
+	 4XCcONiq0BDcDCYG/qxGEwSmwyu9qRKIMBiNWIGyKlgbWEFML+FLJav/W//loHwnf9eVF
+	 p4Hjhj7wD15QQeRIBrNXQNtEZUN2M0xprE97Pg6YbV8MgARVPxp/qr3uDQtflbxfDsA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iIGf2o/g";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A81606C839;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBB8606A327
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 09:40:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FBB8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB581F01801;
-	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239277;
-	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c6dbaXazNY7d2Fh1dAr2EHI+WkV8/e2mz8JYETIdb5IpAJrteWN9EW8EIMd3zVcQR
-	 S3rWhFC3FWhmsVSIwJCntPJNgVJQ6lx3lJQfw3SQyBdzm2dUMyqC6NKCFmfDRIhpDj
-	 1Ee+G2ReS3ACdkWWkTmhVuoUkrbxwPBvazzqzA/Hu0bxRt3HdNzk1pmlVIuBwXHfNF
-	 K5vi7bYR9wiRR2tFhWndzoHP0KrdbKJpmio9/s71kc1goYoioZyRh+VSHHTjHyfU96
-	 sCpyEYeLMWUUC8EDPE/dnCdGy9BDjkL7PPaDEArfki7wDVn2ZAovdrQV1OaYt5lBGx
-	 S1fieE+8/R9cQ==
-Date: Mon, 14 Dec 2026 10:07:54 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux@roeck-us.net, linux-aspeed@lists.ozlabs.org, 
-	linux-hwmon@vger.kernel.org, andrew@codeconstruct.com.au, 
-	linux-arm-kernel@lists.infradead.org, c_mykolak@mellanox.com, linux-kernel@vger.kernel.org, 
-	ryan_chen@aspeedtech.com, joel@jms.id.au, stable@vger.kernel.org, 
-	billy_tsai@aspeedtech.com
-Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
- publishing
-Message-ID: <20261214-tan-hornet-of-fragrance-f1ff4b@quoll>
-References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iIGf2o/g
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-6804a308d57so2459833d50.3
+        for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 01:40:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797241239; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GTVw2RVxq6yi5QKksQXMZvzSGR/bv0X0AGyFAzh9fCLQMWli7Shot1dUhF2errGafS
+         FsMyisdC5hLGNEpZNmZHViXYIdm5ZfMbBRFVUfHycA59+w4o24OJcWaVICSeQ1NBMf7R
+         SvIJCqHJ1CTUwwHzZZNrdT3pQ/sSsA5jfozcLI4R+I2gKjj21bEILWWGpvGZTsWY9R1k
+         SCMB5Vz0Cid1BfQFdsGLlQV9k3jNWeN/Wu6hT9Gxzw9dGotMEXxCa4fX3qPdqs08Ce6t
+         JUhK3FX/yOl1w/4c5BKKt+6TFyT/8TZ1WOVcLLNDr0o21i82PJ2RoSj6OCTrFOYghufO
+         9UOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=c75zTdz/bobVphpdfmLF2+5zc5Iz0lBveM/Nex6JFvE=;
+        fh=K2ZAg2EXlPurjJLwZ6Jjnx7nHOaxHa1Dnf9/ZNQs+ys=;
+        b=GPqHlUn0DSwh726PMDt6u6x6hNnIPba67bTnBsGeI+9nnOOHV/z6nPI2qvOfGw4j1A
+         PvEkb2z8v4p2wlzlZSOJGcb3iG0wP2LG9FnkLoHOLGTk7KkMZgTGjEP4cw4LyxkglrKt
+         Lsh6Jz5qGL2Xvv78AK2KF6QpbvTSfPN7XyWLydAFxICIkutdBtNsodHod/9naSDAepcb
+         dFtUOe8z0Zus9Ba9EEtgUUPKcA+45ImkNVJElHSYKCvmZPkMA2zHZtS+UOGbkRwLf4FA
+         0yU3FkUbvUTCkjA4A1Zf3KHMd2/sMf0WqAE0kbMcR5JsLPqOTSEW39yVMg5+CKkMDi7J
+         oJNw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797241239; x=1797846039; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c75zTdz/bobVphpdfmLF2+5zc5Iz0lBveM/Nex6JFvE=;
+        b=iIGf2o/gFajDr1EkoVogtshiVvV3QhmpTxrtueAw9+MhmPbbQ10HdU512ffRrZNc3t
+         T13vuoTSyiieauBNkvcO31aPU5Arq7Li6auvJKpYvelJncwJ8DSxcXAYWyhvhd9xFY4n
+         F2hqTk2a/vYAS5Bp1nAZoiZPfnb4lG3XUjLWP4XbtFYm89Z8ezq2fTApDom8LwK9Lat0
+         RCcw0Uy9/uG8XNBSuqQnKwpltJih4IuGYleuErWKIpdFuRBR3raTdflOllvKHW2dM40B
+         BNGUBP5mr8/Z7/68s9B8xHijEHBH7VYbQeMqRPXk8lG4pyNqbNtvThNK9Wq/STz9Xrcp
+         jI/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797241239; x=1797846039;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c75zTdz/bobVphpdfmLF2+5zc5Iz0lBveM/Nex6JFvE=;
+        b=ds6X5E8RpwBcEvibVERNM39jkj3RDeCHFz5kWBZQXBpOHgSEWoYwxb1SuTVKMINsIo
+         rS903keepy6DYzeODAcZJA/SNY97mxAj9YrhjtQr1LpS9eBBz/uMuLgiaz63hjeuhWl3
+         VUCVULrdTI5oohY40q8J7AgkICpxfYvSytZvgxEN2TIJLTnpC8Rh9Z5ewdmPApcLdHKX
+         OGqgnACx5AJj76wnwpI0W6r9h00eBwQ6dXiBwdPJptcQOryZ8soXnhfUHLD+QUpueovI
+         vnJczJiElmE3D29M5Vvz9TerW/rFj+mvHbfWGnCFEs4Ey7a1TdQFdBmPSBmfMe4mL/Cd
+         D7Fg==
+X-Forwarded-Encrypted: i=1; AL+hErFrxo91AVzuZ2iTolrgdCSR5xq2c5apIhJhffRb62njFItZP+aDOak+sKd4DaFhxITDAhRoy58huthfYg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNaXJwkKdWsr3NyAQmjfhgAQYOz9d1F1iS51kFN6RB/vCRz02T
+	K8aZImL/Cao2PSA+bSFx0PlcN6SlVyJH4gRIamOx8OOWokEKxSIlKfhS3EDKkfjwfxqWC/wL1Jm
+	5NDAAeEsXt0wWS9ccnTcWH1I7BXzfeTo=
+X-Gm-Gg: AZFdTZcEUDvGXwlvNlsMNAsD3ySc7Ki6RmaabkThF5kw4sDSAX2gw+bbBlLu+1wqP00
+	EEIZkXQoold/Z3t1sqeMo9DgVhNQJeO0dLxj7tP7RcqL/VlGwSWS7QDb/9bgpZaICd/pV5rfhjU
+	YgEbHZK9NJHHInoz/DEIFmXhBN+CEz5CeWzfpXcZFjCTQAnCgL4Q+FAkkfMeCT6qT71DlZBe0/5
+	b/5gapoI3Pqdp2ofOTHK3AYShXyLBZj98RCkokSiqUDLZSw9bB4YxCRMkhsOkDSMroVoxk399Gq
+	tkOq+s2bGezJmI6YcAZrR+kTgWHIdYG4cPadJSef271aHr0wI6mmINV6vPHFm3HfXKiSogjCNkb
+	H2LdVwI/fh6H4ILib1G2GfQoSRoxzZWRKYDAOEPNwxV2VRWLLs7Yq/VwllxravxteKPJD+A==
+X-Received: by 2002:a05:690e:1699:b0:680:3741:9723 with SMTP id
+ 956f58d0204a3-68067cc1d69mr2418142d50.3.1797241239129; Mon, 14 Dec 2026
+ 01:40:39 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,88 +104,29 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+ <20261209-max17135-v2-2-83c7d4e04dba@gmail.com> <179685379814.65207.2456386783788588697.b4-review@b4>
+ <CALcvxfGgeYzXB0hpvrnk83ByoaUBm2cgsS3B_BM9wrLStrdb-w@mail.gmail.com> <20261212182723.10b9f120@kemnade.info>
+In-Reply-To: <20261212182723.10b9f120@kemnade.info>
+From: Michiel van Beers <michielvanbeers@gmail.com>
+Date: Mon, 14 Dec 2026 10:40:27 +0100
+X-Gm-Features: Aa3M54q1lEQ7O0IYCnLCfNnbn-JRu9n-2XKPdXQW4tSP9_x2cb4K0FIxs71LWyg
+Message-ID: <CALcvxfGBD_fB49EPPpn7M2yMyCBubHCV0fARYP9LAeD6Do4=Kw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] regulator: Add Maxim MAX17135 driver
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	Pablo Mazzini <pmazzini@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Sat, Dec 12, 2026 at 6:27=E2=80=AFPM Andreas Kemnade <andreas@kemnade.in=
+fo> wrote:
+> There are differences here, while FP9931 and SY7636a do not have
+> calibrated values in nvmem. TPS65185 has.
 
-On Sat, 12 Dec 2026 12:19:15 +0800, Yuanfu Xie wrote:
-> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-> core with devm_thermal_of_child_cooling_device_register() before assigning
-> cdev->priv and cdev->pwm_port.  The registration reaches
-> thermal_cooling_device_add() and completes device_add(), so
-> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-> cdev->priv is still NULL: cdev is a zeroed devm allocation
-> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-> dereferences cdev->priv to store the fan control value and crashes:
-> 
->   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
->   Write of size 1 at addr 000000000000004e by task sh/81
-> 
->   Call Trace:
->    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
->    cur_state_store+0xe1/0x140
->    kernfs_fop_write_iter+0x1f3/0x2b0
->    vfs_write+0x5fd/0x7d0
->    ksys_write+0xc9/0x160
-> 
-> The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-> pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-> uninitialized priv pointer.
-> 
-> Move the two assignments ahead of the registration call.  They depend
-> only on the function arguments, not on the registration result, and no
-> failure path between them needs to undo them, so this only removes the
-> window without changing any other behavior.
-> 
-> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Tested on Linux 7.4-rc6 (292ac9b693fa, KASAN): with the unmodified
-> driver, a write to cur_state during the probe window crashed in 3/3
-> runs with the null-ptr-deref above; with this patch applied, the same
-> trigger succeeded in 2/2 runs and no splat appeared.  The window is a
-> few instructions of driver code on real hardware, so in the reproducer
-> it was widened to 1000 ms with a kretprobe module on
-> devm_thermal_of_child_cooling_device_register() and the device was
-> injected through a device tree stub; the target driver itself was
-> never modified.  The patch also applies cleanly to torvalds/master
-> b83b037f934e and to the mirror master e844957d (no runtime test
-> there).  A reproducer is available on request.
-> 
->  drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
-
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
-
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
-Best regards,
-Krzysztof
-
-
-
-
+Thanks, good point. I'll use the TPS65185 as the reference then.
