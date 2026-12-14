@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797287668;
-	b=UOqeqgMdDqEDb9XwTzx0wOYfRRuYrjiPW+2eGVjrTe8j8/Q1/fFHGzKNbSOz3/QDViJz
-	 2iP1dmDJbFzhkufKgUom7KaH0YjV6JpV7wrFExEebWQeb0pbBcXBgvqgrkYWPEMByMicJ
-	 cc35scXQ+cAS+DNYJMAsLJVpbJ2Wy2bJUSvhVtHN9RZG1RPgv+PZw10U9y1kHluJ6b5GD
-	 +LQK4d6silYsp1tCwKNUk81p5Jjmy+yVRb/Aa2hhU6Nt9eMlJ+64zsywOLONp8Rcp98u2
-	 k6DFCl0M1mgT8KF5M//vdBhHQ8UkInzxa2+Sv8jsILi5PpFoqjyZC5i/hBZJbU3eEIg==
+	b=YS3cu+1UG4IuEFv1tOOV09ZactKxjFbTq1HXfNfViHEPR0zCve4kujhn1lFydlADSMRi
+	 gFAVxPcCrnCOhQoX8uFW3X6d7+WEiBDkdhN6P5u/bhPkPajfEOqG+u6J03+SolCWf/3Dc
+	 Of7Jr1zhVSKIuETg69pP1kDpv/P2pPIM2hdd/1TUgxnGDWEcqOa8K93a+gT2SYjds666z
+	 LeDPwphBJXa9AZ5ZqgdTEA2WS5qQ3QE/mDt1m/HECivMYUJqATWxqt1TS2cl88Jr/74+S
+	 74DzJRCwAKedZUfqJ4yQ/91u6Ay+UOYw/Z8ZPEXSifUOjvJgAReN6V0XY6TSdVLB1iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797287668;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=y5XE8rh6YbIpT7sY0ubR8P82WrLPa2YkigVwS4ZS0lY=;
-	b=5hbd96OEwIGU9YC3ZQPoJ59DTBQfZEbXCyIsaMeN1Kj4uZYZwFRSAjsFbwjqNPd4vUwg
-	 sOPrXmKfB7eDjNZkL9I/oX3l7QnJeqxixsj8YTzNcWMD55oZt32nsmjxK9WeqhsW5hORC
-	 mzb9PDhV7Ba6DA/JzRIVC0vsDDQyg1D+n+JFtJp3t52EnbTvpQkHfrAblUFMDj6lB1d2U
-	 cMEi5WJT2vJNNYgh1t8I7kpXWVOl4MdAdzw8CH3WncJzxTsrwNW5AkWy0pllL2vGXoeTx
-	 XVSYEkZjiMnjY9vxXVSWAlWm2BmTnLXBI1x9edPy9EQg3r9AvXwO0Puybhmq0+zvfcg==
+	bh=7MolpEVsCdaF1p0WPNI7SXZENd19bSNzEFSB3JQ5sQM=;
+	b=KJ8MJYHntJN+w7li5zEfGv2XwrkP96kKoi/k79Od0yxKbTUDX/Uf4QjMLqRvFuzZSU91
+	 br5YGkpueMNsWvTVmyptXmMo/w09Y/xNq6yYeOUjXpFXSZjGc3eaO5QLRp8Q0VwIl6XsB
+	 O5Weq2B+ssuNiFIeVyUQ291kG8lkOY1u+H+/e+lAmGjJWWaHTNXcR+GgzhN1QklvmNgK8
+	 XXc3z/rag2hFqJvZwSnP1LrBAAsSc9fqLm8AaCWEfGriO9l1+3cWUsZSzPdcRQ0XmMvVt
+	 mTzhwBm+IYVWTEpJdaFL4b831q5RDKTYJI1W6h9AHPKsoUDvRltUYNeuaIYS1m6nYDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=EkFpYgTA;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rAcJAJGC;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD02606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC98606A31D
 	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AD02606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC98606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=EkFpYgTA
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=rAcJAJGC
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNM5PfNzlfl5x;
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNM6mlGzlfvps;
 	Mon, 14 Dec 2026 22:34:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797287665; x=1799879666; bh=y5XE8
-	rh6YbIpT7sY0ubR8P82WrLPa2YkigVwS4ZS0lY=; b=EkFpYgTAeIxeCns+ickOi
-	hsnM/brD0Molc86LT+HT05+WFd766rMnyAnoQ0M2UXjzZ+3FVrIHQYFcqR9psCgL
-	N4mQF6Kp0/bBNUTKYElYG2HkrG1Idt8wBCidg7hDxlh6bB11E/SaV8jwYJ6v+CXD
-	LhKToKbxiiNv0OHp+tsMBr4aeMCoAjXsbGIc4vNq5WOKL9+0YqMHGXbot6zc45Sz
-	3+9qpsF5spZkjTs9pDFgsjpWjS2cxixANe/Uu/Qb5EdUBmz/oNay8Jcy9YiTiCxN
-	niPSDo5/dahISTvKn94rzeBRDZxY8rIG73SQsd7EB/TIqxiGZsitmbkuZLaRP/xW
+	:received:received; s=mr01; t=1797287664; x=1799879665; bh=7Molp
+	EVsCdaF1p0WPNI7SXZENd19bSNzEFSB3JQ5sQM=; b=rAcJAJGC87b9Fjd5eAp8d
+	6nrt8F2M0jqxM1053q+3PAEXl3F6gks0bfgoPTjMAMmMohbeW054keyfMdsVGNcg
+	0rUAQE8QAn6zV9K4fw5nd76AcvWbR3wAz3A8MQPqwN7WVfyR5lkblE26JswsscLd
+	S02WOImajaPIWMKJ+De9GeG+NhcYVQ7U0P5SG4OTJChV8UU9GyIFBYwKyz4NXJsi
+	rFvUKC1A/g576tC6IGwOlBY/e0xzyDDn4s2GzBdZqmkksyx9zRgOxoHSYHClGOZl
+	kyCkUnFLzp0peCUaEtIvxHtu8K56kqdkt7B5juIcRy4VngRbs6XmrFV/kWxWUZGJ
 	g==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id Lgc_hwoZyptT; Mon, 14 Dec 2026 22:34:25 +0000 (UTC)
+ id nH5JeCIOyfmf; Mon, 14 Dec 2026 22:34:24 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNJ525Yzlfvps;
-	Mon, 14 Dec 2026 22:34:24 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFNG4ZmNzlfvq2;
+	Mon, 14 Dec 2026 22:34:22 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
@@ -70,9 +70,9 @@ Cc: linux-hwmon@vger.kernel.org,
 	Benjamin Fair <benjaminfair@google.com>,
 	openbmc@lists.ozlabs.org,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH v2 16/23] hwmon: (npcm750-pwm-fan) Rename _data parameters to fix -Wshadow
-Date: Mon, 14 Dec 2026 14:33:57 -0800
-Message-ID: <5a2f981d207b7255b11f91a1ed976d37604d1cd9.1797287344.git.bvanassche@acm.org>
+Subject: [PATCH v2 13/23] hwmon: (npcm750-pwm-fan) Pass fan_module pointer as IRQ dev_id
+Date: Mon, 14 Dec 2026 14:33:54 -0800
+Message-ID: <5e35ebea24b32e882da6ef225c1549e27fd8ca4d.1797287344.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <cover.1797287344.git.bvanassche@acm.org>
 References: <cover.1797287344.git.bvanassche@acm.org>
@@ -87,48 +87,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Rename the _data parameter in npcm7xx_pwm_is_visible() and
-npcm7xx_fan_is_visible() to drvdata to avoid shadowing the global _data
-section symbol when building with W=3D2 (-Wshadow).
+npcm7xx_fan_isr() computes the fan module index as irq - data->fan_irq[0]=
+,
+which assumes Linux virtual IRQs returned by platform_get_irq() are
+assigned sequentially starting at data->fan_irq[0]. If virtual IRQs are
+non-contiguous or lower than data->fan_irq[0], the interrupt handler
+indexes out of bounds or locks and services the wrong fan module.
 
+Store the parent npcm7xx_pwm_fan_data pointer and module index in struct
+npcm7xx_fan_module, initialize both before devm_request_irq(), pass
+&data->fan_module[i] as dev_id, and drop fan_irq[] from struct
+npcm7xx_pwm_fan_data.
+
+The bug was found by code inspection and has not been reproduced.
+
+Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/hwmon/npcm750-pwm-fan.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
 fan.c
-index ac0ccb6fae48..30038b5388b4 100644
+index ad4b8786ac6a..c06b40a3ab9f 100644
 --- a/drivers/hwmon/npcm750-pwm-fan.c
 +++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -545,9 +545,9 @@ static int npcm7xx_write_pwm(struct device *dev, u32 =
-attr, int channel,
- 	return err;
- }
+@@ -182,8 +182,10 @@ struct npcm7xx_fan_dev {
+ };
 =20
--static umode_t npcm7xx_pwm_is_visible(const void *_data, u32 attr, int c=
-hannel)
-+static umode_t npcm7xx_pwm_is_visible(const void *drvdata, u32 attr, int=
- channel)
+ struct npcm7xx_fan_module {
++	struct npcm7xx_pwm_fan_data *data;
+ 	/* serializes @dev and fan tach register updates */
+ 	spinlock_t lock;
++	u8 module;
+ 	struct npcm7xx_fan_dev dev[NPCM7XX_FAN_MAX_CHN_NUM_IN_A_MODULE];
+ };
+=20
+@@ -206,7 +208,6 @@ struct npcm7xx_pwm_fan_data {
+ 	/* serializes CMR/CR updates from hwmon and the cooling devices */
+ 	struct mutex pwm_lock[NPCM7XX_PWM_MAX_MODULES];
+ 	struct npcm7xx_fan_module fan_module[NPCM7XX_FAN_MAX_MODULE];
+-	int fan_irq[NPCM7XX_FAN_MAX_MODULE];
+ 	bool pwm_present[NPCM7XX_PWM_MAX_CHN_NUM];
+ 	bool fan_present[NPCM7XX_FAN_MAX_CHN_NUM];
+ 	u32 input_clk_freq;
+@@ -491,11 +492,11 @@ static inline void npcm7xx_check_cmp(struct npcm7xx=
+_pwm_fan_data *data,
+=20
+ static irqreturn_t npcm7xx_fan_isr(int irq, void *dev_id)
  {
--	const struct npcm7xx_pwm_fan_data *data =3D _data;
-+	const struct npcm7xx_pwm_fan_data *data =3D drvdata;
+-	struct npcm7xx_pwm_fan_data *data =3D dev_id;
+-	int module;
++	struct npcm7xx_fan_module *fan_mod =3D dev_id;
++	struct npcm7xx_pwm_fan_data *data =3D fan_mod->data;
++	u8 module =3D fan_mod->module;
+ 	u8 flag;
 =20
- 	if (!data->pwm_present[channel] || channel >=3D data->info->pwm_max_cha=
-nnel)
- 		return 0;
-@@ -586,9 +586,9 @@ static int npcm7xx_read_fan(struct device *dev, u32 a=
-ttr, int channel,
+-	module =3D irq - data->fan_irq[0];
+ 	guard(spinlock_irqsave)(&data->fan_module[module].lock);
+=20
+ 	flag =3D ioread8(NPCM7XX_FAN_REG_TICTRL(data->fan_base, module));
+@@ -1097,19 +1098,22 @@ static int npcm7xx_pwm_fan_probe(struct platform_=
+device *pdev)
+=20
+ 	for (i =3D 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
+ 		const char *name;
++		int irq;
+=20
+ 		spin_lock_init(&data->fan_module[i].lock);
+=20
+-		data->fan_irq[i] =3D platform_get_irq(pdev, i);
+-		if (data->fan_irq[i] < 0)
+-			return data->fan_irq[i];
++		irq =3D platform_get_irq(pdev, i);
++		if (irq < 0)
++			return irq;
+=20
+ 		name =3D devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
+ 		if (!name)
+ 			return -ENOMEM;
+=20
+-		ret =3D devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
+-				       0, name, (void *)data);
++		data->fan_module[i].data =3D data;
++		data->fan_module[i].module =3D i;
++		ret =3D devm_request_irq(dev, irq, npcm7xx_fan_isr, 0, name,
++				       &data->fan_module[i]);
+ 		if (ret)
+ 			return ret;
  	}
- }
-=20
--static umode_t npcm7xx_fan_is_visible(const void *_data, u32 attr, int c=
-hannel)
-+static umode_t npcm7xx_fan_is_visible(const void *drvdata, u32 attr, int=
- channel)
- {
--	const struct npcm7xx_pwm_fan_data *data =3D _data;
-+	const struct npcm7xx_pwm_fan_data *data =3D drvdata;
-=20
- 	if (!data->fan_present[channel])
- 		return 0;
