@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267210;
-	b=IqpTUsjLV6ILJE4ErF09BKapirvl/ivI7bqR34JJHYTemeXoktUPpajHX7COHkCT1yCy
-	 UlraKdjrm3bGGi4HB5OP3Fdf3sG6TJ9vpdAp7TdVo0jifwU1dBlJ1P6ikHOKqPz3Q/xdB
-	 gAcxwJIbQoipizR3I0Zt4XdgUrmzodTzoTrTJUzT/WXCyZCxgFq4oPQayVSzSIHo4+Y9p
-	 QlX7pSv8J0yGGs5P7ao/tdQjZrxlZUkCXEvlXjqzJZFob2H6fDxGzfIvaFxrFzOIi69pr
-	 tMfhojRXiQioTTbO+KWpk893p1uZrCEjZVZ1NVyW93NA3bLM7Noxrcrrmkl3ag3Sdaw==
+	t=1797267221;
+	b=d5PMa+WTYuJ76KLfG3fwdcpZ/CanciuAqs4ZaFMLFDCvyQbxAbWhtlJxq9fPW4/eWS/Q
+	 m6ToRnanYzqy7L9PtNibzro0UR4VtjwTgoM1fNiH3wOn9cdmkRIKA5TF5RtEUwoYyLsV1
+	 mn7dzPTs5/2Y5K2MbNzLlup1Xp+0XS/bgBRR+TXBqOVWtHTFgXi7D/8pjVNGLPb+TM8/N
+	 cVYiS27NkvBhZ1cfiqwW0h6W2CALwBjAPip1Wws7shr6ScIySPSuRs7CA2DC1/OXBzR/d
+	 o4SRnu8HNXMU1gR05jaYzv1z7mVvWCaNC0/SKE3AA4KsXHtl4oGpsiXtXozoMb8hatg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267221;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=k0mqKDg3kr8dtjWVWP+SN2glvX9nSo/+UtS4Vzb7X04=;
-	b=E+hJuFltQs3quJMFEE/+zZ00OrW5/wos3GE9uhitwKfeECVXAgiqz+l7fL8Q7f2JDNgW
-	 hXsPvkxLVl3p0SRLQAIEnNQgK04hjsWtO/7tK/bVepf9+rITjKzvBv7lghoS9G0vpgOXg
-	 KNPecqRTDqpJ8tSM8MX82UNBLeBAO2c2MOVfuL70LEqhuIm2US5s0/AYjfOVYtby/gMRL
-	 lRi9HmDNgDVqR81vo1ODB/hQuRKzrI+IAKSuZZe3rN35J+bhzFOpkKzG0lDNmci6uXWqg
-	 dQuS80ZQsyHMnIDdNrT6P35rfHPlzQ2/wW85Ys5W1HFbUnbvlUfMw4ZCBnE6BovhSkg==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0Xk9lCfIMptZJCLuIBa2DeSLo7Y5sawgla35219DhZw=;
+	b=uzIW+VNSBDP5mn2E6QXPbCOBpyjzndNrBVqkGCYZg9/XcoXUQSaGn84ido67uKLQE/BP
+	 pBKs+JWwxeV3k8YzrE9Dle+dakjsbS9t5ipRVUQE2Bs5jyFVQ3gncVp2hufR9fvE87LKC
+	 bKkoLX/N+Dka1+0czZ7XYWud3j4Nq1hevn8PZaCPlYw8sChvMj8kNeLJu3yOU3hUX+Fab
+	 KiwU/GuvUBzfekmONgv36V27BKrisv0GUl66Uxf6dsQR6ASTnSqGvGGhcHbXi1u5P8hLD
+	 U80J/j+KDBpRFP6gdLdfAEOyILgWg+MW3PWPBbTUO0bJ/Y39xF6cTocL7WD047x9P1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HruXENQ0;
-	arc=none smtp.remote-ip=91.218.175.38
-Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W0c3hcca;
+	arc=none smtp.remote-ip=95.215.58.45
+Received: from mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8ED606A32C
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 16:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB8ED606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B46606A31D
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 16:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B46606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HruXENQ0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W0c3hcca
 X-Envelope-To: linux-hwmon@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TYd25JZpPtiogqfR2FTgaOpzPA1i6ethiIMkfwZlGH0=;
+DKIM-Signature: a=rsa-sha256; bh=Ew3/tWSWpkc3yHms+c0BfZQY9qYQFyphRRtdqP6oKMY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797267207; v=1; x=1797872007;
- b=HruXENQ0S/Ie0SD3o5O4Rnr98YPH+hJmUYINvVwOA55FyiW43RYYwCDzW+kfL7D+Jwc5hZfR
- UP4NTDhycA6ah3uLDiE/9f2QLXzIdLAVn22j7d8L8Ec7vtVdWWGjdBUOXMxyufF8Mn3RkHveB0d
- uewAXkl/xZZ0Ye2YKewOud5M=
+ t=1797267219; v=1; x=1797872019;
+ b=W0c3hccaMfyn4WdL994Fk4IfrRPML8JURD073r5ev6aSmgK2dAPEp0Ck2qjAuuMr7Qv2S54I
+ 1fkF6XcL8n2Of/gAcvC6fWkWVf9TOnGiCvXdlfqTD8N4Q2/RygZ157gm1LNWRhfvQc5r/II9hcR
+ 9BK9Yov529eBIeINtgqHfS68=
 X-Envelope-To: linux-hwmon@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7ba456d095ce1acf;
-	Mon, 14 Dec 2026 16:53:27 +0000
-X-Mizu-Trace-ID: 7ba456d095ce1acf
+Received: by smtp.migadu.com with ESMTPS id 7bedf4b33ce20777;
+	Mon, 14 Dec 2026 16:53:39 +0000
+X-Mizu-Trace-ID: 7bedf4b33ce20777
 X-Migadu-Flow: FLOW_OUT
 From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 To: Guenter Roeck <linux@roeck-us.net>,
@@ -65,10 +66,12 @@ Cc: Stefan Wahren <wahrenst@gmx.net>,
 	Chia-Ping Tsai <chia7712@gmail.com>,
 	yphbchou0911@gmail.com,
 	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH v3 0/4] Add Raspberry Pi RP1 ADC support
-Date: Tue, 15 Dec 2026 00:52:51 +0800
-Message-ID: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
+Subject: [PATCH v3 1/4] dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
+Date: Tue, 15 Dec 2026 00:52:52 +0800
+Message-ID: <20261214165301.24998-2-cheng-yang.chou@linux.dev>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
+References: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -80,96 +83,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds a DT binding, a hwmon driver and the DT nodes for the
-ADC in the RP1 I/O controller on the Raspberry Pi 5.
+From: Stanimir Varbanov <svarbanov@suse.de>
 
-I have picked up v1 series from Stanimir with his agreement and kept
-him as the author [1].
+Add a binding for the ADC in the Raspberry Pi RP1 I/O controller, a
+12-bit SAR ADC with four external inputs and an internal temperature
+sensor. The binding also describes the ADC interrupt and DMA request,
+which a polling driver does not need.
 
-This series is based on hwmon-next, commit d68da30432cb.
+What the external inputs connect to depends on the board, so the
+binding includes #io-channel-cells, which lets a board describe devices
+that consume them. The hwmon driver added next does not provide these
+channels to other drivers, but an IIO driver could, without a change to
+the binding.
 
-Changes in v3:
-- dt-bindings:
-  - Use RP1_CLK_ADC in the example. (Stefan)
-  - Use the vref_3v3 label of the rpi-5 dts in the example.
-- hwmon:
-  - Use (C) in both copyright lines and BIT() for the CS bits. (Stefan)
-  - Mask RESULT to its 12 bits. (Stefan)
-  - Enable the temperature sensor once in rp1_adc_hw_init(), not on
-    every read. (Stefan)
-  - Power down the ADC and the temperature sensor on suspend and
-    unbind. (Stefan, Sashiko)
-  - Wait for READY after enabling the ADC. (Sashiko)
-  - Scale in microvolts and round, instead of truncating to
-    millivolts. (Sashiko)
-  - Use pm_sleep_ptr(). (Sashiko)
-  - Add me to the authors in rp1-adc.rst.
-- rpi-5 dts: name the regulator VREF_3V3 and explain in a comment why it
-  is a fixed regulator. (Stefan)
-- Link to v2:
-  https://lore.kernel.org/all/20261213171445.85910-1-cheng-yang.chou@linux.dev/
-
-Changes in v2:
-- dt-bindings:
-  - Add #io-channel-cells. (Conor)
-  - Describe the ADC interrupt (required) and its DMA request
-    (optional).
-  - Fix the typo in title.
-- hwmon:
-  - Explain in the commit message why this is not part of
-    raspberrypi-hwmon. (Guenter)
-  - Avoid 64-bit divisions, which do not link on 32-bit ARM. (Guenter)
-  - Drop the mutex, the hwmon core serializes the callbacks. (Guenter)
-  - Use devm_clk_get_enabled() and
-    devm_regulator_get_enable_read_voltage(), drop .remove(), so the
-    hwmon device goes away before its clock and supply. (Guenter)
-  - Add Documentation/hwmon/rp1-adc.rst. (Guenter)
-  - Report in*_input in millivolts, not raw ADC counts.
-  - Enable the ADC before registering the hwmon device.
-  - Use hwmon_ops.visible instead of .is_visible().
-  - Drop the unused register definitions.
-  - Drop the error message after devm_platform_ioremap_resource(),
-    which prints its own.
-  - Set up the ADC registers again on resume, in case RP1 lost power.
-  - Sort the includes.
-  - Kconfig: allow COMPILE_TEST, sort next to SENSORS_RASPBERRYPI_HWMON.
-  - Add me to MODULE_AUTHOR.
-- rp1 dts:
-  - Sort the ADC node by address.
-  - Add the ADC interrupt (52, from the Raspberry Pi downstream rp1.h).
-- rpi-5 dts:
-  - Move the vref regulator and the enablement to bcm2712-rpi-5-b.dts,
-    as the -ovl-rp1 board variant is gone.
-  - Use a generic node name for the regulator.
-- Add a MAINTAINERS entry with Stanimir and me as maintainers, and
-  add me to the binding maintainers.
-- Link to v1:
-  https://lore.kernel.org/all/20250925000416.2408457-1-svarbanov@suse.de/
-
-[1]: https://lore.kernel.org/all/9df1cbb1-0fb2-4d4c-b243-d761173d7419@suse.de/
-
-Stanimir Varbanov (4):
-  dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
-  hwmon: Add Raspberry Pi RP1 ADC driver
-  arm64: dts: broadcom: rp1: Add ADC node
-  arm64: dts: broadcom: rpi-5: Enable RP1 ADC
-
- .../bindings/hwmon/raspberrypi,rp1-adc.yaml   |  66 +++++
- Documentation/hwmon/index.rst                 |   1 +
- Documentation/hwmon/rp1-adc.rst               |  36 +++
- MAINTAINERS                                   |   9 +
- .../boot/dts/broadcom/bcm2712-rpi-5-b.dts     |  17 ++
- arch/arm64/boot/dts/broadcom/rp1-common.dtsi  |   8 +
- drivers/hwmon/Kconfig                         |  11 +
- drivers/hwmon/Makefile                        |   1 +
- drivers/hwmon/rp1-adc.c                       | 268 ++++++++++++++++++
- 9 files changed, 417 insertions(+)
+Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
+Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+---
+ .../bindings/hwmon/raspberrypi,rp1-adc.yaml   | 66 +++++++++++++++++++
+ MAINTAINERS                                   |  7 ++
+ 2 files changed, 73 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
- create mode 100644 Documentation/hwmon/rp1-adc.rst
- create mode 100644 drivers/hwmon/rp1-adc.c
 
-
-base-commit: d68da30432cbe77e9daf2f95e84d9aa3900e0cf0
+diff --git a/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml b/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
+new file mode 100644
+index 000000000000..5058af2cd214
+--- /dev/null
++++ b/Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
+@@ -0,0 +1,66 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/hwmon/raspberrypi,rp1-adc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Raspberry Pi RP1 ADC
++
++maintainers:
++  - Stanimir Varbanov <svarbanov@suse.de>
++  - Cheng-Yang Chou <cheng-yang.chou@linux.dev>
++
++description: |
++  The RP1 ADC is a five input successive-approximation ADC with 12-bit
++  resolution (ENOB 9.5-bit) at 500kSPS. It has four external inputs
++  and one internal temperature sensor.
++
++properties:
++  compatible:
++    const: raspberrypi,rp1-adc
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  dmas:
++    maxItems: 1
++
++  dma-names:
++    items:
++      - const: rx
++
++  vref-supply:
++    description:
++      Reference voltage regulator 3.3V.
++
++  "#io-channel-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++  - vref-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/raspberrypi,rp1-clocks.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    adc@400c8000 {
++      compatible = "raspberrypi,rp1-adc";
++      reg = <0x400c8000 0x4000>;
++      interrupts = <52 IRQ_TYPE_LEVEL_HIGH>;
++      clocks = <&rp1_clocks RP1_CLK_ADC>;
++      vref-supply = <&vref_3v3>;
++      #io-channel-cells = <1>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 72156e5c1f1b..9b69ba3a6dde 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23457,6 +23457,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/media/raspberrypi,rp1-cfe.yaml
+ F:	drivers/media/platform/raspberrypi/rp1-cfe/
+ 
++RASPBERRY PI RP1 ADC DRIVER
++M:	Stanimir Varbanov <svarbanov@suse.de>
++M:	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
++L:	linux-hwmon@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
++
+ RASPBERRY PI RP1 PCI DRIVER
+ M:	Andrea della Porta <andrea.porta@suse.com>
+ S:	Maintained
 -- 
 2.56.0
 
