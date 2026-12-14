@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797278904;
-	b=nzlXh/c93qtu0gEmHNk9tICxeoyn1H//qNbr+WPmzcQ1GN9BMDE1f1ReiHjFOETzeJYQ
-	 dYqdpxslU2jS7FeeMQ6PKzXkCDDVp0FZ33WxMs24sSxNfiQ6y9e7V54FONvOzdY5hieSw
-	 9rYhiMWMY2aezhgoNG/qxlh50OZSm7SjPKRAs3hDkABZDsoykGQXf22BcEeaXcjHEGhtc
-	 7WNd2WePhNttKNqychKwNSCTwIY4e+abrh/BS3eJv32l+AA5CSq6PFKpSCNoItrMAzlBO
-	 W2T/dQpHwhV9KHAOZrygBn0Q3EUmVfSX16XSuklrsgnz8HGdwfJhhz+Wm3kzwE7JfwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278904;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=935W8HVMBpLvWv3/y8z7plQuMcR2tzdC4pXMbcOhXgQ=;
-	b=gI57sxIxrP+daN5WZggIlYtVTM1gY1qRmCeriXo5M4LIrgsCJ37U8ofEHGB8FO2XoXTa
-	 tFR4YgDevYDNp52RZ4ifAJzHRIvjCLpxCiDznB8p/LnqoZCJdUSVnIk0xiGRTP2aycRCg
-	 RHp7OngWpCV6kekfBhhcGptUuzZFVJiE0PFoT9PbQTJSoEm41GMWFItWFfQTgWgOKSac6
-	 dzV5bHEFQqDEu7C1Ifg9utfRtGLkLURRDhRMREP1LLHwZAxwcC+wtg77shaxLr2FraH/0
-	 1+S8JI1kgaBg3lFoBTiKXePHmdD2Se8ckeYb1r9O/opoRdLQx+Oryqk2Jn3CbJca0ZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amperemail.onmicrosoft.com;
-	spf=pass smtp.mailfrom=os.amperecomputing.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.75
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11021075.outbound.protection.outlook.com [40.107.208.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797280219;
+	b=FjKAKzvborPYTkYbSuIxAhSo9h93SgW5da+Yl6/L9lZSqZtwQBl9YpcPGG40EidDb0A0
+	 R7SQSQUk3eKQRs0vQqqdK4siASxHy5KBTIHd34/v6fxW/m+h3fd70aFdNNp5HRFQ8RzO9
+	 0e9pXuY7zGpMjFlOEky0eJKI0tB0AhTnNAvDkT7dY+9CvpCJpCTzycRI/mYTS9R4bqHFC
+	 R3VRM+yWrXKDBNPFwCISJUMtQw96p9v+z+NDCkAHKjHn/A3prWimrVNIvtbrGtGQQp8iP
+	 D8AqWQn2oNcAX3iewGMx3xw8S0qfYSHYQOpeiCXhkqceKhxmUMXGeKlbr11iRVJSyfw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=heCqDZGR1eBXnPmnGNMb9FfA1qE8LBz4/uoq3re5U4E=;
+	b=nyJbV9wnBo/9ibwddvt5OwCVn8Urb4lNUj1QIohefLc5h71CBQeJ9j1BXSByk61tFPQH
+	 7773sxjOwePxzRBuKtuXBlXAnCmXTMJ2uH0niQ4b93PS3cGgGIAO/qesFdnMiQDHUrz9+
+	 rIRwRvubEszXO2hbzwg3smc0O/p4FFKETX/Jpjb3eFr+Jo3wfKASAjHU4QqahRhsxnncn
+	 HalSRZ/PQ87d0fZhpjquLDeAALtfDj4kIjodm3WGiG9oLtgOKSOqnpV2hdpQgd56oYWWQ
+	 j14rSIypL/SSs6bg6v5deFgeCavH1FZzP7Ud3s8C83tCTwS3Jxyl5EAxrdoXI4ZfA1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="e9scF/Nr";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C57606A322;
-	Mon, 14 Dec 2026 20:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C57606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amperemail.onmicrosoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=os.amperecomputing.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yaJyoaSWYdUNgc4rEpSSHxK0B4qVNkwCtYeMk4QzziDx6ZfQT/8vauErzdsmjHAPv1MbuFGq+R5d3g6Nd6h5qjA+g2pKDq/P8hNHU1FmJLrRLk4V57pp9L1n7ZVIZfdkdX+v9qnra6ZdbBhJd+g6n2xCAOHZOkH90nZqf0fAXL1i2uxC9y8IjRuTp9b5gecBtAkhC58IzvGwtuCcHGSESWp9Yr0TXv2e7hNKAww0bR333SIxeihuLTldCfx+jNRPXj/PYSH3JJrF0jaLeUoxy2TBQ1xFCTaZ/HZQomVYyptJpixbewiabPagsWwPXwIyGv6edStMe2iHKtyOuTfYYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=935W8HVMBpLvWv3/y8z7plQuMcR2tzdC4pXMbcOhXgQ=;
- b=JdVObwZitpuRaUDFB1I7qFrBI7ksuTWzu4kc46+G+yA9dxdzmcYb6n+HyZyG1GBz/jPQ5xjBkiQ6Az/WcAujZiOi3xf5n5ZRFdbxJtoh8r4iCAzlpw4I7heu9EozeWrzKeLzuZR7yBrr3NS5KJ88Mv771eayDM/woie22xXu/MwPRj4owEv2rQnjOC0oq1hOS6J/u0hYHIMuWOallStdkmZF5kPOD51nh3cFgvIw1O66KmjBP3xiYPlCraJNY/9dS4LJgHNhtVefu24DVOeuYv9ye70dQ9N24HJEsGrVX5r9sd/6CD3I4F4fn1MwPaMhitP90WFwToZs107VQi8Nvg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=os.amperecomputing.com; dmarc=pass action=none
- header.from=amperemail.onmicrosoft.com; dkim=pass
- header.d=amperemail.onmicrosoft.com; arc=none
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5612606A33E
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 20:30:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5612606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=e9scF/Nr
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so322805e9.1
+        for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 12:30:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amperemail.onmicrosoft.com; s=selector1-amperemail-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=935W8HVMBpLvWv3/y8z7plQuMcR2tzdC4pXMbcOhXgQ=;
- b=E4teNddJs311o2hiLUI2fxC6CGgNsyJbMQ321eqP4eI8vhc9z2MToBrV5VLBQdZJRmOiT0UAE7De9aKoob3ZYcMgLpTe5h5d78APpvdZKA+cfA6BnuS9DPynzeyxamzwbJHg4v5+V4NuiVhFd+id1DfoB+2WLEFoh5Cvsd3eAt8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amperemail.onmicrosoft.com;
-Received: from LY0PR01MB165754.prod.exchangelabs.com (2603:10b6:404:212::11)
- by PH8PR01MB999822.prod.exchangelabs.com (2603:10b6:510:3c3::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.7; Mon, 14 Dec
- 2026 20:08:20 +0000
-Received: from LY0PR01MB165754.prod.exchangelabs.com
- ([fe80::76a1:3b69:a2fb:3b2b]) by LY0PR01MB165754.prod.exchangelabs.com
- ([fe80::76a1:3b69:a2fb:3b2b%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 20:08:20 +0000
-Message-ID: <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
-Date: Mon, 14 Dec 2026 15:08:18 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
-To: Sudeep Holla <sudeep.holla@kernel.org>,
- Adam Young <admiyo@os.amperecomputing.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org,
- linux-hwmon@vger.kernel.org, "Rafael J . Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org,
- Andi Shyti <andi.shyti@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
- Huisong Li <lihuisong@huawei.com>, MyungJoo Ham <myungjoo.ham@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>, linux-arm-kernel@lists.infradead.org
-References: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
- <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
-Content-Language: en-US
-From: Adam Young <admiyo@amperemail.onmicrosoft.com>
-In-Reply-To: <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MN0PR04CA0020.namprd04.prod.outlook.com
- (2603:10b6:208:52d::19) To LY0PR01MB165754.prod.exchangelabs.com
- (2603:10b6:404:212::11)
+        d=baylibre.com; s=google; t=1797280217; x=1797885017; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=heCqDZGR1eBXnPmnGNMb9FfA1qE8LBz4/uoq3re5U4E=;
+        b=e9scF/NrzWxo8ackha/HFqsm921s4STbZJBk9eJfhc6sScw25YMClBPTbe203tIajX
+         ZvVxRQUBzi94TXG/I1EOb0DgSyNKK3B1Uhnbd8H3iroQ+7zGqczMPhSpkdoCVCIh7jCO
+         y13TTpcMY8gjhO4Q8UWOw1U315303QEYYvxVxaeoEWatQiNUtbAZizKJGiPPQ62O+mdS
+         5VP7F6JL24UH9ZEqSEsnZs5dyO80endXxMeDkNn4t07KbZvklpJIgjNA6Feqs/DSFA9q
+         HLWULgCSjatbbioEvBojXZRLmaPvnvMyt2aSRSeAL7fNY0ORTwNFiS27VfEY+zHDTSUI
+         P8YA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797280217; x=1797885017;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=heCqDZGR1eBXnPmnGNMb9FfA1qE8LBz4/uoq3re5U4E=;
+        b=tKlvoNfeabiVymWhWvUoIl/A9N8JeoIIsIiRR1+42eey//ZlHS338Q5wnFHXkDQG0U
+         5u0pjI1Cswg0G9PKu40IqHQ6OY/LQbBbF+UA8UHQ7Vzi1Zsc9WjlJD6NzGF1PFmZfoY4
+         g0gwYM67PUrLwgO/UNE+LUV3/AzXluVDCWkqeuwZjrE4q0aF+o0KJGLmw2IjuH5ConoM
+         UY8e8LW4CmWcgo48+dvaS7iBz0rImnJSqwVekDiaMgxCEkqPBkhKmOVIarpPbiW59Zy6
+         neCN+yjbQuGlmH3ExIBPBX9DZne1h9NYXGbzndn7T0dC5vZtSBG/P2XqgKN3Z3ulMmVn
+         gNRg==
+X-Forwarded-Encrypted: i=1; AL+hErEVHvRZ7RQrvpngB0E0OLeo5Jx/ZBFstokIKL3U+eu9tJAYe4jLvOTJOoD93pfkIFM0BWRMTWMIbsX/Fw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WojwwrlsuO6UP1sVFHhe/i0K8nzBcQFzC2ziUzdNszluOGaN4
+	JpFtqvIq2AR+6Rgs+1jhxXk0Po4OMLcVvD9rv76Bn3soikMNMArF0XQKyZ0vn0XiFHk=
+X-Gm-Gg: AZFdTZenlqwiJd1sIudQdiXncZxHXk4xxj8N6lM/g2+p9BcNRclZzrX3VDAIe7vnmhn
+	f+X5Y8HcceoPLjTgAbuGR2KjWWsL3tVZB4wDZZQo5CjJ4YNWVNccmYDO+gHrbtmamvojCydsKL5
+	/xMsSlEglQd4zoFcx1ttN1mkAWHz8SsZ96v6MMHgNYEYD3++2rB6swXMZuAiRiGdgclyi9gwMG3
+	YBt48jLUGvZ8yrYTyzpJ1FSjfHCMi/gMrThYoXSe6HP3eX9jLmoXOrkEnkG7vxQVD7KtN/cZo0p
+	c+F5QzCpiAf/8UpuXH4DOdbG4wvlv3hx1a+96aJUMAJZ5+ZZ/XIt2gojFGGmkynm0MwnwNk9LWz
+	O9el9ljag/BrDlz24soavUytvJPu454AkU9gFZcWdFPpkfKt0d1jr2Qxn6Dvu+JP3Avw8qDmZMb
+	HtBrc3N3SnjvdXySZ3BsM5XQUP2EHXLhH1jVoeUpZy6qPvVKbE3Sn8InaDprOr3yrnfnfZnwrQ9
+	H5E6C12yT2Bpjjm4Nr/1o9P4GIOVZVIC3q+C86BrF2MA9SRN5+FYDXRAE7TDHv1WPsLOGsFdpiI
+	QCuroHgdkMgZtKsUt3CzoPupWNfSBdVu3z0oigC5jdOPlkLzuRyNYRlhaA==
+X-Received: by 2002:a05:600c:3542:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bc34d4c004mr170811615e9.19.1797280217185;
+        Mon, 14 Dec 2026 12:30:17 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89716e35sm30557015e9.4.2026.12.14.12.30.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 12:30:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:30:14 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
+	Andrea della Porta <andrea.porta@suse.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Phil Elwell <phil@raspberrypi.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com, 
+	Jonathan Bell <jonathan@raspberrypi.com>
+Subject: Re: [PATCH v3 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
+Message-ID: <ayBRnESegbOh8bm8@monoceros>
+References: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
+ <20261214165301.24998-3-cheng-yang.chou@linux.dev>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -104,149 +104,46 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LY0PR01MB165754:EE_|PH8PR01MB999822:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02fb5c6b-6273-4130-da47-08df5a1dffee
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|366016|1800799024|376014|7416014|4143699003|11063799006|56012099006|22082099003|18002099003|55112099003|261026121527099003|261022105027099003|261021135927099003|261021121427099003|261026140227099003|261028144727099003|261009223027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	6CzY2Utx2VC5UMaNtZQ5vIy9K9yHxwAAXL1azRHErHhirAAIH0sD4+0Xq0d+XTj0nYBjGfRuvFuSBNrdULW2l8nEY2vGfQ+qr8qIvJ2iucDUlrRqEsZGNRWgSNLpJXsZwwlSurxfNZAX/JWrk13vA0Q1IbfZOSinhv+f0wuN/hbYJwLUEjTFn5uQEeAH6evkUV3gel3ygwdHlOvQlkzEiuC9YLVMzrg7AbOmt17OLEaq2361zC04yok6W24j8ahKm5O3YOX6jm0wRuctHIQZL/QcZwHLTRLTIEn9D2BHviCEWiNTZWxa5/dA8BTeo8tjOF5njI+xf8udM7dHn3K/nVGVJMvrCEKjRVJlbAGNOiUZSVotFmGkkL8H9KJwStGcy2Ld0akNbAr5CWqinscbzyliXJ75G3IYs3Z3+7n2Fmhq5E8LXoPE5rNwrzqom32CYy/cKCRBbZKb9EoGzASdqCpfs+vbQAUpggYtxzuqlXWD0BxI00lqvfLMS47W7+8ERluPL62VI1lIEwXaRLOhnIKxQN7/eh7YFEqWJ7EMCwEJG/JNCn1zPjKoF9tuBbt7Hq34bH1NNCet2e4AqsEJv1jhpfIAg0OwK24IuJ1T0ck=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR01MB165754.prod.exchangelabs.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(366016)(1800799024)(376014)(7416014)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(55112099003)(261026121527099003)(261022105027099003)(261021135927099003)(261021121427099003)(261026140227099003)(261028144727099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?czdneDlVT1RueVFRZmcyZnEwZGFMZHB3UVZ2U2hDSllTNktGajF0N1crM2c2?=
- =?utf-8?B?dkZoZnlzenJhVW9oWldOMkdsbU0vckNUZ0lzY0JPN2lRUVpvRG1zL21Yd1RN?=
- =?utf-8?B?WUl2Mko5dlRucHc3azlva0RrTXBpWlJqcWh4akl6VXFPODNJcllWWkdzNldC?=
- =?utf-8?B?L3BFS2xtSzlEcFIyZ1UwNm9maTgyZWlNL2ptRzRRc3lvRDVXTVM4TlBDaS80?=
- =?utf-8?B?ZytNdnRCMWlTQXh6cW4yaFBwQU85eDdKK1pXRXJBZ1ZUSVJyMWsrS1Q0bG1J?=
- =?utf-8?B?MU03cVNWbXFWUW9nWHZoTmorVlMwN1QwdDlVME96QTl5NmRVQVh0V1BTWUE5?=
- =?utf-8?B?Z1R5V1BJdlNUSGNjM05JTXVLcktycy9McHF1M3RmOUl3aCtBQS8rY0J4STl0?=
- =?utf-8?B?bjJ5NmxoMlRNNjVZU0xEOWc1aTM1YWJrVWxpS0V2QlFFUGJjQ05FZE05TDVW?=
- =?utf-8?B?bmpjVk5Fc3E5MGx4Mm8yeWRBSDYwZWdTL0V5Q1FPclNjMUhFTDV5blhSd29x?=
- =?utf-8?B?ZVVGTjdHaTZWWDZJY0kvRE1Gb2lpcjAwUjdncTJnbGVkYlhWNmhQYzR0dUd4?=
- =?utf-8?B?UE9lcjdMS3FCZ3pHaEZzQUpUeFhKMlpZNU5iUGZGOFNYam9JYW1VdzUzOWpF?=
- =?utf-8?B?QkdodW9BUUtJMWpVRU5oMDdHbDU2cEFSa3RlamM4M0dObXFuaEJsYkxFN2d1?=
- =?utf-8?B?bGU0ZDFscDgwYlVJdEdrckNrS3UvMUdZS25hT0ZNVmtZbDVuZXBxZk1aU1Rv?=
- =?utf-8?B?R0UySExQRWdyTTNJYS8wbnppUUduWTFjNmNaZkVHQXpGQVdMUm5oZXZ6Nk5p?=
- =?utf-8?B?VGp5T0pHYWc5WDZyNnQxRmFVcStEWnA2bGpXU3RKNHM5Ykkxa056Ry9aN0ZK?=
- =?utf-8?B?NE80cjJpNzB5YmZJNy96Y3VWcFZIODhmTG9KaEljbFVlS1JoMGVib2NIS0xa?=
- =?utf-8?B?SmlMY010MGNiekNYTWIzNmIyclNlM2ZDRFNsVmdJVWxOeDJSbWRxN3VqdXN1?=
- =?utf-8?B?b3BGSGxwcHVseHNGNldoWWhKN3V2bjNyckFwbjk1cWJxbmRpdFZ4Z3FqZHgw?=
- =?utf-8?B?U0pBVlQ0MUtlc3pVaDZna0JBZjFBUmh6Z244NGh0bVpUV0p2WEZONVJXMEtz?=
- =?utf-8?B?SkNub1hUTHlzSldpb1dhTXN5U09PUEkzM0Q5L1RJa2k0c3gxenlZd0Y0aVZB?=
- =?utf-8?B?Q0xKUzE3WTFvQ3d5VFFvRzNXWjhjODRLcTh0dVZpMmNZdmI5dXUybGlDTTNm?=
- =?utf-8?B?TVB4Uk05S1kvSXRBVjZqVFk3K3lTSFl0bFJiWTdtVGh2R1lkQkZodkZ1UWU5?=
- =?utf-8?B?bXhoZnJBNWFqRkV0LytxK1dDLzloUm1pZ0ZTdHNwRUJEVzJIWDNFRWNMZVlO?=
- =?utf-8?B?WHNnL3lTWjI1aG1UMnhBK3diYi9YTmNUNWRpR3dsbmRJUDFwZmVLNnBQa1RQ?=
- =?utf-8?B?QklRUkg2ZDVVaS92YWZVLy9RdW9yV0lzeHJvSjlXSkNyRUVKMnRDMjZxNVo5?=
- =?utf-8?B?cTlpU09BVnMwQzI5SDlVZTdTeURWSHNHRHViK01NM2NZSXdiaXBzRW03d1gr?=
- =?utf-8?B?MGlpS3A2czJVOVgxWExvSXMvT3IvaDQrcnBWQkZ1ckJQc3kzMnRaTXFndnZF?=
- =?utf-8?B?ZlVZUEU5ZStaZExRM1pmM2U3TXlsS2NRTHVMWlVUNHlLQTJJMnl4TEVvak5O?=
- =?utf-8?B?ZnVlQ2N4RHNSb2JXUHdLSW8rVFQvS2RNZ0FsNFdWZXNpbm9YZ1B2VkhHTG1t?=
- =?utf-8?B?VktpNVN0cXdSSWFrdzRvUzBKaGU5ZW9sd3grb0JyOEV3MG9PMXB4UGVHdmRu?=
- =?utf-8?B?dDZndXBhdmVIYkZrSU90MDFlQXAza093ekVzZi9nRSs3MHQ0ZnpIY1hpS3Q4?=
- =?utf-8?B?UlEvcU1GVUl3U3VvUURxVjl2NWVyZHBtY2dTQk9mc0FNNldveEpZZmpianVH?=
- =?utf-8?B?VDVQd0VrVEVSYU5jZVR4QUxCWFFIY1A1SWh2NE0xVzE3NUttREo5NTZPNktH?=
- =?utf-8?B?SVJkckdIV1FTYzlRQThPeGVGQXh6ZkE2V1o0R0UycEdsK3RTVzRodWdoZGxl?=
- =?utf-8?B?RUR2a0I0TndnK21HOUl4ZEkwZDNUSVM4V1drNHpCZmVyMGJTUm9XMGtxZk9o?=
- =?utf-8?B?SUFYdUlQRWdHVC82YlQ4WDlvYUh5czVKQjNNMC9JdysxVDdjZEFpdE9rOGR1?=
- =?utf-8?B?Z08yaDFjM0ROdDV4L2k1cHZWODUvL01wYWl5N0FHTlIvWGZLNE5SckZ3Y2dI?=
- =?utf-8?B?dUttMU5hbWtzME14RWlSWEUxK3MxZUJBcXhxbCtGTUpsUGhxZWgrUmZMSjVP?=
- =?utf-8?B?TU1DSGZGekl2MDNTeWNzdUxkRU90VFFCdzQ4ZmgyV2s3MExoZGd3TlAvQTdB?=
- =?utf-8?Q?YHiaoWRRIND9k2949ongIFl/EG9FdUINNM1Lrh4LFxjem?=
-X-MS-Exchange-AntiSpam-MessageData-1:
-	1IuebGdFBV49cl3mtKB+dX0mQUcwzFZGYs+Qlikht9K1P6CDLrKnZoH+
-X-OriginatorOrg: amperemail.onmicrosoft.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02fb5c6b-6273-4130-da47-08df5a1dffee
-X-MS-Exchange-CrossTenant-AuthSource: LY0PR01MB165754.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 20:08:20.4872
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3bc2b170-fd94-476d-b0ce-4229bdc904a7
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hgpiYaC/Zx4afzhnZ6bm4rtvBz6SnhlMk0lcwAZACpKSOwDg9YKzFqLLvj67Sq2m4DFZsRdmXfb0/rq+4K/kHRiDdM16nF0naoc9jq10xUWE0KiIx0QDg6iSPJXvdwMA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR01MB999822
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3xpt272gm57lsfcp"
+Content-Disposition: inline
+In-Reply-To: <20261214165301.24998-3-cheng-yang.chou@linux.dev>
 
 
-On 12/14/26 12:59, Sudeep Holla wrote:
-> Hi Adam,
->
-> Please follow patch submission process.
->
-> 1. Where can I find v1 and v2 as this is marked v3 ? It is better to
->     point to last 3-4 versions atleast if vN becomes too big to list all
->     N-1 versions.
+--3xpt272gm57lsfcp
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v3 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
+MIME-Version: 1.0
 
-Will do.  However, the change is identical to previous versions. I did 
-not understand the reason for not accepting it before.   I appreciate 
-this feedback, as I now know what I need to clean up.
+Hello,
 
+On Tue, Dec 15, 2026 at 12:52:53AM +0800, Cheng-Yang Chou wrote:
+> +#include <linux/mod_devicetable.h>
 
-> 2. Most of the submissions have followed "mailbox: pcc: ...."
->     Yours seem to change that pattern, not a must but good to have.
+Please drop <linux/mod_devicetable.h>. of_device_id is already provided
+by <linux/platform_device.h> without pulling in all the *_device_id that
+create unneeded build dependencies.
 
-I had  not noticed that.  I will correct in V4
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
 
+Best regards
+Uwe
 
-> You have been posting patches for a while now and you must take care of
-> some of these basic things by default by now and not expect to be pointed
-> out by the maintainers/reviewers.
+--3xpt272gm57lsfcp
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Heh.  Obvious to you, not so obvious to someone new to this. Thanks for 
-being explicit.
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsgUdMACgkQj4D7WH0S
+/k4FMgf+MHxGM2soKwhGLT+CP6ca8vNb/stmbN2xFK96raYgwLQaKMSj5Qu1rY0X
+ZW3BlncYXiTwNB9rAKhNVUYp4e+cQoxAzzT6opCl6B9GJ4w0i3MeD8WRyzIYi/eR
+eYsvVPSJICBrlR63ia9mqoyCafgHGz21IjL+UwFxpaMKcUpOhYLkbCceZALMI6Hy
+b423LiqCI3tTsZnP1fCpdAg25BDAABL/GBlxUXO63Sd+ibZQCWspFgxf+UKakNYe
+GrC8qh8qpBQgzIAZtzy4YanwlYoWpan6QjTy91jFsgGddjfMt8wJiCiaVThd1N5T
+MFC2DFDVrFR9tkAaTZyrVBoFgTQHBA==
+=Q4MH
+-----END PGP SIGNATURE-----
 
->
-> On Mon, Dec 14, 2026 at 11:07:09AM -0500, Adam Young wrote:
->> THE ACPI spec states:
->>
->> "[The Error status register] Contains the processor relative address,
->> represented in Generic Address Structure (GAS) format, of the Error status
->> register. This field is ignored by the OSPM on slave channels"
->>
->> Referring to type 4 channels.
->>
->> https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
->>
-> Can you just refer the section by name as this seems too big and the link
-> is truncated. It is wrong as well as it is pointing to type 5 which is not
-> supported yet by the driver.
-
-
-
->
-> You can add what change does, you just seem to state what specification is
-> saying but not what this change does.
-It is summed up in the title of the patch:  "Ignore errors on type 4 
-channels."  I can try to make it more explicit.
->
->> Signed-off-by: Adam Young <admiyo@os.amperecomputing.com>
->> ---
->>   drivers/mailbox/pcc.c | 3 +++
->>   1 file changed, 3 insertions(+)
->>
->> diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
->> index 14dc4a187bfc6..28e0918a17445 100644
->> --- a/drivers/mailbox/pcc.c
->> +++ b/drivers/mailbox/pcc.c
->> @@ -271,6 +271,9 @@ static int pcc_mbox_error_check_and_clear(struct pcc_chan_info *pchan)
->>   	u64 val;
->>   	int ret;
->>   
->> +	if (pchan->type == ACPI_PCCT_TYPE_EXT_PCC_SLAVE_SUBSPACE)
->> +		return 0;
->> +
-> The change itself looks ok.
-Good to know.  I will resubmit it with the above corrections.
->
->>   	ret = pcc_chan_reg_read(&pchan->error, &val);
->>   	if (ret)
->>   		return ret;
->> -- 
->> 2.53.0
->>
+--3xpt272gm57lsfcp--
