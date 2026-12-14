@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797287663;
-	b=ihvL8E5biw7ol2CtnBg3bBFqRQhZRWEamIk3VSEpYHUSX5rVlBmikmQSXGVO9RWdJHoR
-	 wYFkU3Wcj6wuY1FEddUt5QtPxUUy1Xnzp/UzRG2k2QHqs3NQ/1jmkwFoGNEYKtY+Hx+sJ
-	 QC2y3BdOycNuv4PtfTqRDrdd4slODbMsU6PeCOUyWTfIGEsmFmDEUeMgc//GGgeJoUo4W
-	 OgEp3jFnW0UVWpDJHRTa/qvpXDKq3jZAxoAEarmY8UOfcRvzG5xL2hf4g4HhvTHigCYZF
-	 cBKR5Y3xKtWyjM4RDvuk1ZrmZ/LIRmzfJGoGK1rAXnlN1JsgXr/KgdIuY5zvcPH1ezQ==
+	t=1797287664;
+	b=qM6tTgGuZM89pU8hKY1Z7MNq+lKRNinNdpolPWnNuo6l31tSQPt1UpYtPOZPCUvIquVN
+	 kcfTdG/Ny3VHdsbEv5f1K3VMTWnY6hbGPUnD/zB7XB0xSmYCXtPhI64Q1Fxij9qHRfN07
+	 uYyQ7o+C9Cyh7MjERJd5g6Ib/k5jOENztczZMH9FUSdLgqrOj7NZ2F+yMXSmYlVvVLrym
+	 hWwwXMJWeUEwO7+NDN0moJ/9UGxD+E1H9JJ/fTqAr4yY4w07yXVNMfOE+Kk9ncVADxfzS
+	 vxqIZyA0lGPhSGIWnEbw13A5dY+QZsL0ElgqeJIMkgvej8ALryb9cchDGbutY0OKvCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797287663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797287664;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=xLph2qj5zQYgNjBQSWF51VfV0Cy8AEo2JZnadLUPDAw=;
-	b=nh77RIo3rqlRk2uZpwOKXNYLxNJ6YWgjDdX4SX4kYK16VSFouhMgeLtXQKoOK2KkOvAx
-	 HEzxnyGjgI+sDeOy0WoPyBFrC428vB2NaiOOKWCOVwpdvuxJMpRk7ozfpvpYTrUNsJ04G
-	 KKr0Z70HzxzDkIRJEEfdAybeMAHcKDfFW/Pok+UrK7HUOW4Rb0fSCQRpHmWjywwKUhSGY
-	 gJOPf/c+pxiqXYNHhQNgqXMTD0aW1dSry1Cc/Bf6t/GvJgzGnKXVoxaLAourLZt5DB6Nf
-	 FyWRnRaR8dgTw0UqYjoMPBUtUEnF3R0XJZzIa1IpDaxypGMvskA+3ARstO66PNgS5RQ==
+	bh=qN8Z/Hlhr1rtCMw9ll+KVGmENKQAEMWBmZBfr6S5bwY=;
+	b=dmlVG12SQ2bqRkHyTP8vikUh4xs0GTLmmQhdBmbi7Epm6h2uhf19nJ2XnCN8azvWY+an
+	 DQ6ZZ8eygqPMdGPpPz1/gU8ijXNJ0YOHE5OBcpv5wXdma02hN/WioyJHhu2Ol1VuWR8mj
+	 hLXR/i08uYGYjKedoCiwnIVM6B4cXIO6G9LnslwkBZwJL5tcvBH9YAKj6u85aK+FQfD20
+	 1MJRxRxn0X9yBylaHQpJc53CEIw/pUlvOdEuITji3rJ1+wkU6rT5ZgLnFnOlNwuWltew7
+	 Gh6EXNNhAlEr1wNAXevPZ8CZnskN9Qq7z4Ltbo4Za3bR6X+Aj5MCWqTFcgchLPiKPwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=acm.org;
 	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=PCyiqkfp;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=NeY3j0uE;
 	arc=none smtp.remote-ip=199.89.1.16
 Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D936E606A324
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D936E606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD286606A31D
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 22:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD286606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=PCyiqkfp
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=NeY3j0uE
 Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNG48YhzlpHMl;
-	Mon, 14 Dec 2026 22:34:22 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jpFNH3Mt8zlpHxJ;
+	Mon, 14 Dec 2026 22:34:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
 	content-transfer-encoding:mime-version:references:in-reply-to
 	:x-mailer:message-id:date:date:subject:subject:from:from
-	:received:received; s=mr01; t=1797287658; x=1799879659; bh=xLph2
-	qj5zQYgNjBQSWF51VfV0Cy8AEo2JZnadLUPDAw=; b=PCyiqkfp34Ga5OFUtpPTZ
-	52RKvyJwhbn23CsU45Rb6wX6PScWe4kJylvNAd4def6Az6swRGlHXN7HE3xGu6zr
-	mcogk+DKX9pf0PSmYG60qddtbPZRHePzHbDxR96jF1hffWihFYrHha6IahSWfgLz
-	MvCDn3GL+612oSrQOGZPjv2L0ylr3fHGcv+B5dxq5wY2DBTpY+R6UYadUjnwwSPD
-	/NePS2fCHJa2VP4K+QWSc5eMu50hbAp/VFXveonjyPAdoGLLzVNd3lKH+XzyhScU
-	90xPvBgxWg4zVwm73sSrAtNNIvV1L8ziZTfUpx3ufpvYBulG8cKMflQiO2joAriJ
-	w==
+	:received:received; s=mr01; t=1797287659; x=1799879660; bh=qN8Z/
+	Hlhr1rtCMw9ll+KVGmENKQAEMWBmZBfr6S5bwY=; b=NeY3j0uEJ3mA+O77E9Qgd
+	qtwxcqIjpMk2Ozf31UVIbuKXg5oX8IBoG8S9jYUskAkLcyCil+MbRdbLmOjWig8z
+	Unf6RK3s+SHS9VC5UGqWgc/FBLWZSpdkTwpF7KIe/dfROdsWZFkPDGZhGHE/a+hv
+	zY59yp2ncMvrqB5pgRcsrpuHkcVshp70hVIDfKvBcVA5MDVGYifbGoPaPFjMKTLN
+	Pyv7Sn9X37fXhLBJ+6KeGBr2cpySPKwqti9DmwDKhmtUVUcY76vH6lmDzw3f8q+x
+	LkiBPcHpILsaCWH90dLYcuLuhoMM49/QH5AcHPEqu627gsZbSxMpYRZUl9M/xEXR
+	Q==
 X-Virus-Scanned: by MailRoute
 Received: from 013.lax.mailroute.net ([127.0.0.1])
  by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id NkjdFjeJF-ia; Mon, 14 Dec 2026 22:34:18 +0000 (UTC)
+ id DoeNB46E4SCM; Mon, 14 Dec 2026 22:34:19 +0000 (UTC)
 Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFN75Tn9zlfvq2;
-	Mon, 14 Dec 2026 22:34:15 +0000 (UTC)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jpFN83CNbzlfvqS;
+	Mon, 14 Dec 2026 22:34:16 +0000 (UTC)
 From: Bart Van Assche <bvanassche@acm.org>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
@@ -70,9 +70,9 @@ Cc: linux-hwmon@vger.kernel.org,
 	Benjamin Fair <benjaminfair@google.com>,
 	openbmc@lists.ozlabs.org,
 	Bart Van Assche <bvanassche@acm.org>
-Subject: [PATCH v2 03/23] hwmon: (npcm750-pwm-fan) Return early in npcm7xx_fan_start_capture()
-Date: Mon, 14 Dec 2026 14:33:44 -0800
-Message-ID: <f0d2efae5acbab57b58c8764ff81646bee7db56e.1797287344.git.bvanassche@acm.org>
+Subject: [PATCH v2 04/23] hwmon: (npcm750-pwm-fan) Serialize fan polling register and state updates
+Date: Mon, 14 Dec 2026 14:33:45 -0800
+Message-ID: <231e2fbe45e5972bf75254a70bbe97b0fea583eb.1797287344.git.bvanassche@acm.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <cover.1797287344.git.bvanassche@acm.org>
 References: <cover.1797287344.git.bvanassche@acm.org>
@@ -87,122 +87,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 
-Invert the FAN_DISABLE check in npcm7xx_fan_start_capture() to return
-early and unindent the function body in preparation for moving the
-spinlock acquisition into npcm7xx_fan_polling().
+npcm7xx_fan_polling() clears TICLR and resets TCNT1 and TCNT2 without
+holding fan_lock[i], and npcm7xx_fan_start_capture() checks
+fan_st_flg =3D=3D FAN_DISABLE before acquiring fan_lock[fan]. A concurren=
+t
+npcm7xx_fan_isr() execution on another CPU can therefore race with
+npcm7xx_fan_polling(), losing pending interrupt flags or racing on
+TCNTx and fan_st_flg updates.
 
-No functional change.
+Acquire fan_lock[i] via scoped_guard(spinlock_irqsave, ...) around the
+per-module register clears and npcm7xx_fan_start_capture() calls in
+npcm7xx_fan_polling() instead of locking inside
+npcm7xx_fan_start_capture(), and annotate npcm7xx_fan_start_capture()
+with __must_hold(&data->fan_lock[fan]).
 
+The race was found by code inspection and has not been reproduced.
+
+Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
 Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 85 ++++++++++++++++-----------------
- 1 file changed, 42 insertions(+), 43 deletions(-)
+ drivers/hwmon/npcm750-pwm-fan.c | 38 +++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-=
 fan.c
-index 6e7a38a875fe..bda67520ef36 100644
+index bda67520ef36..3c7c472eb568 100644
 --- a/drivers/hwmon/npcm750-pwm-fan.c
 +++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -268,58 +268,57 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pw=
+@@ -267,19 +267,17 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pw=
 m_fan_data *data,
+=20
  static inline void npcm7xx_fan_start_capture(struct npcm7xx_pwm_fan_data=
  *data,
  					     u8 fan, u8 cmp)
++	__must_hold(&data->fan_lock[fan])
  {
--	u8 fan_id;
-+	u8 fan_id =3D NPCM7XX_FAN_INPUT(fan, cmp);
+ 	u8 fan_id =3D NPCM7XX_FAN_INPUT(fan, cmp);
  	u8 reg_mode;
  	u8 reg_int;
- 	unsigned long flags;
+-	unsigned long flags;
 =20
--	fan_id =3D NPCM7XX_FAN_INPUT(fan, cmp);
--
  	/* to check whether any fan tach is enable */
--	if (data->fan_dev[fan_id].fan_st_flg !=3D FAN_DISABLE) {
--		/* reset status */
--		spin_lock_irqsave(&data->fan_lock[fan], flags);
-+	if (data->fan_dev[fan_id].fan_st_flg =3D=3D FAN_DISABLE)
-+		return;
+ 	if (data->fan_dev[fan_id].fan_st_flg =3D=3D FAN_DISABLE)
+ 		return;
 =20
--		data->fan_dev[fan_id].fan_st_flg =3D FAN_INIT;
--		reg_int =3D ioread8(NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-+	/* reset status */
-+	spin_lock_irqsave(&data->fan_lock[fan], flags);
+ 	/* reset status */
+-	spin_lock_irqsave(&data->fan_lock[fan], flags);
+-
+ 	data->fan_dev[fan_id].fan_st_flg =3D FAN_INIT;
+ 	reg_int =3D ioread8(NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
 =20
--		/*
--		 * the interrupt enable bits do not need to be cleared before
--		 * it sets, the interrupt enable bits are cleared only on reset.
--		 * the clock unit control register is behaving in the same
--		 * manner that the interrupt enable register behave.
--		 */
--		if (cmp =3D=3D NPCM7XX_FAN_CMPA) {
--			/* enable interrupt */
--			iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TAIEN |
--					    NPCM7XX_FAN_TIEN_TEIEN),
--				 NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
--
--			reg_mode =3D NPCM7XX_FAN_TCKC_CLK1_APB
--				| ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
--							       fan));
--
--			/* start to Capture */
--			iowrite8(reg_mode, NPCM7XX_FAN_REG_TCKC(data->fan_base,
--								fan));
--		} else {
--			/* enable interrupt */
--			iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TBIEN |
--					    NPCM7XX_FAN_TIEN_TFIEN),
--				 NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
--
--			reg_mode =3D
--				NPCM7XX_FAN_TCKC_CLK2_APB
--				| ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
--							       fan));
--
--			/* start to Capture */
--			iowrite8(reg_mode,
--				 NPCM7XX_FAN_REG_TCKC(data->fan_base, fan));
--		}
-+	data->fan_dev[fan_id].fan_st_flg =3D FAN_INIT;
-+	reg_int =3D ioread8(NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-+
-+	/*
-+	 * the interrupt enable bits do not need to be cleared before
-+	 * it sets, the interrupt enable bits are cleared only on reset.
-+	 * the clock unit control register is behaving in the same
-+	 * manner that the interrupt enable register behave.
-+	 */
-+	if (cmp =3D=3D NPCM7XX_FAN_CMPA) {
-+		/* enable interrupt */
-+		iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TAIEN |
-+				    NPCM7XX_FAN_TIEN_TEIEN),
-+			 NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-+
-+		reg_mode =3D NPCM7XX_FAN_TCKC_CLK1_APB
-+			| ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
-+						       fan));
-=20
--		spin_unlock_irqrestore(&data->fan_lock[fan], flags);
-+		/* start to Capture */
-+		iowrite8(reg_mode, NPCM7XX_FAN_REG_TCKC(data->fan_base,
-+							fan));
-+	} else {
-+		/* enable interrupt */
-+		iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TBIEN |
-+				    NPCM7XX_FAN_TIEN_TFIEN),
-+			 NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-+
-+		reg_mode =3D
-+			NPCM7XX_FAN_TCKC_CLK2_APB
-+			| ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
-+						       fan));
-+
-+		/* start to Capture */
-+		iowrite8(reg_mode,
-+			 NPCM7XX_FAN_REG_TCKC(data->fan_base, fan));
+@@ -317,8 +315,6 @@ static inline void npcm7xx_fan_start_capture(struct n=
+pcm7xx_pwm_fan_data *data,
+ 		iowrite8(reg_mode,
+ 			 NPCM7XX_FAN_REG_TCKC(data->fan_base, fan));
  	}
-+
-+	spin_unlock_irqrestore(&data->fan_lock[fan], flags);
+-
+-	spin_unlock_irqrestore(&data->fan_lock[fan], flags);
  }
 =20
  /*
+@@ -338,19 +334,25 @@ static void npcm7xx_fan_polling(struct timer_list *=
+t)
+ 	 */
+ 	for (i =3D data->fan_select; i < NPCM7XX_FAN_MAX_MODULE;
+ 	      i =3D i + 4) {
+-		/* clear the flag and reset the counter (TCNT) */
+-		iowrite8(NPCM7XX_FAN_TICLR_CLEAR_ALL,
+-			 NPCM7XX_FAN_REG_TICLR(data->fan_base, i));
+-
+-		if (data->fan_present[i * 2]) {
+-			iowrite16(NPCM7XX_FAN_TCNT,
+-				  NPCM7XX_FAN_REG_TCNT1(data->fan_base, i));
+-			npcm7xx_fan_start_capture(data, i, NPCM7XX_FAN_CMPA);
+-		}
+-		if (data->fan_present[(i * 2) + 1]) {
+-			iowrite16(NPCM7XX_FAN_TCNT,
+-				  NPCM7XX_FAN_REG_TCNT2(data->fan_base, i));
+-			npcm7xx_fan_start_capture(data, i, NPCM7XX_FAN_CMPB);
++		scoped_guard(spinlock_irqsave, &data->fan_lock[i]) {
++			/* clear the flag and reset the counter (TCNT) */
++			iowrite8(NPCM7XX_FAN_TICLR_CLEAR_ALL,
++				 NPCM7XX_FAN_REG_TICLR(data->fan_base, i));
++
++			if (data->fan_present[i * 2]) {
++				iowrite16(NPCM7XX_FAN_TCNT,
++					  NPCM7XX_FAN_REG_TCNT1(data->fan_base,
++								i));
++				npcm7xx_fan_start_capture(data, i,
++							  NPCM7XX_FAN_CMPA);
++			}
++			if (data->fan_present[(i * 2) + 1]) {
++				iowrite16(NPCM7XX_FAN_TCNT,
++					  NPCM7XX_FAN_REG_TCNT2(data->fan_base,
++								i));
++				npcm7xx_fan_start_capture(data, i,
++							  NPCM7XX_FAN_CMPB);
++			}
+ 		}
+ 	}
+=20
