@@ -1,71 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218535;
-	b=uyyDUOcSpR3SKLVT4CuuW8nfG6U3j5l2uH8RtsgB1+86XXVHyo0+Hxydz4CoIXKY8WuN
-	 ZdukDxF8A9PSj9GzgCGfqJAuk2HoMsACOOnSnysewdroLhgK2chw9VS5L1DfkP3wkdKGJ
-	 a7vGkbxn05nkGVLYnJjpBL2jfBi7QPFrslxF5IrrZfxnvRUgp9Z3Qzfp34PjG1PecDLbH
-	 XiaGBndAJkmdUCVi8SFECulqE14IzW4H0UNbaS6ysTrPAnR79wUy5wFWWb9tPFS6X1pqZ
-	 uuR2W7hOGK9ihoktM04BWspSE+87B7MsHSnVuGvgEBvYqb4cguA4F2AFZ0+veBX8yCw==
+	t=1797219399;
+	b=A3q0iRAbX02eYQ09N2TOMQkxm53VM2TI2KCQdc60RpR/akg3741lb4UXfUz6FxqJLCYr
+	 JWTgpCSviZtY4H7D9CgI7lLKHAe7Y92q2AUXi1lckYv8I57lgr5tQtSIbK8g9vF5eWxxj
+	 bLqomu7MDOxp7dvQtMbCWkh6F7vC64E1CRjk2QiT94C2OllhvJxK5fXAlbgHwkRrWvcg5
+	 jLoFSy63/QzM/DyEQaDv6+iGxW3k1KByOPSiZA2KPgebgZrg0N3JIVxNj/BPBJEVk0ahE
+	 u0eD7if81MV0WRzWpiD3uk1hffNXp1VyMA48AAK3mBx8RRImnAAh34VhmIxIxsJGI0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218535;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=dhngkoRhUztmBzQBc50AGTOhv0hMnpsNu+dl5c8CCgg=;
-	b=MBRFFmUPEdx9s7cPKBzH/zkZ/MMMU56K4a4drF6l5Z2qhVd0fJJCIiWaU9Ci7LNGVMGb
-	 LpU0kWAsc00Ht/SiJ3X66Lf3dcUmDkRAexzuO8BLCcMEReZUhkQCcxIWbY20kbQjPmZ38
-	 vvZi5pb18GXwS4v3KS+ntNeexnM87GrGijIoac/7ktS2XfdkogE+NgfK52f8+TIvWEa3n
-	 xl4Ogc6Br9PQHgAo+0IiBeYFFZMXE2KRJdHCj/pXuRSDDL7AUEtLO3hlGQ9KInMJle2yK
-	 rw+kw+o2QVoQjTOCg7rQ8UuUW0/jaB/QCZ6ncZ+cIw+tBlzb1ljJ85sj5g1/fRjtpZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219399;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
+	b=zz2J1IzNY9OpKlZbn1+lIcY/rGQ1qL/ZKdNDmpDtKbXNfcVpGAK1dKFCTDrehr9bdt9D
+	 OS0lnyeKMqzT3RIRGeVOH5e2v8LjhywX4qNnuuOeKVUdyi/AJp1MrUImLVz2eApRBgGr+
+	 yY5/xa0cNeFvmwWoPRP7vlBIIVfzw1OquXQr2d4bReg/JOuC114D2WQR9ytRUsRJLewE5
+	 cpDLX+a5PkOuOIgcJ33+we9wtax6+j7tuAxFgbqAPYpJF2cwcCIqhudtT9qnM/azbiSSB
+	 yslYNQI+f9s7FdvsMy3mLASG1WdPGaG49H/h2+FDU/Kgs1Pih8YOsScAQ7CzHkYDFuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5k5P5dCp;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl2kbs5Z;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B38606A31D
-	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 03:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B38606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B46606A31D
+	for <linux-hwmon@vger.kernel.org>; Mon, 14 Dec 2026 03:36:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B46606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5k5P5dCp
-Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
-	by cmsmtp with ESMTPS
-	id cmvbxhzzw4vCDcwdhxvqdp; Mon, 14 Dec 2026 03:22:13 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cwdgxrone2M28cwdhxbBZH; Mon, 14 Dec 2026 03:22:13 +0000
-X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1f60e5
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=Kx99lx6TENjAaSmq2TwA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=dhngkoRhUztmBzQBc50AGTOhv0hMnpsNu+dl5c8CCgg=; b=5k5P5dCp7nVy
-	73fwG6d56uFywXVkifAsRPhDzwqIR8H7vfo4uieAn8PVykarSXXBCOCi81+PuQqGUzd9h/mstuiKm
-	aM7U4YbuIYSDnjAez0I+qyxW5Hb/DI6PyP7cV5yWVaHCL9buo3tqCMTrBOmkCc2IweqkLfclWcP1K
-	jX6/TzWiI3+GGFwofoKTrcJwU/FKnT9oeOBB3OH+oHfTUyE2ui9q9YnEwDT7nQvp13QTPi234H7+i
-	58KQFYoli3qfGWdq897IVd8NTSFZcXZsG+ZpX7MUQp+/zoj8bSEMXUmSKDn0dPTTjTHgwB+O9xmhl
-	NpxbjcX8mThfjVWaHLdL0w==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:52032)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcwdg-000000006Vt-2LHp;
-	Mon, 14 Dec 2026 08:52:12 +0530
-Message-ID: <e9c7d12e-3df1-427f-9756-aaf213463475@roeck-us.net>
-Date: Sun, 13 Dec 2026 19:22:10 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl2kbs5Z
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-170135e43c7so5020954c88.0
+        for <linux-hwmon@vger.kernel.org>; Sun, 13 Dec 2026 19:36:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797219398; x=1797824198; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
+        b=vl2kbs5ZPoDVdo7tuagLcuG/wtObxJTuEK/pdF8m0wEzTdRlyFeT2M1yfGgu7GRm2K
+         ck9NmJ2u/wCjOCGHZUqtGqErBm6GM2Hsr4TNUH1JHd53dtmq+TwQaujDh5ygvnFbEvnK
+         dNqOT76eH2KISJUet7HSlx5UDAmiW41hQE1Hk+2YDEwG6zQneOnkEF1kLPn4tu7yFQ0o
+         /+OBdfRmEZzfFcreMD8IKj9vtwjr2P9lUAYVeZjcIwoJ3E7uq0+bafoya65f1osKfsp6
+         yiXDFFak7z5R5ZCOJXU5txiimnRfcOLRIII2/u+Kl5xGt27XRb0erCC/PvgbEvSsykts
+         XuHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797219398; x=1797824198;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0fs3sZ82wLh2MnA7lwgGZL3dkNewa2mk0X+AamPJZX4=;
+        b=EGPq9F5VMCqKWr+R3LQ3bLBu6jKWfbDfkU7fJRYUTOMnVa/VFdLLZexFLUz7MutFjT
+         YUgjuLtwMfL+FBH2XA44jMwlb7W7D62JSUsV/xzCXZukU6s2QQ23yclNTa7LQqZdZYQI
+         a9Ely7i7AyMbTzWfxGJgxA3AnsCRls9AJYOZJ7m3xgkRB+omT20p16ELVOpW8cgvCzlF
+         V+It56piRdmXhAz2zlOhnGodgEmo8+RcEe5cJOgKFQL1oh3tqvdLbRaNve7R9n51UHK5
+         yJPJhQEatSwwVW4zH4MAPwkdeuIMQGFm9xgkt61u60veW+1XVjj8H9F8x5AIGCdAq8c5
+         YJMw==
+X-Forwarded-Encrypted: i=1; AL+hErE1FjT474TQ5bTmCaV66W/7KbEiFWDfLFGHfznrFD2pevVoMngVcyOkUm7h6vER25QiJ4z2m2OnhrgIrw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QsXv8Vjt/Qm4tN1fAdsvQYkr1ykio/mx3QzU+S0kPmtQ5uMxm
+	A5GZxlr6LQWWnOUE2Ka3XMFjqh1UVguOfXLpqcn2M/UjgprzvFr+PQEl
+X-Gm-Gg: AZFdTZcCO+FtTG0czr2qWygKjKOgpPp6tOfbzZzKP1kFlSNzS8U8omUQKDTcGSHjfZd
+	YRHwJM4m6fNBfXFkuQT691K+DU/BeIbaYjZa0MswvtT/q9/uzlxxENz7A7sLXqUHwWJ36gd9Hce
+	QdcUBJOii+AW1UqFwAnT3k1RGszPRCUKq8d8BTgFYN2qebPJMo56YRkKg4a4CKGT5hFG8UJV9fC
+	lH4dGWX/C1Mg+Tsu3Bo1NER6+6tv7m3OMWVbLw9lfOQWYTWtCdmeNsgAwfO0wWM4cvpk43Sl3Xw
+	TFrUyw/Yuah7uHAAesUQG/t8PFLkso+zUhTMInAR60V96muvemJMBAK3ufg8Ja0PaKLq+1JPfg2
+	Uoesgyyr07zS5C5g4AoZZA+07J8wgQOFPw7wxPwj/Zb3kac5pC4WM8bGQMA6udwm9RFxtHAJO28
+	l5GzO6Nzs/Biv1R0/gZayTbiAYryUND49+Xwknpbit33rwenA9eeGHFJUpH6lr6s7o6k8m530bl
+	7Bp6YgcnY+xSeIpfrlbCMKQS62k3C4TYj4Sbw3diMglDJr3IfQYUM2VW8kRobX4rZiabS5MAUAP
+	+2/bMbEO3OZ4PaRTwoKoB04=
+X-Received: by 2002:a05:7300:72cf:b0:387:533f:71d7 with SMTP id 5a478bee46e88-389fc953580mr6486467eec.29.1797219398193;
+        Sun, 13 Dec 2026 19:36:38 -0800 (PST)
+Received: from localhost ([2a13:edc0:18:16f::a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76dc8e5sm22250430eec.21.2026.12.13.19.36.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 19:36:37 -0800 (PST)
+Date: Mon, 14 Dec 2026 11:36:33 +0800
+From: Mingyou Chen <qby140326@gmail.com>
+To: tsubakui39@gmail.com
+Cc: Ilya Gladyshev <ilya.gladyshev@linux.dev>, 
+	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Armin Wolf <W_Armin@gmx.de>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, 
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] platform/x86: bitland-mifs-wmi: Export notifier
+ registration
+Message-ID: <ax9hyuteZftNCEZs@qby-laptop>
+References: <20261214-huaqin-hqwi-tm2127-v2-0-54b6dd89a830@gmail.com>
+ <20261214-huaqin-hqwi-tm2127-v2-3-54b6dd89a830@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,117 +102,159 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/7] hwmon: use pm_ptr(), pm_sleep_ptr(), and
- DEFINE_SIMPLE_DEV_PM_OPS
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
- Wilken Gottwalt <wilken.gottwalt@posteo.net>,
- Jonas Malaco <jonas@protocubo.io>, Aleksa Savic <savicaleksa83@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <SN1PR12MB2528AE7ADF2DF0F438CBE64BA5502@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <SN1PR12MB2528AE7ADF2DF0F438CBE64BA5502@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcwdg-000000006Vt-2LHp
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:52032
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 20
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfI6O5skc06M6lzndIOIt+e8Q3YbEIGqOJfTWO8FvB1FMjx6Wvp5hj15uFaF7U2Y0bRDHFHGqNEc1k1mxqhhbi+HbMxXpYEPyh+BlHZNKFNmlCTFHzKM5
- Zg6vj5pqfinF13UCCQeah6Yb/0ruyLBZrEeV4A8Z+TDV+Yky0MXtpeMnbxtLi+4YWwrB0O32e0bvA3MfDQ8979H+tUBqep0vMnq/IALlzKS+TPkNcPx2PfEA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-huaqin-hqwi-tm2127-v2-3-54b6dd89a830@gmail.com>
 
-On 12/13/26 16:49, Victor Chernyakin wrote:
-> This series ports hwmon drivers that use #ifdef CONFIG_PM or manually
-> fill out dev_pm_ops to these PM helpers.
+On 26/12/14 01:31AM, Miqi Zhang via B4 Relay wrote:
+> From: Miqi Zhang <tsubakui39@gmail.com>
 > 
-> Switching to DEFINE_SIMPLE_DEV_PM_OPS is strictly speaking a functional
-> change (drivers that previously didn't set, say, .freeze now do), but
-> that's a desirable change AFAIU. Correct me if I'm wrong on that.
+> The MIFS WMI event GUID (46C93E13-EE9B-4262-8488-563BCA757FEF) is also
+> used on laptops that control platform profiles through a separate WMI
+> interface. bitland-mifs-wmi already handles the event device
+> independently of the control interface.
 > 
-> A couple drivers #ifdef'ed out struct members to save space
-> when CONFIG_PM=n, which isn't compatible with pm_ptr. But seeing as these
-> struct members are just a few bytes, I just made them unconditional.
+> Move the notifier action types into bitland-mifs-wmi.h and export
+> devm_bitland_mifs_register_notifier() under the BITLAND_MIFS_WMI
+> namespace so other drivers can subscribe to events directly.
 > 
-> Tested by compiling.
+> Signed-off-by: Miqi Zhang <tsubakui39@gmail.com>
+> ---
+>  MAINTAINERS                             |  2 +-
+>  drivers/platform/x86/bitland-mifs-wmi.c | 33 ++++++++++++++++++---------------
+>  drivers/platform/x86/bitland-mifs-wmi.h | 24 ++++++++++++++++++++++++
+>  3 files changed, 43 insertions(+), 16 deletions(-)
 > 
-> Victor Chernyakin (7):
->    hwmon: corsair-psu: use pm_ptr() instead of #ifdef CONFIG_PM
->    hwmon: jc42: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
->    hwmon: lm75: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
->    hwmon: nzxt-kraken3: use pm_ptr() instead of #ifdef CONFIG_PM
->    hwmon: nzxt-smart2: use pm_ptr() instead of #ifdef CONFIG_PM
->    hwmon: w83627hf: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
->    hwmon: nct6683: use pm_sleep_ptr() and DEFINE_SIMPLE_DEV_PM_OPS
-> 
->   drivers/hwmon/corsair-psu.c  |  8 ++------
->   drivers/hwmon/jc42.c         | 14 ++------------
->   drivers/hwmon/lm75.c         | 12 ++----------
->   drivers/hwmon/nct6683.c      | 17 ++---------------
->   drivers/hwmon/nzxt-kraken3.c |  6 ++----
->   drivers/hwmon/nzxt-smart2.c  |  6 ++----
->   drivers/hwmon/w83627hf.c     | 15 ++-------------
->   7 files changed, 14 insertions(+), 64 deletions(-)
-> 
-Series applied.
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ba7650cb86b..87a84141d7f 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -23697,7 +23697,7 @@ M:	Mingyou Chen <qby140326@gmail.com>
+>  M:	Ilya Gladyshev <ilya.gladyshev@linux.dev>
+>  L:	platform-driver-x86@vger.kernel.org
+>  S:	Maintained
+> -F:	drivers/platform/x86/bitland-mifs-wmi.c
+> +F:	drivers/platform/x86/bitland-mifs-wmi.[ch]
+>  
+>  REDPINE WIRELESS DRIVER
+>  L:	linux-wireless@vger.kernel.org
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+> index 4aa05b8b45b..f42a3b37f57 100644
+> --- a/drivers/platform/x86/bitland-mifs-wmi.c
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
+> @@ -17,6 +17,7 @@
+>  #include <linux/device.h>
+>  #include <linux/device/devres.h>
+>  #include <linux/err.h>
+> +#include <linux/export.h>
+>  #include <linux/hwmon.h>
+>  #include <linux/init.h>
+>  #include <linux/input-event-codes.h>
+> @@ -39,6 +40,8 @@
+>  #include <linux/units.h>
+>  #include <linux/wmi.h>
+>  
+> +#include "bitland-mifs-wmi.h"
+> +
+>  #define BI_HOTKEY_CODE(id, low, high) \
+>  	(((u32)(high) << 24) | ((u32)(low) << 16) | ((u32)(id) << 8) | WMI_EVENT_TYPE_HOTKEY)
+>  
+> @@ -281,18 +284,6 @@ struct bitland_mifs_event {
+>  
+>  static BLOCKING_NOTIFIER_HEAD(bitland_notifier_list);
+>  
+> -enum bitland_notifier_actions {
+> -	BITLAND_NOTIFY_KBD_BRIGHTNESS,
+> -	BITLAND_NOTIFY_PLATFORM_PROFILE,
+> -	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
+> -	BITLAND_NOTIFY_HWMON,
+> -};
+> -
+> -struct bitland_fan_notify_data {
+> -	int channel; /* 0 = CPU, 1 = GPU */
+> -	u16 speed;
+> -};
+> -
+>  struct bitland_mifs_wmi_data {
+>  	struct wmi_device *wdev;
+>  	struct mutex lock;		/* Protects WMI calls */
+> @@ -969,6 +960,20 @@ static const struct key_entry bitland_mifs_wmi_keymap[] = {
+>  	{ KE_END }
+>  };
+>  
+> +/**
+> + * devm_bitland_mifs_register_notifier() - Subscribe to Bitland MIFS events
+> + * @dev: Device for resource management
+> + * @nb: Notifier block for the events
+> + *
+> + * Context: Process context. May sleep.
+> + * Return: %0 on success or a negative error code on failure.
+> + */
+> +int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb)
+> +{
+> +	return devm_blocking_notifier_chain_register(dev, &bitland_notifier_list, nb);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(devm_bitland_mifs_register_notifier, "BITLAND_MIFS_WMI");
+> +
+>  static int bitland_notifier_callback(struct notifier_block *nb,
+>  				     unsigned long action, void *data)
+>  {
+> @@ -1108,9 +1113,7 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+>  		return ret;
+>  
+>  	drv_data->notifier.notifier_call = bitland_notifier_callback;
+> -	return devm_blocking_notifier_chain_register(&wdev->dev,
+> -						     &bitland_notifier_list,
+> -						     &drv_data->notifier);
+> +	return devm_bitland_mifs_register_notifier(&wdev->dev, &drv_data->notifier);
+>  }
+>  
+>  static bool bitland_is_ai_key_scancode(unsigned int code)
+> diff --git a/drivers/platform/x86/bitland-mifs-wmi.h b/drivers/platform/x86/bitland-mifs-wmi.h
+> new file mode 100644
+> index 00000000000..5220d1c3fce
+> --- /dev/null
+> +++ b/drivers/platform/x86/bitland-mifs-wmi.h
+> @@ -0,0 +1,24 @@
+> +/* SPDX-License-Identifier: GPL-2.0-or-later */
+> +#ifndef _BITLAND_MIFS_WMI_H_
+> +#define _BITLAND_MIFS_WMI_H_
+> +
+> +#include <linux/types.h>
+> +
+> +struct device;
+> +struct notifier_block;
+> +
+> +enum bitland_notifier_actions {
+> +	BITLAND_NOTIFY_KBD_BRIGHTNESS,
+> +	BITLAND_NOTIFY_PLATFORM_PROFILE,
+> +	BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE,
+> +	BITLAND_NOTIFY_HWMON,
+> +};
+> +
+> +struct bitland_fan_notify_data {
+> +	int channel; /* 0 = CPU, 1 = GPU */
+> +	u16 speed;
+> +};
+> +
+> +int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb);
+How about add a stub implementation to avoid the undefined reference
+error?
 
-Thanks,
-Guenter
 
+#if IS_REACHABLE(CONFIG_BITLAND_MIFS_WMI)
+int devm_bitland_mifs_register_notifier(struct device *dev, struct notifier_block *nb);
+#else
+static inline int devm_bitland_mifs_register_notifier(struct device *dev,
+						      struct notifier_block *nb)
+{
+	return 0;
+}
+#endif
+> +
+> +#endif
+> 
+> -- 
+> 2.56.1
+> 
+> 
