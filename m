@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259923;
-	b=g+ne05I47V7p1BlKDQ0K4OHwK2Fyne7/vzMMVAedYVqH0Zrhg0HBgddjXcYbnEQazSxd
-	 6np//l3XbSLj7pmlPlMTBwy0nOigh3yEHPhgilO6b85TlNaZF2Iwgo+k7DI1rFsMLlKXj
-	 z0kEpDouyUetCzDnp4C2uO7vRoaqJ84Vs4jcQOwpGz+SrZ6DEFdH8OPtMz5zRPI4rRCIo
-	 UFR8hjf9ZEZ4WtVmX2p0S1/nbXy4gYRQ9QqBWkUmhMqxFhoJmuOqElPPy3WIrn5AgGYbE
-	 p0+LE/aEu5CnhDMlRGfaGrcnhvoYxx1RMJJ3YgzXoupn7EpsCR5ivfsszTtTVztaHQg==
+	t=1797260016;
+	b=4Tw0Evxihy6OPOGp7sA8AVY79eVoJDQQ1CSGPcWphjF+bU5EbdY0enqM0iw9twX0hQt/
+	 3QHeSRwtH62PlkRhb11FWniz0DXSPnVLSL8qktyywHWui6ise6nEWDBZbhk1uWVJ7cdV5
+	 yPUkDQ+/Cqka0FmvoDhaWj2T/i78AtAN7cmRkbC7/I82ati7JitBhq8aO7Gwa1XLllgfp
+	 4k1Gt2AhBci6L7olCTJB2i1rWPTrMM933gCbLEckOqC4J7dbhyvSfx5SnqFMHDC5CGLIf
+	 5fsJti1VNbXMGqZIlnOpXXL8WEFmhvXk9dPqHO0Ykss5eJpTG/MX9wjyR3NZIjzdw9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260016;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zDFTYQAGcEmI+Us+eAvHaQbi+4CYdAuVRyBJuaFJLe8=;
-	b=QxHh4BQHaT4lQP/q31Ng4YdGGTUsRoOglfFsLeZ3NyycvfYgm5YppyLn67ouydQuQLdQ
-	 1iE76vu9Hji/jbjp3tt1Atcl2d0Oshc6WgGByaycMw+Dh5W6gJRMm1z8emTBmFEetjbTO
-	 kVoEd9l+MIeyyHZ5yTGNYBqbe88PRKpuf010hcEnbGvY5qlr9WPwuxqmWX4CzYaxPd9r9
-	 6ynp5h/bsRG6pPcnqPuqOKMAHT5ohcA6K66pD18SarF8J+dbllUjbmD53BOAE4B019GXv
-	 Yey0R5Yo+IWr+NncITUNoz/B1JBG/1XnoMFxn672VRIYO+QWjkuFNpNrZNtaAQZ4XAQ==
+	bh=iqmxEtjqDsSzi4oN/qXmTq5L/vxa35r75qRH5Aw/NeY=;
+	b=NZ/BmNLRwIwh2CSXzhnboyRcllwDVgFSP3HmySmEgif/r5hM0KOzfylIRHKejolIa3ne
+	 jRISj0eOh4MhsMAXLBKBg87zopFGXN1RkxeVcjj3caHMal4/F9jrDfiSw2tOTmQbYhQbA
+	 552IsJB/8s/Ox+D4gmJqFCnu52puKAuk0B7rF+6Ev1rEbHZEulhiO99r6EGJUDKhNqO1S
+	 bocrk2R61Wl/Z3o15oGYjmFx5v/exCkWIN+dgPwmx1czklB5AeJIaLYEtiXehnt1Gq831
+	 C+JY+6ICp0fKZ+P3bd6VYwIdWRQYZG9yc2u4hfXPgRQy9kB7OilOxm6UvUbaiXQgD1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVcnm7AE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mDNP/nRv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7288606A33A;
-	Mon, 14 Dec 2026 14:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F274E606A31D;
+	Mon, 14 Dec 2026 14:53:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVcnm7AE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 123041F00936;
-	Mon, 14 Dec 2026 14:52:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mDNP/nRv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D6D61F00936;
+	Mon, 14 Dec 2026 14:53:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259923;
-	bh=zDFTYQAGcEmI+Us+eAvHaQbi+4CYdAuVRyBJuaFJLe8=;
+	s=k20260515; t=1797260015;
+	bh=iqmxEtjqDsSzi4oN/qXmTq5L/vxa35r75qRH5Aw/NeY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hVcnm7AE1LePZLRk7YI7AHiHYI13/++R1O1u6AVfeOqBbqVMsbjKcAC52ax8hkCIE
-	 wh0KVUzgCLUYN5JcaFllux//Xg5PBruHp4LdkkwbgwTyhyVJ4EQL3z3sycCNHU6iMv
-	 VxdH0Nd6fc6K7K+SNKqLDaQJtNQkzI3BK/W3UwCkbJ4CTKjUIR2WPT+mYlplLCC1+Y
-	 ySnoQF0pfgLX6wjqTBNiOhxgnkzIfVGhQnhZXYS278ErLMGITUWemL9xB6IUUHHUk8
-	 QwUoEa+hXrCb6bsvdNd/up+ZXlnSPj0Bn2PQp/MnjnB0IOnwZmOx8qS38QYAPPMYFk
-	 pFd5qA7Z+etoQ==
-Message-ID: <sashiko-outbox-268777@kernel.org>
+	b=mDNP/nRv2SN2fWCxnt2fcAXKwUiw47UQFcLNGHsZnmAkMxWN2iClFME5YEMVe0Jq+
+	 7Cy5Tx0/uWU3wdvGeWBIoxoYNsaOCr1Ne0DqyG7NI+DcfbsBmstWtBau9EgTwtEZw4
+	 XMXTgnNCdLYIzRzaxY495V3urtPCnf4NQU1yjQf5GNVZU+mfBWZ/PuFsAFEmttUpU/
+	 rpuRbk9EIFvvYJhPBOrCTBiqDsQxUOoJ1obvdqjdDKQCaj4F+du0TNlfaI73zPMHDe
+	 4gyk4Rm0U2l9nbsgePcYCLx1mCoGaNyRadEIE9v0VrB3ftTXYx8j1EdFTzAFj8jcow
+	 2xmmKgP7s+ywA==
+Message-ID: <sashiko-outbox-268780@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 10/10] docs: hwmon: lm25066: Document the LM5066H1 and
- LM5066H2
+Subject: Re: [PATCH 09/10] hwmon: (pmbus/lm25066) Export LM5066Hx config and
+ actions to debugfs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?SnVsaWVuIFBhbmlzIChUSSk=?= <jpanis@baylibre.com>
 Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261214-lm5066h-support-v1-10-d8d49ec150d3@baylibre.com>
+In-Reply-To: <20261214-lm5066h-support-v1-9-d8d49ec150d3@baylibre.com>
 References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
- <20261214-lm5066h-support-v1-10-d8d49ec150d3@baylibre.com>
+ <20261214-lm5066h-support-v1-9-d8d49ec150d3@baylibre.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,59 +61,83 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:52:02 +0000
+Date: Mon, 14 Dec 2026 14:53:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] docs: hwmon: lm25066: debugfs write format misdocumented as hex
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] hwmon: pmbus: stale coefficients and limit cache after
+  lm5066h debugfs writes
+- [Medium] hwmon: pmbus: writable pmbus_addr debugfs file mutates slave
+  address
 --
 
-commit 9774d6c2e69d5f423d811d0dc5878523fae02fa2
+commit 717936bddfc50ce3872c5a59959becf7b1ba0f92
 Author: Julien Panis (TI) <jpanis@baylibre.com>
 
-docs: hwmon: lm25066: Document the LM5066H1 and LM5066H2
+hwmon: (pmbus/lm25066) Export LM5066Hx config and actions to debugfs
 
-This commit documents LM5066H1 and LM5066H2 support in
-Documentation/hwmon/lm25066.rst, covering the CL pin current limit default,
-additional sysfs attributes, and LM5066Hx debugfs entries.
+This commit exports LM5066Hx manufacturer-specific configuration
+registers, send-byte action commands, and black box block reads through
+debugfs.
 
-> diff --git a/Documentation/hwmon/lm25066.rst b/Documentation/hwmon/lm2506=
-6.rst
-> index a2098eb240904..31720ff1cf26f 100644
-> --- a/Documentation/hwmon/lm25066.rst
-> +++ b/Documentation/hwmon/lm25066.rst
-
-[ ... ]
-
-> @@ -137,3 +159,80 @@ temp1_crit		Critical high temperature.
+> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
+> index 1100d30fdcea0..59bcc9b4f2561 100644
+> --- a/drivers/hwmon/pmbus/lm25066.c
+> +++ b/drivers/hwmon/pmbus/lm25066.c
 
 [ ... ]
 
-> +Debugfs entries
-> +---------------
+> +static int lm5066h_debugfs_set_byte(void *data, u64 val)
+> +{
+> +	struct lm5066h_debugfs_entry *entry =3D data;
 > +
-> +For the LM5066Hx, the manufacturer specific status, configuration and ac=
-tion
-> +commands which have no hwmon equivalent are available below the debugfs
-> +directory of the device. Register values are read and written in hexadec=
-imal,
-> +action commands execute on any value written to them, and block reads are
-> +dumped as space separated hexadecimal bytes.
+> +	if (val > U8_MAX)
+> +		return -EINVAL;
+> +
+> +	guard(pmbus_lock)(entry->client);
+> +
+> +	return pmbus_write_byte_data(entry->client, 0, entry->reg, val);
+> +}
 
-[Severity: Low]
-Does this accurately describe how writes to the register and action debugfs
-files are parsed?
+[ ... ]
 
-lm5066h_debugfs_byte_ops, lm5066h_debugfs_word_ops, and
-lm5066h_debugfs_action_ops use DEFINE_DEBUGFS_ATTRIBUTE(), which parses
-writes via simple_attr_write_xsigned() -> kstrtoull(..., 0, &val).  With
-base 0, an unprefixed value like 10 writes decimal 10 (0x0a), not 0x10.
+> +/* Writing any value to an action attribute executes the command */
+> +static int lm5066h_debugfs_exec(void *data, u64 val)
+> +{
+> +	struct lm5066h_debugfs_entry *entry =3D data;
+> +
+> +	guard(pmbus_lock)(entry->client);
+> +
+> +	return pmbus_write_byte(entry->client, 0, entry->reg);
+> +}
 
-For the same reason, writing non-numeric text to an action file fails with
--EINVAL rather than executing the command.  Should this note that register
-writes use base-0 parsing (requiring a 0x prefix for hex) and action
-commands require a valid unsigned integer?
+[Severity: Medium]
+Can writing device_setup1, device_setup2, or adc_config_2, or triggering
+restore_factory_defaults or restore_user_all, leave the driver's scaling
+coefficients and limit cache out of sync with the chip?
+
+lm5066h_setup() computes the shunt-scaled direct-format current and power
+coefficients in data->info once at probe time from those three registers.
+Changing them via debugfs without refreshing data->info mis-scales hwmon
+current and power reads by up to 10x and writes wrong limit thresholds.
+
+In addition, restore_factory_defaults and restore_user_all do not call
+pmbus_clear_cache(), so pmbus_core keeps returning stale cached limit
+values until they are rewritten.
+
+[ ... ]
+
+> +	LM5066H_DEBUGFS_RW_BYTE("pmbus_addr", LM5066H_PMBUS_ADDR),
+
+[Severity: Medium]
+Should pmbus_addr be read-only (LM5066H_DEBUGFS_RO_BYTE) instead of
+writable?
+
+Writing to LM5066H_PMBUS_ADDR changes the chip's target address without
+updating client->addr or coordinating with i2c-core, which breaks
+subsequent driver transfers to the stale address and can collide with
+another device on the bus.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-lm5066h-su=
-pport-v1-0-d8d49ec150d3@baylibre.com?part=3D10
+pport-v1-0-d8d49ec150d3@baylibre.com?part=3D9
