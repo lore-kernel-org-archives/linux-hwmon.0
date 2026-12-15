@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349944;
-	b=cHSUHCNva0qv4arzBwWHJ2+ljWjNu954J4NXUT2KCmesOpsyw/zNiBzodIDGQwYMhTAm
-	 N7AQ0952kvD1Ms1HVMqtGJKFEHAmeS9VMfCqZkFWSy6CwoYYeMnDL+YULoeEM+X1zyhHF
-	 jOM+q117cV5yQQH5DcgX1e2ky5xiUaKTOJZuklrO9NPLY0oaljHU3OagwIsgR9NuYlCTa
-	 mLNOjVCaGjztEfz5Cb8s4Hh49P4wTCjjLkbAeUeBx1One5Lv6YotzerLfE791XwkJgh8g
-	 lCC6rA0Teq2ESDqNmrlwjx1MTpobtz7OLbfpOwSnX559i/gWHc1jGLxwibcQESUPWVg==
+	t=1797350058;
+	b=bl9Ms+ILA/9U52yv9UREYy9xeCVLXIkx3GNbGY4ZRmUsAMdSD8SrpP0JrF8DmItNTaKq
+	 fuQ2oKyt9RmrdZEX6TccUzbKg78osot8bUoKnZrIviu4SzM6FRfgQSJeVzEuDB2DRTfDW
+	 eyAuZp0pFGgokBxOcgslkhSwV54c04Y67P3Z7B2y+jsq8Jm9MyRT88zoeGF4la9niWDBq
+	 Q2fihO9gyQKgSI3eoQ3VbZENAPo9MzeDIlZwAban0ryJ5iOdPeLMyeUY5dxPZgFtpsx+P
+	 W4EHfsScUbFjyyGkCiyyVOxoJuSTvWRZ6cuuo1F1YC/mFHZq5oylku5e6TRd9a1BK9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350058;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
@@ -15,62 +15,64 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
 	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
 	 X-Local-Domain:X-CMAE-Envelope;
-	bh=8tCNrHMDnBgDkwVDmpoNGzHSVhC3BuEtGw6EWjJbsBY=;
-	b=22XZrsUq1uyrKWJ4AFn4m1KDUxhLeRD+e2AoaE1P74Xtf+fZjemzcqj1zCtKtsWyIIVr
-	 qqNry6Hrsd9SUPBClRz0j6lxKMJtgRntEQI3+63ifbYnf80gnGjq6RRmvVqUIeVC3rQtE
-	 4yFrhFMj76G7vLNenWZE2Gbw9Gms9yymDfUDIyGxbjZ2lfzLxnoQZPpTc3am4dR7e3IOz
-	 aeaVH/MbvuU7eDWqj1cO+QuqxqshVc1RWJpi5hMcVUhDsY2vHibCZeUmSCj5e0lYbCx9R
-	 zZDKOlN+wzc3y7dgxF4KHkdYplfea1WDZRSDDCkSg2N5OPS0aKaBi65zrxlgQVK5JEg==
+	bh=gbRD4gz32hiQT7Yz4f6CTzeLFlRpZdBJ1PsLb9HW5v4=;
+	b=Oxy029rhEKzUCXBveGIo8rkcOemY3qerF0S+BKFCi5c0Lx620R01lzKG+Xp4xk8W7raK
+	 ywUxanPudjAPqPcSBgA6UEpvC+pSWek3W06FTruB/JKUFq78CZdvvfrE09guaim38wxf4
+	 lA3V4kKEzXZJ9taSfucoMfqdgMIYb4lere54tEWgpLNC6D8FcDqh/LZRudQOKQa7rfKRM
+	 9u6hsuu95PruxNhpp9NvS3s5V9KIXy/oGhDR9vjtZdGH9FQq7LTZcElxBIg4FYmmK/5a2
+	 FK+U4hAu9jy6QigZmZCEd+QyhcCDyrhRoboe2laGw4190vAeQUl9vl4PU5+cYfEcWZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2Y3RiaH+;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=WCyszW2h;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8FF606A31F
-	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 15:52:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA8FF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B70CD606A31D
+	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 15:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B70CD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2Y3RiaH+
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=WCyszW2h
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
 	by cmsmtp with ESMTPS
-	id dQGJxqmTY4vCDdUp7xA89w; Tue, 15 Dec 2026 15:52:17 +0000
+	id dSGyxzci1yb4YdUr3xpwzD; Tue, 15 Dec 2026 15:54:17 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id dUp6x1bVZqJ31dUp6xUFxm; Tue, 15 Dec 2026 15:52:17 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b216231
+	id dUr2xUdhqXduOdUr2x3tQo; Tue, 15 Dec 2026 15:54:16 +0000
+X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b2162a8
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=dZbOZ2KzAAAA:8
- a=Pf5Cpos5WE443Lm38ysA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=QyBr6rIJ4m9lfLSJNhYA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
 	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
 	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=8tCNrHMDnBgDkwVDmpoNGzHSVhC3BuEtGw6EWjJbsBY=; b=2Y3RiaH+4gvWB3tD0Id81ndxyy
-	MOPMYkhmU80Z/Np83iwyymbI7edFmJOvuvDWdrVEUW+1V6S/Ir/ZvC+/52NKVqGMq3mO3F+zTm3VV
-	zZ9JjmEdQuL063ecj36rTfwcUmTvV9jhtuq7QYrTncN/2pMCtS3MybR9MwUnGYOlb9kE+5bdejg1F
-	U0Eu0taBhO2MN1l6h4nCc8ikOP8TWRWg43hM0eOsz0SyaXpqSyLLTIROWJxVETUaMnTiSVp9jIeiK
-	quA13/duIzBMmhfR8UDIAoM1Jyqp41c/TE/1zMTi2b7BBeaq8uQbra7Iic8wRzIaVzrsGckAdabw7
-	1ekgOzNg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51762 helo=server.roeck-us.net)
+	bh=gbRD4gz32hiQT7Yz4f6CTzeLFlRpZdBJ1PsLb9HW5v4=; b=WCyszW2hoIy/g5cvkOF0clXeES
+	akmjp/zrJMHrn//FbXmELL3WQBQxVWGMW0wiiI5UPWwY49tkNaCCJVrE6S0Jt2dl008aJ4Cw+e6wS
+	JGKmkrf/mezpipZsVvDXaiy4D3SV4Z8Zg7PCwPeOAydGowTCKnRm3fHAzw97scfVxtDOvfcsQrhbT
+	dpDCc7QoetElMtA4LpjNg0PGeP5Iqt+622MmkyN/yfmLcgExDELNIEgGGZ8mD4EcqkDcPAB6BvFvq
+	ALFm3XZoT7stwcNJGLtFqIKeLZD/yAsC7BT6AnLoCiAgxnQFn3sZ8eviXSPYqC7Ph4XvAHeKKmOpL
+	Y+dqfUDA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:37632 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xdUp5-00000000ReU-2ZL6;
-	Tue, 15 Dec 2026 21:22:15 +0530
-Date: Tue, 15 Dec 2026 07:52:14 -0800
+	id 1xdUr1-00000000SNP-1T03;
+	Tue, 15 Dec 2026 21:24:15 +0530
+Date: Tue, 15 Dec 2026 07:54:14 -0800
 From: Guenter Roeck <linux@roeck-us.net>
-To: Syh-Xiong <1850029304@qq.com>
-Cc: linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH v2] hwmon: (adt7462) Handle TOCTOU in fan_show()
-Message-ID: <2464d3a0-b859-4337-862e-4f5d129d1ccc@roeck-us.net>
-References: <tencent_A3757CA1B21FE693C44DA1C45FAE727CC805@qq.com>
+To: Paul Granger <paulgranger60@gmail.com>
+Cc: Pali =?iso-8859-1?Q?Roh=E1r?= <pali@kernel.org>,
+	linux-hwmon@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (dell-smm) Add Dell OptiPlex Micro Plus 7010 to
+ fan control whitelist
+Message-ID: <fa0c064a-eb49-4ee8-a505-551b5ac22631@roeck-us.net>
+References: <20261215050258.15083-1-paulgranger60@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -82,7 +84,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_A3757CA1B21FE693C44DA1C45FAE727CC805@qq.com>
+In-Reply-To: <20261215050258.15083-1-paulgranger60@gmail.com>
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -91,100 +93,37 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xdUp5-00000000ReU-2ZL6
+X-Exim-ID: 1xdUr1-00000000SNP-1T03
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:51762
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:37632
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 17
+X-Email-Count: 19
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfEnMCNqz9whwdsBIbLRZC3F7NcsN3DRxBG7XVGOWtSB4eETBB6OD+m4XQWlbWcxBvqOwKWo+fLC8mF65N63zdpYIGtI504dxBCdIOO8yHbIoUvSY23fI
- fjv8LlzGFQUYFKEtJLUh/7ALzq2xi+GgTp3E1LRBYTyj+1wQKhgVYdkrc95TYcoB8z38k1J1DO2pBsfqKQ2hIu82BcfCEuCpww8FlV+lkm3GNmSkPa7VKLHe
+X-CMAE-Envelope: MS4xfDamKGIYx/HEvX0DbMtDk6T7AL+VPln7JlohPSqnCj5MCm+ztx/ZMrAaesPvhwOvSiVmg38+to7ywd0xNcysnGc5/i7v/JfOXyt8aREdvmhoLX/4XVeC
+ /1FUfUZe7Qca/LInWBH1q29cnArG9WPS7cBu/R7HZI3lNJiId7pMgj+27eJPTq2/S/IplDQVHNM5NRKsyjtK+aqsv37jla8zN8t4vLi/suKWN5C7cXKgZaP6
 
-On Tue, Dec 15, 2026 at 04:54:54PM +0800, Syh-Xiong wrote:
-> fan_show() checks data->fan[attr->index] with FAN_DATA_VALID() and then
-> reads it again in FAN_PERIOD_TO_RPM(). Since adt7462_update_device()
-> releases data->lock before returning, a concurrent refresh can change
-> the value in between. If it becomes 0 after the check, the division in
-> FAN_PERIOD_TO_RPM() causes a divide error.
+On Tue, Dec 15, 2026 at 12:02:58AM -0500, Paul Granger wrote:
+> The Dell OptiPlex Micro Plus 7010 needs to be whitelisted for the
+> special SMM calls necessary for globally enabling/disabling BIOS fan
+> control.
 > 
-> Copying the value into a plain local variable is not sufficient: the
-> compiler may still reload data->fan[attr->index], and the unsynchronized
-> accesses to data->fan[] and data->fan_enabled remain KCSAN data races.
+> Tested on my own Dell OptiPlex Micro Plus 7010 running BIOS version
+> 1.39.0, using a locally modified driver that forces the 30a3/31a3
+> command pair: "echo 1 > pwm1_enable" followed by "echo 255 > pwm1"
+> raised the fan speed from 1791 RPM to 3970 RPM, and
+> "echo 2 > pwm1_enable" handed fan control back to the BIOS, which
+> then brought the fan speed back down.
 > 
-> Use READ_ONCE() in fan_show() to take a single snapshot of
-> data->fan[attr->index] and use that snapshot for both validation and
-> conversion. Mark the corresponding updates to data->fan[] and
-> data->fan_enabled in adt7462_update_device() with WRITE_ONCE(), and use
-> READ_ONCE() in fan_enabled() to match the readers. This prevents the
-> compiler from reloading or tearing the shared values and addresses the
-> data races.
+> The 34a3/35a3 command pair was not tested.
 > 
-> Fixes: c0b4e3ab0c76 ("adt7462: new hwmon driver")
-> 
-[note: no empty line here next time]
-> Signed-off-by: Syh-Xiong <1850029304@qq.com>
+> Signed-off-by: Paul Granger <paulgranger60@gmail.com>
+> Reviewed-by: Armin Wolf <W_Armin@gmx.de>
 
 Applied.
 
 Thanks,
 Guenter
-
-> ---
-> Changes in v2:
->   - Use READ_ONCE()/WRITE_ONCE() to take a single snapshot and mark the
->     concurrent accesses instead of relying on a plain local copy.
-> ---
-> ---
->  drivers/hwmon/adt7462.c | 15 ++++++++-------
->  1 file changed, 8 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/hwmon/adt7462.c b/drivers/hwmon/adt7462.c
-> index 6b22b17b89ac..931468415b12 100644
-> --- a/drivers/hwmon/adt7462.c
-> +++ b/drivers/hwmon/adt7462.c
-> @@ -694,11 +694,10 @@ static struct adt7462_data *adt7462_update_device(struct device *dev)
->  	}
->  
->  	for (i = 0; i < ADT7462_FAN_COUNT; i++)
-> -		data->fan[i] = adt7462_read_word_data(client,
-> -						ADT7462_REG_FAN(i));
-> +		WRITE_ONCE(data->fan[i], adt7462_read_word_data(client, ADT7462_REG_FAN(i)));
->  
-> -	data->fan_enabled = i2c_smbus_read_byte_data(client,
-> -					ADT7462_REG_FAN_ENABLE);
-> +	WRITE_ONCE(data->fan_enabled, i2c_smbus_read_byte_data(client,
-> +					ADT7462_REG_FAN_ENABLE));
->  
->  	for (i = 0; i < ADT7462_PWM_COUNT; i++)
->  		data->pwm[i] = i2c_smbus_read_byte_data(client,
-> @@ -988,7 +987,7 @@ static ssize_t alarm_show(struct device *dev,
->  
->  static int fan_enabled(struct adt7462_data *data, int fan)
->  {
-> -	return data->fan_enabled & (1 << fan);
-> +	return READ_ONCE(data->fan_enabled) & (1 << fan);
->  }
->  
->  static ssize_t fan_min_show(struct device *dev,
-> @@ -1040,13 +1039,15 @@ static ssize_t fan_show(struct device *dev, struct device_attribute *devattr,
->  {
->  	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
->  	struct adt7462_data *data = adt7462_update_device(dev);
-> +	u16 fan;
->  
-> +	fan = READ_ONCE(data->fan[attr->index]);
->  	if (!fan_enabled(data, attr->index) ||
-> -	    !FAN_DATA_VALID(data->fan[attr->index]))
-> +	    !FAN_DATA_VALID(fan))
->  		return sprintf(buf, "0\n");
->  
->  	return sprintf(buf, "%d\n",
-> -		       FAN_PERIOD_TO_RPM(data->fan[attr->index]));
-> +		       FAN_PERIOD_TO_RPM(fan));
->  }
->  
->  static ssize_t force_pwm_max_show(struct device *dev,
