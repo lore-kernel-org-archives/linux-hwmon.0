@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304443;
-	b=wDHh/MgcJKoA7dJxH+c40T6iRYJuk5Gs3Br5JPHArlyG5GY+Uq+O4IHHO4KnifR+0Rpl
-	 RY4rPtRnjbZJ5Yyeqiq2C2l7aU8EhFCF8qcUtiPIyZ1E9ZjBJypKmfhSZnlSdp9QUOtvi
-	 f0vtH/2YmtOKFREU0DX3CVGndnHxZyowaycza70kQPb8BiaIcdk0JfhgXE5krAlsJeQmK
-	 urnAR1tVmSXqVRXABqg3K/VQq8vokgDwXtdWgxleE64cu1UCZTks3lMM3o83aMNu5q7dg
-	 0goZJTjG+uiyO6rH6HYx+/0CGkvStAnQRXtGs6TylDBm4aQxB8ZJv/ZuJ3Ycsqx16Bg==
+	t=1797304870;
+	b=Dk8wpasPwywPuZFVfIgWElKJYJQZXVI4H6RLTQDqWeCUuhIJ124gSrdkxmK9dGar3fQk
+	 9323wAgrlxu61qIcgL5NU4R8fR4EIwXivLkdHSyPSx+82jykLS+z9cqCXvOFtq6qZfIcE
+	 +cVheCn4qYbkWBLE0dUTVIKC3FggDVW9ltuPXh9CVNjxsR0mmk0+0k+n3uVFZrl9HEWyl
+	 6E1nBbXThQq9tYuNAEF1NKMdiGosfAf4/kocVUsWv3z+pSNgyI5LoUEiGFImPVO5JB5Wv
+	 leIIjCUd9eBgtooIxsidNEGJ77ea7kH24n1Gk3GZ6tBnqHYIElaNXLHLNdyOSJ55eLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304443;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=MRYa5uv4oXswwtJLehq2k94YuswjBtBkLzCTlK/PZ+M=;
-	b=uHHXoxwfEnEXiP9vVRJP4vdOx6IiNB4aefAd9zKAv2IrNuxu4yCKo2vJdyePnNv1St2E
-	 Pqj54HU0V7w2Skgul/wiIiWX6qZ3nPhjPoQbb088M/eFVy0hEERS/fBgzN6A/mvWiFWJf
-	 1U6z7cqpioNFBBfpxkTCFgdQ7K0ujWMiznd2IPTyshCPsW7GHvhbYcj04zMgRdyPknltV
-	 shBe/mF/gtV7lU9UdtOhwDgFg48Jke/cOTZz5dS+kDVqBWFmYOoOhmAODzC2SeyCB/4om
-	 ldG6b9yyFrHtjixSwmzTHa+g6lyNZyRTecvMS1JkOb1fLF0kNZfN8Aw1KoKGihqBawQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304870;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/mLYxQz3lbVsDm5b1jiZUErkIJZVPsHx8qJ/oSxpVT4=;
+	b=LZyKfoC5G41XV7kozAyfDxuyln6z2tPNxQ6Z9amR1eXY/hxZopBhRoX5b27MPos1Ve0+
+	 MKtLHodLCxwDfh/fWl5K/eHxoLYLWiXYB5MUMOcDpoXwnDXB/mdO+/8avl8MKqMVy+EIh
+	 8bv7NIzS5RMtTeCsp/uIsQfahmzIX62VXC7TJPuM0J2Jy6d+qhpDU5TZo8DFNZIl81bvt
+	 MSsYqzs4C4CS5RdNEM46FqscEXeJrNrUdvmb19piYqbDwT9z6NsZng0YxnbGcqGfiZdPV
+	 8U2rS9VmlozeiziHMoHcq2kNJ1Xx65fIv/mnPwseDuvBBVlem+5TSKkvOd3XkMfcaJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yeah.net;
-	spf=pass smtp.mailfrom=yeah.net;
-	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=Dp1BfN64;
-	arc=none smtp.remote-ip=220.197.32.18
-Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqTye5QF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847EA606A31D;
-	Tue, 15 Dec 2026 03:14:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 847EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F14606A31D;
+	Tue, 15 Dec 2026 03:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=Dp1BfN64
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=MR
-	Ya5uv4oXswwtJLehq2k94YuswjBtBkLzCTlK/PZ+M=; b=Dp1BfN642nA96q3vQP
-	p5DbRYN3mNz5HAjF9/QDqbJXV79xeHYxY4pLgb94hc6W5M6NDkslbK2/Yu4UUXf2
-	LWE1dTC4O5IhwpzHOvf4xQ4YmoDrZ0+ITLcqsqFMWl5vMf+YdH6bu2uu2PO+Wj0r
-	OZkFKG1pGyChgziKBTfeBwSK4=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with UTF8SMTPA id Mc8vCgC3viw6sCBr28_RCA--.42106S4;
-	Tue, 15 Dec 2026 11:13:09 +0800 (CST)
-From: wenswang@yeah.net
-To: linux@roeck-us.net,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	vjardin@free.fr,
-	u.kleine-koenig@baylibre.com,
-	carl.lee@amd.com,
-	ythsu0511@gmail.com
-Cc: linux-hwmon@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Wensheng Wang <wenswang@yeah.net>
-Subject: [PATCH v3 3/3] hwmon: (pmbus/mpq8785) Add support for MPQ8746
-Date: Tue, 15 Dec 2026 11:12:54 +0800
-Message-Id: <20261215031254.1532369-3-wenswang@yeah.net>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqTye5QF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0FF1F00936;
+	Tue, 15 Dec 2026 03:21:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797304870;
+	bh=/mLYxQz3lbVsDm5b1jiZUErkIJZVPsHx8qJ/oSxpVT4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LqTye5QF239mZNZdHfnWzDNvDcYpjdUQjlp5YqGKNjxJYkAc7MmSt4c8ETfLJHefw
+	 OOQlGw9rn2vQncCUocwn2LQ9oiTOg+3ebDaykMtGVr/lcg9Bb/qBoJe93dO/Y2MzqP
+	 aXjI/Hlr9g0/UXRGQnuqp3ra/vPaEQloer01f/FMNSQekAHuBrf4EuEkchiJtqImxs
+	 uV7mKSE84QGGztJ5F+g7AAtnL6wuCfzNcDjH6Hpa20Bf4H9A64kT/I01BxZr36glg/
+	 5i6mvOGmxgxhnzfdfBCHS+mqtZY+EYzCE2XNmlWFzhPs4H529pvTHAE37pmhA+9XyP
+	 4/48OOIAxWrBw==
+Message-ID: <sashiko-outbox-269912@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: hwmon: Add MPS mpq8746
+Reply-To: sashiko-reviews@lists.linux.dev
+To: wenswang@yeah.net
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
 In-Reply-To: <20261215031254.1532369-1-wenswang@yeah.net>
 References: <20261215031056.1532069-1-wenswang@yeah.net>
  <20261215031254.1532369-1-wenswang@yeah.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -71,70 +60,46 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Mc8vCgC3viw6sCBr28_RCA--.42106S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZF4DAFW7ZF4UZw47uryxGrg_yoW8ZF1kpF
-	45Cw1rtr1Sq3WUArWjg3y8XF9xGw17W34DKFsrKa48uF9xWFyjvry0gFyqyr12qFyYqw4I
-	vwn7tayUWanrtr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUUUUUU=
-X-CM-SenderInfo: 5zhq24xdqjq5hhdkh0dhw/1tbiOAUgxGsgsEVNhwAA3t
+Date: Tue, 15 Dec 2026 03:21:09 +0000
 
-From: Wensheng Wang <wenswang@yeah.net>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: hwmon: mpq8785: missing allOf limit for mps,mpq8746
+--
 
-The mpq8746 has same pmbus register with mpq8785, so adding
-support for mpq8746 in mpq8785.c.
+commit f1f93c3c7c8c3c94f605b09314929eea6f67551c
+Author: Wensheng Wang <wenswang@yeah.net>
 
-Signed-off-by: Wensheng Wang <wenswang@yeah.net>
----
-v1 -> v2:
-	add support for mpq8746 in mpq8785.c
+dt-bindings: hwmon: Add MPS mpq8746
 
- drivers/hwmon/pmbus/mpq8785.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This commit adds the mps,mpq8746 compatible string to the MPS mpq8785
+PMBus voltage regulator device tree binding.
 
-diff --git a/drivers/hwmon/pmbus/mpq8785.c b/drivers/hwmon/pmbus/mpq8785.c
-index fd7fe89d058e..5b03b6fc9c1c 100644
---- a/drivers/hwmon/pmbus/mpq8785.c
-+++ b/drivers/hwmon/pmbus/mpq8785.c
-@@ -15,12 +15,13 @@
- #define MPQ8785_VIN_OV_UNIT	8
- #define MPQ8785_IOUT_OC_UNIT	16
- 
--enum chips { mpm3695, mpm3695_25, mpm82504, mpq8785 };
-+enum chips { mpm3695, mpm3695_25, mpm82504, mpq8746, mpq8785 };
- 
- static u16 voltage_scale_loop_max_val[] = {
- 	[mpm3695] = GENMASK(9, 0),
- 	[mpm3695_25] = GENMASK(11, 0),
- 	[mpm82504] = GENMASK(9, 0),
-+	[mpq8746] = GENMASK(10, 0),
- 	[mpq8785] = GENMASK(10, 0),
- };
- 
-@@ -211,6 +212,7 @@ static const struct i2c_device_id mpq8785_id[] = {
- 	{ .name = "mpm3695", .driver_data = mpm3695 },
- 	{ .name = "mpm3695-25", .driver_data = mpm3695_25 },
- 	{ .name = "mpm82504", .driver_data = mpm82504 },
-+	{ .name = "mpq8746", .driver_data = mpq8746 },
- 	{ .name = "mpq8785", .driver_data = mpq8785 },
- 	{ }
- };
-@@ -220,6 +222,7 @@ static const struct of_device_id __maybe_unused mpq8785_of_match[] = {
- 	{ .compatible = "mps,mpm3695", .data = (void *)mpm3695 },
- 	{ .compatible = "mps,mpm3695-25", .data = (void *)mpm3695_25 },
- 	{ .compatible = "mps,mpm82504", .data = (void *)mpm82504 },
-+	{ .compatible = "mps,mpq8746", .data = (void *)mpq8746 },
- 	{ .compatible = "mps,mpq8785", .data = (void *)mpq8785 },
- 	{}
- };
-@@ -252,6 +255,7 @@ static int mpq8785_probe(struct i2c_client *client)
- 		info->R[PSC_VOLTAGE_OUT] = 2;
- 		info->read_word_data = mpm82504_read_word_data;
- 		break;
-+	case mpq8746:
- 	case mpq8785:
- 		info->identify = mpq8785_identify;
- 		info->read_byte_data = mpq8785_read_byte_data;
--- 
-2.25.1
+> diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.ya=
+ml b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
+> index d7a32fb3b7af6..e4b46ba0a250e 100644
+> --- a/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
+> +++ b/Documentation/devicetree/bindings/hwmon/pmbus/mps,mpq8785.yaml
+> @@ -19,6 +19,7 @@ properties:
+>        - mps,mpm3695-25
+>        - mps,mpm82504
+>        - mps,mpq8646
+> +      - mps,mpq8746
+>        - mps,mpq8785
+> =20
+>    reg:
 
+[Severity: Low]
+Should mps,mpq8746 also be added to the allOf block that caps
+mps,vout-fb-divider-ratio-permille at 2047 alongside mps,mpq8646 and
+mps,mpq8785?
+
+Without that entry, mps,mpq8746 falls through to the top-level maximum of
+4095, while commit "hwmon: (pmbus/mpq8785) Add support for MPQ8746" sets
+voltage_scale_loop_max_val[mpq8746] to GENMASK(10, 0) (2047).  As a
+result, values from 2048 to 4095 pass schema validation and then fail
+with -EINVAL during mpq8785_probe().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215031056.1532=
+069-1-wenswang@yeah.net?part=3D1
