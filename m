@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377029;
-	b=1Gexmm0tZjX0V/+OPip6Sd1rWh7FRNih73aYzlNPyhUtxPBpJ7qOcLzaHEXUwfGBFQUz
-	 oCo+JevfSSnF+iCZ3TdGkQJDZHlu6uP7ocxLy9Y1SEd/9+K1IR5OSGRyUNr0hKp4e79Ei
-	 M6QbhD5K4VarVFFq4oa3+hYi01QH4o0v+wwpdU4Fe/cRVVTzjBPzfWOZXCSXEUs0VTf4+
-	 Njue1I8bgF+4q2ujyHjxeuWBILVV2uBIxnPygVHCyhOfDFC1Dr7g2EBsErchugcyz9V3I
-	 +wuZJgYIH5nVpanEhH03tLKjfRCWTtPNvjsEJ3qtTRmK4HWi20xkIHP5e9y2abgzvYQ==
+	t=1797377030;
+	b=X8t+y4RxpQAJDGPNiF4B4r9nIXm+PH8r7ecak++wMzPoFQtz/x7Fl5yGH9bMPaxGVb8L
+	 a0WD32qReWF+uMuXeWnhKedukPCUjXtVxT75ubQxBV0BMm4do01fQdcK21F6E/QaPW7FW
+	 RorXILqQNiuLN5gg9UpimhcLrjVPDkH8AR/mhZM+e++oOxwyhujlHoiDEqFVWcJrfUWGk
+	 I4s2iDo72SdawXUsl4/hYYMCJotItlJeVsSA23LpB6C5Jmrr0PIgzTsc/wq0PIlsblvtR
+	 mlQvK+7O3oavhfXafGs87HgajvltO2XLeSvwSA7fEYq5T/aQsB9nZuSkjWqoRY+vO2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377030;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xieLXcIdBJXmhJ3PsuCArE4bDfFgcJ9sMJuMz+rwU2A=;
-	b=Rnutq7Sn5NvkFYPe83Zl9PDhcAFdSzrhHCWwNLEjt+/y4bgJzEZ8rieAHcVMuVVMcdX+
-	 g+ANEcQ1iQUZY8NZR70oyRRzyPXDMleabbkVrjSwkVDIWLgWbHRuDcbJEon+9xt0ZibeO
-	 13ck0q/lViA1G5kzFqxB5Fw0tpoowC2G4vWAUNpVZnm0Uqmmni80kenk9LsWrj863UL9V
-	 sVjhPIB+Rf0nn7C9uZy1LmqFWaftRDZZhLYrM3g5OVH2pBrnM2n8dYuovM35J4xtNsgjg
-	 xVA6i/ty4Z3touYbcXD7W7QFQ0poY6qTLJ53AUS32IRmz21SryGzU1TZfnM8L4iegAQ==
+	bh=7kqrk/SqS1/MV7s0AaeRaOreCbLivG2iebQp6LEP1JQ=;
+	b=5tmX/sbYjUu7QFaJJuiIQzjJeStxVlRRTL9JShvvF+F5Md8xpGolNsA9ZH3GfwcQ0K76
+	 TP66990T6xcRxeRIiaIFkzO0En+OHRsVCNfqz612XguZCREPE4RuAdQkD/60JNIMcOy8J
+	 9A95Bg12cMPUTin1fVOvgC6ZjKTIIDwLpIZ+2iWxrsMoDq+kcEx4/7MuQluLVZnthBkF4
+	 8fUQIIChmxQfG16KuwaJtDL5y1rvdY+y0aSrfh1Do62i6fOCVj+viNvFLW8KOTr5MNi41
+	 vajhkTKlgNxZZ2s1gexHQh38uUECPLqyIEL39dPoX0D5p1wriEavzmm8OKoSMrLONkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=twaja0E8;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qev7xFPs;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC05606A685
-	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 23:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFC05606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C3B606A696
+	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 23:23:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C3B606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=twaja0E8
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso11856445e9.1
-        for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 15:23:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qev7xFPs
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd81927addso12142315e9.2
+        for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 15:23:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797377027; x=1797981827; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797377028; x=1797981828; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xieLXcIdBJXmhJ3PsuCArE4bDfFgcJ9sMJuMz+rwU2A=;
-        b=twaja0E8Nh/b/NiTWEPHKvgT7oOhbHe1ipGSn5FVCYnSoM6x0YR22u0NwwSq/dCFX4
-         p1wYrCtGH1AqjTfv0jb+MEi2sUWlQytlHzYZ3lWBthqzQHfpcJAbdnI6AiJASSJa6C5L
-         VJVyIrXAqY4WlRhZLelEJNULOyKdJZssTFT/pB6p8IdQwDgaNvD8G8drnZFoN5q3N1Vr
-         2uBPrOJSy59LZBZBYb6DbfVg1L4z4r36iiMnQ3dvSM1AGkQHbfGzwr4bmjFNBCAP03pM
-         H1ShOlA7LwogHmfHrG9rxw1+w56osmGMi2igor3pTUp/PsAfZHAamz5zJzk98OsbSkpa
-         ePAg==
+        bh=7kqrk/SqS1/MV7s0AaeRaOreCbLivG2iebQp6LEP1JQ=;
+        b=qev7xFPsvvgGmY7CQxY4OSWFz2tQBdOT+H468YcmYe4x76i2rinmTf1fqWQs8OQr3w
+         dfq+X/8lEfCVSTHOsCTUrOo9tEV6lC+k7R/ES2nGNH/+5gfMa/n2O2bC7l2nAugrgZtH
+         OKjeXhkwflKK35pIhZMAxH2O7R/6TbumpG1mxhwkznfeTh3YxWXASq8trdnp6nla6SF4
+         sNE3JsWbv+6Yojd89ifp3x/vKL9DxQfkDe8cQ8MXQyTypwcDZoEdPsLcajlPNHQXne6R
+         yNcv49YX+i8rkuu+4H6rK9+iBUQ1HkXAx68VKbeYNkK3QQt/VIeN86IjQKmm0z/I+RHl
+         wgbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377027; x=1797981827;
+        d=1e100.net; s=20260707; t=1797377028; x=1797981828;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xieLXcIdBJXmhJ3PsuCArE4bDfFgcJ9sMJuMz+rwU2A=;
-        b=ebiPVlcutdqDTPDG4BaUqGaiyOW9BeMmxlPPUb3yYXQM1dRolT5C78w+eF3kXlj8c0
-         FoRxWvmk+XlHw8EWeJ5MPN6DduGzS3qVRdGrbNE0YCUixrankzzoI9H9hAHWZyEtf4OK
-         7zlxzkwgPc3kMwAUK4jTOXmonVoG4IHgcG4iqmxxWQPQ95eBCUcjV2wtgUdOu5Lgb0Km
-         WOLn4F8m+ZgvBKDi0BIB2jLtQgiuGcCDN8Vc2cz+hC4bnnSCECjVOqvkG8PO7T3rdENB
-         SB5CMdLucfPo9SUM4ZsRu/MukcPFF/GJFZQS3mhWI9cJlDhgkbOZKT1E2pPRDjKvnOop
-         CpwQ==
-X-Forwarded-Encrypted: i=1; AL+hErGC+/ZAxWhc3HtwMi3IbipzILn1GpXT72ydiuaLbf85TZV2a/c3gJeVBGDzcNUeI9Fgs9ewfJNDxVt5lw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqOm/LaSi+8Kgr6/REwmu4CeBmuNYZeoacfifc8zIWIzvAbL3b
-	rtDlOtmBwI+K8qfslHGhEkBqPkMkGOMfmWRgGxSNwaFktwH2TZSkHO/t
-X-Gm-Gg: AZFdTZfBpwfZnou+WaTM8IMRcbodr1uiiGCAT8hebXVFWuBS+ymNX4D20PuOtc9xbPv
-	+Zf9bGJSyhuSV6z5b9DRr6fe93rYikVvWnZudUSm2zo4jJcW6z4VAATrjSilXZ4byzziLzmUgjx
-	Fn2ELExiuN8z6TotHty3fNoy+CkulvJGeW6rXvQ+TR0zZOQ9mByR5abLACutuhpzWkUURHecLWb
-	dBSEROJWa68FO/4dSK1pqmkVHJYKhXQyNbZGlQ1F0Rjg2FFOqba1zjJjMLUxlTcS6cWFpmHWpvn
-	dQ1jRmrrE49tu5ANUE6gK8wbt8gIlqaMqZjEFE9PBLdZ7xqhz8U5Yi+1uICZOBUJ6KWPseWot3z
-	qgVzX+BIfH3KaIeL4dkJf/D6jj11HFIeGCqLjRf4lgmtj6ZbCS1tpphf2LS61V+rVqiA0MQlmqc
-	U9l9DSmUis8/UmIQFY6duQ6anxpgAJHV4dQqWPk55p0XftzBvKPM0SLS4rSji3rZdHe82UZafkr
-	N/lCcpLXMVt1QC2eBtT2vdVmhmrejvK/3zWJ3OnirQAYNnRJpOQS8OXhSL6AQ90VltO+HNbMwvc
-	YZ8uroyJWfKyNLfbPybsH2RUYa1SL+OomzvqB6wxhqoCVRS+nzLWsQdNJ0k1xIx6zCovuvA73J4
-	g9vQYe/DSkVvW4lDLXbKn3IpjLWddfQnXZB0Jvg9OS9Juqg950FkFLZztjrfwlStsl5eYtwwvwk
-	Itp4nljpohX/225QoQzoLxbZrPhiQYshk6bxQhwsykuK0NUQ==
-X-Received: by 2002:a05:600c:3496:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bd92d1b471mr12578975e9.16.1797377027063;
-        Tue, 15 Dec 2026 15:23:47 -0800 (PST)
+        bh=7kqrk/SqS1/MV7s0AaeRaOreCbLivG2iebQp6LEP1JQ=;
+        b=DIcUcJIXeUoAIvlrbQV9cqjiydtihjA36PAuXaE7VgIA0pNl/fn/HMgJT2PASk/a10
+         zdtiu7F7CoY9torRISiyEmFWqUqZ75pNSJJ7K0ElIVxvF3nWWAA0fzRQhUaUi9USgVwY
+         w1aclOktPEQdnnkzv7tI92TkDcf3vWmm+OnC0r3l1LL0m/JKhhJdFbXYLfdIRV4mccOj
+         RdIokVrxjt94BPXyeHldQECi2nb2JHStNF8UGTd+3WuL88D+DAZdRdApj8b27L/NB6fk
+         MWGIbUIzXOxrTN0i3BlgsWYQyy4dV2eZz/9yWHpTH4a6toxm+aN2rIwPXjTmfCw7tsO6
+         Jhuw==
+X-Forwarded-Encrypted: i=1; AL+hErHWCE/xfIjycJEil66lYkWLPmrWBP1LZC+Ch4Kx5iq3MfD4TZa2iTbjN6oEHsEcaJnzd3mRIJw8NCHYCg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEL0WFoP7WVEI/r0tDGDYFucbHHIuAo2mgKmmBCyCQJPfpM68g+
+	AMRg++IS9PKLgRn7fNKSN8OKBmZwqBywEdG5gt/T1e1oukVxuaS0tJuZtYqXz4GW
+X-Gm-Gg: AZFdTZeLlRdi4dMTVS1w91sd+/vvfpYEygAgXU9ostPL+nBlj2aAeG233Z3lG/Td5TC
+	Jk4HrkrY8yZjKVowfIf51+Lh75QN+xOQ9h2AQrwoAz8TauMY33qy5fCXWJHCMVZCRqzoMgndCL4
+	aWr22fZYZFDa1htOy194PqcD1/X5OslXgc04X8vqBtlgA9iyNaM2tVEhWA2OnybimMk1YbW5pJd
+	bxXNRTsO0tIwT/NzWPT17KxPqcUHehel5NHkW5x6ps9xK7QQXPCXebCo/NivBMKUsPNJFPMdk/+
+	bUDV0gJFwgrtDOApLXABRbFlNkYJh4kF08F9/nlb4l6rwNGBI20uE9Zn3fYd7/HfR+ci8tKgmXP
+	oUI0S5+WkCoYQhyzF/VjHSuWpLytWbYyYBY1Br1Y2bMrB7gyG89cINgEtuWA5IIAyE6KZbZDvGX
+	tdpmWZZI017LmhmP23Tt1o6gkkTEJpk2PJokiZ5vsW39ajAkKoXKhipeoZxDEfsil9IV3Fa3tRU
+	RmRBReNIHgwW/hQO4shFu6f43Ams9ypAn/NYfT88DZ4Qgjp9SaKcRSFA8XKvOreXLRX0JPx3g0C
+	nBqtSrrIV0mXEbpbEoWNEg1a/CXkpjV82zktboCYN7O6+pEL6mADv69zbkXxv3QLhEQDiX0wDR7
+	t2YjwT+pM0a3XsK2ax99V2WfrjP4r9i7KLdBASD8QUvDzae/TeEKgSr19Ks+FtCmdlZfNYVxsTR
+	bd9VsGmHhFl6bjZMfVjrcGBsw/
+X-Received: by 2002:a05:600c:8286:b0:4bd:8168:edb4 with SMTP id 5b1f17b1804b1-4bd92f71643mr13139045e9.35.1797377028019;
+        Tue, 15 Dec 2026 15:23:48 -0800 (PST)
 Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm119698655e9.10.2026.12.15.15.23.46
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm119698655e9.10.2026.12.15.15.23.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:23:46 -0800 (PST)
+        Tue, 15 Dec 2026 15:23:47 -0800 (PST)
 From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -91,9 +91,9 @@ Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
-Subject: [PATCH 3/5] platform/x86: huawei-wmi: Add fan speed support for MateBook 16s
-Date: Wed, 16 Dec 2026 00:23:39 +0100
-Message-ID: <20261215232341.2420890-4-christophm30@gmail.com>
+Subject: [PATCH 4/5] platform/x86: huawei-wmi: Add platform profile support for MateBook 16s
+Date: Wed, 16 Dec 2026 00:23:40 +0100
+Message-ID: <20261215232341.2420890-5-christophm30@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215232341.2420890-1-christophm30@gmail.com>
 References: <20261215232341.2420890-1-christophm30@gmail.com>
@@ -109,157 +109,247 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Huawei MateBook 16s (CREF-XX) has two fans, but the ACPI fan device
-reports the speed of the first one only. The speeds of both can be read
-with the WMI command 0x0802, so add a hwmon device for them.
+The Huawei MateBook 16s (CREF-XX) has a turbo mode, which is toggled by
+the EC when Fn+P is pressed. It can also be controlled with the WMI
+commands 0x0e04 (get) and 0x0f04 (set).
+
+In turbo mode the EC cools more aggressively. Under full load on the
+tested machine the fans ran at about 4200 instead of 3000 rpm, and the
+CPU stayed at 77 instead of 83 degrees Celsius. The sustained CPU power
+was 45 W in both modes.
+
+Register a platform profile with the choices balanced and performance.
+The EC sends the WMI events 0x2a0 and 0x2a1 when the mode has changed, so
+use them to notify user space.
+
+The turbo mode is not available on battery. There the EC refuses any
+change of the mode and sends the event 0x2a6. So return -EBUSY in this
+case, and ignore the event.
+
+The EC also turns the turbo mode off when the system is suspended, and
+reports this with the event 0x2a0. The driver doesn't restore the mode on
+resume, so the profile is balanced then, until user space sets it again.
 
 Signed-off-by: Christoph Müllner <christophm30@gmail.com>
 ---
- drivers/platform/x86/Kconfig      |  5 ++-
- drivers/platform/x86/huawei-wmi.c | 65 +++++++++++++++++++++++++++++++
- 2 files changed, 68 insertions(+), 2 deletions(-)
+ drivers/platform/x86/Kconfig      |   5 +-
+ drivers/platform/x86/huawei-wmi.c | 126 ++++++++++++++++++++++++++++++
+ 2 files changed, 129 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 84cb73e66131..f804e751ecaf 100644
+index f804e751ecaf..1841a5211494 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
-@@ -21,6 +21,7 @@ config HUAWEI_WMI
- 	depends on ACPI_BATTERY
- 	depends on ACPI_EC
- 	depends on ACPI_WMI
-+	depends on HWMON || HWMON=n
+@@ -24,13 +24,14 @@ config HUAWEI_WMI
+ 	depends on HWMON || HWMON=n
  	depends on INPUT
  	depends on SERIO_I8042 || SERIO_I8042=n
++	select ACPI_PLATFORM_PROFILE
  	select INPUT_SPARSEKMAP
-@@ -28,8 +29,8 @@ config HUAWEI_WMI
+ 	select LEDS_CLASS
  	select NEW_LEDS
  	help
  	  This driver provides support for Huawei WMI hotkeys, battery charge
--	  control, fn-lock, mic-mute LED, keyboard backlight, and other extra
--	  features.
-+	  control, fn-lock, mic-mute LED, keyboard backlight, fan speeds, and
-+	  other extra features.
+-	  control, fn-lock, mic-mute LED, keyboard backlight, fan speeds, and
+-	  other extra features.
++	  control, fn-lock, mic-mute LED, keyboard backlight, fan speeds,
++	  platform profile, and other extra features.
  
  	  To compile this driver as a module, choose M here: the module
  	  will be called huawei-wmi.
 diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index f406cec86f12..7bf36165025b 100644
+index 7bf36165025b..6aac80e38cb7 100644
 --- a/drivers/platform/x86/huawei-wmi.c
 +++ b/drivers/platform/x86/huawei-wmi.c
-@@ -11,6 +11,7 @@
- #include <linux/delay.h>
- #include <linux/devm-helpers.h>
- #include <linux/dmi.h>
-+#include <linux/hwmon.h>
- #include <linux/i8042.h>
- #include <linux/input.h>
- #include <linux/input/sparse-keymap.h>
-@@ -21,6 +22,7 @@
+@@ -19,6 +19,7 @@
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/platform_device.h>
++#include <linux/platform_profile.h>
  #include <linux/power_supply.h>
  #include <linux/serio.h>
  #include <linux/sysfs.h>
-+#include <linux/unaligned.h>
- #include <linux/wmi.h>
- #include <linux/workqueue.h>
- #include <acpi/battery.h>
-@@ -44,6 +46,7 @@ enum {
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
- 	KBD_BACKLIGHT_GET		= 0x00000602, /* \GLIV */
+@@ -48,6 +49,8 @@ enum {
  	KBD_BACKLIGHT_SET		= 0x00000702, /* \SLIV */
-+	FAN_SPEED_GET			= 0x00000802, /* \GFNS */
+ 	FAN_SPEED_GET			= 0x00000802, /* \GFNS */
  	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
++	TURBO_GET			= 0x00000e04, /* \GTUB */
++	TURBO_SET			= 0x00000f04, /* \STUB */
  };
  
-@@ -58,6 +61,7 @@ struct quirk_entry {
- 	bool report_brightness;
+ union hwmi_arg {
+@@ -62,6 +65,7 @@ struct quirk_entry {
  	bool battery_off_stale;
  	bool kbd_backlight;
-+	bool fans;
+ 	bool fans;
++	bool platform_profile;
  };
  
  static struct quirk_entry *quirks;
-@@ -139,6 +143,7 @@ static struct quirk_entry quirk_matebook_x = {
- static struct quirk_entry quirk_matebook_16s = {
+@@ -79,6 +83,7 @@ struct huawei_wmi {
+ 	struct led_classdev cdev;
+ 	struct led_classdev kbd_cdev;
+ 	struct work_struct kbd_hotkey_work;
++	struct device *ppdev;
+ 	struct device *dev;
+ 
+ 	struct mutex wmi_lock;
+@@ -144,6 +149,7 @@ static struct quirk_entry quirk_matebook_16s = {
  	.battery_off_stale = true,
  	.kbd_backlight = true,
-+	.fans = true,
+ 	.fans = true,
++	.platform_profile = true,
  };
  
  static const struct dmi_system_id huawei_quirks[] = {
-@@ -461,6 +466,62 @@ static int huawei_wmi_kbd_backlight_setup(struct device *dev)
- 	return devm_add_action_or_reset(dev, huawei_wmi_i8042_filter_remove, NULL);
+@@ -522,6 +528,107 @@ static int huawei_wmi_hwmon_setup(struct device *dev)
+ 	return PTR_ERR_OR_ZERO(hwmon);
  }
  
-+/* Fans */
++/* Platform profile */
 +
-+#define FAN_SPEED_INVALID	0xffff
++enum {
++	TURBO_OFF	= 0,
++	TURBO_ON	= 1,
++};
 +
-+static int huawei_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+				 u32 attr, int channel, long *val)
++/* Sent when the turbo mode has changed, no matter if by Fn+P or by software */
++#define TURBO_EVENT_OFF		0x2a0
++#define TURBO_EVENT_ON		0x2a1
++
++/* Sent when the EC has refused to change the turbo mode */
++#define TURBO_EVENT_REFUSED	0x2a6
++
++static int huawei_wmi_platform_profile_probe(void *drvdata, unsigned long *choices)
 +{
-+	union hwmi_arg arg;
-+	u8 ret[0x100] = { 0 };
-+	u16 speed;
-+	int err;
-+
-+	arg.cmd = FAN_SPEED_GET;
-+	arg.args[2] = channel;
-+
-+	err = huawei_wmi_cmd(arg.cmd, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	speed = get_unaligned_le16(&ret[1]);
-+	if (speed == FAN_SPEED_INVALID)
-+		return -ENODATA;
-+
-+	*val = speed;
++	__set_bit(PLATFORM_PROFILE_BALANCED, choices);
++	__set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
 +
 +	return 0;
 +}
 +
-+static const struct hwmon_ops huawei_wmi_hwmon_ops = {
-+	.visible = 0444,
-+	.read = huawei_wmi_hwmon_read,
-+};
-+
-+static const struct hwmon_channel_info * const huawei_wmi_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT, HWMON_F_INPUT),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info huawei_wmi_hwmon_chip_info = {
-+	.ops = &huawei_wmi_hwmon_ops,
-+	.info = huawei_wmi_hwmon_info,
-+};
-+
-+static int huawei_wmi_hwmon_setup(struct device *dev)
++static int huawei_wmi_platform_profile_get(struct device *dev,
++					   enum platform_profile_option *profile)
 +{
-+	struct device *hwmon;
++	u8 ret[0x100] = { 0 };
++	int err;
 +
-+	if (!IS_ENABLED(CONFIG_HWMON) || !quirks || !quirks->fans)
++	err = huawei_wmi_cmd(TURBO_GET, ret, sizeof(ret));
++	if (err)
++		return err;
++
++	switch (ret[1]) {
++	case TURBO_OFF:
++		*profile = PLATFORM_PROFILE_BALANCED;
++		return 0;
++	case TURBO_ON:
++		*profile = PLATFORM_PROFILE_PERFORMANCE;
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int huawei_wmi_platform_profile_set(struct device *dev,
++					   enum platform_profile_option profile)
++{
++	enum platform_profile_option cur;
++	union hwmi_arg arg;
++	int err;
++
++	/* The EC refuses any change on battery, even to the current mode */
++	err = huawei_wmi_platform_profile_get(dev, &cur);
++	if (!err && profile == cur)
 +		return 0;
 +
-+	hwmon = devm_hwmon_device_register_with_info(dev, "huawei_wmi", NULL,
-+						     &huawei_wmi_hwmon_chip_info, NULL);
++	arg.cmd = TURBO_SET;
 +
-+	return PTR_ERR_OR_ZERO(hwmon);
++	switch (profile) {
++	case PLATFORM_PROFILE_BALANCED:
++		arg.args[2] = TURBO_OFF;
++		break;
++	case PLATFORM_PROFILE_PERFORMANCE:
++		arg.args[2] = TURBO_ON;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	err = huawei_wmi_cmd(arg.cmd, NULL, 0);
++	if (err && power_supply_is_system_supplied() == 0)
++		return -EBUSY;
++
++	return err;
++}
++
++static const struct platform_profile_ops huawei_wmi_platform_profile_ops = {
++	.probe = huawei_wmi_platform_profile_probe,
++	.profile_get = huawei_wmi_platform_profile_get,
++	.profile_set = huawei_wmi_platform_profile_set,
++};
++
++static int huawei_wmi_platform_profile_setup(struct device *dev)
++{
++	struct huawei_wmi *huawei = dev_get_drvdata(dev);
++	struct device *ppdev;
++
++	if (!quirks || !quirks->platform_profile)
++		return 0;
++
++	ppdev = devm_platform_profile_register(dev, "huawei-wmi", NULL,
++					       &huawei_wmi_platform_profile_ops);
++	if (IS_ERR(ppdev))
++		return PTR_ERR(ppdev);
++
++	/* The event handler is already installed */
++	WRITE_ONCE(huawei->ppdev, ppdev);
++
++	return 0;
 +}
 +
  /* Battery protection */
  
  static int huawei_wmi_battery_get(int *start, int *end)
-@@ -1081,6 +1142,10 @@ static int huawei_wmi_probe(struct platform_device *pdev)
- 		if (err)
- 			dev_warn(&pdev->dev, "Failed to set up keyboard backlight: %d\n", err);
+@@ -1046,6 +1153,18 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
+ 		kfree(response.pointer);
+ 	}
  
-+		err = huawei_wmi_hwmon_setup(&pdev->dev);
++	if (code == TURBO_EVENT_OFF || code == TURBO_EVENT_ON) {
++		struct device *ppdev = READ_ONCE(huawei_wmi->ppdev);
++
++		if (ppdev) {
++			platform_profile_notify(ppdev);
++			return;
++		}
++	}
++
++	if (code == TURBO_EVENT_REFUSED && quirks && quirks->platform_profile)
++		return;
++
+ 	key = sparse_keymap_entry_from_scancode(idev, code);
+ 	if (!key) {
+ 		dev_info(&idev->dev, "Unknown key pressed, code: 0x%04x\n", code);
+@@ -1146,6 +1265,10 @@ static int huawei_wmi_probe(struct platform_device *pdev)
+ 		if (err)
+ 			dev_warn(&pdev->dev, "Failed to set up hwmon: %d\n", err);
+ 
++		err = huawei_wmi_platform_profile_setup(&pdev->dev);
 +		if (err)
-+			dev_warn(&pdev->dev, "Failed to set up hwmon: %d\n", err);
++			dev_warn(&pdev->dev, "Failed to set up platform profile: %d\n", err);
 +
  		huawei_wmi_fn_lock_setup(&pdev->dev);
  		huawei_wmi_battery_setup(&pdev->dev);
  		huawei_wmi_debugfs_setup(&pdev->dev);
+@@ -1170,6 +1293,9 @@ static void huawei_wmi_remove(struct platform_device *pdev)
+ 		huawei_wmi_battery_exit(&pdev->dev);
+ 		huawei_wmi_fn_lock_exit(&pdev->dev);
+ 	}
++
++	/* Freed after this, but huawei_wmi outlives the device */
++	WRITE_ONCE(huawei_wmi->ppdev, NULL);
+ }
+ 
+ static struct platform_driver huawei_wmi_driver = {
 -- 
 2.56.1
 
