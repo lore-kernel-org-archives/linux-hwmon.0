@@ -1,71 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298825;
-	b=Oqs8COtWzT8J9/NxFGIq8b1CJfIOyPlpqqd72QE+EC77gLfiVJJGT0bWMmKsJDhA7+f0
-	 czc/N/WNEqxbovANNJSA1546oudgfS++sRKia1bXe0054cF0PtxO9JrQ25GeSjUzRj/bO
-	 bosWM+DLcsdzE/DNc7v1r9tGHRxVW7X/UNT0vMJ1RHTKm0fbp81iHTwiKTzWQBZW/Vf3E
-	 F267g6UBOlmZOaxUlNsZHw4tLsoKdAeDk2xMP0sK1gndzsepv9hx7gknCxFdCneTFA6T7
-	 CjCMeUsODr1kmnQfdoks7SkHU7xnsMgV9Teimk5Qy1et3cvdiVqP8Mw1HOQgPzLXxJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298825;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=ivKmLKWtQSuDQo0LfGNudbhMXcTVgeIXhBQON0GfRFM=;
-	b=O77rPE9h8b+ZZrH/diL5MmrKOERkIl0S3TVFTQtfVjapkuG3zLbZbH0QWtUELQ9+r4Dk
-	 iR7vzdeJHus/u467AIoDmEuYUI6l3wENyrJpbND+HCvZU/B5m/KEbpQ+m3+FlahpGo98h
-	 kHTksBqIuXDFRoGYcSqb01kQyOwW0yBQBFDd3tslrFjlISbYDYFuvxzJkPzEe/E5L/AAE
-	 4xXPEs9rvBnc/x3a6r2xaf1D23krV0HVh2gavXpOYlnK/JCviRfq811/AwqOYI+Fn7XnD
-	 xHUd1YE6Bq1bg3bC2FN3M2OX2yu1x5UKuTwjqIw55hlEGBrWBChfep4oQ4xuerLHu2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Pb1LDTPc;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797302379;
+	b=HNqff7gB6GxqN11hGPL02PDLqfpMnkWvRsWpj0umnoGeeYgxN25IWc7KTtSURH/hvYyx
+	 zUO57mP0KvXzudOhh1e3nYvhRgy/Z8bcBAebqPvMczaQozwzv4L96rSwjvKbUEXyedMLc
+	 3JAF1h93EEUuX0i7LhLTRC1ZDFQwVQWeAjHC1vyZQw9EOUYxHNrSRsVbE2gRrgovjvIrR
+	 xiVxZT0XXu16vVdNffPykaWsJDBq5bTE1W0XTifPtWsbCy4fWDHou7HZ7+AxIS5cZiQB6
+	 jscOEXdCmTF2SVp4Gcw4tP+3XYPoYRbCCD9d+Rm0hLZRYHHz5DD5BfQk5fdtSlfTAkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302379;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ljWXagEqx9d389MfODxPQ9Y3qEhmd7Wi9zXD8u8Pmoc=;
+	b=2AdKi8NCUX34MEB+p3Ntka8h1gzJzOPUjsJNyzvFr+RyF35RaUuGmtLj8P4Bm4Zx08Cb
+	 IQ2Yy0eMx+qlWuP3DV0GVQFLwSdV6DdnrnmdVLjeXciqaeSD0bBlOMDCZrJ5LT0jFZFa8
+	 XSx6smhjim7lgj/haTF7TDdfCZES8DsRNiKcZj9FY2PRi0qGbyt572werT2jhf48SK/J/
+	 QhurXNtFQu17tjbsgGA6KaCuJzXxnX3tb6oyXQqsGz+M8Azl4TcGT6K90gjVN7xqXtmnu
+	 cBQ0dXk93SzrcXKUxCQ+ERsT4FigPVu0QLYh3Gm7bcXhQHJe4BJR3bdzx/mIZiR6N7g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihB4ydg3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A11606A31D
-	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 01:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A11606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E4D606A31F;
+	Tue, 15 Dec 2026 02:39:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Pb1LDTPc
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id dCmlxnRtdV16IdHWixjcEZ; Tue, 15 Dec 2026 01:40:24 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dHWhxSv1ukya2dHWhxHbNR; Tue, 15 Dec 2026 01:40:24 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b209a88
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=UqCG9HQmAAAA:8
- a=O5vCkt-R7NY1GjMfexMA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=ivKmLKWtQSuDQo0LfGNudbhMXcTVgeIXhBQON0GfRFM=; b=Pb1LDTPcO1XV
-	Bytph2iFhybrya/L0iuh4GABZf1imYnnVrFVln5rVkj4t4yrL7dwv2+oNguEwKdr7JuLX68Qsih4r
-	pvBV44ihIQ7W8afsbCsne6qXWN4MAWrKFSkROHFPoiobhQUqpwhRWtcKeC0fjL8tbmk2RV/GWa4Gq
-	6R9tpYgHC5f1vmD6BSEpJrz2jRDyu4HwLcl5/8f9rtPLjebW05MwSQK9WfOIgd0fz6TvdIBZ6sxGD
-	zlxCi4kmX4v9Bsxb7B74X1A1EfjTTne6WBClO7p+RWVqvFqTfMr2Vfot17KhyJcY7ycw/mx0fUwj0
-	sw1hwWuFPD4QxrXAdInSDQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51856)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdHWh-00000002HHp-0YoW;
-	Tue, 15 Dec 2026 07:10:23 +0530
-Message-ID: <96652241-4113-4cb9-b373-9afda15da115@roeck-us.net>
-Date: Mon, 14 Dec 2026 17:40:21 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihB4ydg3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797302379;
+	b=ost7UzfcvNLpami+qowUAfl49UMqPD2H5z5LLU50MjLIamrjNUDC+9jHKZMpM0rrvW6w
+	 Ke+BcFM5QTVPX+/FZE5BIEDtQY0U3/TjYRZNoIjC4kn+uHhnwt2FcOVWq9tLYyyLkre3c
+	 M5cud4DtV6tIwDX2qO1IRh5m3qymtckCcM8CRnA9TWJ6UufgYJurZ3+6WcJCd8JaSq0/w
+	 4kI3yrU/gnJDOL+MK41fyJZnt6kIpKNAlvvPcM6Lu5qEIvcunZmfWx+vMZj9Wc+8+qW23
+	 R6WyUnH871lID5LrhKedtE1zJ2s//53wTqEmCZCWpG9fn7QnT12eJi/a/LcSdoA2RhA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797302379;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ljWXagEqx9d389MfODxPQ9Y3qEhmd7Wi9zXD8u8Pmoc=;
+	b=MZSVRitfKA3VYA0Dsr0hhAkah9vimz21pQowv5Nu2BBxkqTM/vAN4mESLUKRvb5WFULG
+	 /D5PwfoEeh/3CvlyGwlclw2o/zq3V0qpfaZIgSx2DU8SHyYyLXuXgJc/z/9E8esiWtp7x
+	 pO/Mwqt7AgTTS+qQIp19j03fGiIf1n0F+k6pTFROtjUjF9EBk8BTMjEhWTSgIsmV+H4yO
+	 0ihykcntjlS964QBAE6Wo/mTFBL2WyrwJ2DBWcAZC8Pj3TxmP82ha/Icufzyuvg6UiIHU
+	 AdkDHIkRs+ZrvTGFxfKeXiIFLCHHvWDH3+tXtwG+cK48KfVXaXwS56omQa2vL4AFYeg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AB05D1F01564;
+	Tue, 15 Dec 2026 02:39:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797302379;
+	bh=ljWXagEqx9d389MfODxPQ9Y3qEhmd7Wi9zXD8u8Pmoc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ihB4ydg37Fs44M+OIT5NC67qfWkK3x1QDTVFv91dU5jPi/7cpK0iywdXM+70FWh8l
+	 I+eLoIwUC4qgPwOormcFmnkeEM778OkFkkGZpxQBsRwnwJj0Jdt/Wgr4BGtXrSSq+x
+	 KIYqj6QlIPxbEgxcIomuzYrjNlxnjJd9QPDKKuCka9n4kx87HX1zdV/Ku2OXMa6s/f
+	 fma5PRGISQqcXoeHhVyeyq64sYa6cK0xyZmcWkBHwP9tUjcgrX1aFvmt1ri0so/qOU
+	 EwjXzaGCroOrO7GgDqn9GuFMSVZr6RZN+TuoHtRqxQJJCGY/qEg3Ofu4AEavyofwFg
+	 KMFc56z/a8TPA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 37D2F53F28;
+	Tue, 15 Dec 2026 02:39:38 +0000 (UTC)
+From: Miqi Zhang via B4 Relay <devnull+tsubakui39.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 10:37:50 +0800
+Subject: [PATCH v3 1/4] platform/x86: bitland-mifs-wmi: Skip platform
+ profile on echoed GET
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,154 +83,230 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/10] hid: increase the init priority of the HID bus
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- Aleksa Savic <savicaleksa83@gmail.com>, Jack Doan <me@jackdoan.com>,
- Marius Zachmann <mail@mariuszachmann.de>,
- Wilken Gottwalt <wilken.gottwalt@posteo.net>,
- Jonas Malaco <jonas@protocubo.io>
-Cc: linux-input@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
- <SN1PR12MB252881A984AC427E1245DBF8A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <SN1PR12MB252881A984AC427E1245DBF8A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-huaqin-hqwi-tm2127-v3-1-f24c0525c877@gmail.com>
+References: <20261215-huaqin-hqwi-tm2127-v3-0-f24c0525c877@gmail.com>
+In-Reply-To: <20261215-huaqin-hqwi-tm2127-v3-0-f24c0525c877@gmail.com>
+To: Mingyou Chen <qby140326@gmail.com>, 
+ Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Armin Wolf <W_Armin@gmx.de>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ Miqi Zhang <tsubakui39@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797302377; l=6283;
+ i=tsubakui39@gmail.com; s=20261212; h=from:subject:message-id;
+ bh=RWcSqAoVEUGCqtli96kPl4WG/7GEpDkd9AiL18I+BgU=;
+ b=InFIEjKlkrPqKkiAC2z5qnTt3RDu1Dx7Wz3pBwpsoR8Uh7CvHyGshi62XkXGIYMvU3tVOFsN4
+ I6eRRhOaLk1CAcIgncJYX9GmmnVbs8eqPfrxkTw0FsVe5T1qa6RE+HU
+X-Developer-Key: i=tsubakui39@gmail.com; a=ed25519;
+ pk=7zM5m4NvzHr0rwn6qxLwkStlbQSHVjPH3QS34kFPSQ4=
+X-Endpoint-Received: by B4 Relay for tsubakui39@gmail.com/20261212 with
+ auth_id=1857
+X-Original-From: Miqi Zhang <tsubakui39@gmail.com>
+Reply-To: tsubakui39@gmail.com
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdHWh-00000002HHp-0YoW
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51856
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKgVv1pYQXB5UKVFhm5l/opZqUhELjXazaOP4vBRFKPU/BegJJfiT5C7TpvDQV2RsUBU3bLhfBcc1OrPU0ASush/1sLVSj/1TcSwdRr9brXoaGfIZsX6
- eVx3b+nVLPRQp6D4/gcuNOYZv8UmOstXfZHaUty4GtmeyLZZSmGDZbUDYxdw2aPozF95/5xJG/7TZYAwiiU/H9BpFwg5+aLeUvBmRHe5+hXjcIlGibcc5OoI
 
-On 12/14/26 16:52, Victor Chernyakin wrote:
-> In hid/hid-core.c, the HID bus is currently initialized with
-> module_init(hid_init), which translates into the "device_initcall"
-> init priority. This is the same init priority as a driver gets when
-> it uses module_hid_driver(). This means that, when built into
-> the kernel, the only thing ensuring the HID bus is initialized before
-> any HID driver that needs it is link order.
-> 
-> This isn't a problem for drivers in hid/, but there are also HID
-> drivers in hwmon/, and hwmon is linked before HID in drivers/Makefile.
-> This means any hwmon drivers that use module_hid_driver() fail to
-> initialize at boot time.
-> 
-> To work around this, hwmon drivers avoid module_hid_driver() and
-> instead use this pattern:
-> 
-> 	static int __init foo_init(void)
-> 	{
-> 		return hid_register_driver(&foo_driver);
-> 	}
-> 
-> 	static void __exit foo_exit(void)
-> 	{
-> 		hid_unregister_driver(&foo_driver);
-> 	}
-> 
-> 	late_initcall(foo_init); /* Lower priority than device_initcall */
-> 	module_exit(foo_exit);
-> 
-> (Actually, one driver (arctic_fan_controller.c) does currently use
-> module_hid_driver(), and that's a bug.)
-> 
-> This pattern is verbose and nonobvious. Make it unnecessary
-> by bumping up the init priority of the HID bus.
-> 
-> Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-> ---
-> 
-> An alternate solution would be to just put HID before hwmon
-> in drivers/Makefile, but that seems less future-proof.
-> 
+From: Miqi Zhang <tsubakui39@gmail.com>
 
-That would be fragile.
+On some laptops exposing the Bitland MIFS control GUID, such as the
+TIMI A29R (TM2127), GET for WMI_FN_SYSTEM_PER_MODE (0x0800) is not
+implemented and WMAA returns the 32-byte request buffer untouched.
+Because bitland-mifs-wmi registers a platform_profile handler anyway,
+reading the profile returns -EIO and conflicts with another
+platform_profile provider on the same machine.
 
-Thanks,
-Guenter
+Factor out bitland_mifs_wmi_invoke() and check at probe time whether
+GET 0x0800 is echoed back verbatim. If so, skip registering the
+platform_profile device and AC notifier, and guard the profile
+notifier callbacks when pp_dev is NULL. Also return NOTIFY_DONE from
+bitland_notifier_callback() for events it does not handle.
 
-> To test, I compiled with HID and a hwmon driver built into the kernel,
-> and got the expected "Driver was unable to register with bus_type 'hid'
-> because the bus was not initialized" error in dmesg. Then I applied this
-> patch, rebuilt, and the error was gone.
-> 
-> ---
->   drivers/hid/hid-core.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-> index a3ff0514f9cd..828d3812b764 100644
-> --- a/drivers/hid/hid-core.c
-> +++ b/drivers/hid/hid-core.c
-> @@ -3280,7 +3280,7 @@ static void __exit hid_exit(void)
->   	hid_quirks_exit(HID_BUS_ANY);
->   }
->   
-> -module_init(hid_init);
-> +subsys_initcall(hid_init);
->   module_exit(hid_exit);
->   
->   MODULE_AUTHOR("Andreas Gal");
+Reviewed-by: Mingyou Chen <qby140326@gmail.com>
+Signed-off-by: Miqi Zhang <tsubakui39@gmail.com>
+---
+ drivers/platform/x86/bitland-mifs-wmi.c | 105 +++++++++++++++++++++++---------
+ 1 file changed, 75 insertions(+), 30 deletions(-)
+
+diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
+index e0f7911faad..31c0b11ab42 100644
+--- a/drivers/platform/x86/bitland-mifs-wmi.c
++++ b/drivers/platform/x86/bitland-mifs-wmi.c
+@@ -10,6 +10,7 @@
+ #include <linux/acpi.h>
+ #include <linux/array_size.h>
+ #include <linux/bits.h>
++#include <linux/cleanup.h>
+ #include <linux/container_of.h>
+ #include <linux/dev_printk.h>
+ #include <linux/dmi.h>
+@@ -24,10 +25,12 @@
+ #include <linux/kernel.h>
+ #include <linux/leds.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/notifier.h>
+ #include <linux/platform_profile.h>
+ #include <linux/pm.h>
+ #include <linux/power_supply.h>
++#include <linux/slab.h>
+ #include <linux/stddef.h>
+ #include <linux/string.h>
+ #include <linux/sysfs.h>
+@@ -305,21 +308,28 @@ struct bitland_mifs_wmi_data {
+ 	bool profile_saved;
+ };
+ 
++static int bitland_mifs_wmi_invoke(struct bitland_mifs_wmi_data *data,
++				   const struct bitland_mifs_input *input,
++				   struct wmi_buffer *out)
++{
++	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
++
++	guard(mutex)(&data->lock);
++	return wmidev_invoke_method(data->wdev, 0, 1, &in_buf, out,
++				    sizeof(union bitland_mifs_output_buf));
++}
++
+ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+ 				 const struct bitland_mifs_input *input,
+ 				 struct bitland_mifs_output_head_rc *output)
+ {
+-	struct wmi_buffer in_buf = { .length = sizeof(*input), .data = (void *)input };
+-	struct wmi_buffer out_buf = { 0 };
++	struct wmi_buffer out_buf;
+ 	const u8 *payload_data;
+ 	__le16 return_code;
+ 	__le16 function;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+-	ret = wmidev_invoke_method(data->wdev, 0, 1, &in_buf, &out_buf,
+-				   sizeof(union bitland_mifs_output_buf));
++	ret = bitland_mifs_wmi_invoke(data, input, &out_buf);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -361,6 +371,27 @@ static int bitland_mifs_wmi_call(struct bitland_mifs_wmi_data *data,
+ 	return 0;
+ }
+ 
++/* Some firmware leaves the request buffer unchanged for unsupported queries. */
++static bool bitland_mifs_query_echoed(struct bitland_mifs_wmi_data *data,
++				      enum bitland_mifs_function function)
++{
++	struct bitland_mifs_input input = {
++		.operation = cpu_to_le16(WMI_METHOD_GET),
++		.function = cpu_to_le16(function),
++	};
++	struct wmi_buffer out;
++
++	if (bitland_mifs_wmi_invoke(data, &input, &out))
++		return false;
++
++	void *reply __free(kfree) = out.data;
++
++	if (out.length != sizeof(input))
++		return false;
++
++	return !memcmp(reply, &input, sizeof(input));
++}
++
+ static int laptop_profile_get(struct device *dev,
+ 			      enum platform_profile_option *profile)
+ {
+@@ -923,23 +954,51 @@ static int bitland_notifier_callback(struct notifier_block *nb,
+ 		brightness = data;
+ 		led_classdev_notify_brightness_hw_changed(&data_ctx->kbd_led,
+ 							  *brightness);
+-		break;
++		return NOTIFY_OK;
+ 	case BITLAND_NOTIFY_PLATFORM_PROFILE:
++		if (!data_ctx->pp_dev)
++			return NOTIFY_DONE;
++
+ 		platform_profile_notify(data_ctx->pp_dev);
+-		break;
++		return NOTIFY_OK;
+ 	case BITLAND_NOTIFY_PLATFORM_PROFILE_CYCLE:
+-		if (data_ctx->pp_dev)
+-			platform_profile_cycle();
+-		break;
++		if (!data_ctx->pp_dev)
++			return NOTIFY_DONE;
++
++		platform_profile_cycle();
++		return NOTIFY_OK;
+ 	case BITLAND_NOTIFY_HWMON:
+ 		fan_info = data;
+ 
+ 		hwmon_notify_event(data_ctx->hwmon_dev, hwmon_fan,
+ 				   hwmon_fan_input, fan_info->channel);
+-		break;
++		return NOTIFY_OK;
++	default:
++		return NOTIFY_DONE;
+ 	}
++}
++
++static int bitland_mifs_register_profile(struct bitland_mifs_wmi_data *data)
++{
++	struct device *dev = &data->wdev->dev;
++	int ret;
++
++	if (bitland_mifs_query_echoed(data, WMI_FN_SYSTEM_PER_MODE))
++		return 0;
++
++	data->pp_dev = devm_platform_profile_register(dev, DRV_NAME, data, &laptop_profile_ops);
++	if (IS_ERR(data->pp_dev))
++		return PTR_ERR(data->pp_dev);
++
++	if (!bitland_has_battery_entries(data->quirks))
++		return 0;
+ 
+-	return NOTIFY_OK;
++	data->ac_notifier.notifier_call = bitland_ac_notify;
++	ret = register_acpi_notifier(&data->ac_notifier);
++	if (ret)
++		return ret;
++
++	return devm_add_action_or_reset(dev, bitland_ac_notifier_unregister, &data->ac_notifier);
+ }
+ 
+ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+@@ -996,23 +1055,9 @@ static int bitland_mifs_wmi_probe(struct wmi_device *wdev, const void *context)
+ 	}
+ 
+ 	/* Register platform profile */
+-	drv_data->pp_dev = devm_platform_profile_register(&wdev->dev, DRV_NAME, drv_data,
+-							  &laptop_profile_ops);
+-	if (IS_ERR(drv_data->pp_dev))
+-		return PTR_ERR(drv_data->pp_dev);
+-
+-	if (bitland_has_battery_entries(drv_data->quirks)) {
+-		drv_data->ac_notifier.notifier_call = bitland_ac_notify;
+-		ret = register_acpi_notifier(&drv_data->ac_notifier);
+-		if (ret)
+-			return ret;
+-
+-		ret = devm_add_action_or_reset(&wdev->dev,
+-					       bitland_ac_notifier_unregister,
+-					       &drv_data->ac_notifier);
+-		if (ret)
+-			return ret;
+-	}
++	ret = bitland_mifs_register_profile(drv_data);
++	if (ret)
++		return ret;
+ 
+ 	/* Register hwmon */
+ 	drv_data->hwmon_dev = devm_hwmon_device_register_with_info(&wdev->dev,
+
+-- 
+2.56.1
+
 
