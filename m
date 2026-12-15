@@ -1,71 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797369992;
-	b=KoMoEeOnIifE4CYJQVmVAyCyfLsrA8ZjrQSsoI1S7MyGLMhGsb75ubwyE1BgsPtcQkm1
-	 Ik41z5exuYm7ZEyNOw/QlgptWw7MAH5ELXeGkWEAD2SGS6BsSVMuGKh4ug4y2rDwBcTZI
-	 tlU2azrcEv1DIoVBxkVyp8RXeBRlsh0NVRUKhk5CyPD8M+uDV3wE/osvfSEWJrFNjQ6ak
-	 rp0BAmkzxr1Fm4eLR70sx4SVmpM7vGtmkr3CUtAy5TxAmEgia9kYjXFv09Jt1OTJqkm1Z
-	 ZSIsxCWO9s8Etd0Lpw7KOTuzlx5/ioPXPH8ItMA75pPbLrIfbdLAsTPblL6LgxMiVKQ==
+	t=1797371782;
+	b=0R+nk6E1oECtd3VQQrrEVXCH5e78gMAORkmngSS/K2bqBY9IDWMNV4NMngvG1nyW7X2+
+	 t4SnMIyYqqHQ200HkLEYJDOmS5xQRIaKOksdP53gbcy/KCtv5QpHR8ElpXLJ8eeqpjrwe
+	 G0WPtRCS+AxtheLP3M/f9l2B/68GJKD2ZhJl9prsg0Uvp0C2KZlXwFTL4hQRJGk0V9LJ3
+	 6/4i7EtStor7FRZP6VPIIltWcQuzJEjnkXpxMdpoi0F0LoMqUHZYVE6ehddWF1pH1g34T
+	 7fVWDZauUgUa4Dd+RyauRJWu2UMdUm5B+QJgFT20p0jaS4rcjIwMDlEiBmWJKrmrwIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371782;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=ZtCnfJAYxRTCQpm3zZ9s0FZRYPgx2zX5O6nAdQQ+x7E=;
-	b=D1raePOGFNxbKd1fv2el+4WgJPLP0PE3WkFLZYzl94r9pTU/4/sxCXJYTm2ny4GqeNJX
-	 WBjffLTJSrjgpkab75R8j5Znzrg4EmvY3cw4Der7lL7oKAJdRSAaKGZcjpGUTPvEqAL2g
-	 Ik4DzUMoAzIl8wHoU5PNmfGif/wpqr/0UogAjQHHX5rXlAYiJyoMDonwCfmiXrjTgdqWo
-	 6P/9wkmjRoftMtauOxvkIZSgt3cZ8q8DFI+6I0YkqYUEOCkMq+q5H9wsBf07BkBjc4FeY
-	 zO89sSrOFxNy0/m6fk6xfR5m+6zbG5+FX2s/aunZzudijIDxiZohsbnIT9gZ7y415LA==
+	bh=hsho5ihVVHZnIVhiF65QHzOmDvoNSyjPwBzxHoZONYo=;
+	b=11Wq4ipq2L10x001i+wEQJnRDfTorF2vmLEo8KLgYXZhu9g2Quo/15zWTBiUs6PE1S/a
+	 KVazJ0TLxRwObrBRLlFjqjIwLVhRwMYUYyQjpENqqxxNBJXI/sEF/aUgsnL4GGElaqRiz
+	 ZODWYpsi0r2OOAv3EBe0ZtMjDgK6pR44qer0YgjGLvQJ/9ew0m5ys2eHodblXxnwX4A9N
+	 bHa+pvDoNncXBTiLKxoDiGMBZ6UjruzFjdzydUWVRXDUz6B/gNO0H2BRqAO/K9zA53AfI
+	 CdLaaL3a31STjNFfUMt5PZ/W9hvZSBPggmbX6hQdH4GaSRXxQG8wqF0tnC0gqeBg0og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=yoKCs8R4;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TlqjYI9I;
 	arc=none smtp.remote-ip=44.202.169.39
 Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C37E606A31F
-	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 21:26:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C37E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FCB606A31D
+	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 21:56:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9FCB606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=yoKCs8R4
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TlqjYI9I
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
 	by cmsmtp with ESMTPS
-	id dYguxQWRGOOJnda2Tx7wMv; Tue, 15 Dec 2026 21:26:25 +0000
+	id dXn6xQBudOOJndaVQx88XO; Tue, 15 Dec 2026 21:56:20 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id da2Sx9xXxYsqSda2SxaWG9; Tue, 15 Dec 2026 21:26:25 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b21b081
+	id daVPxgwhhl0cZdaVPxhZ5J; Tue, 15 Dec 2026 21:56:20 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b21b784
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=zspwF2ycJbfi_3SKbmUA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=8k6WQxmsAAAA:8 a=B8qZ0zoFPkE0VFo9juoA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	In-Reply-To:From:References:To:Subject:MIME-Version:Date:Message-ID:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=ZtCnfJAYxRTCQpm3zZ9s0FZRYPgx2zX5O6nAdQQ+x7E=; b=yoKCs8R4EZUG
-	7bUZqhLNpPbd1koONHJR8dW7cflMlAfq9YRwUlUsTl65nOgAX5qQz1xKcCffpNg0T4V/MGnpQxfdM
-	fk69wq/8Uc1O56lhzPEpQH6hd8FbivtuWpQIBxvCM+29mQVJFIbtNHJiNhLaUqHPycN9tIsf4mf+k
-	ufhFb6tru6j9DBTqctVylNIheik4Bw7Xs3AVWavnCIahMQ/VJBo4XX6mKe1uybCNwAImBuJvXWF5i
-	0GKxomOjxQkWiihpWP+tUYFyIBjAxFWqt7fQ9q3/0SU7J3g5u4klOrCYy7GBKXrYEFy08sh+L4ct8
-	iCtMNMPHAgmMiSR5MIfrTA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:52530)
+	List-Archive; bh=hsho5ihVVHZnIVhiF65QHzOmDvoNSyjPwBzxHoZONYo=; b=TlqjYI9IcTp0
+	B2E18cxqaQXnDDeB6/zydnExHEsDzraEItsCpd2ohks5Q/FMH5dTVvtGVMsm/VqT0RyI5zpG9tUAu
+	dSOu8/1AYG4OM6VPJDRmvSCcEHMUe2/DzTcQE55hJMgv7w80O0ulJT52bLjAMdJhrD4s4a8mi8yfn
+	Wm91ZEzW1zSZVGCByL8h2vbaxYlWAjkWrjB7UJQrh6Z0bQKyz+1y7jIPIDH8A85Lu4O2kxjGfs0hz
+	/aBl20J3xCx/ltCQx/34XY26V6TEfU46dpgwkENhnNy4cw3VUhMxoupi9GCQuScuii59COR9jL1h9
+	ty86itq+U8aAEWOn9DJhWQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44402)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xda2R-00000003Ekx-1uOB;
-	Wed, 16 Dec 2026 02:56:23 +0530
-Message-ID: <997da28c-4a39-4ded-bb60-cb3aa057d89e@roeck-us.net>
-Date: Tue, 15 Dec 2026 13:26:22 -0800
+	id 1xdaVO-00000003VXT-3Szz;
+	Wed, 16 Dec 2026 03:26:18 +0530
+Message-ID: <546732a5-13af-47a0-931d-a58b6885b898@roeck-us.net>
+Date: Tue, 15 Dec 2026 13:56:17 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,11 +77,11 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: RFC: Proposed TMP126 temperature sensor driver
-To: adam eldelbani <adam.delbani@outlook.com>
-Cc: "linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>,
- "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>
-References: <AMBPR04MB759768147C4205D68A93ECE0C2925F2@AMBPR04MB759768.eurprd04.prod.outlook.com>
+Subject: Re: [PATCH v1 2/2] hwmon: (lenovo-shm-sensors) Document the NCT6692D
+To: sashiko-reviews@lists.linux.dev, Jiqi Li <lijq9@lenovo.com>,
+ linux-hwmon@vger.kernel.org
+References: <20261215070019.32490-1-lijq9@lenovo.com>
+ <20261215070019.32490-3-lijq9@lenovo.com> <sashiko-outbox-270101@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -126,7 +127,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <AMBPR04MB759768147C4205D68A93ECE0C2925F2@AMBPR04MB759768.eurprd04.prod.outlook.com>
+In-Reply-To: <sashiko-outbox-270101@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -137,39 +138,79 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xda2R-00000003Ekx-1uOB
+X-Exim-ID: 1xdaVO-00000003VXT-3Szz
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:52530
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44402
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
+X-Email-Count: 4
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfICZ+Hyu5ma1/XbZODl5omDnVrhr12auFJVeLgD3mYnmZnK4Gy+6rUDxV1l67qv4dwMh7xL0ghYcPxsxArJP/lvtg09cfihr7c+nlcXTFD0Re4DMdYcq
- VQkorlRj6jR4GTddxhls05moZBt56NAzFH7JHc97RQc+1Zs7xoV2T8HS1Mxdo8SSMK+ioDDZuw9wRgEPX72s9QoJ4fvBB/EXpaC+9m7xqUWOmDXKjRGs1ZaJ
+X-CMAE-Envelope: MS4xfPZg0Jv6nj6YQqZLBlOkAezop7zrPAcmzrdzdFMPQOz/yt9+o6REuh4Mi6ZYkFn46kEbpMfhvUumSU8LZbKeeGGvOX2Jo6uAffEYE4uasoqImN0gdNBa
+ JOy2qlYtHhEotQxMT+lhpOjbJKI4yh1CMOFX8iO2zdgP3agDpkQXfubbgwxmeR/SxOiOW6Z6swECWl0U8LUNTWbhDgj0tvlJrOYf7fPWRnCuY0X+xZTHQclY
 
-On 12/15/26 12:39, adam eldelbani wrote:
-> Hi,
+On 12/14/26 23:06, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] hwmon: lenovo-shm-sensors doc omits NCT6692D despite commit
+>    subject
+> - [Low] hwmon: lenovo-shm-sensors sysfs table lists temp[1-5]_label
+>    unconditionally
+> --
 > 
-> I am planning to develop and upstream a Linux kernel driver for the Texas Instruments TMP126 SPI temperature sensor.
-> I have investigated the existing TMP117 and LM70 drivers. The TMP126 appears to use a sufficiently different communication protocol and register map to justify a standalone driver.
-> I am considering implementing it under the hwmon subsystem.
-> Before starting development, I would appreciate your feedback on the following:
-> Would a standalone driver be appropriate for this device?
+> commit 724ce4c52b0660d1f24b32b1d0d39ec9d3139d73
+> Author: Jiqi Li <lijq9@lenovo.com>
 > 
-I don't immediately see a chip with similar register map (and Google search
-doesn't find one either), so I think this should be a new driver.
-
->     Is hwmon the preferred subsystem?
-
-It has limit registers and seems to be intended for use for hardware monitoring,
-so I think so.
-
->     Is anyone already working on TMP126 support?
-
-Not that I know of.
+> hwmon: (lenovo-shm-sensors) Document the NCT6692D
+> 
+> This commit adds the Lenovo ThinkStation P3 Tower (board 1064) to the
+> supported systems list in lenovo-shm-sensors.rst and notes which
+> temperature channels carry labels on that board.
+> 
+>> hwmon: (lenovo-shm-sensors) Document the NCT6692D
+> 
+> [Severity: Low]
+> Should Documentation/hwmon/lenovo-shm-sensors.rst mention the NCT6692D?
+> 
+> The subject says to document the NCT6692D, which commit "hwmon:
+> (lenovo-shm-sensors) Add support for the NCT6692D" added to
+> lenovo_shm_chips[], but NCT6692D does not appear anywhere in the file.
+> The Description section still names only the Nuvoton NCT6801D, which
+> implies board 1064 uses an NCT6801D and means searches for NCT6692D in
+> Documentation/ will miss this driver.
+> 
+>> diff --git a/Documentation/hwmon/lenovo-shm-sensors.rst b/Documentation/hwmon/lenovo-shm-sensors.rst
+>> index d4534398ddaaf..917d30a6e027d 100644
+>> --- a/Documentation/hwmon/lenovo-shm-sensors.rst
+>> +++ b/Documentation/hwmon/lenovo-shm-sensors.rst
+> 
+> [ ... ]
+> 
+>> @@ -27,7 +28,9 @@ than by the controller, and therefore differs between machines. The
+>>   driver selects a layout by DMI and then checks that the candidate window
+>>   holds plausible sensor data before exposing it, so a machine whose
+>>   firmware lays the window out differently reports no sensors rather than
+>> -incorrect ones.
+>> +incorrect ones. On the 1064 board the offsets are the same; its firmware
+>> +describes the CPU, PCH and system temperatures, so those channels carry
+>> +labels there, while the remaining ones and the fan headers do not.
+>>   
+>>   Sysfs interface
+>>   ---------------
+> 
+> [Severity: Low]
+> Should temp[1-5]_label in the Sysfs interface table below also be
+> qualified as conditional on the layout?
+> 
+> On board 1064, lenovo_shm_temps_p3twr_g1[] leaves two temperature
+> channels with NULL labels and lenovo_shm_is_visible() omits the
+> corresponding sysfs attributes.  The table currently qualifies
+> fan[1-10]_label as "Fan label, when the layout names it." while still
+> listing temp[1-5]_label unconditionally as "Temperature label.".
+> 
+Please make the changes suggested by Sashiko (in both patches).
 
 Thanks,
 Guenter
