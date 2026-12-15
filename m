@@ -1,65 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326399;
-	b=2dXmLsa2D13fUGSpfix0IAAx60mfNfhPmzKLrpDack+yk3rVlWJ97BARXf6V3eRCGk7S
-	 l5VIAKH+dyj14OvABCdU5EeuOrAiZstiFqNT8o2W2D2YWjLcIp8e+WLEEoVWEJh7yek+d
-	 BVJ1/Tp7YBpRz0676RBs5V8lkAqxTfGMlFyf2ek+ciZWSMv+ZAM6HHYz6s6soy2PsosP1
-	 TEpKZdskxdau6b8TAPEU+aE55uY8nVH8S1clRMh4uCP9ZWjxTgv0tIGaRW0uL/EgtEml8
-	 m8Nvr3t/RWalOJ0yvHaaJJA7DBPQDLhGadOcT/j+LDiF18ILglZTDXLk+MH1gU+hjOA==
+	t=1797330572;
+	b=fpi50uMs6WrlIev+/aqLVALTyQKIXMw0oAsTDWbLEaWqMKOtfkOZ7hlfV9MhutgtFLXq
+	 1Ymx6o9SiuOI1JlwHd3P6TYviDswpxy+2hHDpcbXXu56unhgdVXt6MzV8wcy/LOYCAR7C
+	 LTiGs0nRIdI4gFFYj+cYSHyPfQNLrrCLHhhgMCGJjFgLFnZsjrKUqVPsQOF1AItW29Rh4
+	 H4fMCDCCHKAEP0vvLgQvaLeVt4F6E0tQ0j9+b6fL1cFdJSyS9uXGb25jdcRwkVR+U+S0t
+	 2LRGU7BlQp97w+9TGXsMRcfZg/CysvmSNlBZg1dGDRvkgUYbDJouupAd8mlGG5uZ+tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326399;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=V3nwOqIUfAXNWirtZhJa1dQ9E7mh87hVJEYiS/HbQCA=;
-	b=tJlgPsIULgs9rHayE9xNopN5uMVzkQcd8Q+uM6u+PRxxoH3mPkC4w9AbgAipyPnLSEH2
-	 ctdTkzRjPu9EbUgFQ7jix5RL+n31cj7wej/nBVkiDX2dsAPX/DmMbYnB2j/gPgZnGlXiC
-	 EVmCi6ZhOOEDczXJmgE6Ofvn0NilJUrcxIPeGdXQg+dJWbAU1VvCQkfF9pA1WUU1ho0LE
-	 5cJeLnTZNwtscEHpKZ0KDEgpLaQykgJH5DyO0a2YKvwD/BZinmZ8hb0JqfPaWUTzEcfE5
-	 csceNC/mSFHuDiFyb7fNvFL6N2V1Owe5gh83mplVHinMevMcT7kuFN0L5C1SL0Wgt/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330572;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=XNH335COaut2DmQYgIrHzh4FRZ9+t41nWtFyvmeO8yg=;
+	b=QfHZGeO6XPF6kwNqyLNP97XbyOuR51iF9nMru+Jogct+8g5sBYFo636alwjPEskUXmeo
+	 tuzliwPZUIWBK6DQppMRGgONS4npEu+2mg7rFkcj55d/dGc+QgH8Lbbj7T7UmWtdz4+eb
+	 WaQqZYl9KHxXJqVy1RNol7Adj8QAGPXKBfah+/77KwZsUqWynkBU+Ejf3vvIeMehR6giL
+	 K0qBe9hr+1kbyWuf9Mife/XE0xKYV2B1IWehHcZt6jdD6XL0/xHtMzKWviB/mwcOqKbJO
+	 H+zMjIkD1sE7qbuhTZ56YA3wSVJyhl4Uho4OFXASRjM0LBmKHPZmFTgxPR5u3Q1UNOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9wVMvIJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lfFz1nXJ;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F8C606A322;
-	Tue, 15 Dec 2026 09:19:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024BB606A31D
+	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 10:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 024BB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9wVMvIJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C241D1F00936;
-	Tue, 15 Dec 2026 09:19:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326399;
-	bh=V3nwOqIUfAXNWirtZhJa1dQ9E7mh87hVJEYiS/HbQCA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l9wVMvIJgQfZ3VB1/6ZrINRNLj9XkDvR3vHuQ57CHAqnoRAOlodacr09sbwd87OeX
-	 so0D2QEP83klTdnTbZPVL0fXEGh/KjjQngriGUJ52yKDk3b7aRa8YhxX8hnjV7dUwW
-	 AC+W3LDWwRpqTQobGSBRyyCQTn4tZiYdtSr4iNdLLUIXx8PDPLOqdkoCBHK7SP5erK
-	 O4iYZeaVxBrNaRXLEQ/4wu4PpgyGloaweCq+971tClD3Q2Ugb1P0ysq/dSD6G1Z0W6
-	 OJj5VYI1oCId7QWPsbCvSTPsTFZEUUs7auLU3D3Yw7nWSoSUU/SZUCmG7SVyW3655x
-	 M5PW/58zBGMCg==
-Date: Tue, 15 Dec 2026 09:19:54 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Adam Young <admiyo@amperemail.onmicrosoft.com>
-Cc: Adam Young <admiyo@os.amperecomputing.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>, Len Brown <lenb@kernel.org>,
-	linux-acpi@vger.kernel.org, Andi Shyti <andi.shyti@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Huisong Li <lihuisong@huawei.com>,
-	MyungJoo Ham <myungjoo.ham@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
-Message-ID: <20261215-hopping-fearless-impala-2f5d74@sudeepholla>
-References: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
- <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
- <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=lfFz1nXJ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso4668965e9.0
+        for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 02:29:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797330569; x=1797935369; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XNH335COaut2DmQYgIrHzh4FRZ9+t41nWtFyvmeO8yg=;
+        b=lfFz1nXJ7rRuluJZzm2ateJwAGOEK3/IXYupPaTNhJ5pggrpCJtVz6PD0ZQGae0FDM
+         QJc88mM8HR3sF97w112uCQtdMqoxQAWTNY7TiRaY4j/56bVtoI8Nbzp5LOUab+whFMlQ
+         TgCQMSlP44qcv7J96ejVFVcvUMjrQmFxj0e95Mpz+XJfeRAMEnkMUqhlcbxKEff+9QYD
+         lVgHPCvQDzqaPdQG6FTbPokZUle0KegdaEITr6G+BZfv5ilKT2vzyT8SXD3zD6e+0KYJ
+         eXzgUjjTy1G+bny/PxJ0mYZhUeNnlmlFPHIhb5TF4nEi76sbKUtn+b3vkpz2/GJGh+Wb
+         coTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797330569; x=1797935369;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XNH335COaut2DmQYgIrHzh4FRZ9+t41nWtFyvmeO8yg=;
+        b=xcCY/XmE1di7j4xqqcvVIaAYfKLNh2l9V2LDxJVPtB3dTmPiUNIpHmHZ8FMlmypCJ+
+         ZK2Z6m8D0DwBh0hLWn9ZDKbKMlQ6zzb6M02FanoJWWDpySOtysqGFfzv8fhGCA5xiM1J
+         3VA9xJAwg9KaRq7ro6MFjhiY6uPgMLnzJWKg9CyXkvpiNqixVcPd21qfkYRYeMd4vDQY
+         2mVPzdspZV/Se5L5qYryKI/uEZEaGtaQjkdSwCuelzNKN1mPOTO40ziXDETu1SrvK7nx
+         BHViTJy74nRX0VLtvui+KhrZttnIjjDQSzOeXsJyDkb8sVxvxrj4CQlcWAJ4+6Zul93X
+         Vogg==
+X-Gm-Message-State: APuU4Z82h0bg1I35FzZD/c3/ftXwVajShGBKxAtcWN4zr52qJVdTvKAy
+	TM7w5NDGykI/cR7jfw1Nix36XVldtlfEW8c/lPIIMr2a5534BzxQR1rimIXpeWR2/oo=
+X-Gm-Gg: AZFdTZdUB0jtumuHmAw/VVhJCHcNC99+iQy65Rbybv5N1F6V2wXELvtZ1hT0jgPeD47
+	v3C5QmSu36zeJaJTXDbAMIjWR8vcjflePLc5kmqYc/pbMToMzwpEDc4iT9YDjeg2u1IVvnbWEuz
+	ZG+ltkKZb727fqCuHFaFyieGrYpBswN54JsyTJLLYAkhkzKCl4IKX3W2mtgf7AHBbo2fTXDLKOv
+	mJBIYuXpOaUq1SDXKdzE3pfslKUtKAUt2CATTu5YDpO7XvPvUfyrla6/GkJAhE+BvS5/WBYnj02
+	y1vD9lkmW5CUPwqqxCbXuYjGPeET5aXNnYLR0dqDvQSz1DDa0zra2QEFlRmvrigh7dOteLQKg71
+	QjnWKvYVXtqGE4XLd17JG9kdR0CQjHji/uv8RTO4eSr76gRV8vQ3TBZBb3v+M2Qt6TnPcFuIPES
+	L/DV+/wkP4ory3Jt00sdakl67U0r+o3bpMWwYOcvd4uFJ0j+kkjwTC/cWpder58HDabFck91RIz
+	Bk2zoS5RrTrIZznmpS9Al3TJBrha7/uEga2SeLNC+dj4RwxNxk+suEuuUx9a74sIwSM97uk8GK4
+	SsK3fN/5CtYQozN7gsXssxT7dHFTg+KALSMNuHfkwUk774tMAZHul9quMcMLR+Cy29gyeLAXw4a
+	J5HlytsHVno1e2cZ/rvqswvZI/dQ8u9pDeOehogRYVBDken3mAQXJnaQ/2GcZkqRUlpG5UaOQyP
+	p+vvHQ1WvS
+X-Received: by 2002:a05:600c:620e:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bd8c2ef6b1mr29102525e9.23.1797330569274;
+        Tue, 15 Dec 2026 02:29:29 -0800 (PST)
+Received: from ?IPV6:2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c? (2a02-842a-aa82-f701-d0cf-8b55-c45a-2d6c.rev.sfr.net. [2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm38629615e9.4.2026.12.15.02.29.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 02:29:28 -0800 (PST)
+Message-ID: <d09728c0-1e92-4047-90a3-a9a61ed64dad@baylibre.com>
+Date: Tue, 15 Dec 2026 11:29:26 +0100
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -69,83 +92,109 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/10] hwmon: (pmbus/lm25066) Export LM5066Hx config and
+ actions to debugfs
+To: Guenter Roeck <linux@roeck-us.net>, sashiko-reviews@lists.linux.dev
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
+ <20261214-lm5066h-support-v1-9-d8d49ec150d3@baylibre.com>
+ <sashiko-outbox-268780@kernel.org>
+ <fcf627d6-1b10-47a0-a437-4fde46d4577e@roeck-us.net>
+Content-Language: en-US
+From: Julien Panis <jpanis@baylibre.com>
+In-Reply-To: <fcf627d6-1b10-47a0-a437-4fde46d4577e@roeck-us.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
 
-On Mon, Dec 14, 2026 at 03:08:18PM -0500, Adam Young wrote:
-> 
-> On 12/14/26 12:59, Sudeep Holla wrote:
-> > Hi Adam,
-> > 
-> > Please follow patch submission process.
-> > 
-> > 1. Where can I find v1 and v2 as this is marked v3 ? It is better to
-> >     point to last 3-4 versions atleast if vN becomes too big to list all
-> >     N-1 versions.
-> 
-> Will do.� However, the change is identical to previous versions. I did not
-> understand the reason for not accepting it before.� �I appreciate this
-> feedback, as I now know what I need to clean up.
-> 
+On 12/14/26 19:00, Guenter Roeck wrote:
+> On 12/14/26 06:53, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 2 potential
+>> issues to consider:
+>> - [Medium] hwmon: pmbus: stale coefficients and limit cache after
+>>    lm5066h debugfs writes
+>> - [Medium] hwmon: pmbus: writable pmbus_addr debugfs file mutates slave
+>>    address
+>> -- 
+>>
+>> commit 717936bddfc50ce3872c5a59959becf7b1ba0f92
+>> Author: Julien Panis (TI) <jpanis@baylibre.com>
+>>
+>> hwmon: (pmbus/lm25066) Export LM5066Hx config and actions to debugfs
+>>
+>> This commit exports LM5066Hx manufacturer-specific configuration
+>> registers, send-byte action commands, and black box block reads through
+>> debugfs.
+>>
+>>> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
+>>> index 1100d30fdcea0..59bcc9b4f2561 100644
+>>> --- a/drivers/hwmon/pmbus/lm25066.c
+>>> +++ b/drivers/hwmon/pmbus/lm25066.c
+>>
+>> [ ... ]
+>>
+>>> +static int lm5066h_debugfs_set_byte(void *data, u64 val)
+>>> +{
+>>> +    struct lm5066h_debugfs_entry *entry = data;
+>>> +
+>>> +    if (val > U8_MAX)
+>>> +        return -EINVAL;
+>>> +
+>>> +    guard(pmbus_lock)(entry->client);
+>>> +
+>>> +    return pmbus_write_byte_data(entry->client, 0, entry->reg, val);
+>>> +}
+>>
+>> [ ... ]
+>>
+>>> +/* Writing any value to an action attribute executes the command */
+>>> +static int lm5066h_debugfs_exec(void *data, u64 val)
+>>> +{
+>>> +    struct lm5066h_debugfs_entry *entry = data;
+>>> +
+>>> +    guard(pmbus_lock)(entry->client);
+>>> +
+>>> +    return pmbus_write_byte(entry->client, 0, entry->reg);
+>>> +}
+>>
+>> [Severity: Medium]
+>> Can writing device_setup1, device_setup2, or adc_config_2, or triggering
+>> restore_factory_defaults or restore_user_all, leave the driver's scaling
+>> coefficients and limit cache out of sync with the chip?
+>>
+>> lm5066h_setup() computes the shunt-scaled direct-format current and power
+>> coefficients in data->info once at probe time from those three registers.
+>> Changing them via debugfs without refreshing data->info mis-scales hwmon
+>> current and power reads by up to 10x and writes wrong limit thresholds.
+>>
+>> In addition, restore_factory_defaults and restore_user_all do not call
+>> pmbus_clear_cache(), so pmbus_core keeps returning stale cached limit
+>> values until they are rewritten.
+>>
+>> [ ... ]
+>>
+>>> + LM5066H_DEBUGFS_RW_BYTE("pmbus_addr", LM5066H_PMBUS_ADDR),
+>>
+>> [Severity: Medium]
+>> Should pmbus_addr be read-only (LM5066H_DEBUGFS_RO_BYTE) instead of
+>> writable?
+>>
+>> Writing to LM5066H_PMBUS_ADDR changes the chip's target address without
+>> updating client->addr or coordinating with i2c-core, which breaks
+>> subsequent driver transfers to the stale address and can collide with
+>> another device on the bus.
+>>
+> I don't see the value of this attribute in the first place. The device
+> I2C address seems obvious.
+>
+> Guenter
 
-If there are no changes between versions, you can mention that. I can't go
-dig for v1 and v2 without the references. I don't remember seeing it, sorry.
+I agree.
+This PMBUS_ADDR is writable through smbus and can be configured
+when ADDR0/1/2 pins are open. But, as mentioned by the bot, this
+generates inconsistency and potential issues that are not worth it.
+This will be removed in v2 then (the address can still be configured
+by hard-wiring ADDR0/1/2 pins).
 
-> > 2. Most of the submissions have followed "mailbox: pcc: ...."
-> >     Yours seem to change that pattern, not a must but good to have.
-> 
-> I had� not noticed that.� I will correct in V4
-> 
-
-Simple git log on the files you are touching will tell you lot on how
-the commit messages are written and what is the maintainers general
-expectation in that regards.
-
-> > You have been posting patches for a while now and you must take care of
-> > some of these basic things by default by now and not expect to be pointed
-> > out by the maintainers/reviewers.
-> 
-> Heh.� Obvious to you, not so obvious to someone new to this. Thanks for
-> being explicit.
-> 
-
-No, such simple things are not rocket science. As I mentioned, just a brief
-look at the history of the files you are touch gives you lot of such info
-and I repeat you have been posting patches on this mailbox and PCC for quite
-a while now. So, you must also follow other changes in that area more carefully
-and understand some of the basic expectations. I have pointed some of these
-in the past as well. That is one of the reason you patches may get ignored
-as you ignore the comments given to you.
-
-> > 
-> > On Mon, Dec 14, 2026 at 11:07:09AM -0500, Adam Young wrote:
-> > > THE ACPI spec states:
-> > > 
-> > > "[The Error status register] Contains the processor relative address,
-> > > represented in Generic Address Structure (GAS) format, of the Error status
-> > > register. This field is ignored by the OSPM on slave channels"
-> > > 
-> > > Referring to type 4 channels.
-> > > 
-> > > https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
-> > > 
-> > Can you just refer the section by name as this seems too big and the link
-> > is truncated. It is wrong as well as it is pointing to type 5 which is not
-> > supported yet by the driver.
-> 
-> > 
-> > You can add what change does, you just seem to state what specification is
-> > saying but not what this change does.
-> It is summed up in the title of the patch:� "Ignore errors on type 4
-> channels."� I can try to make it more explicit.
-
-Not just try, please be more explicit as why you need to ignore. Is it
-causing any issue on you platform or are just being cautious and aligning
-to the spec. All those info helps the reviewer and future readers of this
-change.
-
--- 
-Regards,
-Sudeep
+Julien
