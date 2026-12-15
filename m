@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318682;
-	b=N6cE4OKySi8D6+paEuOaaa7mnoXJNClb9k7M117vLf3iX0s0gfzZ7JGgsAM8sdQ+rHw2
-	 e/aa1Cx6WNIozPzDMpTXFjGh4tZD6MWXDSaJK978DIR1MQjdDS+KTG/EQfjqoWV7GWvFw
-	 I7lieYISdHh23DWIMfJVfyCYCzjXQvLtvmBHSs9tcrRqdLH67zuFFmm84OzMvfN8FhGbB
-	 HUnGQtJ4QgHpCjA541LBIChxDY2NQV5gXi/028xvmbxXhr6UojE9sWJwxhcCdNvL6GPva
-	 wPkL10jAWzXSzyIU65NpfiPhQitEAYXMsiU94w4ACd9OmdtgeFw1D4Zvc5IK4toZ7GA==
+	t=1797324911;
+	b=aC6wX9K70LV6X+dm2R40FLbgREUl2FBUalapFMrtg3M2KU4Dd2JAZ3QoOqjKIq7aDXop
+	 CY/73eSWdfty4FzS0zY6TL9D+VRJZ+Fa2C8JWEpHgar1skUCsOmZ7/aP04dBkl136SFbj
+	 djFadb3wZs4YsT/1tFZl2xvGxH49NW83VeYRr+N0IjXjjar0XBhgtcskCeE/Om66aU2lf
+	 Un6UNT++hMQX13ovn6NgmPU+onHqlsBpMYlRPVjNcyBdwP2fnNgWhyExiBtVjghPnsbGk
+	 6skwv1rLLOysDoVnjPTyPfcXb+hCaERU2VsM/G2zYwIhDGybExTkGMxD2iZarVUAvAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318682;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=l/ceW+6Ifm7UhCFXG49ZkCs4Gv9BTTYp+mShv/H6sek=;
-	b=lH0+yPx7qHkIzLEKEvS9BQqFxTqpSQPqoJ2eEkK7OsDuVdGlo+fX8bIDQlSESH3tjYqJ
-	 Vek48XprXa4JT5Cjae+UF02ZnNtXOwCg3RyMzSAXGpnmiP4dYu2s+XnA14Dm/LeU4Duft
-	 tEJf3FRj9mvkxqcU3Zbd0FW5EOnZ/cfV6H1x0XR3udpJ4KavvqBlCWZUAgpk7x/h4pJ8B
-	 BUYKcr8/xwQLJMb+2drEgtTamCxf4kGi04PBZX8ZY+BNDtjjNJs+wQTnqI+1kAwhDWhQE
-	 1B/Ksp84xjpITTxuRKdFZpydR0QZHeGIi/2/RpJI/7NZoleoGZzFzhlSl0eNdiVxaXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324911;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XQc3h/k979yv7beYyXWk9/byEJTRGdd7YbmiKSUczWo=;
+	b=Wimze95szm5lp95l3qyeMG/amzy8TgVVKIlQjLiJAebb3voAJ1bRh206XcnTCpJGC/vO
+	 6iH7MgQ/w28FxjOSenOgq/E8+AZNe5YKgiyghfj79z3E2TD2T6OvQ+Q6WfS57WOgAl87V
+	 HdNhXbdQ73dTYmRBY9AbwCoIRvvBa4PR5cUcV0tWmSJWjuzwHT19/PGP/kDDGMLmFnYNd
+	 ep5Tp4x2DvqP2u5dYC+YV/sjWxsOw50eyK/lDcod28SiTvwQuoQibnMhKbuXX47S5tl7x
+	 GpsILO1L26s9vmYqbRU8Zs0zVRxMdjkxslduDn0Hp97oBj/u+gK5dhuGsI+1Uui806g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UExpbYve;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=T9Lfi8pq;
+	arc=none smtp.remote-ip=162.62.57.87
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E14C606A31D
-	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 07:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4199F606A321
+	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 08:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4199F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UExpbYve
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 340741F00936;
-	Tue, 15 Dec 2026 07:11:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797318682;
-	bh=l/ceW+6Ifm7UhCFXG49ZkCs4Gv9BTTYp+mShv/H6sek=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=UExpbYveuScYl0ry2MnLsy52P2+YsKug0gYOenHJ2nyTRgT6Zx5rJIuPDomTlyPmW
-	 gTL8N4+QLyLH4hLo2XYxehnFJptMwqadH1Jjkf+8cwoB6PRJQdXKnvwQTCiU2MnY92
-	 RIjwacIygqVfOqNrVMj0o2jq3E1m9Ly71JGDIHaxcxSgGVOk+ejYlgEy3in7cdPU23
-	 /DR8e91p8d8JH3ckR1PGJAnx1oXd7EELI2tZOq/9ytnlNG7evPA5PxV1qmnN8XvVBN
-	 g4GybqzCKKXmFSewPMo4orhy+Iw4cOnQI+Rc+uXhQvYkiCL8roJEMHW+ay17RHNfek
-	 7hU+kKcT//q5A==
-Message-ID: <sashiko-outbox-270114@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 1/2] hwmon: (lenovo-shm-sensors) Add support for the
- NCT6692D
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiqi Li" <lijq9@lenovo.com>, linux-hwmon@vger.kernel.org
-In-Reply-To: <20261215070019.32490-2-lijq9@lenovo.com>
-References: <20261215070019.32490-1-lijq9@lenovo.com>
- <20261215070019.32490-2-lijq9@lenovo.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=T9Lfi8pq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797324899; bh=XQc3h/k979yv7beYyXWk9/byEJTRGdd7YbmiKSUczWo=;
+	h=From:To:Cc:Subject:Date;
+	b=T9Lfi8pqKCQLAmYKSC8SRt/a6gKHWftvFGCUY2/nYzYskv2Tj1QWietdOpZwvBDF4
+	 CQxk4FIEq+31IoWtiqnfIWCS4LR1V94LcTtHSeBlNOf1/RT+ES8I4M58obvvTiF9g1
+	 eakj9vUM/tkeY9kOyvkbkPBy5pcPtA1xxZkOxaR8=
+Received: from server36.. ([2001:da8:b000:6213:2c68:3e71:7e23:672e])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id DB99A404; Tue, 15 Dec 2026 16:54:57 +0800
+X-QQ-mid: xmsmtpt1797324897t79wxl15b
+Message-ID: <tencent_A3757CA1B21FE693C44DA1C45FAE727CC805@qq.com>
+X-QQ-XMAILINFO: N3aEmbx9zldad37mY7yx5yk82QBdiWTwmhePqApXo5JIgbNG1Q4AUya7LKdxMh
+	 BjZwuUvA7ADg1Iqcq8isQPIb0JS9uO2tVmMEhBM6upj9eamOaKtEp3Exud55OGxs38dZjHtRC89G
+	 LwDa5ScGHYi8HikzYxKkj8mP23KOwunBVchEh2+Lr0NkJODhYcTuVc7sLh8ZxE5xwqB29iBHFGbT
+	 qrDV/0lLOCDZrEIuj/DkHGLt0BHq54b+E2lWVlf7w/rhl1CUaaTZlcbHM7K26OHVy0SWw3eH5qIr
+	 t5czG0ADjokzVnD70bR1HVezPIbFUEe4whOv17vJ0nNKmg+ZvDzjb8eHw2gX2RpUmLLHM0S3fChb
+	 +Py+jiInybVP8fsBdcijLyxJzguRaAaM31PJ0a4Jo84z+XSyrSiZUY2QAAhLr+df52mZJ1j4Wg1G
+	 oTdfpxHlv/bfGULq29EdKuZpgvCJqze0n+H8+hUivYxGn9uw0JWAyfwNp022VbwTz2RzDSDrqP8A
+	 k5AaukoAoEFul7Ma2lWx0NG+/1qIAWvOsJwbnjc4ohX97jrOR6uZVQ8kVH29pqbXBc4KlrYCWTDm
+	 5hy98RBCki0JXAPt4HYJQ5ICTJ67yBxcQZ9Wj9p94Ka7w5etZn8Asw32JuzaJZ3ORgmQpBvP6/wy
+	 UnSvphNSri0fsD2c7YoV77tyeL2BoibKfWZT04AR5rBduvkjgbpR2oFaIO2/3fQlrdf7KeefwKXi
+	 lIAargeI5wvYT3wGc4rA8/3Bn1JwnIL/C/AXNi6RHr2fOgP0KFgaUdtsUwVNaL9+bvv28ShFUYSH
+	 jP3W+c5BiRu5UlOy01cPNvnXXZaow55EbEdnlYWA+HsWXJhcL82XZYdGX9iJ1308nQoWkVqmdA4K
+	 6cKmJ3z2FY+UT09cIOpS/MYOBGQ9PywxkqjYnqd3cl+toj8x/dg5OjuIxi48LrR5zmkzoVAx8Dwf
+	 EJUojZ2qcjEMHUEKkBjQL+B/HFzosWSNxYtkzlgwCQZveuP0JBjUpE2XpxZbTZYJq2q3ZlOZ26pM
+	 GZrI/PwJwHtSOLzYeMLsflXxUp7dB/0HFLMryDuoQr/f7kSO/k3ChtmuAhvyY0ECm2hVx2AKWHih
+	 hHJfCUkAL68xLfq9w=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Syh-Xiong <1850029304@qq.com>
+To: linux@roeck-us.net
+Cc: linux-hwmon@vger.kernel.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH v2] hwmon: (adt7462) Handle TOCTOU in fan_show()
+Date: Tue, 15 Dec 2026 16:54:54 +0800
+X-OQ-MSGID: <20261215085454.948716-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,80 +77,84 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 07:11:21 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] hwmon: stale single-layout comment and incomplete NCT6692D docs
---
+fan_show() checks data->fan[attr->index] with FAN_DATA_VALID() and then
+reads it again in FAN_PERIOD_TO_RPM(). Since adt7462_update_device()
+releases data->lock before returning, a concurrent refresh can change
+the value in between. If it becomes 0 after the check, the division in
+FAN_PERIOD_TO_RPM() causes a divide error.
 
-commit e8e8fda0b9747a7689325f9927c242c4f4348337
-Author: Jiqi Li <lijq9@lenovo.com>
+Copying the value into a plain local variable is not sufficient: the
+compiler may still reload data->fan[attr->index], and the unsynchronized
+accesses to data->fan[] and data->fan_enabled remain KCSAN data races.
 
-hwmon: (lenovo-shm-sensors) Add support for the NCT6692D
+Use READ_ONCE() in fan_show() to take a single snapshot of
+data->fan[attr->index] and use that snapshot for both validation and
+conversion. Mark the corresponding updates to data->fan[] and
+data->fan_enabled in adt7462_update_device() with WRITE_ONCE(), and use
+READ_ONCE() in fan_enabled() to match the readers. This prevents the
+compiler from reloading or tearing the shared values and addresses the
+data races.
 
-This commit adds NCT6692D chip support, a sensor layout for the
-ThinkStation P3 Tower Gen 1 (board 1064), and its DMI match entry to the
-lenovo-shm-sensors driver.
+Fixes: c0b4e3ab0c76 ("adt7462: new hwmon driver")
 
-> diff --git a/drivers/hwmon/lenovo-shm-sensors.c b/drivers/hwmon/lenovo-sh=
-m-sensors.c
-> index e5a2e365df917..a75d475f21798 100644
-> --- a/drivers/hwmon/lenovo-shm-sensors.c
-> +++ b/drivers/hwmon/lenovo-shm-sensors.c
-> @@ -86,6 +86,7 @@ struct lenovo_shm_chip {
-> =20
->  static const struct lenovo_shm_chip lenovo_shm_chips[] =3D {
->  	{ "NCT6801D", 0x0113 },
-> +	{ "NCT6692D", 0x0111 },
->  };
-> =20
->  struct lenovo_shm_temp_ch {
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
+---
+Changes in v2:
+  - Use READ_ONCE()/WRITE_ONCE() to take a single snapshot and mark the
+    concurrent accesses instead of relying on a plain local copy.
+---
+---
+ drivers/hwmon/adt7462.c | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-[ ... ]
+diff --git a/drivers/hwmon/adt7462.c b/drivers/hwmon/adt7462.c
+index 6b22b17b89ac..931468415b12 100644
+--- a/drivers/hwmon/adt7462.c
++++ b/drivers/hwmon/adt7462.c
+@@ -694,11 +694,10 @@ static struct adt7462_data *adt7462_update_device(struct device *dev)
+ 	}
+ 
+ 	for (i = 0; i < ADT7462_FAN_COUNT; i++)
+-		data->fan[i] = adt7462_read_word_data(client,
+-						ADT7462_REG_FAN(i));
++		WRITE_ONCE(data->fan[i], adt7462_read_word_data(client, ADT7462_REG_FAN(i)));
+ 
+-	data->fan_enabled = i2c_smbus_read_byte_data(client,
+-					ADT7462_REG_FAN_ENABLE);
++	WRITE_ONCE(data->fan_enabled, i2c_smbus_read_byte_data(client,
++					ADT7462_REG_FAN_ENABLE));
+ 
+ 	for (i = 0; i < ADT7462_PWM_COUNT; i++)
+ 		data->pwm[i] = i2c_smbus_read_byte_data(client,
+@@ -988,7 +987,7 @@ static ssize_t alarm_show(struct device *dev,
+ 
+ static int fan_enabled(struct adt7462_data *data, int fan)
+ {
+-	return data->fan_enabled & (1 << fan);
++	return READ_ONCE(data->fan_enabled) & (1 << fan);
+ }
+ 
+ static ssize_t fan_min_show(struct device *dev,
+@@ -1040,13 +1039,15 @@ static ssize_t fan_show(struct device *dev, struct device_attribute *devattr,
+ {
+ 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+ 	struct adt7462_data *data = adt7462_update_device(dev);
++	u16 fan;
+ 
++	fan = READ_ONCE(data->fan[attr->index]);
+ 	if (!fan_enabled(data, attr->index) ||
+-	    !FAN_DATA_VALID(data->fan[attr->index]))
++	    !FAN_DATA_VALID(fan))
+ 		return sprintf(buf, "0\n");
+ 
+ 	return sprintf(buf, "%d\n",
+-		       FAN_PERIOD_TO_RPM(data->fan[attr->index]));
++		       FAN_PERIOD_TO_RPM(fan));
+ }
+ 
+ static ssize_t force_pwm_max_show(struct device *dev,
+-- 
+2.34.1
 
-> @@ -138,8 +140,31 @@ static const struct lenovo_shm_layout lenovo_shm_lay=
-out_p3twr =3D {
->  	.fan_labels =3D lenovo_shm_fans_p3twr,
->  };
-> =20
-> +/*
-> + * The 1064 board lays the window out at the same offsets. Its firmware
-> + * describes three of the temperatures, so those are named after the
-> + * fields: SYST at 0x26, CPUT at 0x30 and PCHT at 0x32. The remaining
-> + * channels and the fan headers are not described anywhere, so they are
-> + * exposed by number.
-> + */
-> +static const struct lenovo_shm_temp_ch lenovo_shm_temps_p3twr_g1[] =3D {
-> +	LENOVO_SHM_TEMP_CH(0x24, NULL),
-> +	LENOVO_SHM_TEMP_CH(0x26, "System"),	/* SYST */
-> +	LENOVO_SHM_TEMP_CH(0x28, NULL),
-> +	LENOVO_SHM_TEMP_CH(0x30, "CPU"),	/* CPUT */
-> +	LENOVO_SHM_TEMP_CH(0x32, "PCH"),	/* PCHT */
-> +};
-> +
-> +static const struct lenovo_shm_layout lenovo_shm_layout_p3twr_g1 =3D {
-> +	.temps =3D lenovo_shm_temps_p3twr_g1,
-> +	.ntemps =3D ARRAY_SIZE(lenovo_shm_temps_p3twr_g1),
-> +	.fan_reg =3D 0x50,
-> +	.nfans =3D LENOVO_SHM_MAX_FANS,
-> +};
-
-[Severity: Low]
-Should the stale comments and driver documentation be updated for the new
-NCT6692D layout?
-
-The comment above lenovo_shm_temps_p3twr still states that it is the only
-layout known to be correct today, which contradicts lenovo_shm_layout_p3twr=
-_g1
-added here.  The file header comment also still names only the NCT6801D
-controller.
-
-Even after commit "hwmon: (lenovo-shm-sensors) Document the NCT6692D",
-Documentation/hwmon/lenovo-shm-sensors.rst still omits NCT6692D from the
-Description section, and its Sysfs interface table lists temp[1-5]_label
-unconditionally despite temp1 and temp3 being unlabeled on board 1064.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215070019.3249=
-0-1-lijq9@lenovo.com?part=3D1
