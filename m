@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350058;
-	b=bl9Ms+ILA/9U52yv9UREYy9xeCVLXIkx3GNbGY4ZRmUsAMdSD8SrpP0JrF8DmItNTaKq
-	 fuQ2oKyt9RmrdZEX6TccUzbKg78osot8bUoKnZrIviu4SzM6FRfgQSJeVzEuDB2DRTfDW
-	 eyAuZp0pFGgokBxOcgslkhSwV54c04Y67P3Z7B2y+jsq8Jm9MyRT88zoeGF4la9niWDBq
-	 Q2fihO9gyQKgSI3eoQ3VbZENAPo9MzeDIlZwAban0ryJ5iOdPeLMyeUY5dxPZgFtpsx+P
-	 W4EHfsScUbFjyyGkCiyyVOxoJuSTvWRZ6cuuo1F1YC/mFHZq5oylku5e6TRd9a1BK9A==
+	t=1797351547;
+	b=NIPgM3lqEg2aPi5z5MTbHIlCphubDOd+ZMZOxVsDg8z5XRh8DpUxXprrhDSQqaXu4W7J
+	 AVsDnZnAZe0eYFvJsB4K7h3jqEp17It929e9uSmrmOk206B1WNAEmQ2jJ8Glq7ebjq/9F
+	 Ex8UQHR/IqWPgyDOC0CsIZIuDLYg4FGG1Vtvu7/nSmKJeUBCf5pksVb39boq7XgU5s1U0
+	 62ei5FDRpNFvwfuJPlfZLOtr1NZ+8d52F7Aw+6L1LlWkGE6RN5g09XBA/5RxW23tXI6Xq
+	 Dj/7xoAvn2V71Sb2EOXIUd+7MhVzzr85pe5olU7/0AnlHnxETqvH35wtth/l6B3zVtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350058;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=gbRD4gz32hiQT7Yz4f6CTzeLFlRpZdBJ1PsLb9HW5v4=;
-	b=Oxy029rhEKzUCXBveGIo8rkcOemY3qerF0S+BKFCi5c0Lx620R01lzKG+Xp4xk8W7raK
-	 ywUxanPudjAPqPcSBgA6UEpvC+pSWek3W06FTruB/JKUFq78CZdvvfrE09guaim38wxf4
-	 lA3V4kKEzXZJ9taSfucoMfqdgMIYb4lere54tEWgpLNC6D8FcDqh/LZRudQOKQa7rfKRM
-	 9u6hsuu95PruxNhpp9NvS3s5V9KIXy/oGhDR9vjtZdGH9FQq7LTZcElxBIg4FYmmK/5a2
-	 FK+U4hAu9jy6QigZmZCEd+QyhcCDyrhRoboe2laGw4190vAeQUl9vl4PU5+cYfEcWZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351547;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=GllLBjIFM9Dbhk7neXjN0D1YtjSUD0AS8CCJhsjxNWY=;
+	b=Kmur7dlkx0FDIBGnOwtUdHhAYxrT3GnMVphQQHLUdEO9YwLCSP0T4S9/DL7Yb3IB1KCn
+	 a7vqhvzmjQz5X2oNFaRpnqKMLie/w6FjYcByDJebc6cQSzzwfT4BonwakNS2i068AoKuU
+	 b6tsngNtMV9i//cR+0afxgtcPjn6YhbD0QEsPwskCZEH3oIcFBhORFgLz084ZX5dwqQ5f
+	 VKqRn2Qx7igowi/id4WMnrNmdnTsLrHsB5umWp0KJ64nrQRD0LVf8jWLp8GD+kJFVmeRe
+	 QM4Lw5WIB3bBeD8lA/PTw76srnT5pCY6l17R36XbmkOberzYDdqigE08gT/c2iAZclg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=WCyszW2h;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKhkpomk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B70CD606A31D
-	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 15:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B70CD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810B8606A31F
+	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 16:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=WCyszW2h
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
-	by cmsmtp with ESMTPS
-	id dSGyxzci1yb4YdUr3xpwzD; Tue, 15 Dec 2026 15:54:17 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dUr2xUdhqXduOdUr2x3tQo; Tue, 15 Dec 2026 15:54:16 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b2162a8
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=QyBr6rIJ4m9lfLSJNhYA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=gbRD4gz32hiQT7Yz4f6CTzeLFlRpZdBJ1PsLb9HW5v4=; b=WCyszW2hoIy/g5cvkOF0clXeES
-	akmjp/zrJMHrn//FbXmELL3WQBQxVWGMW0wiiI5UPWwY49tkNaCCJVrE6S0Jt2dl008aJ4Cw+e6wS
-	JGKmkrf/mezpipZsVvDXaiy4D3SV4Z8Zg7PCwPeOAydGowTCKnRm3fHAzw97scfVxtDOvfcsQrhbT
-	dpDCc7QoetElMtA4LpjNg0PGeP5Iqt+622MmkyN/yfmLcgExDELNIEgGGZ8mD4EcqkDcPAB6BvFvq
-	ALFm3XZoT7stwcNJGLtFqIKeLZD/yAsC7BT6AnLoCiAgxnQFn3sZ8eviXSPYqC7Ph4XvAHeKKmOpL
-	Y+dqfUDA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:37632 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdUr1-00000000SNP-1T03;
-	Tue, 15 Dec 2026 21:24:15 +0530
-Date: Tue, 15 Dec 2026 07:54:14 -0800
-From: Guenter Roeck <linux@roeck-us.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKhkpomk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B6EF1F01564;
+	Tue, 15 Dec 2026 16:19:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797351547;
+	bh=GllLBjIFM9Dbhk7neXjN0D1YtjSUD0AS8CCJhsjxNWY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GKhkpomkiPDvDq8bNho1bFZ7z3MUGlZm7quHc5qhdsm3njzVHlo7SwKiqnT6kEmHx
+	 R89YVAO9mTiB+K9OCBR/uilh47NU6p6uJpnU8bjIh3oBr8PyGfx+NqTRddwV7kENM7
+	 /AklOBpUE0jvUFsTvc2r18nyq905x/sSSXDtQJwhULXmfJICZkzVbh5HRCj0tjl77E
+	 paaT/VBJDdiyW8PbjYn8y+uscJZ2qsq7XoGdA26n1b7EX+Y9ZVHkfzEuUSS3NpSbFE
+	 U2O+eZMOqYqqgFZ0UDs1xVSFXcycCy1+vKf6nj7SQptdi9K0eLGyr3o46ZhXHFZbaA
+	 KsDoIwq0/XleQ==
+Received: by pali.im (Postfix)
+	id 0305B976; Tue, 15 Dec 2026 17:19:03 +0100 (CET)
+Date: Tue, 15 Dec 2026 17:19:03 +0100
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
 To: Paul Granger <paulgranger60@gmail.com>
-Cc: Pali =?iso-8859-1?Q?Roh=E1r?= <pali@kernel.org>,
-	linux-hwmon@vger.kernel.org
+Cc: Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org
 Subject: Re: [PATCH] hwmon: (dell-smm) Add Dell OptiPlex Micro Plus 7010 to
  fan control whitelist
-Message-ID: <fa0c064a-eb49-4ee8-a505-551b5ac22631@roeck-us.net>
+Message-ID: <20261215161903.dlg2deqrlhnvxljp@pali>
 References: <20261215050258.15083-1-paulgranger60@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
@@ -82,31 +59,13 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 In-Reply-To: <20261215050258.15083-1-paulgranger60@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdUr1-00000000SNP-1T03
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:37632
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 19
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDamKGIYx/HEvX0DbMtDk6T7AL+VPln7JlohPSqnCj5MCm+ztx/ZMrAaesPvhwOvSiVmg38+to7ywd0xNcysnGc5/i7v/JfOXyt8aREdvmhoLX/4XVeC
- /1FUfUZe7Qca/LInWBH1q29cnArG9WPS7cBu/R7HZI3lNJiId7pMgj+27eJPTq2/S/IplDQVHNM5NRKsyjtK+aqsv37jla8zN8t4vLi/suKWN5C7cXKgZaP6
+User-Agent: NeoMutt/20180716
 
-On Tue, Dec 15, 2026 at 12:02:58AM -0500, Paul Granger wrote:
+On Tuesday 15 December 2026 00:02:58 Paul Granger wrote:
 > The Dell OptiPlex Micro Plus 7010 needs to be whitelisted for the
 > special SMM calls necessary for globally enabling/disabling BIOS fan
 > control.
@@ -121,9 +80,31 @@ On Tue, Dec 15, 2026 at 12:02:58AM -0500, Paul Granger wrote:
 > The 34a3/35a3 command pair was not tested.
 > 
 > Signed-off-by: Paul Granger <paulgranger60@gmail.com>
-> Reviewed-by: Armin Wolf <W_Armin@gmx.de>
 
-Applied.
+Acked-by: Pali Rohár <pali@kernel.org>
 
-Thanks,
-Guenter
+> ---
+>  drivers/hwmon/dell-smm-hwmon.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/hwmon/dell-smm-hwmon.c b/drivers/hwmon/dell-smm-hwmon.c
+> index 991ca9fe463c..7c8b170a9a2f 100644
+> --- a/drivers/hwmon/dell-smm-hwmon.c
+> +++ b/drivers/hwmon/dell-smm-hwmon.c
+> @@ -1600,6 +1600,14 @@ static const struct dmi_system_id i8k_whitelist_fan_control[] __initconst = {
+>  		},
+>  		.driver_data = (void *)&i8k_fan_control_data[I8K_FAN_34A3_35A3],
+>  	},
+> +	{
+> +		.ident = "Dell OptiPlex Micro Plus 7010",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
+> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "OptiPlex Micro Plus 7010"),
+> +		},
+> +		.driver_data = (void *)&i8k_fan_control_data[I8K_FAN_30A3_31A3],
+> +	},
+>  	{
+>  		.ident = "Dell Precision 5530",
+>  		.matches = {
+> 
+> base-commit: 5fa67fc46bb2db7e9279449e4b0ca4e375511629
