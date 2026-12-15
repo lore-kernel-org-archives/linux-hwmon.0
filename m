@@ -1,72 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371782;
-	b=0R+nk6E1oECtd3VQQrrEVXCH5e78gMAORkmngSS/K2bqBY9IDWMNV4NMngvG1nyW7X2+
-	 t4SnMIyYqqHQ200HkLEYJDOmS5xQRIaKOksdP53gbcy/KCtv5QpHR8ElpXLJ8eeqpjrwe
-	 G0WPtRCS+AxtheLP3M/f9l2B/68GJKD2ZhJl9prsg0Uvp0C2KZlXwFTL4hQRJGk0V9LJ3
-	 6/4i7EtStor7FRZP6VPIIltWcQuzJEjnkXpxMdpoi0F0LoMqUHZYVE6ehddWF1pH1g34T
-	 7fVWDZauUgUa4Dd+RyauRJWu2UMdUm5B+QJgFT20p0jaS4rcjIwMDlEiBmWJKrmrwIQ==
+	t=1797373166;
+	b=GB+d9NOK4ka8znqR/PimaYBhNSr8Zf9j44PNAGI5QxUY8AGmXD35zYOBqDDM0VXB2JrK
+	 UqutJoF1kYC/cRJSV8HRBjz4Wey4de1okLIaN5Txfia+J93H9vFZH1dhzrqThG8tVyWhZ
+	 90R8MIDZiKX5GP69Q5bf5Yt6+naHnlpoNyP6hJsuM1tJgPWZqXRckhHnZVwPQpdICYKKu
+	 8HuBMRU+CJQyAH/50Qa1EFj0Y62jiVs+N5PKwJ85k7+QRjAKpAMAI8L4j0Kx0xSTUm5Ll
+	 v35N3qNwH933OUr8k4qgR2W79v9ghcPiRnhpUCZ850cmLkcuk+eykc6CdGsYCaSUldA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371782;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=hsho5ihVVHZnIVhiF65QHzOmDvoNSyjPwBzxHoZONYo=;
-	b=11Wq4ipq2L10x001i+wEQJnRDfTorF2vmLEo8KLgYXZhu9g2Quo/15zWTBiUs6PE1S/a
-	 KVazJ0TLxRwObrBRLlFjqjIwLVhRwMYUYyQjpENqqxxNBJXI/sEF/aUgsnL4GGElaqRiz
-	 ZODWYpsi0r2OOAv3EBe0ZtMjDgK6pR44qer0YgjGLvQJ/9ew0m5ys2eHodblXxnwX4A9N
-	 bHa+pvDoNncXBTiLKxoDiGMBZ6UjruzFjdzydUWVRXDUz6B/gNO0H2BRqAO/K9zA53AfI
-	 CdLaaL3a31STjNFfUMt5PZ/W9hvZSBPggmbX6hQdH4GaSRXxQG8wqF0tnC0gqeBg0og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jKkhfua6dQDP2cD5dTEdJ2WR8ei3FCwWhgjXg5T3EDk=;
+	b=NmnSmfTZlbZUKsi1LSZhylzk3yclgpU5fUiAADUFvihneUos7+WFUM1LbhBRPqBL0Anw
+	 2MCojG+k/C/ajAOXxbCLJNjK6bTUnr/QaY9pSUjr/CrdIrhSTqRHeVvXBbzKfvg3zwDnI
+	 l3R4XNPVXGHsdZdTnqBe6bFmb+2c804xROyE6vrhJ6ZROlAme1ju2YhP9vVPqMsLBX+IJ
+	 ZGyjKbwX5cCGiAeGSJ6gmI52oiUwwbf5Svrt8bePiDcomfRIrqxL642ZcxIwQl2C9iPyJ
+	 S5DN8TppEANApAut2l2xj47acqSis8t1xoD2aUZ3xgutLkh4rBN+5cnzFGFt8R4a8QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TlqjYI9I;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dXlpma/e";
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FCB606A31D
-	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 21:56:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9FCB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12061606A31F
+	for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 22:19:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12061606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TlqjYI9I
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id dXn6xQBudOOJndaVQx88XO; Tue, 15 Dec 2026 21:56:20 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id daVPxgwhhl0cZdaVPxhZ5J; Tue, 15 Dec 2026 21:56:20 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b21b784
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=8k6WQxmsAAAA:8 a=B8qZ0zoFPkE0VFo9juoA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:To:Subject:MIME-Version:Date:Message-ID:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=hsho5ihVVHZnIVhiF65QHzOmDvoNSyjPwBzxHoZONYo=; b=TlqjYI9IcTp0
-	B2E18cxqaQXnDDeB6/zydnExHEsDzraEItsCpd2ohks5Q/FMH5dTVvtGVMsm/VqT0RyI5zpG9tUAu
-	dSOu8/1AYG4OM6VPJDRmvSCcEHMUe2/DzTcQE55hJMgv7w80O0ulJT52bLjAMdJhrD4s4a8mi8yfn
-	Wm91ZEzW1zSZVGCByL8h2vbaxYlWAjkWrjB7UJQrh6Z0bQKyz+1y7jIPIDH8A85Lu4O2kxjGfs0hz
-	/aBl20J3xCx/ltCQx/34XY26V6TEfU46dpgwkENhnNy4cw3VUhMxoupi9GCQuScuii59COR9jL1h9
-	ty86itq+U8aAEWOn9DJhWQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44402)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdaVO-00000003VXT-3Szz;
-	Wed, 16 Dec 2026 03:26:18 +0530
-Message-ID: <546732a5-13af-47a0-931d-a58b6885b898@roeck-us.net>
-Date: Tue, 15 Dec 2026 13:56:17 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXlpma/e
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so816177f8f.2
+        for <linux-hwmon@vger.kernel.org>; Tue, 15 Dec 2026 14:19:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797373164; x=1797977964; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jKkhfua6dQDP2cD5dTEdJ2WR8ei3FCwWhgjXg5T3EDk=;
+        b=dXlpma/ecR5SEzqvvT53qnVmTvDelOwZKmCT4fXuDsIMTsEuFyRBKhO+lYHLmryMnc
+         vX0r3veikT34/n51EUA9c3OwOSckqhqwpEHmhMyoSXKhuPYNkTHMZIBUvtSrDNxzaFKm
+         yo2oTZtt/VNBB/7l2pBdOrt4afdaUZXOEnEC2EcLNAwqhv9z0VKNlZpIwaZdPFvScmNn
+         5P1TZmFanpATwa6o1nkJEf/1bSFEd0Jnne6MWUFZX2jzedSqGqahv8TSGI/KtybTAzRx
+         uuSY+tptib8Nim1WQZAV1CjwR+EtaKV7oVc1Uj64wozpMtBs7dHoft6DHktnb0gmE0kC
+         TpFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797373164; x=1797977964;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jKkhfua6dQDP2cD5dTEdJ2WR8ei3FCwWhgjXg5T3EDk=;
+        b=n/PxVWQDibjvOfCY+QrYqaICYXlIHnxcsiAgvPUZQe/L8a8wbg5CXkAVBOz5rdld3k
+         Fr6vOsUJLtv48Gy8sqP91czkN91JJEwL9ds0h78MrE9Da2XoPQ0S4mH5IIANY8aourp1
+         dkQkJRqKZOYTT1NHj2GGZs1Y/F03GBF3SseYwp1bM5kgZNkWudMoGgy3ZFaKbZBs+H3N
+         DOKJh3KQFFV9ay2ZBgDTc7Jdzew/zEyAn3y0mEq4+qEGHxBOzTWbH5uXMLUXMdhQgp9U
+         BqSbuflhEegG/mV+tG2WwRSOtSQdAZUpn/7qirqZ9AqQIsmQ8d9kH01fu7g7CM/OL/N4
+         O+Ww==
+X-Forwarded-Encrypted: i=1; AL+hErGF4RUBdS2c+i5M+2MpCqrGv2UJ7q+aAMTSfVWuJokXbG6nA6xXuUsBnAJmd2yshHaLQBaCYOsx0vNyQA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHh79Qg2NtMhTeNHebI7vXoWik4ZYlhnmPGk9W4SxYO0hfE4YOF
+	/ET/8HTM84hRofWuWYVlJ37CsAxl9iox3BHgxYLW456kbjWfhRHlF8sQ
+X-Gm-Gg: AZFdTZeaFJFfGdvx0TldBlgILZ+661w0AvBM2+TWYaW6D3EucyRYIlKPPl3ajbaPzdZ
+	d/0Uo43y27TZYjp3ZeJqrqm/htgS4DrxD6cSYes5WW7FKPO6A1FWBRvg3WDpJZVtMu3UW7uufku
+	rnVgW9yZgpipH3L7lVbRYXQTjsmlML7yybWsziCyaVHdiOq6KkTP2k6bX7u30uxBaX4FQ9ahIPT
+	kygLzWbwkW91akNHLm6A01R33Ejvkgd8VEYRQQkVBDsnuS64EWB5F8Yfq5+wYiTOnwo1Zw3TEas
+	jXqsHYqQPPoFv13e01LsV/hC9QUWWblHHpfVp6106uFum83e+BmRQO/7FuBIA6AlRnQljMw20mY
+	ZcgTsjW7PmBKo9ZiaF8QOmiZ5OG3L8xiZlUYwQmTpiEntvRi29U3PUoLYlzk59/9T+3r0Zpu6xJ
+	3S8ZbHLJqSMRSE2PeV+AcSvshgl5Hi8iNlhvXkQmVVEmttLVpCd6zR2RU9JnipuPn/fmejt4bUO
+	JTJ+ZYw8iirGnOeU/RaJ07FKCGzSFU2qkOGLr41QyzwQcobefZMAI+A6I770GUk+xSqdQyZzSYa
+	jFzzfiJmlweuyLD2HgMjKR1vST4MbKej7G4stFpur3FFdTjbki2Q0e7aSDHxa8u5w4w05Q5nttA
+	VOHtd57ahtw==
+X-Received: by 2002:a05:600c:6207:b0:4bc:67b9:d1f1 with SMTP id 5b1f17b1804b1-4bd92cfd3fdmr11902135e9.7.1797373164000;
+        Tue, 15 Dec 2026 14:19:24 -0800 (PST)
+Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e8c5sm1221348f8f.18.2026.12.15.14.19.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 14:19:23 -0800 (PST)
+From: bizzehdee <killallthehumans@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+	linux-hwmon@vger.kernel.org
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	linux-doc@vger.kernel.org,
+	bizzehdee <killallthehumans@gmail.com>
+Subject: [PATCH] hwmon: (nct6683) Add fan control for MSI boards with NCT6687D
+Date: Tue, 15 Dec 2026 22:19:20 +0000
+Message-ID: <20261215221920.147435-1-killallthehumans@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,142 +97,109 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 2/2] hwmon: (lenovo-shm-sensors) Document the NCT6692D
-To: sashiko-reviews@lists.linux.dev, Jiqi Li <lijq9@lenovo.com>,
- linux-hwmon@vger.kernel.org
-References: <20261215070019.32490-1-lijq9@lenovo.com>
- <20261215070019.32490-3-lijq9@lenovo.com> <sashiko-outbox-270101@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-270101@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdaVO-00000003VXT-3Szz
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44402
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfPZg0Jv6nj6YQqZLBlOkAezop7zrPAcmzrdzdFMPQOz/yt9+o6REuh4Mi6ZYkFn46kEbpMfhvUumSU8LZbKeeGGvOX2Jo6uAffEYE4uasoqImN0gdNBa
- JOy2qlYtHhEotQxMT+lhpOjbJKI4yh1CMOFX8iO2zdgP3agDpkQXfubbgwxmeR/SxOiOW6Z6swECWl0U8LUNTWbhDgj0tvlJrOYf7fPWRnCuY0X+xZTHQclY
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 23:06, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] hwmon: lenovo-shm-sensors doc omits NCT6692D despite commit
->    subject
-> - [Low] hwmon: lenovo-shm-sensors sysfs table lists temp[1-5]_label
->    unconditionally
-> --
-> 
-> commit 724ce4c52b0660d1f24b32b1d0d39ec9d3139d73
-> Author: Jiqi Li <lijq9@lenovo.com>
-> 
-> hwmon: (lenovo-shm-sensors) Document the NCT6692D
-> 
-> This commit adds the Lenovo ThinkStation P3 Tower (board 1064) to the
-> supported systems list in lenovo-shm-sensors.rst and notes which
-> temperature channels carry labels on that board.
-> 
->> hwmon: (lenovo-shm-sensors) Document the NCT6692D
-> 
-> [Severity: Low]
-> Should Documentation/hwmon/lenovo-shm-sensors.rst mention the NCT6692D?
-> 
-> The subject says to document the NCT6692D, which commit "hwmon:
-> (lenovo-shm-sensors) Add support for the NCT6692D" added to
-> lenovo_shm_chips[], but NCT6692D does not appear anywhere in the file.
-> The Description section still names only the Nuvoton NCT6801D, which
-> implies board 1064 uses an NCT6801D and means searches for NCT6692D in
-> Documentation/ will miss this driver.
-> 
->> diff --git a/Documentation/hwmon/lenovo-shm-sensors.rst b/Documentation/hwmon/lenovo-shm-sensors.rst
->> index d4534398ddaaf..917d30a6e027d 100644
->> --- a/Documentation/hwmon/lenovo-shm-sensors.rst
->> +++ b/Documentation/hwmon/lenovo-shm-sensors.rst
-> 
-> [ ... ]
-> 
->> @@ -27,7 +28,9 @@ than by the controller, and therefore differs between machines. The
->>   driver selects a layout by DMI and then checks that the candidate window
->>   holds plausible sensor data before exposing it, so a machine whose
->>   firmware lays the window out differently reports no sensors rather than
->> -incorrect ones.
->> +incorrect ones. On the 1064 board the offsets are the same; its firmware
->> +describes the CPU, PCH and system temperatures, so those channels carry
->> +labels there, while the remaining ones and the fan headers do not.
->>   
->>   Sysfs interface
->>   ---------------
-> 
-> [Severity: Low]
-> Should temp[1-5]_label in the Sysfs interface table below also be
-> qualified as conditional on the layout?
-> 
-> On board 1064, lenovo_shm_temps_p3twr_g1[] leaves two temperature
-> channels with NULL labels and lenovo_shm_is_visible() omits the
-> corresponding sysfs attributes.  The table currently qualifies
-> fan[1-10]_label as "Fan label, when the layout names it." while still
-> listing temp[1-5]_label unconditionally as "Temperature label.".
-> 
-Please make the changes suggested by Sashiko (in both patches).
+MSI boards with an NCT6687D (customer IDs 0x200, 0x201 and 0x207) report
+their fans and duty cycles through nct6683, but the duty cycles are
+read-only. These boards control fans 1-8 through the same registers that
+the driver already uses for the CPU and pump fans of the NCT6687D-R: the
+manual mode bits at 0xa00, the duty cycle commands at 0xa28-0xa2f, and
+the configuration phase handshake through 0xa01 and 0xcf8.
 
-Thanks,
-Guenter
+The out-of-tree nct6687 driver has controlled the fans of these boards
+through these registers for several years.
+
+Enable fan control on the fan outputs of these boards, so that
+pwmN_enable and pwmN become writable for pwm1 to pwm8, with the behaviour
+already documented for the NCT6687D-R: pwmN is only writable in manual
+mode, and fans set to manual mode through the driver return to automatic
+mode when it is unloaded and to manual mode on resume.
+
+Link: https://github.com/Fred78290/nct6687d
+Signed-off-by: bizzehdee <killallthehumans@gmail.com>
+---
+
+Notes:
+    Tested on an MSI MAG B550 TOMAHAWK (MS-7C91), NCT6687D EC firmware 1.0 build
+    05/07/20: pwm1-pwm8 switch between manual and automatic mode and the duty cycles
+    written in manual mode are applied.
+
+ Documentation/hwmon/nct6683.rst | 13 ++++++++-----
+ drivers/hwmon/nct6683.c         | 23 ++++++++++++++++++++++-
+ 2 files changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/hwmon/nct6683.rst b/Documentation/hwmon/nct6683.rst
+index b6fb59355..8cef7fab5 100644
+--- a/Documentation/hwmon/nct6683.rst
++++ b/Documentation/hwmon/nct6683.rst
+@@ -57,9 +57,11 @@ Fan control is supported on MSI boards with an NCT6687D-R (customer ID
+ pwm16 control the system fan headers that are present. pwmN controls the
+ fan reported by fanN_input.
+ 
+-It is also supported on the ASRock B850 Steel Legend WiFi (NCT6686D,
+-customer ID 0x164a), where pwm1 to pwm6 control the fan headers reported
+-by fan1 to fan6, and on the ASRock BC-250 (NCT6686D, customer ID 0x162b).
++It is also supported on MSI boards with an NCT6687D (customer IDs 0x200,
++0x201 and 0x207), where pwm1 to pwm8 control the fan headers reported by
++fan1 to fan8, on the ASRock B850 Steel Legend WiFi (NCT6686D, customer ID
++0x164a), where pwm1 to pwm6 control the fan headers reported by fan1 to
++fan6, and on the ASRock BC-250 (NCT6686D, customer ID 0x162b).
+ 
+ pwmN_enable selects the fan control mode:
+ 
+@@ -70,8 +72,9 @@ pwmN can only be written in manual mode. Switching to manual mode keeps the
+ current duty cycle. Fans which were set to manual mode through the driver
+ are switched back to automatic mode when the driver is unloaded.
+ 
+-On the MSI boards, the fan curve of each fan with a pwmN_enable attribute
+-is reported with the following attributes, if the curve sets a duty cycle:
++On the MSI boards with an NCT6687D-R, the fan curve of each fan with a
++pwmN_enable attribute is reported with the following attributes, if the
++curve sets a duty cycle:
+ 
+   * pwmN_auto_point[1-7]_temp: temperature of the curve point, in
+     millidegrees Celsius
+diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
+index 2c5bae0f0..13f4de305 100644
+--- a/drivers/hwmon/nct6683.c
++++ b/drivers/hwmon/nct6683.c
+@@ -1871,6 +1871,26 @@ static inline void nct6683_init_device(struct nct6683_data *data)
+ 		nct6683_write(data, NCT6683_HWM_CFG, tmp | 0x80);
+ }
+ 
++/*
++ * MSI boards with an NCT6687D (not -R) control fans 1-8 through the same
++ * mode, duty cycle and configuration phase registers as the CPU and pump
++ * fans of the NCT6687D-R.
++ */
++static bool nct6687_msi_fan_ctrl(struct nct6683_data *data)
++{
++	if (data->kind != nct6687)
++		return false;
++
++	switch (data->customer_id) {
++	case NCT6683_CUSTOMER_ID_MSI:
++	case NCT6683_CUSTOMER_ID_MSI2:
++	case NCT6683_CUSTOMER_ID_MSI3:
++		return true;
++	default:
++		return false;
++	}
++}
++
+ /*
+  * There are a total of 24 fan inputs. Each can be configured as input
+  * or as output. A maximum of 16 inputs and 8 outputs is configurable.
+@@ -1918,7 +1938,8 @@ nct6683_setup_fans(struct nct6683_data *data)
+ 	}
+ 
+ 	if (data->customer_id == NCT6683_CUSTOMER_ID_ASROCK8 ||
+-	    data->customer_id == NCT6683_CUSTOMER_ID_AMD)
++	    data->customer_id == NCT6683_CUSTOMER_ID_AMD ||
++	    nct6687_msi_fan_ctrl(data))
+ 		data->have_fan_ctrl = data->have_pwm & GENMASK(7, 0);
+ }
+ 
+-- 
+2.53.0
 
