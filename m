@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.36
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797295988;
-	b=UdiTGBFrRqNDIL7VS0xMe5CKtpOx1mm4NO/SdB7gldqVDOZhMMdFw/AKkpeZXw4Nq8fq
-	 70KhzqNYukb9SQSxdX+Cus/1Lgz8AMg36bBxMy5U78QgTQ1KMbKIsqlToKTKgXf5T+jW6
-	 456o70WI+hyOZ6f9TQyVn8y5muLDfIsIEB64WpOrrFlBXaL9wE2U2AgiQpTqsltXhDB9u
-	 puNHmqQfqFnW1i7ynYeDJSaDvbqPCun4SnqnJz0YwVw5zSlaCSJB1yDFebzbRFosvOG/k
-	 sW0RY5v7XFdwLmMHn8NJG8XdtGg8XE8I1zsulBDCvtcWaVR4a+Ke5/He6VmSH4vS6ww==
+	t=1797295989;
+	b=qlA+yaRdosjC/lY+thJkBqX32ZcJpcMDbhkfbEhENlXPKde2MGRHlyNZHR3qd9FtMY0s
+	 4rujfhQxcKASpIafx4c3TL4KYDkY5MW5BC35/zalpJiNNCN6ZIpMRlWqkwpuzGfPmYCXz
+	 x3PwqropJ8Bxz+azjV5uyA/C3YyMmjXOSZFNbmu406hqeV8CKDfQmoVKvNeWHIOrWQKUF
+	 GNwvTwhEDKY2xzTbX6byWCpuNUardPz60eO8k4HDmwyJLhtr2Lu8WIJ/2atTadWn4ldoX
+	 FkC+Q5voF3jhmBI0YqvjejPdci28ZdjlQ7L9W0Z4p0or5qzlBDF0FzrFfo6ZV3tBeKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295989;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
@@ -24,68 +24,65 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WzuCVTk7pkKXk3ooeb2tvmwFg/6i94VSBChDlHDSwI4=;
-	b=46Mt2ypPc32ArZgOMNrHfvyas1TAIl2BmvpdvWuvzR7oUIxX2Lz6k73XpEQz3/vTZBaS
-	 R4u0+tFrRvPH2W1r08gY4sLf0z9Rmp9ng2G6OH7gCm+sO6DkeZQBminivQ7vphrNE7cbW
-	 /Xw2BImXu8lGfkt6e6iDWFmK4AUBE7MrMlRHQUgxqNHgyiWHAftPIBz9JFn109D/x4HHC
-	 4Ck9qDbY841NGs1ilkAz3oI5VHgVaWpK84/0cnf68dttuihjx99Nfcbih/Q97+chk1WHl
-	 107M0AWU150a6ueqDNZvrD8YmCS8S7wKnuWQ/z6STtZ586/rR9s6PY1JpMpDrZ0ybwQ==
+	bh=ikO23g454xXT/O/FLZkA/J2STN3BTaUddlJ4MfX1xeE=;
+	b=kbxVm475XRADNnP+DrmZWqLYBe4nagV9Z+SpEFSxaFgsl6ECHheJrZvVSp3v5Q6kBkR4
+	 lBivbY+RxpSdX/k4/Y8BxX/h9wArxErBrQLQQdUJWQbWPmK3wanoGCAzfpdDAcsyV+sHu
+	 rDCAh70naCwdiF3oHynBLP2EVjLu5ygYIHmMhnG6ZVFPPMqc4VsiyxUTMUh8N2gfcRThf
+	 lMDZhomw3qskUzNNKV3j0SF8T7AlO7hIqEZY6EUTc7vB3bja9jKzeDcfezjRHDVNQ8iP6
+	 lX20uacbT9bDCdyLJ6bUSXQ//JXBMeus13jjITm9HNcFH+X/H4anzDiw7Qy3KRFFRcQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=outlook.com;
 	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="Xpq/sjpr";
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=QBdK9OUz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.36
 Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19012036.outbound.protection.outlook.com [52.103.23.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510E4606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA1A606A332;
 	Tue, 15 Dec 2026 00:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 510E4606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA1A606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Xpq/sjpr
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=QBdK9OUz
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GF1PMWU3NRCeH/IN87prpWNSJRDtBn4yWdkU1bB5agwj+L8mq2thoqEBZ3fJXs8Gez003GZTupzLCi6mGpb/zeCtjK320jRSvsN7AI4m0a4X0UphqQ6cSsBDxRPEwI+0LKfN5r0+Db2XIC1cgLQEstefuQuBU+aX3OTinEYRAhlQVZCW0PDkfWihy23tOGHfVtniKzrAQiUGEMcp85NyrKNRh/MIu8XaUD0l0SSZlwCcSFQg0bs96gv8qx7wZOPAcKvisR2kPe3NljbKPWzoi7+/I+p7gjJsdcOkjiyTL6EWi5G28IN1dz6jlf7wzCrI/DHE9kpkl5N3QIPjRQ7f5w==
+ b=YCUWru1yaU03+bo85mLTUd/ozygGho9SbLua6prqI/3mCm1MdHS33rLFERKHp1oZXbCS2KyfSwzwGqUGgAUKNMxzrN66VCjZ2HvGnzdedu18YDfxOtj52NkJwl0HZEucEwZndyOgadP+BNNVtbdf/TH9s2P8KfEb7gLw1yKWEhP/Oo3zP6JqucAoMVIMLDNK/uMqXnfSPn+CSWlBsl8/Mq1jJMBPf77F9XDf5y0aafU+5sSfGsNahyY6rvlYbJTsEpLaZV6uRZcVdXuxsLZFjZVckKC7oAej5MMutW9ba6rD1aq/Ipw4bm1q+nhAYn8OnD0XxYJ9V6ZJEb3/T5VBVA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WzuCVTk7pkKXk3ooeb2tvmwFg/6i94VSBChDlHDSwI4=;
- b=zLjdPmcSQLZG3kfbELuhfgPb1ba2P3OqWXTt9NqiVhX8OrlKeOtquhnROV1QqozXw+ctR18xqEnXb+RpMwlUnQ8scszNKqBPd4r3uzlyh2Mz6kIj0IbYK+u8dB0ErpQh2dLRfJ5dnoi9iSIMs9YOjZGj6boCCGsd6h5fdNKrBU2XlpR95Iw4fPa4/1SXfnVfxZLWP2i8YvFVbMROvqpXOldJiI4CjxljrR52RnVQ/nG1fPPbeyYRaEM/fCPrQQV20E4JFCeJZKkJvAwG2xqKdM1pUnfKt4N2c2qkg6XmPJn+qDDzZHo7BkeFrdlH+CFJ2boOxbhx6OFRle73WSKyzg==
+ bh=ikO23g454xXT/O/FLZkA/J2STN3BTaUddlJ4MfX1xeE=;
+ b=sKgb9uImoDFTqzIGDDPFYp8utnvBvmqVKcemav3rX76c+WLdN3V9vvi5JQAnnfh/IpPCrgN8qk0MzeCQjw3JcoQ6geGydifhp2dsRZ5bA3W39/BmL/h2jTOFaYmGIm2vz5T4/xL86ahewL3N5tc0b3qNvoyo97dtM8scjXvIC+VGt5XdsDf4kIr56+40l0K/N/LIMQlFp5HLYyg0ABDzbyMt8/sV3fpA8A9KXrFdJgT/q1Ox3Nuv4RR6NiokuXC7Jovn6KqKpLkLSxpmTuPl1+RNttJ/mSFZTmgHWezGgCFehcxAgUIcrqn9HNmbg45NBPReJg6zv7WZqbMfooVXbw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WzuCVTk7pkKXk3ooeb2tvmwFg/6i94VSBChDlHDSwI4=;
- b=Xpq/sjprY2IxQrwK1zT95qHi+o58gIow2NkcFMeLp0IsYnmS42JlBFZ9LxUziVXZyH1Eak+lkQ24Wg3di/PMMUg7Sw1mAvKppfI4+bu0VQvehGvbowFtTLspJNtcw1yoy/+CjiysWyEI+b2lXErIieAkdSZ0bysbmFgmEjZkDyzxRcSa/VUpNe7kUKY9Pe9VK1OM2f2jUbcIX3rY9u3uJuEvuHimaedKJJgyACGLsgjYrIcESS3CXZklPBezaVsHIWeBixqDjnb6+RGVP7wajk0g9Kt2it7OfmZRpa/SvXOZG6M1hJ0GihpqjMoB7AJBLzXocgJ1/qVSXkm07ocNOQ==
+ bh=ikO23g454xXT/O/FLZkA/J2STN3BTaUddlJ4MfX1xeE=;
+ b=QBdK9OUznxsjjBrInVxaytryQP1LY3gkwyyhSMGkxKrFWnQsRWcsWxSBbva1tCYQ+OCcBOuCYUB5FLUEBnaieFn/pbH6wCtEQzJmMipOGTTF/ma0v5UUldxAZxJ0uyXsNPfqfhERZ/Q4YaFLVIBa1df5Ja1HLXVI5DK4+jYea921RZNOnBOaijxS6zG2KMQkEdZ9wl5ffaRyTdLiqr2NatLHDnAToUgk52pTw/e8NOrrg2jp5kkr8GvPu4ZOM2sVPkWJC32/2Qr71JpH+B2Ecj1dXXT1wjB22lb5Oo8GxBM5w3W2ZOQSXFq3YKZXF9NhmSuIsOkw9RZpnzAuXkq3dg==
 Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
  by IA4PR12MB957498.namprd12.prod.outlook.com (2603:10b6:207:100::21) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 00:53:06 +0000
+ 2026 00:53:07 +0000
 Received: from SN1PR12MB2528.namprd12.prod.outlook.com
  ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
  ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.018; Tue, 15 Dec 2026
- 00:53:06 +0000
+ 00:53:07 +0000
 From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Aleksa Savic <savicaleksa83@gmail.com>,
+To: Aleksa Savic <savicaleksa83@gmail.com>,
 	Jack Doan <me@jackdoan.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Marius Zachmann <mail@mariuszachmann.de>,
-	Wilken Gottwalt <wilken.gottwalt@posteo.net>,
-	Jonas Malaco <jonas@protocubo.io>
-Cc: linux-input@vger.kernel.org,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	linux-input@vger.kernel.org,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Subject: [PATCH 01/10] hid: increase the init priority of the HID bus
-Date: Mon, 14 Dec 2026 18:52:22 -0600
+Subject: [PATCH 02/10] hwmon: aquacomputer_d5next: remove initialization order workaround
+Date: Mon, 14 Dec 2026 18:52:23 -0600
 Message-ID:
- <SN1PR12MB252881A984AC427E1245DBF8A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
+ <SN1PR12MB25289A47D1CDA359D7799496A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
 References: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
@@ -95,7 +92,7 @@ X-ClientProxiedBy: CH0PR08CA0004.namprd08.prod.outlook.com
  (2603:10b6:610:33::9) To SN1PR12MB2528.namprd12.prod.outlook.com
  (2603:10b6:802:28::33)
 X-Microsoft-Original-Message-ID:
- <20261215005236.14062-2-chernyakin.victor.j@outlook.com>
+ <20261215005236.14062-3-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -108,60 +105,60 @@ MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|IA4PR12MB957498:EE_
-X-MS-Office365-Filtering-Correlation-Id: bc1dacc3-d518-4b2e-f2c8-08df5a45c78e
+X-MS-Office365-Filtering-Correlation-Id: 49e3afeb-f096-4fe9-e6cc-08df5a45c84e
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|24021099003|4140399003|25010399006|24121999003|22091999003|8060799015|41001999006|5072599009|260925184616899003|19110799012|15080799012|23021999003|40105399003|52005399003|26121999007|440099028|3412199025|1710799026;
+	BCL:0;ARA:14566002|24021099003|51005399006|4140399003|25010399006|24121999003|22091999003|8060799015|41001999006|5072599009|260925184616899003|19110799012|15080799012|23021999003|40105399003|26121999007|261111164911599008|440099028|3412199025|1710799026;
 X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?03GPcYTHBf4rnoim4286E9qONft0fA6gzRe9P6QqVsnXV3V9WwhJHagY88WN?=
- =?us-ascii?Q?u1VmmxW6I1+pUXFJAPuelNpIGtfdcxbmH6AHCj95ng17z2RC6jNzpLSMhlKd?=
- =?us-ascii?Q?pc65RWFStTnPafuHu8u/Kr1Wyt3IAmH2C/Cj1yvVCgF/OrxP4bSq5UeuGtSE?=
- =?us-ascii?Q?uKvVJuBAiB/SvMF1+DeTgs+ONvfaRKUr40CFP5PjXjOLutX39r+PkZCVYh5J?=
- =?us-ascii?Q?e3mzrHHVY9EjDgt9sPAh2fVic/6VqTTPWHnuEIqQeWexrLh9k/920z1feMLN?=
- =?us-ascii?Q?m3iIyfLiR4dl0IJ6dlcRvUmr+xUtdJ+PwdQiXI1Drspg5UpRuwlfVg3J6EVS?=
- =?us-ascii?Q?t3aoPJjXVTJ7EtGuEh1RF4J0nHRDYRjUwPCjCtA04Ct6viugZn/bMT3XTkbU?=
- =?us-ascii?Q?Q36HZsBHSyJtj3RP2BYFoEzDJjm6mSdRtlzD9tPnRRLM7cA9BENfLq5m1Kc1?=
- =?us-ascii?Q?jlR/tAPb127larkiootO2xAflpSBBLleCxpVDkwk738oaEbAEZyC06vjNuW0?=
- =?us-ascii?Q?pkfZl6Zkzbmsc+7OFzl+MhUgE4GiiC50c7T9YssuNbEn8WtyJ/oXznxfy8EW?=
- =?us-ascii?Q?hZDrM9gG3VjKQT2j2ZxeeacV7rvQPATvD7chh8fchDcWUPzH8Mz+HEOmDOZE?=
- =?us-ascii?Q?XwOsKt5UOMeeSikGh4KWCubcvVXIFcMaauJfPwK53jXDEM6nxFHxrP89p6IS?=
- =?us-ascii?Q?LaGpUKa4Iugtdgnl8XfxCEfh3OeOCXtkW0lvwVYKk+UlTR7UYRRXtTU3Vtu9?=
- =?us-ascii?Q?AmAC3Py5UmB/WaS1EudvCCdp0LipIlbR9nLXfPW3ydrI/2coLalG/tXC6z/7?=
- =?us-ascii?Q?7O89Bmb25ZLCL1YP6CtQqfo5jCqJDAvKZsJ3FfGrSohN9DMLMPAiO464J+/E?=
- =?us-ascii?Q?zEtn1KvHE/xlS9IDXBj7eoyia2bIOjoEyM7TjbYtGAb50SZ/C4r+RKSdcRPb?=
- =?us-ascii?Q?+sMe8uXSrTYuMEZ6BCg8JeDcItQiYhUnMjvZ1VNIYBQEcyLiwDsCZ1rRiXGE?=
- =?us-ascii?Q?waoX4Sf4Zhsz4E/RDL0GRT621YaZ+Au0MlSsNomgRUFj1QdLWqt+J1Tifl6s?=
- =?us-ascii?Q?nJ8l2fxJUhcHdjrinqajHvYW7npsNw=3D=3D?=
+	=?us-ascii?Q?Edz9LKg2qM1gnvTlbhzW/PM0o6plDOFPbwIv4NCgeAb7GHGyunzf9OiY0YTn?=
+ =?us-ascii?Q?VYAJQ5E/vk/t909kyVrkIJi89sFHpFPdOzA3nVnTLeA83aL5PRzzXp6p3rXa?=
+ =?us-ascii?Q?XFYiH0H3qE1gSPQsayPvVH0d4Z3m5OpH1owAlubZqkvu/8cUVb2XgXBO15SD?=
+ =?us-ascii?Q?47e0ZXXALed5pN4B1UxxGyF0gDnkL157P2SJPu3p3DrLvfx6d0IoLMWr2J52?=
+ =?us-ascii?Q?6C8B8NsAFRUTQXU4agt2x2AVsGon2rM0mFaeVfFw0qK6ZnqMZnwZBG9AdNXf?=
+ =?us-ascii?Q?Eu1T9paU2a+q80AxBJPM86y3RPC5dl62Oy8hJ/SlvjiwQyLj5ZcVy4nEBRNJ?=
+ =?us-ascii?Q?2ysYG8ilkfvygMbVlg7g9TFFaf69xsp2GyF0Sm6DcNHtk9eNCuNNcFuiNNti?=
+ =?us-ascii?Q?3nP80JY2SiAeNKiQ7xHAXbYZfp0C7QsBErF6ngDrOy9u4xMj3jtmSC8Bi7r1?=
+ =?us-ascii?Q?8/LgLHlpYYfWaBUgJ81JjhjS393Y5goXG5wnB4Hn188+KVGOUu86fWAHnvtC?=
+ =?us-ascii?Q?jSfNa26z3xFXKxGGEJPZPgNqVgaH3Vr3pN809QvXPJXVPwR3QhhZsf8dEYZe?=
+ =?us-ascii?Q?ztzz90eN8fpY6CZpVvUODFKTapHc8v5h+0zoGXX8DbhFgMeOayP+mp36WO6q?=
+ =?us-ascii?Q?9xnt8CBahMmkKuiCcuQhqJTNxff6Qhjr42IzUrGI3IcDPMxq5LZp99A/bj9H?=
+ =?us-ascii?Q?keyaa3RJZ//1gK0uVByimsYmHlaznUkLxiQIjBEWdMulkcTjY1lsVhNtTN9i?=
+ =?us-ascii?Q?87SQboc82aQkvDoYMtZZdMf0PPn8FbVGVEzqgHDl3aCPRNxNWJiHu+Yqe8uE?=
+ =?us-ascii?Q?I0MpzOXc5sfjQf12cmC7ZVYmVztdEYTB3zYseB201x1YlmTZp4NpeM6PYbAz?=
+ =?us-ascii?Q?VmmyqpqC2iqGDFe0RleNTiM5ZomNyx+A4/VDvW4woP8qknEePApZTsA+KTT1?=
+ =?us-ascii?Q?Dehc8LJdufYgn5BS4tiirkc4TPvVNav3c+1RGqJmGZXCX5XqQjo6w0hTeDpV?=
+ =?us-ascii?Q?4D3q6W7TTv7wS3Gy7wXcqndliUixC+ZU4OxZb7JPTSi61t2KUieLvnYfd33v?=
+ =?us-ascii?Q?huat3BIw6Cr8xehW+/eTmc5PG/zyRw=3D=3D?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?9DIzfYjfOyHVOKlEp9MiJ/+OccQ5P32vA3OYbaO93jyfOfTGpduAH5z+aNYF?=
- =?us-ascii?Q?2euLIjR0bwY7mIFV3N0tMV5IT5AX+R/p4eCkcnHpvuTLClWFfJm6yQKYA8Ci?=
- =?us-ascii?Q?t5Zsf3JGkCaCKkHngOtaKNWTw9XhtA4wFjb0azQTTT3P2/LrQaHQGfW0Qaq0?=
- =?us-ascii?Q?q3frI/sJuMzYCCWOLnV2OVEayF+Ha4m4PQNsX9P5/vyoQ2/Yci8umpgyUQDw?=
- =?us-ascii?Q?1SvllUEdpPZ8dUHx6xDaHRtQRipHwYEWIXjIFVHgpkS+A0D6Wwg6WqpIedjA?=
- =?us-ascii?Q?2hbaI2Nf+EJStUs36d5ndFuGHCvE269xDkuKs2dF1XPYpVk5r9MsoBo6Wd5y?=
- =?us-ascii?Q?FXCveIoairgkox8LO/iSHoD9LR33Jv7WtG46hYzN+P78ca+a9r2bHyLn7H7n?=
- =?us-ascii?Q?7NirFfK7hcVLO7D3r4BO75oPdgm/+CDDux7xxigup6F7I39lIGl0azYCc/YX?=
- =?us-ascii?Q?2LrbQ59YnWxcw6LC46oLLTYgXQqN59PyA/+gUH2kiwe77frh3Po7tOlRaDTX?=
- =?us-ascii?Q?3funXR3YBHohSvMFfmbI9OpiDWbp3BskP1l/9pHOaYxs+chdbaIEKvHeUNcV?=
- =?us-ascii?Q?o5Tr9EZIsnEzk6fbkJQGJDvlEp8shbUJc+6DkhcAk7T3PxfB0z9RhoQeEFiM?=
- =?us-ascii?Q?twLNaPw+SVCtqrHgPMXJGlruLpvnwU0zx2GDzMlGMzclDv4C0PhT7++IGW7d?=
- =?us-ascii?Q?9FhMslOK3mcRfPmYnqyjLcnSG10q0nmY5Lo8BlRyO+704Cc50ZrR1bCZn38r?=
- =?us-ascii?Q?Hf9jzf0StOgXqliWZDide1yuEUxVS8IutTJr9xmxtlMcbCKnOoeQ0wHg4Npu?=
- =?us-ascii?Q?4AHZJZP4k+Hzt/GdUZ2lSBo2TFTs+cSnOxYBjaIrHGNHs3gncOQiC05ul/3U?=
- =?us-ascii?Q?lhp6dVxoPYsPwFcHIdz9rb7rN+0aXDi8DPSosRNSDAyn/++jKqeUulWGb6+C?=
- =?us-ascii?Q?32meL81fSosREe5YtUmK8AxilOKJFaOslGi5GBnuIlxw0Viom9KA1QIKXGTp?=
- =?us-ascii?Q?vREjphBQonyNwmO288laY7SPoGFeb2UdcWXATTfSt1OOtSxNNbsMMhFTSz0V?=
- =?us-ascii?Q?6PLEi6WoohMTKnss3zsnNr9wRK6FSwZQtW3N3js6WamSbyvvOfQnIT3y5klY?=
- =?us-ascii?Q?OMrUjntf0drrxZb0BZ1Qq6Nqwjd4Cb3aBfNqYOEeaYySM/ey9P0M/53yWbMD?=
- =?us-ascii?Q?oA/otcC2MvfQDpTQEoqPpY396zFA/r1yYkS6UVsBQOjOQhP6DBwt7BFgpJZa?=
- =?us-ascii?Q?fC9Tto+wqJzSRsamEku5krn9m/D0JyJkiDP5Ls29Hke6MMfNearhg+I2dvXr?=
- =?us-ascii?Q?AY05oAOqPzSUFmYb4WEi7SL1/z45Ug4ZksEjOG1GLg7Pa95a7LxRIaIKrEgq?=
- =?us-ascii?Q?qLQbdcXaGZTED4ZElE9kNVTfk8XwgHDj9HmEExgQ+/3eEnZBJQ=3D=3D?=
+	=?us-ascii?Q?4ldZgbEq6tNzy0Cv8nEhnCmdD406RM6uJTjnuVtAYt2/XMLBpeBiw9ZyYnDI?=
+ =?us-ascii?Q?T2WWVzsqnbyWpjoCwyzbYM0Dxrlca+nMdiaD+T8mWK34Yzq/6Yt5o/1TwLlA?=
+ =?us-ascii?Q?mTS3aKlYjWxQB+qrZaJuVLp6b5pPWol4Oifru0ISXe3arqEcW2ZALRE2Y6IS?=
+ =?us-ascii?Q?R8jDb69AByuxqX7lluxNCJsmTGuUDUc/cBYmMx1zV+D4NNOi2Pd1vSqQK+yr?=
+ =?us-ascii?Q?CqgPeWA3jXgmfKzGA49YFiRAe/9kzY0Lt7XSHIZq/HLxXbBlI5qlWTxoDZ4O?=
+ =?us-ascii?Q?XYJsQG8FFaBBR2MH+UeuiOBohfsl0UMoUhpCpPTFtDi9NQIwOIBgIjBMDGNE?=
+ =?us-ascii?Q?LtFH2lyugek72rsMifluwD78gpznekYx8gvajyiTjH/Ni0wVyEtxbtPuypVY?=
+ =?us-ascii?Q?1quRXMBORDk9JX/En1SQOUPVrenT5/KuvffX9Z8tWYQBoiNZXJT7Kc46vPe8?=
+ =?us-ascii?Q?zeuk9+FP4TqCxxaG9tzSJlAABUbO1RMqkmKNBJ0sZ08AdSprV5dpHkhJMqDq?=
+ =?us-ascii?Q?WCeKZupGH4WhB0RneuVVlREnUEKLrkZvTG5i9FhDWjzfcxBajp5dsOv6/hsK?=
+ =?us-ascii?Q?v+KEDXuxd28NKOCf5SmLzfK5duDz6jpuH/G26VbaDtJP9xsT0TimwOoELFn4?=
+ =?us-ascii?Q?vmbdW8QSOuyizgO9PQO3+DWBGa0PmfGedenaPWPJFTkbUH2s3fv3cr8ksYbP?=
+ =?us-ascii?Q?ltuX7FKwBTOk+NrKJYOWNYW8QPlgAM7NSZnDmvt/I91YvUswgG9Cn3EAU+uA?=
+ =?us-ascii?Q?C+y3B7mpONxJivOJhZC6pBiAgsUnseC37gU7LwRZ7W4V0mOkW10WPsmJY3RS?=
+ =?us-ascii?Q?LyvK5HSHJpv8iDX5DyJz1fzP1TN2i8I0OtLhRPTaw4RoYpLFGBv8S4KXFGfe?=
+ =?us-ascii?Q?3AJwPLNvV1t54/9y2QTAJ9XYs34G2Ff4pOJN5teP7jlu36/S+1sTWeM26HQZ?=
+ =?us-ascii?Q?2RRgygELeMsYidxsb8CSkdjwcJ4rF7yY0VY54lZHjm9KJnJKhZF8nMVGD27K?=
+ =?us-ascii?Q?Rbk5VCpvitcUpBGbdZROuJWa1gIQePwtpSi1kVVOOj4CCssiGemzXEV+ddXP?=
+ =?us-ascii?Q?BiWeszqpM09MLUoiDS6Ti8HNSdWMQmO65KTxRLyehU+e2ndV9e2zKfg5zt65?=
+ =?us-ascii?Q?xb5a88GdK5EosClWWggFPu1f6sf0S79dNAKb67CnZhngQX8QmrxUt4QLGocr?=
+ =?us-ascii?Q?DFdmqsli+5J8v0V2T0Nm+9WWKN4C9CCuu3PCM264Dehi5IH+kQqOnwpreRlr?=
+ =?us-ascii?Q?he5zxeQfissLCOSWvZwN6ZizQ7Agj3mg26d3JC2Kh/Psydzn6LvxLi1Zkigz?=
+ =?us-ascii?Q?SSSL1nfR7T9l4vi1OR6Ml2eQ9yoQ7LKhri0hXugXJU9sId9lvzCNDKRU8PVQ?=
+ =?us-ascii?Q?hSQ1L4BnGfz8HJnxLmiq/AzrnoB1AQredHrTh7N+UsMzVF4p9A=3D=3D?=
 X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bc1dacc3-d518-4b2e-f2c8-08df5a45c78e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 49e3afeb-f096-4fe9-e6cc-08df5a45c84e
 X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 00:53:06.1299
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 00:53:07.2587
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
@@ -169,68 +166,42 @@ X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	00000000-0000-0000-0000-000000000000
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB957498
 
-In hid/hid-core.c, the HID bus is currently initialized with
-module_init(hid_init), which translates into the "device_initcall"
-init priority. This is the same init priority as a driver gets when
-it uses module_hid_driver(). This means that, when built into
-the kernel, the only thing ensuring the HID bus is initialized before
-any HID driver that needs it is link order.
-
-This isn't a problem for drivers in hid/, but there are also HID
-drivers in hwmon/, and hwmon is linked before HID in drivers/Makefile.
-This means any hwmon drivers that use module_hid_driver() fail to
-initialize at boot time.
-
-To work around this, hwmon drivers avoid module_hid_driver() and
-instead use this pattern:
-
-	static int __init foo_init(void)
-	{
-		return hid_register_driver(&foo_driver);
-	}
-
-	static void __exit foo_exit(void)
-	{
-		hid_unregister_driver(&foo_driver);
-	}
-
-	late_initcall(foo_init); /* Lower priority than device_initcall */
-	module_exit(foo_exit);
-
-(Actually, one driver (arctic_fan_controller.c) does currently use
-module_hid_driver(), and that's a bug.)
-
-This pattern is verbose and nonobvious. Make it unnecessary
-by bumping up the init priority of the HID bus.
+This driver avoided using module_hid_driver() so that, when
+built into the kernel, it wouldn't be initialized before the
+HID bus has been registered. The init priority of the HID bus
+has now been increased, making this workaround unnecessary.
 
 Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 ---
+ drivers/hwmon/aquacomputer_d5next.c | 15 +--------------
+ 1 file changed, 1 insertion(+), 14 deletions(-)
 
-An alternate solution would be to just put HID before hwmon
-in drivers/Makefile, but that seems less future-proof.
-
-To test, I compiled with HID and a hwmon driver built into the kernel,
-and got the expected "Driver was unable to register with bus_type 'hid'
-because the bus was not initialized" error in dmesg. Then I applied this
-patch, rebuilt, and the error was gone.
-
----
- drivers/hid/hid-core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
-index a3ff0514f9cd..828d3812b764 100644
---- a/drivers/hid/hid-core.c
-+++ b/drivers/hid/hid-core.c
-@@ -3280,7 +3280,7 @@ static void __exit hid_exit(void)
- 	hid_quirks_exit(HID_BUS_ANY);
- }
+diff --git a/drivers/hwmon/aquacomputer_d5next.c b/drivers/hwmon/aquacomputer_d5next.c
+index 1ca70e726298..68974108e595 100644
+--- a/drivers/hwmon/aquacomputer_d5next.c
++++ b/drivers/hwmon/aquacomputer_d5next.c
+@@ -1902,20 +1902,7 @@ static struct hid_driver aqc_driver = {
+ 	.remove = aqc_remove,
+ 	.raw_event = aqc_raw_event,
+ };
+-
+-static int __init aqc_init(void)
+-{
+-	return hid_register_driver(&aqc_driver);
+-}
+-
+-static void __exit aqc_exit(void)
+-{
+-	hid_unregister_driver(&aqc_driver);
+-}
+-
+-/* Request to initialize after the HID bus to ensure it's not being loaded before */
+-late_initcall(aqc_init);
+-module_exit(aqc_exit);
++module_hid_driver(aqc_driver);
  
--module_init(hid_init);
-+subsys_initcall(hid_init);
- module_exit(hid_exit);
- 
- MODULE_AUTHOR("Andreas Gal");
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Aleksa Savic <savicaleksa83@gmail.com>");
 -- 
 2.53.0
 
