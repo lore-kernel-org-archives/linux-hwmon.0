@@ -1,79 +1,161 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.148.104
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797408066;
-	b=VTKzaSWa2Usr6ErHgD1sf8kAN/B4ygrJ+lYL4S0ld+qwGgtKOTHWOSX25WtkVuq0sXok
-	 h6K1huOqeXt0+RMzqIHDuSMDWSscwFuqoUM2/HpgzHgfSOTYRcPvrsXwa/UD0CV1VIZyc
-	 +t9wKVMy10ax2hYNlGcNfC07T7QVOU1s3ZRaWOPyxRKI/V7BtmjHg1J1H3KHHL8qQtbLY
-	 wK8BwKw5lyavFhKbdPALDP+hgCfZl7+Xj0VCZXrguOk/P0L+rNrV+JZQ7P/+QYnrGP1Qa
-	 6DlwVssiLmKAh5/RWrH28gujuYFk1/4cOMh7JNdfgVmP2e7W93r+ActCKAd8o7I+KQQ==
+	t=1797408730;
+	b=cmWi1Ucg1rq7xXp2GlIKqfv1pK9xrnIa0Pwqcr9ZMnpMSCwIv+kJEijKL0EH9oSUgC0x
+	 NuyZia30TeCRTfEP+tJIZjoOGeGKd08rG6tlEOmycX+4XQKX/LX1nFDwrlNLTccUWYD+E
+	 az/QP673pyVwyPOVNAT6x0kHEH6M2q54liV35+PvF+uVtNDs3W4FgFjyaDU4NXiZkkPDP
+	 MdCBLFEv4jcRhJKwMtXWk5+2IeNVvcwBsBj5IellFXH/9TONkoHj2Ca27YLrX1gqamVvh
+	 B5tqQo5a+BXILP9qjpJwaoA4BIZkOm4cBWZxWMuh0EboCo65fh3ulSUPMuAqwcV3S+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408066;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aXwKzSP26e8sSsjHyN5DtQHYrGb0TmJraeVrWmV+Wak=;
-	b=xNBZoMPTm+wXQtCFtsWHFw0i1ehtlOVun6IaFUFAbjHjlAxtcnOSSAzK+YlEvXgYZL/7
-	 SVsGxbx6Y0e8ln61ZQQVH86IiawHGb07GqDx24QNV2OqvCWfUg5oUmEiZc19rLpSejvq8
-	 eA6QfbdsG6Lk600PUg4t+Xbt16jCdVuqbrt+TwtGysUOQF4blGPMofWczBgG5O2+OJT8b
-	 BrdLcv3iMRO7C3hVGunZmjuh70PKDXpy0gbX+A+xMIC4y2rM4QnBHQEiSDNrR+150VgEW
-	 cp2q22r/GSmKyRlY6ioG2X9nL7484Mh8i7mqpqkBpYTIWiI5iBDU2c00DOheNx0BT7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408730;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:msip_labels:x-ms-traffictypediagnostic:
+	 x-ms-publictraffictype:client-request-id:request-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1nIjt+IHLccz6ldpxieubBvdrQUHCAEL3VxtaTgZFLQ=;
+	b=yEIOTps1hhDwjKiuGFSrkaA+Q/BW+f4Cj1yPEUFbO8yH2pQtpq472oSO1WYpdElv1o6G
+	 E8P/9uzPzbdz4fd2VZLIL3FFx7FYrB8fmvrpfNMu/x6feDR6J5EFrqVQobuMPZ83Te9Zj
+	 5F2uBCvq+Sxm5wokJOeiV+Hv3OQCavfpvZE2TTErpY+5VkpFcHrFDH6uXGyxgoypziA18
+	 BJ0hUQ2TOLNtOfY109tSGeeBWEhmmSsdrOz5FgwKdCdiIAgEygJpoz2ns0LkNScMrPJ5u
+	 nU1S2xzSIZyBCmzdi6xRJ4Ky2urbCKSG0tsL3SZzcNw+AjMyakZuRE21JzlexrskL/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNNS+tvv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3BE606A32D;
-	Wed, 16 Dec 2026 08:01:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNNS+tvv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797408066;
-	b=3jX9zmGS2pxjR6EP4FBG67jYm+CruDUv4X/NTt6PB281w6D1nsUYYs0cK97jz3Fxxd5h
-	 ZTanlqoGsKNRn23FFZeFAuA5CnM1KKlLno6qxhfZLY6CobYZgLTMWjj+dB/YSdTbvpXU1
-	 mu9Nyt4gqzucyEmUHmk6sfBQ3et3Sq3Bf3y0a4qmdP/yFvxyLPgYH1IH1cDyx57nAuXBn
-	 WRJLhggQRtR6vqLYBq875picDQdLEcgU4Ld8NpI7pCotQikxK2fSCqqv/jIFkypJuK9bl
-	 mD2FBijVmeF/NC138kOAuoXuiSIHB3FjEMLS+fY5RB1OSuHlnJnOU3z4n6QOjdoav3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797408066;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aXwKzSP26e8sSsjHyN5DtQHYrGb0TmJraeVrWmV+Wak=;
-	b=1VFoHaLOvwai7k5TaaUWBwdpgmut7ly6Ow7sKEKtXmh34A66uuaUn011JJFMxSNCHX/2
-	 mshH0PiFWsTFjLckOH7TtuLZFv3xsSgyuimAysutlWaXMBfwrRRBMiDoRHDXDKiFNVCV2
-	 nINg6JIoCL3JQe3pXadjZJW4xo3Dbk34yY4J3RB9zjS0NhwvqON4x7bLn0CSIf/3TVFt1
-	 IRQqGXWaOHc1dtaKm+GdZwZYGgNeFlGE4JBihtOQD/hBSlqkENgibXAYKN8qHR51LwBXa
-	 9KlEbwrLP0sx1fN+n/30QS7TrUe8flVaKlUM+kZv3jjHX0EBkmPhXyH109wgdjxZM2A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dmarc=pass header.from=lenovo.com;
+	spf=pass smtp.mailfrom=lenovo.com;
+	dkim=pass header.d=lenovo.com header.i=@lenovo.com header.a=rsa-sha256 header.s=DKIM202306 header.b=eVmN6ze6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.148.104
+Received: from mx0a-00823401.pphosted.com (mx0a-00823401.pphosted.com [148.163.148.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A7D691F01565;
-	Wed, 16 Dec 2026 08:01:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408066;
-	bh=aXwKzSP26e8sSsjHyN5DtQHYrGb0TmJraeVrWmV+Wak=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PNNS+tvvRq+fQc8dkiKga6w4zmlZeqPjXwOpqXmA6DoVvQYETArI0inbKbLOHYXyB
-	 5adoO4PGvnNQ9mFvgsfkQMaJPKo+v79QEzL7X9R9wJxHENHyjmShr/bgg8687HJVH8
-	 63cPIui6u/478yXCWsd8+ckwyJYZFc+I/XFfBvZoTQSAlsaRKr0zEsazlsaEuUfMGw
-	 8eJMu2Kw/v60jO7PVV+dKSiCRN6BuivxzHmB6v4G/acD2sbbzooCDw4XMri60OcV9r
-	 22RuUms5UPcSnj6L6m7YYvpGRAFw7tZg0U77cqu4VFTimezWEUELLKxscTIE8kJIiH
-	 VaSH3CTkOASPA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3532954569;
-	Wed, 16 Dec 2026 08:01:04 +0000 (UTC)
-From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Date: Wed, 16 Dec 2026 16:01:01 +0800
-Subject: [PATCH v2 2/3] hwmon: (ds1621) convert to hwmon info API and
- regmap
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2655606A337
+	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 08:12:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2655606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lenovo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lenovo.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=lenovo.com header.i=@lenovo.com header.a=rsa-sha256 header.s=DKIM202306 header.b=eVmN6ze6
+Received: from pps.filterd (m0355085.ppops.net [127.0.0.1])
+	by mx0a-00823401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8AloV4148663;
+	Wed, 16 Dec 2026 08:11:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lenovo.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM202306;
+	 bh=1nIjt+IHLccz6ldpxieubBvdrQUHCAEL3VxtaTgZFLQ=; b=eVmN6ze6McZT
+	CEU26cWv0Cm1Ltw8YU9cwR7yT5DvlwQMXH54ZIBIHGlMhaWHQsrrurSL+vUbcJT/
+	zOh0ne1acebf/CFy9sa8rar0+jNZvxu38i5m5zXCE9W3xYuMF2LvWDP7SFsv9duK
+	CPuyoEQgq+3nxtvA0+R+Jupf+mFwr1F+05Sx0am8xHw16Kmej8ecgKj2Ta0axWqy
+	P8OxjCOZVJqUOJV/b50ewrkRnzttq/yFRldPwbVNFYiUSxv5g9cRU44Kgo+iLi8U
+	MYGj5GI1a//P2w0jPhic5Yzxykgeht3vq7IuL0F83N0sz6nPSHlwItucM5nf6BqS
+	fPMHQo0CcQ==
+Received: from tydpr03cu002.outbound.protection.outlook.com (mail-japaneastazon11013017.outbound.protection.outlook.com [52.101.127.17])
+	by mx0a-00823401.pphosted.com (PPS) with ESMTPS id 4jhmsddv8p-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 08:11:51 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Gqy1HAkKU4VynnDDLAKza/yh3qpU6eN736RFEN0etgDgOMcyOzK/wvFsolkRdXMl+tImu3Ep+pukhhO2UMF7auW7zgmzCi6JkA2+4cAZVlAyWZQcz+8C7g601zBy+/H4Qk5KWGaI+8acHN3faWC/MoCc80Me8OaR8rHeI6vMQ50i375GpxEldRU4YkUnfMpEhSO8AxOVhVHo3PSUVeSN35ZnqOJv5vsVBYYV7dtfrVui0C0BPT9XJ+qXLyTIWar4JDK072K8H3mQ1TBfp7vuKTe7xCJQn+RfUVogxj1uMNFExMcr7iKSsPXNlz5JyY38diR7MpM5ZVjN6imGg04AJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1nIjt+IHLccz6ldpxieubBvdrQUHCAEL3VxtaTgZFLQ=;
+ b=NlvGssnL84ea5UWfU3T2BYqRI3oYWaPFP/XHSb9WLBuJqjmvtl/G5QRBrT6h92zu4LlIJ61+QjoMP4za2KpM/0r8EtJMQJgQodWWLFC0QF2cr502pZ3RQUdr/aVRv1nPmCykDtq0a2rwzcUnAMig6GrSU2RMicCNqy//0CXIfwkzIYZ7osnYDNX2VAz3zi+jw3hpMTI/zz3Y/DRdQDA6TV0D5tc9asGRudA/gS81Fr9S49Iet3DO4LpF/2gvbns7+PM0vGrXQixuwYm8tXPW0LWiDgpW1y7zIGJtkJKEacrfdSdvrqjmUylVohAdPCJKXo2YgkYGNRxfUE88tj59yw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=lenovo.com; dmarc=pass action=none header.from=lenovo.com;
+ dkim=pass header.d=lenovo.com; arc=none
+Received: from JH0PR03MB8637.apcprd03.prod.outlook.com (2603:1096:990:8f::13)
+ by SI2PR03MB6439.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 08:11:48 +0000
+Received: from JH0PR03MB8637.apcprd03.prod.outlook.com
+ ([fe80::699f:723b:4200:763d]) by JH0PR03MB8637.apcprd03.prod.outlook.com
+ ([fe80::699f:723b:4200:763d%5]) with mapi id 15.21.0709.005; Wed, 16 Dec 2026
+ 08:11:48 +0000
+From: Jiqi JQ9 Li <lijq9@lenovo.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+        "sashiko-reviews@lists.linux.dev"
+	<sashiko-reviews@lists.linux.dev>,
+        "linux-hwmon@vger.kernel.org"
+	<linux-hwmon@vger.kernel.org>
+Subject: Re: [External] Re: [PATCH v1 2/2] hwmon: (lenovo-shm-sensors)
+ Document the NCT6692D
+Thread-Topic: [External] Re: [PATCH v1 2/2] hwmon: (lenovo-shm-sensors)
+ Document the NCT6692D
+Thread-Index: AQHdjGH2oL5gTqm6AkmwCw2/bI+vKrddrM4AgAD4poCAAJ0bhw==
+Date: Wed, 16 Dec 2026 08:11:48 +0000
+Message-ID:
+ <JH0PR03MB8637B773F071789EE3371B76835E2@JH0PR03MB8637.apcprd03.prod.outlook.com>
+References: <20261215070019.32490-1-lijq9@lenovo.com>
+ <20261215070019.32490-3-lijq9@lenovo.com> <sashiko-outbox-270101@kernel.org>
+ <546732a5-13af-47a0-931d-a58b6885b898@roeck-us.net>
+In-Reply-To: <546732a5-13af-47a0-931d-a58b6885b898@roeck-us.net>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-traffictypediagnostic: JH0PR03MB8637:EE_|SI2PR03MB6439:EE_
+x-ms-publictraffictype: Email
+client-request-id: 880db96c-ac3e-4c48-b1cf-b9ddc1c4ad14
+request-id: 56e03995-e426-4539-6f25-08df5b4c3bb0
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|366016|56012099006|4143699003|11063799006|22082099003|18002099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|10067099003;
+x-microsoft-antispam-message-info:
+ DN0PsuZ89HY4guqdjDWFlbccwwxUKO/sEPLZmmVdDnzR1jlqboUO3KJHAgRvShpPxqHuSbP+BPr+OqSd/1OfCj0dOqSjjI20WuDzm3/8xWqEi31IFyu3tSmVZ4/g92Agn/HPOGePfuGyHgjTraKcMQvBgIIkCHkGDqIacZDL2qiPgYWqsN1vLsJaOjJCk0+jsru2DPuTQLAW1E/JMkaKl34mnH7ud7NOt1dFqOzyNCrbjqsF9+i+1BjSA9rwOfwHGvzc4XMCcuban+GxMzoF6F2eAG+1XTWtTYvyxNjCeW9sr3owAq/5saEnuQwq45OA4ONGQRU1iCK5qtWk68SVayj8px43Omj8wZv7mctkqDpnX3g6LJrEzoRPb2CW/FfUwAbGA/yx85Q+OPXtIFroObz9FQLd6DlVjMV5eN2YsTGFC+opCOIsTwKTd+sGljGSYHJ3pSHv6yk9sqImgPe+4H8io2g3Liaxu9jdTzSbssaQv08f1REQZAoXjKOz+l6Y//ScRCCrhEfEoAkUozgN/+VaiViX2K32O1yXYE2qvUhDzvDmTXRKeuOdmEohz6bgmedxwWvFKmKcKyFGdzlApZsAAe6Aim/NwqX40EKfYRweSNB3E4viPRadjARXTWUx9hAWGPqdY5/H+VSuSajVkkZCHW5dcqxIsrhucup1Nfg=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(56012099006)(4143699003)(11063799006)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?Windows-1252?Q?ByhVh7hSbgJLG4Aw+HNzXJBuQ5pJHW3aeWcXD6ift8YN5SNXDgCpiu20?=
+ =?Windows-1252?Q?k44dYIwVRXpWGkM0yZgFiVAk4UqXrtLeZ6ZI45ANhauIPeZ7+dbNFfja?=
+ =?Windows-1252?Q?Wgaz0a9Urp1FkRuY+yvltCWiJ7ZOxb5wzTdfDJnuCCseEd5mpYXyKlc+?=
+ =?Windows-1252?Q?gxF4xucpYH6n7nsuAqK+jB/GRiTWfoSNT04nC9sBg80KeOyePKgIpd5c?=
+ =?Windows-1252?Q?RTK6RJOildsplBnxmsm6rkS3C4SBYcO1ESJOpycrq6GcBbNiIlQAhysq?=
+ =?Windows-1252?Q?/gf7ycBBDXqIK+xIFrRpwQhlaYq7fVQMWyVqVwcxxBbameWn32QxQtr4?=
+ =?Windows-1252?Q?LCawR6BDV/IFMq4PmwofM1c7JMllNoexhVUTelGA5XPtovTvi8kSSrom?=
+ =?Windows-1252?Q?5ocqdZwY0bvVrYeUzE3nilNwzWe3zQYzI0O6uYI+iXx1BKhZI2cOqmuX?=
+ =?Windows-1252?Q?9gBCnoO9HnXGLF86Y4JqnXS5eT4n1pnqoFqddEZTAhdgbbtV1Q83MUhM?=
+ =?Windows-1252?Q?PcQ/ZjASz9W95grD5pIl50QzGyv0ktCh9CZrdOe1huuWURnnU1tHs6Ua?=
+ =?Windows-1252?Q?Z74tbrqpaXtAPmlFTgosNhJcJGiltEKlZVNqtzydDel33EROwIq+958z?=
+ =?Windows-1252?Q?VfLz6iUTue04oqJCNo/7JeKn3jSX/Rt2VhAkDbQQcLEtyS7zJ2AhTSjG?=
+ =?Windows-1252?Q?yg/wjwU1p3OSovsOQneNRrQHLvVYI9ZQfTTQXAbFXzFIE5pHNa56/YEh?=
+ =?Windows-1252?Q?c1TdZAHpHj/GdHFSGnV5NJH1GWOUxdhYMrnxaR+nM1oYWDEiN4crQ+F6?=
+ =?Windows-1252?Q?5ovB3ih+7FWIjImkRaNrSXUrnbHykTgsRfcWnd5YVJVYNVFFT9aN9X0g?=
+ =?Windows-1252?Q?5Z8DHrwUkU9sgP6K52iEv5+MuOdUsWEYRW8jfBhQJnjQeEc5GjLV4v+b?=
+ =?Windows-1252?Q?A86VQ5YWe3/gw7wqbQn7SYtZN68rIGNIYQTDZFQ/W0m/lFjrIp6wbhLL?=
+ =?Windows-1252?Q?0qHdpkoScpPZ93iU98jbXT3G44enXTeUr131laHLyEM9YW/LzTl6m9X2?=
+ =?Windows-1252?Q?+a2aAh4uks6TTsjJHF98SunuiRltiPgTDLastL41EJg2lmFK5fpcWkkZ?=
+ =?Windows-1252?Q?CAJbZqIyhswI4yGlElYv9okRmWVk4GQZr0y95ZdkRzkQMmueZHmXiZmz?=
+ =?Windows-1252?Q?qt3bcJiVXTFB0JhXUHNHEItTCUarSazOOIKDJOwB79Srz6PeQs753+6p?=
+ =?Windows-1252?Q?LY6+ij6oyG93+BApbK9ius6Hdzh6n02O3QdyUXsADK8tVAaNfexhGisn?=
+ =?Windows-1252?Q?Kkke7HcPbrw3ElzVRbCnzRJ3/w+RWtRb0Q7GfWgFgt97rWA38ZaueiDE?=
+ =?Windows-1252?Q?2cbwVXd3bDyigsUW8N6qS9MT5nr8QZwXo8mAfA65dU/eEAI8WN0YPz4t?=
+ =?Windows-1252?Q?r0Ts5XbF0cbJGFgjfSWyeALIsP2fp3HMXCb9Z3EKFH4kg+yXPDETcYVN?=
+ =?Windows-1252?Q?TcYUJnaP+rXjba/Fr5OQhDqDQHt55fZFSvgGk6hTgk4Hqe+LiPjaW55w?=
+ =?Windows-1252?Q?CSPVJoejAZgPS/NgBNHcD8iB2Oy7LofRy6yBSZCCfKFD85Sv7M5gnqWE?=
+ =?Windows-1252?Q?m6egAbWKZNxpgA/3V2f+tQHJY+xIBE9yx6r9yKejzDdstkrxz6JTBYKc?=
+ =?Windows-1252?Q?iNeGzDuwRT3JLWqZmCbTknkwi2wQG5q95Mn+4r5s3r4NMTxjOCfVeZA8?=
+ =?Windows-1252?Q?/BpboRwjZ1zMOU/GHstbqX0G4sBfKPGJw7rDJGYqW+q2UdtFCCkBvEIW?=
+ =?Windows-1252?Q?rfgVtWt1IrYCIwNEJaMa0ZHEvCyYHO0IZQw5MUUyHFF43jiH?=
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -83,725 +165,125 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-ds1621-v1-v2-2-1d1a96cfb392@qq.com>
-References: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
-In-Reply-To: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Miao Tianzhong <3514767322@qq.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797408062; l=20732;
- i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=wLkQM+RE8K9R2GAHrEVeqjAgNtIH/HbHvM4sgTQiiek=;
- b=RCiKVKJkgRCpyZwSDCjt0cDfStCB1U2mm6NKB7Fx8/cKzCr05AcJ4BlpLZCgHlFapw8U8uFTT
- +LyqxNeEZtsAsVXxsKDRqrzp174RFcktcLZddxk3/noVRYGbJ4JY1EL
-X-Developer-Key: i=3514767322@qq.com; a=ed25519;
- pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
-X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
- auth_id=1791
-X-Original-From: Miao Tianzhong <3514767322@qq.com>
-Reply-To: 3514767322@qq.com
-Content-Transfer-Encoding: 7bit
+X-Exchange-RoutingPolicyChecked:
+	Xbt3ajv/wCHYP3loCuo9/azcU5KYvEkmkMFb2rUMdKbhtDvUPryRB3SV7PsTVolaGjUr50TKv0vKOyHv7hIWIjX13dCImhG9t0e4Q8NtUNAknwO3aSSNVvztuuA2/zBPWK3CnFCmvvZnRg6LwB4QB39Kdr84ITN0LB+U+9QnckNTz1J+jmj8wVB6z7RRYmJxGvhwVZksHJWjv4eBcKDmD+do76iAisF+gUP49FCSH1W3sXIflKiOAZAznuItPUxmsN/f+WVy0hO4cIwgeEIbz/o8KB6dGJX2OhZSgJhr2Q7TucaTCygJmpv7ielv7+qlUVRN0A9o0GI4ti9DezJBPg==
+X-OriginatorOrg: lenovo.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: JH0PR03MB8637.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 56e03995-e426-4539-6f25-08df5b4c3bb0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 08:11:48.6648
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5c7d0b28-bdf8-410c-aa93-4df372b16203
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 3s1dwdR/Ri5XGoxnmVejmZfVLUcuDQRE7TfZVc/8rc4g06s5YWPVE6DvOaJIsbXF4ZcdzjyPTiS2N2sm39ll0Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI2PR03MB6439
+X-Authority-Analysis: v=2.4 cv=UaPE26SN c=1 sm=1 tr=0 ts=6b2247c7 cx=c_pps
+ a=j/YnF/EyPk0oJuoow9Q1ag==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=N659UExz7-8A:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=2RTuljz969oO5usasWGy:22
+ a=ohM_6DErYqYCNn4jCPz8:22 a=8k6WQxmsAAAA:8 a=s3cGzHCzPq95kQP9JmEA:9
+ a=pILNOxqGKmIA:10
+X-Proofpoint-GUID: KTn9EcOosHYU8pLqVwswMYzM68WkEgxK
+X-Proofpoint-ORIG-GUID: KTn9EcOosHYU8pLqVwswMYzM68WkEgxK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMiBTYWx0ZWRfX2o0wmt5Tvim7
+ z3QkEDLe1T86qUzYl8Ro5udVJIsUitEBh/WcApqdvTGch4LytpcCm3QzbMwX3E774WzyKaIaQL4
+ Rl2gjYihJk1YwN0VT3Cbu+UHZ4R6Kas=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMiBTYWx0ZWRfX05NXCftKP3LY
+ lnAHgmAHuHliCQnm4uyIGveDdWk5dwhxXh3Dlh6/wX6SrUejBhX63+SkwwPobsv7f5KtNtqUrlL
+ ub3Xblls4zsTPU4FufzPRNROVgeUMRO8V53dWcFxx1cxAkBfF9/kmzbP+r6Eb9uYS3xsG8b2luj
+ sf52kyopXwsNCfON69lIxc++5TI5dtUzTGgMrMvRs7jYGughUhRm06mKDE4lYZuMzi80t/l8nUR
+ MRPHZLa9SXCk1xaDWLy1szF8+ln6iyfPrO8kB5dVgnNruKbqN4vYOo/PZj8T3vR0qkOkG6HmtEd
+ OMPoUQmi9YcShTPwRqwrqevEaEck2xcMg1E6+xeR0w/+luoxAZ1doY31VlxP1oJYZ2QSBGMjmJP
+ QpjFLIFWIdq/bTCziuCgfvTIzQ2QWoX8SkloSSKeOpxN9H24jtPTeNPDhzWpv6/nKogx19eMuaQ
+ 1foJUFTVfJUcYDYASTg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 impostorscore=0 adultscore=0 lowpriorityscore=0
+ spamscore=0 suspectscore=0 priorityscore=1501 clxscore=1011 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=-20
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160032
 
-From: Miao Tianzhong <3514767322@qq.com>
-
-The ds1621 driver keeps a local cache of the configuration and
-temperature registers and uses a private mutex. I converted it to
-devm_hwmon_device_register_with_info() and regmap, which takes over the
-cache and the locking. The custom alarms and update_interval attributes
-became standard hwmon chip attributes; update_interval is still hidden on
-the DS1621 and DS1625.
-
-The conversion also fixes a few things. Alarm flags are read from the
-chip before they are cleared, and only the reported flag is cleared once
-the temperature is back within range. I2C errors are returned to the
-caller, and writes to the nonvolatile registers poll the NVB bit instead
-of using a fixed delay; the DS1721 has no NVB bit and is skipped.
-
-Signed-off-by: Miao Tianzhong <3514767322@qq.com>
----
- Documentation/hwmon/ds1621.rst |   7 +-
- drivers/hwmon/ds1621.c         | 532 +++++++++++++++++++++++++++--------------
- 2 files changed, 354 insertions(+), 185 deletions(-)
-
-diff --git a/Documentation/hwmon/ds1621.rst b/Documentation/hwmon/ds1621.rst
-index d0808720aa07..df353c779814 100644
---- a/Documentation/hwmon/ds1621.rst
-+++ b/Documentation/hwmon/ds1621.rst
-@@ -82,9 +82,10 @@ of up to +/- 0.5 degrees even when compared against precise temperature
- readings. Be sure to have a high vs. low temperature limit gap of al least
- 1.0 degree Celsius to avoid Tout "bouncing", though!
- 
--The alarm bits are set when the high or low limits are met or exceeded and
--are reset by the module as soon as the respective temperature ranges are
--left.
-+The alarm bits are set when the high or low limits are met or exceeded.
-+A bit is cleared by the module when the corresponding alarm attribute is
-+read and the temperature has returned to the valid range, so a transient
-+alarm is reported at least once.
- 
- The alarm registers are in no way suitable to find out about the actual
- status of Tout. They will only tell you about its history, whether or not
-diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
-index 9c4590efee7a..a13b3e0acff1 100644
---- a/drivers/hwmon/ds1621.c
-+++ b/drivers/hwmon/ds1621.c
-@@ -22,16 +22,14 @@
-  */
- 
- #include <linux/module.h>
--#include <linux/init.h>
--#include <linux/slab.h>
--#include <linux/jiffies.h>
--#include <linux/i2c.h>
--#include <linux/hwmon.h>
--#include <linux/hwmon-sysfs.h>
- #include <linux/err.h>
--#include <linux/mutex.h>
--#include <linux/sysfs.h>
-+#include <linux/hwmon.h>
-+#include <linux/i2c.h>
-+#include <linux/init.h>
- #include <linux/kernel.h>
-+#include <linux/of.h>
-+#include <linux/regmap.h>
-+#include <linux/slab.h>
- 
- /* Supported devices */
- enum chips { ds1621, ds1625, ds1631, ds1721, ds1731 };
-@@ -80,44 +78,25 @@ static const unsigned short ds1721_convrates[] = {
- 	750,	/* 12-bits (0.0625, 750, RES[0..1] = 3 */
- };
- 
--#define DS1621_CONVERSION_MAX	750
--#define DS1625_CONVERSION_MAX	500
--
- #define DS1621_TEMP_MAX	125000
- #define DS1621_TEMP_MIN	(-55000)
- 
- /* The DS1621 temperature registers */
--static const u8 DS1621_REG_TEMP[3] = {
--	0xAA,		/* input, word, RO */
--	0xA2,		/* min, word, RW */
--	0xA1,		/* max, word, RW */
--};
--#define DS1621_REG_CONF			0xAC /* byte, RW */
--#define DS1621_COM_START		0xEE /* no data */
--#define DS1721_COM_START		0x51 /* no data */
--#define DS1621_COM_STOP			0x22 /* no data */
-+#define DS1621_REG_TEMP		0xAA	/* input, word, RO */
-+#define DS1621_REG_TL		0xA2	/* min, word, RW */
-+#define DS1621_REG_TH		0xA1	/* max, word, RW */
-+#define DS1621_REG_CONF		0xAC	/* byte, RW */
-+#define DS1621_COM_START	0xEE	/* no data */
-+#define DS1721_COM_START	0x51	/* no data */
- 
- /* The DS1621 configuration register */
- #define DS1621_ALARM_TEMP_HIGH		0x40
- #define DS1621_ALARM_TEMP_LOW		0x20
- 
--/* Conversions */
--#define ALARMS_FROM_REG(val) ((val) & \
--			(DS1621_ALARM_TEMP_HIGH | DS1621_ALARM_TEMP_LOW))
--
--/* Each client has this additional data */
- struct ds1621_data {
- 	struct i2c_client *client;
--	struct mutex update_lock;
--	bool valid;			/* true if following fields are valid */
--	unsigned long last_updated;	/* In jiffies */
-+	struct regmap *regmap;
- 	enum chips kind;		/* device type */
--
--	u16 temp[3];			/* Register values, word */
--	u8 conf;			/* Register encoding, combined */
--	u8 zbits;			/* Resolution encoded as number of
--					 * zero bits */
--	u16 update_interval;		/* Conversion rate in milliseconds */
- };
- 
- static inline int DS1621_TEMP_FROM_REG(u16 reg)
-@@ -138,14 +117,108 @@ static inline u16 DS1621_TEMP_TO_REG(long temp, u8 zbits)
- 	return temp;
- }
- 
--static void ds1621_init_client(struct ds1621_data *data,
--			       struct i2c_client *client)
-+static int ds1621_reg_read(void *context, unsigned int reg, unsigned int *val)
-+{
-+	struct i2c_client *client = context;
-+	int ret;
-+
-+	if (reg == DS1621_REG_CONF)
-+		ret = i2c_smbus_read_byte_data(client, reg);
-+	else
-+		ret = i2c_smbus_read_word_swapped(client, reg);
-+	if (ret < 0)
-+		return ret;
-+
-+	*val = ret;
-+	return 0;
-+}
-+
-+static int ds1621_reg_write(void *context, unsigned int reg, unsigned int val)
-+{
-+	struct i2c_client *client = context;
-+
-+	if (reg == DS1621_REG_CONF)
-+		return i2c_smbus_write_byte_data(client, reg, val);
-+
-+	return i2c_smbus_write_word_swapped(client, reg, val);
-+}
-+
-+static const struct regmap_bus ds1621_regmap_bus = {
-+	.reg_read = ds1621_reg_read,
-+	.reg_write = ds1621_reg_write,
-+};
-+
-+static bool ds1621_reg_readable(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case DS1621_REG_TEMP:
-+	case DS1621_REG_TL:
-+	case DS1621_REG_TH:
-+	case DS1621_REG_CONF:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool ds1621_reg_writeable(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case DS1621_REG_TL:
-+	case DS1621_REG_TH:
-+	case DS1621_REG_CONF:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool ds1621_reg_volatile(struct device *dev, unsigned int reg)
- {
--	u8 conf, new_conf, sreg, resol;
-+	switch (reg) {
-+	case DS1621_REG_TEMP:
-+	case DS1621_REG_CONF:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static const struct regmap_config ds1621_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 16,
-+	.max_register = DS1621_REG_CONF,
-+	.readable_reg = ds1621_reg_readable,
-+	.writeable_reg = ds1621_reg_writeable,
-+	.volatile_reg = ds1621_reg_volatile,
-+	.cache_type = REGCACHE_MAPLE,
-+	.use_single_read = true,
-+	.use_single_write = true,
-+};
-+
-+static int ds1621_wait_nvb(struct ds1621_data *data)
-+{
-+	unsigned int conf;
-+
-+	if (data->kind == ds1721)
-+		return 0;
-+
-+	return regmap_read_poll_timeout(data->regmap, DS1621_REG_CONF, conf,
-+					!(conf & DS1621_REG_CONFIG_NVB),
-+					1000, 20000);
-+}
-+
-+static int ds1621_init_client(struct ds1621_data *data)
-+{
-+	unsigned int conf, new_conf;
-+	u8 sreg;
-+	int err;
- 
--	new_conf = conf = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
--	/* switch to continuous conversion mode */
--	new_conf &= ~DS1621_REG_CONFIG_1SHOT;
-+	err = regmap_read(data->regmap, DS1621_REG_CONF, &conf);
-+	if (err)
-+		return err;
-+
-+	new_conf = conf & ~DS1621_REG_CONFIG_1SHOT;
- 
- 	/* setup output polarity */
- 	if (polarity == 0)
-@@ -153,216 +226,311 @@ static void ds1621_init_client(struct ds1621_data *data,
- 	else if (polarity == 1)
- 		new_conf |= DS1621_REG_CONFIG_POLARITY;
- 
--	if (conf != new_conf)
--		i2c_smbus_write_byte_data(client, DS1621_REG_CONF, new_conf);
-+	if (conf != new_conf) {
-+		err = regmap_write(data->regmap, DS1621_REG_CONF, new_conf);
-+		if (err)
-+			return err;
-+		err = ds1621_wait_nvb(data);
-+		if (err)
-+			return err;
-+	}
- 
- 	switch (data->kind) {
--	case ds1625:
--		data->update_interval = DS1625_CONVERSION_MAX;
--		data->zbits = 7;
--		sreg = DS1621_COM_START;
--		break;
- 	case ds1631:
- 	case ds1721:
- 	case ds1731:
--		resol = (new_conf & DS1621_REG_CONFIG_RESOL) >>
--			 DS1621_REG_CONFIG_RESOL_SHIFT;
--		data->update_interval = ds1721_convrates[resol];
--		data->zbits = 7 - resol;
- 		sreg = DS1721_COM_START;
- 		break;
- 	default:
--		data->update_interval = DS1621_CONVERSION_MAX;
--		data->zbits = 7;
- 		sreg = DS1621_COM_START;
- 		break;
- 	}
- 
- 	/* start conversion */
--	i2c_smbus_write_byte(client, sreg);
-+	return i2c_smbus_write_byte(data->client, sreg);
- }
- 
--static struct ds1621_data *ds1621_update_client(struct device *dev)
-+static int ds1621_clear_alarms(struct ds1621_data *data, unsigned int conf,
-+			       unsigned int mask)
- {
--	struct ds1621_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
--	u8 new_conf;
-+	unsigned int in, min, max, new_conf;
-+	int err;
- 
--	mutex_lock(&data->update_lock);
-+	if (!(conf & mask))
-+		return 0;
- 
--	if (time_after(jiffies, data->last_updated + data->update_interval) ||
--	    !data->valid) {
--		int i;
-+	err = regmap_read(data->regmap, DS1621_REG_TEMP, &in);
-+	if (err)
-+		return err;
-+	err = regmap_read(data->regmap, DS1621_REG_TL, &min);
-+	if (err)
-+		return err;
-+	err = regmap_read(data->regmap, DS1621_REG_TH, &max);
-+	if (err)
-+		return err;
- 
--		dev_dbg(&client->dev, "Starting ds1621 update\n");
-+	new_conf = conf;
-+	if ((mask & DS1621_ALARM_TEMP_LOW) && (s16)in > (s16)min)
-+		new_conf &= ~DS1621_ALARM_TEMP_LOW;
-+	if ((mask & DS1621_ALARM_TEMP_HIGH) && (s16)in < (s16)max)
-+		new_conf &= ~DS1621_ALARM_TEMP_HIGH;
-+	if (new_conf == conf)
-+		return 0;
- 
--		data->conf = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
-+	err = regmap_update_bits(data->regmap, DS1621_REG_CONF, mask,
-+				 new_conf & mask);
-+	if (err)
-+		return err;
- 
--		for (i = 0; i < ARRAY_SIZE(data->temp); i++)
--			data->temp[i] = i2c_smbus_read_word_swapped(client,
--							 DS1621_REG_TEMP[i]);
-+	return ds1621_wait_nvb(data);
-+}
- 
--		/* reset alarms if necessary */
--		new_conf = data->conf;
--		if (data->temp[0] > data->temp[1])	/* input > min */
--			new_conf &= ~DS1621_ALARM_TEMP_LOW;
--		if (data->temp[0] < data->temp[2])	/* input < max */
--			new_conf &= ~DS1621_ALARM_TEMP_HIGH;
--		if (data->conf != new_conf)
--			i2c_smbus_write_byte_data(client, DS1621_REG_CONF,
--						  new_conf);
-+static int ds1621_read_alarms(struct ds1621_data *data, u32 attr, long *val)
-+{
-+	unsigned int conf, mask;
-+	int err;
- 
--		data->last_updated = jiffies;
--		data->valid = true;
--	}
-+	err = regmap_read(data->regmap, DS1621_REG_CONF, &conf);
-+	if (err)
-+		return err;
- 
--	mutex_unlock(&data->update_lock);
-+	switch (attr) {
-+	case hwmon_chip_alarms:
-+		*val = conf & (DS1621_ALARM_TEMP_HIGH | DS1621_ALARM_TEMP_LOW);
-+		mask = DS1621_ALARM_TEMP_HIGH | DS1621_ALARM_TEMP_LOW;
-+		break;
-+	case hwmon_temp_min_alarm:
-+		*val = !!(conf & DS1621_ALARM_TEMP_LOW);
-+		mask = DS1621_ALARM_TEMP_LOW;
-+		break;
-+	case hwmon_temp_max_alarm:
-+		*val = !!(conf & DS1621_ALARM_TEMP_HIGH);
-+		mask = DS1621_ALARM_TEMP_HIGH;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
- 
--	return data;
--}
-+	err = ds1621_clear_alarms(data, conf, mask);
-+	if (err)
-+		dev_dbg(&data->client->dev, "failed to clear alarm flags: %d\n",
-+			err);
- 
--static ssize_t temp_show(struct device *dev, struct device_attribute *da,
--			 char *buf)
--{
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--	struct ds1621_data *data = ds1621_update_client(dev);
--	return sprintf(buf, "%d\n",
--		       DS1621_TEMP_FROM_REG(data->temp[attr->index]));
-+	return 0;
- }
- 
--static ssize_t temp_store(struct device *dev, struct device_attribute *da,
--			  const char *buf, size_t count)
-+static int ds1621_read(struct device *dev, enum hwmon_sensor_types type,
-+		       u32 attr, int channel, long *val)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
- 	struct ds1621_data *data = dev_get_drvdata(dev);
--	long val;
-+	unsigned int reg, conf;
- 	int err;
- 
--	err = kstrtol(buf, 10, &val);
--	if (err)
--		return err;
--
--	mutex_lock(&data->update_lock);
--	data->temp[attr->index] = DS1621_TEMP_TO_REG(val, data->zbits);
--	i2c_smbus_write_word_swapped(data->client, DS1621_REG_TEMP[attr->index],
--				     data->temp[attr->index]);
--	mutex_unlock(&data->update_lock);
--	return count;
-+	switch (type) {
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+			reg = DS1621_REG_TEMP;
-+			break;
-+		case hwmon_temp_min:
-+			reg = DS1621_REG_TL;
-+			break;
-+		case hwmon_temp_max:
-+			reg = DS1621_REG_TH;
-+			break;
-+		case hwmon_temp_min_alarm:
-+		case hwmon_temp_max_alarm:
-+			return ds1621_read_alarms(data, attr, val);
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+
-+		err = regmap_read(data->regmap, reg, &conf);
-+		if (err)
-+			return err;
-+		*val = DS1621_TEMP_FROM_REG(conf);
-+		return 0;
-+	case hwmon_chip:
-+		switch (attr) {
-+		case hwmon_chip_alarms:
-+			return ds1621_read_alarms(data, attr, val);
-+		case hwmon_chip_update_interval:
-+			if (data->kind == ds1621 || data->kind == ds1625)
-+				return -EOPNOTSUPP;
-+			err = regmap_read(data->regmap, DS1621_REG_CONF, &conf);
-+			if (err)
-+				return err;
-+			*val = ds1721_convrates[(conf & DS1621_REG_CONFIG_RESOL) >>
-+						DS1621_REG_CONFIG_RESOL_SHIFT];
-+			return 0;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	default:
-+		return -EOPNOTSUPP;
-+	}
- }
- 
--static ssize_t alarms_show(struct device *dev, struct device_attribute *da,
--			   char *buf)
-+static int ds1621_write_temp(struct ds1621_data *data, u32 attr, long val)
- {
--	struct ds1621_data *data = ds1621_update_client(dev);
--	return sprintf(buf, "%d\n", ALARMS_FROM_REG(data->conf));
--}
-+	unsigned int conf, reg;
-+	u8 zbits;
-+	int err;
- 
--static ssize_t alarm_show(struct device *dev, struct device_attribute *da,
--			  char *buf)
--{
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--	struct ds1621_data *data = ds1621_update_client(dev);
--	return sprintf(buf, "%d\n", !!(data->conf & attr->index));
--}
-+	if (data->kind == ds1621 || data->kind == ds1625) {
-+		zbits = 7;
-+	} else {
-+		err = regmap_read(data->regmap, DS1621_REG_CONF, &conf);
-+		if (err)
-+			return err;
-+		zbits = 7 - ((conf & DS1621_REG_CONFIG_RESOL) >>
-+			     DS1621_REG_CONFIG_RESOL_SHIFT);
-+	}
- 
--static ssize_t update_interval_show(struct device *dev,
--				    struct device_attribute *da, char *buf)
--{
--	struct ds1621_data *data = dev_get_drvdata(dev);
--	return sysfs_emit(buf, "%hu\n", data->update_interval);
-+	reg = DS1621_TEMP_TO_REG(val, zbits);
-+	err = regmap_write(data->regmap,
-+			   attr == hwmon_temp_min ? DS1621_REG_TL : DS1621_REG_TH,
-+			   reg);
-+	if (err)
-+		return err;
-+
-+	return ds1621_wait_nvb(data);
- }
- 
--static ssize_t update_interval_store(struct device *dev,
--				     struct device_attribute *da,
--				     const char *buf, size_t count)
-+static int ds1621_write_update_interval(struct ds1621_data *data, long val)
- {
--	struct ds1621_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
- 	unsigned long convrate;
--	s32 err;
--	int resol = 0;
-+	int resol = 0, err;
- 
--	err = kstrtoul(buf, 10, &convrate);
--	if (err)
--		return err;
-+	if (data->kind == ds1621 || data->kind == ds1625)
-+		return -EOPNOTSUPP;
-+	if (val < 0)
-+		return -EINVAL;
-+
-+	convrate = val;
- 
- 	/* Convert rate into resolution bits */
- 	while (resol < (ARRAY_SIZE(ds1721_convrates) - 1) &&
- 	       convrate > ds1721_convrates[resol])
- 		resol++;
- 
--	mutex_lock(&data->update_lock);
--	data->conf = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
--	data->conf &= ~DS1621_REG_CONFIG_RESOL;
--	data->conf |= (resol << DS1621_REG_CONFIG_RESOL_SHIFT);
--	i2c_smbus_write_byte_data(client, DS1621_REG_CONF, data->conf);
--	data->update_interval = ds1721_convrates[resol];
--	data->zbits = 7 - resol;
--	mutex_unlock(&data->update_lock);
-+	err = regmap_update_bits(data->regmap, DS1621_REG_CONF,
-+				 DS1621_REG_CONFIG_RESOL,
-+				 resol << DS1621_REG_CONFIG_RESOL_SHIFT);
-+	if (err)
-+		return err;
- 
--	return count;
-+	return ds1621_wait_nvb(data);
- }
- 
--static DEVICE_ATTR_RO(alarms);
--static DEVICE_ATTR_RW(update_interval);
--
--static SENSOR_DEVICE_ATTR_RO(temp1_input, temp, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_min, temp, 1);
--static SENSOR_DEVICE_ATTR_RW(temp1_max, temp, 2);
--static SENSOR_DEVICE_ATTR_RO(temp1_min_alarm, alarm, DS1621_ALARM_TEMP_LOW);
--static SENSOR_DEVICE_ATTR_RO(temp1_max_alarm, alarm, DS1621_ALARM_TEMP_HIGH);
--
--static struct attribute *ds1621_attributes[] = {
--	&sensor_dev_attr_temp1_input.dev_attr.attr,
--	&sensor_dev_attr_temp1_min.dev_attr.attr,
--	&sensor_dev_attr_temp1_max.dev_attr.attr,
--	&sensor_dev_attr_temp1_min_alarm.dev_attr.attr,
--	&sensor_dev_attr_temp1_max_alarm.dev_attr.attr,
--	&dev_attr_alarms.attr,
--	&dev_attr_update_interval.attr,
--	NULL
--};
--
--static umode_t ds1621_attribute_visible(struct kobject *kobj,
--					struct attribute *attr, int index)
-+static int ds1621_write(struct device *dev, enum hwmon_sensor_types type,
-+			u32 attr, int channel, long val)
- {
--	struct device *dev = kobj_to_dev(kobj);
- 	struct ds1621_data *data = dev_get_drvdata(dev);
- 
--	if (attr == &dev_attr_update_interval.attr)
--		if (data->kind == ds1621 || data->kind == ds1625)
--			/* shhh, we're hiding update_interval */
-+	switch (type) {
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_min:
-+		case hwmon_temp_max:
-+			return ds1621_write_temp(data, attr, val);
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	case hwmon_chip:
-+		switch (attr) {
-+		case hwmon_chip_update_interval:
-+			return ds1621_write_update_interval(data, val);
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static umode_t ds1621_is_visible(const void *drvdata,
-+				 enum hwmon_sensor_types type,
-+				 u32 attr, int channel)
-+{
-+	const struct ds1621_data *data = drvdata;
-+
-+	switch (type) {
-+	case hwmon_chip:
-+		switch (attr) {
-+		case hwmon_chip_alarms:
-+			return 0444;
-+		case hwmon_chip_update_interval:
-+			if (data->kind == ds1621 || data->kind == ds1625)
-+				return 0;
-+			return 0644;
-+		default:
- 			return 0;
--	return attr->mode;
-+		}
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+		case hwmon_temp_min_alarm:
-+		case hwmon_temp_max_alarm:
-+			return 0444;
-+		case hwmon_temp_min:
-+		case hwmon_temp_max:
-+			return 0644;
-+		default:
-+			return 0;
-+		}
-+	default:
-+		return 0;
-+	}
- }
- 
--static const struct attribute_group ds1621_group = {
--	.attrs = ds1621_attributes,
--	.is_visible = ds1621_attribute_visible
-+static const struct hwmon_ops ds1621_hwmon_ops = {
-+	.is_visible = ds1621_is_visible,
-+	.read = ds1621_read,
-+	.write = ds1621_write,
-+};
-+
-+static const struct hwmon_channel_info * const ds1621_channel_info[] = {
-+	HWMON_CHANNEL_INFO(chip,
-+			   HWMON_C_ALARMS | HWMON_C_UPDATE_INTERVAL),
-+	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX |
-+			   HWMON_T_MIN_ALARM | HWMON_T_MAX_ALARM),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info ds1621_chip_info = {
-+	.ops = &ds1621_hwmon_ops,
-+	.info = ds1621_channel_info,
- };
--__ATTRIBUTE_GROUPS(ds1621);
- 
- static int ds1621_probe(struct i2c_client *client)
- {
-+	struct device *dev = &client->dev;
- 	struct ds1621_data *data;
--	struct device *hwmon_dev;
-+	int err;
- 
--	data = devm_kzalloc_obj(&client->dev, struct ds1621_data);
-+	data = devm_kzalloc_obj(dev, struct ds1621_data);
- 	if (!data)
- 		return -ENOMEM;
- 
--	mutex_init(&data->update_lock);
--
--	data->kind = (uintptr_t)i2c_get_match_data(client);
- 	data->client = client;
-+	data->kind = (uintptr_t)i2c_get_match_data(client);
-+
-+	data->regmap = devm_regmap_init(dev, &ds1621_regmap_bus, client,
-+					&ds1621_regmap_config);
-+	if (IS_ERR(data->regmap))
-+		return PTR_ERR(data->regmap);
- 
--	/* Initialize the DS1621 chip */
--	ds1621_init_client(data, client);
-+	err = ds1621_init_client(data);
-+	if (err)
-+		return dev_err_probe(dev, err, "failed to initialize chip\n");
- 
--	hwmon_dev = devm_hwmon_device_register_with_groups(&client->dev,
--							   client->name, data,
--							   ds1621_groups);
--	return PTR_ERR_OR_ZERO(hwmon_dev);
-+	return PTR_ERR_OR_ZERO(devm_hwmon_device_register_with_info(dev,
-+								   client->name,
-+								   data,
-+								   &ds1621_chip_info,
-+								   NULL));
- }
- 
- static const struct i2c_device_id ds1621_id[] = {
-@@ -378,7 +546,7 @@ MODULE_DEVICE_TABLE(i2c, ds1621_id);
- /* This is the driver that will be inserted */
- static struct i2c_driver ds1621_driver = {
- 	.driver = {
--		.name	= "ds1621",
-+		.name		= "ds1621",
- 	},
- 	.probe		= ds1621_probe,
- 	.id_table	= ds1621_id,
-
--- 
-2.56.1
-
-
+>> Thank you for your contribution! Sashiko AI review found 2 potential=0A=
+>> issues to consider:=0A=
+>> - [Low] hwmon: lenovo-shm-sensors doc omits NCT6692D despite commit=0A=
+>>    subject=0A=
+>> - [Low] hwmon: lenovo-shm-sensors sysfs table lists temp[1-5]_label=0A=
+>>    unconditionally=0A=
+>> --=0A=
+>>=0A=
+>> commit 724ce4c52b0660d1f24b32b1d0d39ec9d3139d73=0A=
+>> Author: Jiqi Li <lijq9@lenovo.com>=0A=
+>>=0A=
+>> hwmon: (lenovo-shm-sensors) Document the NCT6692D=0A=
+>>=0A=
+>> This commit adds the Lenovo ThinkStation P3 Tower (board 1064) to the=0A=
+>> supported systems list in lenovo-shm-sensors.rst and notes which=0A=
+>> temperature channels carry labels on that board.=0A=
+>>=0A=
+>>> hwmon: (lenovo-shm-sensors) Document the NCT6692D=0A=
+>>=0A=
+>> [Severity: Low]=0A=
+>> Should Documentation/hwmon/lenovo-shm-sensors.rst mention the NCT6692D?=
+=0A=
+>>=0A=
+>> The subject says to document the NCT6692D, which commit "hwmon:=0A=
+>> (lenovo-shm-sensors) Add support for the NCT6692D" added to=0A=
+>> lenovo_shm_chips[], but NCT6692D does not appear anywhere in the file.=
+=0A=
+>> The Description section still names only the Nuvoton NCT6801D, which=0A=
+>> implies board 1064 uses an NCT6801D and means searches for NCT6692D in=
+=0A=
+>> Documentation/ will miss this driver.=0A=
+>>=0A=
+>>> diff --git a/Documentation/hwmon/lenovo-shm-sensors.rst b/Documentation=
+/hwmon/lenovo-shm-sensors.rst=0A=
+>>> index d4534398ddaaf..917d30a6e027d 100644=0A=
+>>> --- a/Documentation/hwmon/lenovo-shm-sensors.rst=0A=
+>>> +++ b/Documentation/hwmon/lenovo-shm-sensors.rst=0A=
+>>=0A=
+>> [ ... ]=0A=
+>>=0A=
+>>> @@ -27,7 +28,9 @@ than by the controller, and therefore differs between=
+ machines. The=0A=
+>>>   driver selects a layout by DMI and then checks that the candidate win=
+dow=0A=
+>>>   holds plausible sensor data before exposing it, so a machine whose=0A=
+>>>   firmware lays the window out differently reports no sensors rather th=
+an=0A=
+>>> -incorrect ones.=0A=
+>>> +incorrect ones. On the 1064 board the offsets are the same; its firmwa=
+re=0A=
+>>> +describes the CPU, PCH and system temperatures, so those channels carr=
+y=0A=
+>> +labels there, while the remaining ones and the fan headers do not.=0A=
+>>>=0A=
+>>>   Sysfs interface=0A=
+>>>   ---------------=0A=
+>>=0A=
+>> [Severity: Low]=0A=
+>> Should temp[1-5]_label in the Sysfs interface table below also be=0A=
+>> qualified as conditional on the layout?=0A=
+>>=0A=
+>> On board 1064, lenovo_shm_temps_p3twr_g1[] leaves two temperature=0A=
+>> channels with NULL labels and lenovo_shm_is_visible() omits the=0A=
+>> corresponding sysfs attributes.  The table currently qualifies=0A=
+>> fan[1-10]_label as "Fan label, when the layout names it." while still=0A=
+>> listing temp[1-5]_label unconditionally as "Temperature label.".=0A=
+>>=0A=
+>Please make the changes suggested by Sashiko (in both patches).=0A=
+>=0A=
+>Thanks,=0A=
+>Guenter=0A=
+=0A=
+Hi Guenter,=0A=
+=0A=
+Will do =97 v2 applies both Sashiko items (naming the NCT6692D in the=0A=
+description and qualifying temp[1-5]_label) plus the two stale comments=0A=
+in patch 1; the per-patch changelogs list them. I'll send it out a bit=0A=
+later.=0A=
+=0A=
+Thanks,=0A=
+Jiqi=
