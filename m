@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437506;
-	b=hsZnt4k4qIB9101LAq3UBaZApZ23CiEsuYbLTTWtrJo7CNn4v8FJrfK4J8A6oqhCRfH+
-	 zxwOyWA3Xv1qrB5++5/GAMUrKy74PMcWJagh0QKElGQgULUOeoGQqkMfNvbl4OjH+KTZv
-	 3yen2v68p7DLx7p2u+XsOnaU0VbNNPA4RqArzlOcqEZpPNIAemPCk3S6rPi25DFOx1U+o
-	 xmhlEL3Ic8CZOGPRSe0bSYQHxdh/O3bVhgjx6iH55s8cpMot8izCAgKT5ZODoua76XC6D
-	 1bDsrpk3rrkXi4ojApQQTfDGLRlhBDN096Kx2E+RdNPRn8bgRWCDM7E/mrz/x0V4zwg==
+	t=1797438413;
+	b=ZJV/AnXXrNxLQh+CxagJ/nLju5qvE29salqD6C+a/zX/EF+Jn0EjO4MlkWR3+hC1Ku7m
+	 Th/UZVXSbclmuwfTOh7/43mXvXf91kpeenp5OQCuv2nkog7p2b86wlbRggbOU5Tb3G0Sa
+	 D5MSHT9KO4dwIOjDPckGHJBMsImjKLwL8ZHW36Gg86P2q9/TXautQFPoeNYx/WnfiAzd6
+	 vQvKsRRP+HMJ5Q65ByHyzBJPjHg4y0qx/XXEdhXW4iW+d+hJeSR0Z8qG4us6Btm911FE/
+	 oLZYTag5a2aKtK1wUNJTObwXRm4o5g+h5QIzO0bmgvNsd8/1UXbjuorIqDFC4KLPykA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438413;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lYHgWeMApqlXk7lu1Bt0APZgM3vTZn4aQ/XEc7wcc3U=;
-	b=R7mCUCo4+mY5PYRSnUk3eH7q/JqYuE6eSu8NiOTDcf8viphoQARv9Chouz3OIuuvNOV1
-	 WLnIRJakA9cmesu6fb56ZiCeVsv0CagOyoyfYXk2c/dV5KRlfy5pHqFeaY8JOaiH73JDj
-	 19BZ7FfTzSyNOD1lVQB5seU1+wX1a6CrxaakLmyZsBrBH/7K8Aak5nSw8f4JKku4atZ35
-	 ndL6gMRT29nRQHmncs2wkxHgR1Vem3XyTR3lfAY/l1tqdW2XYazjctp8Vlvl3u5vxaecz
-	 8NrDO5oBugLwAdjiBCE3BYRkidNbYV/gCY/AD0+56n6VVHG3G5hOPLWfq5RMTGZAebA==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=a9fAMQxEBap89wXIClGmXiNO4afUYamgfT7ciLBrUU8=;
+	b=1jEaA9j3bxN/b/CmKZLwp0P5HqsIvDBVYZOjq4dYuM6EsMz+PYQIGcygjLZzjYiaI/dS
+	 j48ftnZhQ6UlVLQI6qECJomsxxhHcVY0Vu9NUeLr7QqD+1+hE/hfHvEPbjxgWB3oOjf6V
+	 ngykDz58eAoHczMKjwM+dO98IMSaaFYYCmubDnZoc1ZD5a/Fh+jGdc0k6XNmI4A057Ln7
+	 CUKfKmKs8rKXTdJbrfNqXPg8wzFw3cK5Cbp4045ae3MviKQOvdscUDB8Nago5ktC1Prer
+	 kxoIxG5o5xpWiK8tFT0xEMgUyKMuQY5BqGZvyBP+sOps8BuzFLqVaiIkkgF+RBEVw0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQsRqeq4;
-	arc=none smtp.remote-ip=91.218.175.75
-Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iwjMNCnl;
+	arc=none smtp.remote-ip=91.218.175.31
+Received: from mta0.migadu.com (out-31.mta0.migadu.com [91.218.175.31])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB97606A31D
-	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 16:11:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB97606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29FE3606A31D
+	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 16:26:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29FE3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQsRqeq4
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iwjMNCnl
 X-Envelope-To: linux-hwmon@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=KNgDh3Gtb8dTMV6v54XrP+KIlXv0PcN4jvnwV0X8xv0=;
+DKIM-Signature: a=rsa-sha256; bh=bTs7ZzBFWxQOYD7WZl32anShzukhit69R64+ZzSbs+U=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797437502; v=1; x=1798042302;
- b=DQsRqeq4/IXyqqcuh4hrUMDRxi1tcjaNqWmSf8eLZFcHkyTCcrx+C3ZsmOKdJYks0YK6KKpY
- YPFIWqR7p/P+o+Ou6nnJuM9/sM6rrB2FK4ywqQMghflb3tLMyUabOgmeKBg/XI8i7jTogwJpQHI
- n9Pb9V50T9MACFgORVwuxmNA=
+ t=1797438410; v=1; x=1798043210;
+ b=iwjMNCnloSnjtEay+BqdsNyXp4VWSlIh3jM58EpAjaIljNB7UDuUQGKRCZK8/CX0p0I2lPpT
+ TWP/kaA4Xu73yoTQm2Vl5YhgcOaZh5HM5BWGNxh42mCrHXIc1kyWUGGaKigiQ/45xI1gLHheDK8
+ A1SHd/m3JYunb21sY/AwgE0A=
 X-Envelope-To: linux-hwmon@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4a75c5efcec6cab6;
-	Wed, 16 Dec 2026 16:11:42 +0000
-X-Mizu-Trace-ID: 4a75c5efcec6cab6
+Received: by smtp.migadu.com with ESMTPS id 2ed36a82ae5edfc0;
+	Wed, 16 Dec 2026 16:26:50 +0000
+X-Mizu-Trace-ID: 2ed36a82ae5edfc0
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 00:11:37 +0800
+Date: Thu, 17 Dec 2026 00:26:40 +0800
 From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 To: Guenter Roeck <linux@roeck-us.net>
-Cc: sashiko-reviews@lists.linux.dev, linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH v3 0/4] Add Raspberry Pi RP1 ADC support
-Message-ID: <20261216235855.9f16@ccyhp.duckdns.org>
-References: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
- <sashiko-outbox-269111@kernel.org>
- <b28c77bd-973f-4f9e-9c16-0e84e3836c15@roeck-us.net>
+Cc: Stefan Wahren <wahrenst@gmx.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
+	Andrea della Porta <andrea.porta@suse.com>, Phil Elwell <phil@raspberrypi.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com, 
+	Jonathan Bell <jonathan@raspberrypi.com>
+Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
+Message-ID: <20261217001506.fa77@ccyhp.duckdns.org>
+References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
+ <20261213171954.86438-1-cheng-yang.chou@linux.dev>
+ <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
+ <20261214155220.1137@ccyhp.duckdns.org>
+ <f4651a65-cd71-49da-9a17-b23ef9d6dd29@gmx.net>
+ <d77a3995-f0c2-46f1-8598-1a5a7723e37c@roeck-us.net>
+ <73c687a9-ea4d-4cc8-a2c1-7ed1e4a3b594@gmx.net>
+ <cf292867-0549-4469-bd56-f19f38e57176@roeck-us.net>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -64,34 +77,86 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <b28c77bd-973f-4f9e-9c16-0e84e3836c15@roeck-us.net>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <cf292867-0549-4469-bd56-f19f38e57176@roeck-us.net>
 
-Hi Guenter,
+Hi Guenter, Stefan,
 
-On Mon, Dec 14, 2026 at 10:14:03AM -0800, Guenter Roeck wrote:
-> On 12/14/26 09:07, sashiko-bot@kernel.org wrote:
-> > Sashiko has finished reviewing this 4-patch series:
+On Mon, Dec 14, 2026 at 03:20:50PM -0800, Guenter Roeck wrote:
+[...]
+> > > > > > > +Description
+> > > > > > > +-----------
+> > > > > > > +
+> > > > > > > +The RP1 I/O controller contains a successive-approximation ADC with 12-bit
+> > > > > > > +resolution (ENOB 9.5 bits) at 500 kSPS. It has four external inputs and an
+> > > > > > > +internal temperature sensor. Each reading starts a single conversion, scaled
+> > > > > > > +by the voltage of the vref supply.
+> > > > > > > +
+> > > > > > > +Sysfs entries
+> > > > > > > +-------------
+> > > > > > > +
+> > > > > > > +======================= ======================================================
+> > > > > > > +in[0-3]_input        Voltage of ADC input ain0 to ain3 in millivolts
+> > > > > > > +in[0-3]_label        "ain0" to "ain3"
+> > > > > > It would be nice to document somewhere if and to which signal ain0 ... 3 is
+> > > > > > connected on a Raspberry Pi 5.
+> > > > > Well, i couldn't find this in any public document. On my rpi5, ain0 and
+> > > > > ain1 read steady values (about 1.47V and 2.59V), and ain2 and ain3 drift
+> > > > > as if they were not connected.
+> > > > > 
+> > > > > Phil, or other rpi folks, do you know what ain0 and ain1 are connected
+> > > > > to? If that can be shared, i will add it to doc, thanks.
+> > > > please slow down before sending a new series, I don't think the new series has a chance to hit v7.5. We should give them a realistic amount of time to answer.
+
+Sorry for sending v3 so soon. No rush for v7.5, I just had time to work
+on it. I'll wait for Phil's answer on ain0-ain3 before sending v4.
+
+> > > > 
+> > > > Since ain2 and ain3 are not connected, I think this driver should be an IIO ADC driver and we should map the really wired channels in the board device tree:
+> > > > 
+> > > >      iio-hwmon {
+> > > >          compatible = "iio-hwmon";
+> > > >          io-channels = <&rp1_adc 0>, ...
+> > > >      };
+> > > > 
+> > > > AFAIU a hwmon driver should know about the function of its channels. This doesn't seem to be the case here. This also refers to this older discussion [1].
+> > > > 
+> > > 
+> > > Does it ? Why ? Many hwmon drivers are chip drivers, and the driver
+> > > has no clue what its sensor pins are connected to. The question is
+> > > if a chip is typically used for hardware monitoring, not what
+> > > specifically it is connected to.
+> > > 
+> > > There may be reasons for making this an iio driver if it is known
+> > > that the ADC inputs are (or may be) not associated with hardware
+> > > monitoring, but your argument, without context, is just bogus, sorry.
+> > Okay, I'm sorry for the confusion; I misunderstood. From my understanding the chip is used for hardware monitoring and the 4 analog channels are not general purpose.
 > > 
-> > - Patches 3 and 4: no issues found.
-> > - Patch 1 ("dt-bindings: hwmon: Add Raspberry Pi RP1 ADC"): 1 potential
-> >    issue (1 Low)
-> > - Patch 2 ("hwmon: Add Raspberry Pi RP1 ADC driver"): 1 potential issue
-> >    (1 Low)
+> > But shouldn't the driver avoid exposing unconnected ADC channels?
 > > 
-> > Detailed reviews have been sent as separate replies to patches 1 and 2.
+> > I'm not aware, how to achieve this without io-channels.
 > > 
-> Both issues seem real to me. For the driver concern, if the current
-> divisor is correct, please add a comment into te code explaining it.
+> 
+> I hwmon drivers it is usually done with per-channel sub-nodes which
+> would be disabled or not provided in devicetree if a channel is disabled
+> (and could provide a label if the use is known for a given hardware).
 
-Sashiko is right, the divisor is not correct. One LSB of a 12-bit ADC
-is vref / 4096, and the RPi examples for the RP2040 ADC, which has the
-same registers and temperature formula, also scale by 3.3 V / 4096 [1].
 
-Will fix both in v4, thanks.
+If some of ain0-ain3 are not connected on the RPi 5, v4 can add channel@0
+to channel@3 sub-nodes with reg and label, like ti,tmp421.yaml, and the
+rpi-5 dts can disable the unconnected ones. Would that work for both of you?
 
-[1] https://github.com/raspberrypi/pico-examples/blob/master/adc/onboard_temperature/onboard_temperature.c
+Thanks.
+
+> 
+> Either case, if you prefer drivers to be implemented as iio drivers and
+> not as hardware monitoring drivers, I'd suggest to feed the driver/patch
+> into a recent AI model and ask it to provide a list of reasons why this
+> driver (or any driver, really) should be implemented as IIO driver.
+> I played with it, just for fun, and found that it is really powerful. It
+> it will (very likely) provide you with a list of strong sounding arguments.
 
 -- 
 Cheers,
