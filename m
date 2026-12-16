@@ -1,102 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797457970;
-	b=iE40X4pxhZV3WaNPv6nS33QiZGdbyCY5hL2spSM44PBNk9qloA7keiHpiDCD0kZeiYu+
-	 C/p1RRyqw++JxnYRWeeYOeHDnrnyEFyJfu/KDik4wOVKS7nFyAf4L3XkUGPLUUug/3Yz8
-	 9nwMlfXYUj824bDiaPbJgUZ9Ioz0mO8N6thhkGr6RTSMRLPefVqT1c7Qaj8IoQp9vi5fo
-	 Br/kRO/xTfksTMxVHCHQQwOc3fSF+sc+XDTnz+6OjzM4WHlm3/otDvk5iDHvgXOzWFjw9
-	 TYMTp/We+WTOk1N6JXRRj5ETjHfyd4jOuyVyHnvz+Ymf0BuYH5j6yoRppnqdKKcFGgw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457970;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797457971;
+	b=hdRrB2vz7JzpJZS5tc6NI+5KUzXaozxRn8+3wz5sqZRuvxWkRsYbhGwkmFz4KQ4yrT9A
+	 dOHUpI+Oa12E5ON/N70b6TR+zoQHA71g0AohtceLXqG0MKheTK/MzmZMQd+wdym72x1a7
+	 JIYGPTPqJ5o6YkkikJLlS9Jk0wPqFvHOwdIx+YKfb4Z/BV8ikWRtd+8J5lK2XEluAbpVE
+	 Z8OKBodfF0Rm1msGTNkRsGSrKUVspmp8xcmcot7z2Bt2AyP2vd/d1LtWR3Gvdtbd3X8Hb
+	 bwfSZanr1cazwI/ydundU0Ngggiy37tPt/mfSqsmZAR+WeSq4efTv/++jhQl/kwSXEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457971;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CAEEYzfphsqRYYWibGo2snUraJvZX1IKZeHJyA8+2Ag=;
-	b=H5vhB977Ka5dUq0uY3XB2QNfO1PZLgbR1Eap2q1GTP0c90X1fMmHPB8HJ+1XGV/TJ7L0
-	 4JATDWUokw1wzT9Xlgq+RLNtEC013QkJJywisjiIqSEL2NoBshubZOrolZ6hfikKIPkvj
-	 F3tpSt5rpqrV5QGvOoNuzJ5cUpnO9VLTQ5KB8zVn6CjJJykYRzmGLdc7SrTwcfXByUHYN
-	 4UdUkW2mrpH9hb1sZJfRTO0JpOVbUL/qLKM2hbUfbFWADfwNXWZ5eIVtQupeI9X/Ppge9
-	 eVJ7Qd+a/ObM3DNftwgTtHvL6cKrtQaFv58ms6sgCWzv81h+8bTVeHRc0kTyD+KsigA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
+	b=pza0PG4xhCSRQ6ZfbHccsrxts5ABLz4REKgOzdN5whspHwPIPBtqC31AMZ5m1bZjkFW4
+	 RNbzm5Eupw1RpmG+l+CtcC1PLAnRIpIIaowqYhSmBLDY39TcaXu8Xev4t6c77P5H+MfBD
+	 hbS9jAL1m/GIgwYcl3QKea0WYn7ST552InQ+YxGgaX+99T/Kzzpanv8NdylDk0qJW7APM
+	 y2APZl4YdVshY20pF5bxZ+LEgfjSHuKhW0sQETrDZ7brb0W9heiQpUqwCODHWtYLTMyAQ
+	 Jx/2C4uwNFrRD8WZy1ABuB99Lgk8pX8rG3DQXOr69xEVvuFXdVVq/IIlbAh28NSojMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eC/7G5+d";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwBSoKCr;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00808606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADE8606A69B
 	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 21:52:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00808606A691
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADE8606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eC/7G5+d
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so1076741fa.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pwBSoKCr
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f046b0adc0so434585ad.1
         for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 13:52:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797457968; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jL8eRFug1INBRIO8EgWKFQ1rdcdEHAPRWfnpt5nAt6rAzVodbikzM76EscAPrZFC/w
-         3XY8eFJiJacQFfoDpIjEQCat9VP4+RsLD/xv7kmLTX5i2lxej4FSjoQZwLG8zsp0/k5G
-         B1Q/U9LxrGWNHTYWItPxqMYF2JhQBJi0N9OH+QofVA9JBKDzAJSj/VscduchVw30a6wZ
-         nmv/VdAqQKT3DQHyR8GAMdYWjE1O1j/7PLmQWGLCLDAdW+9Y8guJA2Msibmsu0wASabb
-         TtNNLSrcWsm7zHyp0SsK+WfWrUOWoUmD4eHvBAbDvwX1Wgxe5B8VIcQoGIyH2PQ3Zp26
-         4UVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=CAEEYzfphsqRYYWibGo2snUraJvZX1IKZeHJyA8+2Ag=;
-        fh=Xkkb51xkezBVz205Y9aitzVwyv0spjWoTOuwttC4HUI=;
-        b=HpISJIEvLwWhgcG6D6jMASIpQjR0GHpTikp7mrDEIzmfpb32C5+OLg6R8boJnzNuD9
-         4cJtww3Ovq5U8nXc0FbG2I2i4Z8rngYASn55kDWYr2Cjem0RBzegoPobMNdGNFmHdj4P
-         vWRxIB0cUSn/ywG3EwUjQVzR2d3FexN26xY77CSeyiHlV5fOw7AlNgJn6+/oO5/tV9cd
-         +6cR0cOTRNILd4JwudHA+1u79984rNLPv1h157BAvaJCw07f7J71vPCtam2HYZ1zbLvp
-         zv8NMa2ixD+7O/rR0gfRRD2BGQium1BrZ5UB3LXHNRBjInn14Eiefj5qppH2E1bOTKm5
-         Qmvg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797457968; x=1798062768; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CAEEYzfphsqRYYWibGo2snUraJvZX1IKZeHJyA8+2Ag=;
-        b=eC/7G5+d5X6K1TgA3t+L3nJlKTeGZvWT++LPX4OA10NLrRr4Xl03Glf5l9zMEwzgLH
-         uJP4b+lyBsaEqLP9+isGL/+HkOuSmzintFm742O2Ij1lL1GW+wq5x6HSYbbYDk2gUT6p
-         7rzUwTBlTHu0iYyBcyoaT4HHSbdqLeWfF85+rs5pfuse6NT6RWP0mFE37HYLIiBBP2P8
-         nB1BSzl3sJiTE96DgXcGwcE8QiY/cwfAP52xVX66F1FlfTXIb6MGA8WE4CpDOWpg60Qf
-         dOlg3gaqiL2VGusBkoqjE/LYMp9Pt5Q+JFhcZpJWTQBuJIKBT7hfMgnbk+B/sfvYhcir
-         DuwA==
+        d=gmail.com; s=20260707; t=1797457969; x=1798062769; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
+        b=pwBSoKCrQlMpx5GSaTn2r4YF0aTTuJU4IRseYxRk+6izGarme2Fx4IVCJxWv1A4PGR
+         Tq5/SCmbzgf+nuG9KQsSEsueSXDQdpW+il50uBKAVovVx/68goj7QN/3zeDdf2fE4gTz
+         G8BnNoU5oLV+f/VAX4LQ2PBjkvReEJ8snzGWg+jsuP84vyt5XUwYnjmMBJZLVvJ6ogHv
+         Tooyj/iRfr5CH7a8w4V6MQNfyx+I/36iq7KrqUhDJXUX0kBinRrRunmSO/Qtp6rbrAu7
+         VwCjD2vYpigCJ4/ipy/laFz2zMaKHnjmrTKpeDMUFPNKsvhUQ+2M2GknEBTNlwadx8aW
+         jyNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457968; x=1798062768;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CAEEYzfphsqRYYWibGo2snUraJvZX1IKZeHJyA8+2Ag=;
-        b=Q8SgeOEyOFB8zc3zKRvIyA+MK6lLtfU6ToUZBi48vGntPnTbj8e7R2C5ZWMx3dJUYy
-         pW773fLrsiceMKhFylapos5iAAD0e8dG3ndXZWgE1zYW2w/Skqqp1rKqpl0ednntDP0d
-         CLjOoo59gpVb+SRVfYCd55gF6qq1Y0OW72C6TvVcDyLLGGkppnAuaRbZw2/wnsGUJeK2
-         IkKPtkEiO7WeWtVepieWU84ztNZV/YxLS9wXUaUYZkFL3iE+e4MYTCIEky1Jwuo9C4kZ
-         pL9CqYEWnl6jwz98PaNpZa6zmP9umW62LPhSi/zpYM4XF0Jn0NNsynPpmxI78WiEXqYS
-         jgQQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTMEZ1+zWeMKN6nYP4vmr5D669Wqx5NXoAIzdmAWWglbTUwBRSz29072VH4+8bcYr3Gyo4tWVCXVFW+w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwBmKx/wZ6Zf7vXzKtDUx424JcfBb1xCmDiYg8WbL1GtIBcPXz
-	jE0V7QDLJ+IYH5cmmtBVN6/vBL1YqhicSPIpBVCJ7KYOw1D1tK5bLVkrNZ+cVGcRraO1TOYRizb
-	9iMNZoCq6VKu0CC7zhVlepDh1phhqxDw=
-X-Gm-Gg: AZFdTZf/px3ifuJSdksf39H8Hlnykuwu8mHc5rlb5phJaUDEYK/ijWRfe2UXUPvYrzK
-	o43raf8FBzhSNb0WBuYvU+o0jUmkJI7y4ndU6LBEc+6g3mW5HyI+ane1ZkW471RspSJsfTTMI27
-	xwbiIKD0llzeJMFszmYlWUBPxovwMsLs5W6mxMci0dPvb3b3Y1d3uz0LkDdybFihXhDv5hJdaWR
-	jetStM/+9IfOW9zQcyz87nimjWazrYiIkiB+anOZFqjQxJjlR1tXnwZpfgCI2RQMDZUkmT4QFgz
-	atMmhp5V4+JZU8n6c8Y5EZxRaCQVoeliOlddkRxLaGZ5ZPCeChGXMJ5BNfWPBEqGEpd0QMZPITs
-	DiVRTYXleFGV2+W6wFd9rwojcofudSELzKEOfLQoaKwqWTqn6dJ+vFug7ZfPEVKL1+IGcmDqf4V
-	d19Kp8LF3J74THoPIvJ2B0VGVGefrtXfmja7jWhNW20mjtoB8hbP5fDACemE7vejG/Th9iFjvAK
-	0rlDLRH
-X-Received: by 2002:a05:6512:b9d:b0:5c3:99ae:a5ad with SMTP id
- 2adb3069b0e04-5c54dd2ae14mr1000742e87.34.1797457968157; Wed, 16 Dec 2026
- 13:52:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797457969; x=1798062769;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6K+DhHxn36KVaZYvwCUaM4+7vn2iTkIkQ6C2ID4QMtE=;
+        b=jlpFT397r/zyxtMR1pfCfZjHA4mc5iLSZ/EIcrHmcCvXnv1LnMlWilVEr10OEPVLtI
+         mDk4yPMIs1BnmzOZhFRzPat4hlppmB5xbPPPM24K79lu9WqQMQYQ1CVuFG1+T2RyS0gg
+         +TPPGDr6vrcv1yGMom7yHng3Tmf9zIhyRF9opoNSstiPZHbWChKUXKgcW0uoHipv7tUW
+         cPfg533/gJppDb5JUmeMHO9Wu2/e/TmzaQ0m0tNrBoID/S76OuL0PlWJ9nCgMzDSTLkv
+         itUzmwoCGUsFy2+I8p+ZFbZpmLlszZoio5Lx8AZbYPGkgyrTPFM5sPWSYQFDwwoeLbiH
+         iKPw==
+X-Forwarded-Encrypted: i=1; AL+hErFn7rcjv2253JCxahPLNFF0T30S8PY/zDzFzZiL+hoVfRWztIkZfnGz1IG/SAD5pOsfhqci2ZdZRTpJXg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbXB++SxFNDLVuwlbq9CbW2tvbMpveZEAMeZB4RgP68v+qtEpA
+	04r0/y55SmAwM8xxGq1Ouoq4JQMOmemZqEuDyPqSUy+oNSClV68U16Bh
+X-Gm-Gg: AZFdTZcH01bvyhSf6jMmWykEzc58JTqPG5bXuB22Rpqe5FN0Xp0g2Z8PAGtR0kOKhMM
+	SBjvhiJiUlE0/OaFciCJUS2+y3SppUmKJIo+Pfpd2tNH/hj2lOPl1t6fzYRa+xZuZbb7w+zKfqT
+	0nA40vPwuh2A654r2Yqm4BDJY0cbbJ9uZH1wYStCEB0mtiILVGAeR4ngWZYuWst6scXzcHvuK1f
+	dUvlTetf/f02jWslGQ3WINIf1pPaARECuVNkzkR1xJN9sAhx1ItQrHejg0E2mYFcSNwQM5hUT+S
+	bA3YDIxITW3g5O7ZRLIOoT1ckX/PmSRoBVG8dyTrr1g6C+NPdplKAIrql9Zot1I3dELb4bzISA3
+	3Vq/0JnKWzTA58f5N80ffEjJ2aTtsTLaO0Ub5AwsiGWPpHaxW5pzL3NA539r/tUK+z4QmzKKBwk
+	Q5D84ZUBxqVss0NRaSw/XTlJ0XGVBoerA+7K+Hlb8NJOTmHoBKpK9RCarPAcs1uywgQKp/T5Ylx
+	J031N+Rm0mzZK06kcW56OxE/w4xO/+XtgPvMEFA9Vear0lD1HWoNlzWTDIGS4pRzvGgDTXvHK+k
+	UcBjlfZeUJ2znSrA3+rAAIvqJYpHGBfs7+SWuwegijf59u7fJr7IgWvTmPswlwMzP0hXz7/rO6k
+	0zE/sjm/lz2p2oVyEtniZwcdIYIXRaWZtwUjtIOctcHX8wQSOTP9O9Y+2N7MsQD/xBZcQlZoAoZ
+	m14WDNl5Bf
+X-Received: by 2002:a17:903:41c8:b0:2ea:19bc:2fe2 with SMTP id d9443c01a7336-2f545d6b3f4mr583505ad.10.1797457968940;
+        Wed, 16 Dec 2026 13:52:48 -0800 (PST)
+Received: from rahuls-x2elite ([14.139.157.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfc028sm56060085ad.74.2026.12.16.13.52.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:52:48 -0800 (PST)
+From: Rahul Pon <theflyingrahul@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] dt-bindings: embedded-controller: Add HP OmniBook 5 16 EC
+Date: Thu, 17 Dec 2026 03:22:32 +0530
+Message-ID: <20261216215233.1962-2-theflyingrahul@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.1
+In-Reply-To: <20261216215233.1962-1-theflyingrahul@gmail.com>
+References: <20261216215233.1962-1-theflyingrahul@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -106,162 +109,79 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215232341.2420890-1-christophm30@gmail.com>
- <20261215232341.2420890-3-christophm30@gmail.com> <ayHczPljwCTkABL4@ashevche-desk.local>
-In-Reply-To: <ayHczPljwCTkABL4@ashevche-desk.local>
-From: =?UTF-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
-Date: Wed, 16 Dec 2026 22:52:36 +0100
-X-Gm-Features: Aa3M54qxSA1Mbs3h3QKQW-r_dA5I9c9A0A2Q8Sf7BI5zYAWbAYIZuZq3eRi1Ouk
-Message-ID: <CAHB2gtRpA0YaxmAO8iP8GhisYhgP2tNn3jFQj849awbC=cMtMA@mail.gmail.com>
-Subject: Re: [PATCH 2/5] platform/x86: huawei-wmi: Add keyboard backlight
- support for MateBook 16s
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Ayman Bagabas <ayman.bagabas@gmail.com>, Guenter Roeck <linux@roeck-us.net>, 
-	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 1:35=E2=80=AFAM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Wed, Dec 16, 2026 at 12:23:38AM +0100, Christoph M=C3=BCllner wrote:
-> > The keyboard backlight of the Huawei MateBook 16s (CREF-XX) has three
-> > levels, which the EC cycles through when Fn+F3 is pressed. There is no
-> > LED device for it so far, and the key ends up as an unknown scancode in
-> > atkbd.
-> >
-> > Add an LED class device on top of the WMI commands 0x0602 (get level) a=
-nd
-> > 0x0702 (set level). The EC uses the values 0, 2 and 4 for setting the
-> > level, but the level is returned in percent.
-> >
-> > The EC doesn't send a WMI event when the level changes, so use an i8042
-> > filter for the scancodes of Fn+F3 and report the new level with
-> > led_classdev_notify_brightness_hw_changed(). This also gets rid of the
-> > atkbd warnings about the unknown key.
-> >
-> > Limit this to the tested model.
->
-> ...
->
-> > +     depends on SERIO_I8042 || SERIO_I8042=3Dn
->
->         depends on SERIO_I8042 if SERIO_I8042
->
-> ...
->
-> >       help
-> >         This driver provides support for Huawei WMI hotkeys, battery ch=
-arge
-> > -       control, fn-lock, mic-mute LED, and other extra features.
-> > +       control, fn-lock, mic-mute LED, keyboard backlight, and other e=
-xtra
-> > +       features.
->
-> To make it scalable you can move to one item per line as a list
->
->           This driver provides support for the following and other extra
->           features:
->           - Huawei WMI hotkeys
->           - battery charge control
->           - fn-lock
->           - keyboard backlight
->           - mic-mute LED
->
-> >         To compile this driver as a module, choose M here: the module
-> >         will be called huawei-wmi.
->
-> ...
->
-> > +#include <linux/workqueue.h>
->
-> + blank line, while at it.
->
-> >  #include <acpi/battery.h>
->
-> ...
->
-> > +static enum led_brightness huawei_wmi_kbd_backlight_get(struct led_cla=
-ssdev *led_cdev)
-> > +{
-> > +     u8 ret[0x100] =3D { 0 };
->
-> '0' is not needed.
->
-> > +     int err;
-> > +
-> > +     err =3D huawei_wmi_cmd(KBD_BACKLIGHT_GET, ret, sizeof(ret));
-> > +     if (err)
-> > +             return err;
-> > +
-> > +     /* The level is returned in percent: 0, 50 or 100 */
-> > +     return min(ret[2] / 50, KBD_BACKLIGHT_MAX);
-> > +}
->
-> ...
->
-> > +static bool huawei_wmi_i8042_filter(unsigned char data, unsigned char =
-str,
-> > +                                 struct serio *port, void *context)
-> > +{
-> > +     struct huawei_wmi *huawei =3D context;
->
-> > +     static bool extended;
->
-> I was almost about to comment the below conditional, but now I see it's s=
-tatic.
-> For better maintenance move it outside of the function and name in the gl=
-obal
-> namespace like huawei_wmi_i8042_extended.
+The HP OmniBook 5 16 (Snapdragon X2) has an embedded controller on I2C
+at address 0x76. It runs the fan and the keyboard backlight, reports the
+fan speed and its thermistor temperatures, and signals hotkeys and
+backlight changes on an interrupt line.
 
-Agreed that it should not be a static in the function. Would a member
-of struct huawei_wmi be fine with you as well? The filter already gets
-that struct as its context, and the flag would then be reset when the
-driver is bound again, which was the second point of the Sashiko review.
+Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+---
+ .../hp,omnibook-5-16-bf1xxx-ec.yaml           | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
 
-All other comments on this patch and on 1/5 and 5/5 are clear, I'll
-apply them in v2 (with the Kconfig help text as a list in a separate
-patch before this one).
+diff --git a/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml b/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
+new file mode 100644
+index 0000000000..c87a378126
+--- /dev/null
++++ b/Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
+@@ -0,0 +1,54 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: HP OmniBook 5 16 Embedded Controller
++
++maintainers:
++  - Rahul Pon <theflyingrahul@gmail.com>
++
++description:
++  The embedded controller of the HP OmniBook 5 16 (Snapdragon X2), on an
++  I2C bus. It runs the fan and the keyboard backlight and reports the fan
++  speed and its thermistor temperatures. Its four thermistors can serve
++  as thermal sensors, indexed 0 to 3.
++
++properties:
++  compatible:
++    const: hp,omnibook-5-16-bf1xxx-ec
++
++  reg:
++    const: 0x76
++
++  interrupts:
++    description: The EC's event line, signalling hotkeys and backlight changes.
++    maxItems: 1
++
++  "#thermal-sensor-cells":
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        embedded-controller@76 {
++            compatible = "hp,omnibook-5-16-bf1xxx-ec";
++            reg = <0x76>;
++            interrupts-extended = <&tlmm 66 IRQ_TYPE_EDGE_FALLING>;
++            #thermal-sensor-cells = <1>;
++        };
++    };
++...
+-- 
+2.53.0
 
-v2 will be smaller: this patch needs a rebase onto Cian Ruane's keyboard
-backlight patch that is in for-next now, and 3/5 and 4/5 will most
-likely be dropped. Details in my reply to Eren on the cover letter.
-
-Thanks,
-Christoph
-
->
-> > +
-> > +     if (str & I8042_STR_AUXDATA)
-> > +             return false;
-> > +
-> > +     if (data =3D=3D 0xe0) {
-> > +             extended =3D true;
-> > +             return true;
-> > +     }
->
-> > +     if (!extended)
-> > +             return false;
-> > +
-> > +     extended =3D false;
-> > +
-> > +     switch (data) {
-> > +     case KBD_BACKLIGHT_KEYDOWN:
-> > +             return true;
-> > +     case KBD_BACKLIGHT_KEYUP:
-> > +             schedule_work(&huawei->kbd_hotkey_work);
-> > +             return true;
-> > +     default:
-> > +             /* Pass on the filtered 0xe0 before the current byte */
-> > +             serio_interrupt(port, 0xe0, 0);
-> > +             return false;
-> > +     }
-> > +}
->
-> --
-> With Best Regards,
-> Andy Shevchenko
->
->
