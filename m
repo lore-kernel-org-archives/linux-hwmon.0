@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432751;
-	b=dNttYi6iDgSfmfaIpwu913MsvaXhzbe3qGKo4+fU2R0CKH0b9du3j2526R+u/ASepCnI
-	 biNlQ37l79sT+TFkVKKMwgoxJNa0YbsivlbGRv7XNsFQEIGXI9w+s9d84j9+jftrBhvmb
-	 l3VNhygqeSuJjUQZWRBqlNBpiT6MkR2elibTMNDbUi2JNPdqnftahPyonAEXqJTgOaumP
-	 vaDsyxTQxDrhMKbYfvGiBo3WDsKdbhlbVZd9DJuIj2T+2XUF/dab2nkeKt8p0S1uqyx1p
-	 RFPRL2+ASyhxQXjDBsXlbLLST66gA1dlwXVF7arVlCi6iiIGbqkI81239UpWmw1UxNA==
+	t=1797432841;
+	b=DH16l32oxq3QjKUZmZ0GgKOZSOJ3eoQdfFO3GLlLH4ce5T7u77yfhGF+WNdbevusAh6W
+	 BA+4U972umZxik8IVsF4fMKnaZwJekYuDh8rp4hDaYc2YU6VTK50Aexd1naMVXd5TfJAe
+	 4Tp61jqfvViCEVMjoQmgo+MK2i/oEd7B8WTs49iXgrrPKgazrvZ2Prem3f7OReQqqHAQn
+	 BJltKHB4EuGhGjoQZG4aj/OwP1XPN9rwa0xAovmM1/oI8dTCLPvFsCK7far151oQSCimY
+	 WQV+QuhvBRwK4amAAoaXkpnIBLeB1kuCS4UI29ujL6Bkec8xx7qN6UrbniCAd9LeS6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432841;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=CQKD9Gu3IMXjF6aNphf9my4nkmHddZWfw24S5Z0fuVU=;
-	b=kUZlghSO33PwUuViGYosMZ0g1Y/CZw0Hyvy8EoAFIVJcJ1HUnRvwr6tNrvZ4cSNd9rVY
-	 /+h1TKg1+ZBr/1wP15I8RLbTfZeWUU/FqpQv2P7y2bxqNdFrXZjxh92f+lOVt8UzUhMSV
-	 3Ofdpx1hzRoTIhZ8h/GGBtGz/xqTijYJuznSnuxJzbDxltnxgJLd/j1D7S7mbof3X9YYH
-	 Fpc5RQHjFF5g4SSl71QTidLIfXbO2a6YhGCpHsyWDRjXVCS/ta2LmvHwIJ23I/Ok+uFR3
-	 1/0csjJ+f7tH2NoAqXV+sF1tIOeUdvYSqOE014F6jEKX11ffQBZk6Riza5hdylIsx8g==
+	bh=QbBPszxxR302XS9uA52AEavj0xNfhRvm2c6Uu3BAOCs=;
+	b=Mrfb6poKUMkxmmVrUkmfhjIhSX8agUqIeX8T5wLeSUCAgBFtENQIULCZzmueex3EzxGi
+	 GI3TE6K5InmLrnNja4ClXNW/Qhv/8+PlgfqwlCQnSRGS91ytgDq70ygYBw4W/CyK4y0OU
+	 JMH+ZghnKEk0Qi9m3UGJRIq42m9DasodsC8g9ZjBpxMmbP3qGF52JYeTS1V8XTkRJbHUe
+	 n7Uf9YgZFrB2Bf/Sjn5DbKxdUusyFhm6NWyNZQ4Z49FFLTvLvJjePJOB1SbOpGjbY6O7N
+	 r0lVAKcC/us8p3m2q98eR8GzcdK3MztxAln1ZiVCnq6cGJdL9SJHEBzjcYw2u8pzaNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="jD/LbJOA";
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=HUTb9kCG;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665F5606A320
-	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 14:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665F5606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CA9606A321
+	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 14:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16CA9606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=jD/LbJOA
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=HUTb9kCG
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
 	by cmsmtp with ESMTPS
-	id dizcxvmVQ4vCDdqMoxItl9; Wed, 16 Dec 2026 14:52:30 +0000
+	id dpLrxBCevX1kwdqOHxtKmu; Wed, 16 Dec 2026 14:54:01 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id dqMnxYiTrqJ31dqMnxxYIV; Wed, 16 Dec 2026 14:52:30 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b22a5ae
+	id dqODxsuiDI1BWdqOExFb7O; Wed, 16 Dec 2026 14:53:58 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b22a608
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=dZbOZ2KzAAAA:8
- a=MQ8D8HMFhqyAXWqmmcEA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=dZbOZ2KzAAAA:8 a=L9xicBeP6TiYQNflbtUA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=CQKD9Gu3IMXjF6aNphf9my4nkmHddZWfw24S5Z0fuVU=; b=jD/LbJOASkp+
-	DC5ZnoEetwyJjl9pD8roM5hHlgwknt5BxzaEhzMGy3J0Pz3ktVlZOP03qGKobJbsdNe1iRVL9fCHj
-	2ndx0l0GQqnRbdX5MP9nBWtDRr4JJK21rhd5Amg4uwnYmHcRX0ejaUq9QolYXjnV+p+pO2xc498tC
-	0OpaRsvhVEbZe4UcRQhSZrCeU5iS1gzURlO1Mox7Vo/yEGnWf5aOA4ZCEb3wGBxD3Xw8PbGKwqdaq
-	W1vJiEoepGlbhwy0ZvFc6bVCGXqtBEF6mneYReVkCdOlVfq28AD0PCvzBhMk69hk1OW/9JOKPg/Yn
-	C/qR8Pt8FNYKV8xeR7ehqw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38538)
+	List-Archive; bh=QbBPszxxR302XS9uA52AEavj0xNfhRvm2c6Uu3BAOCs=; b=HUTb9kCGsX2P
+	RI/6i7I7gYxBCrMgjoAHucNEEaBi3KLRDpRYBDlKRTOPil8RKqMP0L4jbOslssal1Lp11YuwEnz5t
+	LDzeUcc7pGxGqhwMFXgocdvmt5CjHRLXgi2q+qPHzK62ftaKuqsenqEzXKhijPWsIvuLFwBu3VRQX
+	vk7vQpU6h2k49s/tMjWwKOfQ+IBmvKjHwUIibGYCMRZrgnKriO9jXTNZEN9c87b9ClF1ZyyPrCj+/
+	7Ywc7dLVAK5rYzyJieywTeH/t/K0t8rzJNFkFeRXVoHvLRH9XoiQyuISkP5kV7gZoMFjhN1poFEBd
+	w6uK5wrtLVaHZHr3Dy5Crg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44374)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xdqMm-00000002agI-19KO;
-	Wed, 16 Dec 2026 20:22:28 +0530
-Message-ID: <83b10590-c67d-47c6-8143-6c25d5e5ef49@roeck-us.net>
-Date: Wed, 16 Dec 2026 06:52:26 -0800
+	id 1xdqOC-00000002bTr-2gLj;
+	Wed, 16 Dec 2026 20:23:56 +0530
+Message-ID: <7f76edba-0ed7-44da-ad08-391e59ae78a8@roeck-us.net>
+Date: Wed, 16 Dec 2026 06:53:54 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,14 +77,14 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] dt-bindings: hwmon: add DS1621 family to
- trivial-devices
-To: 3514767322@qq.com
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 2/3] hwmon: (ds1621) convert to hwmon info API and
+ regmap
+To: sashiko-reviews@lists.linux.dev, Miao Tianzhong <3514767322@qq.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
 References: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
- <20261216-ds1621-v1-v2-1-1d1a96cfb392@qq.com>
+ <20261216-ds1621-v1-v2-2-1d1a96cfb392@qq.com>
+ <sashiko-outbox-272462@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -129,7 +130,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261216-ds1621-v1-v2-1-1d1a96cfb392@qq.com>
+In-Reply-To: <sashiko-outbox-272462@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -140,61 +141,129 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xdqMm-00000002agI-19KO
+X-Exim-ID: 1xdqOC-00000002bTr-2gLj
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:38538
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44374
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 41
+X-Email-Count: 46
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDDcl9EL65xWlW/CSW+2HDqk25RzyyNcb1T/EAnwsUuj4Ply+x80geaQFEFCj7rTedi3yBqUQayBiUdkdAcn5VOpBD7Izc09Hv0otVRISxqg0jB1YWj3
- SQZp19Thk2v/4fYTe0k6A+QHuyj2JfFBQVnx7r/BWUweafzqjfg39R5FCrbAXTp5aXdjCUXmP//rx9Cd76i05HNrG8JVxkDNALUhVqeA19udWSKOgEqJBL64
+X-CMAE-Envelope: MS4xfOwKw2VhZBfoYbcHW34T6qguGiYzS0twPWuPr2Coa+FC1f5RFtvebWyf4sx5PZ1OZHtT2j7kAFIkm5RNBnGOya1BwiliCnd+gq1fgm9NPX/7TsSjnZAb
+ dVKgmrVFXVwILn6SIzNDjNWfT/cDmt4pQIz9vmCqeLI7ohJhs4sJyktsABNp95OVPRQfdKGFLDRohXNWJwcGOk8I67680AL169CNTRP0saOvhFuVeBSz56md
 
-On 12/16/26 00:01, Miao Tianzhong via B4 Relay wrote:
-> From: Miao Tianzhong <3514767322@qq.com>
-> 
-> Add compatible strings for the DS1621, DS1625, DS1721 and DS1731 digital
-> thermometers and thermostats to trivial-devices.yaml. DS1631 is already
-> listed there.
-> 
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+On 12/16/26 00:13, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] hwmon: (ds1621) missing select REGMAP in Kconfig breaks
+>    !CONFIG_REGMAP builds
+> - [Medium] hwmon: (ds1621) ds1621_clear_alarms() can clear newly latched
+>    unreported alarm
+> - [Low] hwmon: (ds1621) commit message falsely claims baseline used a
+>    fixed delay
+> - [Low] hwmon: (ds1621) patch mixes API conversion with unrelated bug
+>    fixes
+> --
 
-Krzysztof sent an Acked-by: as response to v1. If there was no change
-since then (the change log suggests there wasn't), you might want to
-add it in v3.
+Still some work to do. Please implement bug fixes first, in separate patches,
+followed by the conversion.
 
 Thanks,
 Guenter
 
-> ---
->   Documentation/devicetree/bindings/trivial-devices.yaml | 8 ++++++++
->   1 file changed, 8 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/trivial-devices.yaml b/Documentation/devicetree/bindings/trivial-devices.yaml
-> index a8b2b9deade4..208036761143 100644
-> --- a/Documentation/devicetree/bindings/trivial-devices.yaml
-> +++ b/Documentation/devicetree/bindings/trivial-devices.yaml
-> @@ -87,10 +87,18 @@ properties:
->             - capella,cm3323
->               # Cisco SPI Petra
->             - cisco,spi-petra
-> +            # Digital Thermometer and Thermostat
-> +          - dallas,ds1621
-> +            # Digital Thermometer and Thermostat
-> +          - dallas,ds1625
->               # High-Precision Digital Thermometer
->             - dallas,ds1631
->               # Total-Elapsed-Time Recorder with Alarm
->             - dallas,ds1682
-> +            # Digital Thermometer and Thermostat
-> +          - dallas,ds1721
-> +            # Digital Thermometer and Thermostat
-> +          - dallas,ds1731
->               # CPU Peripheral Monitor
->             - dallas,ds1780
->               # CPU Supervisor with Nonvolatile Memory and Programmable I/O
+> commit 79a5f1f7603e4fb4087fc29140ffa6bf78d09d70
+> Author: Miao Tianzhong <3514767322@qq.com>
+> 
+> hwmon: (ds1621) convert to hwmon info API and regmap
+> 
+> This commit converts the ds1621 driver to regmap and
+> devm_hwmon_device_register_with_info(), replacing its private cache, mutex,
+> and custom sysfs attributes.  It also propagates I2C errors, polls the NVB
+> bit after nonvolatile writes, and adjusts how alarm flags are cleared.
+> 
+>> The conversion also fixes a few things. Alarm flags are read from the
+>> chip before they are cleared, and only the reported flag is cleared once
+>> the temperature is back within range. I2C errors are returned to the
+> 
+> [Severity: Low]
+> Should the bug fixes and behavioral changes be split out from the regmap
+> and hwmon info API conversion?
+> 
+> Documentation/hwmon/submitting-patches.rst asks not to mix bug fixes,
+> cleanup, and functional changes in a single patch.  Separating the signed
+> alarm comparison fix, alarm-clearing changes, I2C error propagation, and
+> NVB polling from the API conversion makes review, bisection, and
+> backporting easier.
+> 
+>> caller, and writes to the nonvolatile registers poll the NVB bit instead
+>> of using a fixed delay; the DS1721 has no NVB bit and is skipped.
+> 
+> [Severity: Low]
+> Is "instead of using a fixed delay" accurate?  The baseline driver does not
+> wait or delay after writing nonvolatile registers, so NVB polling is newly
+> added rather than replacing a fixed delay.
+> 
+>> diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
+>> index 9c4590efee7a7..a13b3e0acff19 100644
+>> --- a/drivers/hwmon/ds1621.c
+>> +++ b/drivers/hwmon/ds1621.c
+> 
+> [ ... ]
+> 
+>> @@ -153,216 +226,311 @@ static void ds1621_init_client(struct ds1621_data *data,
+> 
+> [ ... ]
+> 
+>> +static int ds1621_clear_alarms(struct ds1621_data *data, unsigned int conf,
+>> +			       unsigned int mask)
+>>   {
+> 
+> [ ... ]
+> 
+>> +	new_conf = conf;
+>> +	if ((mask & DS1621_ALARM_TEMP_LOW) && (s16)in > (s16)min)
+>> +		new_conf &= ~DS1621_ALARM_TEMP_LOW;
+>> +	if ((mask & DS1621_ALARM_TEMP_HIGH) && (s16)in < (s16)max)
+>> +		new_conf &= ~DS1621_ALARM_TEMP_HIGH;
+>> +	if (new_conf == conf)
+>> +		return 0;
+>> +
+>> +	err = regmap_update_bits(data->regmap, DS1621_REG_CONF, mask,
+>> +				 new_conf & mask);
+> 
+> [Severity: Medium]
+> Can this regmap_update_bits() call silently clear a newly latched alarm
+> before userspace ever sees it?
+> 
+> When userspace reads hwmon_chip_alarms, ds1621_read_alarms() passes both
+> DS1621_ALARM_TEMP_HIGH and DS1621_ALARM_TEMP_LOW in mask even if only one
+> bit was set in conf.  If only the high alarm was set and has returned
+> within range, new_conf & mask is 0.  Because DS1621_REG_CONF is volatile,
+> regmap_update_bits() re-reads the hardware register and clears both bits
+> in mask, wiping out a low alarm latched by the chip after the initial read.
+> 
+> Clearing only the bit(s) that changed, such as with
+> regmap_clear_bits(data->regmap, DS1621_REG_CONF, conf ^ new_conf), avoids
+> touching the other alarm flag.
+> 
+> [ ... ]
+> 
+>>   static int ds1621_probe(struct i2c_client *client)
+>>   {
+> 
+> [ ... ]
+> 
+>> +	data->regmap = devm_regmap_init(dev, &ds1621_regmap_bus, client,
+>> +					&ds1621_regmap_config);
+> 
+> [Severity: Medium]
+> Does SENSORS_DS1621 in drivers/hwmon/Kconfig need select REGMAP?
+> 
+> When CONFIG_REGMAP is disabled, struct regmap_bus, struct regmap_config,
+> REGCACHE_MAPLE, and devm_regmap_init() are not declared in
+> include/linux/regmap.h, so building ds1621.c fails.
 > 
 
