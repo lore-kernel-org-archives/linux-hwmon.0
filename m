@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797430537;
-	b=R558IrZZqGIxV0wKDvm+pN5bxKapKwUnzfxvehsfwhMX8OD0p5tYIQ/Yy6MD6X9zfRDj
-	 WtIbEM0/d3nomhEZaS+fi5My6GiDVPPwa0qnN6yXilog3//iZL5TZavpxA/bRXbRxMwYn
-	 SIDKKHF8vlQ2K58IomujWpgswxy3bhv0OfheoI8ljhyS77IiLWre1E3Ez0nwIswfhzPSE
-	 zZK1xu4Sx3tj3gNg0YZIZLEc84jxI4T7beoskCa4+l+3O+cTe9RGffzAVFk2zhucPYg9/
-	 fzvsjf5gOICychmYX6+8TtUhshy4bl0voqZXOReuTbDQjiHWpO2Q4HnvTCGpeRxh4BA==
+	t=1797430636;
+	b=GWgFMPwvYnnPtFi0FdH2yna4iNHgfpe/ou7qjiSAIdXQEpvX3fQgNc3qH5XNcb2wHPer
+	 ggNEk0vfkxxM+seNXPD3hxR3D8yNOBKUm5E9eTxOqRDkr4qT30Cz9bJ3Si+PzwzvupvlQ
+	 W3l209v893/Za0TG/R7kUiVFWa0p3psVtnQVp8Y9MLO2AYvtw4WM6x92D1xo9Y751Dssn
+	 keEqskcaWZREKMu70YbVPIz6UMGQIVxXIeA5//IAenBPSj8u3aMAvE72wzENlBiXt7lUL
+	 bOTxW6xH2EwyA2K7kV/Y70FnUua8pOKU1g1uWzmxyTbZQh3Ighi7tVogCrS9Yiq1+Yg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430636;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=05Y1/ZLaX5n9n6uXQraOqIXdlsdsW6hQl+RlG8Y5QKg=;
-	b=w8RzZgKEgzpNdnbuZqj1gZ7hGqiIbYJ1qTMrpEQDePbral0cRL1+p+mFgIfWgqJ0L4yP
-	 Ymi71Ino8/FU72mJkYibdkvPcr+iyou6Mg/pgfTTGoWRIy5hbWnDRjD288Z9ThNNWmNip
-	 cCqAuPEJwYftF7jbfpQ9mA+uaIv1y3GtjjlHBZUYMnQcrCY46aStqVAzWXz5mSlxUVj0A
-	 BLpBloOPMEOrtDTJrJ9Plt3+YFXOG12LdrMdRHEY3O7gdMQqJXtyt8EKI38JFYnzEzi7Y
-	 iIdDqQ0I9aLosuwq0mg9u0Gt04XWA5Eg2zJc0FNDHm/s0+fzBhIAcjA9jIrVfK+AX6Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=gxW1wDXHMtreWNpuXkY0QCPS85O4tcKGDXnTtYArlms=;
+	b=dk00gQ7Gx2xSQcPScEWu8TsCywI8EyXH4CKLJ4Ic0LaBDZs6jNJVqv53YMG4Gs5P99dn
+	 NIG7yHtJAjApw5Zqphz3GZkna/pgCLjSFPDADtGczwQUMpIRFOlpKERQxeEeqnWR52voC
+	 ayBBOOkEo0zTogiisAIjgqR6Zj09T0BRSl0evvFqRs2Be2aWuJpte44FETDfBwvyr5C9/
+	 N961TFFOTS8B2M9E8wm8Xq9eIcVe2ArF/5VKvX2o5nNsG9ek+m4LpAInPgtX2LnGlYUs6
+	 67MiGG87zzUa+NQqcp/a2x50YoO+JZBS/yAV6Y7OY60z7Z4Y6DyA6KSj0Ji1i340rKA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dS7FLglE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LirHGdmJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D3E606A334
-	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 14:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D3E606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BAE606A31D
+	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 14:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84BAE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dS7FLglE
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c566eb60272so189407066b.1
-        for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 06:15:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797430535; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LirHGdmJ
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so121603a12.1
+        for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 06:17:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797430635; cv=none;
         d=google.com; s=arc-20260327;
-        b=medrGBus1iDvh/BnGeqWQ5cgl0YIE3vJeS+K0wTp0w5jjuAYU7Oaj7x97ygE1D5afT
-         6u3wfybHJ5mV+TrMueSTfMEApMd6Qae/29oKgrpfMezQ92+mUWM+BVibOy4Z7LfPezrv
-         Q6XzNyqRrraLtwOQjauWEW/BForBDe9YL/YV0OMPMlaYGH5+Syfci0jpZJMMLgnkiC3w
-         veBfaYaids1huJIdBf2bE7BDRpze6Lg3gFE0Vl+gMth1tWVnL9BYSSp9ffLHA5qlOkGm
-         Q+RCD6fSD7hnEql11L9j+HapqTDXC1CxyvdATeoKf9tdIuHUBGYnTK8grrxprN2RFXQl
-         iDwQ==
+        b=gzxFWwEg3IbbXFVa+eZIp0GPem+G4wS3QxQpSHBXAttBBqfNGtno9oushK995UVU+l
+         e8WcdJSL1zoNxZblcRtsYkCo8lZ6BNaWljj4UIieM7nPv5HV42CGXGBmi1VFi2oeduR5
+         /Ze4ciEpEP7ot57IirAagTkx3u5Ekq4c4HcOo1zb0shu/poIXlhLnySyr97sxEbqo7gN
+         qj1uCWUzUatzSzbxUnuynh0sqZthaQdPdyU3sQLWA9Dl9cbW3zZXlidLkMx8ZD2KBfgn
+         Z2ry+1ATsJwZVavO0T4o45ziIEDmdDnXVnMp3Hs351ghoGInIxWAUsAAuDwVkxlYX0jB
+         6gBw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=05Y1/ZLaX5n9n6uXQraOqIXdlsdsW6hQl+RlG8Y5QKg=;
-        fh=IVGtVypqYSUhluDgcoucg6xaD1zBfVmGNGvvTvKIExI=;
-        b=lKFv5QFc+rF+TN5rljFDwgi4+ZOOlx+UnY2lYavC1z+g6LGkPvImyt6dqAr364Q6qa
-         lmQCQx4CHf5aV/Apef32t5jkBMgTADOG/IlP5AQjYHo+dxBMpWBpDC/YFA4ropAzSKsG
-         Euz8PtnCQkNYbPui2dkrDqWfxG9wr+f1VxomJ4sYLzSovM8apn8T4NVuiywhkJwAx0rL
-         hOjyz7y+kBq6A5EXum2fXDtWIait9oH4NvsDdWz8CDk84J7+vwI6HgMe72vlYv+iihSo
-         AcLoMB2j8gxcDV/xOnW7vXXxThG3nmM0wQ8gxA1NkoWnNgYkcIp5ag03OCVAPmQKugfz
-         Q1Eg==;
+        bh=gxW1wDXHMtreWNpuXkY0QCPS85O4tcKGDXnTtYArlms=;
+        fh=ZHp/vbSh7F1a9W0KVMaIdxJ8MLGjGFra00B33Otily0=;
+        b=jaAFD1YhMgVZMfs4NUypxzYkAiikrTqHd0c1RuozFsQ6saemhniit3OEhbzHyVw4ML
+         kaq0xxuJ7Nli41y5ZPh350kG6tGFEKpolk/wKvvfDqW3Fu98IsG9Y2NEeO/3BJkW09rA
+         q3D3ufDhqTZ7ZAAg9y7Zxlm83W7MLWilhhzoJAcVwvnXdmiRoY8YBQ22IGA3NIs8/aA9
+         aufhHVzrG9To7qPqPP4Ci5W9sggfy+hmHAv5LUPXYP4fWR6753qN97szC4LxcUza5T32
+         vBIm0262soWTzLUpF5mnSJ1OF8tpxQt6MMvno3PID1gFq2FEy2CkWYMnML/ie2MD3gkE
+         +UyQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797430535; x=1798035335; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797430635; x=1798035435; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=05Y1/ZLaX5n9n6uXQraOqIXdlsdsW6hQl+RlG8Y5QKg=;
-        b=dS7FLglEaz3Gp4sMPZUgLXuuxJscQQ6JolpaFrwGLdiGssaiWV1D7nkFpjPJmSifXF
-         ZYNCrgZ3awEzL6Tdfx4kYnVfHl9NsRdE1EVh6TV5NsqeFhcFknJ50QUrFeQQJbqMFuxA
-         s8G6FHJ8/PfkFYZmTf2XxHR7895xVfUWbWmuKwj7Ze48gbtmDHgEtbRfFD5Q51pt8Nye
-         1UF6SX5jRh4Sz9EuzsINyp2hx+JbECMdG8XwhdTPQdQ7yhppm0lOP7kKiMr6raUtSaFZ
-         DQIcvYLf3ju/friFZEMQpqBea/9pqakEO0RmwSizRHWVCF1qsypxYoM15kXiHZN3w5Qk
-         zItw==
+        bh=gxW1wDXHMtreWNpuXkY0QCPS85O4tcKGDXnTtYArlms=;
+        b=LirHGdmJtDIX/tvgBPbVrGnMDysG5lqy3+yiSI3YStVrRGl5l70o9flb5Rbq3XKDgo
+         CcvCMrYwsKgkovH5lI5ipqSTFTIqJWULNaPMmhP8Xa6KNOwGcEL6s0NCV6ncTuekOmrc
+         r7C8DGKWLHUxKPE4THgOJNlikqvV7ST33i/OA66a00RPu7ZFmf2A8jUiQHj9qXb6wa+4
+         7FHsEJs0go1+Noe+F8YbKHrOA5OYbc+bX2IDlVfpn+kcKcRefXsagKJLDzG5kXxlQ4GL
+         c8wd9kyUIl3ZDqe7LJ2DDueOvb6iQuxXr6/bIkT3/Yi7jngTsJdFvyChUbplXF1XcG1f
+         wrig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797430535; x=1798035335;
+        d=1e100.net; s=20260707; t=1797430635; x=1798035435;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=05Y1/ZLaX5n9n6uXQraOqIXdlsdsW6hQl+RlG8Y5QKg=;
-        b=y0+fcoc8qoasgfwKPHJjqRX+Y5CY1cMh9ykgxMDzR/awtPF/pPO+3Q5Sp+G6O6g1lm
-         +P67z+XOsuthk8Pe3yC0Z18fgW5SDd6WMr/zgDdiu2gi+VjbW9Mw2J2s9wg7u5c6eFKf
-         bJH9A9Ug7V7tfa5hL8JPbDSTMIT0IDhZaUZzSzzw9MrWg5LxgAxDSpYZQZQqlMXYh2Bc
-         JHuPmYcKVx6mm2Ye/nIt5VNQbyeWIUyJ1BAobm7otYkgv/TefU05M7EJczfGxkXXJ+e+
-         DlseZLplBAfwCVTn20W3Voz+sAgNENkUogDq3xTVJXYMGQ5GaZw2gSW0wNk3DAg0F5dJ
-         yxLQ==
-X-Forwarded-Encrypted: i=1; AL+hErHT5eq473tTLQqYhbvqA91YXXc8nKtIyVWo+5/kNAEv4qVpjC+g6l0tOZOqOSCHxVMYgA0oEglPJdMjqQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcDrBOVXcYEBnO8QyXo1gO5TOuTIwFnOx/ZU+BRurMvDXPs153
-	auGIz/USSHLlMHC/sbwoPOZgcKq4nANKmOe6J9OWvT0wEqL6vIuSbOsVWADDgJCpRoUENaR8LES
-	JbwxCjwsJPmOj2nZX79UXXdavX/lV+rY=
-X-Gm-Gg: AZFdTZfZzxsiBvu9IHoqajJFsPo83ptKPvGlI7JQ8dC7Nl2/qywy6iFOHYhC5oa/j8B
-	TDJZYykt99wuTC9zAQMKgh7rMN7wEaiekBakqqdpWM1YIkC+XTYFq29HGaKgNbVLwG8jRN6lLHH
-	D6i8it2hHPksAH649pFvQ6A5sAcBp/fk9sHdnCsc5Tn4nnhIdVH55ly6lEdOKk+zhXtqTy86P4I
-	cr8wzqI+GSKjGZjwW6Wy1kKGYb/jS2obhdmziFSHYVPDWneLbL7AU/wrJRD8hueC75A67CIxt8+
-	X43RGceid+uvWl6UlCLZNjP9minwX16ryepxbmtJgFQdhKTuFO0zPftvTW2KFKHJYEK5Jaintsk
-	3lDuydLh3biZa7SgYUWGkAOrPMvLgkBtx1VeQpDaMGgKxpTQjP7Xd7Vc1Irs=
-X-Received: by 2002:a17:907:1c89:b0:c52:5c9b:ffd5 with SMTP id
- a640c23a62f3a-c5675207196mr213117066b.46.1797430534721; Wed, 16 Dec 2026
- 06:15:34 -0800 (PST)
+        bh=gxW1wDXHMtreWNpuXkY0QCPS85O4tcKGDXnTtYArlms=;
+        b=Ksump9yQuGQmxhBy+exg2+dxQMWaWg0Nu/SQFziohn6hY19zMI0Od57Cq0ESu///N4
+         87jPPlBprKwVkUrGvydW9fPaJI7/H21+5sxrW2MBh8sWzr86SvQsws08Vz6YXpzcxOya
+         GP4h6C1AvdVhxB0DcFZd+8Oy3Tlv6FbhptmNtChrCfv/hPUjv+M2moff67njtSthUme4
+         qDEOKxr5fXgbSDDbfta9pCoNw3XdyoKmzgIXcyFTjWjQiQ4XreRiILOoNcDgUEXF7Thk
+         1cOU1Qw0Pz7RQDEubpve8CQg1YE0RiGeY/Qii9eVy/haXgv+8wj790wqra55B4zwpnsV
+         s0Qw==
+X-Gm-Message-State: AB4q+uFHK2IN9nsLJ+Z3GvQ54oicWAlhiSHWwog5UceNxKjEPnM46e8s
+	6MKT+qXeUsin9V3DjPeMIunK1Fn3cg9fUDeag96ZMvsZp4TOyj0PmLp0Pfx1zv8G+sHTISIyont
+	dgo7HNVig+fMicCYcERZAzv49UW4BJWw=
+X-Gm-Gg: AZFdTZegb9XtnjnLlr8V2eiSd4gRiVjsYUSh7O3yckRHYvgoaS1Dh4f5N7c3CedUxY1
+	6YRmCYOYzTy/eDS1U8sYD8ifFjAUofT/CgaQNXmP2dxX/gMTfqO+imIw3earpnwqXopbHkEn7qS
+	kyiBSR2yyCtxAHiPNshmgOPNhfwB6HhBP+vavm40Q1Ssm26/QwSq6lh6AFiQUdArhIMSnUxhVJS
+	imrVB3/c7seD765UhKIZiEWHFn5UPCobxuL++Vaz2j2Td55toyeE9yI9A4nVUhap0bociO/GTZG
+	yllzQOeOrrTJxyP048tJkEzcAHGHiFYNAsP5Li7/YQ0K8mEOlqdyNB37Sr6SGike98Zone9bASk
+	zLmKl5JGxTep5rD5H+1wPH46xSOeHem7083hLBd0YH6e9gkIhKhhKpNEaNxYpWR0D3s0ll02X8z
+	xvy/o=
+X-Received: by 2002:a05:6402:21c6:b0:6bd:2fdd:4d32 with SMTP id
+ 4fb4d7f45d1cf-6ca8fc066demr129452a12.1.1797430634790; Wed, 16 Dec 2026
+ 06:17:14 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -103,141 +103,32 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797287344.git.bvanassche@acm.org> <f0d2efae5acbab57b58c8764ff81646bee7db56e.1797287344.git.bvanassche@acm.org>
-In-Reply-To: <f0d2efae5acbab57b58c8764ff81646bee7db56e.1797287344.git.bvanassche@acm.org>
-From: Tomer Maimon <tmaimon77@gmail.com>
-Date: Wed, 16 Dec 2026 16:15:22 +0200
-X-Gm-Features: Aa3M54o920E7fK14Jc7QGCEfXyvwtE8jYWj5MBascX92C1mnUFZ5IMzHmzYA-oY
-Message-ID: <CAP6Zq1g1bWC3YwsGfGBXVWRqxTCQR23yva8D5T=B4Eiy=--VkQ@mail.gmail.com>
-Subject: Re: [PATCH v2 03/23] hwmon: (npcm750-pwm-fan) Return early in npcm7xx_fan_start_capture()
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
-	Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
-	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
-	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, openbmc@lists.ozlabs.org
+References: <20261215221920.147435-1-killallthehumans@gmail.com>
+ <3b82aae9-2fec-4816-84e7-2d16895d58fc@roeck-us.net> <CAMXKxQA6Qq2YeeXsyGm7Z+V0=vuvcy0NSk1f5U=xACg3xeXcMA@mail.gmail.com>
+ <b75f7ec5-3576-4c54-a6fe-2b3b681f2dd1@roeck-us.net>
+In-Reply-To: <b75f7ec5-3576-4c54-a6fe-2b3b681f2dd1@roeck-us.net>
+From: Darren Horrocks <killallthehumans@gmail.com>
+Date: Wed, 16 Dec 2026 14:17:03 +0000
+X-Gm-Features: Aa3M54oJgeMWOvUtQhe9in2o6nMnzngOEoTtP5nJEGxFWEmm1C9sjs0YswrRVq4
+Message-ID: <CAMXKxQARaqeQdTBH+VOiexPMok2xpY=_OThBtm38WawsysxzWw@mail.gmail.com>
+Subject: Re: [PATCH] hwmon: (nct6683) Add fan control for MSI boards with NCT6687D
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 15 Dec 2026 at 00:34, Bart Van Assche <bvanassche@acm.org> wrote:
->
-> Invert the FAN_DISABLE check in npcm7xx_fan_start_capture() to return
-> early and unindent the function body in preparation for moving the
-> spinlock acquisition into npcm7xx_fan_polling().
->
-> No functional change.
->
-> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
+Sorry, i wasnt aware that section meant that i needed to use my legal
+name. I will resubmit the corrected version shortly
 
-> ---
->  drivers/hwmon/npcm750-pwm-fan.c | 85 ++++++++++++++++-----------------
->  1 file changed, 42 insertions(+), 43 deletions(-)
+On Wed, 16 Dec 2026 at 14:14, Guenter Roeck <linux@roeck-us.net> wrote:
 >
-> diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
-> index 6e7a38a875fe..bda67520ef36 100644
-> --- a/drivers/hwmon/npcm750-pwm-fan.c
-> +++ b/drivers/hwmon/npcm750-pwm-fan.c
-> @@ -268,58 +268,57 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pwm_fan_data *data,
->  static inline void npcm7xx_fan_start_capture(struct npcm7xx_pwm_fan_data *data,
->                                              u8 fan, u8 cmp)
->  {
-> -       u8 fan_id;
-> +       u8 fan_id = NPCM7XX_FAN_INPUT(fan, cmp);
->         u8 reg_mode;
->         u8 reg_int;
->         unsigned long flags;
+> On 12/16/26 00:17, Darren Horrocks wrote:
+> > I am a real person?
+> >
 >
-> -       fan_id = NPCM7XX_FAN_INPUT(fan, cmp);
-> -
->         /* to check whether any fan tach is enable */
-> -       if (data->fan_dev[fan_id].fan_st_flg != FAN_DISABLE) {
-> -               /* reset status */
-> -               spin_lock_irqsave(&data->fan_lock[fan], flags);
-> +       if (data->fan_dev[fan_id].fan_st_flg == FAN_DISABLE)
-> +               return;
+> Oh, please. "bizzehdee" isn't. If you had signed your patch with
+> "Darren Horrocks", there would have been no issue, because then I could
+> at least assume that this is a "known identity" as asked for in
+> Documentation/process/submitting-patches.rst.
 >
-> -               data->fan_dev[fan_id].fan_st_flg = FAN_INIT;
-> -               reg_int = ioread8(NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-> +       /* reset status */
-> +       spin_lock_irqsave(&data->fan_lock[fan], flags);
+> Guenter
 >
-> -               /*
-> -                * the interrupt enable bits do not need to be cleared before
-> -                * it sets, the interrupt enable bits are cleared only on reset.
-> -                * the clock unit control register is behaving in the same
-> -                * manner that the interrupt enable register behave.
-> -                */
-> -               if (cmp == NPCM7XX_FAN_CMPA) {
-> -                       /* enable interrupt */
-> -                       iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TAIEN |
-> -                                           NPCM7XX_FAN_TIEN_TEIEN),
-> -                                NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-> -
-> -                       reg_mode = NPCM7XX_FAN_TCKC_CLK1_APB
-> -                               | ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
-> -                                                              fan));
-> -
-> -                       /* start to Capture */
-> -                       iowrite8(reg_mode, NPCM7XX_FAN_REG_TCKC(data->fan_base,
-> -                                                               fan));
-> -               } else {
-> -                       /* enable interrupt */
-> -                       iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TBIEN |
-> -                                           NPCM7XX_FAN_TIEN_TFIEN),
-> -                                NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-> -
-> -                       reg_mode =
-> -                               NPCM7XX_FAN_TCKC_CLK2_APB
-> -                               | ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
-> -                                                              fan));
-> -
-> -                       /* start to Capture */
-> -                       iowrite8(reg_mode,
-> -                                NPCM7XX_FAN_REG_TCKC(data->fan_base, fan));
-> -               }
-> +       data->fan_dev[fan_id].fan_st_flg = FAN_INIT;
-> +       reg_int = ioread8(NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-> +
-> +       /*
-> +        * the interrupt enable bits do not need to be cleared before
-> +        * it sets, the interrupt enable bits are cleared only on reset.
-> +        * the clock unit control register is behaving in the same
-> +        * manner that the interrupt enable register behave.
-> +        */
-> +       if (cmp == NPCM7XX_FAN_CMPA) {
-> +               /* enable interrupt */
-> +               iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TAIEN |
-> +                                   NPCM7XX_FAN_TIEN_TEIEN),
-> +                        NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-> +
-> +               reg_mode = NPCM7XX_FAN_TCKC_CLK1_APB
-> +                       | ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
-> +                                                      fan));
->
-> -               spin_unlock_irqrestore(&data->fan_lock[fan], flags);
-> +               /* start to Capture */
-> +               iowrite8(reg_mode, NPCM7XX_FAN_REG_TCKC(data->fan_base,
-> +                                                       fan));
-> +       } else {
-> +               /* enable interrupt */
-> +               iowrite8(reg_int | (NPCM7XX_FAN_TIEN_TBIEN |
-> +                                   NPCM7XX_FAN_TIEN_TFIEN),
-> +                        NPCM7XX_FAN_REG_TIEN(data->fan_base, fan));
-> +
-> +               reg_mode =
-> +                       NPCM7XX_FAN_TCKC_CLK2_APB
-> +                       | ioread8(NPCM7XX_FAN_REG_TCKC(data->fan_base,
-> +                                                      fan));
-> +
-> +               /* start to Capture */
-> +               iowrite8(reg_mode,
-> +                        NPCM7XX_FAN_REG_TCKC(data->fan_base, fan));
->         }
-> +
-> +       spin_unlock_irqrestore(&data->fan_lock[fan], flags);
->  }
->
->  /*
-
-Thanks,
-
-Tomer
