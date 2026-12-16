@@ -1,76 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426075;
-	b=AjWLtgAVCL8ZbrjNShF7Ljiaq5wW0goj8Z/ARRfKF7u8oVqOwbs6AH1Hw0dVK4/CK8bX
-	 wiAdu9pqC4Dh0mGNX3lApciTV50LcM+hhQqnryZnZhxAGGqKITaq9S7rqbapYexKRnl5l
-	 ojCigvBLP3wrI3pZbBW7PT/GaikklAEMAsgdBvdm6J1GHPbqc8WQw6mbeYb1QVtKvK52r
-	 zHjjm5X6was14XHXRosbP+/W51nnBD5H1IT05e1hn2xj02Jwuz63FawkbvGlTQd5hyxjx
-	 mson3rlC9SaPXpq3QYma6aVq38ZSh+WwIyjOxaDiR5L5WB9Xx+1jLgxpQsn67mwZAHA==
+	t=1797426818;
+	b=P4aE4RanDTqIvMJBEtmkCKIii1rT1jXp/jeXzFeiT1Bq1ZHWMvypUwVmjAT8iiH7chD2
+	 xgwkBqtGPxzF/3sGt4UVDdLAXVRNMdxufacakDMeBPNZguTPRBGBnmLKEpDRhPSXqdW/f
+	 o9H8oScXUNRCbtZH2Cz0X7V70Q0Yjd8v0Xp//zaUSiLtWvZt8M5PKwNDL0mlNWf1vyngz
+	 54NCuPDznzdzGOsd4vWQXgJWRWt3YO19cKkksxfDVtmBeHxTP0EftSlGawrJhTT1OVHiL
+	 lchH5mRl8traF2ieiPmIEMgtmXsyB5qraL7T1+eqPHAbqmHktyU5nQ0BLaBcKD9vQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426075;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=G1aY7VNwhuBjUmqE0/XT+t1GKGPjhhIQ8xp6Uk7Flzs=;
-	b=AjV1+/6PDdshzfarrDTcXoZ8FpnLLlteh983Rrsqdp0dg3fopXmXQwT8ntGzTtD7Kg4W
-	 qrQHMam1+Iierky/UkV2COGWreFmcKpLoga1KjiWdyB6UGp0Pbs4XD2tsOCzuH8RF12Tt
-	 8SLcXHz4kWI7eFYEadYyLx324nB0cDCFadGPsL+lPOKtJx/ldx8gCgVg69H2Bh+pz8cGo
-	 Zm/giJziAPDjC6bqeEzPVz2XXihz4JDrGTcsplyAr2/ZBgvUyAzCP0fcOU7J6iaUzdsaS
-	 J2oeOzQ3TxhqJJnYrY+yHD9da88c82H/34HdGrvT0Hb85120sqJDcfvYHtJNjC5DeBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426818;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	b=g2xDhMxyH5+7o8bhG9XDrD3Y3qL2undP9H9oo+4kAj0dqejghfLyBrq85P+tPCRSkjl9
+	 FWP4Dl2eHOwormTLBO1w2Di8UGee89BLAq+2hjs2geIh9GjWu4Ad+hZoS8JR4Ji1O0/Rr
+	 ZgirScYLTPgWUhyVp4n0p3Z8Iz0/6szA+BwdSWi3Ppx/7O9iaiF2Uoz9FheGsTQwWu6Ho
+	 ET/njc0SHiYyM5HA3ue5rE370A4JICoT0Ec87Oqhm1h49zzldn5uKb15IkiyvhBKJf5Mq
+	 S0cDovKh6EykDPtLUSl2kr4DvaCWqXKovJjaca6c0FnjJZtp7vaUtRncy20vDSsaNAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mSqZLme6;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB210606A31D;
-	Wed, 16 Dec 2026 13:01:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB210606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64122606A32D;
+	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mSqZLme6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797426074; x=1828962074;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=G1aY7VNwhuBjUmqE0/XT+t1GKGPjhhIQ8xp6Uk7Flzs=;
-  b=mSqZLme6l0jXZMzJaycUKYYUU708xYrrc4pdRLS1LcklKxYjfH/xjeiG
-   diUOV0nP6a8ci8ih1ubH7irctlOluJJoVovaLly9yHW7D6C1TzKuycuXT
-   nLF0PfLpHEOeeonYEDiUOlOdQ0oLk9CQ9cxEUXaq1BU32XKvqeeIQH25Q
-   syto/esyBq7rGMNC5AptjhnTE3xed7n3Clw2uCEo9RzPdZpX4sT99x1M3
-   Y8z5KMdrbzTW/SabqeL7AR5ERCgHHmZIuWumY7fC9+nyS3XgPq8Z3ySCV
-   vSi5RI+CGLkKv/11HdLJ73tq4X7lJZPgXnfELJV9Jg9xqsXu+yCIInH9e
-   g==;
-X-CSE-ConnectionGUID: 0GQ15ANXShS0oId/JQHaOA==
-X-CSE-MsgGUID: Sj3sFGCtRTmCAAjFzGFujA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6467859"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6467859"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:01:14 -0800
-X-CSE-ConnectionGUID: kjm6et3qSJuzcY/8OHs8sA==
-X-CSE-MsgGUID: lvyzfiGfSNKpxpEgLd5veA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17261159"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 05:01:11 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:01:08 +0200 (EET)
-To: Ziqiang Xia <xiazq123666@gmail.com>
-cc: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
-    Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH v4 0/2] platform/x86: Add Emdoor Intel EWMI platform
- driver
-In-Reply-To: <20261214-emdoor-intel-wmi-rfc-v4-0-220a659792f9@gmail.com>
-Message-ID: <cee38fd0-b085-7f67-5a3a-bc1dc1e3af50@linux.intel.com>
-References: <20261214-emdoor-intel-wmi-rfc-v4-0-220a659792f9@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FAA1F00936;
+	Wed, 16 Dec 2026 13:13:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797426817;
+	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HcuZJfotq3W6EGNafS3kXEu4Ztj4OqYkBIOleB6WAoOwMN9e2n39Y1K9fqIrb74w4
+	 Iao0UAYLBY28Z8CA84A5GsbeBCBdHYrsxhjEvfRHrvBNnHBnjM4G9FAw3DyaPPW2b1
+	 Gi/iPUz3/dWqaoVZE+fWKbv5GjS2Gsr9KI0K187/5IxyxhSJkXkQn+qaw4GqMIi7wy
+	 wa2Cj735hzW8SWiVJGiMCvS15NrOq6UHXXaeCE6RfUn5gBH4jo+3bOFXTDwfuFw9uB
+	 Goy8KF/kawnQe2chTb/K7RJZYO1jFCJ8cEwg777WCRAzMUbOoTnVWHmkArDIrbRV6Z
+	 C4WUBfEOxvIPQ==
+Date: Wed, 16 Dec 2026 13:13:25 +0000
+From: Lee Jones <lee@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 06/14] leds: add support for macsmc kbl
+Message-ID: <179681566585.43862.9041056175331497097@kernel.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -80,139 +91,230 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1470246555-1797426068=:1179"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Please review, explain or fix the Sashiko review(s).
+If this is a set, this request includes the other patches too.
 
---8323328-1470246555-1797426068=:1179
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-
-On Mon, 14 Dec 2026, Ziqiang Xia via B4 Relay wrote:
-
-> This series adds a pure-WMI Linux platform driver for the Intel EWMI
-> (\_SB.EWMI) interface found on Emdoor-based Intel laptops, verified on
-> the MECHREVO Wujie 14 2026 (WUJIE Series-Lark4-LNL, Intel Core Ultra 5
-> 226V Lunar Lake, BIOS EM_LNL326_V1.0.19).
->=20
-> In response to review feedback on RFC v1 regarding direct EC register
-> access, v2 removes every ec_read() call and every board/BIOS-specific EC
-> offset so the driver operates strictly through standard ACPI WMI methods
-> (WMCD and _WED(0xD0)) using wmi_driver / wmidev_invoke_method(), gated
-> by WMI GUID and WMCD GVER protocol version 1.0.1.0:
-> - Dual fan tachometers (fan1_input, fan2_input) via hwmon (WMCD GFNS)
-> - Platform profile (balanced / performance) via WMCD GPFM / SPFM,
->   synced with Fn+X hardware profile-switch events
-> - Read-only touchpad_enabled sysfs attribute via WMCD GTPS (0x03/0x07)
-> - Sparse keymap input reporting for _WED(0xD0) hotkey events
->=20
-> Notes on firmware quirks and dropped RFC v1 features:
-> - Legacy WMAA-WMCB methods on this DSDT allocate an 8-byte Local0 inside
->   AML and define CreateField(Local0, 0x20, 0x3F, RES3), aborting with
->   AE_AML_BUFFER_LIMIT regardless of input buffer size; they are unused.
-> - EC temperature sensors (TSR1..TSR4) are dropped because TSR2..TSR4 are
->   already exposed via int3403_thermal (SEN2..SEN4 under \_SB.IETM) and
->   CPU temperature is already covered by coretemp / x86_pkg_temp / TCPU.
-> - fn_lock / win_lock (EC5D 20 ms mailbox race) and auto_power_on (WMCC
->   write-only with EC 0xF5 readback) are dropped so v2 has zero direct EC
->   access and zero per-BIOS DMI tables.
-> - SPFM (0x03/0x0a) arms ZZTT/TIZZ before Notify(IETM, 0x88) and before
->   writing EC5F, so an EC scan during the notify can consume a stale EC5F
->   and return RTNC=3D0 without updating PPMD (or return RTNC=3D1). The dri=
-ver
->   verifies WMCD 0x03/0x09 readback and reissues the absolute mode up to
->   3 times using pure WMI calls.
-> - Sanitized ACPI tables (DSDT + SSDT1..SSDT28, Windows licensing table
->   omitted) and decoded ewmi.mof are available at:
->   https://gist.github.com/winddd666/8f739d1cab5beb503f606093ade10d65
->=20
-> Signed-off-by: Ziqiang Xia <xiazq123666@gmail.com>
+> Add a LED class driver to control the keyboard backlight.
+>
+> This replaces the keyboard backlight support in applesmc.
+>
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 > ---
-> Changes in v4 (thanks to Ilpo J=C3=A4rvinen for the review):
-> - Add explicit <linux/build_bug.h> include for static_assert().
-> - Return -EIO instead of -EPROTO on unexpected firmware values in
->   touchpad_enabled_show() and ewmi_profile_get().
-> - Return -EINVAL instead of -EOPNOTSUPP for out-of-range hwmon channels
->   in ewmi_hwmon_read() and ewmi_hwmon_read_string().
-> - Deduplicate the profile readback check in ewmi_profile_set() with a
->   bounded loop (EWMI_PROFILE_READBACKS).
-> - Move devm_work_autocancel() after devm_platform_profile_register() in
->   ewmi_method_probe() to avoid a teardown use-after-free.
-> - Rename struct ewmi_event *priv to ev in ewmi_event_probe() and
->   ewmi_event_notify() to differentiate it from struct ewmi_method *priv.
-> - Link to v3: https://patch.msgid.link/20261126-emdoor-intel-wmi-rfc-v3-0=
--7dfbb70f04a9@gmail.com
+>  drivers/leds/Kconfig       | 11 +++++
+>  drivers/leds/Makefile      |  1 +
+>  drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
+>  drivers/mfd/macsmc-core.c  | 11 +++++
+>  4 files changed, 114 insertions(+)
+>  create mode 100644 drivers/leds/leds-macsmc.c
+>
+> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+> index 7ec2c8d78..30cd64d41 100644
+> --- a/drivers/leds/Kconfig
+> +++ b/drivers/leds/Kconfig
+> @@ -729,6 +729,17 @@ config LEDS_ADP5520
+>  	  To compile this driver as a module, choose M here: the module will
+>  	  be called leds-adp5520.
+>
+> +config LEDS_MACSMC
+> +	tristate "Keyboard Backlight support for Intel-Macs"
+> +	depends on LEDS_CLASS
+> +	depends on MACSMC_ACPI
+> +	help
+> +	  This option enables support for the Keyboard backlight in
+> +	  Intel-Macs using macsmc.
+> +
+> +	  To compile this driver as a module, choose M here: the module will
+> +	  be called leds-macsmc.
+> +
+>  config LEDS_MAX5970
+>  	tristate "LED Support for Maxim 5970"
+>  	depends on LEDS_CLASS
+> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+> index 4d4b08915..1ef8b970d 100644
+> --- a/drivers/leds/Makefile
+> +++ b/drivers/leds/Makefile
+> @@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
+>  obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
+>  obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
+>  obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
+> +obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
+>  obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
+>  obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
+>  obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
+> diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
+> new file mode 100644
+> index 000000000..095653765
+> --- /dev/null
+> +++ b/drivers/leds/leds-macsmc.c
+> @@ -0,0 +1,91 @@
+> +// SPDX-License-Identifier: GPL-2.0 OR MIT
+> +/*
+> + * Apple SMC Keyboard backlight driver
+> + *
+> + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> + *
+> + * Based on drivers/hwmon/applesmc.c
+> + * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
+> + * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
 
-Please check sashiko's comments.
+Most new drivers have origins in others.
 
---
- i.
+This is not generally required.
 
-> Changes in v3 (thanks to Ilpo J=C3=A4rvinen for the detailed review):
-> - ABI doc: update KernelVersion from 7.4 to 7.5.
-> - Replace EWMI_FAN_COUNT with ARRAY_SIZE(ewmi_fan_labels) and add explici=
-t
->   headers (<linux/array_size.h>, <linux/dev_printk.h>,
->   <linux/devm-helpers.h>, <linux/stddef.h>).
-> - Use __free(kfree) with in-place declaration for the WMCD reply buffer.
-> - Replace magic numbers (WMCD groups/commands, profile modes, event codes=
-)
->   with named defines.
-> - Switch mutex_init() to devm_mutex_init() and INIT_WORK() to
->   devm_work_autocancel() with proper error handling.
-> - Move version-query error handling inside scoped_guard(mutex, ...).
-> - Use 1-based retry counter in ewmi_profile_set() to drop + 1 adjustments=
-,
->   align ewmi_hwmon_read_string() early-return flow with ewmi_hwmon_read()=
-,
->   relocate the profile skip comment, and add blank lines / braces for
->   multiline blocks.
-> - Populate semantic keycodes (KEY_RESERVED, KEY_KBDILLUMTOGGLE, KEY_FN_ES=
-C)
->   on KE_IGNORE entries in ewmi_keymap[].
-> - Link to v2: https://patch.msgid.link/20261123-emdoor-intel-wmi-rfc-v2-0=
--3f4a03095f2e@gmail.com
->=20
-> Changes in v2:
-> - Drop RFC prefix.
-> - Remove all direct ec_read() calls, ACPI_EC dependency, and per-BIOS
->   DMI/EC offset tables (drop temp_regs, fn_lock, win_lock, and
->   auto_power_on / WMCC driver).
-> - Keep the driver strictly pure WMI (WMCD + _WED(0xD0)) using WMI GUID
->   matching and WMCD GVER (1.0.1.0) protocol version validation.
-> - Update ABI documentation, Kconfig, and commit descriptions accordingly.
-> - Link to v1: https://patch.msgid.link/20261113-emdoor-intel-wmi-rfc-v1-0=
--d77ecf23693b@gmail.com
->=20
-> To: Armin Wolf <W_Armin@gmx.de>
-> To: Ziqiang Xia <xiazq123666@gmail.com>
-> To: Hans de Goede <hansg@kernel.org>
-> To: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
-> To: Guenter Roeck <linux@roeck-us.net>
-> Cc: platform-driver-x86@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-hwmon@vger.kernel.org
->=20
-> ---
-> Ziqiang Xia (2):
->       Documentation: ABI: testing: Add emdoor-intel-wmi sysfs ABI
->       platform/x86: Add Emdoor Intel EWMI platform driver
->=20
->  .../ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi  |   7 +
->  MAINTAINERS                                        |   7 +
->  drivers/platform/x86/Kconfig                       |  16 +
->  drivers/platform/x86/Makefile                      |   1 +
->  drivers/platform/x86/emdoor-intel-wmi.c            | 562 +++++++++++++++=
-++++++
->  5 files changed, 593 insertions(+)
-> ---
-> base-commit: 5680519168f65666d2c03cc6ed8fe2b7052aee12
-> change-id: 20261113-emdoor-intel-wmi-rfc-2173530b3df6
->=20
-> Best regards,
-> -- =20
-> Ziqiang Xia <xiazq123666@gmail.com>
->=20
->=20
---8323328-1470246555-1797426068=:1179--
+> + */
+> +
+> +#include <linux/leds.h>
+> +#include <linux/mfd/macsmc.h>
+> +#include <linux/platform_device.h>
+> +
+> +struct macsmc_led {
+> +	struct led_classdev cdev;
+> +	struct apple_smc *smc;
+> +	u8 brightness;
+> +};
+
+The LED core already maintains 'cdev->brightness' and uses it as the
+default when 'brightness_get' is not provided.  Can we drop this field
+and macsmc_led_get_brightness() completely?
+
+> +
+> +static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
+> +{
+> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
+> +
+> +	return drv->brightness;
+> +}
+> +
+> +static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
+> +{
+> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
+> +	int ret;
+> +
+> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	drv->brightness = value & 0xFF;
+> +
+> +	return 0;
+> +}
+
+Since 'max_brightness' is 255, 'value' will never exceed 0xFF.  With
+'drv->brightness' removed, this can simply be:
+
+    return apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), value);
+
+> +
+> +static int macsmc_led_probe(struct platform_device *pdev)
+> +{
+> +	struct macsmc_led *drv;
+
+This should be called ddata or led everywhere, depending on what it is.
+
+It looks like it's per-led to me, so 'led' is fine.
+
+> +	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
+> +	if (!drv)
+> +		return -ENOMEM;
+> +
+> +	drv->smc = dev_get_drvdata(pdev->dev.parent);
+> +
+> +	drv->cdev.name = "smc::kbd_backlight";
+> +	drv->cdev.max_brightness = 255;
+> +	drv->cdev.brightness_get = macsmc_led_get_brightness;
+> +	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
+> +	drv->cdev.dev = &pdev->dev;
+
+devm_led_classdev_register() allocates and sets 'cdev.dev' internally.
+Setting it here will just be overwritten.  Also, could you set
+'LED_CORE_SUSPENDRESUME' in 'cdev.flags' so the LED core handles suspend
+and resume for you, allowing you to drop macsmc_led_resume() and
+'macsmc_led_pm'?
+
+> +
+> +	platform_set_drvdata(pdev, drv);
+
+Ah so 'drv' isn't per-led?  In which case it should be ddata.
+
+> +
+> +	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
+> +}
+> +
+> +static int macsmc_led_resume(struct device *dev)
+> +{
+> +	struct macsmc_led *drv = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	return 0;
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
+> +
+> +static struct platform_driver macsmc_led_driver = {
+> +	.probe = macsmc_led_probe,
+> +	.driver = {
+> +		.name = "macsmc-led",
+> +		.pm = pm_sleep_ptr(&macsmc_led_pm),
+> +	},
+> +};
+> +module_platform_driver(macsmc_led_driver);
+> +
+> +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
+> +MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
+> +MODULE_LICENSE("Dual MIT/GPL");
+> +MODULE_ALIAS("platform:macsmc-led");
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index 6567d2f1f..bc4200f57 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
+
+This does not belong in this patch. Please break it out.
+
+> @@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
+>  	MFD_CELL_NAME("macsmc-power"),
+>  };
+>
+> +static const struct mfd_cell apple_smc_acpi_led[] = {
+> +	MFD_CELL_NAME("macsmc-led"),
+> +};
+> +
+>  static const struct mfd_cell apple_smc_acpi_light[] = {
+>  	MFD_CELL_NAME("macsmc-light"),
+>  };
+> @@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
+>  			if (ret < 0)
+>  				return ret;
+>  		}
+> +
+> +		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
+> +			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
+> +				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
+
+Please use 'PLATFORM_DEVID_NONE' instead of magic '-1'.
+
+> +			if (ret < 0)
+
+if (ret)
+
+> +				return ret;
+> +		}
+>  	} else
+>  		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
+>  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
+> -- 
+> 2.55.0
+>
+>
+
+-- 
+Lee Jones
