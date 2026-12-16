@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428551;
-	b=DhtozYA6t9Pf4wrMcTU7qwPbMFHeevtM0+yFzpSljXganR42GizLn8uKnCzOMTAjmhlJ
-	 5sBxXSJ6kdqWHQ1pYHbRrREBcNmsCVpKSLN4ONAqHTmuIBeVJUdYAG49jIhET9suwoTJC
-	 Y9VOkGhvbyaw432VuQ3mJEy8VzShwic2Cvk3kApv+s0JhCSAq1GcWXNHk/CMeqNLOckEu
-	 ehf7jnN837eFNUhwxfcoRJoTKp6mmF1KeIk/xhyWd54lpteH/plF36naS495MUuTUGpNk
-	 76gOsQ6baNisRDl2rnVania41ZzWgfxSYgvl8LXqlfBfKdy5ci1EK1nuztrY7FH7tsw==
+	t=1797428730;
+	b=O4X0YDP/0KmLJMcSNf4io8jxS1kwgIA30JVGzQXQjYj6kWDz2rkKcpWiyYoRz6lkfSAV
+	 9tr1e4UcNBEgBqqxkfqs339WNKMUmxkaWLElmdtFEgWsHfG0zkH/ETXV4QitPrI48hHCd
+	 NJYxGiXH8ZZSjFKmh7ricNhzlhMzBjuKS6fWqqHtecU1JPQ4g+2qbav0dMOaD1PvmSXoB
+	 xHYbVxPK0wK3feey9iMaIGQs3xAi42sGZTCnJfpGZC7rmnWHYIFnH7D5ffSx1lT5F6fAY
+	 AxYG1XD/z5ACuFMNlpsAnO09+WQFVSd81aMGZUiitj68GKuCIQxeMxPlgzp6EGaYkMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428730;
 	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cz+XhX5pQsdWBZ9qTJKT+AUvsNCWUwrtvWFauAjkxUM=;
-	b=vTc0TUB5YH8+NRgjOtU2tE6uteQQwPvIAjFSeCfUrUvPmsUEkbIV4rtjvFdw0ZboZNnG
-	 +5D0zOAxSFk9Opz2rLzOvUXt5a05Oz2iW/HIbUo9HswaB18m//gTVK1KWrVvUWleNP6Tq
-	 raNqsTzKz6RHbxSYEQDqZRRGWCos6w7p0CpD2Vdc/miFBAsqeRo9zt3L+/ZJHWfqPPDeQ
-	 JcnLrJvJfi2wcGznaf4isVXsHxq9Z+3ehflLiDlNvHcVJp2JboPRubA/7q/rJaao5tl0n
-	 sYSSu8TShI1+3EmCUeTtqrOlPJGQxxfDtc3lTeGpjkYDbX6yhKYDSBwZyY38Uwg0KUA==
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XKTH5npkiIAHRQOgQr1wxp8DqxB8jgcOJtTZ0I0Zaps=;
+	b=iVPaE7Uq5MhhzDonr2tsJ0GjF/5LQLZZxg1YrgFZXZMxqV93qoBH+SlgcRB7vmK+nce6
+	 WegJowpyJxZ58oTJvj53mWim0RA54ZI5/jXR4+VfwnrfLVoxAL6Q/qzul71SPOytwfcnZ
+	 eC4CO87RqelI90CwWqq8/jHnqA6APPV6SO0/oUVLhaaeGT/aT43a1twZ8XP9nOWbezY4X
+	 yUndrjyvrJd8dzPiQrqs1Vw4HGmzDW9cyKPf95Gdab2b1vDxh1+E+ClUlPned292CIJNM
+	 g2DQTzZBWtuDQ1o3ml11I/m5OndUSTbWXMO4GNFOyQbXIuLXyo/3W7gda4Ez0wSSbaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mfthesun.ru;
 	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=OD0OXCtK;
-	arc=none smtp.remote-ip=51.250.60.163
-Received: from forward103d.mail.yandex.net (forward103d.mail.yandex.net [51.250.60.163])
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=WKrRqaCg;
+	arc=none smtp.remote-ip=31.44.14.18
+Received: from forward502d.mail.yandex.net (forward502d.mail.yandex.net [31.44.14.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9048A606A321;
-	Wed, 16 Dec 2026 13:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9048A606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F889606A320;
+	Wed, 16 Dec 2026 13:45:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F889606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=OD0OXCtK
-Received: from mail-nwsmtp-smtp-production-main-84 (mail-nwsmtp-smtp-production-main-84.yp-c.yandex.net)
-	by forward103d.mail.yandex.net (postfix) with ESMTPS id 2CBDCC0073;
-	Wed, 16 Dec 2026 16:42:18 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-84 with ESMTPSA id BgZRFiVXiiE0-Qh0QOGmF;
-	Wed, 16 Dec 2026 16:42:17 +0300
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=WKrRqaCg
+Received: from mail-nwsmtp-smtp-production-main-71 (mail-nwsmtp-smtp-production-main-71.yp-c.yandex.net)
+	by forward502d.mail.yandex.net (postfix) with ESMTPS id 537C9C01B4;
+	Wed, 16 Dec 2026 16:45:21 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-71 with ESMTPSA id IjZ1ngVYrSw0-VobngfIx;
+	Wed, 16 Dec 2026 16:45:20 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797428537; bh=cz+XhX5pQsdWBZ9qTJKT+AUvsNCWUwrtvWFauAjkxUM=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=OD0OXCtK8wuawvsupEOhPTzyyRYn3avpYkudmOIlipoNW6N7J/6c+QtsfXa9aLgsY
-	 s8m/2RuYv6AWExKGwZYL5IA2ZUc04voUChAKfcBBEvQVCOTlWPg6DjWewW2QP055qu
-	 aNwfPZhFctczr5k5DO53IF1TKcXia6eBD/AxtGzw=
-Authentication-Results: mail-nwsmtp-smtp-production-main-84; dkim=pass header.i=@mfthesun.ru
+	t=1797428720; bh=XKTH5npkiIAHRQOgQr1wxp8DqxB8jgcOJtTZ0I0Zaps=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=WKrRqaCgQwlViBQlkbKqCQiPjuWTQNF/3VK6xcssQ0PUTasPDgY/FUsQ2gt7CrRzj
+	 +i5lNzzw6gpjPxl1Wcl4VvoyYiwFXmrJPju3DBGLkkt7pAZaaTs1vRTeBV3UVM5Rf3
+	 P4OLqMthFn2RnGgSG37+zd74SIq32YBOixZSDWAk=
+Authentication-Results: mail-nwsmtp-smtp-production-main-71; dkim=pass header.i=@mfthesun.ru
 From: Denis Yakovlev <denis@mfthesun.ru>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -58,10 +58,12 @@ Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v10 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
-Date: Wed, 16 Dec 2026 16:42:06 +0300
-Message-ID: <20261216134211.61142-1-denis@mfthesun.ru>
+Subject: [PATCH v10 1/5] platform/x86: huawei-wmi: reorder probe and error cleanup
+Date: Wed, 16 Dec 2026 16:42:07 +0300
+Message-ID: <20261216134211.61142-2-denis@mfthesun.ru>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216134211.61142-1-denis@mfthesun.ru>
+References: <20261216134211.61142-1-denis@mfthesun.ru>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,89 +77,82 @@ Content-Transfer-Encoding: 8bit
 
 From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
-WMI/ACPI features in huawei-wmi and honor-fmi:
+Initialize features before installing WMI input handlers and remove
+installed handlers and initialized features when input setup fails.
+Record whether HWMI_METHOD_GUID was present so the unwind path stays
+consistent with what probe initialized. This keeps probe and remove
+cleanup symmetrical in preparation for additional DRA-XX keyboard
+features.
 
-1. Reorder probe and error cleanup without changing existing behavior.
-2. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
-   and KEY_TOUCHPAD_OFF.
-3. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
-   with hardware-change notifications (0x2b1-0x2b4) and the stop_timeout
-   sysfs attribute (\GKBT/\SKBT) with ABI documentation.
-4. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
-5. Add DRA-XX to the existing drivers/hwmon/honor-fmi.c driver, using
-   the direct ACPI \GFNS interface shared with FMI-XX.
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ drivers/platform/x86/huawei-wmi.c | 34 +++++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
-Changes in v10:
-- Rebase onto pdx86/for-next (including commit 9568b9489 "platform/x86:
-  huawei-wmi: Add keyboard backlight support").
-- Reuse HWMI_BUF_SIZE, struct huawei_wmi.kbd_cdev and
-  huawei_wmi_kbd_backlight_setup(), keeping the existing \GLIV/\SLIV
-  quirk path intact alongside \GKBM/\SKBM probing.
-- Cache wmi_has_guid(HWMI_METHOD_GUID) in huawei_wmi_probe() so the
-  err_input unwind path stays consistent if acpi-wmi is unbound in
-  parallel (Sashiko review).
-
-Changes in v9:
-- Split probe/error-cleanup rearrangement into a separate prep patch.
-- Name the keyboard event range and the raw value/argument offsets.
-- Use get_unaligned_le16()/put_unaligned_le16() for timeout values.
-- Replace the custom timeout parser with sscanf(), preserve strict
-  trailing-input validation and reject the unreachable day suffix.
-- Add the required includes, remove unnecessary initializations and use
-  longer brightness variable names.
-- Set LED_RETAIN_AT_SHUTDOWN on platform::kbd_backlight so shutdown/unbind
-  leaves the EC backlight state untouched.
-
-Changes in v8:
-- Drop LED_CORE_SUSPENDRESUME and leave the keyboard EC state untouched
-  during suspend/resume. Testing showed that the firmware itself preserves
-  HIGH, OFF and the raw AUTO mode across s2idle.
-
-Changes in v7:
-- Let LED core manage suspend/resume through LED_CORE_SUSPENDRESUME.
-- Do not touch led_access or cached brightness from the WMI notification
-  handler.
-
-Changes in v6:
-- Use the public led_classdev_suspend() and led_classdev_resume() helpers
-  instead of direct workqueue access.
-- Preserve the raw EC mode through the LED brightness callback.
-
-Changes in v5:
-- Add DRA-XX to Documentation/hwmon/honor-fmi.rst.
-- Add Nikita Dubrovskih, the honor-fmi maintainer, to Cc.
-- Replace the malformed standalone Webmail messages with a complete series
-  sent using git send-email.
-
-Changes in v4:
-- Move GFNS fan support to the existing drivers/hwmon/honor-fmi.c and
-  preserve the honor_fmi chip name, avoiding a competing hwmon ABI.
-
-The platform_profile patch remains separate from this series in favor of
-Fuwei Xie's v5 implementation, which has been tested on DRA-XX.
-
-The v10 series has been compile-tested against pdx86/for-next. The timeout
-parser passed 20 valid/invalid test cases. The unchanged PM behavior was
-previously tested on DRA-XX with HIGH, OFF and raw AUTO across s2idle.
-
-Link: https://lore.kernel.org/all/20261216053053.22756-1-denis@mfthesun.ru/
-
-Denis Yakovlev (5):
-  platform/x86: huawei-wmi: reorder probe and error cleanup
-  platform/x86: huawei-wmi: add touchpad toggle keys
-  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
-  platform/x86: huawei-wmi: add refresh rate toggle key
-  hwmon: honor-fmi: add DRA-XX fan support
-
- .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
- Documentation/hwmon/honor-fmi.rst             |   3 +-
- drivers/hwmon/Kconfig                         |   4 +-
- drivers/hwmon/honor-fmi.c                     |  10 +-
- drivers/platform/x86/huawei-wmi.c             | 291 +++++++++++++++++-
- 5 files changed, 300 insertions(+), 20 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
-
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 59b3f7d9d..ac20ff53d 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -962,34 +962,50 @@ static const struct wmi_device_id huawei_wmi_events_id_table[] = {
+ static int huawei_wmi_probe(struct platform_device *pdev)
+ {
+ 	const struct wmi_device_id *guid = huawei_wmi_events_id_table;
++	bool has_method_guid = wmi_has_guid(HWMI_METHOD_GUID);
+ 	int err;
+ 
+ 	platform_set_drvdata(pdev, huawei_wmi);
+ 	huawei_wmi->dev = &pdev->dev;
+ 
++	if (has_method_guid) {
++		mutex_init(&huawei_wmi->wmi_lock);
++
++		huawei_wmi_leds_setup(&pdev->dev);
++		huawei_wmi_kbd_backlight_setup(&pdev->dev);
++		huawei_wmi_fn_lock_setup(&pdev->dev);
++		huawei_wmi_battery_setup(&pdev->dev);
++		huawei_wmi_debugfs_setup(&pdev->dev);
++	}
++
+ 	while (*guid->guid_string) {
+ 		if (wmi_has_guid(guid->guid_string)) {
+ 			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
+ 			if (err) {
+ 				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
+-				return err;
++				goto err_input;
+ 			}
+ 		}
+ 
+ 		guid++;
+ 	}
+ 
+-	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+-		mutex_init(&huawei_wmi->wmi_lock);
++	return 0;
+ 
+-		huawei_wmi_leds_setup(&pdev->dev);
+-		huawei_wmi_kbd_backlight_setup(&pdev->dev);
+-		huawei_wmi_fn_lock_setup(&pdev->dev);
+-		huawei_wmi_battery_setup(&pdev->dev);
+-		huawei_wmi_debugfs_setup(&pdev->dev);
++err_input:
++	while (guid > huawei_wmi_events_id_table) {
++		guid--;
++		if (wmi_has_guid(guid->guid_string))
++			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
+ 	}
+ 
+-	return 0;
++	if (has_method_guid) {
++		huawei_wmi_debugfs_exit(&pdev->dev);
++		huawei_wmi_battery_exit(&pdev->dev);
++		huawei_wmi_fn_lock_exit(&pdev->dev);
++	}
++
++	return err;
+ }
+ 
+ static void huawei_wmi_remove(struct platform_device *pdev)
 -- 
 2.53.0
 
