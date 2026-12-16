@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430462;
-	b=08YoM6UJ11Q7yugCsQDsSkCXc3lqx/g1x6BP/EcB26IZlwE5B5rPZwppcFEM/3Vz2ny7
-	 F/7w63Vv5sECHlA/Lv7vKJz0kyLc8jS/bbn5RS9iU3C3yLuyRtGLO+rqDN2QiC8jtt3RC
-	 z5Sa1UqniVU/RgRQ9EZgOTrs+TaREKKfbNWXBrdTLUDvYB1oADGGQHXtc6CaKbSUoUEt1
-	 pmo7oaE6oBLCkNa2OdwJN712DcOcsA60Ar5YlhZUzz5Aeu/AKUEHkfoNsTWOHiBzoeFla
-	 iu+JQUnrPcOk25KjzoUq5fSXnikbNHPWxkwmPzDfpnlbAdDft/HPemDTlbVSEj8/OxQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430462;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=lhSG42ELcaSrCX0GD/Pd4fyA1zuU5BFEH+8bhyfcjy4=;
-	b=1jOAa8bPeKfutsRyUDEbdwCq9tzjcUNV4PsxFE7J5RS0tmwzFheBElJLl95yd26434Y/
-	 dZnVXJqRBHiuq77rk+Fy131nRYeS8h8j5Eju43a5xW8J8leD16NFgtk2UhaAw4vs4iPDa
-	 ZqMm5UnM50mIVflwlDw/yyGn+Sirtm6uzSQH7LqSh4BppRqR1os+WcKfJDJMaNsV+e7VZ
-	 0GL+f9Xcc7T06HfsfWq0AadqiEWepOMf5S+uJcelzdRwDPBQwE4tICpcoPLFFMlbxOMmW
-	 22B2j9v8sypUGO6nr6O4nLW3ltY0h+mn7NYhCfR3lW6QJ233sE4LFOyqqJaXvs/2lKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=VhUlGBCS;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797430466;
+	b=AyFEC4uDBksj7S14GLXXaSKxlN/HAUQ4EExKdlFWv2LczGJtVg+O6qHyCL2XozX+fV48
+	 WMgjRj1qnzS6NU8g5IrfbPuh+RtnAXWeOiJ3dYlWOUovB5Z8Xk1H9Ybj0xa4eWOYObH78
+	 ZkdlC4zDsIMDaQFsbqmJlbErHJRnv9oANz3rq5lEFqQXmbq5ScFEVFgj4XPDYJJr6Y5pp
+	 vAxUcfiBD9++oI/BoMtKeNtsUh/hF0I7O94P/XTXbRVbojQsRI/SlRx9De59RZMrr/lo3
+	 +Ftermu2/uXjF8NwmapKvYSt3sqNMn8WtxcFl44xzS8LhntxXuGOCbNWtBGJ7ZWl5SA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430466;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=GUzjXcKTaBpicQlBf76YquaXq4GzjmQbPNlQYLMHY0I=;
+	b=yy4xg/SElYY5HHavjoCR2ZNKWomcG0bsYTt0S35sB1Dtxz2tdvsQSn+tk+9nQoqd3LY0
+	 DVoxDBJ8EVnQ51iUfztFgGFOIw5L4uUk4FbkBsm78pH64aZ+BU7H6jhbKFwiSW39t64hO
+	 imi2mZ0zB55YxxZxEgKe2hdQPUY29+7JVs1rMK6W4hqo844p0kP3MkrjX9L2lRimsZTD2
+	 UsxgCczy3sSlsHqIwzvRovOCMh0YDRiT4LugpKdcn6HBViZVP5oA6UDzhYfVyM8ubbIP0
+	 VLQ+9rqv3UDl0nEWSvKxMEUbXFoiT8BPvUdlZJgynxqIM94cwNB4FBkcev0VthAmPeA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=on0gzoI3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439A1606A321
-	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 14:14:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 439A1606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B14606A320
+	for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 14:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B14606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=VhUlGBCS
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id dbV7x8D9iX1kwdplsxsxpx; Wed, 16 Dec 2026 14:14:20 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dplrxJmU5DPUgdplsxuWS2; Wed, 16 Dec 2026 14:14:20 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b229cbc
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=z6O8WMw26G3yiNkYEc0A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=lhSG42ELcaSrCX0GD/Pd4fyA1zuU5BFEH+8bhyfcjy4=; b=VhUlGBCSyKM1
-	RxbL7AxT26+inXdppXOOfRbUREdUoSCd/SNrHppBuCmWHmOnqG/z5hItoU6/uV752ZNkdtm8y+yV6
-	cIedzTgf4mrG620AMNX/t7OBvrDAT31dprVxQFyAKd979/N2ib44XHW9Z2G6CqJItIf4tU2kZ/Syp
-	Lm6PBuJuac2IKrf7awysVWRfA2RcxjPlDpQjCIQpT5wmwDpVVlsNTE5CnYSUiXSGiv4OAVfQHpqiq
-	rkK3T11bxdGwHNyCW9SiPXJelh85ZSI+rxnnMwL6z2ER8F2fUFnm7huNvExvoGQsCROadzhYYk8Yj
-	0mcc6L2QF+3hxqpKVrCRDQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53048)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdplr-00000002FMn-01c8;
-	Wed, 16 Dec 2026 19:44:19 +0530
-Message-ID: <b75f7ec5-3576-4c54-a6fe-2b3b681f2dd1@roeck-us.net>
-Date: Wed, 16 Dec 2026 06:14:16 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=on0gzoI3
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5588e01920so13956766b.0
+        for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 06:14:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797430464; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QY/pkf3Lh1u1Skm/Vto1qVpdxX97Su8OPc1Tw7ELpqkn85JpPsHhKAB5VWLdqzBNAb
+         Y9qdATnijSMrHXsPrzMp7qXi65tgJK1qwpQCXA+Kq0ibs+NUw/TJm0fg+Lc9B2NJm1M8
+         Ou4oBXZRnd9BC1u6x0z/0kTOzU1XIrc/ZK9vS6QVkrvGzWxCahHN/1AmyhhP2tcnWY9J
+         Dh+zk6+vr+NenTV8tp914RUFg5fpKDsjHVQdodiFCaLLjUUq1oqgWAVI81/u6ITzUeR/
+         guJZCH+/L5bXrMabcGh2tYUaxc00EnFpsc+993w3rfK82Vl1enw+jq7YR0CQ0NhSDdd5
+         iFGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=GUzjXcKTaBpicQlBf76YquaXq4GzjmQbPNlQYLMHY0I=;
+        fh=5KQPWMcr1KHLmMZrlvsU+XnQ67rgcHzYos324pH7P+Q=;
+        b=YzsmDkw3AHFWKAFC1lZjUfc7B4EmC2Z0UIdzCNYy/UWApjaM9q4YhZJ7ICI3HvHdNH
+         ljNkrFhP7PKCju85+xX+/Bcn6uH9LyoFcuurvqrspLo6vG3yaPTHGp5bn1jBLsnlINss
+         RN4ZnO25JMMOxVTMEI3bO356NimgxNn77ryBBcMucMVhtcRXsMRlck/y5n5SoihRp89K
+         USUsunZY/Ol46XTOmT2pAvfPc+4YFw1BT8G1nNTSOQ4/uphbRUIW5bN2HMAZBj0iDbfi
+         1ZBPzBPQ/oQurbb7LmU9lWA49x7dGrOVMYXw7ztQwxvXgJaTtrMxUmjxcQsI9VSYhzil
+         HoPQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797430464; x=1798035264; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GUzjXcKTaBpicQlBf76YquaXq4GzjmQbPNlQYLMHY0I=;
+        b=on0gzoI3BHclqtWXTfIOrjPgcZxZUAgEYg+G9msDKfWZSp0dzKyWvc01ycu/w9JVtV
+         yERN0OwUixhk/p0jPOfEbhktcICykhMXkV6USSfGxIE88ETV43kX6SysvTF/cpHSr516
+         VfrGkAhQ0KPc4dwzKgGuAJPITSmOT1ui9GbCRIdjm0WfqGhajqakuXyPnrfLXbKNJRJs
+         VP5Q4tgEQWLZc9DfakQdRkBMrraqPq+o9pJPyx15OhaATQAvRrs+9KLh5ioEfFZiDMqY
+         jiqs3m/Bv/U0oo5A9AdgElyvmnY+VDg1zdN7AABYxgjl/aCF1gjvO/sPkaucX1txBDVB
+         MgXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430464; x=1798035264;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GUzjXcKTaBpicQlBf76YquaXq4GzjmQbPNlQYLMHY0I=;
+        b=KcRyRMf4Ug99OXwyVor9bHSryzEPrbpbmimLPPMXD80tfcHltRws3Gr12FbgpKbowr
+         RWO/IWRA+DTHWiOPw3buibu5oohi2xIr8l6MxVLgMPElFbPcJ+N4VyOAZ6BXEoxXq7v7
+         gKfePZ3Fepkd27Ig1DjkD3+oTf1EV57pkPKk33app1W5Tgx74+g50ELiEHUf04rLaYcd
+         YYpASxtv/jRX0AHHjaQ8b4EgHpZ0aMHVSKweyMfIWcP4x9ngBuhXmDSEvMnhtAcU8eO9
+         5sU/NeBduEFBtbPVrHueB1lX7t+NxBg7GwjqYkMff8VHhy2EYmKIEqK3RoKw4XEJQiFD
+         QQLw==
+X-Forwarded-Encrypted: i=1; AL+hErEhzdgh9Q2siIlcayedT4VwpNTZSrj3cq81rsjDW4KvrsG05U5pwe5AHIfIUncOntHZyJATSn7XJsaurQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxxG0MWuam6Nlif5qi9OeKZJg+JOXiggq87QAApO0xb9xJE+Cf
+	gXtradapv1Acf5ZkIwz3zImF9yddWNEyju8oo8iNO3QCdHNGwVR47UTnFGK0aYAhP9dwrUzXZZP
+	BV/dPwBy3SngLiDb9YyLcyf/MiH5JTRg=
+X-Gm-Gg: AZFdTZeP/tReIwtL5daBZ9k5rY29LHaN/0UWQKd1oTdzlE/+2PIsfpkGsdbVG+Fl2DT
+	2mMjOaunUSJ6ddQrmOVPmmT8L+JPHzII/BtYO4KRP1+01Y7VtgT0yDXBYbtKfppQBoZyivTYQ9S
+	ieY8XKYBGS1N+vGDG8mmv/HcQUQFZuUtJIKwNw8CvTe2+QIPeydXP0hfwwlmshMjrTeABNhDDPl
+	7dGlnCUPIfRDBxTyvzjBQ8tu8kMX+C8bPPt9k85cTV6AgHSVTmwhjsj5AuBzL6gIf1PDAPrUkgB
+	tAgj6IQ3OkKc9Ei1E8W8EHYft7AAsXIqQEC0BqsYUJmPNRVBjeszpaU4bdjUpgEdEJ7SZHXU8EZ
+	K2tq0djZ/532I/w8xmEZtjLqU3RHPyCyssWd2wrCx3N3V79GWiRPopzVvQ14=
+X-Received: by 2002:a17:907:1c81:b0:c2e:7fe7:2898 with SMTP id
+ a640c23a62f3a-c569105c16cmr9693666b.12.1797430464046; Wed, 16 Dec 2026
+ 06:14:24 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,92 +103,83 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: (nct6683) Add fan control for MSI boards with
- NCT6687D
-To: Darren Horrocks <killallthehumans@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
- linux-doc@vger.kernel.org
-References: <20261215221920.147435-1-killallthehumans@gmail.com>
- <3b82aae9-2fec-4816-84e7-2d16895d58fc@roeck-us.net>
- <CAMXKxQA6Qq2YeeXsyGm7Z+V0=vuvcy0NSk1f5U=xACg3xeXcMA@mail.gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CAMXKxQA6Qq2YeeXsyGm7Z+V0=vuvcy0NSk1f5U=xACg3xeXcMA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdplr-00000002FMn-01c8
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53048
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLP6k85oeHjPjdAeOhG/8msE9IdZ69iLcBzJCO6jXBA3NtVf5yTMr0o57PyWKT87xG0DExSeDDgvRfzLwiY8GhTb1Z61ixYck0lG7wJfehJZK6OtmQdQ
- DG/HiuhEIjzZ/VTUhfoDTFzUgdpebYb/2DDQgBgTgdmsMJlekX9o80POQ/pHvaTehk1/Kgv51pAxa0dpTzmzAAyS6u0eLvyRSwVk7AK12uBIHZzpPwRyhzP2
+References: <cover.1797287344.git.bvanassche@acm.org> <9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org>
+In-Reply-To: <9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org>
+From: Tomer Maimon <tmaimon77@gmail.com>
+Date: Wed, 16 Dec 2026 16:14:12 +0200
+X-Gm-Features: Aa3M54o424VmYzSu47P757VBBxW61AidN_UEmkYZyS50saJ_w91qYsVDgtyccJc
+Message-ID: <CAP6Zq1g44enfmWf4H68j10ir3DnUepyBNM0OJFoUzH44w8STKg@mail.gmail.com>
+Subject: Re: [PATCH v2 01/23] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
+To: Bart Van Assche <bvanassche@acm.org>
+Cc: Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Avi Fishman <avifishman70@gmail.com>, 
+	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, openbmc@lists.ozlabs.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/16/26 00:17, Darren Horrocks wrote:
-> I am a real person?
-> 
+On Tue, 15 Dec 2026 at 00:34, Bart Van Assche <bvanassche@acm.org> wrote:
+>
+> npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
+> formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
+> module loop, and passes that pointer to devm_request_irq(). Because
+> request_irq() stores the `devname` pointer directly in `irqaction->name`
+> without copying the string, every loop iteration overwrites the buffer
+> and returning from npcm7xx_pwm_fan_probe() leaves all eight
+> `irqaction->name` pointers dangling on reused stack memory.
+>
+> Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
+> dereferences those dangling stack pointers and exposes corrupted stack
+> bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+>
+> Remove the stack buffer and allocate a persistent per-IRQ string with
+> devm_kasprintf() inside the loop, returning -ENOMEM on allocation
+> failure. Because devres releases resources in reverse registration
+> order, devm_request_irq() frees each IRQ before devres frees the
+> corresponding devm_kasprintf() string on probe failure or device detach.
+>
+> Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
 
-Oh, please. "bizzehdee" isn't. If you had signed your patch with
-"Darren Horrocks", there would have been no issue, because then I could
-at least assume that this is a "known identity" as asked for in
-Documentation/process/submitting-patches.rst.
+> ---
+>  drivers/hwmon/npcm750-pwm-fan.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
+> index f41fe7587f81..c8686bbd10f2 100644
+> --- a/drivers/hwmon/npcm750-pwm-fan.c
+> +++ b/drivers/hwmon/npcm750-pwm-fan.c
+> @@ -937,7 +937,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
+>         struct npcm7xx_pwm_fan_data *data;
+>         struct resource *res;
+>         struct device *hwmon;
+> -       char name[20];
+>         u32 output_freq;
+>         int ret;
+>         u32 i;
+> @@ -998,13 +997,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
+>         }
+>
+>         for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
+> +               const char *name;
+> +
+>                 spin_lock_init(&data->fan_lock[i]);
+>
+>                 data->fan_irq[i] = platform_get_irq(pdev, i);
+>                 if (data->fan_irq[i] < 0)
+>                         return data->fan_irq[i];
+>
+> -               sprintf(name, "NPCM7XX-FAN-MD%d", i);
+> +               name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
+> +               if (!name)
+> +                       return -ENOMEM;
+> +
+>                 ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
+>                                        0, name, (void *)data);
+>                 if (ret)
 
-Guenter
+Thanks,
 
+Tomer
