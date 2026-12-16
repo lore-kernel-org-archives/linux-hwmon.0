@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408805;
-	b=n75b0/mdRgn95aVNT8/Fu7DBPNdnNM+sI6Q3zj3TJLpwoKWa3Q0OaU9LIiXNVbGCd0TF
-	 aKGcGrUtxImzdksxe6RbqnHd8OleuL+Z5yN47Pitf54rdeqMVYt2RpCzxpeRCmX2pQRjy
-	 kK8luPRzOJSdVRhadoiNuKpW6acHryY/ljHRLQbdnBNxE7CkXnTu5nambEHxxMk4G9Mao
-	 GWKOLc0uMB4IXUFySJoqTVW131HuPsJURbelGsyJbLLqwjVpevUsy/MdSudS2+QkcYkpv
-	 CYrIwThd41XEMVHSUCg39fSXIR2JZNjiof7n+lh2Sivqle15kVvdatfgyS+PDyEpJPQ==
+	t=1797408826;
+	b=FpcdtkqyEKt3T31/PTxTBdx9qOorsDbF109mFNTskk7FIhkvmPBV0mPDZ0O6DmenV9Pd
+	 dqHC01P/TTHrROx38x0BAnmYMmaDsyQNTAKCEbNzweYga98es1DjgFILLAYsAI3YlDvTa
+	 JguYmpUkscqV3WPCTOM3tvvZDyL7WKkTAqnOp9LEqk7SuTmxCrs9SR+cOVPVK8kdhQfcU
+	 j8c3oGsWEHoHdrG3Av0SKEJ9m0EdJwjRVgdd5hgIe5EaSPkV6RXnbg9iCrlLVrhOFBdOW
+	 O/KTJNNlZhtpPAsa3FpMQfZNlo9tb24duw2BzdIi/QRz6SwHFPfxa6ETHgbsjgm7/wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408826;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WtMdZOrgyqR67JfLcMBh1PbvIX3NhoaVyPkKAEx9b5s=;
-	b=5maFyVQ66/eJg5orDnX5A42qWnIilrh36aCzc9gFuBYDbwABYOQKlcHaiOnN+TlVpzbH
-	 DSq9v9e6L3nLECSsKb90iW7AL/2t+p+qx9GaXz4GLWgjqs4Ro8d9WNCvXcAtt32kocSri
-	 ASMtv8zT8hRIsgrg63vF1xwxGjOdyNeU6+PfnQc0SCekaLWjBKgQP3ugvgWJpIIjkP18b
-	 EGCNZLQOFj5EFZLSE6a4B7NEMvDiuAQqTqkQyunKLns8OyovXyVIq+radn0pj1W1mXPEF
-	 e4Mb5N6+O6iBCb4eV6X3IIDnqC99QzqyJIj64VChA3My5+vAB/MgQ3K2FMkVZeI5cLw==
+	bh=a3WjriJ71mLj7FuFyK1TRJcM6tzvbBVC8fY/sJM9K2k=;
+	b=nu8v/zVcZ1UDfwZ1HkXKisNY7YyBGNtWW/j4m9t/YbBWLewhZKvk4mkMsluy8jSEiFBg
+	 iAd0VdUpSAvkv5MJGPNpcBoaLap7yQH+JInpQEOJZaPxzSiu++mMgwhkG9jtzP63vT8pW
+	 V92HL91dxCRwpQeu1AuREe8B/8zMpU42+9qYKu7e0LkwpONaHP9lU6n1rI9ugO+oKZsp6
+	 VGy07bWWsDGpKh+D362LnlfK5jrYa+fucTjvwuh107s8fhtKPVOUVFwSI9ONoceNPZi2L
+	 tuJLUKsBxkMNLzfIndnfvldvab8Z3LTHPaZXMWW/W0/UCT7ktEeIn8UkU5OcTH0N11w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcupoaBi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELiSERKt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E7F606A31F;
-	Wed, 16 Dec 2026 08:13:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB96606A31F;
+	Wed, 16 Dec 2026 08:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JcupoaBi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7D91F00936;
-	Wed, 16 Dec 2026 08:13:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELiSERKt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51711F01562;
+	Wed, 16 Dec 2026 08:13:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408804;
-	bh=WtMdZOrgyqR67JfLcMBh1PbvIX3NhoaVyPkKAEx9b5s=;
+	s=k20260515; t=1797408826;
+	bh=a3WjriJ71mLj7FuFyK1TRJcM6tzvbBVC8fY/sJM9K2k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JcupoaBiMuyalg0dhYXnOeFqA0SHiDqZdZr3dIAo/NhnKrMxuY40oPKuI8chrCmof
-	 KwDnccIdtLDszaTcFGiFnz/JlVMBlt88nUI6MbGPpkkQiFsb1mIoePueB6bRZwLU+L
-	 2uw+zvmV1U53BGyWho/VEI8Zk6qJf6rQXXEroVrpIEhNmsk2TZo4uUjwOwJXI5rjMH
-	 mRVFvnrCZSX0ZXu+hLED2WiqT1/O8neTb2Nq/wReoAuNRd71/X2sIoWbG765Fel0fI
-	 rKnjUeHzo04hrtRzHL7ENiy6HKv420NCy1KMujh//CQmyMklF/2uGsF7Q/QEpnIJ9S
-	 hdSGOzvkKeRPQ==
-Message-ID: <sashiko-outbox-272462@kernel.org>
+	b=ELiSERKtg4GbOBieYWJ0YIITEL1a9CwH5Onj1p4IrZHJrdDqO7gMIamiomDjs05Kc
+	 IVn6OOLQ/lnXD2iuvKyamCJTXmbsVc3R+ca68cSWhaXaD92je+QHAraQtFsnfG/m+z
+	 uKNORE/rJNZMZprkamZxm6+YWSIP3NQqogh42vMNvolqna1bmGx3MZCr6W6tLIeV9x
+	 /qkQ+cM0Ss52LKQus5dj5MvSEAOdO5OisV/gQvrv66gH9j5j1q9gE43TPoCw1Zf44o
+	 jimVnSoC6+5KI/7YI2banFRk0PvAZAfUbD4QxJ9+BcKQNBbfQ1c7rVsRsrqjSZoLkc
+	 d6Nom73EGoPOQ==
+Message-ID: <sashiko-outbox-272464@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] hwmon: (ds1621) convert to hwmon info API and
- regmap
+Subject: Re: [PATCH v2 3/3] hwmon: (ds1621) add device tree support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Miao Tianzhong" <3514767322@qq.com>
 Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261216-ds1621-v1-v2-2-1d1a96cfb392@qq.com>
+In-Reply-To: <20261216-ds1621-v1-v2-3-1d1a96cfb392@qq.com>
 References: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
- <20261216-ds1621-v1-v2-2-1d1a96cfb392@qq.com>
+ <20261216-ds1621-v1-v2-3-1d1a96cfb392@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,114 +60,92 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:13:24 +0000
+Date: Wed, 16 Dec 2026 08:13:45 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] hwmon: (ds1621) missing select REGMAP in Kconfig breaks
-  !CONFIG_REGMAP builds
-- [Medium] hwmon: (ds1621) ds1621_clear_alarms() can clear newly latched
-  unreported alarm
-- [Low] hwmon: (ds1621) commit message falsely claims baseline used a
-  fixed delay
-- [Low] hwmon: (ds1621) patch mixes API conversion with unrelated bug
-  fixes
+- [Medium] hwmon: (ds1621) zero OF match data and unchecked
+  i2c_get_match_data()
+- [Medium] hwmon: (ds1621) missing select REGMAP for SENSORS_DS1621 in
+  Kconfig
 --
 
-commit 79a5f1f7603e4fb4087fc29140ffa6bf78d09d70
+commit a41fd52d23f40a0c2222df2f0f201c6b927bbfbc
 Author: Miao Tianzhong <3514767322@qq.com>
 
-hwmon: (ds1621) convert to hwmon info API and regmap
+hwmon: (ds1621) add device tree support
 
-This commit converts the ds1621 driver to regmap and
-devm_hwmon_device_register_with_info(), replacing its private cache, mutex,
-and custom sysfs attributes.  It also propagates I2C errors, polls the NVB
-bit after nonvolatile writes, and adjusts how alarm flags are cleared.
-
-> The conversion also fixes a few things. Alarm flags are read from the
-> chip before they are cleared, and only the reported flag is cleared once
-> the temperature is back within range. I2C errors are returned to the
-
-[Severity: Low]
-Should the bug fixes and behavioral changes be split out from the regmap
-and hwmon info API conversion?
-
-Documentation/hwmon/submitting-patches.rst asks not to mix bug fixes,
-cleanup, and functional changes in a single patch.  Separating the signed
-alarm comparison fix, alarm-clearing changes, I2C error propagation, and
-NVB polling from the API conversion makes review, bisection, and
-backporting easier.
-
-> caller, and writes to the nonvolatile registers poll the NVB bit instead
-> of using a fixed delay; the DS1721 has no NVB bit and is skipped.
-
-[Severity: Low]
-Is "instead of using a fixed delay" accurate?  The baseline driver does not
-wait or delay after writing nonvolatile registers, so NVB polling is newly
-added rather than replacing a fixed delay.
+This commit adds an of_match_table for the DS1621 family and registers the
+hwmon device using a name table indexed by chip type.
 
 > diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
-> index 9c4590efee7a7..a13b3e0acff19 100644
+> index a13b3e0acff19..73298764e085e 100644
 > --- a/drivers/hwmon/ds1621.c
 > +++ b/drivers/hwmon/ds1621.c
 
 [ ... ]
 
-> @@ -153,216 +226,311 @@ static void ds1621_init_client(struct ds1621_data=
- *data,
+> @@ -527,7 +535,7 @@ static int ds1621_probe(struct i2c_client *client)
+>  		return dev_err_probe(dev, err, "failed to initialize chip\n");
+> =20
+>  	return PTR_ERR_OR_ZERO(devm_hwmon_device_register_with_info(dev,
+> -								   client->name,
+> +								   ds1621_names[data->kind],
+>  								   data,
+>  								   &ds1621_chip_info,
+>  								   NULL));
 
-[ ... ]
+[Severity: Medium]
+Does SENSORS_DS1621 in drivers/hwmon/Kconfig need "select REGMAP"?
 
-> +static int ds1621_clear_alarms(struct ds1621_data *data, unsigned int co=
-nf,
-> +			       unsigned int mask)
->  {
+Commit "hwmon: (ds1621) convert to hwmon info API and regmap" converted
+this driver to use struct regmap_bus, struct regmap_config, and
+devm_regmap_init(), which are only defined under CONFIG_REGMAP.
 
-[ ... ]
+Building with CONFIG_SENSORS_DS1621 enabled and CONFIG_REGMAP disabled
+fails to compile drivers/hwmon/ds1621.c.
 
-> +	new_conf =3D conf;
-> +	if ((mask & DS1621_ALARM_TEMP_LOW) && (s16)in > (s16)min)
-> +		new_conf &=3D ~DS1621_ALARM_TEMP_LOW;
-> +	if ((mask & DS1621_ALARM_TEMP_HIGH) && (s16)in < (s16)max)
-> +		new_conf &=3D ~DS1621_ALARM_TEMP_HIGH;
-> +	if (new_conf =3D=3D conf)
-> +		return 0;
+> @@ -543,10 +551,21 @@ static const struct i2c_device_id ds1621_id[] =3D {
+>  };
+>  MODULE_DEVICE_TABLE(i2c, ds1621_id);
+> =20
+> +static const struct of_device_id ds1621_of_match[] =3D {
+> +	{ .compatible =3D "dallas,ds1621", .data =3D (void *)ds1621 },
+> +	{ .compatible =3D "dallas,ds1625", .data =3D (void *)ds1625 },
+> +	{ .compatible =3D "dallas,ds1631", .data =3D (void *)ds1631 },
+> +	{ .compatible =3D "dallas,ds1721", .data =3D (void *)ds1721 },
+> +	{ .compatible =3D "dallas,ds1731", .data =3D (void *)ds1731 },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, ds1621_of_match);
 > +
-> +	err =3D regmap_update_bits(data->regmap, DS1621_REG_CONF, mask,
-> +				 new_conf & mask);
+>  /* This is the driver that will be inserted */
+>  static struct i2c_driver ds1621_driver =3D {
+>  	.driver =3D {
+>  		.name		=3D "ds1621",
+> +		.of_match_table	=3D ds1621_of_match,
+>  	},
+>  	.probe		=3D ds1621_probe,
+>  	.id_table	=3D ds1621_id,
 
 [Severity: Medium]
-Can this regmap_update_bits() call silently clear a newly latched alarm
-before userspace ever sees it?
+Can storing (void *)ds1621 (0) in ds1621_of_match[].data and leaving
+i2c_get_match_data() unchecked in ds1621_probe() misidentify chips?
 
-When userspace reads hwmon_chip_alarms, ds1621_read_alarms() passes both
-DS1621_ALARM_TEMP_HIGH and DS1621_ALARM_TEMP_LOW in mask even if only one
-bit was set in conf.  If only the high alarm was set and has returned
-within range, new_conf & mask is 0.  Because DS1621_REG_CONF is volatile,
-regmap_update_bits() re-reads the hardware register and clears both bits
-in mask, wiping out a low alarm latched by the chip after the initial read.
+i2c_get_match_data() treats a NULL return from device_get_match_data() as
+no match and falls back to i2c_match_id(), returning NULL if that fails
+too.  With of_match_table set, instantiating dallas,ds1631 via sysfs
+new_device matches via i2c_of_match_device_sysfs(), but both lookups fail.
 
-Clearing only the bit(s) that changed, such as with
-regmap_clear_bits(data->regmap, DS1621_REG_CONF, conf ^ new_conf), avoids
-touching the other alarm flag.
+ds1621_probe() then casts NULL to ds1621, causing ds1621_init_client() to
+send DS1621_COM_START (0xEE) instead of DS1721_COM_START (0x51) so
+temperature conversions never start.
 
-[ ... ]
-
->  static int ds1621_probe(struct i2c_client *client)
->  {
-
-[ ... ]
-
-> +	data->regmap =3D devm_regmap_init(dev, &ds1621_regmap_bus, client,
-> +					&ds1621_regmap_config);
-
-[Severity: Medium]
-Does SENSORS_DS1621 in drivers/hwmon/Kconfig need select REGMAP?
-
-When CONFIG_REGMAP is disabled, struct regmap_bus, struct regmap_config,
-REGCACHE_MAPLE, and devm_regmap_init() are not declared in
-include/linux/regmap.h, so building ds1621.c fails.
+A device tree node using "dallas,ds1621" as a fallback compatible when the
+primary compatible suffix matches another ds1621_id entry hits the same
+fallback and selects the wrong chip.  Starting enum chips at 1 (or storing
+a non-NULL pointer in .data) and checking for NULL fixes both cases.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-ds1621-v1-=
-v2-0-1d1a96cfb392@qq.com?part=3D2
+v2-0-1d1a96cfb392@qq.com?part=3D3
