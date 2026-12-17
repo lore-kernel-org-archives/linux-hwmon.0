@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532483;
-	b=dKrqDCUIjqU1Bt3hbeG9663WuerEuK4PgNfKXtGOhzCEjYqhGLBUJ/7cGlna1DAnwLMA
-	 /wKUEVhGquq/Z6SK0cd+80NjZaYlU254g8ZG2rh/dw2NQSYInA+2y4UPhZ3jfXom9yBWE
-	 +7n6+OKIyoGStP8LxFtjyEnufmVIHSBx5YhuT+HxLrSIKW3CG4krP3GAnuIAt8R0UMH03
-	 CjCqu8/BZhLEeKkW2QJ9QR8NGYgFDr2e4ESfrr8nORO0lmNwYD/oYoS6PZH0gGrnVbuew
-	 UAnDlMVlgE/0HMLj07FnwPd/pxZjymtjRXgKA8nWfzsZkqKvTQTmHCxKxhP7tnAessw==
+	t=1797534992;
+	b=r5KHpxggKv/+zTtNbi5n2MsWyzoxZx1Mvx+voWa/2j4E3aXgpsXlHGQnfGvkFVp+tGA2
+	 pSh0vEBBYfIheQntKC84dnVK8/Jh1MwlFOKJ+Lb9bS/7zdqShSPb7Uk9tpRYIcLjPW+bR
+	 HQSrvQ6osZvnX4VbK6E1Q6QrxtKLGSPDoul1BHBSAyLnG4sU+dKYpzxRm9tvxzmmpxsWa
+	 xlrFoP9TnMIyx5LWb7NZw942IQ6Yr4m5kCH2U+pt1SiHPQ4bsHeoN5hEAeENIU+Ktm587
+	 hXzwpzwNZJ+GeOLHRHQ8Mtb98BAJIsPbokb1BBy3f3pSJbl8fyns+dVNNmdfvIaSbbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532483;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TYGnATW2+5xHtQzlH0XFXxUVwXaLTHgAbCvMSZaPSt8=;
-	b=TOl/iaplQ4czmdEUiO3uGVrUYoGULVVW8Md4ZlF42LBNKlqNf/w+D3YAa7uD+uCYZTax
-	 WUZar7CcoS9qF9aqBMVWSHPa086cKH0ye4lTDRdvmD8oOp8FKQewhhnHL0VaRQM2VOTQG
-	 ke+sLsV2z9kLJCl3GQyIcl3bO4v4YjPn4YBrjm7fF9LSUkIntlUeNGnrrVV77W9pvAeKB
-	 kn6+q882+D88zeQU9v8BYTRZoXQq5yEO/eEwE9irO2tO8eiUVidc7yEjbhkCGeMYyrqff
-	 UpLiEOdt52oJfzVOEV7HmBHSmlLkdcppROdYx6kL1oz53ONFqgDfU2ziqY1jhxFIiYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534992;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=nHoo7DxzyXBNznNMxiROIeXDtwMhjEe3OrdvPb2nicA=;
+	b=rTesy8JtBCzlMVcNhMGyfkWwSdN8A5eXnBGxBTVdymo6p0f/Zhy/KU2PUjkNw5Vd0txU
+	 RpaD6ugpm4Rl6Km+LONHdScl4tuJJ9bHs0NmmhWjwElb1WTo+7aI57arHbo+QOWPqnKXD
+	 fblrou/PKzpnhIkJIx0JpWtOBTdAMYR+Pc2bbAnCVZdBxKVS+j4e2zparVqQveIPb81no
+	 O6fCfVH+vpx+DAXvHkeS3avqTNBKhmIml36ucMExV+dROjZL9OCtaDwgTHIHWMuDLu202
+	 0V4kX5ziSHT6edhLDluw+Q5OUWjDxoOxmvwyezCW6S1BJThKJ0OkaONQbA5mn+sPTPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN9lsTlX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BnHW7xcq;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4224A606A31D
-	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 18:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB171606A681
+	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 19:16:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB171606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PN9lsTlX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BCB31F000DA;
-	Thu, 17 Dec 2026 18:34:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532483;
-	bh=TYGnATW2+5xHtQzlH0XFXxUVwXaLTHgAbCvMSZaPSt8=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=PN9lsTlX+3bG4rvsqVnfWzzc+VD50pJkaL8JYWmuPChGEPHk7CWm5I2yOXO2oVD6x
-	 CT73T8ZI1fggkeS0OJsH56cZeWGX8Rjlp7DhSUTQsRVu6OX9eIY/b3mVIOVzQK+20+
-	 3/1/2pC6xvzkK1S1DYcb6pGAPzpEqKjpnOZvQ3sJuANTnNBF6A0vHz3M8O/HlxJwIJ
-	 NV6iY9cYHlh35vY75RQZXQXDdvwunvWO3KLg9CONSkHPH6bRbOSONfv/tUgUQYOfvY
-	 GIbP0DrgJ6vQ0TVR4b5AoyeloFDxMhJFXHPOjKY9gm4VeX8N5/wVlir2LbYltOrxp5
-	 Pu7JBGyRLpSRQ==
-Message-ID: <sashiko-outbox-275926@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwmon: (aquacomputer_d5next) Add support for D5 Next
- flow sensor
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Richard Ahlquist" <rahlquist@gmail.com>, linux-hwmon@vger.kernel.org
-In-Reply-To: <20261217182759.304303-1-rahlquist@gmail.com>
-References: <20261217182759.304303-1-rahlquist@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BnHW7xcq
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	by cmsmtp with ESMTPS
+	id eGLnxATddyb4YeGxrxBhuf; Thu, 17 Dec 2026 19:16:31 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eGxpxYp1kuGcDeGxpxDdY3; Thu, 17 Dec 2026 19:16:30 +0000
+X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b24350f
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=Ha_05HJ0qpPSgL_bnfwA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=nHoo7DxzyXBNznNMxiROIeXDtwMhjEe3OrdvPb2nicA=; b=BnHW7xcqB+Y/
+	E5Jpm2ZM+H1TlABnqlPTjgtlA/KDfzqbP0XkyYrHcNB7MYFVvBKgBhNidQOgb7N8uHkb0eBkKdDfQ
+	oGucqsue1ZlaHHv2BXGX/fx0AHO6lv0oJBJ2Xb0FQTsjMkX8ekdX5F+Du9NdE8s9+LQVfoGrUtbU9
+	yg2oi+nsf0OqXF6u8u528bnn8j0zwULC3kbXRMy9CkY2k9I2y6LH1hJeO06G9euQSKQ2Vntnmi/Bp
+	KaSs0vJnjWxI9qZAe15II/ETmRvKVUzjluhmBQnS0ekIgqtbaWeJ871GD3gpFcTlHEmP7y+F/zuBA
+	Mv4yuPlm7dokSmvrrysMPQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55316)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeGxp-00000003mLt-1mRA;
+	Fri, 18 Dec 2026 00:46:29 +0530
+Message-ID: <fcbcaf4c-3824-4c94-bf0a-6ca87f898814@roeck-us.net>
+Date: Thu, 17 Dec 2026 11:16:28 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,19 +76,95 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 18:34:42 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] hwmon: (aquacomputer_d5next) Add support for D5 Next flow
+ sensor
+To: Richard Ahlquist <rahlquist@gmail.com>, linux-hwmon@vger.kernel.org
+Cc: savicaleksa83@gmail.com, me@jackdoan.com,
+ Sergiusz Michalik <indivisus@gmail.com>
+References: <20261217182759.304303-1-rahlquist@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261217182759.304303-1-rahlquist@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeGxp-00000003mLt-1mRA
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:55316
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 4
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfPBBQoxmzH6JOhmMLVeI1gZhvJ2jiKYRMDWwZWAg6anFKenJ8CUu9ZHve11qeRdNoFkpWu+hS274ALZIxYiVyt/NBHTV8O0jHnOIR9610ak52znlzfKo
+ PFGQod4SVT0AHSSRiwdVhYgaIbN7eiF3S+qIQX/bAmGEYtOB1yEyU6hNkulpi0LR88Ys8m5WBiXKcfsnLtlGH1PLOteFsB+OBJVsyVayEpdlgFi9fMjQ/bC+
 
+On 12/17/26 10:27, Richard Ahlquist wrote:
 > From: Sergiusz Michalik <indivisus@gmail.com>
->=20
+> 
 > The D5 Next pump can have a flow sensor connected to its fan header.
 > Expose its flow speed reading as a fan input, in dL/h, consistent with
 > the other Aquacomputer flow sensors supported by this driver.
->=20
+> 
 > Signed-off-by: Sergiusz Michalik <indivisus@gmail.com>
 > Signed-off-by: Richard Ahlquist <rahlquist@gmail.com>
 
-Sashiko has reviewed this patch and found no issues.
+No change log, no version, so I assume that this is a resend
+and won't look into it, still expecting the requested changes
+to be made.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217182759.3043=
-03-1-rahlquist@gmail.com?part=3D1
+Guenter
+
