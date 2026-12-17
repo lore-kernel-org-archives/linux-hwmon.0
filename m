@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479936;
-	b=VxM0yaPxRnt7aWoeNzIo/3v92zltei4XdHwIABI/rAbfFjpCeq4jZTDLDtcoGeQccGqE
-	 xu36zl+LwkahWeo+N7Uuacldqi1a/r5VhhAeB8xbKxwwc/dTg4MWWZ3ib9Xk50OBqGGGv
-	 GDNq1QugCwh96mhtZ2eh9Pnjyg0xN/8nk/VkEt0hGx28mDN1pv7RJmOqIrSCEkRwTkckW
-	 jr4Rp2VQKY2ftzt0EokCBZdjpGHNVAEAs5FV6mP6ipQDSKlc1ibSbNB63JXhr9LMsG1TA
-	 L98oe9KD/F/ixPZ1hr9lbK+nzYuQ7oSRl5Ra9B/V++EklEBghyZQ4/kdzgDDrK2S8Ng==
+	t=1797480056;
+	b=V1pExWo9p5AeizCDopkZJHxr7yvXTS1sXDkymtwjuRbArvUVRwNK4H23S2t7GaRnvv2N
+	 SOZodyP14YXk3s9BbUO+uVJrUwrRx1amS3xFAXcTkjtHiFJQZnf9VhHJamX9B/T+fBXN9
+	 yZr1sZ5k8MWIqoiejqhskPXW7d9Ebzks8MfXYgYwPEe8ceR0phuM3eZcwmM/AjgXibCdx
+	 kiJ2cUGCou0iWu4T1zMsPOIVu15ot0dYzfTj60uqY6JMxAhBXmsHBRU0YJk1eHiHNwjtc
+	 71vMPrK7paLTks4h7Tt34bZsIMk5SZKfY/WTlHSEN6uYkK98Klthi0POWZsQSVkTzXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480056;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,59 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=4vW3/slatI9Idzud4tfgwDLXE19u5CFRK9Xd3HRRdes=;
-	b=sp7kbyvk1p5+ClERj5VfKdMGqt4mUA33aR4vCZhlVqnToi2DHbl+k4dr9GhVle37Qoy8
-	 rL+2r1WWyGmEY1A2ucppRq99vvbIYXqsebzCqJFTsUZWtJJ111FwA0bBcoYY1nPhcK/UB
-	 L3vFjI+Zie/sVyaPSeOOGddxJHj4qOY5zg+KZWKKgpC60VV+KZgudhuGBk2LpNX7b3kow
-	 H+s7gJPmR3MigIsQaKsY20cl8YtQbrBz/gUyDHwXqQ+boqb6KiVCbgJcffo3gblLr4meT
-	 ew/tWBxs4SDPdR0WAVs7N8YYadrVqsu88PezFYvXFCeNkjgnagKl/rruH9p5AXmdMtg==
+	bh=3TqeXignvkjqxIi5C/q8IglybIRbZc6y3c/HOC2skds=;
+	b=O5G19IyX/BlPqBjEMQm/OSAbfRuSUNSwZ+P2FKvpKA54V7HAEdlYtT1ZXZQ1SO1rcG63
+	 E1kcHqOklXgDw151hgVMnRsznl1h+aTwmqFhIiEO7tsJ+slvPIelA9Z0VDYISnM5ywoYh
+	 GPRS0+uIPzDINAVVqPFc3GHtJtflHcqi/U1xZ0yMuaksLf0EtxK+/Fl9fVHtQRBAb2OMq
+	 gDls750RWgc0xnHgXLSeIkgX7ZbyFsxsaPgP8mUFtsdEdcy41Srjwu0FPlgGClbQvajjP
+	 Fsfp1ImeZrBs6wFOXgOUsDgxHMrdCfzxZgnB0XlPfdCpY/b4k8kBcgZIUdXVjVmUQ6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NM518521;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ssHZzvRj;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E742606A31D
-	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 03:58:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E742606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F591606A322
+	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 04:00:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F591606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=NM518521
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ssHZzvRj
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
 	by cmsmtp with ESMTPS
-	id dzG8xYARcOOJne2dlxIxpl; Thu, 17 Dec 2026 03:58:49 +0000
+	id e1yix12rUV16Ie2fnx2q5S; Thu, 17 Dec 2026 04:00:55 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id e2dkxtOpsZHbue2dlxfkSZ; Thu, 17 Dec 2026 03:58:49 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b235df9
+	id e2fmxxghukya2e2fnxM88N; Thu, 17 Dec 2026 04:00:55 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b235e77
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=pGLkceISAAAA:8 a=BxgfbMJPAAAA:8 a=LY2z-V1JvFzg5VNqbtwA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22 a=-j4ASRGczZqhCHD74e4j:22
- a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=UqCG9HQmAAAA:8
+ a=_jlGtV7tAAAA:8 a=P5fTzTnWAAAA:8 a=JefcEGolqPUxQCu9M1IA:9 a=QEXdDO2ut3YA:10
+ a=nlm17XC03S6CtCLSeiRr:22 a=WMhvHrFGSISPJ_Yv1js4:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=4vW3/slatI9Idzud4tfgwDLXE19u5CFRK9Xd3HRRdes=; b=NM518521zX1H
-	grvsd/fBcHa4aOCBFkaLYSEsBeAOEd3F8AObAEAEzQJGY6zUbbvEELf7paqFShJJCFHYNHCpPBL0E
-	OQ0cWNN0bgSmWrrR83Tjo8pnFcb0LEStJuoLmMr2SN1s7MuLuMwLHqZQ5WgFVMzJ1JRzGZUTn3wDz
-	Djj5EJ2MMdySOhGiK9HXmOq8sriskorV6TU1sydeZ91WOPXLMnh/89YOZN1weg6W9sVwrprEDslxe
-	9yL95lNgnuGf9FAteySsZwrnJBQUgh0HKN7dPlhj/cdmBhEoWK31rYy5U9iCz9vvzxsk43DHkCTvo
-	xUY0+VAnjlU88ZQxV35DoA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:45056)
+	List-Archive; bh=3TqeXignvkjqxIi5C/q8IglybIRbZc6y3c/HOC2skds=; b=ssHZzvRjiTJp
+	jjlEaBDZsecBUUXLa3WZkDIM+3bpW5z4Rqtox8h1pRCnBKUtEkoCvuxFCev5oD0j6Zt3QaA833zRJ
+	SWvE9YrOqZd8UvNdo6CSNK1HCMHCxxApoieCk0iVJgJcHyGaUcqUY/HJ0/AHtoP/9e7qWl+4YoxrU
+	MAd+SEu4c2LlflNB+XiavV/WzjTok2MnK7n/zZjyvUb/TAq4SgmDlzcVDuUDny8W3olWP7+VBV14j
+	JvvkMA34IGT8ucVVGTom67OBEPB7XztjpzTla9P8hkp5bPUEWs+n+ziuxEUBd/NtgNK1osLe6OpzK
+	0dPMRw3Q1HrPkL/r7VLJtA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34910)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xe2dj-00000000Czc-0gLx;
-	Thu, 17 Dec 2026 09:28:47 +0530
-Message-ID: <2c64d7cb-45dc-42c1-8792-c61efe3bfb4d@roeck-us.net>
-Date: Wed, 16 Dec 2026 19:58:43 -0800
+	id 1xe2fm-00000000EJe-0Qh1;
+	Thu, 17 Dec 2026 09:30:54 +0530
+Message-ID: <a456d5c3-fb72-4b40-ae93-492ed9c40972@roeck-us.net>
+Date: Wed, 16 Dec 2026 20:00:52 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -78,18 +77,10 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 2/2] hwmon: (tmp401) Add support for Nuvoton NCT7719W
-To: Sheng-Yuan Huang <hsyemail2@gmail.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- devicetree@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hwmon@vger.kernel.org, Randy Dunlap <rdunlap@infradead.org>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Sheng-Yuan Huang <syhuang3@nuvoton.com>
-References: <20261203084635.5694-1-syhuang3@nuvoton.com>
- <20261203084635.5694-3-syhuang3@nuvoton.com>
- <4e2da860-7e01-4ddf-ad55-10ba666cfc60@roeck-us.net>
- <CACW=pY5xxR_NiRVDTO27QaFD4Q8GOii_6cm3GadcgzbbRcwk8A@mail.gmail.com>
+Subject: Re: [PATCH] hwmon: kfan: don't build up channel list manually
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <SN1PR12MB2528EB625BDA1167959002E5A55D2@SN1PR12MB2528.namprd12.prod.outlook.com>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -135,9 +126,9 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CACW=pY5xxR_NiRVDTO27QaFD4Q8GOii_6cm3GadcgzbbRcwk8A@mail.gmail.com>
+In-Reply-To: <SN1PR12MB2528EB625BDA1167959002E5A55D2@SN1PR12MB2528.namprd12.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -146,55 +137,125 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xe2dj-00000000Czc-0gLx
+X-Exim-ID: 1xe2fm-00000000EJe-0Qh1
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:45056
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:34910
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
+X-Email-Count: 2
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOPKvxBtwC00ywbOWCoQ/e1fwTmIVbWiEBk4FI7ZiOfeNwOfdcFo1QuvT3qKrKpVPCX39SL1CmdLlFwbJskXb/7YVli7einDpJ0Zjk4URBki8IG9F/bj
- MaI2OM54ptrDoqYIm50UtV8sSJ0NSml6c3oN+cKQW1u3CsHZbiWEer7JTPSCWn1kzzX0xYDw/C4IqPD/daMYsl0dRUGOtZ+lYqShCbJAia5PnFFM/gDoH+4V
+X-CMAE-Envelope: MS4xfIJGS/5PabmPEWRql6S/+5t9t5SnF1PSHLZa9ODkwNVSo6sWKmv6+KAhwnUIgCS63FG2dTdiBZFpPpK//YNSQaEVGiRRBz+KrUjdSCTpvwaCxZ6orbUK
+ p/Wifrkk20i1U+QSgCiE7nBm963OzFRiNSfGORk075K7qkzc+f1e0sR6rGXKxA1L/vq/pCsq57sfpaY1bbJaYa/NmpJamqcKKdhdR7ZTVR803ymjpPeMu0ez
 
-On 12/16/26 17:04, Sheng-Yuan Huang wrote:
-> Guenter Roeck <linux@roeck-us.net> 於 2026年12月16日週三 下午1:56寫道：
->>
->> Hi,
->>
->> On Thu, Dec 03, 2026 at 04:46:35PM +0800, hsyemail2@gmail.com wrote:
->>> From: Sheng-Yuan Huang <syhuang3@nuvoton.com>
->>>
->>> The NCT7719W has one local and two remote temperature channels.
->>> It uses signed temperature values and requires separate SMBus byte
->>> accesses for the high and low bytes of remote temperatures and limits.
->>>
->>> Signed-off-by: Sheng-Yuan Huang <syhuang3@nuvoton.com>
->>
->> I finally got into this. It ended up being too difficult for me to
->> determine how to proceeed, so I ended up asking AI for advice. In short,
->> it recommends adding support for the chip to the emc1403 driver.
->> You will find the rationale below (best viewed with a markdown file
->> viewer). As added bonus it went ahead and implemented the changes.
->> You'll also find it below. Please feel free to use it as starting point
->> (or not, your call).
+On 12/16/26 19:23, Victor Chernyakin wrote:
+> This driver wants to conditionally set HWMON_F_INPUT on its
+> fan channel. It currently does this by manually building up
+> its channel list, but it's simpler to define a constant channel
+> list and conditionally return 0 from hwmon_is_visible.
 > 
-> Thank you very much for the feedback. I'll look into folding this into emc1403
-> instead of tmp401.
-> Also, I'm busy with other work at the moment, so it may take a while before
-> I can send out the next version. I'll review emc1403 and work on the port as
-> soon as I have some time. Thanks for your patience.
-> 
+> Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 
-No problem; it is too late for v7.5 anyway. Sorry it took so long
-to provide feedback.
+For my reference:
 
-Alternatively, please let me know if you want me to submit the patches
-(after all, the AI did the work already). In that case all you'd
-have to do is to review and test the code.
+Reviewed-by: Guenter Roeck <linux@roeck-us.net>
+
+I'll apply the patch after the upcoming commit window closes.
 
 Thanks,
 Guenter
+
+> ---
+> Tested by compiling.
+> 
+> ---
+>   drivers/hwmon/kfan.c | 41 +++++++++++++++--------------------------
+>   1 file changed, 15 insertions(+), 26 deletions(-)
+> 
+> diff --git a/drivers/hwmon/kfan.c b/drivers/hwmon/kfan.c
+> index f353acb66749..89335899680e 100644
+> --- a/drivers/hwmon/kfan.c
+> +++ b/drivers/hwmon/kfan.c
+> @@ -31,14 +31,6 @@ struct kfan {
+>   	void __iomem *base;
+>   	bool tacho;
+>   	bool regulable;
+> -
+> -	/* hwmon API configuration */
+> -	u32 fan_channel_config[2];
+> -	struct hwmon_channel_info fan_info;
+> -	u32 pwm_channel_config[2];
+> -	struct hwmon_channel_info pwm_info;
+> -	const struct hwmon_channel_info *info[3];
+> -	struct hwmon_chip_info chip;
+>   };
+>   
+>   static bool kfan_get_fault(struct kfan *kfan)
+> @@ -150,11 +142,13 @@ static int kfan_read(struct device *dev, enum hwmon_sensor_types type,
+>   static umode_t kfan_is_visible(const void *data, enum hwmon_sensor_types type,
+>   			       u32 attr, int channel)
+>   {
+> +	const struct kfan *kfan = data;
+> +
+>   	switch (type) {
+>   	case hwmon_fan:
+>   		switch (attr) {
+>   		case hwmon_fan_input:
+> -			return 0444;
+> +			return kfan->tacho ? 0444 : 0;
+>   		case hwmon_fan_fault:
+>   			return 0444;
+>   		default:
+> @@ -176,12 +170,23 @@ static umode_t kfan_is_visible(const void *data, enum hwmon_sensor_types type,
+>   	return 0;
+>   }
+>   
+> +static const struct hwmon_channel_info *const kfan_hwmon_info[] = {
+> +	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_FAULT),
+> +	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT),
+> +	NULL
+> +};
+> +
+>   static const struct hwmon_ops kfan_hwmon_ops = {
+>   	.is_visible = kfan_is_visible,
+>   	.read = kfan_read,
+>   	.write = kfan_write,
+>   };
+>   
+> +static const struct hwmon_chip_info kfan_chip_info = {
+> +	.ops = &kfan_hwmon_ops,
+> +	.info = kfan_hwmon_info,
+> +};
+> +
+>   static int kfan_probe(struct auxiliary_device *auxdev,
+>   		      const struct auxiliary_device_id *id)
+>   {
+> @@ -206,24 +211,8 @@ static int kfan_probe(struct auxiliary_device *auxdev,
+>   	if (status & KFAN_STATUS_TACHO)
+>   		kfan->tacho = true;
+>   
+> -	/* fan */
+> -	kfan->fan_channel_config[0] = HWMON_F_FAULT;
+> -	if (kfan->tacho)
+> -		kfan->fan_channel_config[0] |= HWMON_F_INPUT;
+> -	kfan->fan_info.type = hwmon_fan;
+> -	kfan->fan_info.config = kfan->fan_channel_config;
+> -	kfan->info[0] = &kfan->fan_info;
+> -
+> -	/* PWM */
+> -	kfan->pwm_channel_config[0] = HWMON_PWM_INPUT;
+> -	kfan->pwm_info.type = hwmon_pwm;
+> -	kfan->pwm_info.config = kfan->pwm_channel_config;
+> -	kfan->info[1] = &kfan->pwm_info;
+> -
+> -	kfan->chip.ops = &kfan_hwmon_ops;
+> -	kfan->chip.info = kfan->info;
+>   	hwmon_dev = devm_hwmon_device_register_with_info(dev, KFAN, kfan,
+> -							 &kfan->chip, NULL);
+> +							 &kfan_chip_info, NULL);
+>   	return PTR_ERR_OR_ZERO(hwmon_dev);
+>   }
+>   
 
