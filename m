@@ -1,108 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528716;
-	b=AuZeuPbSNNLfy5Y4jz7gP7NgGIQlfgrqe4wIH/p5W19UcBiI5I7sSmVhqsK+0pTsbq4r
-	 ekAwneFR1XponClV2CXjldr75QwFHfRW0JffIjQ2b0hMo8pD7d/TzI4KkOpTGjMFB/XiH
-	 KJXBm0xhkNljuTF2iwqcsGwJJfAFo0tWlRF9pxTNPVMVkv3s11PfUQxxLykzccYoIlbM9
-	 z5hQHNntCgzv/U84WiOakq2qAzniYIBCf+nTA0zp1krEK9U7bwpLXUltzvDXDUNyRI0hn
-	 6jx+PqEMgs7KWNOPvOpuGCuPy+GppYHF7JGi9/pN7q32WrFGX2DpM0QAAxaWDrZJ9sg==
+	t=1797532082;
+	b=NBmd/Rgv6OgiY1NhRxwV5NkaIS0Zmbwj5DxLXwwOobEu2M0VFaKqATRbrugv0x3nhDse
+	 U8hcy0R8jMpY+iYzfetDhqlNCV+wPrjUv/GVTdiNPYfbBe87s5ehUp9JRGO/UPMhyELBd
+	 AIKGgyMxEWvRjMeN+r8TSmoj6RM8tZhh/3dBnJRokrDhOJEbpC9HkU/130OipvyqIKIfm
+	 GQ6uCisaTCBegyKvJSpsnqGLOQbDK55SteYEvWSS2X32A8dWj9eFBzvFWsUK8IZriS8Y5
+	 Y4VgMhWCblHX1ddev/bhkESZbvX1BLXOjQJqduptrh4EhqEIo18Tbb7e5qz4vXr/J8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532082;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
-	b=WAR8gmYOGG24BE7U6GJg0aiRyo2BYKFV6w6QLS1UZUIi/J8gkczHyp1Rh1mo2sWEbGO+
-	 6tT8/ZEx3Q43d9XNth5BSUb1Jm4i79uhBSxXIPmzL9YnMxdI2tzc/1KJFGjnFpZ086ahW
-	 /J8M0cgNe8zsG8feupZna/5jwvEcmMAnfUgGU/Gzw33hXJgwrSXcsm1u9k7nM0Kl+o/k/
-	 qaI43ksE0pS08V/8P7Pau6vKqePnjeVYa/624QNLDCBf5Z6iwRAUya/9IX/plxxu/UEjR
-	 w1qViTVF/3CjHqM440Jr4wMrvLBrc/wHChfabpc9YwP0pLyvlOiMuubiFlkcCSRVeGQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gmO941GvGefadpU1Za6ph2yXnCXYcTLrQEd20mCjU5E=;
+	b=Vx02wxnW/Shmmunw6cWB0maEq7JhSsNV/O0yDidfEzXnglZyQWFjOKs+sNyGQi8YyOA6
+	 weoKQey11/9JGgMT83uxbPg7ZOLr20bEMeJEY+SouDelGfOG8Wc282sZHGX2Xi56j0Z8H
+	 UddCD9Kkdy9PalLezB7BeL9KsJVw3ss6Y9NUeSzJ9wYm9huuNHsrzjx16EHhy6FcjjPTQ
+	 eLjUAL51eoEqdCO52je1OzfuVAqWxjFcvSwBXCpfyvuiKrDe5NurslpkWV4ouYN+OwLv4
+	 DsEiV5TKPd13gyBD4h/309jGlE+uESpIvqMiMuX0EWgTOmzf0j9VqqgWtxREZiTRT3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgqveNuW;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baVrcg9z;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237B6606A685
-	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 17:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 237B6606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8194F606A31D
+	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 18:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8194F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rgqveNuW
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so573282f8f.0
-        for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 09:31:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baVrcg9z
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4d543b6b6so7612907b3.3
+        for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 10:28:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528714; x=1798133514; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
-        b=rgqveNuWEqxQRwT/s0v9+VQ89A6/3+XTVurEJcUC/aeLDSxODfdcNJw7iE12LcXoyf
-         iSOfI7yehUC6NhYd7DskLHtOmgXpyPzFTTEviXipw+moPZ0Udg1BoY2nKlGqhXakhA/2
-         8wkW9hkJKO4Vky9KnkTcQKJF85n+xu90NRg7qMO3deDH4KW2eWtRkEvVtipZvxdsEmuw
-         FCnrJGuUY5u4/keLxi3+8yqCX5y6bWreViO+u8H1+VFXL85NZEG+jQKVcF3hVMBWPEuF
-         fIpnLzv7CRPd1+LaLEUd2JzJvQnaIIo0t/NQIrYWIX6LGnlBDuIAMX451sbHpJrdjxkI
-         I+Gg==
+        d=gmail.com; s=20260707; t=1797532081; x=1798136881; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gmO941GvGefadpU1Za6ph2yXnCXYcTLrQEd20mCjU5E=;
+        b=baVrcg9z11mejyCzl9Xbwt9ebhiuQZUV0Oz7fkB76SA7kvLklVqNgZh5vxLVobSVY2
+         wHHGfoZo8Bf0U/6xfjoCAW6jN+mtfRTCYFRrI9+9AkPtf+ZvdvehWKKBMBKwauhTabny
+         KNkhZQ7N2eBlIc3c52B6A8Xe8/7AgproVK26pTiua+Z1KH16xj7N8aobJS0SIujPldfA
+         8Z0eLokDcxqBWZP0eb26o9H/GeL6orCG24GHB8X1SrajqiNxEIQh7CjY24QAXw+/rzkq
+         IvEsuppm7c2Jh+u8xNJwIvWNr8t/Gh7wX7o5FACWQvOusZKlRWJBxMebcakrhALwT7+h
+         K7hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528714; x=1798133514;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D8XjmU5Om6BcZH5Hk4RzQDc1Cj+YG01EZO6QrOCdKME=;
-        b=bIuYXLGg1A37Wi47OfIoI000yTCYRwgUIXLfVg67iYzMjM1olrQnhsK/YJDgdHqC2K
-         OkYZig7ifmR+A54aAMYvfwN+prUZrZWnVYG4Z+GoV3rjoKIzKvDQHO35QTQbVngdS+7M
-         NkA8XeJEoj9vAgr4vxvWCdaqhOq/yMd9r5YOAUxvsZa/RvNu2tTw1U06gNv9GSGPP+gA
-         5fRDDEQKxv3sNCzYS/5WVTGLnliAaNduvZqOwCnasagFpI1SqDabEvtEy6qxRE1ZVT3u
-         Xo8OGR5INbvTVRSqK2mPJqyZWXXNF0YC+Sl06FNcC74lOUkD9JyfukTk8oGRGBVpmOqe
-         QnjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgEFwN3wWiTO3beS8dXgIytx9X+7WuyPXfjraS11MSBIs7pfZKZCxcHgmyp34vhUC7kQ0xCqCnqnTN9g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUm99KiQAkvrZVk9V6SjnfSCTY+AEcOPw8qaW2FoLs9hEZgzUI
-	69uu3f+nyUw9aj4jyzZblzDsVukJY4RHEd9yW4f0v5Fd0oQjF802B8jz
-X-Gm-Gg: AZFdTZdAK0MQ1hTDEAYFz4GP46mZhFKVMMnB+C6F2j04pi44LVRQ6EIqFE0XN0Flu4G
-	n+fqAkqBjIlevSewaVm/Qy1aQb+8k7uAqsyoRp28x2xcORvNAR9FknX8zy0GhSDt1hVnCVgtyMU
-	bkCBlhLEGkA8eOdq+XFqXwXRk/GQcX2UOBg0lcqBjk20pOnwfKv9R+J0Xx6I4LXvN22VcDOVw85
-	To9EC/OSwSHO6AjfpShoVWi0YHOhwEZpmvusCNq8vHsvM7hIM4yiDeGxkO1zxToZH4ZmhE4jrIc
-	pyyD86idrogsu88QbQxV4JUsYkqdBEhsxxJXT1aZwQxvZ1AjgZ/BM+STk/H8PxzyDBeVzcX3x12
-	sUS1Tj8q3c92dQgpeaoaquPSHq1Cke6hFH4aYRnUfR88Y0FRVUCIJbvAVj8gY5u8sA7T6NFBXiw
-	heR/9JkdJsRRKrZOOSaJ2iiH/feAXwUtdEGJ1qpwwCelnJtxIUlPW/049vXG54YyiheOM4FCyX4
-	uZnSl3DwbH9Tk80+OspmTUsrm8L2rgSMSt6B7tHJ/hYDF6E+gADQpKHQZC3o7pJLyGpd4+NfQx8
-	20wMqrVna3fOAwrf8GnFIhjaRL2JEUJn0bYvRYP1ANPEkeKgf1fxzvz718V9UtNGVQaCd7L8/n1
-	aBihFxFejpigYpLOXAdZsYTPlgvUxU8Y0doj7W+ZlwmdS81ut6IBjwUbsLaX+0Dg=
-X-Received: by 2002:a05:6000:45ca:b0:4a4:6f81:ca15 with SMTP id ffacd0b85a97d-4ec1e70a006mr3584009f8f.15.1797528714052;
-        Thu, 17 Dec 2026 09:31:54 -0800 (PST)
-Received: from dev.tailad3858.ts.net ([158.47.184.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm13927914f8f.41.2026.12.17.09.31.52
+        d=1e100.net; s=20260707; t=1797532081; x=1798136881;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gmO941GvGefadpU1Za6ph2yXnCXYcTLrQEd20mCjU5E=;
+        b=CCpJHWTh5UEPP/+x9ZwQWPncISxA6lPMW3j5jCEUL4BKF3wE0Y6i3T5s+lTvZiadjB
+         WOHF8VN/FuWOZ8UkYm2XXoJLrHIAcjQ7oeZ8UsOy9KZ2ZJ36hYeJJdVcdQjdrG6hUu0P
+         3BrZs82irBeQ16I0aOrdAfD2Emew7Y7H0lH58dRVL8LcJSKM0pI1EERPausmtN/F0uaf
+         zsPTyHIJXp+jY4DR8jOM1Q3VSvvfGoJJ3wETI+d5mGMURjHjj53eEtmVXgkNoTqg1U9L
+         Ju31h658P6t/3pwQly1C8LXre4C2wnjYWTtVZ4E8nlZzlyM5GG13NaJ8mqBFAGmM3UdY
+         k8Dw==
+X-Gm-Message-State: AB4q+uHJ7Uxza/7eEBQXp5Fls2lswa2Qc44wBeTcW5zkj+bpmHiZi4PA
+	puVBxsYoNki6qHhbI9Fj0zJ6qGNjVxXb/z0Wt7fTWh1/+jFIO5WA14SAoLbSsLSVl9Rc1g==
+X-Gm-Gg: AZFdTZeAqHaziDdLR0VAdLr5jT9HYSWEWvxfCQPDPwhKE9ce02oYW+F32ilVIudp9OR
+	HL4TNvENvUorK+VCF4EluMgjQbOTDFlv1SxLG9CiJtviqJSTtW0brJSSyR3sFRmdDD5iAhmmRnQ
+	wXp4s7s5S4ekXFgbadq/oxVGsEuTInN7qTZ0gxowvohNowH5zJxBtEnJKPVT0Vn1EgEN/QXN0Kf
+	lBufRJWLigmUF4YwdxxPKfYNvgOnM3u7ZRLtOgLE7Y51Fk4A2QfYyM1x+pSu7TTN97JCkgSCJjT
+	ACTX2R4NuyunWN9jsRe0Y+mWMtrBuQB61+yByO2O5VJh9hXMW0FvtFM45Iv2oVnH70/3Yw8Kkia
+	VWxPwFZYtOxvbAfVgAmrPv+mfEgU9Xb1CSpbEFgQ8XjFE4UyTAgYDPW28K1+7Itd4AVZB8D2TfE
+	R5c9UzMPslVXFqlvxnV4MvRqvEGVHyBBuAjM4lLr7KhDnO+rXRGmlqS9mVFwDmSEexRo5JcpPF6
+	UtgPYldW5QgiaVsfrljOI+2n7GwGQq3cVukxqJi6WNBvr3zu2Tb1zDIGwJV2aCb4CPC/jVC+b4o
+	Klkw0vkiAt/crycD1/12chDrKnJSIUDQcxSBLGbr4hc7d2Bii/raRTU8EFD/xj0GHzOc+r9KtgI
+	eKmMGg7hpTKqGFz9ZOdKuLgYZ3VYwUNZb/ecvnbKYTnk=
+X-Received: by 2002:a05:690c:fd3:b0:8b7:ede9:5386 with SMTP id 00721157ae682-8b7ede9547cmr3737937b3.53.1797532081382;
+        Thu, 17 Dec 2026 10:28:01 -0800 (PST)
+Received: from yogaman.home.lan ([24.99.5.57])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8431065sm42071177b3.8.2026.12.17.10.28.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:31:53 -0800 (PST)
-From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-To: Rong Zhang <i@rong.moe>
-Cc: Punnay Sharma <punnaysharma805@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Antheas Kapenekakis <lkml@antheas.dev>,
-	Aditya Dash <mradityadash@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: lenovo-wmi-other: Expose fan full speed via pwm1_enable
-Date: Thu, 17 Dec 2026 18:31:52 +0100
-Message-ID: <20261217173152.992378-1-karpenkovladyslav227@gmail.com>
+        Thu, 17 Dec 2026 10:28:00 -0800 (PST)
+From: Richard Ahlquist <rahlquist@gmail.com>
+To: linux-hwmon@vger.kernel.org
+Cc: linux@roeck-us.net,
+	savicaleksa83@gmail.com,
+	me@jackdoan.com,
+	Sergiusz Michalik <indivisus@gmail.com>,
+	Richard Ahlquist <rahlquist@gmail.com>
+Subject: [PATCH] hwmon: (aquacomputer_d5next) Add support for D5 Next flow sensor
+Date: Thu, 17 Dec 2026 13:27:59 -0500
+Message-ID: <20261217182759.304303-1-rahlquist@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179752762327.969794.12324754289861664185.b4-review@b4>
-References: <20261216-feat-lenovo-wmi-other-fullspeed-v1-1-2eaf4edbcd16@gmail.com> <179752762327.969794.12324754289861664185.b4-review@b4>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -114,47 +98,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Rong,
+From: Sergiusz Michalik <indivisus@gmail.com>
 
-On Fri, Dec 18, 2026 at 01:13:43AM +0800, Rong Zhang wrote:
-> The timing is not very good. We are close to the v7.4 final release. I
-> don't want to introduce more non-trivial changes this late.
->
-> Meanwhile, Punnay Sharma is also working on adding support for Fan
-> Method, i.e., custom fan curves. I'd suggest you coordinate with them
-> and add Fan Fullspeed + Fan Method support in the same series.
+The D5 Next pump can have a flow sensor connected to its fan header.
+Expose its flow speed reading as a fan input, in dL/h, consistent with
+the other Aquacomputer flow sensors supported by this driver.
 
-Makes sense, I will hold off on v2 until the next cycle.
+Signed-off-by: Sergiusz Michalik <indivisus@gmail.com>
+Signed-off-by: Richard Ahlquist <rahlquist@gmail.com>
+---
+ Documentation/hwmon/aquacomputer_d5next.rst | 11 ++++++-----
+ drivers/hwmon/aquacomputer_d5next.c         |  8 +++++++-
+ 2 files changed, 13 insertions(+), 6 deletions(-)
 
-> > and pwm1_enable works with lenovo-wmi-gamezone unloaded.
->
-> What if the device boots with balanced mode selected?
+diff --git a/Documentation/hwmon/aquacomputer_d5next.rst b/Documentation/hwmon/aquacomputer_d5next.rst
+index ad8f85b..253d2a0 100644
+--- a/Documentation/hwmon/aquacomputer_d5next.rst
++++ b/Documentation/hwmon/aquacomputer_d5next.rst
+@@ -34,11 +34,12 @@ speed (in RPM), power, voltage and current. Temperature offsets and fan speeds
+ can be controlled.
+ 
+ For the D5 Next pump, available sensors are pump and fan speed, power, voltage
+-and current, as well as coolant temperature and eight virtual temp sensors. Also
+-available through debugfs are the serial number, firmware version and power-on
+-count. Attaching a fan to it is optional and allows it to be controlled using
+-temperature curves directly from the pump. If it's not connected, the fan-related
+-sensors will report zeroes.
++and current, as well as coolant temperature and eight virtual temp sensors. A
++flow sensor can be connected to the fan header, in which case its flow speed
++reading is also available. Also available through debugfs are the serial number,
++firmware version and power-on count. Attaching a fan to it is optional and allows
++it to be controlled using temperature curves directly from the pump. If it's not
++connected, the fan-related sensors will report zeroes.
+ 
+ The pump can be configured either through software or via its physical
+ interface. Configuring the pump through this driver is not implemented, as it
+diff --git a/drivers/hwmon/aquacomputer_d5next.c b/drivers/hwmon/aquacomputer_d5next.c
+index a0f6a7e..e2e11d6 100644
+--- a/drivers/hwmon/aquacomputer_d5next.c
++++ b/drivers/hwmon/aquacomputer_d5next.c
+@@ -158,11 +158,13 @@ static u16 aquaero_ctrl_fan_offsets[] = { 0x20c, 0x220, 0x234, 0x248 };
+ #define D5NEXT_NUM_FANS			2
+ #define D5NEXT_NUM_SENSORS		1
+ #define D5NEXT_NUM_VIRTUAL_SENSORS	8
++#define D5NEXT_NUM_FLOW_SENSORS		1
+ #define D5NEXT_CTRL_REPORT_SIZE		0x329
+ 
+ /* Sensor report offsets for the D5 Next pump */
+ #define D5NEXT_POWER_CYCLES		0x18
+ #define D5NEXT_COOLANT_TEMP		0x57
++#define D5NEXT_FLOW_SENSOR_OFFSET	0x59
+ #define D5NEXT_PUMP_OFFSET		0x6c
+ #define D5NEXT_FAN_OFFSET		0x5f
+ #define D5NEXT_5V_VOLTAGE		0x39
+@@ -331,7 +333,8 @@ static const char *const label_d5next_temp[] = {
+ 
+ static const char *const label_d5next_speeds[] = {
+ 	"Pump speed",
+-	"Fan speed"
++	"Fan speed",
++	"Flow speed [dL/h]"
+ };
+ 
+ static const char *const label_d5next_power[] = {
+@@ -876,6 +879,7 @@ static umode_t aqc_is_visible(const void *data, enum hwmon_sensor_types type, u3
+ 			case aquaero:
+ 			case octo:
+ 			case quadro:
++			case d5next:
+ 			case highflow:
+ 				/* Special case to support flow sensors */
+ 				if (channel < priv->num_fans + priv->num_flow_sensors)
+@@ -1709,6 +1713,8 @@ static int aqc_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		priv->temp_sensor_start_offset = D5NEXT_COOLANT_TEMP;
+ 		priv->num_virtual_temp_sensors = D5NEXT_NUM_VIRTUAL_SENSORS;
+ 		priv->virtual_temp_sensor_start_offset = D5NEXT_VIRTUAL_SENSORS_START;
++		priv->num_flow_sensors = D5NEXT_NUM_FLOW_SENSORS;
++		priv->flow_sensors_start_offset = D5NEXT_FLOW_SENSOR_OFFSET;
+ 		priv->temp_ctrl_offset = D5NEXT_TEMP_CTRL_OFFSET;
+ 
+ 		priv->buffer_size = D5NEXT_CTRL_REPORT_SIZE;
+-- 
+2.56.1
 
-Then writing 0 still succeeds and reads back 0, but the fans stay on the
-automatic curve: on 82XW the EC acts on the switch only in custom on AC,
-and without lenovo-wmi-gamezone there is no platform_profile path to
-select custom. In my unloaded test, custom was already active before
-unloading the module, so it only showed that the HWMON path itself does
-not depend on gamezone.
-
-> I suppose the limitation only exists on some devices, i.e., not all. I
-> don't want to introduce more DMI quirk tables, so it's acceptable as
-> long as the behavior is documented.
-
-Good, I will document the behavior without naming the specific model,
-and drop the first .rst hunk once your v2 is out.
-
-> Why two flags? You can multiplex the same one at probe-time and at
-> run-time. Let's call the unified one "expose_fullspeed".
-
-Will do, and I will fold in the switch-statement integration, inlined
-fullspeed set calls, and the comment on the valid == 0 check.
-
-Punnay, my LOQ 16IRH8 exposes both Fan Method and Fan Table Data WMI
-devices (without Fan Test Data), so I can test your series on it as
-well. Once Rong's v2 is out, I can rebase the reworked Full Speed patch
-and send it for you to carry in your series, or post it on top of yours,
-whichever you prefer.
-
-Thanks,
-Vladyslav
