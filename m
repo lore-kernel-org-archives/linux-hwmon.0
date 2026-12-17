@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797482963;
-	b=iGjPD74REd6PzUanUNPeARrDQ21d3V0RDeU8n3vG+fA8KRkj2j9t2rb5pCR+toqmzyKF
-	 BMg1wCO8rHbVLTZwJ4bLpjAZlYu00/OrYICLRiY6HAROUPY80Tw6OJsiLnRdlx7BOxUr5
-	 5zid5qhOHSnj+Vpq+RsdHHN11HESz6U7nQAqkmGWOYtaiE8AbKjF5nhkdYhWJxPQyTRAk
-	 T+D7q2K/FPzAJSzYNRbrlY6dsoooAL85n+zazx6JiGTaDcBM/2GO3i8A68a2SRH98O7eI
-	 ICUv39Db+b4YqbBPXY6b1FzT9oed9hnX75dmXPCLeoMVKRmUlX8c+BgBvc4Vx76Cuaw==
+	t=1797490398;
+	b=HERQNBMR0W4XX+Nmrk151YRq/BvXZMzvkru5drTfveojz7WoQJXXMmJiRZUP6gcoXebq
+	 c55YEpdCrb8T9XYMCBxSfIKVAkKqiu6vZjge7K3F+QPpKHeHaIXFokN8H5BW0V1XB8Z/X
+	 2mSfRnsBk/8SW4hSxooz5StJbtl/cvXFrtC3U/JYlWy42voY4jY8YFn+vJhM2Xj5uQe9G
+	 TBixCRFji2usUEsA9RQrBIXv1xSyGYaSXJZzZQSawcI4SHJPk8G7F5oaXZAXwj+Ge3cGp
+	 VTwRbk2lYQYo7jif47aplLvgNLK7urtF0QfIyljDOVxtdO/YXvR7BnAN4Qh47GPuiKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797482963;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=b2D3inCYFu6N8SVPKpQNm3iR40kJj9L84iZVO+6wzfQ=;
-	b=fnva1UGl9pudF/7A9YA7NCzd6P/bAVV15euKzSbIsy3uyE6bNwMJIpfwfxV3QsPDO/+h
-	 OBMSSsrPlIq4Wv81KfbtuweJ4qV8oBzcR0qiWHOuFHDByTF36prSX02quaJkGWbT9JnOZ
-	 sZld5ViIQFPOHXEhpa6PN232dLN0Usds2Zn6B+cZZuPURCnG6+64//+f6lg4HiXwKOplG
-	 KPDYiPawdWYm4pJw+kL5Xok53DxwPNsfyN90fug4RI7lHKxxNKUcv+WPGdqWtpfHtWwN6
-	 Tc0zmkPRyV6xcL8bn6H58Ym9wVTWljq03wAqHDQT0MrAbUlhwJ2dUngBs+0I+WBbIkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490398;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=v0xli0bbBJahZPLYtYTISyNR3fXIbA7AhbkbnuFGVSA=;
+	b=U8RwniP0RfOyePvbzQ2lWa9Fd63o+usXE2nNve3JKh0rZuH60HsiaVshMAqcPU3KXKAG
+	 tFFoH/+GqnncghMMwEPPpFlLfAP4a2orJSvmzr5MuDXPjMOJw8w0dtz4gZNGOPzTD3M4P
+	 jaTFsc2+wIE0XCMV5f14rib38TaVJHEF5hemNpA85lfVD+ZxuaP3VB3gIXFCbgNbvCOEE
+	 wPghEaamgfx6jN9dWUjg3nMxZCKHDw7QePM5iiY/YVhhT1rYf/48llXqlfSgfxPbP4LLE
+	 DrH2vg651c/osYhV4k35iTz4zUDNjlwbrSn8s3iZgYFk2eoV415X8XBBC7GDIpA5Bag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e9ySYkar;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQwjXk9D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D97606A31D;
-	Thu, 17 Dec 2026 04:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D97606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EFF606A31D;
+	Thu, 17 Dec 2026 06:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e9ySYkar
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797482959; x=1797742159;
-	bh=b2D3inCYFu6N8SVPKpQNm3iR40kJj9L84iZVO+6wzfQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=e9ySYkary7bdstw1XlW7DfJQt5hBAfaZzie1GxjiVeScmQkUpFUgvUicZnfH9ij74
-	 nyXVGUYFalEfMDZlqhsywW7RJxw8/nvjgB2Hm/IWnypXqP7gSoU3/VB5p3EZHbArib
-	 xhxx9j12zF//LZp4Lba1Ejtv3JTaQNpm/dX0uGjse1DgQw8j0M3WrX9WUdLrTq9cN4
-	 dVqFGHOkpPD5nR+ITBkSeS3ARsEHuFZ5Oh0FzdDzBvfKVxAiZ2TJe2abA7c38DlQaf
-	 0HyB3+gLyqglTDDDFy1meyR6bGBmFHf1yus9BAIB8a4wM1ykI6ILMCoW0mSbeJXHjC
-	 p0N04EeiAcZAA==
-Date: Thu, 17 Dec 2026 04:49:10 +0000
-To: =?utf-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Ayman Bagabas <ayman.bagabas@gmail.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, "12313607@mail.sustech.edu.cn" <12313607@mail.sustech.edu.cn>, "cian.ruane1@gmail.com" <cian.ruane1@gmail.com>, "mfthesun@vivaldi.net" <mfthesun@vivaldi.net>, "testname142@gmail.com" <testname142@gmail.com>
-Subject: Re: [PATCH 0/5] platform/x86: huawei-wmi: Improve support for the MateBook 16s
-Message-ID: <UwMfSVQXhOLEko8Ac3H996Z_Q3bSyacKpnV-U-oIhayaJX4MJEnH-5OrEYcmY4a-Waj8n5p2YBddGy3HxW-hDltCosukBqUfIMT-ErLpdA4=@protonmail.com>
-In-Reply-To: <CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com>
-References: <20261215232341.2420890-1-christophm30@gmail.com> <FLCrQGPd93LVppABo25eFTNu5FFqV_-zG7eMvr7hO6pgg3G6jmolm02Iq1PJ2Zm9FmNasYuaOS1RUFbDg8eOynNvdEmY86qiu58dwolIQHA=@protonmail.com> <CAHB2gtQC9WCuFS621_8c4HW=KqFS9xP827kmDz0O-FGFVhnk-A@mail.gmail.com>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 4f35a64f50e8ac3dba95909bbcdabcb4cb7949c0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQwjXk9D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F1C1F00936;
+	Thu, 17 Dec 2026 06:53:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797490398;
+	bh=v0xli0bbBJahZPLYtYTISyNR3fXIbA7AhbkbnuFGVSA=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=fQwjXk9DUnSwMix6nCXWHnl5Ia+h8nvWNb4oEgPSQ29Tjrdgt8uN2FLM7XPNQyv2C
+	 +lGGhGlOux09XarMyFr1q7rW+hRwMInMV2T+Z7GHJ65Ch+bIiRQpojCP336EyJn6RA
+	 8ZlvNoIM7sCXstJLQXu7wJQjYA5BQwV0jKvZR57w6ndUViZnR3mKDuW7V1Jz46nJJw
+	 l9zSmndNVhlIdoZxgftax8gPPpiBgfBDaTtr3p7xGZTgptRlQla7hNt1FoB/bUF9bj
+	 mpEs2y2O9N2l9IGa4Q7bY2KWSy750yt0dXvr5v+LU5I1uU2dplGdr8Ks5ONHu2HvEv
+	 CbJSNnyb+2oIQ==
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -64,46 +49,35 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/3] dt-bindings: hwmon: add DS1621 family to
+ trivial-devices
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Miao Tianzhong <3514767322@qq.com>
+Cc: Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
+ devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216-ds1621-v1-v2-1-1d1a96cfb392@qq.com>
+References: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
+ <20261216-ds1621-v1-v2-1-1d1a96cfb392@qq.com>
+Date: Thu, 17 Dec 2026 07:53:14 +0100
+Message-Id: <179749039421.16237.7263790854811061602.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Hi Christoph,
+On 2026-12-16 16:01 +0800, Miao Tianzhong wrote:
+> Add compatible strings for the DS1621, DS1625, DS1721 and DS1731 digital
+> thermometers and thermostats to trivial-devices.yaml. DS1631 is already
+> listed there.
+> 
+> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
 
-Thanks a lot for testing all of it.
+FYI, I am not going to do the same work twice, but just ignore your
+emails.
 
-> Sending 0/100 instead of 0/0 in mode 1 would fix the first one here. Do
-> you know if that works on the CREM, too?
+Best regards,
+Krzysztof
 
-It does. At 61% on AC, 0/40 in mode 1 stopped charging and 0/100 in
-mode 1 started it again. v2 is already in review-ilpo-next, so I sent a
-fix on top of it. It writes 0/100 as is and reads the thresholds only
-from \GBTT, which also fixes your second problem:
-
-https://lore.kernel.org/all/20261217-charge-mode-fix-cref-v1-1-a9f322259551=
-@protonmail.com/
-
-Could you test it on the CREF-XX? If it works, you can drop your 1/5.
-Stale thresholds left by an older kernel still show until the next
-write, same as with your 1/5. No need for the full log, your summary
-was enough.
-
-> I can't tell if the FMI-XX and DRA-XX accept 4 bytes.
-
-Denis has confirmed it on the DRA-XX, and it works on the CREM as well:
-with { 0, 0, channel, 0 }, both fans match the raw EC registers, idle
-and under load, with no ACPI errors. That leaves the FMI-XX. I've
-added Nikita Dubrovskih, who maintains honor-fmi, to Cc for that one.
-
-> I'll drop my 4/5. Feel free to add
-> Tested-by: Christoph M=C3=BCllner <christophm30@gmail.com>
-> for the CREF-XX to v5 3/3.
-
-Fuwei posts the series, so the tag can go into the next version. On
-battery the CREF-XX EC refuses every \STUB call, even a no-op one, and
-huawei_wmi_cmd() turns the non-zero status into -ENODEV. Fuwei, could
-you skip the write when the profile doesn't change and return -EBUSY on
-battery, like Christoph's 4/5 did?
-
-Thanks,
-Eren
-
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
