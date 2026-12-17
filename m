@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536601;
-	b=xtxqUt3hPtBcID9nKW3quPW+GMDawokstZufshkpJb/BMOOsvYiLmoLF4OAIaRw3SLNA
-	 jFKBmWyZm1IAyr+za9U86siHq95/WUk2h/XI9vz0IswXswhSOsIPTPdV2LogP4G7ROen/
-	 8q8r28Wl+oMD4iXkukMUNbf2brr89BfBALo1W/bDZdoH6QbEvFfz/XHhSXU+CZ0i0ff2y
-	 YF/10moInWwlr3uEy6x9AASalo0yrYHPGnSvfPxGHf7lZDSgVtlhB5psT87D38IDMlXrc
-	 44n+O0oC3fZZtoXw+kpXeOomPbPKnOWJ7BlUQ25TGN9W6RV6q5AHKDjXWn9u1mO7DQg==
+	t=1797536602;
+	b=obK8sO3jiC1T19o4DbfP05mYaeq2+LGJfYg4RqN6sUSPrvl/QiVm485eXdJqPDaG3AsN
+	 M454H1282qOiCxcUEM4MB2Lo3Tq9qUcGaKlMgAAUGfLxjQKwf7OKGdQWgNkhBSgxptGDB
+	 ue1Dp6qz2NdLqYE8sNUB/PLkyb4NmQlbINVJDEJ72QlbidM6e/D1AM7mYihBIWwfO9P08
+	 /YFmsbMIeaEoeiFO5av2Gxvy9EqEfoflvXEsCC4jhpx2eTO+pHCG21fPAIm/AunEKt4+U
+	 pxYzh0Py83B7eLnxzySV4WV+IdxbudS2suQ0jhKdhslK9vkaNFuPTln74P0+61fDtHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536602;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SLC/BcapE4Cfc7pVH1oIyDSdLUUwh86AQ+MqOqMsbZE=;
-	b=yeOiBNo10cjDZV7e0zO0b5ci8cV4CIBjOkAomiuDMucnkDT9j7xpvBSG5VJNIRcdtRGE
-	 hyYmixFwOBTjiopIwIRznA30/g7md2I0TN8E/RRjRNosy+h2vcwIjysfRVYsfMq6blfwE
-	 6E19S++NGylR0EuKsZ7MBe212z/wiN6J4C0KcmHcjsJS4F9EJHiaVUbNRoLAGearVvJK5
-	 ZbI8hzithrjlU/PHBJGcdljUmQh3kABvsnN3xS9f8KpKNC78JJbjrdzoCLQcxJooWK5Or
-	 7h3kMbj6ZkuO6BPiq81GiHoYFdwlVBq8529Lysa+4LCnT2yxKLd9qIB3m6VUCL1KU7Q==
+	bh=O80fTwRBrpeP2UhApjJ4cuMGzcYVvJo4SNoUDCcUEkw=;
+	b=rtz+x4bgSXnFwg4KwCwZ8ckyRdd8PoDaIwPWzsGAinSuRQqA3Y7yZyRwV1cADmbNEpV9
+	 4ZtSy3VQCbDmne8DXsWbR+P78CmZKkUt4d33vcsINHYJ4asAKxWN4cpQv1RpKmg4c44jg
+	 4U+FsipfUBkD/q7fPtGyRQZkNbsKONSPCa6q46VaUut9yAHR1EnjIfJWY9aiqNfviejnC
+	 ZlrYSVBxksZnps48jFTvqo9hrTY6ZSKf8idNh8VutN+FVZ0uJEmqQM4nsUQTHrE+L8J+Y
+	 EQS2TtsmzS5SZCfzE/2iWIxTMlgvB1amCzwHHOJ0Y3plpWZrI62YqNWFqA6kCIhaPOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3b43PCG;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTPhyH+0;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6926F606A333
-	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 19:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6926F606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C96F606A33C
+	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 19:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C96F606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3b43PCG
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so11310505e9.1
-        for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 11:43:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fTPhyH+0
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e09aa5264so725843f8f.2
+        for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 11:43:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797536600; x=1798141400; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797536601; x=1798141401; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SLC/BcapE4Cfc7pVH1oIyDSdLUUwh86AQ+MqOqMsbZE=;
-        b=j3b43PCGzbeQSJztnKRNjIFbY2/+7o6ucy8Y1jccTBBXQLwG3g10bgPH44p+wgvkWG
-         SGBZNOsuq59kb5JjpGW3Gpqv2HuJpp5E6Sz403TXnX+g9pN+idEHyM1KkjFRMna3PJgS
-         3P05HOJUR4AhaiziPdnYx+4ljjgFx4aDJQDxzV8vz0HK9sVckhiNvyCsFxaS6j73opI8
-         ZNwkaqeIXDiizZ2vbnnDpy5GzH/F72+Ru0+bxhMDq9KznXYjfQ1ZF6WUdvrDvHUIaBCs
-         2HIFqhiczOBT1z3Jexlf+TMlTcHjhD9jAPwxeVSyhIL0P8o1U1p4StoGt+P9J5a1EM+5
-         BMVg==
+        bh=O80fTwRBrpeP2UhApjJ4cuMGzcYVvJo4SNoUDCcUEkw=;
+        b=fTPhyH+0WjXMt78W8AOH2e9WVlMo0zKrg1I7KHd2sgj3HFQhdUb25clMlWOXWHjYfS
+         lNsQ8pLyzUEIHaQdSKUaQIQbD65Av23rXFo7cJIMsQb5XdfbMf8M5/ugBktlyRttoBcf
+         AHTgQ/S0u5zE819cCsCIU6XqqTD9+Da4U6sdTCC7m/x3ScihRL42TuBf/Z8tCbATbdEg
+         gMSwCfzUzNRrVknmfGD2vRrMsPsgJtjjNJMXUFn8Ix9rUi4hoBGPOJ7oMU6D6NtGPuE5
+         fuTXO8k1mLYqDwtOyPCyzhy1X2fsXoQEm+1owqB92Ahk8Pb5UsIZxGsJ8BW0Vncurify
+         T+Gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797536600; x=1798141400;
+        d=1e100.net; s=20260707; t=1797536601; x=1798141401;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SLC/BcapE4Cfc7pVH1oIyDSdLUUwh86AQ+MqOqMsbZE=;
-        b=B7Ubnc/l2xzs2GIK82RrGsPAeNqq6zHAVjSptYGwDf93NfoLchqfpKsVt+EelMVCFA
-         5XiXLFuxEc9L9IpPCKpbexwYzaLeGzI799klpHKQrIRAYH1BVquR9HFWaKvk476oAn6m
-         k6GJBOj6WoW6MlJEh6zh5Hlyu7PQ9wP1KaDdYgTcOW70FUx2kDLWBfhClyjtYeGFhwKa
-         La76TKy1f8730FAgeAVv61PXevhpCIQ+wTNzs+ywBCbzOG3gr9yrsc4/pigMWGkMZPAb
-         7D4sDqdv2NOPg0jD/+Y31Qb40+XskKbmMBfHeaNXRfPy1pcEPklWTl3VEvjOuDJdz6pD
-         EF2g==
-X-Forwarded-Encrypted: i=1; AL+hErFd/pEOhMIy0odWQSa5K3lKrtaROOr64G9Ts5VE3mXRg2KPf+UL0X7M16qf65aH8l50vNZEpoU2NtspRg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbf4ZktRoFKl9Bdruhhsoy8Rtu6IAwJvy+HNjWSyKg/DgJzO06
-	YTtEkVZgndKxt2/zCn8upqDted+5dEbHbXBBrBZpMGK+iRBHKu/ZitMX
-X-Gm-Gg: AZFdTZcui1vM/nupZdSAeUDV4xcnQRi5Sx2bSrywwjB9yI2STxkbAfGwtGORKL0fPnH
-	PPcy69fYD1QkVlK8jzjIACaeNlnEmV/4MYvrVBd+lTZfo5zUKbzqthh6afmHWjvUc/8QyON+N6Z
-	P8jYxRdxtiiG1r8i572I91k9s9EpZjFsTPYSv/T/6ahK+aEWm7BMMIOpUtMy42iY7030lTzg2To
-	Nu4Kf4q02CM+TOSWwmR7U66VCnrLjgXA7byNFFf4AlOzH6auyvHBiDBK8jWBqIcusLaf1tKltnT
-	c6RgrQbHaZST7jDsyCo/UgwrUvOsFKVq3NChR6hmfMLWZ7O7rFHRuYYPXnbwcJped3I3KMeuERo
-	mcxAuYPYUwHK7/dQTMUxtkSyfHuw3qtb7rffbWgwfTVaZ9nHQAV3gd7ztNqmGUpXfoRnrvyOe5l
-	UDKqyW0kAG0t+BGXl4pTIcKbSD96rqg8LeZL6TIlo7QLUAAhgs8gPQ9+4Wfulfj5PqYMh58UVG9
-	NTe5soSEbq/gS6bzcylkDDw91jRZsC3qgaCyjCjQxLrvhJEGGrPoMJ6UqDvaOPqoQ8/Nq9/HUa5
-	MzKwWBBVyIIGKwCPr2KZYg07dwefH3NcyOrVvOX4QX+j1i9gDOQmC5TYdfNhqueGrz8fR+hgBB/
-	j1oKRppclb0z3kzYoFYLcsWsgRSmIkrGdZJKo7Nj9u7RP+7C05sll8Vp7MF+GEkQNfQp56qXyaW
-	CQpNRNTdy2hZJsDsNfluxrk8l2JR6gnjx6Bzol1AiwtSaKIg==
-X-Received: by 2002:a05:600d:82e5:b0:4bd:9759:e0d with SMTP id 5b1f17b1804b1-4bd9e0baff6mr52374625e9.16.1797536599780;
-        Thu, 17 Dec 2026 11:43:19 -0800 (PST)
+        bh=O80fTwRBrpeP2UhApjJ4cuMGzcYVvJo4SNoUDCcUEkw=;
+        b=UcoSR7TyQZ5d+sgwNxnb7wR5jf/XI6fW5zznTOHWEAwWguOt3jYYzhFWbOngSsQMej
+         05MOEi4anISjJzd3smlSPY2VnBjpSro7wTA4f9WJUeRiReFB8XvOQawUr0hW434s0TgV
+         e0c7RDRdMNkPezK0fwwhhHg6qiOm2XHMegGNc8/S8A+0eeSjdhQq/cKqpJF9tOAkFBkv
+         Lv8lHDCazv27pLY1Q+jvnC/B1TRA5B63/w49HSaWqPynrQIpuZK7hKd6TevYrkuQf6bv
+         3HltxgvNZ5NhOEir0D5HuK801qWrTpK5qRfYF0cPVfDfBOU+56hPUAltHMRkQECF1vyB
+         5NTA==
+X-Forwarded-Encrypted: i=1; AL+hErHD3hMjZgmSx+XbTqseufa3PjoMIbL/l6HboDrtk1udiaHpjIkYBmJDV1bdpDs6btfeiPWZRPr8peCoLA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHozPjP1n9tqORCTYsO6z49Yrsi6+k3YIrRsVohTaVA143sMtXq
+	v7SBfOin61MRWEUmkqV0U5ugeRPQm1o/3Jm9XH0ETyj4dJe2WdPyzEgf
+X-Gm-Gg: AZFdTZdekv8+gGNM7LhcQpK0ItflxXD5m9Mcv2l8zU86cRAjHSpzUucu6IjQCA7a//k
+	uOl/Gjw5ia1dILqqUDH//a4uZSrUdQyL9RJXOcTT2H6Hm00D3drttAoNY897CQn6l15rnWZ3NpR
+	DpnLwkS3Zzekmrn09y6YtjI8hACaeySNg44qRp8Wd6X0XFVt0ees43CtYWiFTFW2RtIjitvagH5
+	P0K7fR920f+CBX/JMMhSGWu9iGhh0Cd+uvmQ/EtYuGLX7KGkySossJZYusolrl80k0j0Nsvin0c
+	aFFlepz+xfPaQJzLJqUUWbWkvt9K+VbssCFfxHciZpB9xNIvVWVGPcL/ioBMKdEMTksn1Eb1j0m
+	hC0aiioOfSyITZV5CckhPwF3zBGv9Ma6+Q0tVspDrypDuqeaWjyN1oh+IQaHdJllLUtW9K8jYOG
+	mLNwuPGpVtnM90i9GsAJEtUa2ech8LBj0cG9TpTOh2sRbFty4h5pA4qKbOGlmfipzqxD6/M9wcd
+	W63p4NBPisyrtG2jY7ov6AIUIecKLQ5LUz7LibKvsOoAe607xXSfS3pkaZQCt1NGwgMYMq2+VIW
+	n6dRsBXTs2MwpswIUKXob2iMeKw/u+MTeu8MrYGHDzjPdZQQbMbBiMUsLE1/idQCgxjON/2jbS/
+	RB3LDI+uwy3DIGR/wAlhdzDBO+iqpttwdt8ssP5kZhLpejupggkGTcfFhoXvpjPk23zz58jeE7y
+	IObeG91IFmsF7YucgubWbfzIViGYAcNXNjKYymmKUP2bDx/A==
+X-Received: by 2002:a05:6000:230c:b0:4ec:fa6:295b with SMTP id ffacd0b85a97d-4ec1f76f589mr5198146f8f.52.1797536600611;
+        Thu, 17 Dec 2026 11:43:20 -0800 (PST)
 Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm16273088f8f.4.2026.12.17.11.43.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:43:19 -0800 (PST)
+        Thu, 17 Dec 2026 11:43:20 -0800 (PST)
 From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>,
 	Nikita Dubrovskih <testname142@gmail.com>
@@ -91,9 +91,9 @@ Cc: Denis Yakovlev <denis@mfthesun.ru>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
-Subject: [PATCH 1/2] hwmon: (honor-fmi) Pass a four-byte buffer to \GFNS
-Date: Thu, 17 Dec 2026 20:43:15 +0100
-Message-ID: <20261217194316.20917-2-christophm30@gmail.com>
+Subject: [PATCH 2/2] hwmon: (honor-fmi) Add support for the Huawei MateBook 16s
+Date: Thu, 17 Dec 2026 20:43:16 +0100
+Message-ID: <20261217194316.20917-3-christophm30@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217194316.20917-1-christophm30@gmail.com>
 References: <20261217194316.20917-1-christophm30@gmail.com>
@@ -109,66 +109,79 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The driver passes a buffer of three bytes to \GFNS, with the fan in
-byte 2. The firmware of the Huawei MateBook 16s (CREF-XX) reads the fan
-from a 16-bit field at byte 2 of the argument:
+The Huawei MateBook 16s (CREF-XX) has the same \GFNS method as the HONOR
+FMI-XX, and two fans. Add it to the DMI table.
 
-  CreateField (Arg0, 0x10, 0x10, IBUF)
-
-With three bytes this fails with AE_AML_BUFFER_LIMIT.
-
-Pass four bytes instead. This was also tested on the HONOR MagicBook
-Pro 16 (DRA-XX) [1] and on the Huawei MateBook 16 (CREM-WXX9) [2], where
-both fans are still read correctly. It was not tested on the FMI-XX.
-
-[1] https://lore.kernel.org/all/20261217041858.150099-1-denis@mfthesun.ru/
-[2] https://lore.kernel.org/all/UwMfSVQXhOLEko8Ac3H996Z_Q3bSyacKpnV-U-oIhayaJX4MJEnH-5OrEYcmY4a-Waj8n5p2YBddGy3HxW-hDltCosukBqUfIMT-ErLpdA4=@protonmail.com/
+Both fans are read: 0 RPM while they are off, and about 1800 and 1700 RPM
+with a load on all CPUs.
 
 Signed-off-by: Christoph Müllner <christophm30@gmail.com>
 ---
- drivers/hwmon/honor-fmi.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ Documentation/hwmon/honor-fmi.rst | 3 ++-
+ drivers/hwmon/Kconfig             | 3 ++-
+ drivers/hwmon/honor-fmi.c         | 9 ++++++++-
+ 3 files changed, 12 insertions(+), 3 deletions(-)
 
+diff --git a/Documentation/hwmon/honor-fmi.rst b/Documentation/hwmon/honor-fmi.rst
+index a42a1dd532e8..2feed0488b9f 100644
+--- a/Documentation/hwmon/honor-fmi.rst
++++ b/Documentation/hwmon/honor-fmi.rst
+@@ -6,13 +6,14 @@ Kernel driver honor-fmi
+ Supported systems:
+ 
+   * HONOR FMI-XX
++  * Huawei MateBook 16s (CREF-XX)
+ 
+ Author: Nikita Dubrovskih <testname142@gmail.com>
+ 
+ Description
+ -----------
+ 
+-The driver provides read-only monitoring of the fan speed on the HONOR FMI-XX.
++The driver provides read-only monitoring of the fan speed on the systems above.
+ The system firmware implements a ``GFNS`` ACPI method which returns the speed
+ of one of two firmware fan channels in RPM. Embedded Controller access and
+ serialization are handled by the firmware method.
+diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+index 18c682e1a475..9faa06d632fb 100644
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -2871,7 +2871,8 @@ config SENSORS_HONOR_FMI
+ 	depends on X86 && ACPI
+ 	help
+ 	  If you say yes here, you get support for fan speed monitoring on
+-	  the HONOR FMI-XX laptop through its firmware ACPI method.
++	  the HONOR FMI-XX and Huawei MateBook 16s (CREF-XX) laptops through
++	  their firmware ACPI method.
+ 
+ 	  This driver can also be built as a module. If so, the module
+ 	  will be called honor-fmi.
 diff --git a/drivers/hwmon/honor-fmi.c b/drivers/hwmon/honor-fmi.c
-index c43a736b99ed..a72d66006c23 100644
+index a72d66006c23..d5184e1bd3ec 100644
 --- a/drivers/hwmon/honor-fmi.c
 +++ b/drivers/hwmon/honor-fmi.c
-@@ -2,7 +2,7 @@
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
  /*
-  * Read-only fan monitoring for the HONOR FMI-XX.
+- * Read-only fan monitoring for the HONOR FMI-XX.
++ * Read-only fan monitoring for the HONOR FMI-XX and the Huawei MateBook 16s.
   *
-- * The firmware-provided \GFNS ACPI method accepts a three-byte buffer.
-+ * The firmware-provided \GFNS ACPI method accepts a four-byte buffer.
+  * The firmware-provided \GFNS ACPI method accepts a four-byte buffer.
   * Byte 2 selects fan 0 or 1. It returns a status byte followed by a
-  * little-endian 16-bit fan speed in RPM. The method owns all Embedded
-  * Controller access and serialization; this driver deliberately exposes no
-@@ -16,6 +16,8 @@
- #include <linux/module.h>
- #include <linux/platform_device.h>
- 
-+/* Some firmware versions read bytes 2 and 3 of the argument as one field */
-+#define HONOR_FMI_GFNS_ARG_SIZE		4
- #define HONOR_FMI_GFNS_RESULT_SIZE	3
- 
- struct honor_fmi_data {
-@@ -39,7 +41,7 @@ static int honor_fmi_read_rpm(struct honor_fmi_data *data, int channel,
- 	union acpi_object input = {
- 		.buffer = {
- 			.type = ACPI_TYPE_BUFFER,
--			.length = 3,
-+			.length = HONOR_FMI_GFNS_ARG_SIZE,
+@@ -31,6 +31,13 @@ static const struct dmi_system_id honor_fmi_dmi_table[] = {
+ 			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMI-XX"),
  		},
- 	};
- 	struct acpi_object_list arguments = {
-@@ -48,7 +50,7 @@ static int honor_fmi_read_rpm(struct honor_fmi_data *data, int channel,
- 	};
- 	struct acpi_buffer output = { ACPI_ALLOCATE_BUFFER, NULL };
- 	union acpi_object *result;
--	u8 input_bytes[3] = { 0, 0, channel };
-+	u8 input_bytes[HONOR_FMI_GFNS_ARG_SIZE] = { 0, 0, channel };
- 	acpi_status status;
- 	int ret = 0;
- 
+ 	},
++	{
++		/* Huawei MateBook 16s */
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "HUAWEI"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "CREF-XX"),
++		},
++	},
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(dmi, honor_fmi_dmi_table);
 -- 
 2.56.1
 
