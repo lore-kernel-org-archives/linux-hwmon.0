@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493395;
-	b=kBHMboqcflIT8Eedee2D4VPDeE5G6pV5hAjOgq1yIrHPAXnnOZTZ5QORHs0jZzr8UfHo
-	 fI7/YzE3hwKE4uvjfBvT9Lh02WXwzf1pu0kHB6Jd5j7AgpWFf0klsWQd/qjPXGL6o9jka
-	 TKZuNPtScTvJFpovRrF6UIQ1Ng+kCXaKC7mcM8b4JJRAEQxgvRKIDZ65nVvp7kFbQilfB
-	 RujVAmxwoz2GF3Oryl8wfut1fipfHzmClcLjOdQDlQy4oQdOsTCBIu75k3yQTr1Z33BAk
-	 5R9zTvsS9Pe9cHhHKkEtGP42LK0nhMLs2OZFnHiQd9G3sUgojX177jLYqC5XT3rczyw==
+	t=1797493396;
+	b=SmRXEdjuX5aIuR8VaDy2hEZmHHDr4IdNizDMYrMTxJXgwVwJM0yl4Nxa+B5eSx5ezx5a
+	 y5zX7L/8jt8fzLJPblT4WElnvYFRgMetqGXexJ3elTGElMhO3rUEEexNNarjRpiaV14Sv
+	 BaYI7vVoL6OVdnZqo0i5MHQzeYXohJxPCcPUix1lkL0MrRb/LG/NQ6NTsQCNxauz+TZMy
+	 o0SuerQpIttbrIdAihGsibKYbhjMqJeKC2RZ5FvhSJ1FzD5nk3xZfc5MBrmexcM6Kqj/n
+	 VRZGHyPfoMy3FqTwrxATIJu/LR9CtXMA02QoqB6uaA/age+rHnaXuy8MtwmffK3hedg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493396;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=F83wd0Hi+NXZYS85/YK9jOcCQ6YMGSERDFp/UZjaOv8=;
-	b=STGm6NuyC/ZmeMyms+1wYpIwWGFhnO3rpac2ZCaUBscH88Toj2dQs003sr+lyr7M9Lvk
-	 m2jLMocAJdzrWcBHWOihIO12Bm/IsQok9uDF49CA+zzTnvTA8XCC5nbIzEvs5QRB//U6Q
-	 QLgm3U3BgI1ns3ji07lCc0yGJv8k8BvthE9q47H4PJ7aejalFmVDEBNQrwMWDgXxtcskI
-	 K1mwuegjSL+REUAh7xY/QwZUHVHatO5e3g3CSYh9AVHh+hRzbqyNa/+pSRjpuE80yQZ8r
-	 G3HF6WOc9l5QcAR/TLe2QOtDyFLEMdIz0715OSV52i+QMDFr8RNz9JXPyFfAgngYmSQ==
+	bh=cQVwm4P5SrTNLnOS+ATJpMv4TY3ZI1FDEf4CUjWOL9o=;
+	b=uO8EjIY3qTnBajIICwVp4CdSCRTfBEp8gJzu1er4naUvrgMxd5Glrpj2z8hJ3n3fEADW
+	 N2bmbE2QMaPv/UGygYRrwngiP+hXl+JnXIhq6v3RvEeSOsKC2PW3jMvfVnAbtq8g9zT55
+	 7X+Ra3uYpO/bCvZsWEz3/zQ5DMqtof5SUK9DOzaDJ8ipWuK4CsL6Xzhg6Mwynbaw7DIv8
+	 vUFnYAUzIcshqWtJrBTBpgk7q1KHBtDTeGElQ0T/uMa8POnBIUiMBmpfybX9hRi26QQdp
+	 PPnnNIgtnismKztxSH73B/0S8Q4FVn0ROXLbXCKfOuJomkh5vj21DesKVoS6EQzPaQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TqooyLmJ;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uXPoFv4n;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0CE7606A32D
-	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 07:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0CE7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927B9606A31D
+	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 07:43:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927B9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TqooyLmJ
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a42b34e930so296452f8f.2
-        for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 23:43:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uXPoFv4n
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so250056f8f.1
+        for <linux-hwmon@vger.kernel.org>; Wed, 16 Dec 2026 23:43:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797493393; x=1798098193; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797493394; x=1798098194; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=F83wd0Hi+NXZYS85/YK9jOcCQ6YMGSERDFp/UZjaOv8=;
-        b=TqooyLmJ2huJOUXJUFX6jSGmyWoHRkBCt9mzAG0r/K0rKOIHWFweM/RbOPZCa/PVV7
-         nsxhZz+0K6unMZ5jM1rIsy/PUpktDVubx5pC6jrsMnzpT/1NaVcWbhgJcB/VmsEIsF7m
-         P0Td/tY+vOSPnZRC/APtFZOPbYsBTZmeXMq4ZQy1EINIM8O5IW60R39w9Fb7MijUxv1O
-         qLzyzdv1jNgeO2ZpNq/RrEME3ItRNBMlx65vt4IuvhLB+4MkML0qPgyZHXYPfXcwKE4I
-         eF3C4/sKf5F3DRvSRO6zbuOdKJSqQb0a6wbVlClSmeSn5hPDveLY1qH5eGhJXRP4+DP6
-         I+nQ==
+        bh=cQVwm4P5SrTNLnOS+ATJpMv4TY3ZI1FDEf4CUjWOL9o=;
+        b=uXPoFv4n8Yv3SK2JIFs83AcbMWgKcE2okxZuY8gL/uSGQAs/qc1K8A2Qi5lXDmPw3N
+         QMQrh30Iukx9CFMsJ7P4Pu4EGA55lsfnkOll2XiVJs5fKR6mAPWfMg4rlGjCap9QSLZX
+         x5h22z/fSsM5YnSzvBzUK78w5Uepn2ryrkpuVXwg9jcQ54L2fKR6yPxQq+/KkKhWmV7P
+         xEAjSHdkvdPeFiE/A6e7EJuo01q2SLWRictx3iXW+EmeR6wr3sssafyV8CaFn4m+mDcT
+         ra4NOr6MbG3SreCEKdcPT3sMtfPhK4y67ZYzxcvTV+dwgGTQ1HblSXMFEB4dPGiiVQmI
+         4Q2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493393; x=1798098193;
+        d=1e100.net; s=20260707; t=1797493394; x=1798098194;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F83wd0Hi+NXZYS85/YK9jOcCQ6YMGSERDFp/UZjaOv8=;
-        b=gTMn7jtg1SwgyhJhFXlMGiwbFHAtq5mfxflrR3PydPX0K8f58CaiY41wojfU1d4P44
-         TgMlMFZ1d4S72cac+QfLEt7DxN93myyQEkKzbPleSLASlbUye5kQSvVV8MxkUNTbMs7V
-         rLTzIgomZVuKCqoQQoeCBM/21Qf1cNlvEI/+eIRrwLIh2Csk1VbFEyD3SPyHCfGUI4Jl
-         /1y6DSm9pfebWYI6JLasYTbqb5/H58+aL1gOsPxGSSRhyh4VSz5bvSO86SoeicRmYRQA
-         KuJ6DvFRmgxqxg7fMuuQ0Ns8WQWGu3XEQoCve6nPfQcGU5BH4I+eHRjwq03aGLf3NnwR
-         8tNw==
-X-Gm-Message-State: AB4q+uHcJa7h1evHH17CskwkCD1xlB0SoMXh3LtTtbSRQcadJE1+sIGk
-	/e+R2RZHvGnv0Kj+pT0FcRkt7LALP8KMMGUSqmVZVJji3ivT6mURuz3q
-X-Gm-Gg: AZFdTZd03kDG6IioM4KJW2w0nf4GDad1aURWnpff9DetjNJ4dQyg69ZrDWZIpGdxHf0
-	7aUN5ltRrGHaBtqA81Q1dewvtnQ5ymvhJUiLyaEn6jQcIKd88mV7sqotpsbMV1pXe6+ZhQDjwKv
-	VNlW1VAJzRO6z0bKGQ7b9sen+tlGsxY7UGgAE6vElyhhZcGrLelPP+MxionfsIFWgJm969OimOT
-	QnXhTntDZdNNAvQgYlBWvoAVT0rfCuto9ra58cu2BiDbVpORKqWpPwEfT6bS7iYzcg05GB+Rvlx
-	SVysYyToE2z7wA5HPaB2er8OOi7JiTiY6BqEQfAmGoErbh4dRk8m8RqNVM9acE4betArxmb4WTA
-	/DA6/WnKn49S7rfAIdhkjPEh2Ee5URlIL21N77Htc0pr/zFfy3LfTQAOkGzRdd7oDPPd0pfILvS
-	KqUlbge1wgyOm19TXhORbayyVlyo84hC8BJ58zMO231JW6o6JITlRQe+E7hWVb6aH8/drK1/nKY
-	AIzuvke/6/Lw8xj++mDq6WKWSPOS3rrtvRHBTNwCwwXgqMpuLsg3QE/cF0psCHO+752JoGpksaU
-	4dWtfvEp5UfgtRgqZ3AQal0vKIg0/NK+v3xrKWgRXozJnpkiRMHtNgwQjLC/XWJMkegxYcBAS7w
-	ZoYTNFAlvVUar2fnbwDBDOAGm6YmMetA=
-X-Received: by 2002:a5d:584e:0:b0:4eb:ef33:8fec with SMTP id ffacd0b85a97d-4ec1d79c5aemr1692021f8f.15.1797493393071;
+        bh=cQVwm4P5SrTNLnOS+ATJpMv4TY3ZI1FDEf4CUjWOL9o=;
+        b=fLeXUEOvZR6PeihDrxZsHX7AeJ3a2fJRtLQJmL5xmBC3eB64xXRQgdRvyMXIn/9PK8
+         2VWHzGTYBRrgt0PEf7mT1bbLkYh5ZX6s6T2tLV6BJgChdW4jA2D4GkZiVvECC8ABKYcR
+         qLX7fIu9QEUTwnHNz8d0AsIxhro7fKr17wBC1CJ9f7LiIuZXxHwzD/UR6uJt2QUIkJIU
+         s3I6suUm/gAaCUTNKBQftz1qR2QIy27bZqVQjPdTS2UA5wDSI1h5Z8e4Xc8NZNUZ5DyC
+         RgkFyRzKDLwg2LQxPxr4aQ6PeY5mpvRlHrqApFX+p5J+IjO7lVdyaE7C95vt8X7QrDtv
+         QNdg==
+X-Gm-Message-State: AB4q+uH1E6/qO8mzw9SxYeESHPGts5vIOYq2dj/gEEcb3nUMBb/bvsGR
+	ahBn+0punOR0f/KMTNsymAjJzMYn25M+fpIhARVJznywdCB3Spvn5RGu4ep/3+Qs
+X-Gm-Gg: AZFdTZfBw346xeKza2+qkzfGmUR2XFPNPBEi9KhbnH1tq/PyzW7ayuTAdK6i5oMaSVG
+	PL1/O8AHp6UgFanBHxvCOpHCoHqrCKPSud3IEUuuFc1jCODTkflFSgUnqLfM0flHxrKDdJPgdUA
+	zmxxe5Jt9ueAzKL9rICKrDGXO9vDn7c1cRgyIgtNKYB7zVOcw1zwlCUzEA+05/X1jG+uKPikERJ
+	c1qBFOrCh/FESIg+rWWpikLhrgClpHzXCs4CV5Ef7LaP7oa2Cuftfqx1IkXn+kUiPIODwCJxHR4
+	MJREDsuxutKTLWp5QIYLzzeVtHRgpIUzmhj28HoUGoKoMdkAs/Qo4hwz+5fmVWQBo4bo4HpXr16
+	4CJlR0a5YtCPFqXqCHI/75rBiJ0iVlC7lutWcjGFyvJGmNE3plJ+k9yQX5uS/WuWPrykuU+MENe
+	WYN9oGYImQa6bOoyKYk4ZHEnB0aWVHE4Km0v2SRjSWZ0EpvQhqBFbEYJFLsRQsSRWfAKKwCxMkJ
+	98ebSod8zLHdD6xZhy2v9BOG7KZDPywFqcrNipIKpqPsWWBPjCfnd0Wp/FgxfNa+k7I2HVYYC/+
+	6Ow5Uwmdkct1bGNFKbBiqsyoy2SNVfHrk+gX/DBkJL0/8+h3j3FDsHjMQvxuQzmqfx894m4ZS/T
+	pAYTHArqksVIverZP
+X-Received: by 2002:a05:6000:60f:b0:4de:fe2:1cc2 with SMTP id ffacd0b85a97d-4ec1f2a1ac9mr1737916f8f.54.1797493393693;
         Wed, 16 Dec 2026 23:43:13 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e5fsm11463217f8f.38.2026.12.16.23.43.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e5fsm11463217f8f.38.2026.12.16.23.43.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:43:12 -0800 (PST)
+        Wed, 16 Dec 2026 23:43:13 -0800 (PST)
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: linux@roeck-us.net
 Cc: linux-hwmon@vger.kernel.org,
 	Darren Horrocks <killallthehumans@gmail.com>
-Subject: [PATCH v2 1/3] hwmon: (nct6683) Convert to hwmon_device_register_with_info()
-Date: Thu, 17 Dec 2026 07:42:40 +0000
-Message-ID: <20261217074242.189824-2-killallthehumans@gmail.com>
+Subject: [PATCH v2 2/3] hwmon: (nct6683) Register pwm attributes through the hwmon core
+Date: Thu, 17 Dec 2026 07:42:41 +0000
+Message-ID: <20261217074242.189824-3-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217074242.189824-1-killallthehumans@gmail.com>
 References: <20261217074242.189824-1-killallthehumans@gmail.com>
@@ -99,753 +99,545 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register the voltage, fan and temperature attributes, beep_enable and
-intrusion0_alarm through the hwmon_device_register_with_info() API
-instead of the driver's own sysfs attribute templates.
+Register pwmN, pwmN_enable and pwmN_auto_channels_temp as hwmon_pwm
+channels of the hwmon_device_register_with_info() API, so that only the
+fan curve points and the step times of the NCT6687D-R remain in the
+driver's extra attribute group.
 
-The number of voltage, fan and temperature channels is only known at
-runtime, so their channel information is allocated in probe, as the
-attribute groups were before. The visibility rules are unchanged:
-voltage and fan minimum limits, low temperature limits and temperature
-hysteresis are hidden on Intel boards, and tempN_type is hidden if the
-temperature source does not determine a sensor type.
+These are the only attributes still created from the driver's sysfs
+templates, and they all use two indexes, so drop the templates with a
+single index.
 
-The pwm attributes and the fan curves of the NCT6687D-R remain as an
-extra attribute group for now.
+The visibility rules are unchanged: pwmN is writable on channels with
+fan control and on Mitac boards, pwmN_enable only exists on channels
+with fan control, and pwmN_auto_channels_temp only exists on channels
+with a fan curve and is writable if its temperature source can be
+selected.
+
+The remaining attribute group is only created if a channel has a fan
+curve, as all its attributes are hidden otherwise.
+
+The hwmon core reports pwmN_auto_channels_temp as a long, so the driver
+only maps the first BITS_PER_LONG - 1 temperature channels, to keep the
+mask positive on 32-bit platforms. A source which selects a higher channel
+cannot be mapped, and reading the attribute fails with -ENODATA as for
+other such sources. This does not happen on real hardware, where
+temperatures and voltages share the 32 monitoring channels.
 
 The attribute names, permissions and values do not change.
 
 Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
 ---
- drivers/hwmon/nct6683.c | 609 ++++++++++++++++++++--------------------
- 1 file changed, 297 insertions(+), 312 deletions(-)
+ drivers/hwmon/nct6683.c | 306 ++++++++++++++++++----------------------
+ 1 file changed, 135 insertions(+), 171 deletions(-)
 
 diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
-index 13f4de3054..14b3d5e8f2 100644
+index 14b3d5e8f2..d3282d525f 100644
 --- a/drivers/hwmon/nct6683.c
 +++ b/drivers/hwmon/nct6683.c
-@@ -357,7 +357,9 @@ struct nct6683_data {
- 	u16 customer_id;
+@@ -358,7 +358,7 @@ struct nct6683_data {
  
  	struct device *hwmon_dev;
--	const struct attribute_group *groups[6];
-+	const struct attribute_group *groups[2];
-+	const struct hwmon_channel_info *info[6];
-+	struct hwmon_chip_info chip_info;
+ 	const struct attribute_group *groups[2];
+-	const struct hwmon_channel_info *info[6];
++	const struct hwmon_channel_info *info[7];
+ 	struct hwmon_chip_info chip_info;
  
  	int temp_num;			/* number of temperature attributes */
- 	u8 temp_index[NCT6683_NUM_REG_MON];
-@@ -712,181 +714,6 @@ static struct nct6683_data *nct6683_update_device(struct device *dev)
- 	return data;
+@@ -420,52 +420,26 @@ struct nct6683_sio_data {
+ 
+ struct sensor_device_template {
+ 	struct device_attribute dev_attr;
+-	union {
+-		struct {
+-			u8 nr;
+-			u8 index;
+-		} s;
+-		int index;
+-	} u;
+-	bool s2;	/* true if both index and nr are used */
++	u8 nr;
++	u8 index;
+ };
+ 
+ struct sensor_device_attr_u {
+-	union {
+-		struct sensor_device_attribute a1;
+-		struct sensor_device_attribute_2 a2;
+-	} u;
++	struct sensor_device_attribute_2 a2;
+ 	char name[32];
+ };
+ 
+-#define __TEMPLATE_ATTR(_template, _mode, _show, _store) {	\
+-	.attr = {.name = _template, .mode = _mode },		\
+-	.show	= _show,					\
+-	.store	= _store,					\
+-}
+-
+-#define SENSOR_DEVICE_TEMPLATE(_template, _mode, _show, _store, _index)	\
+-	{ .dev_attr = __TEMPLATE_ATTR(_template, _mode, _show, _store),	\
+-	  .u.index = _index,						\
+-	  .s2 = false }
+-
+-#define SENSOR_DEVICE_TEMPLATE_2(_template, _mode, _show, _store,	\
+-				 _nr, _index)				\
+-	{ .dev_attr = __TEMPLATE_ATTR(_template, _mode, _show, _store),	\
+-	  .u.s.index = _index,						\
+-	  .u.s.nr = _nr,						\
+-	  .s2 = true }
+-
+-#define SENSOR_TEMPLATE(_name, _template, _mode, _show, _store, _index)	\
+-static struct sensor_device_template sensor_dev_template_##_name	\
+-	= SENSOR_DEVICE_TEMPLATE(_template, _mode, _show, _store,	\
+-				 _index)
+-
+ #define SENSOR_TEMPLATE_2(_name, _template, _mode, _show, _store,	\
+ 			  _nr, _index)					\
+-static struct sensor_device_template sensor_dev_template_##_name	\
+-	= SENSOR_DEVICE_TEMPLATE_2(_template, _mode, _show, _store,	\
+-				 _nr, _index)
++static struct sensor_device_template sensor_dev_template_##_name = {	\
++	.dev_attr = {							\
++		.attr = { .name = _template, .mode = _mode },		\
++		.show = _show,						\
++		.store = _store,					\
++	},								\
++	.nr = _nr,							\
++	.index = _index,						\
++}
+ 
+ struct sensor_template_group {
+ 	struct sensor_device_template **templates;
+@@ -479,7 +453,6 @@ nct6683_create_attr_group(struct device *dev,
+ 			  int repeat)
+ {
+ 	struct sensor_device_attribute_2 *a2;
+-	struct sensor_device_attribute *a;
+ 	struct sensor_device_template **t;
+ 	struct sensor_device_attr_u *su;
+ 	struct attribute_group *group;
+@@ -517,28 +490,15 @@ nct6683_create_attr_group(struct device *dev,
+ 		while (*t) {
+ 			snprintf(su->name, sizeof(su->name),
+ 				 (*t)->dev_attr.attr.name, tg->base + i);
+-			if ((*t)->s2) {
+-				a2 = &su->u.a2;
+-				sysfs_attr_init(&a2->dev_attr.attr);
+-				a2->dev_attr.attr.name = su->name;
+-				a2->nr = (*t)->u.s.nr + i;
+-				a2->index = (*t)->u.s.index;
+-				a2->dev_attr.attr.mode =
+-				  (*t)->dev_attr.attr.mode;
+-				a2->dev_attr.show = (*t)->dev_attr.show;
+-				a2->dev_attr.store = (*t)->dev_attr.store;
+-				*attrs = &a2->dev_attr.attr;
+-			} else {
+-				a = &su->u.a1;
+-				sysfs_attr_init(&a->dev_attr.attr);
+-				a->dev_attr.attr.name = su->name;
+-				a->index = (*t)->u.index + i;
+-				a->dev_attr.attr.mode =
+-				  (*t)->dev_attr.attr.mode;
+-				a->dev_attr.show = (*t)->dev_attr.show;
+-				a->dev_attr.store = (*t)->dev_attr.store;
+-				*attrs = &a->dev_attr.attr;
+-			}
++			a2 = &su->a2;
++			sysfs_attr_init(&a2->dev_attr.attr);
++			a2->dev_attr.attr.name = su->name;
++			a2->nr = (*t)->nr + i;
++			a2->index = (*t)->index;
++			a2->dev_attr.attr.mode = (*t)->dev_attr.attr.mode;
++			a2->dev_attr.show = (*t)->dev_attr.show;
++			a2->dev_attr.store = (*t)->dev_attr.store;
++			*attrs = &a2->dev_attr.attr;
+ 			attrs++;
+ 			su++;
+ 			t++;
+@@ -907,72 +867,41 @@ static int nct6683_set_pwm(struct nct6683_data *data, int ch, u8 val)
+ 	return err;
  }
  
--/*
-- * Sysfs callback functions
-- */
 -static ssize_t
--show_in_label(struct device *dev, struct device_attribute *attr, char *buf)
+-show_pwm(struct device *dev, struct device_attribute *attr, char *buf)
 -{
+-	struct nct6683_data *data = nct6683_update_device(dev);
 -	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
--	struct nct6683_data *data = nct6683_update_device(dev);
--	int nr = sattr->index;
+-	int index = sattr->index;
 -
--	return sprintf(buf, "%s\n", nct6683_mon_label[data->in_src[nr]]);
+-	return sprintf(buf, "%d\n", data->pwm[index]);
 -}
 -
 -static ssize_t
--show_in_reg(struct device *dev, struct device_attribute *attr, char *buf)
--{
--	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
--	struct nct6683_data *data = nct6683_update_device(dev);
--	int index = sattr->index;
--	int nr = sattr->nr;
--
--	return sprintf(buf, "%ld\n",
--		       in_from_reg(data->in[index][nr]));
--}
--
--static umode_t nct6683_in_is_visible(struct kobject *kobj,
--				     struct attribute *attr, int index)
--{
--	struct device *dev = kobj_to_dev(kobj);
+-store_pwm(struct device *dev, struct device_attribute *attr, const char *buf,
+-	  size_t count)
++static int nct6683_pwm_write(struct nct6683_data *data, int ch, long val)
+ {
+-	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
 -	struct nct6683_data *data = dev_get_drvdata(dev);
--	int nr = index % 4;	/* attribute */
+-	int index = sattr->index;
+-	unsigned long val;
+-	int err;
 -
--	/*
--	 * Voltage limits exist for Intel boards,
--	 * but register location and encoding is unknown
--	 */
--	if ((nr == 2 || nr == 3) &&
--	    data->customer_id == NCT6683_CUSTOMER_ID_INTEL)
--		return 0;
--
--	return attr->mode;
--}
--
--SENSOR_TEMPLATE(in_label, "in%d_label", S_IRUGO, show_in_label, NULL, 0);
--SENSOR_TEMPLATE_2(in_input, "in%d_input", S_IRUGO, show_in_reg, NULL, 0, 0);
--SENSOR_TEMPLATE_2(in_min, "in%d_min", S_IRUGO, show_in_reg, NULL, 0, 1);
--SENSOR_TEMPLATE_2(in_max, "in%d_max", S_IRUGO, show_in_reg, NULL, 0, 2);
--
--static struct sensor_device_template *nct6683_attributes_in_template[] = {
--	&sensor_dev_template_in_label,
--	&sensor_dev_template_in_input,
--	&sensor_dev_template_in_min,
--	&sensor_dev_template_in_max,
--	NULL
--};
--
--static const struct sensor_template_group nct6683_in_template_group = {
--	.templates = nct6683_attributes_in_template,
--	.is_visible = nct6683_in_is_visible,
--};
+-	if (kstrtoul(buf, 10, &val) || val > 255)
++	if (val < 0 || val > 255)
+ 		return -EINVAL;
+ 
+-	if (data->have_fan_ctrl & BIT(index)) {
+-		err = nct6683_set_pwm(data, index, val);
+-		return err ? err : count;
+-	}
++	if (data->have_fan_ctrl & BIT(ch))
++		return nct6683_set_pwm(data, ch, val);
+ 
+ 	mutex_lock(&data->update_lock);
+ 	nct6683_write(data, NCT6683_REG_FAN_CFG_CTRL, NCT6683_FAN_CFG_REQ);
+ 	usleep_range(1000, 2000);
+-	nct6683_write(data, NCT6683_REG_PWM_WRITE(index), val);
++	nct6683_write(data, NCT6683_REG_PWM_WRITE(ch), val);
+ 	nct6683_write(data, NCT6683_REG_FAN_CFG_CTRL, NCT6683_FAN_CFG_DONE);
+ 	mutex_unlock(&data->update_lock);
+ 
+-	return count;
++	return 0;
+ }
+ 
+-SENSOR_TEMPLATE(pwm, "pwm%d", S_IRUGO, show_pwm, store_pwm, 0);
 -
 -static ssize_t
--show_fan(struct device *dev, struct device_attribute *attr, char *buf)
--{
+-show_pwm_enable(struct device *dev, struct device_attribute *attr, char *buf)
++static int nct6683_pwm_enable_read(struct nct6683_data *data, int ch,
++				   long *val)
+ {
 -	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
--	struct nct6683_data *data = nct6683_update_device(dev);
--
--	return sprintf(buf, "%d\n", data->rpm[sattr->index]);
--}
--
--static ssize_t
--show_fan_min(struct device *dev, struct device_attribute *attr, char *buf)
--{
--	struct nct6683_data *data = nct6683_update_device(dev);
--	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
--	int nr = sattr->index;
--
--	return sprintf(buf, "%d\n", data->fan_min[nr]);
--}
--
--static ssize_t
--show_fan_pulses(struct device *dev, struct device_attribute *attr, char *buf)
--{
--	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
--	struct nct6683_data *data = nct6683_update_device(dev);
--
--	return sprintf(buf, "%d\n",
--		       ((data->fanin_cfg[sattr->index] >> 5) & 0x03) + 1);
--}
--
--static umode_t nct6683_fan_is_visible(struct kobject *kobj,
--				      struct attribute *attr, int index)
--{
--	struct device *dev = kobj_to_dev(kobj);
 -	struct nct6683_data *data = dev_get_drvdata(dev);
--	int fan = index / 3;	/* fan index */
--	int nr = index % 3;	/* attribute index */
+-	bool manual;
 -
--	if (!(data->have_fan & (1 << fan)))
--		return 0;
--
--	/*
--	 * Intel may have minimum fan speed limits,
--	 * but register location and encoding are unknown.
--	 */
--	if (nr == 2 && data->customer_id == NCT6683_CUSTOMER_ID_INTEL)
--		return 0;
--
--	return attr->mode;
--}
--
--SENSOR_TEMPLATE(fan_input, "fan%d_input", S_IRUGO, show_fan, NULL, 0);
--SENSOR_TEMPLATE(fan_pulses, "fan%d_pulses", S_IRUGO, show_fan_pulses, NULL, 0);
--SENSOR_TEMPLATE(fan_min, "fan%d_min", S_IRUGO, show_fan_min, NULL, 0);
--
--/*
-- * nct6683_fan_is_visible uses the index into the following array
-- * to determine if attributes should be created or not.
-- * Any change in order or content must be matched.
-- */
--static struct sensor_device_template *nct6683_attributes_fan_template[] = {
--	&sensor_dev_template_fan_input,
--	&sensor_dev_template_fan_pulses,
--	&sensor_dev_template_fan_min,
--	NULL
--};
--
--static const struct sensor_template_group nct6683_fan_template_group = {
--	.templates = nct6683_attributes_fan_template,
--	.is_visible = nct6683_fan_is_visible,
--	.base = 1,
--};
--
+ 	mutex_lock(&data->update_lock);
+-	manual = nct6683_pwm_manual(data, sattr->index);
++	*val = nct6683_pwm_manual(data, ch) ? 1 : 2;
+ 	mutex_unlock(&data->update_lock);
+ 
+-	return sysfs_emit(buf, "%d\n", manual ? 1 : 2);
++	return 0;
+ }
+ 
 -static ssize_t
--show_temp_label(struct device *dev, struct device_attribute *attr, char *buf)
--{
+-store_pwm_enable(struct device *dev, struct device_attribute *attr,
+-		 const char *buf, size_t count)
++static int nct6683_pwm_enable_write(struct nct6683_data *data, int ch,
++				    long val)
+ {
 -	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
--	struct nct6683_data *data = nct6683_update_device(dev);
--	int nr = sattr->index;
--
--	return sprintf(buf, "%s\n", nct6683_mon_label[data->temp_src[nr]]);
--}
--
--static ssize_t
--show_temp8(struct device *dev, struct device_attribute *attr, char *buf)
--{
--	struct sensor_device_attribute_2 *sattr = to_sensor_dev_attr_2(attr);
--	struct nct6683_data *data = nct6683_update_device(dev);
+-	struct nct6683_data *data = dev_get_drvdata(dev);
 -	int index = sattr->index;
--	int nr = sattr->nr;
--
--	return sprintf(buf, "%d\n", data->temp[index][nr] * 1000);
--}
--
--static ssize_t
--show_temp_hyst(struct device *dev, struct device_attribute *attr, char *buf)
--{
--	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
--	struct nct6683_data *data = nct6683_update_device(dev);
--	int nr = sattr->index;
--	int temp = data->temp[1][nr] - data->temp[2][nr];
--
--	return sprintf(buf, "%d\n", temp * 1000);
--}
--
--static ssize_t
--show_temp16(struct device *dev, struct device_attribute *attr, char *buf)
--{
--	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
--	struct nct6683_data *data = nct6683_update_device(dev);
--	int index = sattr->index;
--
--	return sprintf(buf, "%d\n", (data->temp_in[index] / 128) * 500);
--}
+-	unsigned long val;
+ 	int cmd, err = 0;
+ 	bool manual;
+ 
+-	if (kstrtoul(buf, 10, &val) || (val != 1 && val != 2))
++	if (val != 1 && val != 2)
+ 		return -EINVAL;
+ 
+ 	manual = val == 1;
+@@ -983,27 +912,24 @@ store_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 	 * fan is already in manual mode with a duty cycle to restore, keep
+ 	 * that one: the fan output may not have reached it yet.
+ 	 */
+-	cmd = manual ? nct6683_read(data, nct6683_pwm_reg(index)) : -1;
+-	if (nct6683_pwm_manual(data, index) != manual)
+-		err = nct6683_fan_ctrl_update(data, index, manual, cmd);
+-	else if (manual && (data->pwm_manual & BIT(index)))
+-		cmd = data->pwm_cmd[index];
++	cmd = manual ? nct6683_read(data, nct6683_pwm_reg(ch)) : -1;
++	if (nct6683_pwm_manual(data, ch) != manual)
++		err = nct6683_fan_ctrl_update(data, ch, manual, cmd);
++	else if (manual && (data->pwm_manual & BIT(ch)))
++		cmd = data->pwm_cmd[ch];
+ 	if (!err) {
+ 		if (manual) {
+-			data->pwm_manual |= BIT(index);
+-			data->pwm_cmd[index] = cmd;
++			data->pwm_manual |= BIT(ch);
++			data->pwm_cmd[ch] = cmd;
+ 		} else {
+-			data->pwm_manual &= ~BIT(index);
++			data->pwm_manual &= ~BIT(ch);
+ 		}
+ 	}
+ 	mutex_unlock(&data->update_lock);
+ 
+-	return err ? err : count;
++	return err;
+ }
+ 
+-SENSOR_TEMPLATE(pwm_enable, "pwm%d_enable", 0444, show_pwm_enable,
+-		store_pwm_enable, 0);
 -
  /*
-  * Temperature sensor type is determined by temperature source
-  * and can not be modified.
-@@ -911,68 +738,6 @@ static int get_temp_type(u8 src)
- 	return 0;
+  * Read a fan curve of NCT6687D-R. Only curves which set a duty cycle are
+  * supported: their mode register is 0x40 and the high byte of each output
+@@ -1227,21 +1153,27 @@ static u32 nct6687dr_src_read(struct nct6683_data *data, int ch)
+ 	       nct6683_read16(data, reg + 2);
  }
  
 -static ssize_t
--show_temp_type(struct device *dev, struct device_attribute *attr, char *buf)
--{
--	struct nct6683_data *data = nct6683_update_device(dev);
+-show_pwm_auto_channels_temp(struct device *dev, struct device_attribute *attr,
+-			    char *buf)
++static int nct6687dr_auto_channels_temp_read(struct nct6683_data *data,
++					     int ch, long *val)
+ {
 -	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
--	int nr = sattr->index;
--	return sprintf(buf, "%d\n", get_temp_type(data->temp_src[nr]));
--}
--
--static umode_t nct6683_temp_is_visible(struct kobject *kobj,
--				       struct attribute *attr, int index)
--{
--	struct device *dev = kobj_to_dev(kobj);
 -	struct nct6683_data *data = dev_get_drvdata(dev);
--	int temp = index / 7;	/* temp index */
--	int nr = index % 7;	/* attribute index */
++	/*
++	 * The hwmon core reports the channel mask as a long, so only map the
++	 * channels which keep it positive on 32-bit platforms. A source which
++	 * selects a higher channel is then left over and cannot be mapped.
++	 * This does not happen on real chips: temperatures and voltages share
++	 * the monitoring channels, and the chips with fan curves report
++	 * voltages, so they have fewer than 32 temperature channels.
++	 */
++	int num = min(data->temp_num, BITS_PER_LONG - 1);
+ 	u32 src, channels = 0;
+ 	int i;
+ 
+ 	mutex_lock(&data->update_lock);
+-	src = nct6687dr_src_read(data, sattr->index);
++	src = nct6687dr_src_read(data, ch);
+ 	mutex_unlock(&data->update_lock);
+ 
+ 	/* Bit n of the source register selects monitoring channel n */
+-	for (i = 0; i < data->temp_num; i++) {
++	for (i = 0; i < num; i++) {
+ 		if (src & BIT(data->temp_index[i])) {
+ 			channels |= BIT(i);
+ 			src &= ~BIT(data->temp_index[i]);
+@@ -1252,7 +1184,8 @@ show_pwm_auto_channels_temp(struct device *dev, struct device_attribute *attr,
+ 	if (src)
+ 		return -ENODATA;
+ 
+-	return sysfs_emit(buf, "%u\n", channels);
++	*val = channels;
++	return 0;
+ }
+ 
+ /*
+@@ -1306,23 +1239,15 @@ static int nct6687dr_src_apply(struct nct6683_data *data, int ch, u32 src)
+  * Select the temperature used by a fan curve. The previous temperature
+  * source is restored if that fails while the EC responds.
+  */
+-static ssize_t
+-store_pwm_auto_channels_temp(struct device *dev, struct device_attribute *attr,
+-			     const char *buf, size_t count)
++static int nct6687dr_auto_channels_temp_write(struct device *dev,
++					      struct nct6683_data *data,
++					      int ch, long val)
+ {
+-	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
+-	struct nct6683_data *data = dev_get_drvdata(dev);
+-	int ch = sattr->index;
+-	unsigned long val;
+ 	u32 old, src;
+ 	int err;
+ 
+-	err = kstrtoul(buf, 10, &val);
+-	if (err)
+-		return err;
 -
--	/*
--	 * Intel does not have low temperature limits or temperature hysteresis
--	 * registers, or at least register location and encoding is unknown.
--	 */
--	if ((nr == 2 || nr == 4) &&
--	    data->customer_id == NCT6683_CUSTOMER_ID_INTEL)
+ 	/* Exactly one temperature which can be selected */
+-	if (!is_power_of_2(val) || __ffs(val) >= data->temp_num)
++	if (val <= 0 || !is_power_of_2(val) || __ffs(val) >= data->temp_num)
+ 		return -EINVAL;
+ 	src = BIT(data->temp_index[__ffs(val)]);
+ 	if (nct6687dr_src_temp(data, src) < 0)
+@@ -1353,7 +1278,7 @@ store_pwm_auto_channels_temp(struct device *dev, struct device_attribute *attr,
+ unlock:
+ 	mutex_unlock(&data->update_lock);
+ 
+-	return err ? err : count;
++	return err;
+ }
+ 
+ /* Step times of the fan curves, read from the EC on each access */
+@@ -1381,8 +1306,6 @@ show_pwm_step_time(struct device *dev, struct device_attribute *attr,
+ 	return sysfs_emit(buf, "%d\n", val * 100);
+ }
+ 
+-SENSOR_TEMPLATE(pwm_auto_channels_temp, "pwm%d_auto_channels_temp", 0644,
+-		show_pwm_auto_channels_temp, store_pwm_auto_channels_temp, 0);
+ SENSOR_TEMPLATE_2(pwm_auto_point1_temp, "pwm%d_auto_point1_temp", 0644,
+ 		  show_pwm_auto_point_temp, store_pwm_auto_point_temp, 0, 0);
+ SENSOR_TEMPLATE_2(pwm_auto_point1_pwm, "pwm%d_auto_point1_pwm", 0644,
+@@ -1416,11 +1339,8 @@ SENSOR_TEMPLATE_2(pwm_step_up_time, "pwm%d_step_up_time", 0444,
+ SENSOR_TEMPLATE_2(pwm_step_down_time, "pwm%d_step_down_time", 0444,
+ 		  show_pwm_step_time, NULL, 0, 1);
+ 
+-/*
+- * pwm, pwm_enable, pwm_auto_channels_temp, the fan curve points and the
+- * step times
+- */
+-#define NCT6683_PWM_TEMPLATES	(5 + 2 * NCT6687DR_CURVE_POINTS)
++/* The fan curve points and the step times */
++#define NCT6683_PWM_TEMPLATES	(2 + 2 * NCT6687DR_CURVE_POINTS)
+ 
+ static umode_t nct6683_pwm_is_visible(struct kobject *kobj,
+ 				      struct attribute *attr, int index)
+@@ -1428,29 +1348,11 @@ static umode_t nct6683_pwm_is_visible(struct kobject *kobj,
+ 	struct device *dev = kobj_to_dev(kobj);
+ 	struct nct6683_data *data = dev_get_drvdata(dev);
+ 	int pwm = index / NCT6683_PWM_TEMPLATES;	/* pwm index */
+-	int nr = index % NCT6683_PWM_TEMPLATES;		/* attribute index */
+-
+-	if (!(data->have_pwm & (1 << pwm)))
 -		return 0;
 -
--	if (nr == 6 && get_temp_type(data->temp_src[temp]) == 0)
--		return 0;				/* type */
+-	if (nr >= 2) {	/* fan curve */
+-		if (!(data->have_curve & BIT(pwm)))
+-			return 0;
+-		if (nr == 2)	/* pwm_auto_channels_temp */
+-			return (data->src_writable & BIT(pwm)) ? attr->mode : 0444;
+-		return (data->curve_writable & BIT(pwm)) ? attr->mode : 0444;
+-	}
+-
+-	if (data->have_fan_ctrl & BIT(pwm))
+-		return attr->mode | 0200;
+ 
+-	if (nr == 1)	/* pwm_enable */
++	if (!(data->have_curve & BIT(pwm)))
+ 		return 0;
+ 
+-	if (data->customer_id == NCT6683_CUSTOMER_ID_MITAC)
+-		return attr->mode | S_IWUSR;
 -
 -	return attr->mode;
--}
--
--SENSOR_TEMPLATE(temp_input, "temp%d_input", S_IRUGO, show_temp16, NULL, 0);
--SENSOR_TEMPLATE(temp_label, "temp%d_label", S_IRUGO, show_temp_label, NULL, 0);
--SENSOR_TEMPLATE_2(temp_min, "temp%d_min", S_IRUGO, show_temp8, NULL, 0, 0);
--SENSOR_TEMPLATE_2(temp_max, "temp%d_max", S_IRUGO, show_temp8, NULL, 0, 1);
--SENSOR_TEMPLATE(temp_max_hyst, "temp%d_max_hyst", S_IRUGO, show_temp_hyst, NULL,
--		0);
--SENSOR_TEMPLATE_2(temp_crit, "temp%d_crit", S_IRUGO, show_temp8, NULL, 0, 3);
--SENSOR_TEMPLATE(temp_type, "temp%d_type", S_IRUGO, show_temp_type, NULL, 0);
--
--/*
-- * nct6683_temp_is_visible uses the index into the following array
-- * to determine if attributes should be created or not.
-- * Any change in order or content must be matched.
-- */
--static struct sensor_device_template *nct6683_attributes_temp_template[] = {
--	&sensor_dev_template_temp_input,
--	&sensor_dev_template_temp_label,
--	&sensor_dev_template_temp_min,		/* 2 */
--	&sensor_dev_template_temp_max,		/* 3 */
--	&sensor_dev_template_temp_max_hyst,	/* 4 */
--	&sensor_dev_template_temp_crit,		/* 5 */
--	&sensor_dev_template_temp_type,		/* 6 */
--	NULL
--};
--
--static const struct sensor_template_group nct6683_temp_template_group = {
--	.templates = nct6683_attributes_temp_template,
--	.is_visible = nct6683_temp_is_visible,
--	.base = 1,
--};
--
- static u16 nct6683_mode_reg(int ch)
- {
- 	return ch < 8 ? NCT6683_REG_FAN_MODE : NCT6687DR_REG_FAN_MODE_SYS;
-@@ -1722,10 +1487,8 @@ static const struct sensor_template_group nct6683_pwm_template_group = {
- 	.base = 1,
- };
- 
--static ssize_t
--beep_enable_show(struct device *dev, struct device_attribute *attr, char *buf)
-+static int nct6683_beep_read(struct nct6683_data *data, long *val)
- {
--	struct nct6683_data *data = dev_get_drvdata(dev);
- 	int ret;
- 	u8 reg;
- 
-@@ -1738,34 +1501,25 @@ beep_enable_show(struct device *dev, struct device_attribute *attr, char *buf)
- 	reg = superio_inb(data->sioreg, NCT6683_REG_CR_BEEP);
- 	superio_exit(data->sioreg);
- 
--	mutex_unlock(&data->update_lock);
--
--	return sprintf(buf, "%u\n", !!(reg & NCT6683_CR_BEEP_MASK));
--
-+	*val = !!(reg & NCT6683_CR_BEEP_MASK);
- error:
- 	mutex_unlock(&data->update_lock);
- 	return ret;
++	return (data->curve_writable & BIT(pwm)) ? attr->mode : 0444;
  }
  
--static ssize_t
--beep_enable_store(struct device *dev, struct device_attribute *attr,
--		  const char *buf, size_t count)
-+static int nct6683_beep_write(struct nct6683_data *data, long val)
- {
--	struct nct6683_data *data = dev_get_drvdata(dev);
--	unsigned long val;
--	u8 reg;
- 	int ret;
-+	u8 reg;
- 
--	if (kstrtoul(buf, 10, &val) || (val != 0 && val != 1))
-+	if (val != 0 && val != 1)
- 		return -EINVAL;
- 
- 	mutex_lock(&data->update_lock);
- 
- 	ret = superio_enter(data->sioreg);
--	if (ret) {
--		count = ret;
-+	if (ret)
- 		goto error;
--	}
- 
- 	superio_select(data->sioreg, NCT6683_LD_HWM);
- 	reg = superio_inb(data->sioreg, NCT6683_REG_CR_BEEP);
-@@ -1777,16 +1531,13 @@ beep_enable_store(struct device *dev, struct device_attribute *attr,
- 	superio_exit(data->sioreg);
- error:
- 	mutex_unlock(&data->update_lock);
--	return count;
-+	return ret;
+ /*
+@@ -1459,9 +1361,6 @@ static umode_t nct6683_pwm_is_visible(struct kobject *kobj,
+  * Any change in order or content must be matched.
+  */
+ static struct sensor_device_template *nct6683_attributes_pwm_template[] = {
+-	&sensor_dev_template_pwm,
+-	&sensor_dev_template_pwm_enable,
+-	&sensor_dev_template_pwm_auto_channels_temp,	/* 2 */
+ 	&sensor_dev_template_pwm_auto_point1_temp,
+ 	&sensor_dev_template_pwm_auto_point1_pwm,
+ 	&sensor_dev_template_pwm_auto_point2_temp,
+@@ -1652,6 +1551,42 @@ static int nct6683_read_temp(struct nct6683_data *data, u32 attr, int channel,
+ 	}
  }
  
- /* Case open detection */
- 
--static ssize_t
--intrusion0_alarm_show(struct device *dev, struct device_attribute *attr,
--		      char *buf)
-+static int nct6683_intrusion_read(struct nct6683_data *data, long *val)
- {
--	struct nct6683_data *data = dev_get_drvdata(dev);
- 	int ret;
- 	u8 reg;
- 
-@@ -1799,25 +1550,18 @@ intrusion0_alarm_show(struct device *dev, struct device_attribute *attr,
- 	reg = superio_inb(data->sioreg, NCT6683_REG_CR_CASEOPEN);
- 	superio_exit(data->sioreg);
- 
--	mutex_unlock(&data->update_lock);
--
--	return sprintf(buf, "%u\n", !(reg & NCT6683_CR_CASEOPEN_MASK));
--
-+	*val = !(reg & NCT6683_CR_CASEOPEN_MASK);
- error:
- 	mutex_unlock(&data->update_lock);
- 	return ret;
- }
- 
--static ssize_t
--intrusion0_alarm_store(struct device *dev, struct device_attribute *attr,
--		       const char *buf, size_t count)
-+static int nct6683_intrusion_write(struct nct6683_data *data, long val)
- {
--	struct nct6683_data *data = dev_get_drvdata(dev);
--	unsigned long val;
--	u8 reg;
- 	int ret;
-+	u8 reg;
- 
--	if (kstrtoul(buf, 10, &val) || val != 0)
-+	if (val != 0)
- 		return -EINVAL;
- 
- 	mutex_lock(&data->update_lock);
-@@ -1828,10 +1572,8 @@ intrusion0_alarm_store(struct device *dev, struct device_attribute *attr,
- 	 */
- 
- 	ret = superio_enter(data->sioreg);
--	if (ret) {
--		count = ret;
-+	if (ret)
- 		goto error;
--	}
- 
- 	superio_select(data->sioreg, NCT6683_LD_ACPI);
- 	reg = superio_inb(data->sioreg, NCT6683_REG_CR_CASEOPEN);
-@@ -1844,22 +1586,287 @@ intrusion0_alarm_store(struct device *dev, struct device_attribute *attr,
- 	data->valid = false;	/* Force cache refresh */
- error:
- 	mutex_unlock(&data->update_lock);
--	return count;
-+	return ret;
- }
- 
--static DEVICE_ATTR_RW(intrusion0_alarm);
--static DEVICE_ATTR_RW(beep_enable);
-+static int nct6683_read_in(struct nct6683_data *data, u32 attr, int channel,
-+			   long *val)
-+{
-+	switch (attr) {
-+	case hwmon_in_input:
-+		*val = in_from_reg(data->in[0][channel]);
-+		return 0;
-+	case hwmon_in_min:
-+		*val = in_from_reg(data->in[1][channel]);
-+		return 0;
-+	case hwmon_in_max:
-+		*val = in_from_reg(data->in[2][channel]);
-+		return 0;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
- 
--static struct attribute *nct6683_attributes_other[] = {
--	&dev_attr_intrusion0_alarm.attr,
--	&dev_attr_beep_enable.attr,
--	NULL
-+static int nct6683_read_fan(struct nct6683_data *data, u32 attr, int channel,
++static int nct6683_read_pwm(struct device *dev, u32 attr, int channel,
 +			    long *val)
 +{
++	struct nct6683_data *data = dev_get_drvdata(dev);
++
 +	switch (attr) {
-+	case hwmon_fan_input:
-+		*val = data->rpm[channel];
++	case hwmon_pwm_input:
++		*val = nct6683_update_device(dev)->pwm[channel];
 +		return 0;
-+	case hwmon_fan_min:
-+		*val = data->fan_min[channel];
-+		return 0;
-+	case hwmon_fan_pulses:
-+		*val = ((data->fanin_cfg[channel] >> 5) & 0x03) + 1;
-+		return 0;
++	case hwmon_pwm_enable:
++		return nct6683_pwm_enable_read(data, channel, val);
++	case hwmon_pwm_auto_channels_temp:
++		return nct6687dr_auto_channels_temp_read(data, channel, val);
 +	default:
 +		return -EOPNOTSUPP;
 +	}
 +}
 +
-+static int nct6683_read_temp(struct nct6683_data *data, u32 attr, int channel,
-+			     long *val)
++static int nct6683_write_pwm(struct device *dev, u32 attr, int channel,
++			     long val)
 +{
++	struct nct6683_data *data = dev_get_drvdata(dev);
++
 +	switch (attr) {
-+	case hwmon_temp_input:
-+		*val = (data->temp_in[channel] / 128) * 500;
-+		return 0;
-+	case hwmon_temp_min:
-+		*val = data->temp[0][channel] * 1000;
-+		return 0;
-+	case hwmon_temp_max:
-+		*val = data->temp[1][channel] * 1000;
-+		return 0;
-+	case hwmon_temp_max_hyst:
-+		*val = (data->temp[1][channel] - data->temp[2][channel]) * 1000;
-+		return 0;
-+	case hwmon_temp_crit:
-+		*val = data->temp[3][channel] * 1000;
-+		return 0;
-+	case hwmon_temp_type:
-+		*val = get_temp_type(data->temp_src[channel]);
-+		return 0;
++	case hwmon_pwm_input:
++		return nct6683_pwm_write(data, channel, val);
++	case hwmon_pwm_enable:
++		return nct6683_pwm_enable_write(data, channel, val);
++	case hwmon_pwm_auto_channels_temp:
++		return nct6687dr_auto_channels_temp_write(dev, data, channel,
++							  val);
 +	default:
 +		return -EOPNOTSUPP;
 +	}
 +}
 +
-+static int nct6683_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+			      u32 attr, int channel, long *val)
-+{
-+	struct nct6683_data *data = dev_get_drvdata(dev);
-+
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr == hwmon_chip_beep_enable)
-+			return nct6683_beep_read(data, val);
-+		break;
-+	case hwmon_intrusion:
-+		if (attr == hwmon_intrusion_alarm)
-+			return nct6683_intrusion_read(data, val);
-+		break;
-+	case hwmon_in:
-+		return nct6683_read_in(nct6683_update_device(dev), attr,
-+				       channel, val);
-+	case hwmon_fan:
-+		return nct6683_read_fan(nct6683_update_device(dev), attr,
-+					channel, val);
-+	case hwmon_temp:
-+		return nct6683_read_temp(nct6683_update_device(dev), attr,
-+					 channel, val);
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int nct6683_hwmon_read_string(struct device *dev,
-+				     enum hwmon_sensor_types type, u32 attr,
-+				     int channel, const char **str)
-+{
-+	struct nct6683_data *data = dev_get_drvdata(dev);
-+
-+	if (type == hwmon_in && attr == hwmon_in_label) {
-+		*str = nct6683_mon_label[data->in_src[channel]];
-+		return 0;
-+	}
-+	if (type == hwmon_temp && attr == hwmon_temp_label) {
-+		*str = nct6683_mon_label[data->temp_src[channel]];
-+		return 0;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int nct6683_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-+			       u32 attr, int channel, long val)
-+{
-+	struct nct6683_data *data = dev_get_drvdata(dev);
-+
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr == hwmon_chip_beep_enable)
-+			return nct6683_beep_write(data, val);
-+		break;
-+	case hwmon_intrusion:
-+		if (attr == hwmon_intrusion_alarm)
-+			return nct6683_intrusion_write(data, val);
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static umode_t nct6683_hwmon_is_visible(const void *_data,
-+					enum hwmon_sensor_types type,
-+					u32 attr, int channel)
-+{
-+	const struct nct6683_data *data = _data;
-+	bool intel = data->customer_id == NCT6683_CUSTOMER_ID_INTEL;
-+
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr == hwmon_chip_beep_enable)
-+			return 0644;
-+		break;
-+	case hwmon_intrusion:
-+		if (attr == hwmon_intrusion_alarm)
-+			return 0644;
-+		break;
-+	case hwmon_in:
-+		/*
-+		 * Voltage limits exist for Intel boards,
-+		 * but register location and encoding is unknown
-+		 */
-+		if (intel && (attr == hwmon_in_min || attr == hwmon_in_max))
-+			return 0;
-+		return 0444;
-+	case hwmon_fan:
-+		if (!(data->have_fan & BIT(channel)))
-+			return 0;
-+		/*
-+		 * Intel may have minimum fan speed limits,
-+		 * but register location and encoding are unknown.
-+		 */
-+		if (intel && attr == hwmon_fan_min)
-+			return 0;
-+		return 0444;
-+	case hwmon_temp:
-+		/*
-+		 * Intel does not have low temperature limits or temperature
-+		 * hysteresis registers, or at least register location and
-+		 * encoding is unknown.
-+		 */
-+		if (intel && (attr == hwmon_temp_min ||
-+			      attr == hwmon_temp_max_hyst))
-+			return 0;
-+		if (attr == hwmon_temp_type &&
-+		    !get_temp_type(data->temp_src[channel]))
-+			return 0;
-+		return 0444;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct hwmon_ops nct6683_hwmon_ops = {
-+	.is_visible = nct6683_hwmon_is_visible,
-+	.read = nct6683_hwmon_read,
-+	.read_string = nct6683_hwmon_read_string,
-+	.write = nct6683_hwmon_write,
-+};
-+
-+static const struct hwmon_channel_info nct6683_chip = {
-+	.type = hwmon_chip,
-+	.config = (const u32 []) { HWMON_C_BEEP_ENABLE, 0 },
- };
- 
--static const struct attribute_group nct6683_group_other = {
--	.attrs = nct6683_attributes_other,
-+static const struct hwmon_channel_info nct6683_intrusion = {
-+	.type = hwmon_intrusion,
-+	.config = (const u32 []) { HWMON_INTRUSION_ALARM, 0 },
- };
- 
-+/*
-+ * The number of voltage, fan and temperature channels is only known at
-+ * runtime, so their channel information is allocated in probe.
-+ */
-+static int nct6683_add_channel_info(struct device *dev,
-+				    const struct hwmon_channel_info **info,
-+				    enum hwmon_sensor_types type,
-+				    u32 config, int num)
-+{
-+	struct hwmon_channel_info *ci;
-+	u32 *cfg;
-+	int i;
-+
-+	ci = devm_kzalloc_obj(dev, *ci);
-+	if (!ci)
-+		return -ENOMEM;
-+
-+	cfg = devm_kzalloc_objs(dev, *cfg, num + 1);
-+	if (!cfg)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < num; i++)
-+		cfg[i] = config;
-+
-+	ci->type = type;
-+	ci->config = cfg;
-+	*info = ci;
-+
-+	return 0;
-+}
-+
-+static int nct6683_init_chip_info(struct device *dev,
-+				  struct nct6683_data *data)
-+{
-+	const struct hwmon_channel_info **info = data->info;
-+	int err;
-+
-+	*info++ = &nct6683_chip;
-+	*info++ = &nct6683_intrusion;
-+
-+	if (data->in_num) {
-+		err = nct6683_add_channel_info(dev, info++, hwmon_in,
-+					       HWMON_I_INPUT | HWMON_I_MIN |
-+					       HWMON_I_MAX | HWMON_I_LABEL,
-+					       data->in_num);
-+		if (err)
-+			return err;
-+	}
-+
-+	if (data->have_fan) {
-+		err = nct6683_add_channel_info(dev, info++, hwmon_fan,
-+					       HWMON_F_INPUT | HWMON_F_PULSES |
-+					       HWMON_F_MIN,
-+					       fls(data->have_fan));
-+		if (err)
-+			return err;
-+	}
-+
-+	if (data->temp_num) {
-+		err = nct6683_add_channel_info(dev, info++, hwmon_temp,
-+					       HWMON_T_INPUT | HWMON_T_LABEL |
-+					       HWMON_T_MIN | HWMON_T_MAX |
-+					       HWMON_T_MAX_HYST |
-+					       HWMON_T_CRIT | HWMON_T_TYPE,
-+					       data->temp_num);
-+		if (err)
-+			return err;
-+	}
-+
-+	data->chip_info.ops = &nct6683_hwmon_ops;
-+	data->chip_info.info = data->info;
-+
-+	return 0;
-+}
-+
- /* Get the monitoring functions started */
- static inline void nct6683_init_device(struct nct6683_data *data)
+ static int nct6683_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 			      u32 attr, int channel, long *val)
  {
-@@ -2098,33 +2105,9 @@ static int nct6683_probe(struct platform_device *pdev)
- 		data->groups[groups++] = group;
+@@ -1675,6 +1610,8 @@ static int nct6683_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 	case hwmon_temp:
+ 		return nct6683_read_temp(nct6683_update_device(dev), attr,
+ 					 channel, val);
++	case hwmon_pwm:
++		return nct6683_read_pwm(dev, attr, channel, val);
+ 	default:
+ 		break;
  	}
- 
--	if (data->in_num) {
--		group = nct6683_create_attr_group(dev,
--						  &nct6683_in_template_group,
--						  data->in_num);
--		if (IS_ERR(group))
--			return PTR_ERR(group);
--		data->groups[groups++] = group;
--	}
--
--	if (data->have_fan) {
--		group = nct6683_create_attr_group(dev,
--						  &nct6683_fan_template_group,
--						  fls(data->have_fan));
--		if (IS_ERR(group))
--			return PTR_ERR(group);
--		data->groups[groups++] = group;
--	}
--
--	if (data->temp_num) {
--		group = nct6683_create_attr_group(dev,
--						  &nct6683_temp_template_group,
--						  data->temp_num);
--		if (IS_ERR(group))
--			return PTR_ERR(group);
--		data->groups[groups++] = group;
--	}
--	data->groups[groups++] = &nct6683_group_other;
-+	err = nct6683_init_chip_info(dev, data);
-+	if (err)
-+		return err;
- 
- 	if (data->customer_id == NCT6683_CUSTOMER_ID_INTEL)
- 		scnprintf(build, sizeof(build), "%02x/%02x/%02x",
-@@ -2150,8 +2133,10 @@ static int nct6683_probe(struct platform_device *pdev)
+@@ -1714,6 +1651,8 @@ static int nct6683_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
+ 		if (attr == hwmon_intrusion_alarm)
+ 			return nct6683_intrusion_write(data, val);
+ 		break;
++	case hwmon_pwm:
++		return nct6683_write_pwm(dev, attr, channel, val);
+ 	default:
+ 		break;
+ 	}
+@@ -1768,6 +1707,21 @@ static umode_t nct6683_hwmon_is_visible(const void *_data,
+ 		    !get_temp_type(data->temp_src[channel]))
+ 			return 0;
+ 		return 0444;
++	case hwmon_pwm:
++		if (!(data->have_pwm & BIT(channel)))
++			return 0;
++		if (attr == hwmon_pwm_auto_channels_temp) {
++			if (!(data->have_curve & BIT(channel)))
++				return 0;
++			return (data->src_writable & BIT(channel)) ? 0644 : 0444;
++		}
++		if (data->have_fan_ctrl & BIT(channel))
++			return 0644;
++		if (attr == hwmon_pwm_enable)
++			return 0;
++		if (data->customer_id == NCT6683_CUSTOMER_ID_MITAC)
++			return 0644;
++		return 0444;
+ 	default:
+ 		break;
+ 	}
+@@ -1861,6 +1815,16 @@ static int nct6683_init_chip_info(struct device *dev,
  			return err;
  	}
  
--	hwmon_dev = devm_hwmon_device_register_with_groups(dev,
--			nct6683_device_names[data->kind], data, data->groups);
-+	hwmon_dev = devm_hwmon_device_register_with_info(dev,
-+							 nct6683_device_names[data->kind],
-+							 data, &data->chip_info,
-+							 data->groups);
- 	return PTR_ERR_OR_ZERO(hwmon_dev);
- }
++	if (data->have_pwm) {
++		err = nct6683_add_channel_info(dev, info++, hwmon_pwm,
++					       HWMON_PWM_INPUT |
++					       HWMON_PWM_ENABLE |
++					       HWMON_PWM_AUTO_CHANNELS_TEMP,
++					       fls(data->have_pwm));
++		if (err)
++			return err;
++	}
++
+ 	data->chip_info.ops = &nct6683_hwmon_ops;
+ 	data->chip_info.info = data->info;
  
+@@ -2096,10 +2060,10 @@ static int nct6683_probe(struct platform_device *pdev)
+ 
+ 	/* Register sysfs hooks */
+ 
+-	if (data->have_pwm) {
++	if (data->have_curve) {
+ 		group = nct6683_create_attr_group(dev,
+ 						  &nct6683_pwm_template_group,
+-						  fls(data->have_pwm));
++						  fls(data->have_curve));
+ 		if (IS_ERR(group))
+ 			return PTR_ERR(group);
+ 		data->groups[groups++] = group;
 -- 
 2.53.0
 
