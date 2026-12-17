@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545236;
-	b=sijn19MvhT+PLm80hRXaBKAtyypt3Bcmrc+91vgw9R98/HzWRNbw7178FO9OZnnV0MHm
-	 u3XqNfRNUR+GtKEZ95BmsyFBBM2WHA0kKnlciOWcbQuUWVecVcxz4KV64Fdr5v382y7NB
-	 3QyU8/KcUC5QPtw4iakbNQvfTZr8FOeCtSxbsVC2vump/zwW1R/RNtJC4oKfGteYdBFQ6
-	 kD+vPcnJgLGHtRbv/y1mjk7wsQ1FkrnWQi7kKSXr5D263Nopr4lzoZwvQTuJuMNtKsGSa
-	 8ad5outCkt3195WdSK5Z4zb/C9aDgOm7x91FyntO6213j3ZgzkjXgJm0bDr/jdr5FSw==
+	t=1797545826;
+	b=uxo2PwGRwXF3sT9Q4IyAr0TZgjSiSZqMNNbpsgNkSAAtlBI5SG6IpK2z+vTWakFIB+sw
+	 KQxiCiiJgyvsCPpuV3pk3a3W3bZKk0gdNKoHKgNo/9ms8Hnu0S3s/+qWy/SmNO5+jWuY7
+	 796LC+jWBOs7x9ObmNQ7WjOCksPkQJJm5WTz6dajmLWpFW/+K1a85OEhpygWU6VMtsifJ
+	 JdLA13HvnhDbb0d4KrwJVvd5uvNrGR7SOxT2USy7sKKPOzAciCZXF9oBtcvg5W7l4evqh
+	 bOZcoPbYe+bWkAA8b6QgQcf9cqyiQSvQ2/ShiCmnE3H4LG+WTgf1WjQl+FNvnKA0Mng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545826;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=SMsIY4+g+W1QPcaShfpc5byAwO18Or/hxW973i+T+UY=;
-	b=bh7BhFui/x1NtyyN6iWPtd/WaJncB/wGGiv+WWNPNjlP+4a5tCABdvKmCK5WzcK+Etms
-	 QoI5XWQ3SQziyZ6Gw9qUEwyc7Givc9K/yHtI082jJaZyhw9/OO+vKFgXZc1t3lB39Cy6/
-	 MzV8P1txkwIOU7T82o8T8KdJqebqE3JQByq3cg/D3EcLphq/UE3Pmq2SKhq52+mACkM60
-	 D5aC8d0YThxirHJEwlY7IgYJONwY6JC+uXwVK2TfRNq4ApwFuKSRPJRtjN0L06BU0+9qi
-	 B9myrD1VDM//SGvfylHI8LbZsPtXH1HfX9/J2Dt359S1LlMsaBVrrpREta3Km08ahAg==
+	bh=sJs2LrCk5qVtCK7xyNNVKO9lNTNdQVeFkKleru0MnPQ=;
+	b=lbLxeXouqLy1N25vVmpX5nERxlNdeHkLPPG+0QAQrsEz+LpLn361Zp1Xwm54nARU38Tb
+	 Trsw5tn4QxlWcGfTB8Y73zvc4A9ig3bGG8+IZ3jr/jwP+hFuPKundCQySrmSjhAq31MVZ
+	 MpI+K6RF1Q8IBphwqrfxqDD2xKyqkAKcDzMDro1D2eevxUaLd36wXro9PYwJqFvzsMFn1
+	 ALfAYiGqOhffNamSAy5mVJu8P4QcR6n8kexw2HbCwc3F1MoDxO7t46Yt+VPNzfB8PLefr
+	 0XEmarSX+oQ0c6Qq/Nay+P+B94/ZveIxxXix8SlNDOui8MVeojmr5EvRcmcbOruj0KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=kn2TMR+g;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="YzK1iI/8";
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7D2606A32C
-	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 22:07:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C7D2606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9992606A31D
+	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 22:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9992606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=kn2TMR+g
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YzK1iI/8
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
 	by cmsmtp with ESMTPS
-	id eJWNx5yCmV16IeJd4xCxxk; Thu, 17 Dec 2026 22:07:14 +0000
+	id eERwxI0I9X1kweJmbx8zkl; Thu, 17 Dec 2026 22:17:05 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id eJd3xXzCsZHbueJd4xBGwp; Thu, 17 Dec 2026 22:07:14 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b245d12
+	id eJmXxUAT3hDA5eJmYxhxIv; Thu, 17 Dec 2026 22:17:02 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b245f60
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=NEAV23lmAAAA:8
- a=ia35f-ITy4n5CID8sP8A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=toazamS6LMYL0ydWh9wA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=SMsIY4+g+W1QPcaShfpc5byAwO18Or/hxW973i+T+UY=; b=kn2TMR+gnUwd
-	dndgOUSq7nRarHC+xRdFwdwWcJMqtv3acn7P5Kd4NnrWMl4th3Wj9j1bxs8Njwb+0ojcr5pZOK2oO
-	dFTccdSGo7Xs9lkuFuvrqUH0kHwCxTNznrNP5IHn9VGp+wQjnCNPfVF9Z7jvD6UfiiNAlnm/SYVRf
-	JrquD2W0+ufce67SPDQUxK/d0ScSz2gaQnjE2esYgLoKQePO1zqKz9R4g6bayP2/Rt99hDdVhDmaf
-	27hefRkf8BUHh3J73pGe6L8ufvvzt9BPDoiXkI55Q4P6ENPC5rJAGX31d2yb37xOqkKcavkNatqQL
-	PoQ+rNmTqecJCtbZBAb5Fw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36094)
+	List-Archive; bh=sJs2LrCk5qVtCK7xyNNVKO9lNTNdQVeFkKleru0MnPQ=; b=YzK1iI/8Q3K9
+	SO2cbgbMAsdTgQIZZQjmQfNviOJunqCvmo+s+zUJWghUycLk+q4HkiIi6t6UgWblfmlKI47wKXfLY
+	2nCkOZfM7PEFx87oEr8xba+bdnrkgL7mDlexW+NiWn/lfXrb0szyv7euCznPwpLY3eSRx3erEcsME
+	b258rEXx4gkkG27b9wnp0NzLcFlwaP88jzDPitoQE8tYUxnP6mrcgbRjtAUiz4UQbVGHgIP38Hay5
+	+MwaQCtHEf1o/dK0caw4bJ9YI1JQy1ms98uX7Y5WvgrFN4CNq1m4LbD9k/TRzEKUXplWNh2tYVdcm
+	YOhSSDT5QxHU9BBuMrfBlg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39882)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xeJd3-00000000f8M-2gCi;
-	Fri, 18 Dec 2026 03:37:13 +0530
-Message-ID: <b3513b82-e8ba-45d7-9f78-dd490ac61597@roeck-us.net>
-Date: Thu, 17 Dec 2026 14:07:12 -0800
+	id 1xeJmX-00000000it5-1d3Y;
+	Fri, 18 Dec 2026 03:47:01 +0530
+Message-ID: <dd683bff-193f-4a5b-9bba-3f48e5575d8f@roeck-us.net>
+Date: Thu, 17 Dec 2026 14:17:00 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,11 +76,16 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: with_info conversions of small I2C drivers, tested on i2c-stub
- only?
-To: Darren Horrocks <killallthehumans@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-References: <20261217203453.210424-1-killallthehumans@gmail.com>
+Subject: Re: [PATCH 4/6] dt-bindings: hwmon: smsc,emc1403: Add Nuvoton
+ NCT7719W
+To: Conor Dooley <conor@kernel.org>
+Cc: linux-hwmon@vger.kernel.org, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Svyatoslav Ryhel <clamor95@gmail.com>,
+ devicetree@vger.kernel.org, Sheng-Yuan Huang <syhuang3@nuvoton.com>
+References: <20261217200924.989903-1-linux@roeck-us.net>
+ <20261217200924.989903-5-linux@roeck-us.net>
+ <20261217-supernova-matron-2e1f66459910@spud>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -126,7 +131,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261217203453.210424-1-killallthehumans@gmail.com>
+In-Reply-To: <20261217-supernova-matron-2e1f66459910@spud>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -137,54 +142,32 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xeJd3-00000000f8M-2gCi
+X-Exim-ID: 1xeJmX-00000000it5-1d3Y
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:36094
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:39882
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
+X-Email-Count: 9
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDOTOf21hM3avKRlf4c4TvARdthDvuRTRWg4WtqAgi7jnaLTHhaSJ1YdqIFJ1QdjWsHHIqzZG1W7a3NP1MTg5IffngT7VYOT06YnGNRufN6yHKZhqC6e
- HdUrxNHZRILC9vy8FrOVwWDp7oeARJd9fgFym4UjJMviqkuGqjiXdjUwTgnQEllkHZHD4ODJxephgwkdp39bYwT0HIZuQr8l8L+kengaWdixS8cAjVdBDpt5
+X-CMAE-Envelope: MS4xfAOgOppbEYlTdBP39oDz01RlViNcR8PV16uReK+JawYPgcKpRnSv0hGGaZllWRppWtvtzb2Ofyo9f6RNawEnCq96QwIaRdy9B3tvhghnnKFHCEejPubc
+ CQR+roXA05t4i+JmHmvskrxrqeNENWiePYznLS/kltC9VMkYcR/Fgc9uZip7vCMaljRCFZ9ZeRu3JRz6K9sn9dhcn3I3RT08P0iXr8GBql883KeJ/3AM4Wha
 
-On 12/17/26 12:34, Darren Horrocks wrote:
-> Hi Guenter,
+On 12/17/26 12:31, Conor Dooley wrote:
+> On Thu, Dec 17, 2026 at 12:09:22PM -0800, Guenter Roeck wrote:
+>> Add compatible string nuvoton,nct7719 for the Nuvoton NCT7719W 3-channel
+>> (1 local, 2 remote) thermal sensor, which shares the EMC1403 register
+>> layout for temperature monitoring, limits, status, and fault reporting.
 > 
-> Before I send anything: after the nct6683 series I'd like to convert a
-> few of the small I2C drivers that still use
-> hwmon_device_register_with_groups(), starting with lm73.
+> Please note in your commit message why a fallback compatible is not
+> suitable, or use one.
 > 
-> I don't have the chips, so the testing would be in QEMU with i2c-stub.
-> I load the driver before and after the patch and compare all attribute
-> names, permissions and values, plus the results of writing a set of
-> values (including negative, LONG_MAX, ULONG_MAX and overflow) to every
-> writable attribute. Any difference goes in the commit message. For
-> lm73 the only one is update_interval moving from kstrtoul() to the
-> core's kstrtol(), so values above LONG_MAX return -ERANGE.
+> Perhaps this is obvious to you, as a hwmon expert, but not to me!
 > 
-> Would you take conversions tested like that, or would you rather only
-> have them from people with the hardware? And if they're fine, how many
-> would you want at a time? If you would prefer the real hardware tests,
-> is there a process for me to submit the i2c-stub tested patches with
-> a tag showing they need real hardware testing before merging?
-> 
-I have been using git@github.com:groeck/module-tests.git for similar tests,
-and I'd definitely accept code which is tested that way.
 
-A better approach would be to convert a datasheet into markdown,
-have an AI agent implement a qemu emulation, convert the driver,
-and test the converted driver within qemu using test code also written
-by AI. I have done that - it works pretty well. Of course, that gets
-expensive pretty quickly. Well, relatively speaking - I think it
-burns maybe 10M tokens, and even at $4 per Million tokens it is
-nothing compared to the time you have to spend if you do it manually.
-I don't expect people to do that, though - not everyone has access
-to the necessary AI subscriptions, and doing the work manually would
-be too time intensive.
+Sure, will do.
 
-Hope this helps,
 Guenter
 
