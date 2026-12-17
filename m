@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548543;
-	b=JtxNaSR8/QHZ/xlTgSKlS66a1jXoxOKb8w2FBmO8ZeHa5olku4W+nolt/pUvJqofo4NZ
-	 9hhT+0ADZflBLxLzvrb79T9Fo4X+0hOYZOqAhhO8HjWEWG33Gv5h02ws2y19j1JMx42Wf
-	 5GPWPzMl+fSeMtxMiAjs371YG5JGxdfRcWoDv2mIwwwBKckzuuDTRHOMbD9D1ihO9FZRy
-	 O8B52/k4eq5FuRnd9OzoAqyKZ3tlyOhCaY6K7gF2wC3KqJS/ZrV3ysJgtwCq/FwCHs5ZM
-	 IUQ/dmIZ47SpxeItrsx2Bg+6RjTwz4+98MlrLVE6fcvafEXhr7kE/q2EPiKAwgZvDcg==
+	t=1797548860;
+	b=f48/zBJaO8BrEP+e7GVGH2TnfrJ24Eq6lxX3LZp2nDDXQG011RgpD76fm+3sALI5USwi
+	 BCqA/xDhn3fxFBFJvoFNKuoV0FUj4dT4Vl+ikvnqkhbfmkwvwCqQSJqTqwkiCo2XeGP7C
+	 qMLdeALt8yYFFJcDR6c4ACBZ6X0beRzLuLH3fC+JzWMQ8O0tFfEQlv5oQ74FhWZCaRh6z
+	 9wjUWIFkRR88xerkZBfoi/cIaqJMF+YOPHZddRvkmkLE/efXRePoNcNjkhQXaoIIWtxDa
+	 C8ZwUbWCkQHWbmSE3bNUn6ITsR/drUEMW4ueYRXJcjajAdbOH34BQuEoRG1SCOSuiSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797548860;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=1alzqB5CfBndeCDHN7YrEKces5YIaNFVSioDRAi/VtU=;
-	b=sx84Nm9uNyoKIpnxN07LT96hmiHyj8QW+G7L9VzATOknCchPzDBrOsdKzdMlxKSNWgzP
-	 nIltVctOBBTNi4zbRmN+O5hjRJLXqF7pujUiMOelxt0tQvDaYzSXQwSwAdpaXqARo+OJy
-	 s8LlO7XkQaXWn4+csmoBnkBEDMy5zLQ9hbEyi8ie9KXN7o7jHRy1L1pHxprCle0MfiTyF
-	 ayBS0AXUVMLKfPVH49VwbI2iSUBRp+aRmMqdG+sh1RVg52POH2HpQR2BgpfrdIb9Rf3cf
-	 N8Y9rz+avfwwgbFyq6MZb/3WuU+CDG7wdUNau039+qcea548fZkz+lneAnHlvah9wQA==
+	bh=EcYBi8AY3A7/pECEjWkn1HhekC2rHo3lzkRLdruRl80=;
+	b=YMkuODlPBalMRNRqZuV8doTnVv2tUgYj3yVTr74RO9+HLLjrs31EGWx16KbKoF4PFZT+
+	 Q2k8XkEoO+tWWbFCPhs5EZcwNeg6Q9Yc2+g5yWqZoDP1V4ay9d8sZu2YYTZgWT0bL8bxQ
+	 HvzlklXIU00Br3ABKTdoTis1AzBurA+gefpgjXAuGKzumuGLUTlwOspgbsLNtMkMvlAgf
+	 HO4h0M7LmuCK2c0G/pGmH7N9bDp04TBOk33E2TH/0qeVXLcij38sGgiSQ+9IVUkjw44Jp
+	 jzOUGsvF6n0AqkM9CymcjRPcQuM9K5VQl3DC9gKVnJcRZkcjLStKZjGHNgKW6DZqo9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=T2EKmn5e;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TsdiEfwa;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AA6606A31D
-	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 23:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96AA6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33AE606A323
+	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 23:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B33AE606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=T2EKmn5e
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TsdiEfwa
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
 	by cmsmtp with ESMTPS
-	id eGhxx4zqUV16IeKUJxDwyy; Thu, 17 Dec 2026 23:02:16 +0000
+	id eGwqx49rVVK9UeKZXxLE5D; Thu, 17 Dec 2026 23:07:39 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id eKUIxeYOIuGcDeKUJxIr5U; Thu, 17 Dec 2026 23:02:15 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b2469f7
+	id eKZVxWqCNhDA5eKZVxkDzl; Thu, 17 Dec 2026 23:07:38 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b246b3b
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=NEAV23lmAAAA:8
- a=dJbJSeq-akQO74QlTewA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=OUXY8nFuAAAA:8 a=tylLycwM0r5KMQP8PIUA:9 a=QEXdDO2ut3YA:10
+ a=cAcMbU7R10T-QSRYIcO_:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=1alzqB5CfBndeCDHN7YrEKces5YIaNFVSioDRAi/VtU=; b=T2EKmn5eLHpV
-	9QGjq7nO262AnCbofkos0sTDAxwOvIqbHTZt+X7TFm1FV6STSgx5C7ep6Uv3BXfn0AFUs5Dq5ApxX
-	R4UoXMKLlRq+zdQ0zkW9guJCsoAqI1Ysc/iAAshw60Xk819QDRQ3TgC6w7vSCEprOxGFwXQM+85bA
-	xj7KrHfTWH31n76ZaAqZXO5KbYtLfV0nHYxws6m5Q3PA2Y2g4CZ0DrnncsOC2zod4gsx/Ve3+iNJD
-	oGSJwRizuR3Jw62QgOuzGuadK4aLe5p0UF43qJA9AAzee0r5iXTDlcBCpy8kamN8i9VDjicoXFZuN
-	v4fKYKrHOqp0NuJzVQHAOg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48896)
+	List-Archive; bh=EcYBi8AY3A7/pECEjWkn1HhekC2rHo3lzkRLdruRl80=; b=TsdiEfwapE5k
+	IIk98Ppz5uRo4MJ8e3kT8PAaHZeQinTY8Oxckxgdnxfo1jWMWOxbVT3VJStf77Jt6gUyff4WFjdjb
+	t+YGYma3YEC5VY2jIP0PqB0QIsoG31EJz/b9shxBaTGYUpFvhZSMidqy/8a4ufiZvjPwsru2hQR7v
+	tNgloukgtiM9iVjGfO+0GoY/kxDqVmE+fbnUt3wZEhW6OCeRc40iP6lH+JhkvHNeP+JwnAGsCO/N0
+	UYduhP2Z5Z5SzjmEKmqgiXxDNeCmySOMMTbfqK7DC6i+EW4y4KxFDiRdedyQlCkrHm1p9YFlvZ3Xw
+	ZPs0rXEang/NeDDviZMdOw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58386)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xeKUI-000000013EI-3RTX;
-	Fri, 18 Dec 2026 04:32:14 +0530
-Message-ID: <89643766-5455-4e22-908a-bc632cdda136@roeck-us.net>
-Date: Thu, 17 Dec 2026 15:02:14 -0800
+	id 1xeKZV-0000000165K-1cet;
+	Fri, 18 Dec 2026 04:37:37 +0530
+Message-ID: <f8f0d75a-db7b-485d-9909-c16ec908b51f@roeck-us.net>
+Date: Thu, 17 Dec 2026 15:07:36 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,12 +77,12 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: with_info conversions of small I2C drivers, tested on i2c-stub
- only?
-To: Darren Horrocks <killallthehumans@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-References: <b3513b82-e8ba-45d7-9f78-dd490ac61597@roeck-us.net>
- <20261217224143.408242-1-killallthehumans@gmail.com>
+Subject: Re: [PATCH] hwmon: (ina2xx) Fix INA234 power LSB factor
+To: sashiko-reviews@lists.linux.dev, "Pradhan, Sanman"
+ <sanman.pradhan@hpe.com>
+Cc: "linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>
+References: <20261217192055.1117785-1-sanman.pradhan@hpe.com>
+ <sashiko-outbox-276050@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -127,7 +128,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261217224143.408242-1-killallthehumans@gmail.com>
+In-Reply-To: <sashiko-outbox-276050@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -138,76 +139,50 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xeKUI-000000013EI-3RTX
+X-Exim-ID: 1xeKZV-0000000165K-1cet
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:48896
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:58386
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
+X-Email-Count: 3
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKkJqud1I41GrH98beG1EAOIOGLeB86Ss6a3L2PEWFeL9x/2sEHkpl4YUfUVrVR2DPdmrQMxa9dLSf9m1zFjF9oy4TSbCsQoR4AoT/fvImOLPiU9GP3E
- K5HK0HCzhMtdkG78GRgGZVM3XjAz0qszMiX9my7BrcpbTGytBouE3fcQ6iVQKaq+aF6ZZDMMmIwPz07KN3TAtL8uDXg0PTO8cFP35d/OFqQ03V5Lx+sphMCo
+X-CMAE-Envelope: MS4xfC2c4HzuQwR6mBDMkYbp0sEwRTINgz6QNYncj42Nv8HzE61e1m9BbcAhgA7dGURBVLqqewMjYJ4sPyyXL28zfpqk0ltjSYfBYRy23Ac99GY0UZbdakqb
+ z444PuRIvQozP5z0keVLPuc0GbmQSFJa4E81jVHVv5opAc7jXcN4vrwZJM7vP9o4VVx1a0+Rl0eKXI3izQi7QdGKMZ6Ft5XBiyu7rZRW+GwigIjfhvLf184y
 
-Hi Darren,
-
-On 12/17/26 14:41, Darren Horrocks wrote:
-> On 12/17/26 14:07, Guenter Roeck wrote:
->> I have been using git@github.com:groeck/module-tests.git for similar tests,
->> and I'd definitely accept code which is tested that way.
+On 12/17/26 11:27, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] hwmon: ina2xx: commit message names power1_max instead of
+>    power1_crit
+> --
 > 
-> Thanks. There was no lm73 script, so I wrote one and ran module-test.sh
-> in QEMU on the old and new driver. Both pass. I'll send the lm73 patch
-> shortly and can send the script too if you want it in the repo.
+> commit c902c565726152838ba7de547031c07b68be6ec6
+> Author: Sanman Pradhan <psanman@juniper.net>
 > 
-Yes, that would be great. Or even better send a pull request.
-
-> Two things I hit running it from a fresh clone:
+> hwmon: (ina2xx) Fix INA234 power LSB factor
 > 
-> - src/getval.c isn't in the repo (.gitignore has *.c), so the build
->    step fails.
-
-It is there now. Sorry for that.
-
-> - load_i2c_stub() greps /sys/class/i2c-dev/*/name for the stub. With
->    only one adapter grep doesn't print the file name and the bus number
->    comes out empty. grep -H fixes it.
-
-Fixed.
-
+> This commit changes power_lsb_factor for INA234 from 32 to 2 so that
+> power_lsb_uW matches the 12-bit current LSB introduced by commit
+> eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current registers").
 > 
->> A better approach would be to convert a datasheet into markdown,
->> have an AI agent implement a qemu emulation, convert the driver,
->> and test the converted driver within qemu using test code also written
->> by AI.
+>> 12-bit current value and 16 times larger than before. power_lsb_uW is
+>> derived from current_lsb_uA, but power_lsb_factor was left at 32, so
+>> power1_input and power1_max are now 16 times too high.
 > 
-> I have a claude pro account, which I have avoided using for this so far.
-> Given the Documentation/process/coding-assistants.rst docs and your
-> comment about AI, are you happy for me to use my subscription to aid in
-> these patches and setting up the test harnesses, as long as the same due
-> diligence is followed as I would if I was hand writing everything?
+> [Severity: Low]
+> Should power1_max be power1_crit here?
 > 
-
-Sure. Note that qemu has an explicit Anti-AI policy; you'll have to tell
-the agent that the code is for testing only.
-
-> All code would still be reviewed and tested, as I subscribe to "whoever
-> tells the AI what to do, is responsible for what it does in the same way
-> they would be if they wrote it themselves".
+> ina2xx_info registers HWMON_P_CRIT rather than HWMON_P_MAX, and
+> ina2xx_power_read() and ina2xx_power_write() only handle hwmon_power_crit.
 > 
-> Lastly, while the rst does not say that attribution to the AI should be
-> made, do you as the maintainer require/expect/want it?
+> Also, while reading power1_crit reports a value 16 times too high, writing
+> it via ina226_alert_limit_write() -> ina226_alert_to_reg() divides by
+> power_lsb_uW and programs the hardware alert limit 16 times too low.
 > 
-
-Here is an example from another patch, added to the patch description:
-
-   The patch and this changelog were drafted with an AI coding assistant
-   (Claude Code); I reviewed them and ran the tests above on my board.
-
-I'd appreciate such a comment, but it isn't mandatory. I don't usually
-add one myself, so I can hardly expect others to do it.
+Please fix.
 
 Thanks,
 Guenter
