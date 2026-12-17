@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521186;
-	b=5I2qDex3y5IccZUEEOLgEiYvaEjeKlRLyiqPlxeQ3gRcKvuF18bE1hbrkhoc40218nmr
-	 Tusn9dP9FTfzS+9Of9Xu++M6AxUlwZd9gy8q4OjNlgYJc1KvQe5Mu3pawdMNzz93KnJnX
-	 +MX+tlMakGkuZXoqf6ZXwHvnliVffh+x20d6n0PTW0BRnI17ISSQz1WsAdX0Ola7yqu1I
-	 I9lAOSIxhLBcesY+SZ/y3QOdtQFtEXGkf5kzDo8uPwnr4jSbNkYZCO9cLUWnRsPimbwVp
-	 SLFPb43FVOtCjA091pqfQpqaMHQhj4wTgqh9eoSWi4VxwBjTF2jIN2S7ZkD5w2C9TBQ==
+	t=1797521398;
+	b=2dnvBQvO1fWkJEZYFgStp06wtbtwdTNgjHlRuTQp1J6uk50+vDLuOEQNUYhIDA+JZ5JQ
+	 Qz4GeoSvtkZ1S8UXofrfZzPvJsmcFEy+irBVp8wbKWqTP3HRSxeBfydzdMuzFxMvxp6UC
+	 1T4dPfwwhY3iidzyCYa+Kuk8m8H0jGAc7W/zRaDgRTGSk4U7vMCoxcnsCA3DDKc+/QnPy
+	 ksBtvHpMh7UnElpIJCKjgAKLQHD1Q2SpF9R2lBF8GFD+iLYlaLLHaNJ+x3hvAVcHXOzdE
+	 e3T/XpB26qnjycX4IQFFnlaIQ2M5NQzSvywFQvFipTM2/mBihEmvQ62UamqkqDpcuTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521398;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zzRDOpVNmToC+JKx9abnIfXMMZNuX+zNjxaBjmXpaxg=;
-	b=pujYBeeuaNUi71O/XyCNa64z7QVV/MdSV/KqQlEU4ZRr7RTBM7ibYkZDFIzlfbS/nDb4
-	 GCY1TYeXqtcb3MW585YYl7s9H3vuYu9r4jRCaL6avgm3jWuLebYs2F/94bphHP/QzbhYU
-	 wQrNRer4RLUiDXEWYqfa1WVEar2pyVmoWaimnz1j4WdlorsNSAZFywSHy1gvk0hho4qLk
-	 CdcjQ9yElKWEYQIQHSYLyInMTgFjlBtk8wwsk464kvhq4y8Uffp+yc4pHyGUmoz9LEjje
-	 4qRwhY5ghySPNwFapcgcVtSVmQAJ4CiF695qDfDLkRtBW9+Uta43JRPdWfVkLY+NxzQ==
+	bh=i6VzjsFDLgBhFVUdzTmAU++v2DEIl/Y0Ebu6w5fknZM=;
+	b=lwhJuAPtLcYVXcHSnu9QGa8qm3K4UBWODGKG/bbc1D+t8/lmNfobQW1i1NqIMuVS/mww
+	 R5S4QtYllVlG0ANBpOzVvuGdAVqLCcg5faF2MMhfTp3xFz/S+wErf5s/dAv6JR78owg7a
+	 ElQS+E23T3s4Q+iI+3sNoGtO307Uc4Bbn9vQ/T2FPsigAPI8AugyvMK9kF6Jqo9Qao7cw
+	 XxCE2M4pvo6eQIqTdOlgv9gSshuj+xZ8JIJlOmixrQ2BCFDl2rbRzfKDV8zHh1s77U3lC
+	 AlvTV/0WDv9H4qLC1zxZbYSLNtIXp9xIfJpsJ9NsKL2NHHA36J2/XH7OFunugIlRJuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxuHI+Gl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iS8iUAI4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B52606A31D;
-	Thu, 17 Dec 2026 15:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E39E3606A323;
+	Thu, 17 Dec 2026 15:29:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GxuHI+Gl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78A931F000DA;
-	Thu, 17 Dec 2026 15:26:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iS8iUAI4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC471F000D9;
+	Thu, 17 Dec 2026 15:29:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521185;
-	bh=zzRDOpVNmToC+JKx9abnIfXMMZNuX+zNjxaBjmXpaxg=;
+	s=k20260515; t=1797521397;
+	bh=i6VzjsFDLgBhFVUdzTmAU++v2DEIl/Y0Ebu6w5fknZM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GxuHI+GlF++5Y3hmVXl7gXbIerjOR6Yeb2Bft3LnWip7pynaAXD1/f2kBIu3fzTmg
-	 ylundCQHevW9aR+LSNyly8EZ60CYGkfqFvPyKCxw50/AT03K/aqGuDAusgEKMBCBDb
-	 Tjo1jVrrr31uUldAeQMYQ9k1ENqrvSZKcukwZwYIjme9fHWc3leJejDX3obNE8CuEp
-	 H0m8RsMks3xTYC3Cbs0IBnoRIXujpmd+iw1z/jEbaxnmbUz7cZ/0uBBTvJU7T1AZTt
-	 sho0nJJ+LHyeOedL+lt/V7RsdSKdAXGMGm2f5hi0p2tGr9R+xOOknZ9yrNSCKeIwrc
-	 2ebDB076AtvPg==
-Message-ID: <sashiko-outbox-275567@kernel.org>
+	b=iS8iUAI4X+YS/l3o4ZhmJYHW2uMz++wmrk2Mbl62G9ykYTpKzXLeYKKpgWAW784vK
+	 Xb3i9kxTM0jy29k/qcWXEYa2s7cOe7x7OjumQi5sD9vnYfcGO88p6RQAgsFqOY6VF/
+	 Wahj6Wj0dmjuu3WZFUV0tc5dIYxaNeBBFRGzMVtiBEmZCtj8AaVVnVQlumynSsgtMd
+	 G4F/WeymlUwlLU9Hz2gbmx3zVjUr0f+cwfE5eL7i1Ejtsof0ZWzWWBNcd3wX45zfwZ
+	 APRzvyEtR5Lsv7Qnzu9g+HfouJE2GK+WMtHCqBcM+gtvUGaN+MyobAF0txnTHiXHZU
+	 F5TV41TvP7pNg==
+Message-ID: <sashiko-outbox-275574@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/6] hwmon: (ds1621) wait for nonvolatile writes
+Subject: Re: [PATCH v3 5/6] hwmon: (ds1621) convert to hwmon info API and
+ regmap
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Miao Tianzhong" <3514767322@qq.com>
 Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261217-ds1621-v1-v3-4-f56f685d27f4@qq.com>
+In-Reply-To: <20261217-ds1621-v1-v3-5-f56f685d27f4@qq.com>
 References: <20261217-ds1621-v1-v3-0-f56f685d27f4@qq.com>
- <20261217-ds1621-v1-v3-4-f56f685d27f4@qq.com>
+ <20261217-ds1621-v1-v3-5-f56f685d27f4@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -60,86 +61,120 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 15:26:25 +0000
+Date: Thu, 17 Dec 2026 15:29:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] hwmon: ds1621_init_client() and write paths skip pre-write NVB
-  wait
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] hwmon: ds1621: REGCACHE_MAPLE poisoned on failed
+  ds1621_write_temp() writes
+- [Low] hwmon: ds1621: ds1621_read_alarms() silently discards
+  clear-alarm errors
+- [Low] hwmon: ds1621_read_alarms() mixes chip and temp attribute enums
+  in switch
 --
 
-commit d00dfddfc72eb3b458c418ede0263660194998e1
+commit a9f62e9e76d1f8a38c2ef560d7c2d41089bc4b74
 Author: Miao Tianzhong <3514767322@qq.com>
 
-hwmon: (ds1621) wait for nonvolatile writes
+hwmon: (ds1621) convert to hwmon info API and regmap
 
-This commit adds ds1621_wait_nvb() to poll the NVB bit after nonvolatile
-register writes in ds1621_init_client(), temp_store(),
-ds1621_read_alarm_flags(), and update_interval_store().
+This commit converts the ds1621 driver to regmap and
+devm_hwmon_device_register_with_info(), removing the local register cache,
+private mutex, and custom sysfs attributes.
 
 > diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
-> index 0af860545886a..a993ac7b6e438 100644
+> index a993ac7b6e438..cc706d5825ad1 100644
 > --- a/drivers/hwmon/ds1621.c
 > +++ b/drivers/hwmon/ds1621.c
 
 [ ... ]
 
-> @@ -137,6 +138,26 @@ static inline u16 DS1621_TEMP_TO_REG(long temp, u8 z=
-bits)
->  	return temp;
->  }
-> =20
-> +static int ds1621_wait_nvb(struct ds1621_data *data)
-> +{
-> +	struct i2c_client *client =3D data->client;
-> +	int i, conf;
-> +
-> +	if (data->kind =3D=3D ds1721)
-> +		return 0;
-> +
-> +	for (i =3D 0; i < 20; i++) {
-> +		conf =3D i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
-> +		if (conf < 0)
-> +			return conf;
-> +		if (!(conf & DS1621_REG_CONFIG_NVB))
-> +			return 0;
-> +		usleep_range(1000, 1500);
-> +	}
-> +
-> +	return -ETIMEDOUT;
-> +}
-> +
->  static int ds1621_init_client(struct ds1621_data *data,
->  			      struct i2c_client *client)
->  {
-> @@ -161,6 +182,9 @@ static int ds1621_init_client(struct ds1621_data *dat=
-a,
->  						new_conf);
->  		if (err)
->  			return err;
-> +		err =3D ds1621_wait_nvb(data);
-> +		if (err)
-> +			return err;
+> +static int ds1621_read_alarms(struct ds1621_data *data, u32 attr, long *=
+val)
+
+[ ... ]
+
+> +	switch (attr) {
+> +	case hwmon_chip_alarms:
+> +		*val =3D conf & (DS1621_ALARM_TEMP_HIGH | DS1621_ALARM_TEMP_LOW);
+> +		mask =3D DS1621_ALARM_TEMP_HIGH | DS1621_ALARM_TEMP_LOW;
+> +		break;
+> +	case hwmon_temp_min_alarm:
+> +		*val =3D !!(conf & DS1621_ALARM_TEMP_LOW);
+> +		mask =3D DS1621_ALARM_TEMP_LOW;
+> +		break;
+> +	case hwmon_temp_max_alarm:
+> +		*val =3D !!(conf & DS1621_ALARM_TEMP_HIGH);
+> +		mask =3D DS1621_ALARM_TEMP_HIGH;
+> +		break;
+> +	default:
+> +		return -EOPNOTSUPP;
 >  	}
 
 [Severity: Low]
-Should the nonvolatile write paths also wait for DS1621_REG_CONFIG_NVB to
-clear before issuing a write?
+Should this switch avoid mixing enum hwmon_chip_attributes and enum
+hwmon_temp_attributes without checking type?
 
-In ds1621_init_client(), if a bootloader or prior bind started an EEPROM
-write within the last 10 ms, NVB can already be set.  Writing new_conf
-immediately can drop the update while ds1621_wait_nvb() returns 0 once the
-earlier write finishes, leaving the chip misconfigured.
+These are separate zero-based enums in include/linux/hwmon.h whose values
+overlap, so these three cases only happen to have distinct values today.  If
+an enumerator is inserted in the middle of either enum or another attribute
+is routed here, this can fail to build with duplicate case values or
+misdispatch.  Passing type or the alarm bitmask directly from ds1621_read()
+would keep the namespaces separate.
 
-The same can happen at runtime if ds1621_wait_nvb() exits early on a
-transient I2C read error while an EEPROM write is still active: the next
-temp_store(), ds1621_read_alarm_flags(), or update_interval_store() writes
-without waiting for NVB first and can lose its write.
+[ ... ]
 
-Waiting for NVB before nonvolatile writes (or checking
-DS1621_REG_CONFIG_NVB when DS1621_REG_CONF was already read) would close
-both gaps.
+> +	err =3D ds1621_clear_alarms(data, conf, mask);
+> +	if (err)
+> +		dev_dbg(&data->client->dev, "failed to clear alarm flags: %d\n",
+> +			err);
+> +
+> +	return 0;
+>  }
+
+[Severity: Low]
+Should ds1621_read_alarms() propagate errors from ds1621_clear_alarms()
+instead of returning 0?
+
+Previously, ds1621_read_alarm_flags() returned I2C errors and NVB timeouts
+from clearing alarms to userspace.  Silently dropping those errors behind
+dev_dbg() changes that behavior without mention in the commit message.
+
+[ ... ]
+
+> +static int ds1621_write_temp(struct ds1621_data *data, u32 attr, long va=
+l)
+
+[ ... ]
+
+> +	reg =3D DS1621_TEMP_TO_REG(val, zbits);
+> +	err =3D regmap_write(data->regmap,
+> +			   attr =3D=3D hwmon_temp_min ? DS1621_REG_TL : DS1621_REG_TH,
+> +			   reg);
+> +	if (err)
+> +		return err;
+
+[ ... ]
+
+> +	return ds1621_wait_nvb(data);
+>  }
+
+[Severity: Medium]
+Can a failed regmap_write() or ds1621_wait_nvb() leave a stale threshold
+cached in REGCACHE_MAPLE?
+
+Because ds1621_regmap_bus only provides reg_read and reg_write,
+__regmap_init() clears defer_caching, so _regmap_write() updates the cache
+before calling map->reg_write() and does not roll it back on error.
+DS1621_REG_TL and DS1621_REG_TH are non-volatile, so the unwritten limit
+remains cached, regressing commit "hwmon: (ds1621) check I2C access errors".
+
+Later reads of temp1_min or temp1_max then return the unwritten threshold,
+and ds1621_clear_alarms() compares the temperature against the stale cached
+limit, which can wrongly clear an active alarm.  Calling
+regcache_drop_region() for the register on error would force the next read
+to reload it from hardware.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-ds1621-v1-=
-v3-0-f56f685d27f4@qq.com?part=3D4
+v3-0-f56f685d27f4@qq.com?part=3D5
