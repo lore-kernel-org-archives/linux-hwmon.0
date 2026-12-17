@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490398;
-	b=HERQNBMR0W4XX+Nmrk151YRq/BvXZMzvkru5drTfveojz7WoQJXXMmJiRZUP6gcoXebq
-	 c55YEpdCrb8T9XYMCBxSfIKVAkKqiu6vZjge7K3F+QPpKHeHaIXFokN8H5BW0V1XB8Z/X
-	 2mSfRnsBk/8SW4hSxooz5StJbtl/cvXFrtC3U/JYlWy42voY4jY8YFn+vJhM2Xj5uQe9G
-	 TBixCRFji2usUEsA9RQrBIXv1xSyGYaSXJZzZQSawcI4SHJPk8G7F5oaXZAXwj+Ge3cGp
-	 VTwRbk2lYQYo7jif47aplLvgNLK7urtF0QfIyljDOVxtdO/YXvR7BnAN4Qh47GPuiKQ==
+	t=1797490613;
+	b=KhDGJcn2ODqtpXGEPigQnJ439nFUVfqLVQkR6A9t/inlW4yjguIUcASp3taktrlxssCS
+	 rNSKQ5ZUI+cfLQweQ4DoB8aGe/csFCAPkodTj9CJRW0kAvUdNV+UDRCVMvfzBWju/qi6f
+	 vD95cWHNaMpKbVSmQpBQg2IcwNJs0VYDg9VZ0DwxA/QAxTNkcincrWd03Pl1cZVo5Jd4p
+	 FJsqsK75x4Ni4uDO2jMgB6nvr2mqeyB+b+6cW29oJNYeIoDDhi5iyHaIPCB1KMYeLdSvw
+	 95ftK09V8Mr36OR6p72vlUm45yy6ABDhynlnOknqokGuuL7zzjiStx5BNVSjX5jO+Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490613;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=v0xli0bbBJahZPLYtYTISyNR3fXIbA7AhbkbnuFGVSA=;
-	b=U8RwniP0RfOyePvbzQ2lWa9Fd63o+usXE2nNve3JKh0rZuH60HsiaVshMAqcPU3KXKAG
-	 tFFoH/+GqnncghMMwEPPpFlLfAP4a2orJSvmzr5MuDXPjMOJw8w0dtz4gZNGOPzTD3M4P
-	 jaTFsc2+wIE0XCMV5f14rib38TaVJHEF5hemNpA85lfVD+ZxuaP3VB3gIXFCbgNbvCOEE
-	 wPghEaamgfx6jN9dWUjg3nMxZCKHDw7QePM5iiY/YVhhT1rYf/48llXqlfSgfxPbP4LLE
-	 DrH2vg651c/osYhV4k35iTz4zUDNjlwbrSn8s3iZgYFk2eoV415X8XBBC7GDIpA5Bag==
+	bh=+AqX2FCPBIDyCo/TSG1bjxw637gj6ABOIk4uc6ZdQ3g=;
+	b=IDw4pCmOSCYwPwAi8s//J7QhqbFjmZaF/wLehKLKa/puh9hwo3AyVimQyIg9jaGfCT0A
+	 XKLEWpW/zd6pJ2TcSmNKRu/FmjJC7bbvXv0agdHaB78NhN3bMAsGkVAGe+y1/4DG715kY
+	 iMW9POS/DZWvXDB4Q5ZpXinDS3+e/akroTa/97u/eeOyo81UXlfYJm8N/xGA4+affZc7I
+	 +UfLM964aTUob5TxC59Paxfe+SvH+lD2rCEk2W6Z2CClf1+NGgwLjWlB5/sE2/8Tlr6sz
+	 cLxaTS3iWLgQwaVcVhjF/ZV8qwDsc2zGytaoiv191kQeViz7S4ErFefop9NUq2AQ6cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQwjXk9D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQtHhLBc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EFF606A31D;
-	Thu, 17 Dec 2026 06:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2A0E606A32C;
+	Thu, 17 Dec 2026 06:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQwjXk9D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F1C1F00936;
-	Thu, 17 Dec 2026 06:53:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQtHhLBc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4305C1F00936;
+	Thu, 17 Dec 2026 06:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797490398;
-	bh=v0xli0bbBJahZPLYtYTISyNR3fXIbA7AhbkbnuFGVSA=;
+	s=k20260515; t=1797490613;
+	bh=+AqX2FCPBIDyCo/TSG1bjxw637gj6ABOIk4uc6ZdQ3g=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=fQwjXk9DUnSwMix6nCXWHnl5Ia+h8nvWNb4oEgPSQ29Tjrdgt8uN2FLM7XPNQyv2C
-	 +lGGhGlOux09XarMyFr1q7rW+hRwMInMV2T+Z7GHJ65Ch+bIiRQpojCP336EyJn6RA
-	 8ZlvNoIM7sCXstJLQXu7wJQjYA5BQwV0jKvZR57w6ndUViZnR3mKDuW7V1Jz46nJJw
-	 l9zSmndNVhlIdoZxgftax8gPPpiBgfBDaTtr3p7xGZTgptRlQla7hNt1FoB/bUF9bj
-	 mpEs2y2O9N2l9IGa4Q7bY2KWSy750yt0dXvr5v+LU5I1uU2dplGdr8Ks5ONHu2HvEv
-	 CbJSNnyb+2oIQ==
+	b=dQtHhLBcQhW77uE1N1HmQ6YP5NYJOVvM3emnFUCdRd4//9SDupVGifpWWvaKTpnWg
+	 IA3Xd9eAHH4CYMp80PhgP19M3oHTLVm6Wb/mNM3O2knDAa+M/s8N/IpXSMhgVJaePk
+	 vJmpdLVSiWvVj+8i8wgWXgGXRYLCJjdBZpCUPvkIkZ19EAKGTs98TilgTx22G08q2p
+	 HoEnHxJIU0311UGFdQHkiDwkTIWu+LiadAilASEnCeCBncsxlsIbYLmCIPHnsmxPwm
+	 aX5UotpBArhuq9DUc5BCYjGzj+3q+8DfF7a5X6iqIV330Pay6jbuPbuPpodV0JcQsm
+	 APgENOH97acmQ==
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -51,30 +51,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/3] dt-bindings: hwmon: add DS1621 family to
- trivial-devices
+Subject: Re: [PATCH v2 1/2] dt-bindings: embedded-controller: Add HP
+ OmniBook 5 16 EC
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Miao Tianzhong <3514767322@qq.com>
-Cc: Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
- devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216-ds1621-v1-v2-1-1d1a96cfb392@qq.com>
-References: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
- <20261216-ds1621-v1-v2-1-1d1a96cfb392@qq.com>
-Date: Thu, 17 Dec 2026 07:53:14 +0100
-Message-Id: <179749039421.16237.7263790854811061602.b4-reply@b4>
+To: Rahul Pon <theflyingrahul@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+ platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216215233.1962-2-theflyingrahul@gmail.com>
+References: <20261216215233.1962-1-theflyingrahul@gmail.com>
+ <20261216215233.1962-2-theflyingrahul@gmail.com>
+Date: Thu, 17 Dec 2026 07:56:49 +0100
+Message-Id: <179749060962.16237.11869016435096360229.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-16 16:01 +0800, Miao Tianzhong wrote:
-> Add compatible strings for the DS1621, DS1625, DS1721 and DS1731 digital
-> thermometers and thermostats to trivial-devices.yaml. DS1631 is already
-> listed there.
+On 2026-12-17 03:22 +0530, Rahul Pon wrote:
+> The HP OmniBook 5 16 (Snapdragon X2) has an embedded controller on I2C
+> at address 0x76. It runs the fan and the keyboard backlight, reports the
+> fan speed and its thermistor temperatures, and signals hotkeys and
+> backlight changes on an interrupt line.
 > 
-> Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+> Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+> ---
+>  .../hp,omnibook-5-16-bf1xxx-ec.yaml           | 54 +++++++++++++++++++
+>  1 file changed, 54 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/embedded-controller/hp,omnibook-5-16-bf1xxx-ec.yaml
 
-FYI, I am not going to do the same work twice, but just ignore your
-emails.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
