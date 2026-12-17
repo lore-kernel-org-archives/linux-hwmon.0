@@ -1,70 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797538173;
-	b=boLTE7aGjUrrPuGu9W9xJg0u5YeLOt/FOrW6PLiRaTnF3fXVQH5g4kh+aCLAna4narYI
-	 ByV6WMZG4zXn3WwKuTRuk3p8heJIW5Xbb9QfckI8EwBs2us/xazV4Xd2//FWjDG7fi67m
-	 ky1M7Q+Cn+JV2Mex6SCWdAxQefj0zdAW2aHfNoAg8KmjGtjGtijfsJzo2vrdmZxs2/9N1
-	 UCyOcqCdq+xssh9ee9Y+NUDTBfHmfIDGpjQ2wlxLRz6Bk1MbHM0H2nNAHpCDX4PssdJbQ
-	 nN7YUUIBusILIwKoW6NawqMxCvejo70I+Fp8lrdnz6zSSqgW/RR6yTIsemQ/KEq1kqg==
+	t=1797538168;
+	b=qEOGMNhDnXmTyTVcOTNqvYDm8OXdglrNqUHGpKwnF4qjli2kh2xMNFWGzZBpfVI+xd0S
+	 Nw/vO0VZm/8+Wgqhg1CbbqYhoWJSpl8fEVMypTw7INj+sNV0FRLnoLAV4pK65vAfP1yUZ
+	 fbtw+qLJ402e/ZCqsKKLhcDl4zA4B05sAHybuBda7SJfnDX6LCFFl9wiTN7YTyRwc6L+B
+	 K9JP9Yp6A1cEMpSfr7EJ1QpSAeoDQnpjzHfuXB/+vN51x6/QpZ6a9l0xCgZOUG7mXxOxp
+	 Blhh97f8YABiRy3V6t+uS5ZpoGSnURSsvcqwsyWpu6Gd8i3wlxtEhLPGGQJBCrohTug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797538173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538168;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:
-	 X-Source-IP:X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=bc/M6loIK4S2FQawt+73IWqxZHOYcUqwbG835sHZX+c=;
-	b=jbRqMncZrWCDJpZaHaBOr6amaCxERu/eGzy7u3aK5xXjsNkAwXUx+CXs65I/a40rY21l
-	 v7A3Qe4duMarlcSsuS1A+glwaQwhiMTG4tirbTgASngdnjoUrj/7l09/SrWYnA9LxmCRt
-	 yls1CQZHPa4+7QcaT9dzr/MZkh5PP+uV+kvDV+pD7O4TNU8rvGucHN1sA7x9b5YsP0Gm4
-	 gQvNOdnWTF72XJIf4MfdVfY61w8B8sKLYotdDHtq1F+a457ompdmtR/fyNrwZ9wCPm54L
-	 y/9vT1Eyii01hFLnL3OZDMzfxj1A2B7HJIYzzmoB9HxCD8Q6Rghq3tlgPf0E7LL0giA==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=Z6vwfYSorf4t7qtbpthtIyaHcVjNc5GKkF2JwWb0S+s=;
+	b=qxNhHahqUjgx0WB6qYPLc5CPT9xhbrf3FRCOE3Ucdkj23lzIF2PC2Gq9+mM8MJTTypFs
+	 ieuUy+kjvH/PEazJ1kRfWZMF0lxL5/Mylm7vWOeFh5NamMzN8aHqKwdee3MYEmCzNJDPQ
+	 BD/1VtI8rBxo3JQ8Tl/S6qdWJAehft9OleOl9rPX2bU1QC5VnzfIpTGhpu4HGOIY1Ap/n
+	 thav/B8b4isLjY9a5sV/oml9hbCF+kaonZGw+NB30rVK9p3qHZ5W0+QU2ES0i3eg5Dche
+	 UI6tRJzwA7PM2TooRvAC+kBAAGiEMwgST1omOwreEbF5Ol2qtlD/wNhzDRSJkKkgR2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RXkvdMT9;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5ENhQIST;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAAAE606A32F
-	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 20:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAAAE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C540D606A329
+	for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 20:09:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C540D606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RXkvdMT9
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5ENhQIST
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
 	by cmsmtp with ESMTPS
-	id eEYgxI2HNX1kweHnAx7EuK; Thu, 17 Dec 2026 20:09:32 +0000
+	id eHe0x5KQF4vCDeHn4xWp2j; Thu, 17 Dec 2026 20:09:26 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id eHn8xOZ9lhDA5eHn9xd7jQ; Thu, 17 Dec 2026 20:09:31 +0000
-X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b24417c
+	id eHn4xa5yJuGcDeHn4xEmal; Thu, 17 Dec 2026 20:09:26 +0000
+X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b244176
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=BxgfbMJPAAAA:8 a=_jlGtV7tAAAA:8
- a=v5gCgrvKcO1-cQUxAp0A:9 a=-j4ASRGczZqhCHD74e4j:22 a=nlm17XC03S6CtCLSeiRr:22
+ a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=MO0KxLtrXCYdb8DCExkA:9
  a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=bc/M6loIK4S2FQawt+73IWqxZHOYcUqwbG835sHZX+c=; b=RXkvdMT9QJYr
-	g/KCh6PaUYjYLoD7LSpFzf4pn1DcMA6fa2i3xbaZ/surG0aFnS34lrFuPF9Df+BFRKKF8fBqv3eql
-	G99Xy1KofmSrQKsxeAExjN6SUK+tYOmQs/upf4CRMs2/l6AOL24BIA6tC7v47W8n51r0M/ODdwvUf
-	gi4F5SRG5Uu1WIFiXpzOBwPmjLjTp8RfHt+Iw2nYavxZSA/lrNH2WOac4q8qDSn45X8REEOOuONEf
-	dmxJgxQisuaDkRbUre4meOKZvbvplc5fqESukboVTGSA6zzXQifwUV6YUORfrldS4ONg1dk7ejqmt
-	w7gMAr2Nzv17MbmF5gNHBw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57094 helo=server.roeck-us.net)
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=Z6vwfYSorf4t7qtbpthtIyaHcVjNc5GKkF2JwWb0S+s=; b=5ENhQISTiAkaHmjx2cQYDpjMLu
+	l9aS1LfAUBCJUjDICctutGFtl0kPMAgOnoKQTUanvzNL+Bbz7hbcBG7Wy1RK/bDd8v8aJD7LdIjuI
+	8r8WCtoSmnkvC96zQJr87SMH9VnbK96oTr+H8NGBx5ZwZv55TcqiusiQOJzCelmJcTYNcrz2iOBjU
+	89SB+cFZ/E0kTEw72jESCOEnhcOW7JN0On1hH8i0GFC4jhp1puhFP9BEfFTWliZjy2Uva6ys7TPxo
+	jlIUbWxVgkL+//IuahiifVFP4IK+hLu+psaokfXZcGuUtICT7/U0IGhIQeNtim9exGB46QjDCc1XC
+	YqIPLy3A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35806 helo=server.roeck-us.net)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xeHn8-00000004A2G-2W80;
-	Fri, 18 Dec 2026 01:39:30 +0530
+	id 1xeHn3-000000049yW-34BF;
+	Fri, 18 Dec 2026 01:39:25 +0530
 From: Guenter Roeck <linux@roeck-us.net>
 To: linux-hwmon@vger.kernel.org
 Cc: Rob Herring <robh@kernel.org>,
@@ -72,14 +70,11 @@ Cc: Rob Herring <robh@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Svyatoslav Ryhel <clamor95@gmail.com>,
 	devicetree@vger.kernel.org,
-	Sheng-Yuan Huang <syhuang3@nuvoton.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 1/6] hwmon: (emc1403) Fix diode fault reporting on EMC14x2 chips
-Date: Thu, 17 Dec 2026 12:09:19 -0800
-Message-ID: <20261217200924.989903-2-linux@roeck-us.net>
+	Sheng-Yuan Huang <syhuang3@nuvoton.com>
+Subject: hwmon: (emc1403) Add support for Nuvoton NCT7719W
+Date: Thu, 17 Dec 2026 12:09:18 -0800
+Message-ID: <20261217200924.989903-1-linux@roeck-us.net>
 X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261217200924.989903-1-linux@roeck-us.net>
-References: <20261217200924.989903-1-linux@roeck-us.net>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -98,61 +93,42 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xeHn8-00000004A2G-2W80
+X-Exim-ID: 1xeHn3-000000049yW-34BF
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:57094
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:35806
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 14
+X-Email-Count: 7
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKzCyjsnMlCRzUreZbk7PcqQlF+VlOpQtet0Lr7eolPtCkvTVJlFOOlhQndGt6fdpltUnRd2yIKr5+aPIFSYr4Id+2OJi2CgCs6jhwiWcSkqcodrAzjM
- C5jI0cf3k2JPXkkbQTycddRUWFFfzYlzxSLhQbE9g0HfgegCnZMr5rf21tl9WCe8/uQwHmzVaQPdRPvFAYRP6sA4qXDlpUcSfLL5rtiRcMRQx9VxYFUZFdJN
+X-CMAE-Envelope: MS4xfNb3COQpn1Jj6KgUCJ9+CU0Ty7I0tK9g2iBg0VLFDtqpWH5Qj6zFlVcjJw7oDPm5Dzh+x9HNC74Uwyjf+qS0xj2EHbvq16JqIFTwuYvy29tVTwu4nyFO
+ jJxjBlR49Uj8Anq/0fuW/KSRVWJpCX/xDFOZrdbuM3AXUdaNfnJ+amn9TUtw/qoNUlR1FzYkgWPA9J9goaMC/1XH2y85GVGYmYmG3WHC19pdCXDptm560bJM
 
-EMC1402, EMC1412, EMC1422, and EMC1442 report external diode fault status
-in bit 2 of status register 0x02 rather than register 0x1b. When the driver
-was converted to the with_info API, the special handling for emc1402 was
-preserved for min/max/crit alarms but omitted for hwmon_temp_fault, causing
-it to unconditionally read register 0x1b.
+This series adds support for the Nuvoton NCT7719W 3-channel (1 local,
+2 remote) thermal sensor to the emc1403 driver, along with bug fixes and
+preparatory cleanups identified during development and review.
 
-Check for emc1402 in the hwmon_temp_fault case of emc1403_temp_read() and
-read bit 2 of register 0x02 instead.
+The NCT7719W shares the EMC1403 register layout for temperature inputs,
+limits, status, fault, hysteresis, and conversion rate registers, with
+separate write addresses (reg + 6) for registers 0x03..0x08, signed two's
+complement values (8-bit local, 11-bit remote), 5-bit critical-only
+hysteresis, and conversion rates up to 16 Hz.
 
-Fixes: 1094360dc860 ("hwmon: (emc1403) Convert to with_info API")
-Cc: Sheng-Yuan Huang <syhuang3@nuvoton.com>
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
----
- drivers/hwmon/emc1403.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Patch overview:
 
-diff --git a/drivers/hwmon/emc1403.c b/drivers/hwmon/emc1403.c
-index 97508a2ee852..48ac0d471488 100644
---- a/drivers/hwmon/emc1403.c
-+++ b/drivers/hwmon/emc1403.c
-@@ -370,10 +370,17 @@ static int emc1403_temp_read(struct thermal_data *data, u32 attr, int channel, l
- 		}
- 		break;
- 	case hwmon_temp_fault:
--		ret = regmap_read(data->regmap, 0x1b, &regval);
--		if (ret < 0)
--			break;
--		*val = !!(regval & BIT(channel));
-+		if (data->chip == emc1402) {
-+			ret = regmap_read(data->regmap, 0x02, &regval);
-+			if (ret < 0)
-+				break;
-+			*val = !!(regval & BIT(2));
-+		} else {
-+			ret = regmap_read(data->regmap, 0x1b, &regval);
-+			if (ret < 0)
-+				break;
-+			*val = !!(regval & BIT(channel));
-+		}
- 		break;
- 	default:
- 		return -EOPNOTSUPP;
--- 
-2.45.2
-
+  1/6: Fix diode fault reporting on EMC14x2 chips, which report external
+       diode fault status in bit 2 of register 0x02 rather than register
+       0x1b (regression from the with_info API conversion).
+  2/6: Fix negative 8-bit temperature limit writes (masking regval with
+       0xff) and signed hysteresis clamping (lowering the minimum bound
+       to -255000 mC) on EMC1428/1438.
+  3/6: Add the nuvoton,nct7719 compatible string to the smsc,emc1403
+       devicetree binding.
+  4/6: Clear the standby bit (register 0x03 bit 6) during probe so
+       conversions are active even if the sensor was left in standby mode.
+  5/6: Centralize per-chip capabilities in static const descriptor structs
+       attached via I2C/OF match data, removing scattered enum checks.
+  6/6: Add driver support, I2C detection, Kconfig text, and documentation
+       for the Nuvoton NCT7719W using a custom SMBus regmap_bus.
