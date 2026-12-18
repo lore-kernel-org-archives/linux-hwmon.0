@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797613899;
-	b=AMSQxv5eo3OpyXoQC2KSkoC1ZGUelyCfSvAP/1tOO9qIRYO1/9lzN9vHOYIMP9AeveHe
-	 JAvgpqClVDEZuuJoQabQy4B2lPbY8a8AIpNvk4bDJw8vzR23GUhj3keqFhG8DvU4BhQ9E
-	 cwoE8Nyoupj/Vj/OiBbjyMfHxTDqus52sXpswPzygA6zG9b4Ff42ChoWFNzr+pV7tBOBM
-	 wrrVNZ2SNgjRKJF+FBuclu3q5Y30/orhVluayRsiCFxUnIh8AXoz3cqXskibQtpsQNiof
-	 PmnwYZ2OxXMK4tn0F0zPhXggO1hMFOXzdOFBFebdTcIEHV4AbptNRNk4He/A7SxQscQ==
+	t=1797613897;
+	b=iXL0b4gRkYkBiuC5hUeaodiSObqFqsXDENbLr1J9tvErkqEVZhfyTQX6Vt9mSsOYT71f
+	 o0ktJbhby96P+hmK76/GXhkaLa8eu2YKOjtQqOSS7oHJ6Oy1kuvClHFwXy1EhIfaPCeTl
+	 nzPEA/ludwpV5t+3Bb7tp61JqOtcL9n5TmYILTV58yKhtVHD47uDDct2rAB9KJWaFRKlR
+	 OQ208pULagIhfjv1G7JdSHjFhydwDWugN8UwkyTRyjXhBnsnVZSyTcVa/BPggD9Qip8N5
+	 aH6E5Irq9iR0EA9MsbaplvlfWfFfQ0dGoJOpvcg6zU7kSKKRlfd3A4JhLuZJXhJyWow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613899;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ngmpGHbFy7UzytSHfuJvG5cSW51Yq4KCUEv//MGR/0s=;
-	b=2LV5IIczvFdWhRIs0tDy8bavZIes32UivHKRhoipg+ghjmeQBXypVdCkRBiOjH3wc1mQ
-	 h1gkE4G1ZKAw4I3FdxUJAgFTxa+icQpAUvzpaGziF36qIIDLRUL0JwBIUsSceDfuKqUem
-	 XhJdyE3t7m95Vc6lnIqzuLCT89vqeSpTJ86CNYAfAL2dj7q/ZljZ/KXNapN52NQISLcUZ
-	 4r6Cmo6aMTFd8SVfiMG2dGGCWQxcPdzy8A4lcFZMlCtNeIW/OhZhV390J5RN/C/X2USho
-	 sOfPbRvlQXkHLDfvsXnqtdISy6aa6/eUwk+MIhdTWHchDtkA4mU+skG2+pMU8TnDAWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613897;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5Xy6MfcMGSthrtXCVcCde4UKgVEjjvYuj668LSTMw5g=;
+	b=IgPQUKUqspi+L9SRji8iklRzLb7jm1E5ykBFtvkkCV9m8Z916U1AW8VY1bmIAPG8fC7s
+	 OdG+QwuI3+XVF6takuGBe1RtCPTzr8HY3UI4qZlfOW++nGoO+FXXmELF6Zftp8OEnY9l5
+	 e4WszrZSs1rpEnPzG0rDn2uYtu/EfcT25Z7oIjbV7dhLH3L4MVA8eOEM09FpwfKdoLdLd
+	 qgvtS2uoTAlvgRQ0hnrck9fVObFRSbwdxLTj1WNwx6oqLPYyICasgPeIlCgt9imjDuMj3
+	 87QzsJeRD/xF18pGSFYU4y2SMqDCzC0mYhS8dIL5fFNMPIMT4Ti59owQCRvRxyjfxQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSVHNB1D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZqgHEP5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D03B606A32F;
-	Fri, 18 Dec 2026 17:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DF5606A32E;
+	Fri, 18 Dec 2026 17:11:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lSVHNB1D
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZqgHEP5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797613899;
-	b=I4dGdW43hUZ9uIq4RPX9crvStNBJsAx9Kb8rQOKne507da9jWbMG/Z0TKxaveBtu0Rtu
-	 zWJpc2+S/F/mpHxE8sNqMMj+HOn4fYQg+5X06nbU84oD5kmQDSzAsD7xqM0ji6e2TSbIb
-	 +UdmFsc81UHsYix1SLDjLW2UlR1mtmBHwQ3T4uPrts8l/PyRM4pj4KVCU1PPgExa+FO8D
-	 RzrWn1WiAyXm7zsvWKFKDpv0dXdGmpy561kLx+ZcMOxslB9vW+sHKSJHqVOL5mjubI/ab
-	 2bia+u6etaPnzijRTrHSc+0S0W3eKOXZisREFPnNN4CkD5S0Z9KeX1oPmS73uXxt+Lw==
+	t=1797613897;
+	b=3QocGvJ8KI5yRkTEG+HcLpXhMwUXznFQC2iCN1sgXlc9JSlkEeeofIxKu9q8NVCGfu/y
+	 xyH4aVu+GZPr8LNd1epK25WkuJk/sVhJHgktziIYd1fl53wWZOK00MsUFPTvlv2YG2nJ3
+	 RCMhjb/MpU+8+MEWps5upq9iuAPtY2DKnx3iowjoYi6YjsSqL7RQ12VlY1nCXqkdbSKd6
+	 6taLFI+5mWh3+qvVcS3zKYGwWbjmOrWAztcV8cxusx15lbXuVf2bqEvzirkfYqtzOfDZl
+	 dVGN+/1nOBSd5gwMpMOqvTIxFQSABTbZMUAQc2E6VwnIETulvNI4wICkefk9FMUVuZQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797613899;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ngmpGHbFy7UzytSHfuJvG5cSW51Yq4KCUEv//MGR/0s=;
-	b=OMtuRTDuuNqjkBy00lm5a7vvgZur5VHfBpGJN+681XEBsj6ifpwhUNb1NZDbico373De
-	 njvUBKo2deS49Azx5rPsQ1qGrSnmgOrHfWdOQKnol0RZQug8ek5tSQKzeTP3BMqC80f18
-	 RDFfDJAUVeyHTqRcFzJNZAUIjzQRzGVEoypOAH6L43gRFAGhJmU00QgJf0UAqYByy1ldL
-	 1uxju34Tfvoy6ECmU/iUVDd/HKKrri8wrKtciMfwId+7d6+X4JWiqbuI0LWp2ATJuvjc9
-	 dDdZSDO4qwSK7VYgl5F1W2oajNFDD7aQyNRD8+duenFzhcOeJUE7J1dsdJOr2DXOxOw==
+	c=relaxed/relaxed; t=1797613897;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5Xy6MfcMGSthrtXCVcCde4UKgVEjjvYuj668LSTMw5g=;
+	b=YpZxdXZCeZ7VfVnwAxIFeXdfAW+HrfYdmH3ehzKeljZR1MBgDdy0mq+A2TAR5fD8RpHY
+	 On4B2AElpPUinwjOuiODE7dobEeqv0Fr2dgnLMcmr0PRu/y7MAz6B5H/ocXsz31PDcGAx
+	 FQtpU8aNn24p6XAOy5afxNIAV//IxIss6cEy13foSdUVQtiH4CB3/UvS4GY5EBiesd+ab
+	 iw4RD60KwuhSZH5gWvmscTbIdolG7xKElZ1okYKaL8jpTlWLWB5zRzfn0BNTpYqYRuPAn
+	 YzEWSvoDOAUHsKZ/MHzxLY+1thaIysiEeHTfntdyOENQ0XgS6uxEAJEKF/nf+f1KeoQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC6CB1F000E7;
-	Fri, 18 Dec 2026 17:11:37 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 91EF01F000DB;
+	Fri, 18 Dec 2026 17:11:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797613899;
-	bh=ngmpGHbFy7UzytSHfuJvG5cSW51Yq4KCUEv//MGR/0s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lSVHNB1DpH1AiHP5++nqI8dfLd8fhQoiZNeCTtgjz5yBeA/luUFGVbkPrPVYNPlkN
-	 XBSnOiTMpr+UyRDKGy4NVKCxL6iIOLzpmqA4p1bUsR0c5nDEpPmKa1XSu8JuTBFwL+
-	 KJ09pmTURXEzMoSTsAthVQMcF+dIJjMU9aHtdB2BHE52FQ0mQo8EIsXVWgQPxgmWS6
-	 Qbw755DiiyWhA+/fzEAmZciGohqH4jZrFSopE8Jcavb4kRSnDDRFVwrsA47qxttoh3
-	 73CiyWoKG53wJf1raljL4vLl5NWF/bLLH8yd2wxmuwlznLOkuzapaLQlODCfQm/o2V
-	 E29YrCZNSeKGg==
+	s=k20260515; t=1797613897;
+	bh=5Xy6MfcMGSthrtXCVcCde4UKgVEjjvYuj668LSTMw5g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=OZqgHEP54+dHAhZdWhjQZkgMojKh5jNcdoFpNkbK5Rq7LS9Y//LMNxDtCTD2sEyy2
+	 JNPIDncAOde2gkv/qt2JSlRaXgjVTRwRD57KwLXYKCKmTCiCpLO+/piKU+hlkCZstJ
+	 wA2SYYUZRZ163JomIJWR5hBv5ooBkRpTGjoXAAM52QaKqjFHDr65vF53Jkfo447LKL
+	 nG/0MquqI2N6FFBjZo/itEv8N/Yf+uopn2Azy13pkQJlj+q+L9DP7JajSeJRDDlX+p
+	 YScecwh45xkHlcfiS993CPco9HVw0OnI3t7Qc0wL+SfloXkmbgVxz2qLy1z+OCZ78D
+	 dk1VPLfYU/6AQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4BD315540C;
-	Fri, 18 Dec 2026 17:11:37 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E5BB0553FC;
+	Fri, 18 Dec 2026 17:11:35 +0000 (UTC)
 From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:11:41 +0800
-Subject: [PATCH v4 5/6] hwmon: (ds1621) convert to hwmon info API and
- regmap
+Subject: [PATCH v4 0/6] hwmon: (ds1621) convert to hwmon info API and add
+ DT support
+Date: Sat, 19 Dec 2026 01:11:36 +0800
+Message-Id: <20261219-ds1621-v1-v4-0-e85e803966fd@qq.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -84,836 +85,83 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-ds1621-v1-v4-5-e85e803966fd@qq.com>
-References: <20261219-ds1621-v1-v4-0-e85e803966fd@qq.com>
-In-Reply-To: <20261219-ds1621-v1-v4-0-e85e803966fd@qq.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23N0QqCMBQG4FeRXbfwHLepXfUe0YVuZ7kgzc2kE
+ N+9aRAGwbn54f/+M7FA3lFgh2RinkYXXNfGIHYJ003VXog7EzPDFBUgSG4CKAQ+AgcJ2igwKQn
+ BYv/uybrnunU6f3J41FfSwzKwNBoXhs6/1mcjLL1/u/FSTmQJBVbS1sWx7/e6u7FldMQtU1uGk
+ YGBqlTa1lmJPyzbsnzLssisVFYV0mBuxZfN8/wGLyK2gx8BAAA=
+X-Change-ID: 20261215-ds1621-v1-151cd61d0e44
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Miao Tianzhong <3514767322@qq.com>
+ Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Miao Tianzhong <3514767322@qq.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797613900; l=22484;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797613900; l=2215;
  i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=Qk1KPrL8wKkna9d0RL1K/2jButeNhWZCI7ZAGr+EPKc=;
- b=k/kGctwfjEZYti1Qj5AhfSgvm2J5IF1VZt/aJWIOuuHzxc6ZWyfSqpi9RebDmgPArv9lLFucS
- yW9g/pPbdtuBmprrv+ZZbQpmdfHZ2/StYMe+LwoapE4xWW+0e8CSUBB
+ bh=HiMTIzNzFftgkpkGEPbJz03e27/dwwNhzjNOKznToWM=;
+ b=hdcX/ziTwbC8K0K5kJK004r5eIEPn6A7t0CfjIsDKgW/yELkAMdPoINmacaGdtTHOapx1tOEJ
+ D9AwWRn21vDCelbfCqOWm2Kkmo7bw0mC6qv+Ze38q9lokzDh79OO0oW
 X-Developer-Key: i=3514767322@qq.com; a=ed25519;
  pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
 X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
  auth_id=1791
 X-Original-From: Miao Tianzhong <3514767322@qq.com>
 Reply-To: 3514767322@qq.com
-Content-Transfer-Encoding: 7bit
 
-From: Miao Tianzhong <3514767322@qq.com>
+The DS1621 is a digital thermometer and thermostat with a thermal alarm
+output and nonvolatile TH/TL thresholds; the DS1625, DS1631, DS1721 and
+DS1731 are compatible variants.
 
-Convert the driver to devm_hwmon_device_register_with_info() and regmap.
-The local register cache, the private mutex and the custom sysfs
-attributes are removed; alarms and update_interval become standard hwmon
-chip attributes, and update_interval is still hidden on the DS1621 and
-DS1625.
+The first patch adds the compatible strings. The next three fix alarm
+flag handling, I2C error handling and the wait for nonvolatile writes on
+the existing driver. The last two convert the driver to the hwmon info
+API and regmap, and add devicetree support.
 
-The Kconfig entry selects REGMAP. The chip type is taken from the match
-data, with a check for a missing match. Failed threshold writes drop the
-cached register, and alarm reads propagate errors from clearing the
-flags.
+I tested the driver on an Orange Pi Zero 2 (Allwinner H616) with a DS1621
+on i2c3, including the thermostat output on a GPIO input.
 
-Signed-off-by: Miao Tianzhong <3514767322@qq.com>
+Changes in v4:
+- Wait for NVB before nonvolatile writes as well, not only after them.
+- Invalidate the cached threshold on a failed write, so later reads do not
+  return an unwritten value.
+- Propagate errors from clearing alarm flags and keep the chip and
+  temperature attribute namespaces separate.
+- Drop the inaccurate temp_store() locking claim from the patch 3 commit
+  message.
+
+Changes in v3:
+- Move the alarm, I2C error and EEPROM write fixes into separate patches
+  before the conversion.
+- Select REGMAP in Kconfig, clear only the changed alarm bits and check
+  the match data in the conversion.
+- Add Krzysztof's Acked-by to the binding patch.
+
+Changes in v2:
+- Convert the driver to regmap and standard hwmon chip attributes.
+- Add devicetree support in a separate patch.
+
 ---
- drivers/hwmon/Kconfig  |   1 +
- drivers/hwmon/ds1621.c | 615 +++++++++++++++++++++++++++----------------------
- 2 files changed, 346 insertions(+), 270 deletions(-)
+Miao Tianzhong (6):
+      dt-bindings: hwmon: add DS1621 family to trivial-devices
+      hwmon: (ds1621) fix alarm flag handling
+      hwmon: (ds1621) check I2C access errors
+      hwmon: (ds1621) wait for nonvolatile writes
+      hwmon: (ds1621) convert to hwmon info API and regmap
+      hwmon: (ds1621) add device tree support
 
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 37d8611932f1..97aa840c180f 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -578,6 +578,7 @@ config SENSORS_DS620
- config SENSORS_DS1621
- 	tristate "Dallas Semiconductor DS1621 and compatibles"
- 	depends on I2C
-+	select REGMAP
- 	help
- 	  If you say yes here you get support for Dallas Semiconductor/Maxim
- 	  Integrated DS1621 sensor chips and compatible models including:
-diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
-index 03341d290afc..b3e02ce8b3d7 100644
---- a/drivers/hwmon/ds1621.c
-+++ b/drivers/hwmon/ds1621.c
-@@ -22,20 +22,16 @@
-  */
- 
- #include <linux/module.h>
--#include <linux/init.h>
--#include <linux/slab.h>
--#include <linux/jiffies.h>
--#include <linux/i2c.h>
--#include <linux/hwmon.h>
--#include <linux/hwmon-sysfs.h>
- #include <linux/err.h>
--#include <linux/delay.h>
--#include <linux/mutex.h>
--#include <linux/sysfs.h>
-+#include <linux/hwmon.h>
-+#include <linux/i2c.h>
-+#include <linux/init.h>
- #include <linux/kernel.h>
-+#include <linux/regmap.h>
-+#include <linux/slab.h>
- 
- /* Supported devices */
--enum chips { ds1621, ds1625, ds1631, ds1721, ds1731 };
-+enum chips { ds1621 = 1, ds1625, ds1631, ds1721, ds1731 };
- 
- /* Insmod parameters */
- static int polarity = -1;
-@@ -81,43 +77,25 @@ static const unsigned short ds1721_convrates[] = {
- 	750,	/* 12-bits (0.0625, 750, RES[0..1] = 3 */
- };
- 
--#define DS1621_CONVERSION_MAX	750
--#define DS1625_CONVERSION_MAX	500
--
- #define DS1621_TEMP_MAX	125000
- #define DS1621_TEMP_MIN	(-55000)
- 
- /* The DS1621 temperature registers */
--static const u8 DS1621_REG_TEMP[3] = {
--	0xAA,		/* input, word, RO */
--	0xA2,		/* min, word, RW */
--	0xA1,		/* max, word, RW */
--};
--#define DS1621_REG_CONF			0xAC /* byte, RW */
--#define DS1621_COM_START		0xEE /* no data */
--#define DS1721_COM_START		0x51 /* no data */
--#define DS1621_COM_STOP			0x22 /* no data */
-+#define DS1621_REG_TEMP		0xAA	/* input, word, RO */
-+#define DS1621_REG_TL		0xA2	/* min, word, RW */
-+#define DS1621_REG_TH		0xA1	/* max, word, RW */
-+#define DS1621_REG_CONF		0xAC	/* byte, RW */
-+#define DS1621_COM_START	0xEE	/* no data */
-+#define DS1721_COM_START	0x51	/* no data */
- 
- /* The DS1621 configuration register */
- #define DS1621_ALARM_TEMP_HIGH		0x40
- #define DS1621_ALARM_TEMP_LOW		0x20
- 
--/* Conversions */
--#define ALARMS_FROM_REG(val) ((val) & \
--			(DS1621_ALARM_TEMP_HIGH | DS1621_ALARM_TEMP_LOW))
--
--/* Each client has this additional data */
- struct ds1621_data {
- 	struct i2c_client *client;
--	struct mutex update_lock;
--	bool valid;			/* true if following fields are valid */
--	unsigned long last_updated;	/* In jiffies */
-+	struct regmap *regmap;
- 	enum chips kind;		/* device type */
--
--	u16 temp[3];			/* Register values, word */
--	u8 zbits;			/* Resolution encoded as number of
--					 * zero bits */
--	u16 update_interval;		/* Conversion rate in milliseconds */
- };
- 
- static inline int DS1621_TEMP_FROM_REG(u16 reg)
-@@ -138,42 +116,112 @@ static inline u16 DS1621_TEMP_TO_REG(long temp, u8 zbits)
- 	return temp;
- }
- 
-+static int ds1621_reg_read(void *context, unsigned int reg, unsigned int *val)
-+{
-+	struct i2c_client *client = context;
-+	int ret;
-+
-+	if (reg == DS1621_REG_CONF)
-+		ret = i2c_smbus_read_byte_data(client, reg);
-+	else
-+		ret = i2c_smbus_read_word_swapped(client, reg);
-+	if (ret < 0)
-+		return ret;
-+
-+	*val = ret;
-+	return 0;
-+}
-+
-+static int ds1621_reg_write(void *context, unsigned int reg, unsigned int val)
-+{
-+	struct i2c_client *client = context;
-+
-+	if (reg == DS1621_REG_CONF)
-+		return i2c_smbus_write_byte_data(client, reg, val);
-+
-+	return i2c_smbus_write_word_swapped(client, reg, val);
-+}
-+
-+static const struct regmap_bus ds1621_regmap_bus = {
-+	.reg_read = ds1621_reg_read,
-+	.reg_write = ds1621_reg_write,
-+};
-+
-+static bool ds1621_reg_readable(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case DS1621_REG_TEMP:
-+	case DS1621_REG_TL:
-+	case DS1621_REG_TH:
-+	case DS1621_REG_CONF:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool ds1621_reg_writeable(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case DS1621_REG_TL:
-+	case DS1621_REG_TH:
-+	case DS1621_REG_CONF:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static bool ds1621_reg_volatile(struct device *dev, unsigned int reg)
-+{
-+	switch (reg) {
-+	case DS1621_REG_TEMP:
-+	case DS1621_REG_CONF:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static const struct regmap_config ds1621_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 16,
-+	.max_register = DS1621_REG_CONF,
-+	.readable_reg = ds1621_reg_readable,
-+	.writeable_reg = ds1621_reg_writeable,
-+	.volatile_reg = ds1621_reg_volatile,
-+	.cache_type = REGCACHE_MAPLE,
-+	.use_single_read = true,
-+	.use_single_write = true,
-+};
-+
- static int ds1621_wait_nvb(struct ds1621_data *data)
- {
--	struct i2c_client *client = data->client;
--	int i, conf;
-+	unsigned int conf;
- 
- 	if (data->kind == ds1721)
- 		return 0;
- 
--	for (i = 0; i < 20; i++) {
--		conf = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
--		if (conf < 0)
--			return conf;
--		if (!(conf & DS1621_REG_CONFIG_NVB))
--			return 0;
--		usleep_range(1000, 1500);
--	}
--
--	return -ETIMEDOUT;
-+	return regmap_read_poll_timeout(data->regmap, DS1621_REG_CONF, conf,
-+					!(conf & DS1621_REG_CONFIG_NVB),
-+					1000, 20000);
- }
- 
--static int ds1621_init_client(struct ds1621_data *data,
--			      struct i2c_client *client)
-+static int ds1621_init_client(struct ds1621_data *data)
- {
--	u8 conf, new_conf, sreg, resol;
-+	unsigned int conf, new_conf;
-+	u8 sreg;
- 	int err;
- 
- 	err = ds1621_wait_nvb(data);
- 	if (err)
- 		return err;
- 
--	err = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
--	if (err < 0)
-+	err = regmap_read(data->regmap, DS1621_REG_CONF, &conf);
-+	if (err)
- 		return err;
--	new_conf = conf = err;
--	/* switch to continuous conversion mode */
--	new_conf &= ~DS1621_REG_CONFIG_1SHOT;
-+
-+	new_conf = conf & ~DS1621_REG_CONFIG_1SHOT;
- 
- 	/* setup output polarity */
- 	if (polarity == 0)
-@@ -182,8 +230,7 @@ static int ds1621_init_client(struct ds1621_data *data,
- 		new_conf |= DS1621_REG_CONFIG_POLARITY;
- 
- 	if (conf != new_conf) {
--		err = i2c_smbus_write_byte_data(client, DS1621_REG_CONF,
--						new_conf);
-+		err = regmap_write(data->regmap, DS1621_REG_CONF, new_conf);
- 		if (err)
- 			return err;
- 		err = ds1621_wait_nvb(data);
-@@ -192,301 +239,329 @@ static int ds1621_init_client(struct ds1621_data *data,
- 	}
- 
- 	switch (data->kind) {
--	case ds1625:
--		data->update_interval = DS1625_CONVERSION_MAX;
--		data->zbits = 7;
--		sreg = DS1621_COM_START;
--		break;
- 	case ds1631:
- 	case ds1721:
- 	case ds1731:
--		resol = (new_conf & DS1621_REG_CONFIG_RESOL) >>
--			 DS1621_REG_CONFIG_RESOL_SHIFT;
--		data->update_interval = ds1721_convrates[resol];
--		data->zbits = 7 - resol;
- 		sreg = DS1721_COM_START;
- 		break;
- 	default:
--		data->update_interval = DS1621_CONVERSION_MAX;
--		data->zbits = 7;
- 		sreg = DS1621_COM_START;
- 		break;
- 	}
- 
- 	/* start conversion */
--	return i2c_smbus_write_byte(client, sreg);
-+	return i2c_smbus_write_byte(data->client, sreg);
- }
- 
--static int ds1621_update_client(struct device *dev)
-+static int ds1621_clear_alarms(struct ds1621_data *data, unsigned int conf,
-+			       unsigned int mask)
- {
--	struct ds1621_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
--	int err = 0;
--
--	mutex_lock(&data->update_lock);
--
--	if (time_after(jiffies, data->last_updated + data->update_interval) ||
--	    !data->valid) {
--		int i;
--
--		dev_dbg(&client->dev, "Starting ds1621 update\n");
--
--		for (i = 0; i < ARRAY_SIZE(data->temp); i++) {
--			err = i2c_smbus_read_word_swapped(client,
--							  DS1621_REG_TEMP[i]);
--			if (err < 0)
--				goto unlock;
--			data->temp[i] = err;
--		}
-+	unsigned int in, min, max, new_conf;
-+	int err;
- 
--		data->last_updated = jiffies;
--		data->valid = true;
--	}
-+	if (!(conf & mask))
-+		return 0;
- 
--	err = 0;
--unlock:
--	mutex_unlock(&data->update_lock);
-+	err = regmap_read(data->regmap, DS1621_REG_TEMP, &in);
-+	if (err)
-+		return err;
-+	err = regmap_read(data->regmap, DS1621_REG_TL, &min);
-+	if (err)
-+		return err;
-+	err = regmap_read(data->regmap, DS1621_REG_TH, &max);
-+	if (err)
-+		return err;
- 
--	return err;
--}
-+	new_conf = conf;
-+	if ((mask & DS1621_ALARM_TEMP_LOW) && (s16)in > (s16)min)
-+		new_conf &= ~DS1621_ALARM_TEMP_LOW;
-+	if ((mask & DS1621_ALARM_TEMP_HIGH) && (s16)in < (s16)max)
-+		new_conf &= ~DS1621_ALARM_TEMP_HIGH;
-+	if (new_conf == conf)
-+		return 0;
- 
--static ssize_t temp_show(struct device *dev, struct device_attribute *da,
--			 char *buf)
--{
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--	struct ds1621_data *data = dev_get_drvdata(dev);
--	int err;
-+	err = ds1621_wait_nvb(data);
-+	if (err)
-+		return err;
- 
--	err = ds1621_update_client(dev);
-+	err = regmap_clear_bits(data->regmap, DS1621_REG_CONF,
-+				conf ^ new_conf);
- 	if (err)
- 		return err;
- 
--	return sprintf(buf, "%d\n",
--		       DS1621_TEMP_FROM_REG(data->temp[attr->index]));
-+	return ds1621_wait_nvb(data);
- }
- 
--static ssize_t temp_store(struct device *dev, struct device_attribute *da,
--			  const char *buf, size_t count)
-+static int ds1621_read_alarms(struct ds1621_data *data,
-+			      enum hwmon_sensor_types type, u32 attr, long *val)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--	struct ds1621_data *data = dev_get_drvdata(dev);
--	u16 reg;
--	long val;
-+	unsigned int conf, mask;
- 	int err;
- 
--	err = kstrtol(buf, 10, &val);
-+	err = regmap_read(data->regmap, DS1621_REG_CONF, &conf);
- 	if (err)
- 		return err;
- 
--	mutex_lock(&data->update_lock);
--	err = ds1621_wait_nvb(data);
--	if (err)
--		goto unlock;
--	reg = DS1621_TEMP_TO_REG(val, data->zbits);
--	err = i2c_smbus_write_word_swapped(data->client,
--					   DS1621_REG_TEMP[attr->index], reg);
--	if (!err) {
--		data->temp[attr->index] = reg;
--		err = ds1621_wait_nvb(data);
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr != hwmon_chip_alarms)
-+			return -EOPNOTSUPP;
-+		*val = conf & (DS1621_ALARM_TEMP_HIGH | DS1621_ALARM_TEMP_LOW);
-+		mask = DS1621_ALARM_TEMP_HIGH | DS1621_ALARM_TEMP_LOW;
-+		break;
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_min_alarm:
-+			*val = !!(conf & DS1621_ALARM_TEMP_LOW);
-+			mask = DS1621_ALARM_TEMP_LOW;
-+			break;
-+		case hwmon_temp_max_alarm:
-+			*val = !!(conf & DS1621_ALARM_TEMP_HIGH);
-+			mask = DS1621_ALARM_TEMP_HIGH;
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
- 	}
--unlock:
--	mutex_unlock(&data->update_lock);
--	return err < 0 ? err : count;
-+
-+	return ds1621_clear_alarms(data, conf, mask);
- }
- 
--static int ds1621_read_alarm_flags(struct device *dev, u8 mask)
-+static int ds1621_read(struct device *dev, enum hwmon_sensor_types type,
-+		       u32 attr, int channel, long *val)
- {
- 	struct ds1621_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
--	u16 in, min, max;
--	u8 conf, new_conf;
-+	unsigned int reg, conf;
- 	int err;
- 
--	mutex_lock(&data->update_lock);
-+	switch (type) {
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+			reg = DS1621_REG_TEMP;
-+			break;
-+		case hwmon_temp_min:
-+			reg = DS1621_REG_TL;
-+			break;
-+		case hwmon_temp_max:
-+			reg = DS1621_REG_TH;
-+			break;
-+		case hwmon_temp_min_alarm:
-+		case hwmon_temp_max_alarm:
-+			return ds1621_read_alarms(data, type, attr, val);
-+		default:
-+			return -EOPNOTSUPP;
-+		}
- 
--	err = ds1621_wait_nvb(data);
--	if (err < 0)
--		goto unlock;
--
--	err = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
--	if (err < 0)
--		goto unlock;
--	conf = err;
--
--	if (conf & mask) {
--		err = i2c_smbus_read_word_swapped(client, DS1621_REG_TEMP[0]);
--		if (err < 0)
--			goto unlock;
--		in = err;
--		err = i2c_smbus_read_word_swapped(client, DS1621_REG_TEMP[1]);
--		if (err < 0)
--			goto unlock;
--		min = err;
--		err = i2c_smbus_read_word_swapped(client, DS1621_REG_TEMP[2]);
--		if (err < 0)
--			goto unlock;
--		max = err;
--
--		new_conf = conf;
--		if ((mask & DS1621_ALARM_TEMP_LOW) && (s16)in > (s16)min)
--			new_conf &= ~DS1621_ALARM_TEMP_LOW;
--		if ((mask & DS1621_ALARM_TEMP_HIGH) && (s16)in < (s16)max)
--			new_conf &= ~DS1621_ALARM_TEMP_HIGH;
--		if (new_conf != conf) {
--			err = i2c_smbus_write_byte_data(client, DS1621_REG_CONF,
--							new_conf);
--			if (err < 0)
--				goto unlock;
--			err = ds1621_wait_nvb(data);
--			if (err < 0)
--				goto unlock;
-+		err = regmap_read(data->regmap, reg, &conf);
-+		if (err)
-+			return err;
-+		*val = DS1621_TEMP_FROM_REG(conf);
-+		return 0;
-+	case hwmon_chip:
-+		switch (attr) {
-+		case hwmon_chip_alarms:
-+			return ds1621_read_alarms(data, type, attr, val);
-+		case hwmon_chip_update_interval:
-+			if (data->kind == ds1621 || data->kind == ds1625)
-+				return -EOPNOTSUPP;
-+			err = regmap_read(data->regmap, DS1621_REG_CONF, &conf);
-+			if (err)
-+				return err;
-+			*val = ds1721_convrates[(conf & DS1621_REG_CONFIG_RESOL) >>
-+						DS1621_REG_CONFIG_RESOL_SHIFT];
-+			return 0;
-+		default:
-+			return -EOPNOTSUPP;
- 		}
-+	default:
-+		return -EOPNOTSUPP;
- 	}
--
--	err = conf;
--unlock:
--	mutex_unlock(&data->update_lock);
--	return err;
- }
- 
--static ssize_t alarms_show(struct device *dev, struct device_attribute *da,
--			   char *buf)
-+static int ds1621_write_temp(struct ds1621_data *data, u32 attr, long val)
- {
--	int conf = ds1621_read_alarm_flags(dev, DS1621_ALARM_TEMP_LOW |
--					   DS1621_ALARM_TEMP_HIGH);
-+	unsigned int addr, conf, reg;
-+	u8 zbits;
-+	int err;
- 
--	if (conf < 0)
--		return conf;
-+	addr = attr == hwmon_temp_min ? DS1621_REG_TL : DS1621_REG_TH;
- 
--	return sysfs_emit(buf, "%d\n", ALARMS_FROM_REG(conf));
--}
-+	err = ds1621_wait_nvb(data);
-+	if (err)
-+		return err;
- 
--static ssize_t alarm_show(struct device *dev, struct device_attribute *da,
--			  char *buf)
--{
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--	int conf = ds1621_read_alarm_flags(dev, attr->index);
-+	if (data->kind == ds1621 || data->kind == ds1625) {
-+		zbits = 7;
-+	} else {
-+		err = regmap_read(data->regmap, DS1621_REG_CONF, &conf);
-+		if (err)
-+			return err;
-+		zbits = 7 - ((conf & DS1621_REG_CONFIG_RESOL) >>
-+			     DS1621_REG_CONFIG_RESOL_SHIFT);
-+	}
- 
--	if (conf < 0)
--		return conf;
-+	reg = DS1621_TEMP_TO_REG(val, zbits);
-+	err = regmap_write(data->regmap, addr, reg);
-+	if (err)
-+		goto drop_cache;
- 
--	return sysfs_emit(buf, "%d\n", !!(conf & attr->index));
--}
-+	err = ds1621_wait_nvb(data);
-+	if (err)
-+		goto drop_cache;
- 
--static ssize_t update_interval_show(struct device *dev,
--				    struct device_attribute *da, char *buf)
--{
--	struct ds1621_data *data = dev_get_drvdata(dev);
--	return sysfs_emit(buf, "%hu\n", data->update_interval);
-+	return 0;
-+
-+drop_cache:
-+	regcache_drop_region(data->regmap, addr, addr);
-+	return err;
- }
- 
--static ssize_t update_interval_store(struct device *dev,
--				     struct device_attribute *da,
--				     const char *buf, size_t count)
-+static int ds1621_write_update_interval(struct ds1621_data *data, long val)
- {
--	struct ds1621_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
- 	unsigned long convrate;
--	u8 conf;
--	s32 err;
--	int resol = 0;
-+	int resol = 0, err;
- 
--	err = kstrtoul(buf, 10, &convrate);
--	if (err)
--		return err;
-+	if (data->kind == ds1621 || data->kind == ds1625)
-+		return -EOPNOTSUPP;
-+	if (val < 0)
-+		return -EINVAL;
-+
-+	convrate = val;
- 
- 	/* Convert rate into resolution bits */
- 	while (resol < (ARRAY_SIZE(ds1721_convrates) - 1) &&
- 	       convrate > ds1721_convrates[resol])
- 		resol++;
- 
--	mutex_lock(&data->update_lock);
--	err = ds1621_wait_nvb(data);
--	if (err < 0)
--		goto unlock;
--	err = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
--	if (err < 0)
--		goto unlock;
--	conf = err;
--	conf &= ~DS1621_REG_CONFIG_RESOL;
--	conf |= (resol << DS1621_REG_CONFIG_RESOL_SHIFT);
--	err = i2c_smbus_write_byte_data(client, DS1621_REG_CONF, conf);
--	if (err < 0)
--		goto unlock;
- 	err = ds1621_wait_nvb(data);
--	if (err < 0)
--		goto unlock;
--	data->update_interval = ds1721_convrates[resol];
--	data->zbits = 7 - resol;
--unlock:
--	mutex_unlock(&data->update_lock);
--
--	return err < 0 ? err : count;
--}
-+	if (err)
-+		return err;
- 
--static DEVICE_ATTR_RO(alarms);
--static DEVICE_ATTR_RW(update_interval);
--
--static SENSOR_DEVICE_ATTR_RO(temp1_input, temp, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_min, temp, 1);
--static SENSOR_DEVICE_ATTR_RW(temp1_max, temp, 2);
--static SENSOR_DEVICE_ATTR_RO(temp1_min_alarm, alarm, DS1621_ALARM_TEMP_LOW);
--static SENSOR_DEVICE_ATTR_RO(temp1_max_alarm, alarm, DS1621_ALARM_TEMP_HIGH);
--
--static struct attribute *ds1621_attributes[] = {
--	&sensor_dev_attr_temp1_input.dev_attr.attr,
--	&sensor_dev_attr_temp1_min.dev_attr.attr,
--	&sensor_dev_attr_temp1_max.dev_attr.attr,
--	&sensor_dev_attr_temp1_min_alarm.dev_attr.attr,
--	&sensor_dev_attr_temp1_max_alarm.dev_attr.attr,
--	&dev_attr_alarms.attr,
--	&dev_attr_update_interval.attr,
--	NULL
--};
-+	err = regmap_update_bits(data->regmap, DS1621_REG_CONF,
-+				 DS1621_REG_CONFIG_RESOL,
-+				 resol << DS1621_REG_CONFIG_RESOL_SHIFT);
-+	if (err)
-+		return err;
-+
-+	return ds1621_wait_nvb(data);
-+}
- 
--static umode_t ds1621_attribute_visible(struct kobject *kobj,
--					struct attribute *attr, int index)
-+static int ds1621_write(struct device *dev, enum hwmon_sensor_types type,
-+			u32 attr, int channel, long val)
- {
--	struct device *dev = kobj_to_dev(kobj);
- 	struct ds1621_data *data = dev_get_drvdata(dev);
- 
--	if (attr == &dev_attr_update_interval.attr)
--		if (data->kind == ds1621 || data->kind == ds1625)
--			/* shhh, we're hiding update_interval */
-+	switch (type) {
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_min:
-+		case hwmon_temp_max:
-+			return ds1621_write_temp(data, attr, val);
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	case hwmon_chip:
-+		switch (attr) {
-+		case hwmon_chip_update_interval:
-+			return ds1621_write_update_interval(data, val);
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static umode_t ds1621_is_visible(const void *drvdata,
-+				 enum hwmon_sensor_types type,
-+				 u32 attr, int channel)
-+{
-+	const struct ds1621_data *data = drvdata;
-+
-+	switch (type) {
-+	case hwmon_chip:
-+		switch (attr) {
-+		case hwmon_chip_alarms:
-+			return 0444;
-+		case hwmon_chip_update_interval:
-+			if (data->kind == ds1621 || data->kind == ds1625)
-+				return 0;
-+			return 0644;
-+		default:
- 			return 0;
--	return attr->mode;
-+		}
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+		case hwmon_temp_min_alarm:
-+		case hwmon_temp_max_alarm:
-+			return 0444;
-+		case hwmon_temp_min:
-+		case hwmon_temp_max:
-+			return 0644;
-+		default:
-+			return 0;
-+		}
-+	default:
-+		return 0;
-+	}
- }
- 
--static const struct attribute_group ds1621_group = {
--	.attrs = ds1621_attributes,
--	.is_visible = ds1621_attribute_visible
-+static const struct hwmon_ops ds1621_hwmon_ops = {
-+	.is_visible = ds1621_is_visible,
-+	.read = ds1621_read,
-+	.write = ds1621_write,
-+};
-+
-+static const struct hwmon_channel_info * const ds1621_channel_info[] = {
-+	HWMON_CHANNEL_INFO(chip,
-+			   HWMON_C_ALARMS | HWMON_C_UPDATE_INTERVAL),
-+	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX |
-+			   HWMON_T_MIN_ALARM | HWMON_T_MAX_ALARM),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info ds1621_chip_info = {
-+	.ops = &ds1621_hwmon_ops,
-+	.info = ds1621_channel_info,
- };
--__ATTRIBUTE_GROUPS(ds1621);
- 
- static int ds1621_probe(struct i2c_client *client)
- {
-+	struct device *dev = &client->dev;
- 	struct ds1621_data *data;
--	struct device *hwmon_dev;
-+	const void *match;
- 	int err;
- 
--	data = devm_kzalloc_obj(&client->dev, struct ds1621_data);
-+	data = devm_kzalloc_obj(dev, struct ds1621_data);
- 	if (!data)
- 		return -ENOMEM;
- 
--	mutex_init(&data->update_lock);
--
--	data->kind = (uintptr_t)i2c_get_match_data(client);
- 	data->client = client;
-+	match = i2c_get_match_data(client);
-+	if (!match)
-+		return -ENODEV;
-+	data->kind = (uintptr_t)match;
-+
-+	data->regmap = devm_regmap_init(dev, &ds1621_regmap_bus, client,
-+					&ds1621_regmap_config);
-+	if (IS_ERR(data->regmap))
-+		return PTR_ERR(data->regmap);
- 
--	/* Initialize the DS1621 chip */
--	err = ds1621_init_client(data, client);
-+	err = ds1621_init_client(data);
- 	if (err)
--		return dev_err_probe(&client->dev, err, "failed to initialize chip\n");
-+		return dev_err_probe(dev, err, "failed to initialize chip\n");
- 
--	hwmon_dev = devm_hwmon_device_register_with_groups(&client->dev,
--							   client->name, data,
--							   ds1621_groups);
--	return PTR_ERR_OR_ZERO(hwmon_dev);
-+	return PTR_ERR_OR_ZERO(devm_hwmon_device_register_with_info(dev,
-+								   client->name,
-+								   data,
-+								   &ds1621_chip_info,
-+								   NULL));
- }
- 
- static const struct i2c_device_id ds1621_id[] = {
-@@ -502,7 +577,7 @@ MODULE_DEVICE_TABLE(i2c, ds1621_id);
- /* This is the driver that will be inserted */
- static struct i2c_driver ds1621_driver = {
- 	.driver = {
--		.name	= "ds1621",
-+		.name		= "ds1621",
- 	},
- 	.probe		= ds1621_probe,
- 	.id_table	= ds1621_id,
+ .../devicetree/bindings/trivial-devices.yaml       |   8 +
+ Documentation/hwmon/ds1621.rst                     |   7 +-
+ drivers/hwmon/Kconfig                              |   1 +
+ drivers/hwmon/ds1621.c                             | 581 ++++++++++++++-------
+ 4 files changed, 413 insertions(+), 184 deletions(-)
+---
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+change-id: 20261215-ds1621-v1-151cd61d0e44
 
--- 
-2.56.1
+Best regards,
+--  
+Miao Tianzhong <3514767322@qq.com>
 
 
