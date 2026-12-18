@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620260;
-	b=sZEBaeEKCDV3XOdC0P0qbRrZxqYyeXCBiU7QlYnKFWOwMIZlaM7B/FNDtJHUkHDIl+nh
-	 HfVsUxT0VU9QwbcE57ZBWIlmbXuttGhlmXT4sbo3mmr1PUeyyEb3UTvHMO8SAPbt7iyC1
-	 5iPTmVjklK0OlLNmKSuS7C2vrj25c4FAz4pUYg10adq7rGOekk4yii6mkRrf1cLP3qIy2
-	 wqpAyZohbz1osnmGx3nLZvCUiH7zxXj23hE2G8s2vUlJXTNS11kXgNCIFGXVLKDi3CjdM
-	 kej6u4acDsPObHKLNy2/Fnp0f/fwJP+4ZLG7f+iXVHe81PAD0MIYamlyJ9vKZGO4DWA==
+	t=1797620755;
+	b=Hh97kPj2Jswzz0GMujdZ6BwQvLjEqk53035KL2Nh4saSWbYVOCo2UkPdmKXogBKd1H6A
+	 v6VPZlCtVNEVFblA4nHlXZYb7zf7ouvfqSJaj4SIUaP5df7UFlxwYxcL+ctjC0DTxWnJK
+	 CxZllphOukB/tmsGx0jhdNpPX7mo1jEN1gQ11+bw4H3AGdEdny4QuBS+R1ViS/+6+O+gn
+	 Mjut5zOq1zz+VY/eAQJ+TKKeM7SkMcAj69V9kwn7LA/bHBTz8bNFwA78FE1LIO0IH/T8u
+	 TInUhWwICLV/9/etatB8gJM2DxTUokIxDeTQqu+ki/yKSmY34rywnAhHGSn46WF0eKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620755;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=T9xrr5kRcyLiRaNq+sL3tYtYNr702P6CcCdkt8UHqMc=;
-	b=Hq25vc+G/pFMOtzyk6iEn9GZHvQQyyZ2c/GSZbEI2yNZrKDElI0JbE5EEtRmHneEfARs
-	 gtZt0vc+wbjJlcI6KEvYt9iglrtumKNp2i27zK5mxD+A2TflKmMA0+gW221XRExXr9k6Y
-	 c1FrSPfpdtE/wKyTp/Z6bO5A0Ul5VhZR1wQkTCyYSfwJPgwQ9aUcxcmXR1V1JPXVcq8Rq
-	 WVyDlaHoC7l70Ha+2lbzmeXGGjES2s0z9J4ZlWO2KnDxx3qS8zGfh6RzbfyeSx1m8PqB9
-	 ID3iMJCbmaJ2CSoCK8VwiJ0j81IEDmoeQbO8zQpfITZ2xZ28Y0KrGlfrhTYyvf1YFSg==
+	bh=W7CoVEnpb8b2FfG3+CpCz4zdaTp6gwlATShI8QZYzIs=;
+	b=gEgfnkzQHk032cfOrhy9zRrALxRG99BtTgFMsmtzn2FYARhsVOirMkUUug5W9waf14q+
+	 MxhtjPiiZi+0w2rI6iOTQ+yblrDawcjr+1ZkBrEAi5EOu2yKwdILnEM3BK1J765g/0DVT
+	 skLHiKKTWtFT79D60MtTvLDZLi1TUt753iZC2n437o13AQOigU+rH/MZBfejNxhw0LuQX
+	 Zj4VLnEBic4JwAJC1SfmU3kogWuozUo4NkNNI2E+Yq/M7GBDgtZx1Mc0mq6lV03PT9/7i
+	 L15tIt1YvWIQIpQSLIyIxgFXmhpmd9F07ZohY5iPoL63BjnFuxRCoA7bBQeE9lMOruA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpDmXrJT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfKwfqmj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FD7606A32D
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 18:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AEA0606A331
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 19:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpDmXrJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3C721F000D9;
-	Fri, 18 Dec 2026 18:57:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfKwfqmj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEBA1F000DB;
+	Fri, 18 Dec 2026 19:05:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797620259;
-	bh=T9xrr5kRcyLiRaNq+sL3tYtYNr702P6CcCdkt8UHqMc=;
+	s=k20260515; t=1797620754;
+	bh=W7CoVEnpb8b2FfG3+CpCz4zdaTp6gwlATShI8QZYzIs=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=lpDmXrJTS58q7Zc0WA9V4PZVELjODdV3Gsy7zq8zhjnpRHFO89WN8Qj/KmTn9Ck9O
-	 3XjjmZZ+eRRCg1ASB6iKN0ZcEmDZTTTG+9OXFOn1IppA4ofz22FC2hsylLBLTb60cv
-	 MY2HRenvhOSDZS/RMBKWh6aWcQEkeejpkouAtSQDdu+S5j3lSPSA8g5H11BXnGjP6z
-	 ztODuwin4MT/mvRZBSxTKzOJEXQFlFWCqkeRdYBQ3l7yo8m8WgeKgwLk5eF3aQFbcx
-	 NFXwzj3Lm2fJspxRflX+8e7wvFTvZgfrXMR8UXxcTylKaSlfJk+p5Bq91hc6WGZYQ6
-	 n1qMxZrrYeKwQ==
-Message-ID: <sashiko-outbox-278462@kernel.org>
+	b=dfKwfqmjW/IM1nNVsCMDLUfqsO6Q68Ki5yrg9N2u3Og1+eAgAXL5Dx792b6NH0SR4
+	 WhPxmcpY3863Lo4HtXoCNmHbF8ZnCCC4KgG6CfpysUELiEwvFiRMxg01ykaGpTdeYG
+	 1rjnWBcLDTCYEBBxhFXaW9OCJSZpjQpXJeXYeRrS1kE8X5F49mmctcmHWD4yL6arTo
+	 B0zOULz0pwnn3H8PhordjcBm991oHdc4pIJ5kkgKS2nNFf+3hCviuhjlXFxzNNz8t5
+	 kGfc0X/zUFuskpnd+RojaEdecA+0cKaufKhN0tnVL8or3G9bHnK/H/EYWRqNEs/QzU
+	 x77SnVO/blGCw==
+Message-ID: <sashiko-outbox-278474@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC/RFT PATCH 1/3] hwmon: (core) Add hwmon_has_chip_config()
- and decouple HWMON_C_PEC from OF/read
+Subject: Re: [RFC/RFT PATCH 3/3] hwmon: (core) Add IIO subsystem
+ registration support (HWMON_C_REGISTER_IIO)
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Guenter Roeck" <linux@roeck-us.net>, linux-hwmon@vger.kernel.org
-In-Reply-To: <20261218184630.3957362-2-linux@roeck-us.net>
+In-Reply-To: <20261218184630.3957362-4-linux@roeck-us.net>
 References: <20261218184630.3957362-1-linux@roeck-us.net>
- <20261218184630.3957362-2-linux@roeck-us.net>
+ <20261218184630.3957362-4-linux@roeck-us.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -60,90 +60,126 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:57:39 +0000
+Date: Fri, 18 Dec 2026 19:05:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] hwmon: __hwmon_device_register() breaks max31827 and non-OF
-  lm90 when I2C=3Dm
-- [Medium] hwmon: activating HWMON_C_PEC for max31827 breaks writes on
-  I2C_FUNC_I2C
+- [Medium] hwmon: world-readable IIO sysfs bypasses restricted
+  is_visible modes
+- [Medium] hwmon: monolithic priv_size causes high-order kzalloc in
+  hwmon_iio_register()
+- [Low] hwmon: signed 64-bit overflow in IIO hysteresis conversion
 --
 
-commit 7236cec364d1f48e19585fe6de84ef11ede55bb7
+commit ecb0d5ffedb9ea0c07a9285a4dfa339f65274390
 Author: Guenter Roeck <linux@roeck-us.net>
 
-hwmon: (core) Add hwmon_has_chip_config() and decouple HWMON_C_PEC from OF/=
-read
+hwmon: (core) Add IIO subsystem registration support (HWMON_C_REGISTER_IIO)
 
-This commit adds hwmon_has_chip_config() to scan all hwmon_chip entries
-for configuration flags and drops the hdev->of_node and chip->ops->read
-checks before registering PEC support.
+This commit introduces CONFIG_HWMON_IIO and HWMON_C_REGISTER_IIO so with-in=
+fo
+hwmon drivers can automatically register a corresponding IIO device with
+sensor channels, attributes, events, and triggered buffers.
 
-> diff --git a/drivers/hwmon/hwmon.c b/drivers/hwmon/hwmon.c
-> index 8ada16c61c465..7131b96b4b7c0 100644
-> --- a/drivers/hwmon/hwmon.c
-> +++ b/drivers/hwmon/hwmon.c
+> diff --git a/drivers/hwmon/hwmon_iio.c b/drivers/hwmon/hwmon_iio.c
+> new file mode 100644
+> index 0000000000000..266da8e5abcc6
+> --- /dev/null
+> +++ b/drivers/hwmon/hwmon_iio.c
+> @@ -0,0 +1,1641 @@
 
 [ ... ]
 
-> @@ -1011,11 +1027,9 @@ __hwmon_device_register(struct device *dev, const =
-char *name, void *drvdata,
-> =20
->  	INIT_LIST_HEAD(&hwdev->tzdata);
-> =20
-> -	if (hdev->of_node && chip && chip->ops->read &&
-> -	    chip->info[0]->type =3D=3D hwmon_chip) {
-> -		u32 config =3D chip->info[0]->config[0];
-> -
-> -		if (config & HWMON_C_REGISTER_TZ) {
-> +	if (chip) {
-> +		if (hdev->of_node && chip->ops->read &&
-> +		    hwmon_has_chip_config(chip, HWMON_C_REGISTER_TZ)) {
->  			err =3D hwmon_thermal_register_sensors(hdev);
->  			if (err) {
->  				device_unregister(hdev);
-> @@ -1026,7 +1040,7 @@ __hwmon_device_register(struct device *dev, const c=
-har *name, void *drvdata,
->  				goto ida_remove;
->  			}
->  		}
-> -		if (config & HWMON_C_PEC) {
-> +		if (hwmon_has_chip_config(chip, HWMON_C_PEC)) {
->  			err =3D hwmon_pec_register(hdev);
->  			if (err) {
->  				device_unregister(hdev);
-
-[Severity: High]
-Can this break probing for max31827 and non-OF lm90 devices when
-CONFIG_HWMON=3Dy and CONFIG_I2C=3Dm?
-
-With CONFIG_HWMON built-in and CONFIG_I2C modular,
-IS_REACHABLE(CONFIG_I2C) is false, so hwmon_pec_register() uses the
-fallback stub that unconditionally returns -EINVAL.
-
-Previously, max31827 (which puts hwmon_chip at max31827_info[1]) and
-non-OF lm90 devices (such as x86/ACPI systems where hdev->of_node is
-NULL) skipped hwmon_pec_register().  Now __hwmon_device_register() calls
-it, gets -EINVAL, and fails probe, leaving the sensors unavailable.
-
-Returning 0 from the stub when IS_ENABLED(CONFIG_I2C) is true would omit
-the optional pec attribute without failing registration.
+> +static int hwmon_iio_read_attr(struct device *hdev,
+> +			       const struct hwmon_iio_attr *hattr,
+> +			       int channel, s64 *val64)
+> +{
+> +	struct hwmon_device *hwdev =3D to_hwmon_device(hdev);
+> +	long val;
+> +	int ret;
+> +
+> +	if (hattr->attr =3D=3D HWMON_IIO_ATTR_NONE || !(hattr->mode & 0444) ||
+> +	    !hwdev->chip->ops->read)
+> +		return -EOPNOTSUPP;
 
 [Severity: Medium]
-Does exposing HWMON_C_PEC for max31827 break writes on adapters that
-support I2C_FUNC_I2C?
+Can this expose owner-only or group-only hwmon attributes as world-readable
+through IIO?
 
-Because max31827_info places hwmon_chip at index 1, this newly exposes
-the pec sysfs attribute on adapters advertising I2C_FUNC_SMBUS_PEC.
-However, max31827_probe() uses devm_regmap_init_i2c(), where
-regmap_get_i2c_bus() prefers raw regmap_i2c on I2C_FUNC_I2C adapters.
+In drivers/iio/industrialio-core.c, iio_chan_attr_add() unconditionally sets
+0444 on every readable IIO channel, label, and event sysfs attribute, where=
+as
+hwmon_genattr() preserves the exact mode returned by is_visible.
 
-Raw transfers via i2c_transfer_buffer_flags() ignore I2C_CLIENT_PEC and
-never send PEC bytes.  Writing 1 to pec sets PEC_EN in the hardware
-register via max31827_write(), so subsequent writes (including writing 0
-to disable pec) are rejected by the chip until reset or power cycle.
+Because hwmon_iio_set_attr(), hwmon_iio_read_attr(),
+hwmon_iio_read_samp_freq(), hwmon_iio_read_oversampling(),
+hwmon_iio_read_label(), and hwmon_iio_register() accept any bit in 0444, a
+driver that restricts an attribute to 0400, 0440, 0600, or 0640 (for exampl=
+e,
+to limit energy or power side channels) would have it exposed as 0444 to
+unprivileged local users via IIO.  Requiring world-readability (mode & 0004)
+or enforcing an equivalent permission check on read callbacks would preserve
+the driver's read restrictions.
+
+[ ... ]
+
+> +		ret =3D hwmon_iio_read_attr(data->hdev, &thresh->val,
+> +					  ch->hwmon_channel, &limit);
+> +		if (ret < 0)
+> +			return ret;
+> +		target =3D (dir =3D=3D IIO_EV_DIR_RISING) ? (limit - val) :
+> +						      (limit + val);
+> +		if (target !=3D (long)target)
+> +			return -EINVAL;
+> +		return hwmon_iio_write_attr(data->hdev, &thresh->hyst,
+> +					    ch->hwmon_channel, (long)target);
+
+[Severity: Low]
+Can limit - val or limit + val overflow signed 64-bit arithmetic on 64-bit
+kernels?
+
+When sizeof(long) =3D=3D sizeof(s64), target !=3D (long)target is always fa=
+lse and
+cannot catch overflow if limit is near S64_MIN or S64_MAX, which can trigger
+UBSAN signed-integer-overflow or write a wrapped hysteresis value to the
+driver.
+
+hwmon_iio_read_event_value() has the same unchecked signed subtraction in
+limit - hyst and hyst - limit.  Using check_sub_overflow() and
+check_add_overflow() handles both 32-bit and 64-bit platforms.
+
+[ ... ]
+
+> +	off_chans =3D ALIGN(struct_size(data, chans, max_chans),
+> +			  __alignof__(struct iio_chan_spec));
+> +	priv_size =3D off_chans + array_size(total_chans,
+> +					   sizeof(struct iio_chan_spec));
+> +	off_scan_map =3D ALIGN(priv_size, __alignof__(unsigned int));
+> +	off_scan_buf =3D ALIGN(off_scan_map + array_size(max_chans,
+> +						       sizeof(unsigned int)),
+> +			     sizeof(s64));
+> +	scan_buf_size =3D array_size(max_chans + 1, sizeof(s64));
+> +	priv_size =3D off_scan_buf + scan_buf_size;
+> +	if (priv_size > INT_MAX)
+> +		return -ENOMEM;
+> +
+> +	indio_dev =3D iio_device_alloc(hdev->parent, priv_size);
+
+[Severity: Medium]
+Can packing all four variable-sized arrays into priv_size cause high-order
+kzalloc() failures in iio_device_alloc()?
+
+iio_device_alloc() allocates iio_dev_opaque plus sizeof_priv with a single
+contiguous kzalloc().  On 64-bit kernels, chans, channels, scan_to_chan, and
+scan_buf total roughly 540 bytes per raw max_chans entry, exceeding
+PAGE_ALLOC_COSTLY_ORDER (32 KiB on 4 KiB pages) at about 58 channels.
+
+Under memory fragmentation, this can stall in direct reclaim or fail with
+-ENOMEM, causing __hwmon_device_register() to abort and tear down the entire
+hwmon device.  Since none of these arrays require physically contiguous
+memory, allocating them separately with kvcalloc() would avoid high-order
+allocations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218184630.3957=
-362-1-linux@roeck-us.net?part=3D1
+362-1-linux@roeck-us.net?part=3D3
