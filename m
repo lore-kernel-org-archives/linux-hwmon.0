@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577326;
-	b=oLCMyo7ydlLeyEkl2MN2DRCu5t5iqaWvh2q7vp+kF67XJzNtBS69PwcnXv05rwV9HQyd
-	 EEHeHqgQt3Cjk7dMSAJtmaHZtssSTdThZVclKSaqIdm4LcaR0ovGNb1Z28we4ysrde1UD
-	 8+t8wc56A4E78cLUlti1ds/SuMXY6EqCJtBNhXJB75JXX6nAoRqXI5twVY8mAOjuYXnWq
-	 RPAlzF9PMCYYhDNntAFaDQ9Lv8BMmw4lyJNuD6tjSbMKduemBqDEp81g/IuYRhMsU5zy5
-	 m5tIgFz4IM8CleSgjKFZ4JWIQHfgEptdG69gJFWsiR7TfwJzexUr36grupM8uFWpWVA==
+	t=1797577944;
+	b=YEcE7nTeDcgo23AlmGqgSxdTKjxnhDGdfPc6CRXvrhKER4i+ER8DDd3xxc8WcSPmFOEO
+	 8l6CkDSbjEPIfzzNwKng3rf2g3u76/jGLlHNEMuDfO9oxPKtvyx1HMa7G/50PCS161Glz
+	 YWuOEiFooEArKK63UPAgJsBZwBq+tCcXS32uQdMOkoFg3GnJ+cSwohewZlADBvuaE5WiP
+	 Gb3Srp6dB8Y3rfwXz5f9siiELahTPPwjsu35mefcG6iunTX0778hLLv5rUh0viKQEobbA
+	 a4L+KXIHnQ+5lK3phKsOlJA4gCQLuaC3LqQe7sIiVkqQoeg62tLf1q/kfBvs4gPIkBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=aDufJkGHltXhx0C51R5HKHKKLDOYfZLTdjBuWgTl14A=;
-	b=D5SR6MV3BBip1gmUVS8K/85ZCpu+suRp/i63jG1mHWLHe6RQyxe0Em4IfsTZpaevCPwz
-	 0qaQD3hnzlFwyW1IXjsRkMhU4mTUyjNyQDHfMsY6EzeVxiHyn0wHh9M/V9vK6Z8pdPGC7
-	 WbWmu81vE65WQbcaozEiEYqmj4gqjVoprqxN/JKQChwHXxf0WFAbCVAAP1Gz7adt+rZuw
-	 7VzW29bMcFXOrC65p5L2yZ9+3xUZj6Ng1/TkyXFMQpVCvuKh64dhLN/mAWjMK+EUGJaxK
-	 uoFjbYodTsmdUBRKZC37wYT/bzWpF3C9sB/uVQggh/cS0w2rz46c1OI/aYTAYRs9MlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577944;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=go5QwIRPF6/h3cdPcu2yLjk+jq4Hi+NX7/T9asBVgAs=;
+	b=UdFqegpYMOmit+2I8pwKbOfvpiWp+4j8AHrfb/3AaiBzmAIv0QrYhwJjAc4sFz6ulNhF
+	 s/aWzS8co/Ffq8Mot0pxOlXqlcVxvTVDMjCuc5/1Y3vUVXlpQEnljpt1X5QdPivZAV2/4
+	 QC/wasF6vrob1cBAww0ysTaEMu9+hEVsLw3KwKMLctOY5JLbZ9BKbTlLr7w0Jw1D3r78K
+	 GtXp19YStnUTvt4vt9gDO2NM3GxzIS6yFaR60GMaPumm0H9VL/lV8PlcjqFbPq0XHASzL
+	 Yiysw1mgYfJjQvaTPe0WIR8N0UCeSUoAnQeiejEA2wSKuhMzRAjpHZzezgOeqlmzjmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--akorn.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Elz0FjYy;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PG9qfloo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A12606A336
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 07:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5A12606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--akorn.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561BC606A336
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 07:12:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Elz0FjYy
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cc73895c7d5so1984520a12.1
-        for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 23:02:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797577325; x=1798182125; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aDufJkGHltXhx0C51R5HKHKKLDOYfZLTdjBuWgTl14A=;
-        b=Elz0FjYy+/zzytryEe8P3RdJ+kYA/zioXQmUytLnlj9UmsGZx1MZo00CnJeAftGGbR
-         3vYYsN0ZP16Dgu0qyBb1tkW5JNyr+tvqYueekwAv2HQtzqWEmAplPxOWKe1d9mEziFVq
-         5lpgTEuLXB1eRFG9PkABmsDpsxwgxgo9V1JQ4Yc5rKuzsBmGZ3LDZzWTvJG9QaUV+4hG
-         NtgZqJiKq4xY87EYDgjAaqpPsRfU9tJz96mySwfilMOUnLfbGU45nsfgEwZIkouXzQHt
-         wINTkQVXzUVcO4YiGf5bgZAFD5RBJ4OR/EYL4iCVIhf9VqbOspjYgfOlXnOdpvvgTrDT
-         uikQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797577325; x=1798182125;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aDufJkGHltXhx0C51R5HKHKKLDOYfZLTdjBuWgTl14A=;
-        b=ezRBSSzduPlgiSTzrXnXPkZjrPpDepZIO2MoqCGEsIen0nYwfrXcSTPO7SCm7rbtLo
-         HDBydzCvs9YUxyqxKludV6GC+qdAwJguGICEJyMbnMmElAQrlKDi02dX1xwU5sGVl+07
-         tiGbc+P+CmXvPq+0PjT4r25DJ4u9J7D6HdAJC0oRsSmHIN3P25wYPYLopTGUSGMUwDzs
-         p/gBhQBLz+sQ0XdQK7KoVM9gMdX21/3AMJPVzDBjmANUxc+vEk/8t1JR68OZQfmfHI9I
-         4mpGvwPGw385rOPQey/FK9KD9DYEaleTYU2B0tQdL/xGw3noF4NvyB53Gl4JOJJey4m3
-         eXPw==
-X-Forwarded-Encrypted: i=1; AL+hErEvAw7dNlpasjPV1uVJGm2gzqVjH66UdQJgzSgNthGOdFNFQTOi4TWMFteDT2xjgEeyWYHaYG9HEKdeLA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEuG5japHYPMORkKFZAbHFH8kpQVtqYMX9+frHjzHwIeF9b6kHB
-	+CXZ0xh/nMJTam/VWWa3dAyxfOTocLo47IzArLaSrEzCI8WLiwOFwn8EZlpcveX0lJDKEINTLu8
-	zkA==
-X-Received: from pfmy2.prod.google.com ([2002:aa7:8042:0:b0:8c5:614:d2c8])
- (user=akorn job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:4c15:b0:8e0:be00:fe5e
- with SMTP id d2e1a72fcca58-8f210634269mr3049760b3a.1.1797577324821; Thu, 17
- Dec 2026 23:02:04 -0800 (PST)
-Date: Fri, 18 Dec 2026 07:01:49 +0000
-In-Reply-To: <cover.1797575971.git.akorn@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PG9qfloo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1981F000D9;
+	Fri, 18 Dec 2026 07:12:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797577944;
+	bh=go5QwIRPF6/h3cdPcu2yLjk+jq4Hi+NX7/T9asBVgAs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PG9qflooNo8aH1XHV6hnYDt1mhhF3vPGTfY6mTMkwAN1pQY7ZGsTyAcmKbQIDMrTj
+	 AhK5aHM5nnh+AQZsGDE0WBDvTKkcmpGWj7J8NP9kD3MjH84UMWhGHDwF/Krm7nWjlA
+	 xEa2ijktnLmxZHjKUzX6HxdYW4qKsRPHukX5s7AMMSsWjgZS4v3C2k3t2jJlVvW4pN
+	 xJddY3gtj3xrildSlo17Hcd3jlfaRl4VJu5QOBeUBc10E2ZJpMgxDqUVaGrCIdC0er
+	 ODT+ApWRG4Z7ezbudo4kWIz7vpzjE3m0YKYIkSANQuj+I+PGe7krTn6qqZbyivaZDA
+	 40wHj8paEUzmw==
+Message-ID: <sashiko-outbox-276884@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/3] hwmon: (fsp-3y) Mark pages as virtual and route all
+ ops via set_page()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arthur Korn" <akorn@google.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <9379cf4ea5be5e777fb860a724445a9c13ebcad7.1797575972.git.akorn@google.com>
+References: <cover.1797575971.git.akorn@google.com>
+ <9379cf4ea5be5e777fb860a724445a9c13ebcad7.1797575972.git.akorn@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -78,129 +60,106 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <cover.1797575971.git.akorn@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <a91e0e585c3162306a1f745c61643505100b8609.1797575972.git.akorn@google.com>
-Subject: [PATCH 3/3] hwmon: (pmbus/core) Select page 0 before reading
- registers on probe
-From: Arthur Korn <akorn@google.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: "=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Arthur Korn <akorn@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Date: Fri, 18 Dec 2026 07:12:23 +0000
 
-pmbus_do_probe() initializes data->currpage to -1 and calls
-pmbus_init_common(), which reads PMBUS_CAPABILITY, PMBUS_STATUS_WORD (or
-PMBUS_STATUS_BYTE), PMBUS_WRITE_PROTECT, and PMBUS_REVISION directly
-before pmbus_set_page() is ever invoked.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: (fsp-3y) raw -ENODATA in new ops triggers duplicate
+  SMBus transfers
+--
 
-Per PMBus Part II section 11.10, each page may offer the full range of
-PMBus commands, and manufacturers may also use additional pages for
-vendor-specific registers. If firmware or a previous driver leaves a
-device on a non-zero or vendor-specific page (for example 0x80), those
-initial probe reads can fail (causing probe to return -ENODEV) or latch
-PMBUS_WRITE_PROTECTED chip-wide from an unexpected page. Several chip
-drivers (such as bel-pfe and pxe1610) already work around this by
-writing PMBUS_PAGE = 0 before calling pmbus_do_probe().
+commit e650f00a9db40ee1795ec1c8b3f66ea7d64e05db
+Author: Arthur Korn <akorn@google.com>
 
-Extract PMBUS_CAPABILITY / PEC detection into pmbus_init_pec() (also
-ignoring 0xff, which is invalid per PMBus Part II Table 7 and matches
-the PMBUS_REVISION check) and call pmbus_set_page(client, 0, 0xff) when
-info->pages is non-zero right after it, before reading status, write
-protect, or revision registers. Running after PEC detection ensures
-chips that require PEC on SMBus writes do not reject PMBUS_PAGE with a
-packet error (which pmbus_clear_cml_fault() does not clear). If a bogus
-non-0xff byte on the prior page falsely enabled I2C_CLIENT_PEC and
-pmbus_set_page() fails with -EBADMSG on readback, clear I2C_CLIENT_PEC
-and retry pmbus_set_page(). Once pmbus_set_page() actually selects
-page 0 (data->currpage == 0), re-run pmbus_init_pec() if I2C_CLIENT_PEC
-is still clear and PMBUS_NO_CAPABILITY is unset, in case
-PMBUS_CAPABILITY was unavailable or returned a bogus byte on the prior
-page.
+hwmon: (fsp-3y) Mark pages as virtual and route all ops via set_page()
 
-Using pmbus_set_page() ensures that:
-- single-page devices without PMBUS_FORCE_PAGE_CHANGE are not issued a
-  PMBUS_PAGE write (avoiding NACK or STATUS_CML invalid-command faults),
-- devices with PMBUS_PAGE_VIRTUAL on page 0 are left untouched, and
-- drivers that discover info->pages later in ->identify() (such as
-  generic pmbus, which enters with info->pages == 0) are unaffected.
+This commit marks all fsp-3y pages with PMBUS_PAGE_VIRTUAL, translates
+-ENODATA to -EIO in set_page(), and adds read_block_data, write_byte,
+write_byte_data, and write_word_data callbacks that call set_page() before
+issuing the SMBus transfer.
 
-Other errors from this initial pmbus_set_page() call are ignored so that
-devices with WRITE_PROTECT set to PB_WP_ALL (0x80, which disables all
-writes except WRITE_PROTECT per PMBus Part II section 11.1) can still
-reach pmbus_init_wp(); data->currpage remains -1 on failure, and an
-unresponsive device still fails the status register check below.
+> diff --git a/drivers/hwmon/pmbus/fsp-3y.c b/drivers/hwmon/pmbus/fsp-3y.c
+> index acce713a1ca3a..27f1ecfaed094 100644
+> --- a/drivers/hwmon/pmbus/fsp-3y.c
+> +++ b/drivers/hwmon/pmbus/fsp-3y.c
 
-This patch and commit message were drafted with assistance from Gemini.
+[ ... ]
 
-Signed-off-by: Arthur Korn <akorn@google.com>
----
- drivers/hwmon/pmbus/pmbus_core.c | 42 ++++++++++++++++++++++++++------
- 1 file changed, 35 insertions(+), 7 deletions(-)
+> @@ -169,6 +169,53 @@ static int fsp3y_read_word_data(struct i2c_client *c=
+lient, int page, int phase,
+>  	return rv;
+>  }
+> =20
+> +static int fsp3y_read_block_data(struct i2c_client *client, int page, u8=
+ reg,
+> +				 char *data_buf)
+> +{
+> +	int rv;
+> +
+> +	rv =3D set_page(client, page);
+> +	if (rv < 0)
+> +		return rv;
+> +
+> +	return pmbus_read_smbus_i2c_block_data(client, reg, data_buf);
+> +}
+> +
+> +static int fsp3y_write_byte(struct i2c_client *client, int page, u8 valu=
+e)
+> +{
+> +	int rv;
+> +
+> +	rv =3D set_page(client, page);
+> +	if (rv < 0)
+> +		return rv;
+> +
+> +	return i2c_smbus_write_byte(client, value);
+> +}
+> +
+> +static int fsp3y_write_byte_data(struct i2c_client *client, int page, in=
+t reg,
+> +				 u8 byte)
+> +{
+> +	int rv;
+> +
+> +	rv =3D set_page(client, page);
+> +	if (rv < 0)
+> +		return rv;
+> +
+> +	return i2c_smbus_write_byte_data(client, reg, byte);
+> +}
+> +
+> +static int fsp3y_write_word_data(struct i2c_client *client, int page, in=
+t reg,
+> +				 u16 word)
+> +{
+> +	int rv;
+> +
+> +	rv =3D set_page(client, page);
+> +	if (rv < 0)
+> +		return rv;
+> +
+> +	return i2c_smbus_write_word_data(client, reg, word);
+> +}
+> +
 
-diff --git a/drivers/hwmon/pmbus/pmbus_core.c b/drivers/hwmon/pmbus/pmbus_core.c
-index b7f2f0183..4289f21cc 100644
---- a/drivers/hwmon/pmbus/pmbus_core.c
-+++ b/drivers/hwmon/pmbus/pmbus_core.c
-@@ -3033,6 +3033,19 @@ static void pmbus_init_wp(struct i2c_client *client, struct pmbus_data *data)
- 	}
- }
- 
-+static void pmbus_init_pec(struct i2c_client *client)
-+{
-+	int ret;
-+
-+	pmbus_wait(client);
-+	ret = i2c_smbus_read_byte_data(client, PMBUS_CAPABILITY);
-+	pmbus_update_ts(client, 0);
-+
-+	if (ret >= 0 && ret != 0xff && (ret & PB_CAPABILITY_ERROR_CHECK) &&
-+	    i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_PEC))
-+		client->flags |= I2C_CLIENT_PEC;
-+}
-+
- static int pmbus_init_common(struct i2c_client *client, struct pmbus_data *data,
- 			     struct pmbus_driver_info *info)
- {
-@@ -3046,15 +3059,30 @@ static int pmbus_init_common(struct i2c_client *client, struct pmbus_data *data,
- 	client->flags &= ~I2C_CLIENT_PEC;
- 
- 	/* Enable PEC if the controller and bus supports it */
--	if (!(data->flags & PMBUS_NO_CAPABILITY)) {
--		pmbus_wait(client);
--		ret = i2c_smbus_read_byte_data(client, PMBUS_CAPABILITY);
--		pmbus_update_ts(client, 0);
-+	if (!(data->flags & PMBUS_NO_CAPABILITY))
-+		pmbus_init_pec(client);
- 
--		if (ret >= 0 && (ret & PB_CAPABILITY_ERROR_CHECK)) {
--			if (i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_PEC))
--				client->flags |= I2C_CLIENT_PEC;
-+	/*
-+	 * Select page 0 before reading status, write protect, or revision
-+	 * registers, as a device may be left on a non-zero or vendor-specific
-+	 * page prior to probe. Do this after PEC detection so chips that
-+	 * enforce PEC on writes do not reject PMBUS_PAGE with a packet error.
-+	 * If a bogus non-0xff byte on the prior page falsely enabled PEC,
-+	 * clear it on -EBADMSG and retry. Ignore other errors here (for
-+	 * example if PB_WP_ALL is set before pmbus_init_wp() runs);
-+	 * data->currpage remains -1 and an unresponsive device will still
-+	 * fail the status register check below.
-+	 */
-+	if (info->pages) {
-+		ret = pmbus_set_page(client, 0, 0xff);
-+		if (ret == -EBADMSG && (client->flags & I2C_CLIENT_PEC)) {
-+			client->flags &= ~I2C_CLIENT_PEC;
-+			pmbus_set_page(client, 0, 0xff);
- 		}
-+		if (!(data->flags & PMBUS_NO_CAPABILITY) &&
-+		    !(client->flags & I2C_CLIENT_PEC) &&
-+		    data->currpage == 0)
-+			pmbus_init_pec(client);
- 	}
- 
- 	/*
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
+[Severity: Medium]
+Can these four callbacks trigger a duplicate SMBus transfer when the
+underlying bus returns -ENODATA?
 
+_pmbus_read_block_data() and _pmbus_write_*() treat -ENODATA from a chip
+callback as a fallback to the default pmbus_*() transfer.  If an I2C
+adapter returns -ENODATA on a short transfer (such as i2c-fsi), pmbus_core
+issues the same write (like PMBUS_CLEAR_FAULTS) or block read twice.
+
+Calling i2c_smbus_write_*() directly also duplicates the pmbus_core helpers
+while bypassing pmbus_wait()/pmbus_update_ts() and PMBUS_VIRT_BASE handling
+in _pmbus_write_word_data().
+
+Since every page is marked PMBUS_PAGE_VIRTUAL and set_page() never returns
+-ENODATA, these callbacks could simply return set_page(client, page) ?:
+-ENODATA and let pmbus_core perform the single transfer.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797575971.gi=
+t.akorn@google.com?part=3D2
