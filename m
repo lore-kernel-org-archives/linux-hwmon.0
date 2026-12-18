@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797621240;
-	b=JvikX/LlqT40YddVsMAOCOh2LplS/jY3/VRRDj3uBU/MundKBZGARfnrmCiF94Dg9y+a
-	 8uMMzvPWEXW2gHLvWyU3eL8Cike58ItWUkhBVZpcdN+NffKPN4lhip788tWOGGJpeBQwc
-	 1B6VTHTa855rH46jA4GIKypdzLJOkHjcUohZM9EYj0UkPJxFcapLq97F0Mart2j7hh0V7
-	 Za1dl7I645e5sa/IYETyoFTS6q2w0EkeeoIqrN4kbK1BCOFAgbPrTk+koeLGTMKlSV6LI
-	 D0HARCwuVpaVl/oCWZo5RKXBhA56bb2ipL+lktYX2ZGAiq1V+wpU8KfqEtt7WfvZFkA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621240;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SFcuqFwNx2QgBqDNG63f0Hk615W7rMeu7Nm3z9B2Kd8=;
-	b=GMEBgjq18PFDHLGPv/zQ0l1MBnzrTmnK/1tyNT/uBkfvGWjkf5aApH1gsxCsI8NSmrTz
-	 YYj2CGUGuOBPmMMdvgKcnlDhjIxmMyUZFhL6zQ5BDVP+zUDvoid8CyUvWkyvsoA/fSQcS
-	 4iXUY8v09PkC3ZfsH4GwskozOtHuQX2xshCTQz9MD0vSIAO6zqN4GvPBjNptPadVEKRf2
-	 dKWvX8Is/HDbZ8rabVU87upJfDlRAAfWodcoi3PVsNUaU0qtzCiajMWxLWVCoPP422Emm
-	 /lH6P7WG9/YSBuUWDGmYE32bjJiqawhuLuCKkkK0SfZKx8/z1vDAGeI8f+G57Jf1SiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHEyUXan;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797621329;
+	b=cWMaZxp2ZUaIs1d9d2ROZ1pGGAzdtHRafMfVozCoGmvGE1cqU//lAnEa2aSvDuq4xktX
+	 OL7C4Fzsw650Jz9+3zUqpPAtt9rhdCgVBHL3fnp9U+7K27KxtivRyjZjpcFPfF+i6EjhE
+	 n1vIV1QGpWlqQorVqKVBWHWGW3QbBBz97pESxTt5O7Kj36IaHOVidsFtW5drb1yn0ZkQN
+	 ZFtduEd0aCV47W1Dh/RCkMHCMoiRKEbT8wGv+UQZPp6RjMjRJV+G4viTdqVOtlLZ9rdNP
+	 xUkWi3ytDPbdtGgrQgObWohFBTYiWQLxqlMhcKqR8wMtybpb4TZSlTa5ESu+NTnRwqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797621329;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=drLVRi/GsPTWpGd2PbHZ91fImtrvJEYZ6uEtKb2zzVI=;
+	b=0EbqvzaM/00fE98uk+3Ad6iWoa5gfeiCYfXLlQgE2EhVnh8IiLySR1qy4ri68U6e5+Wx
+	 3ibawzKMEaBFlYvDncOBPDyjxsZn+0yYw2X5r590swBNvZXCw8hAp1TcHm1xs5ASpQl/Z
+	 pBd+hSsLQdnhyszeHpaIE9V6NX7XwGOqePfGvlwVvolZBR0h69dS8M7hIjm+P+JDw0GZr
+	 EBR7w79W1JPZ4wXME0uLHty52AZrusn0II8B9xxwGciX0Pcwxmq8ahPxt8PkD3WAPrnA7
+	 e95pPgd+o7EmJQtRcw/TfyxArNBnNl0EJpo2mhWus2fZacN+wRMmnmuR+hOhP9nyNTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=qN1YZdQJ;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12162606A32D
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 19:13:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12162606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD93606A331;
+	Fri, 18 Dec 2026 19:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD93606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHEyUXan
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-680b930cf8aso2184588d50.1
-        for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 11:13:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797621239; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ijMZkNVGR+b0RZwyLEYnUxYfXwtwLQ7ku1/uBkS8su/Bl/6l55Wn1JVNPfIyay8XCr
-         2SFojMLij7upGZ80qOMX+JJnF2LxE6aJI7ObiRqnVguNT0u9tlYgpgto0kDza66URpYK
-         0uifjXAZxMkOI5GevHfSTcHB5et8EuZoJbJpFwHpNEHvZk5jeWCZLm6ecbUhYUt5Adfq
-         1Kqhv6mcGY/AOElrruu42sqcBlFU/zBFckLiz/nIDCDEfAwE8/f6XaYQoDmGQvlITuT8
-         eU2NRR2EAriBjP4nZ0cGm+8APK1AStGjnbV3IuVdZvFEHUEq/3d7wGgm3jjSAv3CyDCQ
-         YB8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SFcuqFwNx2QgBqDNG63f0Hk615W7rMeu7Nm3z9B2Kd8=;
-        fh=npgFhAXkJrgRywlVft75V5ur/4/DO5+QSOIUOQdwvEo=;
-        b=DcaVHXNhLPrbdrQB32+B1PNrRBojqPobRl0mslehg09tDaW4gUQvvYBX6+hrhENFFC
-         e7yN9NV+nG7lourss5+yJfW86x6KeElW5y0Ye5//U0RJbvpSy/q3vwefQtFSyzFrlbjR
-         BDMhnba7YGPfHos+/NTkfLfl7OB+pxuExcl1EZm6BtFe8vtsJi0LGVPSgMeK0KwH4zWC
-         w5A6AXQTbVBg7ML9D1hqWxSVthHsxeQPH3lH9wqFuK/qTR6ycCZLT6um9E1aKzywLteq
-         Dkn7jF/jErceHWNLheJHW8ZLduUjARl7pUVfCHtYDZmvtAd7wWjowKyonOrQqpK/gi1/
-         Yn5g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797621239; x=1798226039; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SFcuqFwNx2QgBqDNG63f0Hk615W7rMeu7Nm3z9B2Kd8=;
-        b=EHEyUXanj2OqNVIjKMeOvp3xGGqB6Iy0IAuPunpWhII8wvYR8NIQGBn9Xt3R2uAn9w
-         k21pYaVxXqh5YmkzJjZQrglKyAdmtzZ5dYVkvnSNUFbHiLgeWSaqKuGsb/IdfKk0cgJq
-         XP1baiHJeHZ6IUifckiypN5GnTL8je3kHDLnswyhC5wtZ26IsOHD4L80N1U3IWIaI1kS
-         8mqw83jhqFIqTcK9oMABOMEXnBRZhiovVEctOGyoDU6eBLjKnRYX/A1gR95I2D3Wpfzg
-         fM5TycccEMR+RsdU8ZXkHOLK0ct2cCrSCZYLpir5YLFxwa0+FaPZVcatq1Ujo7YI0VDV
-         R0cg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797621239; x=1798226039;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SFcuqFwNx2QgBqDNG63f0Hk615W7rMeu7Nm3z9B2Kd8=;
-        b=Unx8M4f6lqRu2gICIYapvgXRpmfifNWLpdZtTIidZ9j1wW1ZQfrMt89pE9qf8sHbT/
-         3uZDbt3v3AFbEDhOnGE/0MaT+HR4gXJdzSp9eLUVu95lLd1+40UKfUTm+IPa0LVerN4q
-         v74VxpJK5YgweQdNN51juYYeZy4rKaskkM3t5wW4TmKQAun0NqXwUQvA32JikKYwux+3
-         yXG2xfXUxsm/osbbofVYikQDnYYnG7oV3ij52MTUCAcoB5779WSLyCS1237e2Gp/mGbB
-         074H+crsht4c2BvTFc6s4MLgPOjPg14sOXosCkQ0REppWsyME1RQ4K7TEBnigexaDaIE
-         zgRA==
-X-Forwarded-Encrypted: i=1; AL+hErGZcK/Lr9LkeOu//umw/NIWJbJU+EOEASWRYmOqo73xYvbjm20iqz8r1GfQTuXq0WCFAdJG8O12I86R9Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFv3QHLq8vn2VHoEoglwHSJfUYKyw5WllYGPuHoI0MylYxe77LY
-	jc8BCox4s1LWeq09TjnuX7W/cLVPg0ar//5+pl0zgd4fiZ8jhijKuzBlWkgGs5jtW9hWu9vFlM8
-	tUHJIWiOIn5O8dAh+vWOqVruYuwVOkbc=
-X-Gm-Gg: AZFdTZfnCoGqGa6qLNoWbZeKQOqObhkFsfCH1R90CvTznZJ0WaFrxtr3yB3dgdSxJmi
-	C3NO7md3KQO40O4bPQWHMpyCUoeCeGBc/YQuOoRyK4b4k3zSGDR4kh2x9z0tKhAbHfilw2lSXsD
-	r8iyZax+KkdPOeRG68Jmm6Z0Ee5CUUcxu+n+HskvxSQusefMU6GYvEA+4kPOqjXh5TgDIXKbAIZ
-	wq9luQCmbKUlRlYV4H4rN6nVcYEK5VBg6vPSLDqaZHW3Bv0BcDas+fno2Nfx7YvJ4IHTbN0kD1S
-	2k5UD5VUorxUJa2LquRhnvh5mBSiAlB9sKspoFpoZsXOgxQNX2FctrjRFNLQiyC+rsEO9cdgyIK
-	hziaXro91SGnGU/mCMlgVS0Zg/uVemB6SUIXb1iSUsSV3lGoDPxTJZtuv1virbNWcA0U/jBYxBB
-	tRUC94D8SqIKeZkA==
-X-Received: by 2002:a05:690e:150b:b0:67d:c309:5416 with SMTP id
- 956f58d0204a3-680cfa9e8b0mr1400966d50.105.1797621239142; Fri, 18 Dec 2026
- 11:13:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=qN1YZdQJ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=drLVRi/GsPTWpGd2PbHZ91fImtrvJEYZ6uEtKb2zzVI=; t=1797621328; x=1798830928; 
+	b=qN1YZdQJSVfm7j6u8p8bIuKKxR1jBiJY4N/RRMBRjhSJpTphf4EJw0uP9VBNxuDmiYuCZr1BEXy
+	Bq48JaFohEawqkb/acv0DOdMcPQEQFgFAsCHJZC7yvKVFOQku3lXKSlYIOPeAEKIYp8k1MfeuQzYR
+	PWe8XTAj3IxDzKZhYiAwIN3rFC/gDlnPpfeV9Be0uKPW05EoKtX2r/w2TkP+NfcO5sh42wLviX00E
+	AVjvR08+jHVH1zHxDKJXsNPQ1B5TSV0I6n6LWrveFkCfmJuiod3s01nlcDSujF/EVRQKv9eRkIUzv
+	dqfxH1ZYoIvovaIoQfLTHVNUtfb7W5LpsY3Q==;
+Date: Fri, 18 Dec 2026 20:15:25 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Michiel van Beers <michielvanbeers@gmail.com>, Pablo Mazzini
+ <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>, Jonathan Cameron
+ <jic23@kernel.org>
+Subject: Re: [PATCH 0/2] hwmon: consumer interface
+Message-ID: <20261218201525.2c627f7e@kemnade.info>
+In-Reply-To: <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+	<987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -105,34 +65,55 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
- <20261218-max17135-v3-2-812e15abee9d@gmail.com> <ayVpQGGG2SibpSlD@monoceros>
-In-Reply-To: <ayVpQGGG2SibpSlD@monoceros>
-From: Michiel van Beers <michielvanbeers@gmail.com>
-Date: Fri, 18 Dec 2026 20:13:48 +0100
-X-Gm-Features: Aa3M54qAyqu_KmxFY_yw1tlrqlOar8RCOwFBj51V-f_RHr5UNmAxcQpyOe1su3w
-Message-ID: <CALcvxfGvYd6_zUNL71LNDF0EeVo+WJO0S=b=8K0bavN3Bfw7xg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/3] regulator: Add Maxim MAX17135 driver
-To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
-	Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 6:18=E2=80=AFPM Uwe Kleine-K=C3=B6nig
-<u.kleine-koenig@baylibre.com> wrote:
-> Please don't include <linux/mod_devicetable.h>. You only need
-> of_device_id in your driver and <linux/i2c.h> already gives you that.
-> So there is no need for a replacement.
+On Fri, 18 Dec 2026 08:49:50 -0800
+Guenter Roeck <linux@roeck-us.net> wrote:
 
-Sorry about that, I will drop it in v4. v3 no longer parses the
-devicetree itself, so <linux/of.h> went, and I added this one for
-of_device_id.
+> Hi Andreas,
+> 
+> On 12/18/26 07:04, Andreas Kemnade wrote:
+> > A bunch of patches pops up these days regarding EPD PMICs. These chips
+> > usually also provide temperature information to tune the refresh of
+> > EPDs.
+> > Provide an interface to hwmon now, so everyone can build upon that.
+> > That prevents people from creating iio duplicates or thermal zone wraps
+> > like described in Documentation/devicetree/bindings/display/repaper.txt
+> > To be useful this needs of course #hwmon-sensor-cells added at several
+> > places.  
+> 
+> I keep thinking about this. I suspect it won't solve the problem that some
+> people just prefer IIO. Those people will come up with other reasons to
+> implement IIO drivers. I tried myself with a random driver, just asking an
+> AI agent to give me reasons for implementing an IIO driver instead or in
+> addition to a hwmon driver, and it gave me lots of compelling sounding
+> arguments.
+> 
+> I wonder it a better approach might be to finally implement a hwmon->iio bridge,
+> similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
+> register the driver with the IIO subsystem). I never found the time to do that,
+> but now it should be quite straightforward to implement (or, rather, ask some
+> AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
+> access the data provided by the driver through the existing IIO in-kernel API.
+> 
+> Would that work for your use case ?
+> 
+Hmm, it should work. But what should the decision ta add
+HWMON_C_REGISTER_IIO based on?
+Of course, yes TPS65185 / SY7636A / FP9931 should declare it.
+But in the Repaper case it is an ordinary LM75 clone.
+
+Or should that bridge just be created because of the presence of the
+#io-channel-cells property or if such a wireup is found.
+
+Somehow I would expect to be able to throw in a devicetree against a system,
+and if the drivers are there, I expect to have it working and do not want
+to patch drivers to accept my wireup and not adding flags at random places.
+
+I am also wondering if we can somehow see it as two systems having a
+common base and have an API to just access the common base (polling
+of values).
 
 Regards,
-Michiel
+Andreas
