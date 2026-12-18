@@ -1,95 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559062;
-	b=Z1SbMktIuEaT0ORyq/eodHBdKyJQIBWwpHLBvV/PDH7YUcaKmbOQwtzTnieggZnD5kEl
-	 oXLLcf9+c4un7OuzGc5e+MdQUqu2wdJ5Eg/PA5t25gquA+08M0otsTxh7+WB60K5duWMI
-	 dzMzChNIp+5uOH6SUQBuyMe22akLc9TOBf4PcqrQk6e8QieV8g/Ot0TBUiwk5WbYWF+FV
-	 WPEQGA0AEPL02/SFH3jtzmr9VEd5pRZG2nCGW48MAU+lp1I4KF9vffdmGCPL2wcEstj7B
-	 kCRxc/yVKVq5tuhoaQHT0QE3K2RNWo2EKTQa0v/UCR24bFpjCpNgWbdE09seDNXSvcg==
+	t=1797562996;
+	b=nez6I64fRheE/G6eD2o1rC1AaTpmSerc+y8nM8Ey6J5OJKSN2hMxXMCnks1RnS8PXaAJ
+	 L7coLGDzIxAsrcMh9+7PjeWyEK6km3Tcfo7XBEzoyMRP5IsNj3dKolI0pNz0MvQDfZMI1
+	 c+ptN8Y4sciE5l22X3qvnsi4WeHhTN7/ltDeG7EdbRR5gqKkErae8B4UiOXfnHoGwT1Zu
+	 umWm3DryFhvRggbwuYaClXTaNgrGsNJCXCKyHIBIkB0/+hOegpWUbLwr65zzxVjKLWXB4
+	 p7vf4tSXYPAGEGayA+lL8mf7/wYWLzG3pcsCuqTm3UmtGO5IO9DOwnL7J3Zs+IyL1yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559062;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=HrTmnVn7U4OlMphc99QbxeC2PJUAzXFam72jhNm0qL0=;
-	b=F/15R5lDHIws4eZl6epEhmWD2Ns1TSQGPK5/hSp1fUI6s/+ytLavThTuJxmZGRVKaaUQ
-	 ZRBn7ygkg9MC4JQPrrv3qHwuEqbU6FfwFT0C1iHQFITx29LD21TH2lka/nvUum7XwbPW0
-	 uhziK9EXOXm3cPXGjv9bFgOqjrABowxLY7gbRcUgUQMNbeV5ccZqPNcLWNVsJLbvjS8io
-	 nqaLJ7ert8ZBFoKeTO51VGPCIG0EDvlnby3aARb2tyc6+j4K3mT0Joiyy8i3HnjHu+6kc
-	 Z/crklHzE6IFhxuq5iPeQIoeXY0dyArRCwjD0ShthJuxOvH4qpYJZo9hXyFHzT9alUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562996;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=QjteC78O0I6vbejTIp773rLPaQ7SIKolEZ1R6m5sbfE=;
+	b=3LypM2s2SR+voQ8quj6ijv7i5yXg/bjAqhPTzWxL3YalirLC+kMWvCMryH/Q21rJpH53
+	 7TQGWs0+tPNxikCS1Ldc8mDWpzktlXRB/IejgxE/2U7diAE08OeCA4UtwL6aroZZOq/kv
+	 lHB1bn5qV1JnCHAkxdRmyb18qtjIBM9DA+ZHBM+4wwoYaVZaA3eU5i7MZBDXEPNxpjahL
+	 WgSM5Q0UlxtwKGAFzQsgKlfsHTDTrWDqUXFinoz2AjVI/1bxZWeYFntLdLkchh0mmHjKv
+	 DN79IxkRx5xXL8RQCacPYPZ64pKo3MOKq9MR9GLTf1aXk1ZEX85Y9wEuFmgkE0e4MPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gck7W1vO;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=yRhvoO7M;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40ED4606A69B
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 01:57:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40ED4606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9827E606A31D
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 03:03:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9827E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gck7W1vO
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b2f59de176so993920b3a.2
-        for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 17:57:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797559060; x=1798163860; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HrTmnVn7U4OlMphc99QbxeC2PJUAzXFam72jhNm0qL0=;
-        b=gck7W1vOEFfvVqbEnDuprYxYjB+/5bvjsnSqdKHaXymWSzlb+ufnO3SwwaPGPyy8wF
-         EsUgs7HqZ1FeaCfa6pVCzkPjmuIS5uXqgKO42mrrIp2E1pvfpHfOFX4++8Kkf4wHx8fC
-         OHmOVnjuyP1SykGFrJ/dbtheFaxYcS3jFZvUtqIeIOQ+3MtziETzLj0JzQl6RtEqvhqU
-         5QkkKc6tH2E1ay3gZk95y1Yj8kPFrFvcF/Zs84Kl//CmXEad4vDHXH987APAG19SnA4c
-         TF3YMjL876DLdmXO52yZME8orfN1Lrf8p00ULZXy+NPmijiXySi6+AWRg5vypec56UAh
-         S3HQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559060; x=1798163860;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HrTmnVn7U4OlMphc99QbxeC2PJUAzXFam72jhNm0qL0=;
-        b=kZseoapKUynmEOdHVeM4BoXwOgoyD5Qt1ffXCpxQFeCDq8ZxNDmrbyoHED9/GwGvSJ
-         wS8FLP6QhiFUzxuggJmF19Dlu6jQI++mw7+nNwDN10QBK/Xb2GaFUbMy8uelKBvMqKG1
-         Los4ONUSX2bj+Jb9WnQ7I5LYs3ac+Bt3cN4ugv2Y3VhKjb7BkcheI1HX4uQboQmehWpP
-         XI7BJ8VoZxzE+yznW9ssKUVaToGv5eDN7AHW9j8d+n6m1xiqg4aQ12G0fXTXd+0kvQV8
-         PSrX+ST9QBSNNma22gV0hgh9noFZ73U1FlphH3aR/VxtpO2SNRcaByjQuHAUPWRZzx9s
-         4ZPA==
-X-Forwarded-Encrypted: i=1; AL+hErF/sZq0WC3vlM5Mu4I+6p9MZh0mJ1bsIEvOyjiZBx93YV+rmRocEpI7eG1aBoyOYQiwcSrsMzGyLw5rBQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3W9tLRDlc1w/grLh6GADELHtYx/ssgXspNgivdh+Q0/8f9xHz
-	QbBgJq7yYCgtY+tzi826GBrE4oJTHykrA34bQFGMFQ4pfIv5IAGnUNd7qPLUlA==
-X-Gm-Gg: AZFdTZd95xh4LUo78uDOb3Ltp+mUk1U+rltZi7ZhXKDQhK64cBV+yvcor2WFQbSkN8m
-	m//nfOwWHk13IiIxzYr+VxJO3xkCYnJ24ceABFGnyywqk/E1DDo9eLuW9Dm4HUkUuDKiuO67V71
-	BtqtmuRFkiVcNfPOCGN1HZoT5LGyyLACExnEXTOKFf2f0V7SCEYQffC2QAshkgyIR8UHLyb1TGv
-	RTrhTak+Fn7RJ9rO7G5svwdAwcVlNbRZ2A69hjYseYgHrjJ1LJlpWFTNW+EGW+HzHwFYYUSe7+6
-	TZq5eONvkmkE1zcglHFd9GU6xXkFNSQeRMQGjEkjHUrqCS3ueajtBmNawLiHICApT6rEQ3G7fH3
-	o/nfGet1IvXZs8sk4hcx4IhsH9CvEKQ20Hw49XGIZ5TuRKTot4Z7jX7lQWuDx6J4u28N/N6p/EL
-	ZkMD1kGq/kRXrM1E/H68dnaiCFFfkgoUxpzAHheAwVzrsYo1Kwj/JZwv3KvAyBHxgE7El0s9dQY
-	Z2bzMc0G1YlLjsoCgQDKNBeHQiNDvcYIc32osDUQwMC1yOOsj1HSPeHlxARrBAsIKpCY91Fsd5G
-	BIhpMYCZZg3eQzw1Gqb9iIckb7yW3zHFgqHNGbANtJeYexcSQ47WKC9cWXoUOUU22jBegjU1UTV
-	Rx9/qWlKTuWL5dFHrRxK7IlyOiQkC25cwBtZPuOvexwyE3g==
-X-Received: by 2002:a17:90b:2604:b0:3b9:4b07:8b2c with SMTP id 98e67ed59e1d1-3b9701cadb3mr2925828a91.17.1797559060420;
-        Thu, 17 Dec 2026 17:57:40 -0800 (PST)
-Received: from [127.0.1.1] ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b970a5a0dcsm6076548a91.3.2026.12.17.17.57.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:57:40 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: sashiko-reviews@lists.linux.dev, linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (xgene) fix teardown race in xgene_hwmon_remove()
-Date: Fri, 18 Dec 2026 09:57:37 +0800
-Message-ID: <179755905719.2804281.14699519890138512172.2804281@gmail.com>
-In-Reply-To: <3535d392-0cfd-4149-949e-4f7730798a9d@roeck-us.net>
-References: <20261217142621.2183503-1-shunsheng1218@gmail.com> <sashiko-outbox-275495@kernel.org> <3535d392-0cfd-4149-949e-4f7730798a9d@roeck-us.net>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=yRhvoO7M
+Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	by cmsmtp with ESMTPS
+	id eGhvx4ytu4vCDeOFQxbqr7; Fri, 18 Dec 2026 03:03:08 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id eOFPxB9sEdTimeOFPxbSW9; Fri, 18 Dec 2026 03:03:07 +0000
+X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b24a26b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=GMiwHtF0eW4VEsjMHzsA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=QjteC78O0I6vbejTIp773rLPaQ7SIKolEZ1R6m5sbfE=; b=yRhvoO7Mp8mG
+	mbfxYBRV2V5VOim2+CUrSbnYUkN1S0sRqFOcHWPSATPVSXQIVVXMijM7cAw9Lp71ch4eFq/0TyIAh
+	rysk44507CXm2Ln0HeX+dilDLPoKgcJHx8P9mpscasI2xfUAc66oVDtiKRiT6kPlXUV5rh3zK92Sk
+	aTnYvq5hZA0/T0El1ljnKQihE6oHiBqqn/OTYkc3T6nen/RLXsIGzhJbTYPNUHhR6FHBtR/YflTCF
+	ffv5XgptbN7ZC6K01jG0mKykxzC7/wFydH2USXFr2gcEvgJJONNgZFd8OQClf4d13Rk6m2x/6h43U
+	0TfFlfTix40Jygp1fbm+bQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:41558)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xeOFP-00000002rkW-0gdZ;
+	Fri, 18 Dec 2026 08:33:07 +0530
+Message-ID: <e04a6fff-f71b-441b-a494-94a28b7d8e3c@roeck-us.net>
+Date: Thu, 17 Dec 2026 19:03:05 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -99,31 +75,115 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] hwmon: (xgene) fix teardown race in xgene_hwmon_remove()
+To: Yaohan Li <shunsheng1218@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-hwmon@vger.kernel.org
+References: <20261217142621.2183503-1-shunsheng1218@gmail.com>
+ <sashiko-outbox-275495@kernel.org>
+ <3535d392-0cfd-4149-949e-4f7730798a9d@roeck-us.net>
+ <179755905719.2804281.14699519890138512172.2804281@gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <179755905719.2804281.14699519890138512172.2804281@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xeOFP-00000002rkW-0gdZ
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:41558
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNs7JgBhAkN2LeftUehpv7Sw2wkIHrRxDtwk8hbkLH/7iVjps3clrhWOmnGK7sD28OTlo+JoXaOsDyzlkCIjS+AWPcx1KdnQergawBIhlL4aJRdmGDJn
+ MYHfSYQyYOUYeNmV6ry1QJzuStzeeSLuYhnZUaIxnK7NAfB+nrhE5f5dhabdcVZrcYrRLLhfoLZnZEFp+evHVYhMsDBcW+5cW6U0uoHHM4xltBERCdodCM4c
 
-On Thu, Dec 17, 2026 at 07:35:21AM -0800, Guenter Roeck wrote:
-> On 12/17/26 06:36, sashiko-bot@kernel.org wrote:
-> > The teardown ordering bug has been present since the driver was added, and
-> > commit cb090e64cf25 ("hwmon: (xgene) Fix use after free bug in
-> > xgene_hwmon_remove due to race condition") left it incomplete.  Should this
-> > tag be:
-> >
-> >    Fixes: ed42cfa881e1 ("hwmon: Add xgene hwmon driver")
-> >
-> I agree.
-
-Thanks, Guenter.
-
-Agreed. I checked the history again, and the RX callbacks, work
-scheduling, and FIFO-before-mailbox teardown order were already present
-in the original driver.
-
-The correct tag is:
-
-Fixes: ed42cfa881e1 ("hwmon: Add xgene hwmon driver")
-
-I'll avoid sending a v2 just for this metadata correction. Please feel
-free to adjust the tag when applying the patch, or let me know if you
-would prefer a v2.
+On 12/17/26 17:57, Yaohan Li wrote:
+> On Thu, Dec 17, 2026 at 07:35:21AM -0800, Guenter Roeck wrote:
+>> On 12/17/26 06:36, sashiko-bot@kernel.org wrote:
+>>> The teardown ordering bug has been present since the driver was added, and
+>>> commit cb090e64cf25 ("hwmon: (xgene) Fix use after free bug in
+>>> xgene_hwmon_remove due to race condition") left it incomplete.  Should this
+>>> tag be:
+>>>
+>>>     Fixes: ed42cfa881e1 ("hwmon: Add xgene hwmon driver")
+>>>
+>> I agree.
+> 
+> Thanks, Guenter.
+> 
+> Agreed. I checked the history again, and the RX callbacks, work
+> scheduling, and FIFO-before-mailbox teardown order were already present
+> in the original driver.
+> 
+> The correct tag is:
+> 
+> Fixes: ed42cfa881e1 ("hwmon: Add xgene hwmon driver")
+> 
+> I'll avoid sending a v2 just for this metadata correction. Please feel
+> free to adjust the tag when applying the patch, or let me know if you
+> would prefer a v2.
+> 
+Please, if you don't mind, send v2. I am tracking patches in patchwork,
+I can not currently apply patches because the commit window is coming up,
+and I am getting buried in patches thanks to the new world of AI. That
+means I would likely forget to update the tag, if I don't forget to
+apply the patch in the first place because it has comments attached.
 
 Thanks,
-Yaohan
+Guenter
+
