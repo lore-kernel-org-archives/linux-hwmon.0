@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614017;
-	b=iro9RpdLdAA30Pw3a6aRG12xM2UpqzoDcrKcDbUf+Y2HZQaKUGBl4KgjtbpxpeDaS9AT
-	 jt+4GMAvgoZsnDQxiAk/32HflCTcCEpkmX1pBA1o9Jh8jw2PkqI/gXi3RFNkknvw4t+xa
-	 dUxeg6zv7R8p2rJbU9Q78M80DYJPnoZs/blXcPnIhjWK2hN3w8hHyoZtauc+xf7+n8Ofg
-	 ozSYIAq1mnr+YF/gTRKcmakyt/uUBDqNfaZmO2AZo8TqGPWFWlBe3skyAKxl7n+0hzEma
-	 VcILre7KbYQu9XupR3u9tgS52m3/ZPC9BGVxu2G2lUKYDR5tXHj2tYwHiL4UPYR28PA==
+	t=1797614314;
+	b=xToSxIoDOGpjjtR5CJTiKRPhdbxkYvyUEJhjx6EoJx8JSxqHiFnl/ONjp6+VFXECXaQo
+	 Li28zgyRPg93fytlP4Y5Z2tjZQyu4iAFNghO1x4Puo//aIYuhYeNP62kT2YuGRcKPTagG
+	 VJKXX0A+F1OXS/cyAryAX30l7ubObsodKiSstZfnKCK1m70sHEcd0NqarzVFhmhx8NhaS
+	 VLZqrmScYWFaZSSKhALREo5v/6Ubm2c80Hbev8gUwPRhzI9ouzesyY8USoc6PS1l/kdJG
+	 CKjE/zoBMd0Z0pd55qpZLiqTXd8aDNtNwsToh9eKm0VvCS3fqnHMDp7Hg8HJBjaEVOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614017;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=3KVfu+gxgVrK2Me85NgIOHOKKc2/Q1xbsfutZn2/Viw=;
-	b=UMrks3ROgcBr9HTK3SS4Lnzl3qB0cvUo6A3uaMUR2SpA5HOFOvdVWeb2KAx5ZIQqxFiO
-	 7LFWbOc2OtvBcTyrXtIHjUWGXZGmE46V+mLIxzIIJ1r94h2ubeU2EML7+BxwOeZobmFrm
-	 mVtRnW51evv2GtW59oGUHvWJx8buTMPDwfVCW9OdS/EnBpZY00w/0bdyUOTH4QGIFGSRW
-	 cEbspwD29oP1Fzc1B1sgtDdwwj/Wm4VDwE5+sBYdFibhcaX/tVSVeRgB6CEdtx+Ip54kX
-	 pCmETnmL1Hio8dM37E4GRa+LqgOHkELhsSygZjIFn6zm2FuhC8DXu/YnFJMF1s40c0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614314;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=RNY5wYQ2r1+1wMvqDSm2UzhKMIYC0dsQppZqwXjUbMc=;
+	b=NS6Hdk0/i5IPwDbqFyV8s4FEqJcLtxvWpiVH1A6pLAuyG0+llm6hBUHjzpIOA9ueP3OF
+	 8QqJ7GNI26oGFZjMKTK35ILpu5BbB9C2L/RTUJV9Wm9RvqtFFoThHh/a/I6Kjwmp4q8/x
+	 ppOBUp7ORs4k/NxCnptX6mpJW2SdCu+DE8GzAJJF/voLJuMaKF5d1fTZojsdw3Uj4NqK8
+	 o666kQAsa/JW0FJAapHyNoZipVdn/pYRAoHq1LJYd/yCAI51r+56QwJYxlJzEHLp0hsFE
+	 RviOpYhjSQsZHKjbFDUq1XQhZ6CX5GVdf7lALh2hmDu7Ph0hJ8xR5PTIB2vV0z14Dvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=kQkXHYLU;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="b/w8mnUa";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3A3606A333
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 17:13:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE3A3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3313F606A68A
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 17:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3313F606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=kQkXHYLU
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id eSsmx7IB9VK9UebWSxTGCI; Fri, 18 Dec 2026 17:13:36 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ebWRxI1Uzkya2ebWSxQ2pU; Fri, 18 Dec 2026 17:13:36 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b2569c0
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=mp6FTGtmdWrWVsVYfMYA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=3KVfu+gxgVrK2Me85NgIOHOKKc2/Q1xbsfutZn2/Viw=; b=kQkXHYLUO3Jp
-	NeStiuPI14L1trzUbbZwTHL2kKPG+aICqn64egBb0qOSmv2k78xxd4kQvJwAaHq6BypCUC8lpMcXc
-	OetTbGQ8xCFLhMQffvmjBpZWVLfslZaIr/PbPQ+VpqPXdFW9s++dnPoxstQ1b7ZwqpYlLVmAw6NVl
-	qrNBvR/oCsbKt1z56WX+uXoArP27IJwZgEeWjYQAXxp0aPpjiSUr0yypdtMjSDQ7KaiRVgK4zjY69
-	6uWYBpgk7vdit3KM6df9FHhN7MjmiGLP0nl24X1cjXwyZoullPfR6aATh/nw4wr1u5uLuhVMqME4x
-	l4V9BovBVyvSAuBSHoqArQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57110)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xebWR-00000000sUa-1xSV;
-	Fri, 18 Dec 2026 22:43:35 +0530
-Message-ID: <463f9cdc-de25-4bf5-b03a-53d2ab91639c@roeck-us.net>
-Date: Fri, 18 Dec 2026 09:13:34 -0800
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=b/w8mnUa
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso20753375e9.3
+        for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 09:18:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797614312; x=1798219112; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RNY5wYQ2r1+1wMvqDSm2UzhKMIYC0dsQppZqwXjUbMc=;
+        b=b/w8mnUaj9bbOhdg+xEsvd3W8mDV3pEwOUaewiqcHOUiQ3AhFv2YHxqzl3mVpbC0qj
+         1xRRN7D8Tdv44ydgeaYq6wU5ft/raGrKEPTh53FsbCWauqthjE3YiTnkey0oWQqGd8ZL
+         BxwBO6THCny7OXEzk5ZhZtD517+4k5uarpeq8zw1yI6X+a8cg58vXRNTtqFpqvIN34IT
+         w1S3Rw0heOQB14NR+TzFPmwc88Re9GYm5R9qeBZKThDk83u7oQ3oVoNeua9kxFS8vUjJ
+         uhNb2IzNBb1Nr9j0PjEFEDJGANbcLedogdPFvj9NYcRcbQUdbsVcpLleDoLirOwfaLjZ
+         R7mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797614312; x=1798219112;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RNY5wYQ2r1+1wMvqDSm2UzhKMIYC0dsQppZqwXjUbMc=;
+        b=f13RDoAsIFliz4PCIuNGZX5RVLmoR7RcKYETYBtiBvZzd6Og6dLh8mBVOs7R8MFD4v
+         69bcFOm2JnKkPf29pqu0dO3Dbw/FiKJYKeJ+/BovuHAzQPA8nDPWYHKZDhZ08Obv6Tyo
+         ewHbwdbKMt35pNMDYVTNRsw+mfZUNRkKgI2eTN/VK0L7Lg7CdX79LdUu6b++tY06fBml
+         K2duL5YzEuWiF8gBRVlvOgSXJfe3aVgLYuIzjoch+gqQiHYzZ9hOzpelzFvcOmzbsIva
+         L1ka+odRMqX6DQVkEh/qonVXBtqXYQXXDMj55AzUH1Gl/XkLk7Zf5hj/7ZYVenkJjmvI
+         XA0A==
+X-Forwarded-Encrypted: i=1; AL+hErHSgHWiYbtv3rkFLgby3+sAlGkhOb+BcB7DHdTAT+o5Em/670h+kj2m7wRgRkXcR6ZFFjPcsvEqn5IDag==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFl1uce1wDxgVmi1uY2+wa94Bz6GdNX1LbAMJoN6W/hwJ7LLBMp
+	rPbZrCbx6bBuTK5+mP4MNmMP5QrcBUeo1gcfLVhnUUvAecSlezy6RlvBabVI+Hg1e7s=
+X-Gm-Gg: AZFdTZc+Ykfd6edrctQm1qgr5Z7KxIuKLZu5GxllircA9L4TAe0vzNm7xyqgL9RVKoJ
+	X8OLB5wlxSTlLNT/5BCYBw8b0uZ1MhBnnfscauk5HJlCavkIB0DmtPY6yNPmBIB9rthb4Y+C8sH
+	P7WU+SyFWbcG42vVlcdupN0PnYaxKXxiVQZJoBCFIx8ER4Ol9sCBjaZTna8ScKTZR6ZNeafW7qa
+	QuFprle3Y8lj+OHQalmBKxc69t7XfoaAGC6nMUxjAgwhzXmbxdAoIsKA2ljKy5w1lenOtK7qyTN
+	caaJDFI+0JTC2havAuMLOjSI+By1QkXjm2cX4EuJlFPu81i7mrwh9dk/F6sXXSN9Ec4SZgJRtst
+	vSCKvyYmt1v6eiKBDLXbWnWn2EJ1gJNK5zU+mHfqMpoWnV/yMaMq809VkN9S01V7HT/8TLeK3Ty
+	eJBgyuTL9YIjpVB8x4TXPIQLV+I5gEHp6BGZe+7VLc+9bSHbV9sjcICdDZmDfbNI0100r/Anc6W
+	AXCzMdCo3rjJGhZF525LoSJX4wyUti1wm4L8v11pZdwy0xWnc+xG37A6mR1PA5oK8Jdn/zj1TeC
+	K9DHSYV8qHc2/k/hVy1Dp3tR0l+zXNAGwNbA7yMaCfcX8cLyE54wmwLAAuOnmwVITorjSwFesGc
+	7K8KNRBu4/NnVrd/YBFJE7iQ6q85wGwU3zifZ4Q==
+X-Received: by 2002:a05:600c:1989:b0:4bd:9057:57c1 with SMTP id 5b1f17b1804b1-4bda5ee383bmr50399465e9.1.1797614312556;
+        Fri, 18 Dec 2026 09:18:32 -0800 (PST)
+Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec9c60c76asm10541543f8f.6.2026.12.18.09.18.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 09:18:31 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:18:28 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: michielvanbeers@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
+Subject: Re: [PATCH v3 2/3] regulator: Add Maxim MAX17135 driver
+Message-ID: <ayVpQGGG2SibpSlD@monoceros>
+References: <20261218-max17135-v3-0-812e15abee9d@gmail.com>
+ <20261218-max17135-v3-2-812e15abee9d@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,115 +103,46 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] hwmon: (ina2xx) Fix INA234 power LSB factor
-To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
-Cc: "linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>,
- Jonas Rebmann <jre@pengutronix.de>, Ian Ray <ian.ray@gehealthcare.com>,
- Sanman Pradhan <psanman@juniper.net>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261218160926.1140775-1-sanman.pradhan@hpe.com>
- <a6cfbd99-fcba-45fd-9e96-1be8d53a00dd@roeck-us.net>
- <20261218165823.1142800-1-sanman.pradhan@hpe.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218165823.1142800-1-sanman.pradhan@hpe.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xebWR-00000000sUa-1xSV
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:57110
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 5
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfDUnobtcm3rDitdJd9o45yDturpE5amZqAB805gaR/QAQoviM18nD0H1PbkXqDxAJmnO3IsTXkySTNu4PUWdoE+V55af+ckQRb6euaiL5l45oKk1NEEV
- D9Yt1xBNZkFByzWFBzB8U2FiBI0/Z0eNnpEYgRr0fysAsKbdxcKBMhDVdJfRvHe4zp3LFCmddhs/YdhCMaU/bsJI4rekvmBt1PthXj/jMbtfw422RUHQHcZD
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="5evzia5wwgdzzyt6"
+Content-Disposition: inline
+In-Reply-To: <20261218-max17135-v3-2-812e15abee9d@gmail.com>
 
-On 12/18/26 08:58, Pradhan, Sanman wrote:
-> On 12/18/26 08:54, Guenter Roeck wrote:
->> On 12/18/26 08:09, Pradhan, Sanman wrote:
->>> v2:
->>> - Commit message: power1_crit instead of power1_max, and mention that a
->>>     value written to power1_crit sets an alert limit 16 times too low.
->>> - Commit message: "now reports" -> "currently reports".
->>
->> Sorry, I seem to be missing something. Does that say "I am deliberately not
->> fixing a bug / introducing a bug when writing the power1_crit limit" ?
->>
->>> - No code change.
-> 
-> No, sorry for the confusing wording. The alert limit being 16 times too
-> low is the existing bug, and this patch fixes it. "No code change" only
-> meant that the code is the same as in v1.
-> 
-> Writing power1_crit goes through ina226_alert_to_reg(), which divides by
-> power_lsb_uW, so the same power_lsb_factor change fixes both reading and
-> writing. With the setup from table 7-4, writing 100 W to power1_crit
-> currently programs 625 into the alert limit register, which the chip
-> treats as 6.25 W. With this patch it programs 10000, which is 100 W.
-> 
-> I can send a v3 that says this in the commit message if you prefer.
-> 
 
-Please do. Maybe something like "Set power_lsb_factor to 2 to fix both
-problems", and clarify in the version log that the current code writes
-the alert limit 16 times too low, not the new code.
+--5evzia5wwgdzzyt6
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v3 2/3] regulator: Add Maxim MAX17135 driver
+MIME-Version: 1.0
 
-Thanks,
-Guenter
+Hello
+On Fri, Dec 18, 2026 at 11:22:04AM +0100, Michiel van Beers via B4 Relay wrote:
+> +#include <linux/i2c.h>
+> [...]
+> +#include <linux/mod_devicetable.h>
 
+Please don't include <linux/mod_devicetable.h>. You only need
+of_device_id in your driver and <linux/i2c.h> already gives you that.
+So there is no need for a replacement.
+I wonder what made you add that in v3, v2 was ok in that regard. I
+didn't spot a reason in the cover letter and the review thread for v2.
+
+Best regards
+Uwe
+
+--5evzia5wwgdzzyt6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslauAACgkQj4D7WH0S
+/k4czQf/X13U6ff8XeCHJu/LYfUnLodRA2reBvWWK9YCTYFUeUUcUqYUsINGW7Au
+RB7ilAbOEYu+F64uzVxUBkxs4+ZeOermGZVQOxcIBnrqXmOuQkcGL8iO5Y65gb1L
+eWV6NYMvEkBf3M2IlZVOfefo+A3xGJ/TqKLntz8Xm923Xj5g0g55zl5ZqxBW1MnY
+VVanhlsKxVoXbATNFLDZsdxY797oemxzIQbkKuhbvEU5h96Iuk5f5NEfCd5pe3iL
+JHzri5W+H/5y30z2SlJ2TYAHOf+p8jQS9okF7wRq+H/gCvV+IVW7rv850dcu1RSO
+BXrRZ/gXodwwACYe2gBLTBaBGosRJA==
+=3JmL
+-----END PGP SIGNATURE-----
+
+--5evzia5wwgdzzyt6--
