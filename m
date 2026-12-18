@@ -1,71 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797562996;
-	b=nez6I64fRheE/G6eD2o1rC1AaTpmSerc+y8nM8Ey6J5OJKSN2hMxXMCnks1RnS8PXaAJ
-	 L7coLGDzIxAsrcMh9+7PjeWyEK6km3Tcfo7XBEzoyMRP5IsNj3dKolI0pNz0MvQDfZMI1
-	 c+ptN8Y4sciE5l22X3qvnsi4WeHhTN7/ltDeG7EdbRR5gqKkErae8B4UiOXfnHoGwT1Zu
-	 umWm3DryFhvRggbwuYaClXTaNgrGsNJCXCKyHIBIkB0/+hOegpWUbLwr65zzxVjKLWXB4
-	 p7vf4tSXYPAGEGayA+lL8mf7/wYWLzG3pcsCuqTm3UmtGO5IO9DOwnL7J3Zs+IyL1yQ==
+	t=1797563708;
+	b=EHuTJdB76gj1ELZVQ1SYUgZq+tJJ4c7Fy2fdToubM9WoLb179WiC3F4p4Kk9OrOPYHaf
+	 GVvFhECJF1VeOBd3snUj8vqbPm0tmICMlBT0CCWmRKVDAVdLl6KcYO7NLPbXrY2a2K6pa
+	 XcOzmCBV9px8zLTjjSqlcGCnMWFuCWkjuaEtcLtdSneaNyj203Zel/JHPpf+PBuWPWmhc
+	 mVq/bUxP64XUUeotZy+wQ0oXuF7WIHl57GWwrXSDa17S9mdWVMG5Cvp5EKzWwkzW5A5/w
+	 ZSYTmQP5UvxzwR+Wrux/+0a5V7I9HzJ13u6ONQZJF+njc48BDcTZQZ9bhzp3ymfwi4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562996;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=QjteC78O0I6vbejTIp773rLPaQ7SIKolEZ1R6m5sbfE=;
-	b=3LypM2s2SR+voQ8quj6ijv7i5yXg/bjAqhPTzWxL3YalirLC+kMWvCMryH/Q21rJpH53
-	 7TQGWs0+tPNxikCS1Ldc8mDWpzktlXRB/IejgxE/2U7diAE08OeCA4UtwL6aroZZOq/kv
-	 lHB1bn5qV1JnCHAkxdRmyb18qtjIBM9DA+ZHBM+4wwoYaVZaA3eU5i7MZBDXEPNxpjahL
-	 WgSM5Q0UlxtwKGAFzQsgKlfsHTDTrWDqUXFinoz2AjVI/1bxZWeYFntLdLkchh0mmHjKv
-	 DN79IxkRx5xXL8RQCacPYPZ64pKo3MOKq9MR9GLTf1aXk1ZEX85Y9wEuFmgkE0e4MPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797563708;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=LaMYqoYxC8V7MThznmze/hEurbOqG9UKM5CzjIYVfSk=;
+	b=JJDL2fFgoqDHu8V0yA6Hu5pzGhTA4U9AtdbBjzxobkFIEYZoN9pFv5StOe/A38Iwda8P
+	 X9O5cwfG7Ad6UksfRtprCYmNXhYu9knJYfuAQOiIpCpaSTxAhVysefHz9GIWVVwNg7m5d
+	 QKfgxs0rrOWFKkf3kLaekFuBxN22KHaaMO4wEY3r1jZIx0NeWR6MZhocrS+PJry8ja8+/
+	 ffEh2VFICP6XyXO8SPcO6USc02fSh2W1syI9yg0R8H1H5dUcq4gz2c/BZNl6QzfcF+SlF
+	 zUOe5Z7zUFuMY+KDNvAyguLxYLwfqJRzrYG0/DaKK0iDcJs3Tkg9FaOroKto2QnknCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=yRhvoO7M;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GHgvh0zl;
+	arc=none smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9827E606A31D
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 03:03:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9827E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B9F606A31D
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 03:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27B9F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=yRhvoO7M
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id eGhvx4ytu4vCDeOFQxbqr7; Fri, 18 Dec 2026 03:03:08 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id eOFPxB9sEdTimeOFPxbSW9; Fri, 18 Dec 2026 03:03:07 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b24a26b
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=GMiwHtF0eW4VEsjMHzsA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=QjteC78O0I6vbejTIp773rLPaQ7SIKolEZ1R6m5sbfE=; b=yRhvoO7Mp8mG
-	mbfxYBRV2V5VOim2+CUrSbnYUkN1S0sRqFOcHWPSATPVSXQIVVXMijM7cAw9Lp71ch4eFq/0TyIAh
-	rysk44507CXm2Ln0HeX+dilDLPoKgcJHx8P9mpscasI2xfUAc66oVDtiKRiT6kPlXUV5rh3zK92Sk
-	aTnYvq5hZA0/T0El1ljnKQihE6oHiBqqn/OTYkc3T6nen/RLXsIGzhJbTYPNUHhR6FHBtR/YflTCF
-	ffv5XgptbN7ZC6K01jG0mKykxzC7/wFydH2USXFr2gcEvgJJONNgZFd8OQClf4d13Rk6m2x/6h43U
-	0TfFlfTix40Jygp1fbm+bQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:41558)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xeOFP-00000002rkW-0gdZ;
-	Fri, 18 Dec 2026 08:33:07 +0530
-Message-ID: <e04a6fff-f71b-441b-a494-94a28b7d8e3c@roeck-us.net>
-Date: Thu, 17 Dec 2026 19:03:05 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GHgvh0zl
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-68093fbb824so1235571d50.3
+        for <linux-hwmon@vger.kernel.org>; Thu, 17 Dec 2026 19:15:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797563707; x=1798168507; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LaMYqoYxC8V7MThznmze/hEurbOqG9UKM5CzjIYVfSk=;
+        b=GHgvh0zlu+LHxYETjoAnc+cFe2UjZgK1euO1H5RTBnQzfi+xHCGakz+9wnxO4a1HUq
+         rdZbwlc1RK9XLwWCM0Vqbzcw1Z8TbIef4x5F+PDfci1xspdQPmiv1eCJ8KLBwJAfNj97
+         ayiuzVjIgEHMqP4n7h+toGTH2xHrGGVF7IylGHKFwL9ZyosoDMJ2XaPP19Qk1ywAYSqI
+         +4lfRWlcyMBDC/UgBwNsMv7KFoLsZ26KozxZfKV0xkz3xq8r0FtbMTt++A6/Lf4l68go
+         sJismEJ7OHvWrctGvAT898+Rzrjd45/Icv7z0ISxVChlGnI/0Gisg+Osambz4vfvyUQm
+         1x+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797563707; x=1798168507;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LaMYqoYxC8V7MThznmze/hEurbOqG9UKM5CzjIYVfSk=;
+        b=IcO1kpLf5JQBBUmswpgJVDYefiA1lXEFko3ejiW9Ew5GwB9ewtnlK44OEO5EvpNvrf
+         m0Xg5nwWg47s5tPlKU0OUz7Mqa9SEMoi9WtNFrACUyouoXLngJoCM6LYODeiURPbl+aP
+         7+m+4a/JrU1GjDDhH0fKbS4wAmx/7jjzBtWoK4AZb/q2XWVdT+G9EIqOzGmlVzAoctLq
+         N08UO41VfE9ljWEQb4Lar9UTJ9Aq8tMpC7g+/xb8Mv8b8xqmLqwdzdClbzpDGozg+tT6
+         BTueihStDhY2GF2B+zPO0y4DTatOP4GlqY4gnchqdTk+UKfmOKBpEEX6g5mhhsaL5OFw
+         Cdfg==
+X-Gm-Message-State: AB4q+uFufM6uQn9V1cc8KlrsmejDCVCMEg9Zv73ddW35xvk5uijd0FNv
+	L62M5p4y94LZb2hQX3PgA8xkq2yCJ/cNRajRmFLlSNqvy9QKKZi6cI79MhdFDEfPOlw=
+X-Gm-Gg: AZFdTZeUUi3/xFKbHEwiVh74bY/7u4sBcf5/otQsrFNfEmdtwtIagRipG97fegam+GR
+	Q84eRD3mb4kLxJiAOsNWY2cU1mPATyWlokGw76yu+tdHa/VAExuOqQFtvmYNV8xdjnma1BcrD4t
+	RW+rZSvpGHtnsVHcVaHRxvklzZY/zRj5wnkt7cmSANhTQhSbxHSEXGXeNaOqwS/F97sidETZtPx
+	11pvio4aZ+JALmB5dh2p/Bngggd2CeCx1n/knEmZseAkPojAYhasLkcRsBTnr4cj9RhFdZOHvTg
+	qKiFbKZdPpIYqJuo7YlkJAWDmPLsUJNb0CxM/gTgPUXkkikjzlIfy0f5hEGGe4LbuinrAZWQ8pV
+	0/TxDTeFZiptrrQQ1MVJu4M6xgLGDzyCZDSy9fQMZzJaO/KK2fO0r1tBjCBgSlwgVXWYq0++cea
+	2daYsI2u8aWVd1TiwAqjaWWJ0I1+PfPoeAP1bouDv0rFFa4rtnB62GZ9vqyviYN3yWZnzxe7fDD
+	GFz2bfxqbBcxo36s33z18zTHTpSqHb+nGw/vw9H0bwjXy14ZS3TVPMOakBSIgt4KoO/Tm45tf9H
+	dbp8VZT7GDVpVPi2t9qBxf8wvRnj2uF8Ll7KZcCYrV/GjIk2AzmcBKbuf0A6XQ2XbMHP9K9lTN1
+	Ku5iN5FI0/aZrEnPMcDxOuTf4rx5unAaVsf091Z7m
+X-Received: by 2002:a05:690e:b88:b0:67d:c588:e55c with SMTP id 956f58d0204a3-680bd374652mr1565940d50.5.1797563706962;
+        Thu, 17 Dec 2026 19:15:06 -0800 (PST)
+Received: from wimpy.home.lan ([24.99.5.57])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095361c96sm3933848d50.7.2026.12.17.19.15.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 19:15:06 -0800 (PST)
+From: Richard Ahlquist <rahlquist@gmail.com>
+To: linux-hwmon@vger.kernel.org
+Cc: linux@roeck-us.net,
+	savicaleksa83@gmail.com,
+	me@jackdoan.com,
+	Sergiusz Michalik <indivisus@gmail.com>,
+	Richard Ahlquist <rahlquist@gmail.com>
+Subject: [PATCH v2] hwmon: (aquacomputer_d5next) Add support for D5 Next flow sensor
+Date: Thu, 17 Dec 2026 22:13:12 -0500
+Message-ID: <20261218031312.133485-1-rahlquist@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,115 +96,111 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: (xgene) fix teardown race in xgene_hwmon_remove()
-To: Yaohan Li <shunsheng1218@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-hwmon@vger.kernel.org
-References: <20261217142621.2183503-1-shunsheng1218@gmail.com>
- <sashiko-outbox-275495@kernel.org>
- <3535d392-0cfd-4149-949e-4f7730798a9d@roeck-us.net>
- <179755905719.2804281.14699519890138512172.2804281@gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <179755905719.2804281.14699519890138512172.2804281@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xeOFP-00000002rkW-0gdZ
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:41558
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfNs7JgBhAkN2LeftUehpv7Sw2wkIHrRxDtwk8hbkLH/7iVjps3clrhWOmnGK7sD28OTlo+JoXaOsDyzlkCIjS+AWPcx1KdnQergawBIhlL4aJRdmGDJn
- MYHfSYQyYOUYeNmV6ry1QJzuStzeeSLuYhnZUaIxnK7NAfB+nrhE5f5dhabdcVZrcYrRLLhfoLZnZEFp+evHVYhMsDBcW+5cW6U0uoHHM4xltBERCdodCM4c
+Content-Transfer-Encoding: 8bit
 
-On 12/17/26 17:57, Yaohan Li wrote:
-> On Thu, Dec 17, 2026 at 07:35:21AM -0800, Guenter Roeck wrote:
->> On 12/17/26 06:36, sashiko-bot@kernel.org wrote:
->>> The teardown ordering bug has been present since the driver was added, and
->>> commit cb090e64cf25 ("hwmon: (xgene) Fix use after free bug in
->>> xgene_hwmon_remove due to race condition") left it incomplete.  Should this
->>> tag be:
->>>
->>>     Fixes: ed42cfa881e1 ("hwmon: Add xgene hwmon driver")
->>>
->> I agree.
-> 
-> Thanks, Guenter.
-> 
-> Agreed. I checked the history again, and the RX callbacks, work
-> scheduling, and FIFO-before-mailbox teardown order were already present
-> in the original driver.
-> 
-> The correct tag is:
-> 
-> Fixes: ed42cfa881e1 ("hwmon: Add xgene hwmon driver")
-> 
-> I'll avoid sending a v2 just for this metadata correction. Please feel
-> free to adjust the tag when applying the patch, or let me know if you
-> would prefer a v2.
-> 
-Please, if you don't mind, send v2. I am tracking patches in patchwork,
-I can not currently apply patches because the commit window is coming up,
-and I am getting buried in patches thanks to the new world of AI. That
-means I would likely forget to update the tag, if I don't forget to
-apply the patch in the first place because it has comments attached.
+From: Sergiusz Michalik <indivisus@gmail.com>
 
-Thanks,
-Guenter
+A flow sensor can be connected to the fan header of the D5 Next pump
+instead of a fan. The pump then reports the flow speed at offset 0x59
+of its sensor report, in dL/h.
+
+Expose it as fan3_input, labelled "Flow speed [dL/h]", in the same way
+as the flow sensors of the other Aquacomputer devices supported by this
+driver.
+
+Tested on a D5 Next with a flow sensor connected to its fan header:
+fan3_input reads 295 to 301 (29.5 to 30.1 l/h), matching the flow shown
+on the pump's display.
+
+Link: https://github.com/aleksamagicka/aquacomputer_d5next-hwmon/commit/264d57c8811b
+Signed-off-by: Sergiusz Michalik <indivisus@gmail.com>
+Signed-off-by: Richard Ahlquist <rahlquist@gmail.com>
+---
+Changes in v2:
+- Use the original author's real name in From: and Signed-off-by:
+- Describe the offset and how the change was tested
+- Send with git send-email; v1 was line wrapped by the mail client
+
+The unversioned resend on Dec 17 was sent without a changelog by
+mistake, sorry for the noise.
+
+The changelog was drafted with an AI assistant (Hermes Agent) and
+reviewed by me. The code change is Sergiusz's original patch, rebased
+on hwmon-next.
+
+v1: https://lore.kernel.org/linux-hwmon/CAEEz9T1UZWa_VW4zRkokV2V5qU752wjY9Dmaui=yZ1Hs-iDQYg@mail.gmail.com/
+
+ Documentation/hwmon/aquacomputer_d5next.rst | 11 ++++++-----
+ drivers/hwmon/aquacomputer_d5next.c         |  8 +++++++-
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/hwmon/aquacomputer_d5next.rst b/Documentation/hwmon/aquacomputer_d5next.rst
+index ad8f85b..253d2a0 100644
+--- a/Documentation/hwmon/aquacomputer_d5next.rst
++++ b/Documentation/hwmon/aquacomputer_d5next.rst
+@@ -34,11 +34,12 @@ speed (in RPM), power, voltage and current. Temperature offsets and fan speeds
+ can be controlled.
+ 
+ For the D5 Next pump, available sensors are pump and fan speed, power, voltage
+-and current, as well as coolant temperature and eight virtual temp sensors. Also
+-available through debugfs are the serial number, firmware version and power-on
+-count. Attaching a fan to it is optional and allows it to be controlled using
+-temperature curves directly from the pump. If it's not connected, the fan-related
+-sensors will report zeroes.
++and current, as well as coolant temperature and eight virtual temp sensors. A
++flow sensor can be connected to the fan header, in which case its flow speed
++reading is also available. Also available through debugfs are the serial number,
++firmware version and power-on count. Attaching a fan to it is optional and allows
++it to be controlled using temperature curves directly from the pump. If it's not
++connected, the fan-related sensors will report zeroes.
+ 
+ The pump can be configured either through software or via its physical
+ interface. Configuring the pump through this driver is not implemented, as it
+diff --git a/drivers/hwmon/aquacomputer_d5next.c b/drivers/hwmon/aquacomputer_d5next.c
+index a0f6a7e..e2e11d6 100644
+--- a/drivers/hwmon/aquacomputer_d5next.c
++++ b/drivers/hwmon/aquacomputer_d5next.c
+@@ -158,11 +158,13 @@ static u16 aquaero_ctrl_fan_offsets[] = { 0x20c, 0x220, 0x234, 0x248 };
+ #define D5NEXT_NUM_FANS			2
+ #define D5NEXT_NUM_SENSORS		1
+ #define D5NEXT_NUM_VIRTUAL_SENSORS	8
++#define D5NEXT_NUM_FLOW_SENSORS		1
+ #define D5NEXT_CTRL_REPORT_SIZE		0x329
+ 
+ /* Sensor report offsets for the D5 Next pump */
+ #define D5NEXT_POWER_CYCLES		0x18
+ #define D5NEXT_COOLANT_TEMP		0x57
++#define D5NEXT_FLOW_SENSOR_OFFSET	0x59
+ #define D5NEXT_PUMP_OFFSET		0x6c
+ #define D5NEXT_FAN_OFFSET		0x5f
+ #define D5NEXT_5V_VOLTAGE		0x39
+@@ -331,7 +333,8 @@ static const char *const label_d5next_temp[] = {
+ 
+ static const char *const label_d5next_speeds[] = {
+ 	"Pump speed",
+-	"Fan speed"
++	"Fan speed",
++	"Flow speed [dL/h]"
+ };
+ 
+ static const char *const label_d5next_power[] = {
+@@ -876,6 +879,7 @@ static umode_t aqc_is_visible(const void *data, enum hwmon_sensor_types type, u3
+ 			case aquaero:
+ 			case octo:
+ 			case quadro:
++			case d5next:
+ 			case highflow:
+ 				/* Special case to support flow sensors */
+ 				if (channel < priv->num_fans + priv->num_flow_sensors)
+@@ -1709,6 +1713,8 @@ static int aqc_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		priv->temp_sensor_start_offset = D5NEXT_COOLANT_TEMP;
+ 		priv->num_virtual_temp_sensors = D5NEXT_NUM_VIRTUAL_SENSORS;
+ 		priv->virtual_temp_sensor_start_offset = D5NEXT_VIRTUAL_SENSORS_START;
++		priv->num_flow_sensors = D5NEXT_NUM_FLOW_SENSORS;
++		priv->flow_sensors_start_offset = D5NEXT_FLOW_SENSOR_OFFSET;
+ 		priv->temp_ctrl_offset = D5NEXT_TEMP_CTRL_OFFSET;
+ 
+ 		priv->buffer_size = D5NEXT_CTRL_REPORT_SIZE;
+-- 
+2.56.1
 
