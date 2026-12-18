@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619225;
-	b=iWSFZmlqs7TbtTFCkMlXBg1YwGE6/kmymAH7/UlAmtNEwb5lCJ0+rIEE2zpU5aeGIhCY
-	 MjspUOJjRykc1HFI+R0IgsHvw22YWswL3KQDMEP8WRYZpyd3nJToSNQhZNYt99A+Xw3dP
-	 KK0P2fHA+zyBHU+1LtxNdXKhCahBOT/+XL3VFCKx2YxlQBaQayh/9K2aE2FPsV+RqSBTn
-	 LzUcqfKphgBPtZV5CQQT6eFCNetkbQAOGeec8R3y/AjDMOKUDMulrJWueH2RGVJe+ERek
-	 4kKLa+MRZuQwAFCYQCY1YfovrVIuJPdjz7mA1muCxwCMnWn6mJZiTN4wgjnnfGz8qAQ==
+	t=1797619385;
+	b=bI8yVMetAl6qZX1Afq60KZzocpHE+7JZoCOUb8Sk5/JDBKXmeTEiqyRihUJ9sV/H+0bR
+	 y6Z6Nv3CnYeWrfayAn47CDZLX/GqFDX28qu8/KB+2VWMqwOqovI7y5t0WYyJFQgB0mwRI
+	 6XDZ1o2uFPjKhn31ELneaOr3oCHcqbkebHBOmyQynKKiWd+vrT51a3vHPm2iGTYb8b25Q
+	 GXSRUzIy1D6C41mNnbHD5cs2kvUht3YbYk1cWrwjxcpU7CgnACitvMWNkDw+2jLr5LaMu
+	 YVpD4r1Etf0PtqX4ADvdITHDU6azJr2zjZgk0Jfk4k24f7y6cAWyLqZUurSxB6VwZXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619225;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EPXNVyN+4/9zkGABLTUwY/kbNtKRhADLX5tshegd+IE=;
-	b=yLpCP9L7xZHsqfX/xJxAB5sTT2Jdb6utqcHfhJ4rWaUnZb29nG/I3fyMUpcUyMsaNmH7
-	 3kSVYFjLdp2weWzdo1ED3dkeutDrbLV7cSGBlBv4zktBbyPy8/9lY84gVB6AYsCmqduWb
-	 e2FgHeFBtcT8m6OoQt2CEdF2OvI4+3CEadq05Dt6kPHo+RyRDeA7nsKDcbxRxES2AjPC5
-	 OkcEmR7LUR94hZSowY5KcrOW25XDMRPK3qP8aBDDM1zVq4Q1bdi5ULRXefEyv3B03zB8J
-	 7tH4VvtAvW3sQHc1b+fKYhONxOLHKxNjIVi3UBR5PiwnvL/td1ttIwGTrcg5dz7SDCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619385;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=5LtCSgvtPkOronURr7RiSLvIvZU80HGCgjfRf7N2ca4=;
+	b=Dj9fyVbkOw6VnzhMgmAWHtbrTeKd4GMv9VfZ0zqzKVpUVplMrDZ0W3aa8oSfkOzh0u90
+	 NZNACcrKjDL1t6hnJZymwh62tq0/7UFCarW4tOYVCNtuIFGQjI81RtngVu6dIm50kE+WC
+	 aPz3fBqX1YBFLIZx3akVVvuVbt7oiQWj7Kkj5saX4n9Mqr/i5XeB8/LN1BI/az9xOsrgM
+	 YbcLvT0dWron5nFyJ/UvYPMV9EMiu55/nnOT4XoB8Tt5+PvD+gHYRCEDc6+eOxyxcqXv9
+	 PB2+kafn2ahIx4CQSHiSuNYb7Eb1v1mdAUB0R1fAinFdUvtg3u7nkf9AOX27103k/CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAqwvxnR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Zd6x0dFU;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29BC606A32D;
-	Fri, 18 Dec 2026 18:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35683606A32D
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 18:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35683606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAqwvxnR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A7A1F000D9;
-	Fri, 18 Dec 2026 18:40:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619225;
-	bh=EPXNVyN+4/9zkGABLTUwY/kbNtKRhADLX5tshegd+IE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RAqwvxnRgJ0CpSoywwvbiu+8zXkVdE3rxlxWpflvfZaoCXkjKNQC7JM1RC9/dWZTc
-	 fqLxDz6XLwKR0pm6omadItp6JEehw7Ua3nSbqK5hzSNDgVLUVE8uTD91tJiRhNns0P
-	 tFBuFrCaR4UjYR0hjMqJB4oQyplqjUJZ3jriPO1fQs3sa/b5iOaxxVRq99RNmIMfvi
-	 Xil89nLII3VfSxKrY1DJZFXolIVm4z7Wta6KXlG8rha0ZqPBGhKOmzIB//Bmi043Bk
-	 zuYMU/egalwRskMDA9QmsjboZSp1DERS+teTxYO3UQL+J/06xGl0Aug8av2wkyvu6F
-	 YgUcK9wl2DKvw==
-Date: Fri, 18 Dec 2026 18:40:21 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: linux-hwmon@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Svyatoslav Ryhel <clamor95@gmail.com>, devicetree@vger.kernel.org,
-	Sheng-Yuan Huang <syhuang3@nuvoton.com>
-Subject: Re: [PATCH 4/6] dt-bindings: hwmon: smsc,emc1403: Add Nuvoton
- NCT7719W
-Message-ID: <20261218-underrate-recolor-670719ed4418@spud>
-References: <20261217200924.989903-1-linux@roeck-us.net>
- <20261217200924.989903-5-linux@roeck-us.net>
- <20261217-supernova-matron-2e1f66459910@spud>
- <dd683bff-193f-4a5b-9bba-3f48e5575d8f@roeck-us.net>
- <7e6bb33d-ea84-4c8c-b696-fc84f88c1479@roeck-us.net>
- <20261218-acronym-plenty-0315b3e3f8c8@spud>
- <876ceb94-05de-4e89-a5be-25dc317a1574@roeck-us.net>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Zd6x0dFU
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id ecFPxNPyNAR1iecv2x60Xn; Fri, 18 Dec 2026 18:43:04 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ecv1xCcO9hDA5ecv2xIa0v; Fri, 18 Dec 2026 18:43:04 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b257eb8
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
+ a=NPZGcRrM1h2Md26sfBAA:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=5LtCSgvtPkOronURr7RiSLvIvZU80HGCgjfRf7N2ca4=; b=Zd6x0dFU8I3y
+	ov5vVVRdINqYAihhxaUIXw+HUxZERe/XYAaCa8qk782+GK2AdhZ2n0bxfrHEBv5g5VjKpBJcAjPP2
+	+Aeqyb+2LD/TBR0pXZvGvgoRgnLOI0dni5r6OP4iikCl3vLup+l7VBNqJTcoOl63Tm2JUOvFGll9/
+	8jl1cJEKdNKOCihFddlp9DOyFExa8Q5H/Rqk+Q0QExISNV7Y49LzqMu8dLROE9Uw0PqAwP/rCh5oz
+	GZ0BEzH+GHLVuBdEACRTuq1sutIWM7jMFwrpYFMRfGrxazKFDVDDUtFPXUwYC4K8MKChNwg9wCQ2o
+	+4dneCKzTsdObpKjrJiomA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39770)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xecv1-00000001Ylz-2Rw2;
+	Sat, 19 Dec 2026 00:13:03 +0530
+Message-ID: <197ebafe-952b-4969-a180-f2f85568cedf@roeck-us.net>
+Date: Fri, 18 Dec 2026 10:43:02 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -66,98 +76,149 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="KbrCQ4H96B1O5qE/"
-Content-Disposition: inline
-In-Reply-To: <876ceb94-05de-4e89-a5be-25dc317a1574@roeck-us.net>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] hwmon: consumer interface
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Andreas Kemnade <andreas@kemnade.info>,
+ Michiel van Beers <michielvanbeers@gmail.com>,
+ Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>
+References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
+ <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
+ <20261218174837.6881d91d@jic23-hlaptop>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261218174837.6881d91d@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xecv1-00000001Ylz-2Rw2
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:39770
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 18
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfKBpDlwUizFEQ5l+QuBkiY6DLKowRVvplBCSHekX2cBTmr/Bmh/JJTwcsVJk12pNKbwh/zOmRnZRxFNQw2DHDIAl0c+YpJcMncB4pdksKFe+ZeyazbWq
+ H19AABHzhmnTB2G6ikHy1mnWq23QHILEj7vdh+xgzwtY4pqwM64dVDy+DBmaEOvyBlWXESD47ylGIuNgLhS64IcvDtHyM9LBiv+aA0g3Zk0MbGlGchrEHMvX
 
---KbrCQ4H96B1O5qE/
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Jonathan,
 
-On Fri, Dec 18, 2026 at 10:38:40AM -0800, Guenter Roeck wrote:
-> On 12/18/26 10:22, Conor Dooley wrote:
-> > On Thu, Dec 17, 2026 at 02:38:58PM -0800, Guenter Roeck wrote:
-> > > On 12/17/26 14:17, Guenter Roeck wrote:
-> > > > On 12/17/26 12:31, Conor Dooley wrote:
-> > > > > On Thu, Dec 17, 2026 at 12:09:22PM -0800, Guenter Roeck wrote:
-> > > > > > Add compatible string nuvoton,nct7719 for the Nuvoton NCT7719W =
-3-channel
-> > > > > > (1 local, 2 remote) thermal sensor, which shares the EMC1403 re=
-gister
-> > > > > > layout for temperature monitoring, limits, status, and fault re=
-porting.
-> > > > >=20
-> > > > > Please note in your commit message why a fallback compatible is n=
-ot
-> > > > > suitable, or use one.
-> > > > >=20
-> > > > > Perhaps this is obvious to you, as a hwmon expert, but not to me!
-> > > > >=20
-> > > >=20
-> > > > Sure, will do.
-> > > > Here is the updated (AI generated) commit description.
-> > >=20
-> > >      Add compatible string nuvoton,nct7719 for the Nuvoton NCT7719W 3=
--channel
-> > >      (1 local, 2 remote) thermal sensor, which shares much of the EMC=
-1403
-> > >      register layout for temperature monitoring, limits, status, and =
-fault
-> > >      reporting.
-> > >=20
-> > >      A fallback compatible such as smsc,emc1403 is not suitable becau=
-se the
-> > >      NCT7719W has incompatible register access and data format differ=
-ences:
-> >=20
-> > FWIW, you could just cut it here, the detail isn't required.
-> >=20
->=20
-> I just wanted to avoid the "what differences ? Please explain" feedback.
-> But, sure, I'll drop the rest.
+On 12/18/26 09:48, Jonathan Cameron wrote:
+> On Fri, 18 Dec 2026 08:49:50 -0800
+> Guenter Roeck <linux@roeck-us.net> wrote:
+> 
+>> Hi Andreas,
+>>
+>> On 12/18/26 07:04, Andreas Kemnade wrote:
+>>> A bunch of patches pops up these days regarding EPD PMICs. These chips
+>>> usually also provide temperature information to tune the refresh of
+>>> EPDs.
+>>> Provide an interface to hwmon now, so everyone can build upon that.
+>>> That prevents people from creating iio duplicates or thermal zone wraps
+>>> like described in Documentation/devicetree/bindings/display/repaper.txt
+>>> To be useful this needs of course #hwmon-sensor-cells added at several
+>>> places.
+>>
+>> I keep thinking about this. I suspect it won't solve the problem that some
+>> people just prefer IIO. Those people will come up with other reasons to
+>> implement IIO drivers. I tried myself with a random driver, just asking an
+>> AI agent to give me reasons for implementing an IIO driver instead or in
+>> addition to a hwmon driver, and it gave me lots of compelling sounding
+>> arguments.
+>>
+>> I wonder it a better approach might be to finally implement a hwmon->iio bridge,
+>> similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
+>> register the driver with the IIO subsystem). I never found the time to do that,
+>> but now it should be quite straightforward to implement (or, rather, ask some
+>> AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
+>> access the data provided by the driver through the existing IIO in-kernel API.
+>>
+>> Would that work for your use case ?
+>>
+>> Copying the IIO subsystem mailing list and maintainer for thoughts/input.
+> 
+> First a side note,
+> One things that was always an aim for IIO was to allow for drivers that
+> only provided the in kernel interfaces. We never got there and it was never
+> entirely obviously what information would indicate that a given driver
+> should not provide the userspace interfaces. The bridge Guenter is suggesting
+> perhaps provides us with a use case where that would be desirable?
+> 
+> Even if not, I fully agree that bridge from hwmon to IIO should be easy
+> enough to pull together and if is opt in on a driver basis we avoid the
+> controversial nature of the dt-binding used to bring up the iio->hwmon bridge.
+> Ancient history but the issue with the dt binding is that it describes a
+> usecase rather than anything about the actual wiring.  The desire was always
+> to find a way to decided to register the bridge from what was wired to an
+> ADC, but we never figured out how to do that.
+> 
+> So seems like a sensible approach to explore at least.
+> 
+> I'm assuming that we only care about the polled interfaces so that
+> avoids a bunch of complexity.  Mostly it's going to be papering
+> of the differences in channel descriptions.
+> 
 
-My (misguided?) policy is taking people at their word when they say it
-is different :)
-With the note (and with or without the added detail),
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Thanks for the feedback. I actually ended up asking Gemini to implement this,
+and some 90 minutes later I have code which does look reasonable. And, of
+course, Gemini found and fixed a minor bug/inconsistency while doing that.
+I'll send out a set of RFC patches later.
 
->=20
-> Thanks,
-> Guenter
->=20
-> > Cheers,
-> > Conor.
-> >=20
-> > >      registers 0x03..0x08 (configuration, conversion rate, and local/=
-remote 1
-> > >      limits) use separate write addresses at 0x09..0x0e (reg + 6), te=
-mperature
-> > >      and limit values use signed two's complement encoding rather tha=
-n unsigned
-> > >      format, local temperature is 8-bit only (no 0x29 LSB register), =
-hysteresis
-> > >      (0x21) is 5-bit (0..31 degrees C) and applies only to critical l=
-imits, and
-> > >      conversion rates are limited to 0x00..0x08 (up to 16 Hz).
-> > >=20
-> > > I'll add this in v2 (to be sent after the commit window closes).
-> > >=20
-> > > Thanks,
-> > > Guenter
-> > >=20
->=20
+Thanks,
+Guenter
 
---KbrCQ4H96B1O5qE/
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV+FQAKCRB4tDGHoIJi
-0hyqAP4kRpanMIYxldWfqhLwEsS0pcGnjOvpKxnOZy6LMDp14QEA+OY/rU7/WdeL
-X4mbNdQtmVvHQJYTrrI2bUQExnHfnwI=
-=50rP
------END PGP SIGNATURE-----
-
---KbrCQ4H96B1O5qE/--
