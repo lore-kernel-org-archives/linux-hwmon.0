@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607762;
-	b=fibyywdiJkOX7aMoKYeQWpB2NHGEgYGWEVERj/V2GADq20NWKUWgWRKltXPXJHzSirCd
-	 BiAS88lt6P8I5q6T9Hy/ekAJMH9SBe+a8ZNEdCiaaoGw/WixjrPEtSOmmxWKmjUCgVzwJ
-	 rYdrE49A22c8Nzy8J1IMfu+BP262BWvMhIZxaBulrk+Q096/edY/jNpaxr+233twfPBvm
-	 pxCYCNvzrBG60MVPMjiw6DNk1ESMAXx/I0loFT2BNdLQ4FdQ4Mydme1+uiCS3Ra3CYSJD
-	 6mJAHy2VZDy3Mlx0AjKAz8hWGOJ8M7nzc6z8NwhcXPWSsDgXUm5lHcff0z0nZIbz9XQ==
+	t=1797607764;
+	b=Thf34qakO8VhP2WXR9x9Q6+XpU4kh0glR9OD1emv1POw1PeS6Tyo3BOXx98OroylDLV6
+	 8k2cMWdgQXWq6LcjfiQoYrxNk11L9zZDFxWnpFTPpmXWfFbVBszU/OWGoyE46111+/GMJ
+	 p6NIAplPEdU+FBr1ayaA52VhXEzy4x3Crxf7SU1cOD36Cd/dJOguO3DjHsCaQS/UbD1Tn
+	 Qj7B7HHoFA+qBBgVDcSPGwxBHoJDwo2+OdLt6XlLUrdQM9HEhah/5pxIlA8S1ZtOAqviP
+	 YU1t0leAR32iknzhY5J1Y0UCtpFfCgXxemaq5S1PZeTUh+vyIxBwhWONlFPmqXd13jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607764;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
 	 Content-Transfer-Encoding;
-	bh=BlYVhONY6tVdohwjgP5U8saALs4AiCQRZNM918bgZaw=;
-	b=2uXszmR8AfBxZJzEDUoA9t7tUa+YS4lR/Eam6IG9wlVS963F/kFppRf+XEuwrpRaRumU
-	 CwkPGokBAobGyzPevlhS0FxETLiqeUTheBGrsoxt9z7iP5GqU/z70qRjLhGWpEzOR2d7e
-	 ck1QH2rWHUGAgrAKyEsCHiAsaNncMH/SBTzHx5YOS43AvCv37oiFjoSJN2nq4ISkR7TVI
-	 wAFNH1Z3NBRZYmEmKhPboVxsOp+Bb93ofyFFoO5PsXnU0Tz4CmJJgr79lN8chXuCOMaCV
-	 PY6o2PVLlOTYHXfLREBkfXDyR+Oc3h0CpksKfB9xzlrD/0CC0bra+vAvM6UotaEz2lg==
+	bh=kTX4RdpiwvnWxk46lSEfdEw8/Ma7fzEX+kVa3w4DUao=;
+	b=UtAzuQCcpnNbOH/wl+rK7pU5PF9gonM7zd2C80a7F5SDPXRaBqn/EBQrsPxrYnGx44xl
+	 M9PS2hvFptj/sBrEYUu2Kcjj3wT3T04YwAj9XONIRPlz7ZbYRFFPK+AhJ5Q4V8v52fRHW
+	 AgCVq9PO4rxG5U5tH2hy/GNFYkO6W5BHvVkuO9xHhMpAUGEGtQSPsZRwJKqbXNJGbxtsg
+	 DF6MAoAh1ZZyQB/EfJX6ZwtgZUqwjsr49z+Lz8oEnyEG0CurTj3JsFH6l0OJwWsGcvdtI
+	 8P1P0kvIUZZhrAq+pNchMFk2r4qbJ1lqxQjrSas0v0EnQcsqi6zUpgozCTndLmTAYwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AyUQkpSm;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="j/4jua1A";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE48606A338
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 15:29:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFE48606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DD6606A680
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 15:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DD6606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AyUQkpSm
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso17883345e9.0
-        for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 07:29:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=j/4jua1A
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso17883875e9.0
+        for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 07:29:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797607758; x=1798212558; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1797607762; x=1798212562; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BlYVhONY6tVdohwjgP5U8saALs4AiCQRZNM918bgZaw=;
-        b=AyUQkpSmFQg3CKNkWa01BcS58di7jWuUCosf/x+OHpBBz79LiSb895IeFoZTfgKfxz
-         DhG76hO85OyZNsxHYwkTsN7rqCHEaqNDy4/8mA0PNPe026wlOFsIQtHvozt9UATS54UR
-         psHdWDZlZJ0lDAosTiBmjzMvnvN7l9zqWh5hmeJAd/Dp/P1SS3S0T1JByjhoGW5JLmHF
-         IsbeqQQCfFz+A2CojDs9CzZKemqo9QkpmY+IHQN57PIKOZwOkKsCjbDs/if3PAzInabU
-         Hzl8iEgdWpnByShS4KRJviYFsu6T2kyqHTlE6vfGG2CqzlpAsN4keob4llhy4YK0EVuc
-         zOPQ==
+        bh=kTX4RdpiwvnWxk46lSEfdEw8/Ma7fzEX+kVa3w4DUao=;
+        b=j/4jua1AAF3zseZdvv6KwiehTrwwr+zNy7m81Ll7Cae1fksjNltlZFGj7rqNAiCJaN
+         QPvz0/EKVoegp6HTt6MzhnPszrZhfrQtvSoGi6pHcSDkI/utEjagKKFKMYavIuJg+inv
+         cUrGFqwXqS1tjtRr0OCEtZbhsjIHa06DDFxAfhdk01hZwJe6ogRKo9P1fYGnXWD9j+u/
+         d+lLP4j6NBuevbfjuJa7pglXbAPMPUHoMd1Y7BVEfCiG+sT0CPneUrD8NH9xIGKRuj+1
+         c7A5/hduyVRFuIWZcOyq2c+2OZmKy/5K4Q2nEzjh0VMvHdQsgF3jVkaLVBLC0zt6hOvU
+         vi6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607758; x=1798212558;
+        d=1e100.net; s=20260707; t=1797607762; x=1798212562;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BlYVhONY6tVdohwjgP5U8saALs4AiCQRZNM918bgZaw=;
-        b=24VZcSYSHCeuRGZJ6aj9RBU/e4sj9Uph8vxrSY8iVmbO9xtdbb2fMBsLzaIMGP4FFQ
-         sBjP0l92LXRxEqF3JpzTKGcjVfVVw7TXmuJPbbLn7/jBUkjCiwMDrQqHcflXexPM+oTe
-         xF8P3BQLVBbE8TLxcP+8BeBEIkHECjtk0f7jJfBdhF/iqN8TOqu0yueMeVyXTt7cTg9Z
-         8TJyr7ksZxPAA1wkvtgfy3EY/32hYKWCO8wjICMJamcz6p5ZDUNOhI7Vi0/aIhRNfu8e
-         BnH9VMdiyy83z9mWECqXwYS/0qBDR/X0tg+Iz/fW6mvdsaQveEWrZ3U7yw/9TXIn+frf
-         4ZpA==
-X-Forwarded-Encrypted: i=1; AL+hErH4BaDGcBWiZYN30+a7VAgGrK6LlHyHVCNJr55zJwNxiW+sq/cyYMjcuf9HlrR5dZ1E+sjOD2Hpc6fpTw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEp77i7ZZCSSseRAtQVYNxPjJMdoJ7zYo+5qwPuZWKZUtLXvdyS
-	onHziiAZiD3rXiSAX+Ga9fke4drnZ2wxcMoDZfNPb8OOBxbTLIgboZNFuwzdw+eDDj4=
-X-Gm-Gg: AZFdTZdbqW/3i8CfyCSWgRP082ARY/+Mx4/vYW92CkyMAVg2I5sJW8mXqUfAj+Dvtk9
-	64fRLk76KNT1KgKhrrHfWBG+IMGl4nibwLG/jwRGvr1n2omspHCp9rgLodekg1ms20I4Lh89CtD
-	2EV3Xlu/YN+v5lby2nBimBmMv0RzsyGUzQS2xIMY9J/IKKL87NOiLugndjOf7M52y02H5vJ7MkJ
-	qtCwPOo7h712R/pe75dh4Rl392zTXhNRjUKAeZvYFUnSaIPUui0GwK0U2dBChga2v3ehgJYYIZH
-	Obl9WudIUHt2QjQZ77H4ubykfCl39Vg2gNGCJtINnos2Cbtk8EhMVDcI/li8pboeqd9qkrJ3Vpz
-	TNNcMLucTnblzpwJaowFHjxrOSixBjm0xu8j4ku9JkSQkA5TfsA4Pb/V+Sz+0cljddaPq0+O9Zv
-	IrYQjbf60koEsmKlH9hOLVgNLO8Ux3TPMbuvP5gFH2PVcwM9cNIMa2oMU5Qh8YGRYAgJzuCqmXf
-	YBM42ndXWktkrDNtadop/lKq/sWMDQ2xrrY9IMUfmunLt/zC0mfJKhjT6HtGHdtP/1O3TVnGe8M
-	/l5EzAX22B90X/aMr8EO5UpI7mCUAFKe6yQppJ28SVgczsvRq9WtBXgIry8hqVJinlrz81A/5tn
-	v3qWuoOlAVj+b0V/dYK0TSqvI4ZQI2yHhVyAjiA==
-X-Received: by 2002:a05:600c:a086:b0:4bd:a6ff:a2c8 with SMTP id 5b1f17b1804b1-4bda6ffa53amr42025655e9.7.1797607758386;
-        Fri, 18 Dec 2026 07:29:18 -0800 (PST)
+        bh=kTX4RdpiwvnWxk46lSEfdEw8/Ma7fzEX+kVa3w4DUao=;
+        b=o3T9EQ4gj5w0exXexrinIPEP+zVur+IFDBblr+fb5uoh6OxIUwXnP15chMVF4idYDf
+         3Li3oenWXL6g0xjFcC3TMut8NFmNQstbxQFhlyGDjj4mbLmMG4n0G120n3i/Dpl5drLC
+         7VHGtLMRezU4zpp9ZFiboO8wCINEKin12NUCbIKkFsZeLeWu+KPJiuAIExsu3XCETs5o
+         SJgJuDT2LjTrjHseJ7NyewsSUtK/f6QHVLUwhl+jJlJEI2yLd4LaiVWHLkcrTFc7nqSm
+         8e14mo3CyUi4BDIkYbTDLFmjjp2G3nfTWOGDdIwD0rmRL+V7iMlTc/MMJnP3Edl3G5wY
+         ZCJA==
+X-Forwarded-Encrypted: i=1; AL+hErGaOp3azzq95zubt7Jv4YsBrvnctoA1jHSWZvHi7wSgvS4qCg1/exs+ar0GnAEUkPO5eYruUPT5xzieqw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHdVA1bUP7UtT+8ipf/K0PC7OoSws9xMbN4Tzzo9cB+/hJktb7
+	BXH0rdkOAddzBOH8TsQsHIgzJ4i0q/B+P5/as8V+uF+TwgKm12cS+xV5xN6kVB+4/I8=
+X-Gm-Gg: AZFdTZdVFJYIWjcE7+ZUiOlT3I8jAWCOciGWX/nRfiJiMWqPTsklReNgzvFTf/rHdEq
+	qIuc/N22qEgO7OghVVZLS/PD+K6RE3uBGkqRvBkJPVmmLR8jRCxkqbiJe01ZIqi8VWnYjD1aJc/
+	oAQ7DNC4Lh8HmzpBJnkz+8UPhIn+UtP9G8MWOGfQSxeUPibvaihXz3eheD7Wu5CKfuS3GBfJ1hu
+	RLH6SkASSXFFd/6eOebHun3d8rD4fZ1BzruqR+871G6otoy0bg5iJiwsSbJQQWm3Ciyfljt/gRl
+	C6c701LOKWEeZ0wX3z/MumuomVF7mQkHO8VTnzQE4ysSNgbR2Vk3agHzfkm8CCkjoxlrd46lDgj
+	w+OfLyTmGj9l/vOzUbT1NBaYYVpb6hi137mef4UkZd1BbFq/SOQWZM0yq6HOBy9+OFhB5wevL9F
+	dV2uMjjg8id2Kt27gpwrw/Z48RRz7Il/8Ix3vDW7zOg55Q5EMf1yHX64FokoVBbaOuERK+6qWHQ
+	am26daIi4wOO7CuGcRavUcXnNukpOeF9oEnwlJULyGbJp83As70/ukxX0KH0tpXFYylb2Mj/0h3
+	AmciEsbM6Z/Q7GwCgrorIrYrTcyD2oXlnfYj85XAeZ8telJQB4rerqLFYv3Ow9UIAuWCT0W8acX
+	oY09QrQHX+K+XiAPuLQLOnpSFeYuSfEfUCrb29l0=
+X-Received: by 2002:a05:600c:8b32:b0:4bd:8f32:ac1a with SMTP id 5b1f17b1804b1-4bda5f4d040mr45096815e9.13.1797607762002;
+        Fri, 18 Dec 2026 07:29:22 -0800 (PST)
 Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm19577907f8f.43.2026.12.18.07.29.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm1902725e9.14.2026.12.18.07.29.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:29:18 -0800 (PST)
+        Fri, 18 Dec 2026 07:29:21 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Guenter Roeck <linux@roeck-us.net>
-Cc: Debjit Ghosh <debjit.ghosh@hpe.com>,
-	Georgi Vlaev <gvlaev@juniper.net>,
+Cc: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
 	linux-hwmon@vger.kernel.org
-Subject: [PATCH 03/20] hwmon: (pmbus/max20751) Unconditionally reference of_device_id array
-Date: Fri, 18 Dec 2026 16:27:59 +0100
-Message-ID:  <2ae9f7d56c598661367e9af104704591ce0d6c75.1797606280.git.u.kleine-koenig@baylibre.com>
+Subject: [PATCH 05/20] hwmon: (axi-fan-control) Simplify device matching
+Date: Fri, 18 Dec 2026 16:28:01 +0100
+Message-ID:  <e19d40117176868613dc3689a018286cbf8904da.1797606280.git.u.kleine-koenig@baylibre.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
 References: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
@@ -102,38 +101,85 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1087; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=oCBAsHZEpgs0D5UDlnrr6RuqOl2Fic0bHx266R7CbD8=; b=owEBbAGT/pANAwAKAY+A+1h9Ev5OAcsmYgBrJVEHxqkFID9XdIvB7h+wlwFMTfcAmqRSbL7nh RNOFHdfrbWJATIEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayVRBwAKCRCPgPtYfRL+ TjpJB/dHzqdjcRb1fl0NkQ4aIylcY0toTe2elY1H7xhiH8qFsUL5RwACl/NRns+Ux+eJWd5cbLj 29aKWVkFIO1ijWKEBrmpXGuIUoFgxYQBnTydEchbrUaIOSfmT5Y8H+sj0RbjJ62C/DAyf0Es+qg DefRk05zkoJBD35nhPzFCDhnSqH3U6EKkHmEArx7rV/bX6QMDa3icv1t2Vb2blj+piEvKfP19vM GQcFhvsbc3yY+USPx/MRAmW1VQi2DKbIfR9EfCpgZfkYJQibsilB0hEwtWRRmQOUDjunDK8rJ0A MVy6leh6b9OOYLzzsdrhuWsB2fHCA1jkY6Hd2GCT0p/6/s0=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2782; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=vjTnOi3cJAdoNI2efDJQ4ehpnUk/ypnIf2WHZJnkbV4=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrJVERkkK3QpV/JJtzLlqYXilpHot56kNWlKFOn EoA6hQJtQmJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayVREQAKCRCPgPtYfRL+ TjWzB/9sIR7FSDJeXwnyukFUzOBJr7bfsoEhcahavj0YLzyomLlFCppOEYHamzJ0aFR0hKCRiS4 5rvCG7HbKJq5tkU6V3ZUuT3fHPfMmTmqM5BzzpsU+aqEuZGnzT5aEpvN/s7tMYwnzEjHCDTgErd 0GyL+NELg2gaukXLEU/WYqrsAa7Ypz7AkHpLuZxjwKhksgRWiA4x8SYovYbsW0PUGyzlboUPCej 6l46inf1A5BhO/wWlpH6Y4/lprdwD/kJWFEkXtiVhSU4fVbpcTyYx6tA4SlGsUByVgyQWXgdo2v EmkvSBmUl+mHRSftDBC+ZAQB1r5ad7YAbhvtlTKHELk9RmUU
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 
-Commit bbb8f767c345 ("hwmon: (max20751): Add OF device ID table") added
-an of_device_id table that exists unconditionally and only used it in
-the driver struct if CONFIG_OF is enabled. Given that the array is
-available always there is no overhead in using it always and it might
-even help in some situations as ACPI can make use of the of table, too.
+There is only a single supported device version. Hardcoding that instead
+of using multi-device support via struct of_device_id::data slightly
+simplifies the driver and reduces binary size.
+
+bloat-o-meter reports for an arm64 allmodconfig build:
+
+	add/remove: 0/1 grow/shrink: 0/1 up/down: 0/-64 (-64)
+	Function                                     old     new   delta
+	version_1_0_0                                  4       -      -4
+	axi_fan_control_probe                       1444    1384     -60
+	Total: Before=8643, After=8579, chg -0.74%
 
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/hwmon/pmbus/max20751.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/hwmon/axi-fan-control.c | 22 ++++++++--------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/hwmon/pmbus/max20751.c b/drivers/hwmon/pmbus/max20751.c
-index 58785c858cc7..71a1f7894cb1 100644
---- a/drivers/hwmon/pmbus/max20751.c
-+++ b/drivers/hwmon/pmbus/max20751.c
-@@ -68,9 +68,9 @@ MODULE_DEVICE_TABLE(of, max20751_of_match);
- 
- static struct i2c_driver max20751_driver = {
- 	.driver = {
--		   .name = "max20751",
--		   .of_match_table = of_match_ptr(max20751_of_match),
--		   },
-+		.name = "max20751",
-+		.of_match_table = max20751_of_match,
-+	},
- 	.probe = max20751_probe,
- 	.id_table = max20751_id,
+diff --git a/drivers/hwmon/axi-fan-control.c b/drivers/hwmon/axi-fan-control.c
+index b3718a217484..85c9f84bfee9 100644
+--- a/drivers/hwmon/axi-fan-control.c
++++ b/drivers/hwmon/axi-fan-control.c
+@@ -443,19 +443,16 @@ static struct attribute *axi_fan_control_attrs[] = {
  };
+ ATTRIBUTE_GROUPS(axi_fan_control);
+ 
++static const u32 version_1_0_0 = ADI_AXI_PCORE_VER(1, 0, 'a');
++
+ static int axi_fan_control_probe(struct platform_device *pdev)
+ {
+ 	struct axi_fan_control_data *ctl;
+ 	struct clk *clk;
+-	const unsigned int *id;
+ 	const char *name = "axi_fan_control";
+ 	u32 version;
+ 	int ret;
+ 
+-	id = device_get_match_data(&pdev->dev);
+-	if (!id)
+-		return -EINVAL;
+-
+ 	ctl = devm_kzalloc_obj(&pdev->dev, *ctl);
+ 	if (!ctl)
+ 		return -ENOMEM;
+@@ -475,12 +472,12 @@ static int axi_fan_control_probe(struct platform_device *pdev)
+ 
+ 	version = axi_ioread(ADI_AXI_REG_VERSION, ctl);
+ 	if (ADI_AXI_PCORE_VER_MAJOR(version) !=
+-	    ADI_AXI_PCORE_VER_MAJOR((*id)))
++	    ADI_AXI_PCORE_VER_MAJOR(version_1_0_0))
+ 		return dev_err_probe(&pdev->dev, -ENODEV,
+ 				     "Major version mismatch. Expected %d.%.2d.%c, Reported %d.%.2d.%c\n",
+-				     ADI_AXI_PCORE_VER_MAJOR(*id),
+-				     ADI_AXI_PCORE_VER_MINOR(*id),
+-				     ADI_AXI_PCORE_VER_PATCH(*id),
++				     ADI_AXI_PCORE_VER_MAJOR(version_1_0_0),
++				     ADI_AXI_PCORE_VER_MINOR(version_1_0_0),
++				     ADI_AXI_PCORE_VER_PATCH(version_1_0_0),
+ 				     ADI_AXI_PCORE_VER_MAJOR(version),
+ 				     ADI_AXI_PCORE_VER_MINOR(version),
+ 				     ADI_AXI_PCORE_VER_PATCH(version));
+@@ -513,12 +510,9 @@ static int axi_fan_control_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
+-static const u32 version_1_0_0 = ADI_AXI_PCORE_VER(1, 0, 'a');
+-
+ static const struct of_device_id axi_fan_control_of_match[] = {
+-	{ .compatible = "adi,axi-fan-control-1.00.a",
+-		.data = (void *)&version_1_0_0},
+-	{},
++	{ .compatible = "adi,axi-fan-control-1.00.a" },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, axi_fan_control_of_match);
+ 
 -- 
 2.53.0
 
