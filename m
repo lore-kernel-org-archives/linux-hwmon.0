@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575262;
-	b=TvltMxM5mOhXWYaEEPLRJFYLp1xEiPWuhErYX3V7K139YPNJXckNbLBQI5nbmAs+yWFp
-	 ZYFR+19ddVH6T7aNOOn1cvSoTm6rclMUUTmt4eFllf1f9RmKiJP7df1B4Ov3Zv6iUZCQs
-	 S2mh1Mki8gBp7HntAZsLywCdnbwBhmfreNh5oGUIYw/foNJQ/nCVcul/JcGbfMA+SOud/
-	 BIRiKZHlw/UejN+YGUsVkpQivR2QX6mDIfORVVUnDua1cVOVzbdVoi06PHSj0x6LOp1ud
-	 uWhEPEUeP8ZeSEmB3pTgD1SQwiGky4FAev5IBzF1LU88H3bHebWoVRgxEXckF1eqL8g==
+	t=1797575467;
+	b=xCZE/rSa2e6wbVy8e7XOKNaQqggrpnGEld4lKGZMgPmw1L1k4x2PoB2Nu1IqTMb6COLz
+	 SeLpkG8k2AHsYHpf/C4/Y4z+rNnjpH63+LXcXOB8wIdeNsAqZqG/3y9XiRGprsZ5f6biK
+	 54SHn3pCjrnBekiwF/k+mzfXIJQPpUdphosPbcAzE3rCRajn0Rp3ztmsrXo+2WCbDWTVV
+	 3QfFkBXeduDmUlrjnCEQMXHxDFneQGL75yaBDMq2QY5xXuLjAEuvhbrwKwB1S9If6EBC9
+	 U+jXKBgrtAKFYj2Jw7l/nplUKZL/OVDqi8FCF6Io0cbVclnNM8toioxFQb0LbvPX4eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575262;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6wtqiFBYm1RK25scnjojYJk2wHVQ+lNphnbuON5BNAo=;
-	b=WoxO8M1N9uuC2rgSW2ACTYchG6jBOqHztn3UIhWIiJcxBC63GyCvE4gaA/sy15GcTDkB
-	 jApZcDNLtuQN2UucOZYqh5w8wL/nlHdMdFRDPnvao7XgwUqGy8YF/Ykm3fUlqjRZG41fU
-	 sPQdEhX91N0Affq8YEtOKPFrKGrdqGPHLV4mtmsqILcM9L5ZI0G+Ct34+6Rnrplr7ZtZ4
-	 m+6N4CshRV5z4nozl63EyLZJPdcdqc9dOXkxggTvbHRSkMOcMPcepB6kvLeNzFz/F/tgy
-	 tM70JY9V8hrmC+aNs/zaiwSsVvTHH3/X0r+JQ6TW26S1DJkSyrjYKUF0nqvwrqyd3Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575467;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hynRMyAvSB/WbCNcTm5HV3MyILBle6f+o8mKSDifsYE=;
+	b=Yaj7oYKj888ePnRvJaAbNOlq0zPb/M8tGGcJS6ywKIHVxV2n5TREa6CSDqaYNTEn0dDK
+	 UULIl/fzHv/p7sIz65RaWqFxndilV1NAnc3W8E4gXQKz/yeVZVXQ+giiZdD/ztLZ2PktQ
+	 op/E7nxHo0JHj7CtUwoUS3JzCnm6kK0/TwmzFk6F778lLh2oCASxJiJF/QesOqswLFNLG
+	 O+kkz1So2UoFVtVs08YjKjyhXszJ2Gz1h/0FmvcIT7dLD5ue6c8B7KkjNot4FIpXtzKKE
+	 FXQRAtwprb1ucMa/V215qRge6hlA4Trf/iQX8LJ0Lp5TxVP53gs54VJU+GAULuWIpxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dizrfcq0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deMgeZme;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 354AA606A31D
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 06:27:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801F7606A31D;
+	Fri, 18 Dec 2026 06:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dizrfcq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD1F71F000D9;
-	Fri, 18 Dec 2026 06:27:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deMgeZme
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C161F000D9;
+	Fri, 18 Dec 2026 06:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575261;
-	bh=6wtqiFBYm1RK25scnjojYJk2wHVQ+lNphnbuON5BNAo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dizrfcq0bFVdCPd0xCXWf8z5pZ2Kfc37OVZiHoH6GSgAbrz/7Q6W2kpzDPn/W9eL9
-	 RrRZ4+qTUMko8naCpzBdfWaXoc1GPuIO/VGT6ic4ayl0QIxeOErxz7SSAJFUbg6FfS
-	 DGmIzL2A49Mo7E5hmVl6MPsJYp9lULhVco7SbAdDHZb3Q3M3igzVW4U0ECMUM+wtkZ
-	 0bbDEZ+wwJ8T3IO6gdrAtXC2nl3MGogSbHCj10eQ9b8u7k7QhdOg6Gs4pD8EEZnWIf
-	 fRYcpQmsQmV2NQeSd2ct36Qi2RIIIYleLUQUYdppZz7bBDt251lvrzQE8nIK7gsqmu
-	 DXjyuBB7kuBQg==
-Message-ID: <sashiko-outbox-276832@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] fixp-arith, power: supply: Fix linear
- interpolation overflow and VBAT-to-Ri bounds
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Li Ruijian" <li.richking@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261218062003.2728167-1-li.richking@gmail.com>
-References: <20261218062003.2728167-1-li.richking@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797575467;
+	bh=hynRMyAvSB/WbCNcTm5HV3MyILBle6f+o8mKSDifsYE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=deMgeZmeDdZ3d2qxeC/yipKvcSiMY3AFxag2Iiz+FteepRnPS3AjaHifczCiFZPvF
+	 AbbwUPQjXl/XlrGQrSu1x6iCKoNGnWRd9kWrV/aoOTPUwJ2j955Wz2v2O7sfK1UErG
+	 KrsH4pTAUH9+/V/JmnV8b2TpLGoiNPo+mA0EayHyl2pyJmCxyOxrz6DTVGO9H2Y2tI
+	 RbvIwrL4MazV4lvWSeqKRKO4FmTB5nfuTKKHjCL5HMSIfORjK2mpSYsyM54GrAxv2B
+	 fpIxJ5hautL5rzeiFhE/VjiMOxfncLIytND1xFeMHPE3hatspWXts1QN2AjKMg45d2
+	 zVqo/VicbtgKQ==
+Date: Fri, 18 Dec 2026 07:31:04 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
+	Andrea della Porta <andrea.porta@suse.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Phil Elwell <phil@raspberrypi.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
+Subject: Re: [PATCH v3 1/4] dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
+Message-ID: <20261218-truthful-infallible-bustard-0afbb7@quoll>
+References: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
+ <20261214165301.24998-2-cheng-yang.chou@linux.dev>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,16 +63,34 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 06:27:41 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214165301.24998-2-cheng-yang.chou@linux.dev>
 
-Sashiko has finished reviewing this 2-patch series:
+On Tue, Dec 15, 2026 at 12:52:52AM +0800, Cheng-Yang Chou wrote:
+> From: Stanimir Varbanov <svarbanov@suse.de>
+> 
+> Add a binding for the ADC in the Raspberry Pi RP1 I/O controller, a
+> 12-bit SAR ADC with four external inputs and an internal temperature
+> sensor. The binding also describes the ADC interrupt and DMA request,
+> which a polling driver does not need.
+> 
+> What the external inputs connect to depends on the board, so the
+> binding includes #io-channel-cells, which lets a board describe devices
+> that consume them. The hwmon driver added next does not provide these
+> channels to other drivers, but an IIO driver could, without a change to
+> the binding.
+> 
+> Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
+> Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+> ---
+>  .../bindings/hwmon/raspberrypi,rp1-adc.yaml   | 66 +++++++++++++++++++
+>  MAINTAINERS                                   |  7 ++
+>  2 files changed, 73 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
 
-- Patch 2: no issues found.
-- Patch 1 ("fixp-arith: Avoid overflow in fixp_linear_interpolate()"): 1
-  potential issue (1 Low)
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-A detailed review has been sent as a separate reply to patch 1.
+Best regards,
+Krzysztof
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218062003.2728=
-167-1-li.richking@gmail.com
