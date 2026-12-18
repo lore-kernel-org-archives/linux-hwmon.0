@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607007;
-	b=W0MQm+ykg8POuXHSOeSIlDz1CI6uJx1/buQufjSnSQ1WCal/WOlIet0vMVKZF/yfj+O+
-	 M9LLg8XEXV6dbrht3RypSPFC/h2EsFxCt+OF7t3/EU8qPvSbwiukq73oBK2ZruCD7EP7p
-	 RGE8aExkED/Q91gPtmAJ8nDzpcwA1CECCEYBNBWzPuq5bUUKBitqWpjXrMch5Ebfj7VVm
-	 K6kjocaxItCzTy3AP7MKqaOQlv09E1Bz9TIpQVe+kFO0UFRoiu34pz98v0Jh0PxCXF6z4
-	 eD3vK17byPQZ90HW3igEOjEHU2e3J6r2r2le8+n4TA7GWWm0VcXymhLOrSRy/9uXFfw==
+	t=1797607165;
+	b=fUMudNClvtnvOogs2Nw53QMqbC5xKMOzwpj3ubsMTMswEjqVZiHKbIEQZ9SqeERqAhul
+	 6XshVhsY+HZKSS3tN2KpckkQzEahyXESOpucJVZPSpV0kvU+dShZAywBHm05eMM8waaxI
+	 mss+ecggSjMRt03L8Bkc/5RPRsSf6qDXEVyrsD6gpnN/t8ZpU4is4i046ulrzwJeNcQ7f
+	 yU2ULxCAxUNUpx457/ImSqHyhoPKPN1O+IMBit1hwFsHizS3/xLxKVWqMNRrM3LTRXEKb
+	 QMbHemM00epF7FFbwHX9FVpFA4tr5l6sxn+FukaqILcjGQTCcQqFJoR8O2/XYUN3xdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607165;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=M5/0rgR4K8UYnzRhPdL04Gyts3YLygXuWoClKUDpOkQ=;
-	b=z2BSXFKKI/O8SGAicDcFmDSACNAa5XSuJwn/K1oqqC37O19ZZBQ14Xy3Q+EIsGMCUpPa
-	 +UGTyRJm274e1iHASz7bvABZmM13NQyf42RHr6EpshOAGRo17U80CQPTp9iaN+B8CEQ9M
-	 M/0bTVjz7bgCwanxrG9fdebdTXe5f5tOZQUVa557oFl6VIzIrkiV2lw1ix+AV3Z84zV2y
-	 7X2HxKVqn6dUvWJeVT3058tzvpoouSIUgV2nbebfz0i0VCwK2fNSn7HrIA/BFtfFGNIL7
-	 xUF1Iftnwklpr657Ki1/DARZnmm9q19/Zlu3h/IPH6jG8GaFjmzvayv5Qgu8kewGCkA==
+	bh=1kbwJp0OHTIoc0QDOdaijZaC0/+GZl0wQPs7d4N6QnI=;
+	b=xlFVrkx5d/WWRobdTZ+5ZKIGjmqGLMwJFrMKGiTZZf1NIUb/YxCJmqcZHByNpmjyEGNF
+	 ryh3qOO6fhrUkZ0Us3pfQwLOKU4fgxQ54O7fMMFVSBSNNEASz63/fvtgTOy1OP5P99lCn
+	 JWPds/Un7BlAT+01xb3SXTECplJEKilav+ywnzGeb3yv6+KQ9OfABbeCYxJCltTjXVrfH
+	 HRHJKAbeaaUK6O8foNgDv1DgKJtN917XNAF9yqHD2yFtL+ospJYNCCU84B5ujad3Vd5sF
+	 08QDs7AXRSvCK2VfUauv7yp5L0elhAGlZp9yzAX89zDuDozNwAA4tRVjqT4MMjCiz2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1vu701J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JwddiY+P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07AB7606A68A
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 15:16:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766E0606A693
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 15:19:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1vu701J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F1F01F000DD;
-	Fri, 18 Dec 2026 15:16:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JwddiY+P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0092F1F000DB;
+	Fri, 18 Dec 2026 15:19:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607006;
-	bh=M5/0rgR4K8UYnzRhPdL04Gyts3YLygXuWoClKUDpOkQ=;
+	s=k20260515; t=1797607165;
+	bh=1kbwJp0OHTIoc0QDOdaijZaC0/+GZl0wQPs7d4N6QnI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n1vu701JTUV5kmzn31yia9L62t6h6pcdq3snBk89D4uI442Ci2Gd0jHqO6sdQRSS8
-	 PDFaVEmlKg15kYpFs4nGKyA1s2GI5ME7iqAAWdkxt7QKZCkZu4vH7S4WiCN8HGAm2l
-	 UK2nHOQZesN3enWJbPstOAvpcE1BvZsDEI25lPbPtqUf/wVNqcu7ROtfX+fainKaMn
-	 37g90EgwfvUfk8vzA09MRolcM8u8LAHIhScF2CGrWjxD34x3bHmWTxWGzQer5dpK8e
-	 /dTCtTVicMvP1JtNoIgxTFQtx4eXSRe+yk0CCNL7KAggqMTT49qbyLXkr8CQ9o716H
-	 H4Z4CpcPzHJYw==
-Message-ID: <sashiko-outbox-277996@kernel.org>
+	b=JwddiY+PFaecSZopdW6G0eWFYBakRLGjKHH1HhGW7CdRbhHsOXsJbIVSMv3heOUlA
+	 DFHZZ6lFqk2eFKRr4cDuutXzwuB5sKc2dhA1iQKWMnm5sHdkUF6C6mSt8RVuOXgzmU
+	 jdHHfarNF+eS+O6RGPw15zs6EpYUjuebYLaWXI4cYrLH2o+DweZlGvg0He03wOJojw
+	 y9skTUJV6AQaUo7DFW1QeHZ2kkczYGXWbIHl18SBh6hKfQcfQ2x/B/tmeB32c0tp6T
+	 NdorUAV7Q/OWWixy0ZnuknF5+s5w0EQS/OEAI+5ZuT2r7k5wfsuw9n5sUiQXkazQj8
+	 PXDXncr0GKtSw==
+Message-ID: <sashiko-outbox-277999@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] hwmon: Add consumer interface
+Subject: Re: [PATCH 2/2] hwmon: (democonsumer) example NOT TO MERGE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Kemnade" <andreas@kemnade.info>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info>
+In-Reply-To: <20261218-hwmon-readout-v1-2-8d4cdeb2c2d1@kemnade.info>
 References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
- <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info>
+ <20261218-hwmon-readout-v1-2-8d4cdeb2c2d1@kemnade.info>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -60,303 +60,260 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:16:46 +0000
+Date: Fri, 18 Dec 2026 15:19:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] hwmon: use-after-free of hwdev in hwmon_device_unregister()
-- [Medium] hwmon: misspelled HMWON_CONSUMER namespace on
+- [High] hwmon: use-after-free in hwmon_device_unregister() after
+  device_unregister()
+- [Medium] hwmon: uninitialized val logged in hwmonconsumer_worker() on
+  read failure
+- [Medium] hwmon: leaked fwnode reference in hwmon_get_attribute()
+- [Medium] hwmon: misspelled HMWON_CONSUMER namespace in
   hwmon_get_attribute()
-- [Medium] hwmon: fwnode reference leak in hwmon_get_attribute()
-- [Medium] hwmon: missing read permission check in hwmon_get_attribute()
-- [Medium] hwmon: hwmon_get_attribute() fails on non-OF platforms
-  without hdev->fwnode
-- [Medium] hwmon: unlocked chip/ops access in hwmon_get_attribute()
-  races with unregister
-- [Medium] hwmon: __hwmon_device_register() error paths leave dangling
+- [Medium] hwmon: __hwmon_device_register() error unwind fails to clear
   hwdev->chip
-- [Low] hwmon: malformed kernel-doc and missing API docs for consumer
-  interface
+- [Medium] hwmon: unlocked read of hwmon_dev->chip in
+  hwmon_get_attribute()
+- [Low] hwmon: missing trailing newline in dev_err_probe() in
+  hwmonconsumer_probe()
+- [Low] hwmon: NOT TO MERGE demo consumer violates hwmon policy and
+  guidelines
+- [Low] hwmon: undocumented vendorless DT bindings and missing OF
+  dependency
+- [Low] hwmon: missing kernel-doc parameters for
+  devm_hwmon_get_attribute()
 --
 
-commit 9ece5368aebc94a061dd0202c0c14ffc2ed9d48f
+commit 624995d200c302a909234595b45e4af80c085f60
 Author: Andreas Kemnade <andreas@kemnade.info>
 
-hwmon: Add consumer interface
+hwmon: (democonsumer) example NOT TO MERGE
 
-This commit adds an in-kernel consumer interface for looking up and
-reading hwmon sensor attributes via fwnode references, and clears
-hwdev->chip during device unregistration.
+This commit adds a demo platform driver that reads a temperature attribute
+from an hwmon sensor every 10 seconds via the new hwmon consumer interface.
 
-> diff --git a/drivers/hwmon/hwmon.c b/drivers/hwmon/hwmon.c
-> index 6cfcdb9f60b77..a687e778b313e 100644
-> --- a/drivers/hwmon/hwmon.c
-> +++ b/drivers/hwmon/hwmon.c
-
-[ ... ]
-
-> @@ -837,6 +842,136 @@ void hwmon_unlock(struct device *dev)
->  }
->  EXPORT_SYMBOL_GPL(hwmon_unlock);
+> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+> index 37d8611932f1c..b24d366c9a207 100644
+> --- a/drivers/hwmon/Kconfig
+> +++ b/drivers/hwmon/Kconfig
+> @@ -36,6 +36,12 @@ config HWMON_DEBUG_CHIP
+>  	  a problem with I2C support and want to see more of what is going
+>  	  on.
 > =20
-> +struct hwmon_device_attribute_ext *hwmon_get_attribute(struct device *de=
-v, int index,
-> +						       enum hwmon_sensor_types type,
-> +						       u32 attr)
-> +{
+> +
+> +config HWMON_DEMOCONSUMER
+> +	tristate  "Hardware Monitoring demo consumer"
+> +	help
+> +	  Demo consumer
+> +
+>  comment "Native drivers"
+
+[Severity: Low]
+This demo consumer is marked "NOT TO MERGE", yet exposes an unconstrained
+HWMON_DEMOCONSUMER tristate under drivers/hwmon/ that allyesconfig and
+allmodconfig builds will compile.  It also violates several rules in
+Documentation/hwmon/submitting-patches.rst: hwmonconsumer_worker() logs two
+dev_info() messages every 10 seconds, democonsumer.c includes headers out of
+alphabetical order with an unused linux/slab.h, Kconfig and Makefile entries
+are not alphabetically ordered with no Documentation/hwmon/ entry, and there
+are checkpatch --strict issues (extra blank line, double space after trista=
+te,
+two-word help text, and a trailing blank line at end of file).
 
 [ ... ]
 
-> +	err =3D fwnode_property_get_reference_args(fwnode, "hwmon-sensors",
-> +						 "#hwmon-sensor-cells", 0,
-> +						 index, &hwmonspec);
+> diff --git a/drivers/hwmon/democonsumer.c b/drivers/hwmon/democonsumer.c
+> new file mode 100644
+> index 0000000000000..573ed3a3ba847
+> --- /dev/null
+> +++ b/drivers/hwmon/democonsumer.c
+> @@ -0,0 +1,91 @@
+
+[ ... ]
+
+> +static void hwmonconsumer_worker(struct work_struct *work)
+> +{
+> +	struct hwmonconsumer_drvdata *drvdata =3D container_of(work,
+> +							     struct hwmonconsumer_drvdata,
+> +							     work.work);
+> +	long val;
+> +	int err;
+> +	/*
+> +	 * this could be drm_pipe_update handler preparing for an
+> +	 * EPD display update
+> +	 */
+> +	dev_info(drvdata->dev, "scheduling read\n");
+> +	/*
+> +	 * power_on_epd(); some sensors work only if EPD PMIC also enables power
+> +	 * read_temperature();
+> +	 */
+> +	err =3D hwmon_read_attribute(drvdata->hwmon, &val);
 > +	if (err)
-> +		return ERR_PTR(err);
+> +		dev_err(drvdata->dev, "get temperature failed: %d\n", err);
 > +
-> +	hdev =3D class_find_device_by_fwnode(&hwmon_class, hwmonspec.fwnode);
-> +	if (!hdev) {
-> +		fwnode_handle_put(hwmonspec.fwnode);
-> +		return ERR_PTR(-EPROBE_DEFER);
-> +	}
-
-[Severity: Medium]
-Does this leak the reference on hwmonspec.fwnode whenever
-class_find_device_by_fwnode() finds a device?
-
-fwnode_property_get_reference_args() acquires a reference on
-hwmonspec.fwnode, and class_find_device_by_fwnode() does not consume it,
-but fwnode_handle_put() is only called in the !hdev branch.  Calling
-fwnode_handle_put(hwmonspec.fwnode) right after
-class_find_device_by_fwnode() would release it on both the success and
-err_put paths.
-
-[Severity: Medium]
-Can class_find_device_by_fwnode() ever match on non-OF platforms?
-
-__hwmon_device_register() only propagates tdev->of_node onto
-hdev->of_node and never sets hdev->fwnode.  On ACPI or software-node
-systems (or when CONFIG_OF is disabled), dev_fwnode(hdev) is always NULL,
-so hwmon_get_attribute() will permanently return -EPROBE_DEFER.
-
-> +
-> +	hwmon_dev =3D to_hwmon_device(hdev);
-> +	if (!hwmon_dev->chip) {
-> +		err =3D -EINVAL;
-> +		goto err_put;
-> +	}
-> +
-> +	index =3D 0;
-> +
-> +	if (hwmonspec.nargs)
-> +		index =3D hwmonspec.args[0];
-> +
-> +	for (attrs =3D hwmon_dev->group.attrs_const; *attrs; attrs++) {
-> +		const struct device_attribute *dattr =3D to_dev_attr(*attrs);
-> +		const struct hwmon_device_attribute *hattr =3D to_hwmon_attr(dattr);
-> +		struct hwmon_device_attribute_ext *ext;
-> +
-> +		if (hattr->type !=3D type)
-> +			continue;
-> +
-> +		if (hattr->index !=3D index)
-> +			continue;
-> +
-> +		if (hattr->attr !=3D attr)
-> +			continue;
-> +
-> +		if (!hattr->ops)
-> +			continue;
-> +
-> +		if (!hattr->ops->read)
-> +			continue;
-
-[Severity: Medium]
-Can checking hwmon_dev->chip and dereferencing hattr->ops->read without
-holding hwmon_dev->lock race with hwmon_device_unregister()?
-
-Holding the hdev reference keeps hwmon_dev and its attributes alive, but
-does not pin the provider's hwmon_ops or module:
-
-CPU0                              CPU1
-hwmon_get_attribute()
-  if (!hwmon_dev->chip)  /* ok */
-                                  hwmon_device_unregister()
-                                    lock(&hwdev->lock)
-                                    hwdev->chip =3D NULL
-                                    unlock(&hwdev->lock)
-                                  provider remove / module unload
-                                    /* hwmon_ops freed or unmapped */
-  if (!hattr->ops->read)  <-- use-after-free
-
-Acquiring hwmon_dev->lock across the hwmon_dev->chip check and attribute
-scan (and releasing it before put_device(hdev) on error paths) would
-serialize this with unregistration.
-
-[Severity: Medium]
-Should this loop also check that dattr->attr.mode grants read permission
-(for example, dattr->attr.mode & 0444)?
-
-hwmon_genattr() sets hattr->ops on every attribute regardless of mode,
-and ops->read is shared across the whole chip.  For a write-only
-attribute such as hwmon_pwm_enable with mode 0200 in dell-smm-hwmon.c,
-hwmon_get_attribute() will succeed and hwmon_read_attribute() will call
-chip->ops->read() on an attribute the driver declared non-readable.
-
-[ ... ]
-
-> +err_put:
-> +	put_device(hdev);
-> +	return ERR_PTR(err);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(hwmon_get_attribute, "HMWON_CONSUMER");
-
-[Severity: Medium]
-"HMWON_CONSUMER" is misspelled here and should be "HWMON_CONSUMER" to
-match the other three exports.  Any modular consumer importing
-HWMON_CONSUMER and calling hwmon_get_attribute() will fail modpost or
-module loading.
-
-[ ... ]
-
-> +int hwmon_read_attribute(struct hwmon_device_attribute_ext *ext, long *v=
-al)
-> +{
-> +	struct hwmon_device *hwdev =3D ext->hwdev;
-> +	const struct hwmon_device_attribute *hattr =3D ext->hattr;
-> +
-> +	guard(mutex)(&hwdev->lock);
-> +	if (!hwdev->chip)
-> +		return -ENODEV;
-> +
-> +	return hwdev->chip->ops->read(&ext->hwdev->dev, hattr->type,
-> +				      hattr->attr, hattr->index, val);
+> +	dev_info(drvdata->dev, "temperature %ld\n", val);
+> +	/*
+> +	 * tune_update_to_temperature(val);
+> +	 * do_update();
+> +	 * power_off_epd();
+> +	 */
+> +	schedule_delayed_work(&drvdata->work, secs_to_jiffies(10));
 > +}
 
 [Severity: Medium]
-Can hwmon_read_attribute() call into a freed provider if
-__hwmon_device_register() fails after device_register()?
+Does hwmonconsumer_worker() log uninitialized stack memory in val when
+hwmon_read_attribute() fails?
 
-__hwmon_device_register() publishes hdev on hwmon_class via
-device_register() before calling hwmon_thermal_register_sensors() and
-hwmon_pec_register().  If either fails, the error path calls
-device_unregister(hdev) without clearing hwdev->chip under hwdev->lock:
+When the backing hwmon device is unregistered, hwmon_read_attribute() retur=
+ns
+-ENODEV without writing *val, and execution falls through to dev_info()
+instead of taking an else branch.  schedule_delayed_work() also reschedules
+the worker every 10 seconds even after a permanent -ENODEV, repeating the
+error and uninitialized-value log output until unbound.
 
-CPU0                              CPU1
+[Severity: High]
+In commit "hwmon: Add consumer interface", does hwmon_device_unregister()
+trigger a use-after-free on hwdev after device_unregister()?
+
+drivers/hwmon/hwmon.c:hwmon_device_unregister() {
+    ...
+	if (likely(sscanf(dev_name(dev), HWMON_ID_FORMAT, &id) =3D=3D 1)) {
+		device_unregister(dev);
+		ida_free(&hwmon_ida, id);
+	} else
+		dev_dbg(dev->parent,
+			"hwmon_device_unregister() failed: bad class ID!\n");
+    ...
+	guard(mutex)(&hwdev->lock);
+	hwdev->chip =3D NULL;
+}
+
+device_unregister(dev) calls put_device(dev), which synchronously invokes
+hwmon_dev_release() (calling mutex_destroy(&hwdev->lock) and kfree(hwdev))
+when no consumer holds a reference, before hwmon_device_unregister() locks
+hwdev->lock and clears hwdev->chip.  Even when a consumer holds a reference,
+a concurrent hwmon_release_attribute() can drop the last reference before
+hwdev->lock is acquired.  Calling device_del(dev), clearing hwdev->chip und=
+er
+hwdev->lock, and then calling put_device(dev) avoids this.
+
+[Severity: Medium]
+In commit "hwmon: Add consumer interface", can a failing
+__hwmon_device_register() leave a racing consumer calling ops->read() on
+freed provider state?
+
+Between device_register(hdev) and the error unwinds for
+hwmon_thermal_register_sensors() or hwmon_pec_register(), a consumer can lo=
+ok
+up hdev via class_find_device_by_fwnode() and take a reference:
+
+CPU0                                CPU1
 __hwmon_device_register()
   hwdev->chip =3D chip
   device_register(hdev)
-                                  hwmon_get_attribute()
-                                    class_find_device_by_fwnode()
-                                    /* pins hdev */
+                                    hwmon_get_attribute()
+                                      class_find_device_by_fwnode()
   hwmon_thermal_register_sensors()
-    /* fails */
+    -> fails
   device_unregister(hdev)
-    /* hwdev->chip still set */
-  provider probe fails, frees ops
-                                  hwmon_read_attribute()
-                                    if (!hwdev->chip) /* false */
-                                    hwdev->chip->ops->read(...)
-                                      <-- use-after-free
+  /* hwdev->chip stays non-NULL */
+  provider probe unwinds drvdata
+                                    hwmon_read_attribute()
+                                      hwdev->chip->ops->read()
+                                        <-- use-after-free
 
-Both post-device_register() error paths in __hwmon_device_register()
-need to clear hwdev->chip under hwdev->lock before dropping the device
-reference.
-
-[ ... ]
-
-> @@ -1147,6 +1282,7 @@ EXPORT_SYMBOL_GPL(hwmon_device_register);
->  void hwmon_device_unregister(struct device *dev)
->  {
->  	int id;
-> +	struct hwmon_device *hwdev =3D to_hwmon_device(dev);
-> =20
->  	if (likely(sscanf(dev_name(dev), HWMON_ID_FORMAT, &id) =3D=3D 1)) {
->  		device_unregister(dev);
-> @@ -1154,6 +1290,14 @@ void hwmon_device_unregister(struct device *dev)
->  	} else
->  		dev_dbg(dev->parent,
->  			"hwmon_device_unregister() failed: bad class ID!\n");
-> +
-> +	/*
-> +	 * Avoid any device attribute read via hwmon-sensors fwnode
-> +	 * after removal of parent device. Thermal sensor can be expected
-> +	 * to be teared down here, so no trouble there.
-> +	 */
-> +	guard(mutex)(&hwdev->lock);
-> +	hwdev->chip =3D NULL;
->  }
-
-[Severity: High]
-Does locking hwdev->lock and clearing hwdev->chip after
-device_unregister(dev) cause a use-after-free on hwdev?
-
-device_unregister(dev) calls put_device(dev), which drops the last
-reference whenever no consumer holds one and synchronously runs
-hwmon_dev_release(): that destroys hwdev->lock, unregisters its lockdep
-key, and frees hwdev before guard(mutex)(&hwdev->lock) runs.  Even when
-a consumer holds a reference, hwmon_device_unregister() no longer pins
-hwdev, so a concurrent hwmon_release_attribute() can free it before the
-guard exits.
-
-Also, if sscanf() fails in the else branch, execution now falls through
-to lock and modify hwdev instead of returning without touching it.
-
-Inside the valid class ID branch, calling device_del(dev), clearing
-hwdev->chip inside a scoped_guard(mutex, &hwdev->lock), and only then
-calling put_device(dev) and ida_free() keeps hwdev pinned until after
-the unlock.
-
-> diff --git a/include/linux/hwmon.h b/include/linux/hwmon.h
-> index a3a7d27f3b5ff..e8aef5341de58 100644
-> --- a/include/linux/hwmon.h
-> +++ b/include/linux/hwmon.h
+Those error paths call device_unregister(hdev) without clearing
+hwdev->chip =3D NULL under hwdev->lock, so the consumer's reference keeps h=
+wdev
+alive with a non-NULL chip and later hwmon_read_attribute() calls invoke
+ops->read() after provider probe unwind.
 
 [ ... ]
 
-> @@ -507,6 +508,33 @@ int hwmon_notify_event(struct device *dev, enum hwmo=
-n_sensor_types type,
->  char *hwmon_sanitize_name(const char *name);
->  char *devm_hwmon_sanitize_name(struct device *dev, const char *name);
-> =20
-> +/**
-> + * hwmon_get_attribute() - get an attribute for in kernel usage
-> + * @dev: Pointer to consumer device
-> + * @index: index in hwmon-sensors fwnode array
-> + * @type: sensor type requested
-> + * @attr: attribute to be read out, no string or u64 attributes supported
-> + *
-> + * Returns a handle to the requested attribute or error
-> + */
-> +struct hwmon_device_attribute_ext *
-> +hwmon_get_attribute(struct device *dev, int index,
-> +		    enum hwmon_sensor_types type,
-> +		    u32 attr);
-> +
-> +/**
-> + * devm_hwmon_get_attribute() - Resource managed version of
-> + *				hwmon_get_attribute()
-> + */
-> +struct hwmon_device_attribute_ext *
-> +devm_hwmon_get_attribute(struct device *dev, int index,
-> +			 enum hwmon_sensor_types type,
-> +			 u32 attr);
-> +
-> +void hwmon_release_attribute(struct hwmon_device_attribute_ext *ext);
-> +
-> +int hwmon_read_attribute(struct hwmon_device_attribute_ext *ext, long *v=
-al);
+> +	drvdata->dev =3D &pdev->dev;
+> +	drvdata->hwmon =3D devm_hwmon_get_attribute(&pdev->dev, 0, hwmon_temp, =
+hwmon_temp_input);
+
+[Severity: Medium]
+In commit "hwmon: Add consumer interface", does hwmon_get_attribute() leak
+the hwmonspec.fwnode reference on every successful device lookup?
+
+fwnode_property_get_reference_args() requires the caller to call
+fwnode_handle_put(hwmonspec.fwnode), but hwmon_get_attribute() only calls it
+in the if (!hdev) branch, leaking the reference on both the success return
+and all err_put paths.
+
+[Severity: Medium]
+In commit "hwmon: Add consumer interface", does hwmon_get_attribute() have a
+data race on hwmon_dev->chip?
+
+hwmon_device_unregister() clears hwdev->chip under hwdev->lock and
+hwmon_read_attribute() checks it under hwdev->lock, but hwmon_get_attribute=
+()
+reads hwmon_dev->chip and dereferences hattr->ops->read without taking
+hwmon_dev->lock:
+
+CPU0                                CPU1
+hwmon_get_attribute()               hwmon_device_unregister()
+  class_find_device_by_fwnode()
+  if (!hwmon_dev->chip)
+                                      guard(mutex)(&hwdev->lock)
+                                      hwdev->chip =3D NULL
+  if (!hattr->ops->read)  <-- data race
+
+Holding hwmon_dev->lock across the hwmon_dev->chip check and attribute look=
+up
+serializes hwmon_get_attribute() with hwmon_device_unregister().
 
 [Severity: Low]
-The kernel-doc block for devm_hwmon_get_attribute() wraps its brief
-description across two lines and omits @dev, @index, @type, @attr, and
-Return, which will trigger scripts/kernel-doc warnings under W=3D1 builds.
+In commit "hwmon: Add consumer interface", the kernel-doc comment for
+devm_hwmon_get_attribute() in include/linux/hwmon.h omits @dev, @index,
+@type, and @attr, causing W=3D1 and scripts/kernel-doc warnings.
 
-In addition, the new consumer APIs do not document ownership or calling
-context: handles returned by hwmon_get_attribute() must be released with
-hwmon_release_attribute(), and hwmon_read_attribute() takes a mutex and
-calls ops->read() so it requires sleepable context and can return
--ENODEV after provider removal.
+> +	if (IS_ERR(drvdata->hwmon))
+> +		return dev_err_probe(&pdev->dev, PTR_ERR(drvdata->hwmon),
+> +				     "failed to get hwmon attribute");
+
+[Severity: Low]
+Should this dev_err_probe() format string end with \n?
+
+__dev_probe_failed() passes the format string verbatim to
+device_set_deferred_probe_reason(), and deferred_devs_show() relies on a
+trailing newline when printing /sys/kernel/debug/devices_deferred, so
+omitting it concatenates the next deferred device onto the same line.
+
+[ ... ]
+
+> +static const struct of_device_id hwmonconsumer_dt_ids[] =3D {
+> +	{
+> +		.compatible =3D "hwmondemoconsumer",
+> +	}, {
+> +		/* sentinel */
+> +	}
+> +};
+
+[Severity: Low]
+Is "hwmondemoconsumer" missing a vendor prefix and Devicetree binding
+documentation?
+
+Neither this compatible string nor the hwmon-sensors and #hwmon-sensor-cells
+properties are documented under Documentation/devicetree/bindings/.  In
+addition, hwmonconsumer_driver only provides an of_match_table, yet
+HWMON_DEMOCONSUMER in drivers/hwmon/Kconfig has no depends on OF (or
+OF || COMPILE_TEST).
+
+[ ... ]
+
+> +MODULE_IMPORT_NS("HWMON_CONSUMER");
+
+[Severity: Medium]
+In commit "hwmon: Add consumer interface", hwmon_get_attribute() in
+drivers/hwmon/hwmon.c is exported as
+EXPORT_SYMBOL_NS_GPL(hwmon_get_attribute, "HMWON_CONSUMER") with M and W
+transposed.  Any loadable module importing "HWMON_CONSUMER" and calling
+hwmon_get_attribute() directly will fail modpost namespace checks.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-hwmon-read=
-out-v1-0-8d4cdeb2c2d1@kemnade.info?part=3D1
+out-v1-0-8d4cdeb2c2d1@kemnade.info?part=3D2
