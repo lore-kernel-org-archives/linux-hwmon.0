@@ -1,160 +1,164 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.6
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797613460;
-	b=TX277T9sbQFLaWPIQgtOyuP4W9Zy1RyCmsg7YQwBZ5jKvHdnMog36HjKH1cLrE5b0zCW
-	 JSikqGHN5kaT9c7/nIeld+1Lz2f9aDIhYkTOxZgMwXFjg5CaYxgkmyewhj9yQUH1BH5mb
-	 pJalauG1o50gz0pXbkCF9knQ3w3WP/ij9prpcuw0f0eVu1vvLT7LBSIFhScIo0ZYY5rwi
-	 79229YDbp5EE2do+++HtA4TLiXsp0idb/oMLgkSu2XsZX9lHklsb5PuUHn8BeRLGmSQzg
-	 q2XMnF9LNflMW1v72HXvaWgMrrjFaNuZI2c1zT+CdWYcAMxRenP7ODhYCeyVYuYy8jA==
+	t=1797613631;
+	b=CRxB+av2WzByPh5qVI3A1gs4wxdyxmZrjTIi9s8JZHJM/FAKFpD4p+aWx6/TzQ7qgBIk
+	 3lkLnn4jDRSR7tbGuh3fK3soJQI3t5hWVXpug3HtA3Z5omD92jR0GaEk8LbX3o+xW8gX7
+	 nYs1UvINJtq6Bk9pyvTrW3qoDzC/napxYmimEizv9j35Ned45AVK+i7meGvjsv46THUuK
+	 u/zHn+6MrhiAYSJ5Js0TIQwWFdDgt0e+EpsupZhp2mNDfPyB4uRv+cmLHx6hW50SURTF/
+	 K4W+GKjgiPMx9xLQYaxyFG1FIjPOMmGapzOk6pXr2WDFwqvGcgSEgPQN6bpPwxDcYJg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613460;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613631;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lzvnfPuhSoYqheIN8h8k97T8SMm1EoCp0GTCO6AgIv4=;
-	b=eg2RUKrzZcUx02SHNd6Kiv7wsoyOAGgcH2cfz+ovGa//Pw9HYTqYoRqFGJVhWYkpxt5Q
-	 vWHH/5xzt/8tgT3Ui5L2UvN0uBVvVreNVVuDY0XNYHEfNyui/6uEn/I9Qa2V4Enuc0T5P
-	 QAF2N+0OcJZBr15eqV1Jjm/AYIhKIwTRxbuGKMT6ZWPghY6ROlRz23+gMorDMFeU2bBrJ
-	 weMuj6RBX4QW1twCnaLP0CY3bRDVnv3BILKmylI706vgwEUZg9rSFjXKJ88pThx0V/svf
-	 lj5BC4F/FFlJwfiMp5BFDdaBMIpOaDHdM/joSyNEtCDA/qLao98YsI+hCO8gF/+2yOA==
+	bh=toFASi0MbARoXBrlB7JXBfIjjEi6HXaQp/XnEtCqcWQ=;
+	b=IQjpov//MUtz6js2/oXA1o/GsayG3KlcnH0U873CTpvowJdpxB27DminitGpw8D1PfgB
+	 HBG7v0kZKOJ5Fc/Ec5Nfy/vJIAmJjL1c6xgR4aPRce195a54XrOVQ7LYP9bxF6MXvq4VG
+	 yhsS5NXz96+041uk2uIT31B6s2jgzmqOcX3uRhm+aqGCOKN7ggwxoFaOD+o99G+Obu8LU
+	 88Kr+dCF7pciN0+ydxbEb/XnBe/SosgCCsv/6+MZnXnthEgPCDDhKl5RyVpQq5YcLL8+p
+	 yN9Gs68aO8+J0ZOoCBE/qXr7HinMesYXyI74sPlrGacK/MsDxpFOlfPCz7XvAAkbkFA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yNI5nFLH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.6
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011006.outbound.protection.outlook.com [52.101.62.6])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=pL+sjnZQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.11
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazolkn19011011.outbound.protection.outlook.com [52.103.66.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD7D606A32F;
-	Fri, 18 Dec 2026 17:04:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AD7D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB810606A32D;
+	Fri, 18 Dec 2026 17:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB810606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yNI5nFLH
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=pL+sjnZQ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tN4HFDeOnxBcaL5aLa8JUloshROHnlw1DIBHDXgXivtDXiDI02QL3//ySivUOMuypAG4VYWV28t3IHv78y84IVsimRNBnwQtd4UznkUbIL33VHICBtlbzyegPRYny09BdmnZY2krV1FHMcUYswCsHQr6M43hCQQOwUA/kasTU8edaowRajIQ8Jo+okf8b0NnQzXToRXBbfN+gHnxNJUkck3C7qxPkTKooZZm03ydxxasde1ROLcqWynzC+i8slHcnhrGGLVFmu5LkGpEDR+Am0adhuPI4AnJAeR93IVeivUF+soQIOg939VFiW102oBoWkEqXnkmSeaBPOLFUiDX3Q==
+ b=mmDtZn/ji3Ojk5IdL5F5bU0iPVNvO7LZcD1V8dN1eUSoOuzEwaD+0wQGIK7iUI032gGfa9LMyvHvXV9mr0yn0NI3dLvxAmPDoHDcHmxPWsQPFAK+W8nXleq8Xg+sA8t2e+FW5+U+TyE8Lmcb3OyqH6wQyWSz08LAQ5hMjE4cEoFXP65Yquz7t6Nx9myGCbrhBvsvEko0NjORXRDREJXZAK7gtttMAGWNMCSf6ToRLOFscVXlHHos1EHt162czlGOjietMzKduOoqhuh/1j+DsnOVsAMO2AkIrIxqXfZu6aJAUMOBMXqf5RTQubcQ1H3CL+CUCeEAvK1OSW91voTPMA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lzvnfPuhSoYqheIN8h8k97T8SMm1EoCp0GTCO6AgIv4=;
- b=l68bD/iuZ/2wvY1wet+JZxPnFCuKRCkJ/Lq6hek+6sSAanN70QhoeAMLHFerMmDjDRcqsZRmrkwCe9HVM1a3rC22hmeDQlsKL3g/X057Dkqg/oow9T/v9w6KkhYvZjb62iUyr/gjZ90noTT12NH/oUlcj/0nPnzwD0+D5vqh8eBoOPmWQGEDfwDcWucrtMveGr0h0cqU4hz87eco9stgjbHxFxFljkwNeK0QdcfpIVizTTZ3aufddG8T2lPEtnk9XKU6pJWTgZ8nKi+NRvOF25WOMvZt5QFkEYTz9NGIJrwcY2yeQ49ILl8Gdy+NwItlhxPQBT9M2brwhdPRaP+1vA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ bh=toFASi0MbARoXBrlB7JXBfIjjEi6HXaQp/XnEtCqcWQ=;
+ b=pxKqo2yqdiUi+P7MW/SsEPlFanIqiOKTP93dS8TcEZPnGpeahLPYy8Gv9ZBMVzL7KJOE8d7HWUnsAOJPimKCHdYCu3Pgwbc3zWG9EUMmhTzDHIL9tc1r/FO53IRXQgOiD9xPxFn88NzZVn/ZjCJKHmmnfkMzWmB9bi1FHUTmuqXhT+tPN84B0LkDTMnKx/5+7R1lgtbaGg//MK9itkwTIftcbliAG4irOrHigfpBj6eqPwxYZxTY8Sr9PzNZ4Ztz4B/tSIw6jmfzIpSkHROOCr6e9oHmhClraKylX2pTTSv0tHIfzfwSHRa4puWc4INMFen41wi8asT5peucFzvbXw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lzvnfPuhSoYqheIN8h8k97T8SMm1EoCp0GTCO6AgIv4=;
- b=yNI5nFLH38/Lkjzh6vIfnDfXPo6XcnhAvtNi0VsJgdy/EmO/jGq5l8R0uQVYUfmCPB+k5FRI3N6OtrOvZXdVHSR8lZJ+1/VBeZ9UkWHILAbbiYAQ+nTDIAtKLJqlGO+vDRvdjZssugFapJ+5eQLHkfimzqe562lN4ifI5MtKxBA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CH0PR12MB5387.namprd12.prod.outlook.com (2603:10b6:610:d6::17)
- by SJ2PR12MB7823.namprd12.prod.outlook.com (2603:10b6:a03:4c9::17) with
+ bh=toFASi0MbARoXBrlB7JXBfIjjEi6HXaQp/XnEtCqcWQ=;
+ b=pL+sjnZQz0lfYiB+E8+1MVSfSbFH5psyPN7nhK8gU4UF5GCwXL/fuAjgTW2GjkIGUoutAEesOde6C0NHnaNHY2acmJOs186nUXMD4fqI36z+kf34WGjnyMJ3x/loekVtBQrGXqzxwqVrjOgp6C53v026DlwndScQvQLUfE3Cc9kPD31rPrq9ef0dK0oHA2cZ4KdJl6cgXIgYFki2ABRzYyLL8jg5dohYcZo2jJzkCOOhd+Vkjo2jfKpzx9+SuaAe1MHa+vBOYfs1HRblF7ml9mn1snnrRrivtZRZtUkyVpoOdxbgI3IhDfZAbT7gri9SUMc8EhRl85/sp8ECF5Q/7w==
+Received: from TYCPR01MB10038.jpnprd01.prod.outlook.com (2603:1096:400:1ea::9)
+ by TY4PR01MB17342.jpnprd01.prod.outlook.com (2603:1096:405:358::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
- 2026 17:04:00 +0000
-Received: from CH0PR12MB5387.namprd12.prod.outlook.com
- ([fe80::caa2:e846:62b3:33d9]) by CH0PR12MB5387.namprd12.prod.outlook.com
- ([fe80::caa2:e846:62b3:33d9%5]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 17:03:59 +0000
-Message-ID: <5b2b839e-ff4c-44a8-91e2-2933817fc98c@amd.com>
-Date: Fri, 18 Dec 2026 09:03:38 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 20/20] hwmon: Unify style of various *_device_id arrays
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Guenter Roeck <linux@roeck-us.net>
-Cc: Ethan Jimmy <duhxu0@gmail.com>, Jean Delvare <jdelvare@suse.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>,
- Aleksa Savic <savicaleksa83@gmail.com>, Jack Doan <me@jackdoan.com>,
- George Joseph <george.joseph@fairview5.com>, Joel Stanley <joel@jms.id.au>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
- <billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>,
- Eugene Shalygin <eugene.shalygin@gmail.com>,
- Luca Tettamanti <kronos.it@gmail.com>, Ed Brindley <kernel@maidavale.org>,
- Denis Pauk <pauk.denis@gmail.com>,
- Javier Carrasco <javier.carrasco.cruz@gmail.com>,
- Marius Zachmann <mail@mariuszachmann.de>,
- Wilken Gottwalt <wilken.gottwalt@posteo.net>, =?UTF-8?Q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, Juerg Haefliger <juergh@proton.me>,
- Marius Cristea <marius.cristea@microchip.com>, Kevin Jia <kjia@nexthop.ai>,
- Cryolitia PukNgae <cryolitia@uniontech.com>,
- Tim Harvey <tharvey@gateworks.com>, Jean-Marie Verdun <verdun@hpe.com>,
- Nick Hawkins <nick.hawkins@hpe.com>,
- Nikita Dubrovskih <testname142@gmail.com>, James Seo <james@equiv.tech>,
- Andre Werner <andre.werner@systec-electronic.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Brett Creeley <brett.creeley@amd.com>, =?UTF-8?Q?Carsten_Spie=C3=9F?=
- <mail@carsten-spiess.de>, Robert Marko <robert.marko@sartura.hr>,
- Guillaume Ligneul <guillaume.ligneul@gmail.com>,
- Charles Keepax <ckeepax@opensource.cirrus.com>,
- Richard Fitzgerald <rf@opensource.cirrus.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Victor Duicu <victor.duicu@microchip.com>, Zev Weiss
- <zev@bewilderbeest.net>, Ban Feng <kcfeng0@nuvoton.com>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Jonas Malaco <jonas@protocubo.io>, Ninad Palsule <ninad@linux.ibm.com>,
- Abdurrahman Hussain <abdurrahman@nexthop.ai>,
- Vasileios Amoiridis <vasileios.amoiridis@cern.ch>,
- Leo Yang <leo.yang.sy0@gmail.com>,
- Cedric Encarnacion <cedricjustine.encarnacion@analog.com>,
- Delphine CC Chiu <Delphine_CC_Chiu@Wiwynn.com>,
- Sanman Pradhan <psanman@juniper.net>, Noah Wang <noahwang.wang@outlook.com>,
- Wensheng Wang <wenswang@yeah.net>, Yuxi Wang
- <Yuxi.Wang@monolithicpower.com>, Cosmo Chou <chou.cosmo@gmail.com>,
- Saravanan Sekar <sravanhome@gmail.com>, Vincent Jardin <vjardin@free.fr>,
- Charles Hsu <hsu.yungteng@gmail.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Duke Du <dukedu83@gmail.com>, =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?=
- <linux@weissschuh.net>, Sudeep Holla <sudeep.holla@kernel.org>,
- Cristian Marussi <cristian.marussi@arm.com>,
- Benedikt Niedermayr <benedikt.niedermayr@siemens.com>,
- Michael Walle <mwalle@kernel.org>,
- Steen Hegelund <Steen.Hegelund@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Changhuang Liang <changhuang.liang@starfivetech.com>,
- Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders <ivor@iwanders.net>,
- Eric Tremblay <etremblay@distech-controls.com>,
- Luka Perkov <luka.perkov@sartura.hr>, Igor Reznichenko
- <igor@reznichenko.net>, Roger Lucas <vt8231@hiddenengine.co.uk>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>, linux-hwmon@vger.kernel.org,
- linux-input@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-aspeed@lists.ozlabs.org, linuxppc-dev@lists.ozlabs.org,
- patches@opensource.cirrus.com, asahi@lists.linux.dev,
- openbmc@lists.ozlabs.org, arm-scmi@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org
-References: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
- <4c9cb6e8319214ec2602188995f56b0a6ab60eb6.1797606280.git.u.kleine-koenig@baylibre.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Fri, 18 Dec
+ 2026 17:07:05 +0000
+Received: from TYCPR01MB10038.jpnprd01.prod.outlook.com
+ ([fe80::faab:468d:d266:12b1]) by TYCPR01MB10038.jpnprd01.prod.outlook.com
+ ([fe80::faab:468d:d266:12b1%5]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 17:07:05 +0000
+From: Jia Ston <ston.jia@outlook.com>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+CC: Rong Zhang <i@rong.moe>, Vladyslav Karpenko
+	<karpenkovladyslav227@gmail.com>, Aditya Dash <mradityadash@gmail.com>, Mark
+ Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"
+	<derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>,
+	=?utf-8?B?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>,
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+	"linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve
+ support
+Thread-Topic: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
+ curve support
+Thread-Index: AQHdjrXRPwQGb/Otu0GZmukBbpaEOLdi0kWAgAA0qIA=
+Date: Fri, 18 Dec 2026 17:07:05 +0000
+Message-ID: <179761361140.524388.8603528415302161065@outlook.com>
+References: <179757393008.187073.10858116710642468145@outlook.com>
+ <20261218135823.1832099-1-punnaysharma805@gmail.com>
+In-Reply-To: <20261218135823.1832099-1-punnaysharma805@gmail.com>
+Accept-Language: zh-CN, en-US
 Content-Language: en-US
-From: "Creeley, Brett" <bcreeley@amd.com>
-In-Reply-To: <4c9cb6e8319214ec2602188995f56b0a6ab60eb6.1797606280.git.u.kleine-koenig@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MW4PR04CA0137.namprd04.prod.outlook.com
- (2603:10b6:303:84::22) To CH0PR12MB5387.namprd12.prod.outlook.com
- (2603:10b6:610:d6::17)
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYCPR01MB10038:EE_|TY4PR01MB17342:EE_
+x-ms-office365-filtering-correlation-id: 28e35287-cbbc-4bc0-43b6-08df5d29576c
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|4140399003|24021099003|25010399006|51005399006|19110799012|8062599012|8060799015|38102599003|31061999003|12121999013|15080799012|25031999004|40105399003|102099032|3412199025|440099028|10035399007;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?cFRMZmdYS3hwb0F2VW5TZEZWWDMzYzRVbjlVaDBVZGdjRm12OU9HeFloZXVV?=
+ =?utf-8?B?TitFK3ZkVUNiT21YSjg4ZDFncUgydzVmaXdPT2RxbzNyRGpXRDRuTE1YczU0?=
+ =?utf-8?B?KzhPa3BJeHA0djlTZ3JTVEs3bWtUU0Z1L01oaDdDekRwenRNVTZFM1IzalE1?=
+ =?utf-8?B?UDJaRGtiaUltdzdqamlVZlhsRWJ5c2JuS1N2TmJvSFEyT3E3U3QrKy9qVVIz?=
+ =?utf-8?B?MHpDdnN3RDhUNDFtc3RjWEJucnFRREpZRUJ2d1cwd1p3YTRGNmJjKzhLOXBU?=
+ =?utf-8?B?L005bFFVbERBaWc4NThqOHJKazI0OGpGaFVQVmlKdmsraDQwZ1Uwb2FEVWFo?=
+ =?utf-8?B?ZWhMSCtKanRndElYWWowZmZRZjdpZWpGMHJiWFBDTFU1Q0luK3NiVlhFclJn?=
+ =?utf-8?B?MHJOcStFOGRtak00T05vY0hpUmFRamYvZUZVSGZCQ1JjMGQ3RytLa1YvR3E2?=
+ =?utf-8?B?NkNqYzIwUTN2bHU3a0NUUmZnU3A2S09mYktXSFJDMFRnNitPZklBOTI2R3hO?=
+ =?utf-8?B?UDFMbXd1RS9HWm5ZUW5jYTJZaEFmTktOZTJoZVl4dFoxMUZPQ3pMbFlSZDZj?=
+ =?utf-8?B?R0R6dVR5QW5FYnR3ZU5FMUlGMEEwaSs1RE1vazJPVzBRcGVjUThyaUV5L1lj?=
+ =?utf-8?B?VHBtR1VlcTJJbUZwNHN4Sm1ORVpaSWVTZ2hQU3htZ21iM3JmbW5HQ3owVnB6?=
+ =?utf-8?B?RUtESHhGb2Y1UHQ2Sy9ieWV5eGl3eXdyRmc4MXNJYTNxRUpCeUUxVlQ4Vjgr?=
+ =?utf-8?B?V2VvRG5aSW1rcktuUTNybGZFZ09NQzEvNEJPMG5hdnk1UjZQOEFzbjREcmVW?=
+ =?utf-8?B?MzU5Ty9RN3BlaHhGQW5LUW1wUE8rb1luU3N0eG1Ia1o5a3RqRVA3dDl6dnVE?=
+ =?utf-8?B?bld3U2E5SUNEZTdlMlZoUEpBT2F3Ni9YUm9KNUxQajloS1hwNDBueHBOSHg1?=
+ =?utf-8?B?MTFtenhka01tOSthQVFRWTEzOUJIQ1VaWjVsM0tLdUplbXVhdWw2TWZrS0hO?=
+ =?utf-8?B?SEp1NnVnTGg0TUZhT1E3OTg2eWFIOFNCU0Q5dGxPenN0amxqeTFhenlZTWNB?=
+ =?utf-8?B?bXFiY0JMQTQzMTNwSXhudXdGTE9IZ2xoamZDNFhVQnNHK1JBZThVbFZvMXhX?=
+ =?utf-8?B?ZFpVb0FWeVVwU2Z1MGdJbFNYWGdFK3Y5Z3pxOEF2YWhWTWNrdGNhWG1FT1VD?=
+ =?utf-8?B?WkR2WEdoMDFoL2JFSWNuVUFMY2kxTnZrdjBFVEl2VElxTklrM3U1L05kVnp1?=
+ =?utf-8?B?TUFQdEJLdWZzbnU1eHFNM0tsVHVjTXZUcXRQQVB3UkNHVHUycUNBK25WQ1Vi?=
+ =?utf-8?B?clFjOXhncTJJR05Db2MwcUgvVEJsUnhEUEY0VmlZcXowNExwMDA2aDV0bklm?=
+ =?utf-8?B?clVKWDByeXhvQVE9PQ==?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?dUgvaXpwcFg3Unh4bnhQOC9jM2hjbFV2WHdERjlBdVlETE1BYjVhTHVvVy96?=
+ =?utf-8?B?WWhRWU9IdURmZEZLMXl3SXB0L1p2ZEd3RmVsQkN2VXNNYmpVMXVsbnhDSUtv?=
+ =?utf-8?B?QWlWUTBzeDNwejhrUzFZV3ZDNzNTOVI4RmZrMzVWU2NuYlAyNmdaQ1Y1OFh4?=
+ =?utf-8?B?YTA4OFFncktpUFBHakZmSTM0Zi93K3ozOXRSNDArVFFzZmJlcDZyTS9ycjRN?=
+ =?utf-8?B?ai8xRjdPZTF5M3VsWXFWOHBxNTFVNGc2eHVCK2lzUXZzNXd5bEFseUljRkJP?=
+ =?utf-8?B?OG1YUzFFMUNNY3paMkpWSVF3NVVLS0pYMVhWVSt2OFhVTmNLRmI3bzl6TllV?=
+ =?utf-8?B?OUZSUUplRjZBOEprdU9od3liMWlHbUQrbkR1aC9MUXNSSmcyNGFCN1RUdEdY?=
+ =?utf-8?B?WHk5WHV1WDI5aFVYZmxFMWZQS0pXSStzWGhjYUtZV0hPZkYyZVZ3Nkx3SHhC?=
+ =?utf-8?B?SXlodjUxL2hLbDA2M29wbGZTNDdsYzhoMmYxYTQvTmNYMTludHdvQW1hVVlF?=
+ =?utf-8?B?N3NmWXZRYmFveVNaaVBwTEt6ekRjWE1ZYXBrZjV5by9adCtOQmMzbFExWk9r?=
+ =?utf-8?B?UE9DdSt5ekRLS2UrZ3hBRWtBNlExM1IycjhhZkVCS0hVTDZIK1hXdVNDRjZF?=
+ =?utf-8?B?K1k1VkpRU0ZDQk9ZU0hQUXR2ZjdGMktCMEtxM09KN0Z6SUxCSHZQMk5rRWgy?=
+ =?utf-8?B?Q0R2RDFjNFYzRHdmeFo3OHljc2V0S0NDeFl3SDAyRE54QWQ1MmUvQ0ZiSGla?=
+ =?utf-8?B?MERxT3lockdibjVBTlE3WXcyNFJMaWVOdEJRa1VJRk1ocFh6eVZiUnpmTHFR?=
+ =?utf-8?B?WjQwcjNEYmo1L3RTMGVPVVpDd3dVL0VMWXhuNE8zS2Z1SnNXOWhsWk11NUFO?=
+ =?utf-8?B?cTg5ZXRNODI0cEJncm5jMDlCcXZ0OXpCeUo3OU14ZmNOR21SRHNFek11d2RC?=
+ =?utf-8?B?MGFobmxER3pQQ1phTnlzVldMdXF4MUhFblg3UzV4Nzd1TXRCeHg4bzBqWVFB?=
+ =?utf-8?B?WmQxT0dYNTJ1UGY4R29IQU1JRlBsOTJJSGZCSUlFUmZEc0RJZmc4SjZxUkN3?=
+ =?utf-8?B?bm9UZ0c0Q0dIQUpQRU41clY4WTFkNlpscXlSUjVKMkR3VE1mTmR0WFMvUzZ4?=
+ =?utf-8?B?NEZRU25SWHVhWkdGVTB4R0x5NGdSTkdjUkdlNEtLRGlBaUVrblNBQlY0dlM0?=
+ =?utf-8?B?WjhzMy82Q0hJVmFON0RyY3FjWVh6a2dTYldoZ212TG1kRjVybnB5QzFRRnZH?=
+ =?utf-8?B?OUg0Z3IxVWVEN2MwMHVscVlhUUVJYXVwcHlSNlNZRXY4ZUFxQzNtUDdYNTJE?=
+ =?utf-8?B?alpZb052aVJyVXd5eFRyU08xL0ROK2kzT0ZnaXNVQjlrWStHb2t6OGtMVkl3?=
+ =?utf-8?B?OFJMSGh2VXlMUHNpc3JrdWpTTk1OOTlINHVsMkNxSC8wQks0dmI4blFnQTBP?=
+ =?utf-8?B?YWRObFBhSjNSdkp6emRucFAyUlo3VytLOEwxWjJlOTNhRnpqTnVmZnp6NXBN?=
+ =?utf-8?B?YzBuK3lEVkd1SWtjd3JaV05vTUtrcklFL1p5L1RlMTRkVE80cVI4VHZvTkhz?=
+ =?utf-8?B?akFTTnhEY1J3elcyQjM5ZUFOV3RlMXR0d0dXbisrdGE1SjdJNjhZYjQyLzlo?=
+ =?utf-8?B?aklyTjk1czA5Tk5WWEY0MXJlb3N0WTM2Mm43SGFTL2RVajdST3NjTmZIWlhM?=
+ =?utf-8?B?Mkk2NXlIeFBlRnJxak15ZElJVW5rMnpRRWgzRDNMYkZXalBjYiszcWFhOHR2?=
+ =?utf-8?B?NER3cTRGNjF5N1lMZzlIVitsRVRsNUgrNVdONHJlVjlJOGNrT0EvNmhlSjA1?=
+ =?utf-8?Q?H5RwjCnT800O0koq0Sw9sPInyuZkRhKmhm8dU=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <A37261B6757F634EA8F29307F12C0A61@jpnprd01.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -164,341 +168,55 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5387:EE_|SJ2PR12MB7823:EE_
-X-MS-Office365-Filtering-Correlation-Id: 89f605b4-db95-40a6-5952-08df5d28e8b0
-X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|11063799006|4143699003|56012099006|22082099003|18002099003|261021121427099003|261022105027099003|261021135927099003|261028144727099003|261022113327099003|261026130827099003|261021130227099003|261026140227099003|261026135527099003|261022115727099003|261021133027099003|261009223027099003|261026121527099003|261021123027099003|261022075727099003|10067099003|261102123227099003|41080700001;
-X-Microsoft-Antispam-Message-Info:
- WT8GyXa7U1qMKPkypBxitVYvX96qPmKIPk/Uz382V8D5u+nop7Uz4zTqTJapEjdnz7EwbgmWlT7LKBefqH7xVdn0tBURIMRh0obwlbsKSzXmMUG7UFSiXibS1RnfmWWWxFqNny20pDZNK08Dn0Xjt7QkhG99vgrXkm+jgL1H+FgB6hycTiuv51qNP5ViSO+F/s8ne3bAbc3YuBrYhxsvauMPUZD9sOkSEfiaEzENnNEkldub0s5uSnXf4+L4SUj121OFiIadPULAwBHEGtAEVSB0TlH9QOu8wGgk4K6hiwgx9fb98q9h2FJVtIJNTv/n7V2gHrlF/PDaLCzZLAIXCKb9yW49FWbDeKlrvRfphbYpVZNawxvF4BVJmqUUigARYCi1sd9fH7/WWTJpBMl+3JDorhxNTu6zWUYGUxNmNaBYLBeB/10c1LMkXP6kW9G1AiyD+m8CIzW5Y9cjQfWjGt5iq0V6AaqWzSezXyC08DWs1i2n/KdLxFHkN4veYX58s/uuOMlpdvnJzjQwWo1UK1rNoXqIXtHct7ccxCIl2Acu5sWZrEhqE3nZ8DYlibsNP82TxrW8npD5Xo8j71T9eNJIlwrGycENBFcG1KBWodfkbjZh7oxo/bvPFq9LZxUnXBwo5SR8vS7K41JjeD6RECkeKhhmCmMZWralptaurhWED+sDNoS97xCQe9Ebt7ylGCi5pqdIKZn5VrbpC9i+cw==
-X-Forefront-Antispam-Report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5387.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(11063799006)(4143699003)(56012099006)(22082099003)(18002099003)(261021121427099003)(261022105027099003)(261021135927099003)(261028144727099003)(261022113327099003)(261026130827099003)(261021130227099003)(261026140227099003)(261026135527099003)(261022115727099003)(261021133027099003)(261009223027099003)(261026121527099003)(261021123027099003)(261022075727099003)(10067099003)(261102123227099003)(41080700001);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- =?utf-8?B?eEpweStaVGNJSk51cVJpVXVlV29nRXhLMHl2ODdQYnNYQ2hDSnRXV0gvNEV5?=
- =?utf-8?B?d3ExalVKUHBJazVadkZ5Q0JSMnpSclNBc091a1BEdWVBeFJodlUvVXYyR2ph?=
- =?utf-8?B?Rjh3SFZDRVAyOFYrNmcyeFFCVXRwZnpoRzk0bXUzK1JXMHdvVk05VC9lSmZ1?=
- =?utf-8?B?UWc4NEs5VWhrMXo1aGZsSlB6N29yME9Kb0kwV1lwSEtPQU9YOVgxRTkxL3gx?=
- =?utf-8?B?RUN5RElaNnU0TkZtd1dEczlic3dyOGlJTmVtbzdGN3h1Uk9za0FpSVFkTGNw?=
- =?utf-8?B?QzhGbzZQYkpDd29Oc3ZoOENLaFdmQThBaGlVRkRVS2srL0ZqUHJLZjhNV0dn?=
- =?utf-8?B?cm9KcE5lS2FUNTNhMDB3MHhrSU0vMTlHNFRPUng1anBrSUJDT0kyUFBna0dv?=
- =?utf-8?B?T3c5NFMwOHV2QzVHNmlHcXJsZ3haQVp3Q3pDRHlvRXk4Q200dlo3OG5pTXkw?=
- =?utf-8?B?cyt1a0FEb1lDMVE3ajY2VGV5TkFDQkxDYlh1aVBGclRwOWMyYUlxQVZUMkJa?=
- =?utf-8?B?Z0RlVW1tL3BwL3hJei94MXZkeUZ6UHpreHZnUEpYbXhLaTFQZmtUeXVYbTNJ?=
- =?utf-8?B?UXM3SGM4c0M3VTZhVU5SSUF4OW0yalNjTHBhNE9yMXB0ZktqWVNlQVFScyty?=
- =?utf-8?B?ZzRza0pOVGRzbUFKYnhQdG43b3VhK2hCRHFZRDJ0RWtWeWxja1J3dmtDM2lZ?=
- =?utf-8?B?QWJUNTF0M0VUNllGQTF4RjJ0ODhBcmcxd2J4dWtlL0hTeFFrcjdIUjFqRjE5?=
- =?utf-8?B?MSs0eEJXb0dNejdJRXJtcjgyK0I2WHR6eE1ZbDNHL3hmZ1ZLWXBldTdJc21l?=
- =?utf-8?B?d0xWOTlhUW51UldHY0FlSXp2OEpVdk9qTHQvK203YTh6dENWNjY2a2crNWJy?=
- =?utf-8?B?ZGdsSkxaUUlpT3RubDdHZVJPcEk5TmJhZzlZMFVpYlBNRjdCMFViMW9hdWZ4?=
- =?utf-8?B?L1B1NkJEeUNDOEhKT3pOeWo3NG4xVlFYQlByeGNKWnZ2eStsRWFzMEdaQlBa?=
- =?utf-8?B?TjRWbkZvaDBOMk5IR1dhczBGQ1YzT3JTb1NaQjRWdWR5V0NBV3U3RHpmd09k?=
- =?utf-8?B?djYzL0ZyRkh6ajJIM1VQRys1OHhmaHBKZmpvQis3QnFOc1dObDRkNERuRVF6?=
- =?utf-8?B?ancvOFoxYThjTlpqNWVRZFRrMkdkVEdIbVovcVFjdnhESXdyY1ZDNndWa2Ny?=
- =?utf-8?B?Z2ZVU2puWWE4L2NQVkRpYjBYKzdzdmVFNENkZStZcjQ3Zmt4MHFVcE04VG94?=
- =?utf-8?B?a2dGdVBnckZQQWtsVjA4bXVLZFVJOC9xTEpLYVVRdGQzRDd6Y1g1ZUxsTHAv?=
- =?utf-8?B?SzJ0aHV4cG5DdVJLMHVpSkI3cU5pS0RqM0FVekpqa0NqeFJ6RG9tdGxvcnBJ?=
- =?utf-8?B?MW9pcGhxMU1mWXhTSDR2RHpkRjV6VysyWXVsMmlVNnMvMDJZM2llUW9HY0R2?=
- =?utf-8?B?RytNalJxVFVXTGZPb0w0NVVxUWZLUG9jYUpLTVRncEdVa0QwQzhBeGluQWtZ?=
- =?utf-8?B?QVM3MDlYNm9saHhlSDB5blVsM2l2YXE1WTJMRWd5NldtOThRMzVGOEc5NzBJ?=
- =?utf-8?B?Mml2L2dyM01ESUVnNVVjMUNsVVk1c3ZrWGNKS2g3czI0RFdwMjJOTXFDWWg0?=
- =?utf-8?B?RFVBeFhwNER3OHZZZjVRNjIzM1hsaXFrclI3T2pLRGcvSVMySHpqV0tOZUtx?=
- =?utf-8?B?eHBHbUFJSmhpQTltK01PY1JwZU5UNGNVVklIbEMrakEzSE00ekRJMUoxVmJT?=
- =?utf-8?B?T0hDUFM1Nk1hZXF4TUJ1c3UyR3ZPL3BGWlpyNEh5aForMDREL3FJQVZrc2E0?=
- =?utf-8?B?Z2U0OVVkK3ZEcGVMOGRMaHBZYldtcEhSMW5ncHhBMzE1OGxEdS95U3NHcDNV?=
- =?utf-8?B?TUZ1QWt2VGJJRGNJVUhDRURUUEdlY09sTDNmSjc4bVhEczB6TGtxRXQzRXM2?=
- =?utf-8?B?ZTdudjZVZlluSjBhemZFcVZNWTh4MkxuSXNJQ3UwM0s3cWVVcGFmbGVSYlBH?=
- =?utf-8?B?cHFLd24yWEo1Yi9LTHpzUnBCc2NsMDNEU1BFY242ak16ZENaaHA5OG45Nkhj?=
- =?utf-8?B?eGJSUmFTeDRTZ0FaRTFxRktFdzdNSFRTb1RicnU1R3ZFSGlZS1ZpckhpRWk3?=
- =?utf-8?B?QnVVVDZrZEt4MEtRV3hDYlNPWm9BTkxLcmFJZlgxdXp5dDAvUm4xQzNidXRE?=
- =?utf-8?B?Z3Z6S3dmWjdkOEdCWXExbldWSlFEM2hyVUw0WEc2VXZJZHZ2V2ozaUswWHRn?=
- =?utf-8?B?OE1pcUtEaWRHQlhPNmRGNVF3RkNNUitlVWlzNlRZUDk1eXdaTHJrcE9iUm9O?=
- =?utf-8?Q?0sl3duTyQfKk6Rwz50?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89f605b4-db95-40a6-5952-08df5d28e8b0
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5387.namprd12.prod.outlook.com
+X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 17:03:59.7835
+X-MS-Exchange-CrossTenant-AuthSource: TYCPR01MB10038.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 28e35287-cbbc-4bc0-43b6-08df5d29576c
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 17:07:05.1104
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nBzE0g5Niieg3mgs7waadabc0OD7QeuXkiXPQykEhxtr4JKXptghn1pv1d2djahrJ9383K0IMyJmYdOKjdhN4Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7823
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB17342
 
-
-
-On 12/18/2026 7:28 AM, Uwe Kleine-König wrote:
-> Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
->
->
-> Align all the arrays of *_device_id to the most common style used in the
-> whole tree. That is:
->
->   - Use a space after the opening { and before the closing } in a struct
->     initializer. A single space for an otherwise empty initializer.
->   - Use a comma after a member initializer unless the closing } is on
->     the same line
->   - Put individual member initializers on their own line if there is more
->     than one in a single struct and use tabs to indent these
->   - No comma after the list terminator
->   - Put the MODULE_DEVICE_TABLE() macro directly after the arrays
->
-> Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-> ---
->   drivers/hwmon/acer-aspire14-ec.c       |   2 +-
->   drivers/hwmon/ad7314.c                 |  13 +-
->   drivers/hwmon/ad7414.c                 |   2 +-
->   drivers/hwmon/ad7418.c                 |  26 +-
->   drivers/hwmon/adc128d818.c             |   2 +-
->   drivers/hwmon/adcxx.c                  |  19 +-
->   drivers/hwmon/adm1025.c                |   9 +-
->   drivers/hwmon/adm1031.c                |   9 +-
->   drivers/hwmon/adm1177.c                |   2 +-
->   drivers/hwmon/adm9240.c                |  13 +-
->   drivers/hwmon/ads7828.c                |  15 +-
->   drivers/hwmon/adt7310.c                |   2 +-
->   drivers/hwmon/adt7462.c                |   2 +-
->   drivers/hwmon/adt7475.c                |  27 +-
->   drivers/hwmon/aht10.c                  |  29 +-
->   drivers/hwmon/amc6821.c                |   1 -
->   drivers/hwmon/aquacomputer_d5next.c    |   1 -
->   drivers/hwmon/as370-hwmon.c            |   2 +-
->   drivers/hwmon/asc7621.c                |  10 +-
->   drivers/hwmon/aspeed-g6-pwm-tach.c     |   2 +-
->   drivers/hwmon/aspeed-pwm-tacho.c       |   6 +-
->   drivers/hwmon/asus-ec-sensors.c        |   5 +-
->   drivers/hwmon/asus_atk0110.c           |   4 +-
->   drivers/hwmon/asus_rog_ryujin.c        |  27 +-
->   drivers/hwmon/asus_wmi_sensors.c       |   2 +-
->   drivers/hwmon/chipcap2.c               |   2 +-
->   drivers/hwmon/corsair-cpro.c           |   2 +-
->   drivers/hwmon/corsair-psu.c            |   2 +-
->   drivers/hwmon/dell-smm-hwmon.c         |   1 -
->   drivers/hwmon/dme1737.c                |   9 +-
->   drivers/hwmon/ds1621.c                 |  21 +-
->   drivers/hwmon/eic7700-pvt.c            |   2 +-
->   drivers/hwmon/emc1403.c                |  66 +++--
->   drivers/hwmon/emc1812.c                |  31 +-
->   drivers/hwmon/emc2305.c                |   4 +-
->   drivers/hwmon/fs1603.c                 |  54 ++--
->   drivers/hwmon/fschmd.c                 |  29 +-
->   drivers/hwmon/g762.c                   |   2 +-
->   drivers/hwmon/gigabyte_waterforce.c    |   1 -
->   drivers/hwmon/gpd-fan.c                |  11 +-
->   drivers/hwmon/gpio-fan.c               |   4 +-
->   drivers/hwmon/gsc-hwmon.c              |   4 +-
->   drivers/hwmon/gxp-fan-ctrl.c           |   4 +-
->   drivers/hwmon/hih6130.c                |   2 +-
->   drivers/hwmon/honor-fmi.c              |   2 +-
->   drivers/hwmon/hp-wmi-sensors.c         |   2 +-
->   drivers/hwmon/hs3001.c                 |   5 +-
->   drivers/hwmon/i5500_temp.c             |   1 -
->   drivers/hwmon/ibmpowernv.c             |   4 +-
->   drivers/hwmon/iio_hwmon.c              |   2 +-
->   drivers/hwmon/ina209.c                 |   2 +-
->   drivers/hwmon/ina238.c                 |  37 ++-
->   drivers/hwmon/ina2xx.c                 |  61 ++--
->   drivers/hwmon/ina3221.c                |   2 +-
->   drivers/hwmon/ionic-hwmon.c            |   4 +-
->   drivers/hwmon/isl28022.c               |   2 +-
->   drivers/hwmon/jc42.c                   |   2 +-
->   drivers/hwmon/kbatt.c                  |   2 +-
->   drivers/hwmon/kfan.c                   |   2 +-
->   drivers/hwmon/lan966x-hwmon.c          |   2 +-
->   drivers/hwmon/lan969x-fan.c            |   2 +-
->   drivers/hwmon/lenovo-ec-sensors.c      |   2 +-
->   drivers/hwmon/lm63.c                   |  27 +-
->   drivers/hwmon/lm70.c                   |  29 +-
->   drivers/hwmon/lm73.c                   |   3 +-
->   drivers/hwmon/lm75.c                   | 201 ++++++++-----
->   drivers/hwmon/lm78.c                   |   9 +-
->   drivers/hwmon/lm83.c                   |   9 +-
->   drivers/hwmon/lm85.c                   |  75 +++--
->   drivers/hwmon/lm87.c                   |   2 +-
->   drivers/hwmon/lm90.c                   | 257 +++++++++++------
->   drivers/hwmon/lm92.c                   |   9 +-
->   drivers/hwmon/lm95234.c                |   9 +-
->   drivers/hwmon/lm95245.c                |   2 +-
->   drivers/hwmon/lochnagar-hwmon.c        |   2 +-
->   drivers/hwmon/ltc2945.c                |   1 -
->   drivers/hwmon/ltc2947-core.c           |   2 +-
->   drivers/hwmon/ltc4151.c                |   2 +-
->   drivers/hwmon/ltc4222.c                |   1 -
->   drivers/hwmon/ltc4260.c                |   1 -
->   drivers/hwmon/ltc4261.c                |   1 -
->   drivers/hwmon/ltc4282.c                |   2 +-
->   drivers/hwmon/ltq-cputemp.c            |   2 +-
->   drivers/hwmon/macsmc-hwmon.c           |   2 +-
->   drivers/hwmon/max1111.c                |  19 +-
->   drivers/hwmon/max16065.c               |  26 +-
->   drivers/hwmon/max1619.c                |   5 +-
->   drivers/hwmon/max1668.c                |  13 +-
->   drivers/hwmon/max31730.c               |   2 +-
->   drivers/hwmon/max31760.c               |   2 +-
->   drivers/hwmon/max31827.c               |  19 +-
->   drivers/hwmon/max6639.c                |   5 +-
->   drivers/hwmon/max6650.c                |  15 +-
->   drivers/hwmon/max6697.c                |  63 +++--
->   drivers/hwmon/mc13783-adc.c            |   5 +-
->   drivers/hwmon/mc34vr500.c              |   2 +-
->   drivers/hwmon/mcp3021.c                |  18 +-
->   drivers/hwmon/mcp9982.c                |  41 ++-
->   drivers/hwmon/nct6775-i2c.c            | 108 +++++--
->   drivers/hwmon/nct7363.c                |   4 +-
->   drivers/hwmon/npcm750-pwm-fan.c        |  11 +-
->   drivers/hwmon/nsa320-hwmon.c           |   4 +-
->   drivers/hwmon/ntc_thermistor.c         |  84 +++---
->   drivers/hwmon/nzxt-kraken2.c           |   1 -
->   drivers/hwmon/nzxt-kraken3.c           |   1 -
->   drivers/hwmon/nzxt-smart2.c            |   5 +-
->   drivers/hwmon/occ/p8_i2c.c             |   2 +-
->   drivers/hwmon/occ/p9_sbe.c             |   2 +-
->   drivers/hwmon/pmbus/acbel-fsg032.c     |   2 +-
->   drivers/hwmon/pmbus/adm1275.c          |  73 +++--
->   drivers/hwmon/pmbus/adp1050.c          |  38 ++-
->   drivers/hwmon/pmbus/aps-379.c          |   2 +-
->   drivers/hwmon/pmbus/bel-pfe.c          |  10 +-
->   drivers/hwmon/pmbus/bpa-rs600.c        |  11 +-
->   drivers/hwmon/pmbus/crps.c             |   2 +-
->   drivers/hwmon/pmbus/d1u74t.c           |   4 +-
->   drivers/hwmon/pmbus/dps920ab.c         |   5 +-
->   drivers/hwmon/pmbus/e50sn12051.c       |   2 +-
->   drivers/hwmon/pmbus/fs1412.c           |  18 +-
->   drivers/hwmon/pmbus/fsp-3y.c           |   9 +-
->   drivers/hwmon/pmbus/hac300s.c          |   2 +-
->   drivers/hwmon/pmbus/ibm-cffps.c        |  21 +-
->   drivers/hwmon/pmbus/ina233.c           |   2 +-
->   drivers/hwmon/pmbus/inspur-ipsps.c     |   2 +-
->   drivers/hwmon/pmbus/ir35221.c          |   1 -
->   drivers/hwmon/pmbus/ir36021.c          |   2 +-
->   drivers/hwmon/pmbus/ir38064.c          |   3 +-
->   drivers/hwmon/pmbus/irps5401.c         |   1 -
->   drivers/hwmon/pmbus/isl68137.c         | 373 +++++++++++++++++++------
->   drivers/hwmon/pmbus/lm25066.c          |  44 ++-
->   drivers/hwmon/pmbus/lt3074.c           |   2 +-
->   drivers/hwmon/pmbus/lt7182s.c          |   2 +-
->   drivers/hwmon/pmbus/ltc2978.c          | 133 ++++++---
->   drivers/hwmon/pmbus/ltc4286.c          |   4 +-
->   drivers/hwmon/pmbus/lx1308.c           |   1 -
->   drivers/hwmon/pmbus/max16064.c         |   1 -
->   drivers/hwmon/pmbus/max16601.c         |  17 +-
->   drivers/hwmon/pmbus/max20730.c         |  37 ++-
->   drivers/hwmon/pmbus/max20751.c         |  21 +-
->   drivers/hwmon/pmbus/max20826.c         |  42 ++-
->   drivers/hwmon/pmbus/max20860a.c        |   4 +-
->   drivers/hwmon/pmbus/max31785.c         |   3 +-
->   drivers/hwmon/pmbus/max34440.c         |  49 +++-
->   drivers/hwmon/pmbus/max8688.c          |   1 -
->   drivers/hwmon/pmbus/mp2856.c           |  21 +-
->   drivers/hwmon/pmbus/mp2888.c           |   5 +-
->   drivers/hwmon/pmbus/mp2891.c           |   4 +-
->   drivers/hwmon/pmbus/mp2925.c           |   6 +-
->   drivers/hwmon/pmbus/mp29502.c          |   4 +-
->   drivers/hwmon/pmbus/mp2975.c           |  28 +-
->   drivers/hwmon/pmbus/mp2985.c           |   6 +-
->   drivers/hwmon/pmbus/mp2993.c           |   4 +-
->   drivers/hwmon/pmbus/mp5023.c           |   5 +-
->   drivers/hwmon/pmbus/mp5920.c           |   1 -
->   drivers/hwmon/pmbus/mp5926.c           |   2 +-
->   drivers/hwmon/pmbus/mp5990.c           |  20 +-
->   drivers/hwmon/pmbus/mp9941.c           |   4 +-
->   drivers/hwmon/pmbus/mp9945.c           |   6 +-
->   drivers/hwmon/pmbus/mpq7932.c          |  11 +-
->   drivers/hwmon/pmbus/mpq82d00.c         |   8 +-
->   drivers/hwmon/pmbus/mpq8646.c          |   4 +-
->   drivers/hwmon/pmbus/mpq8785.c          |  36 ++-
->   drivers/hwmon/pmbus/pim4328.c          |  33 ++-
->   drivers/hwmon/pmbus/pli1209bc.c        |   3 +-
->   drivers/hwmon/pmbus/pm6764tr.c         |   4 +-
->   drivers/hwmon/pmbus/pmbus.c            | 134 ++++++---
->   drivers/hwmon/pmbus/pxe1610.c          |   1 -
->   drivers/hwmon/pmbus/q54sj108a2.c       |  29 +-
->   drivers/hwmon/pmbus/sq24860.c          |   4 +-
->   drivers/hwmon/pmbus/stef48h28.c        |   4 +-
->   drivers/hwmon/pmbus/tda38640.c         |   4 +-
->   drivers/hwmon/pmbus/tda38740.c         |  12 +-
->   drivers/hwmon/pmbus/tps25990.c         |  22 +-
->   drivers/hwmon/pmbus/tps40422.c         |   1 -
->   drivers/hwmon/pmbus/tps53679.c         |  89 ++++--
->   drivers/hwmon/pmbus/tps546d24.c        |   4 +-
->   drivers/hwmon/pmbus/ucd9000.c          |  45 ++-
->   drivers/hwmon/pmbus/ucd9200.c          |  51 ++--
->   drivers/hwmon/pmbus/vt7505.c           |  26 +-
->   drivers/hwmon/pmbus/xdp710.c           |   2 +-
->   drivers/hwmon/pmbus/xdp720.c           |  20 +-
->   drivers/hwmon/pmbus/xdpe12284.c        |   9 +-
->   drivers/hwmon/pmbus/xdpe152c4.c        |   7 +-
->   drivers/hwmon/pmbus/xdpe1a2g7b.c       |   3 +-
->   drivers/hwmon/pmbus/zl6100.c           |  89 ++++--
->   drivers/hwmon/powerz.c                 |   1 -
->   drivers/hwmon/powr1220.c               |  10 +-
->   drivers/hwmon/prom21-xhci.c            |   2 +-
->   drivers/hwmon/pt5161l.c                |   2 +-
->   drivers/hwmon/pwm-fan.c                |   4 +-
->   drivers/hwmon/scmi-hwmon.c             |   2 +-
->   drivers/hwmon/scpi-hwmon.c             |  11 +-
->   drivers/hwmon/sg2042-mcu.c             |   2 +-
->   drivers/hwmon/sht15.c                  |   2 +-
->   drivers/hwmon/sht3x.c                  |  23 +-
->   drivers/hwmon/sht4x.c                  |  18 +-
->   drivers/hwmon/shtc1.c                  |  13 +-
->   drivers/hwmon/simatic-ipc-ec-sensors.c |   3 +-
->   drivers/hwmon/sis5595.c                |   1 -
->   drivers/hwmon/sl28cpld-hwmon.c         |   2 +-
->   drivers/hwmon/sparx5-temp.c            |   2 +-
->   drivers/hwmon/spd5118.c                |   2 +-
->   drivers/hwmon/starfive-pwm-fan.c       |   2 +-
->   drivers/hwmon/stts751.c                |   5 +-
->   drivers/hwmon/surface_fan.c            |   2 +-
->   drivers/hwmon/surface_temp.c           |   2 +-
->   drivers/hwmon/tc654.c                  |   1 -
->   drivers/hwmon/thmc50.c                 |   9 +-
->   drivers/hwmon/tmp102.c                 |   2 +-
->   drivers/hwmon/tmp103.c                 |   2 +-
->   drivers/hwmon/tmp108.c                 |  28 +-
->   drivers/hwmon/tmp401.c                 |  33 ++-
->   drivers/hwmon/tmp421.c                 |  33 ++-
->   drivers/hwmon/tmp464.c                 |  15 +-
->   drivers/hwmon/tmp513.c                 |  18 +-
->   drivers/hwmon/tps23861.c               |   4 +-
->   drivers/hwmon/tsc1641.c                |   2 +-
->   drivers/hwmon/ultra45_env.c            |   2 +-
->   drivers/hwmon/vt8231.c                 |   1 -
->   drivers/hwmon/w83773g.c                |   5 +-
->   drivers/hwmon/w83781d.c                |  19 +-
->   drivers/hwmon/w83795.c                 |   9 +-
->   drivers/hwmon/xgene-hwmon.c            |   4 +-
->   223 files changed, 2573 insertions(+), 1164 deletions(-)
->
-> <...>
-
-> diff --git a/drivers/hwmon/ionic-hwmon.c b/drivers/hwmon/ionic-hwmon.c
-> index 78143df75a8f..81bb2dac2563 100644
-> --- a/drivers/hwmon/ionic-hwmon.c
-> +++ b/drivers/hwmon/ionic-hwmon.c
-> @@ -473,8 +473,8 @@ static void ionic_hwmon_remove(struct auxiliary_device *adev)
->   }
->
->   static const struct auxiliary_device_id ionic_hwmon_id_table[] = {
-> -       { .name = "ionic.hwmon", },
-> -       {}
-> +       { .name = "ionic.hwmon" },
-> +       { }
->   };
->   MODULE_DEVICE_TABLE(auxiliary, ionic_hwmon_id_table);
-
-LGTM.
-
-Thanks,
-
-Brett
-
-<...>
-> --
-> 2.53.0
->
-
+SGkgUHVubmF5LA0KDQpPbiBGcmksIDE4IERlYyAyMDI2IDE5OjI4OjIzICswNTMwLCBQdW5uYXkg
+U2hhcm1hIHdyb3RlOg0KPiBSb25nIGFuc3dlcmVkIGEgdmVyeSBzaW1pbGFyIGRlc2lnbiBxdWVz
+dGlvbiBvbiAxNiBEZWNlbWJlciwgaW4NCj4gcmVwbHkgdG8gbXkgbWFpbDoNCg0KWy4uLl0NCg0K
+PiBJJ20gd29ya2luZyBvbiB0aGF0IHNlcmllcyBub3csIHJlYWQtb25seSBmaXJzdCwgb24gdG9w
+IG9mIFJvbmcncw0KPiBQV00gc2VyaWVzOg0KDQpUaGFua3MgZm9yIHRoZSBwb2ludGVycy4gSSBo
+YWQgbWlzc2VkIGJvdGggdGhyZWFkcyBhbmQgaGF2ZSByZWFkIHRoZW0NCm5vdy4gSSB3b24ndCBz
+ZW5kIGEgY29tcGV0aW5nIHNlcmllcy4gSSB3b3VsZCByYXRoZXIgcmV2aWV3IGFuZCB0ZXN0DQp5
+b3VycywgaW5jbHVkaW5nIFZsYWR5c2xhdidzIGZ1bGwtc3BlZWQgcGF0Y2ggb25jZSB5b3UgY2Fy
+cnkgaXQuDQoNCj4gT24gdGhlIHdyaXRlIHBhdGgsIHRoaXMgaXMgd2hhdCBJIGZvdW5kIGluIHRo
+ZSBCTU9GIG9mIFIzQ040NFdXIGFuZA0KPiB0aGUgQU1MIG9mIFIzQ040NFdXIGFuZCBMWkNOMzJX
+Vy4gTWV0aG9kIDUgYW5kIDYgYXJlIHRoZSBvdGhlciB3YXkNCj4gcm91bmQgZnJvbSB5b3VyIG1h
+aWwsIHNvIGl0IG1heSBiZSB3b3J0aCBjaGVja2luZyBvbiB5b3VyIGZpcm13YXJlOg0KPg0KPiAt
+IG1ldGhvZCA1IGlzIEZhbl9HZXRfVGFibGUgKHJlYWQpIGFuZCBtZXRob2QgNiBpcyBGYW5fU2V0
+X1RhYmxlDQo+ICAgKHdyaXRlKS4gTWV0aG9kIDUgYWxzbyB3cml0ZXMgYSBkZWZhdWx0IHRhYmxl
+IHRvIHRoZSBFQyBpZiBub25lDQo+ICAgaXMgc3RvcmVkIHlldDsNCg0KWW91IGFyZSByaWdodCwg
+SSBzd2FwcGVkIHRoZW0gd2hlbiB3cml0aW5nIHRoZSBtYWlsLiBsZWdpb24tbGFwdG9wLmMNCnVz
+ZXMgNSBmb3IgRmFuX0dldF9UYWJsZSBhbmQgNiBmb3IgRmFuX1NldF9UYWJsZSBvbiBldmVyeSBm
+aXJtd2FyZSBpdA0Kc3VwcG9ydHMsIHNvIG91ciBkYXRhIGFncmVlcyB3aXRoIHlvdXJzLg0KDQo+
+IC0gdGhlIG1vZGUgaXMgYnl0ZSAwIG9mIHRoZSBwYXlsb2FkLiBTRkFOIGFjY2VwdHMgMSwgMiwg
+MywgMHhGRg0KPiAgIChjdXN0b20pIGFuZCAweEUwIChleHRyZW1lKSwgYW5kIGhhcyBubyBicmFu
+Y2ggZm9yIGFueSBvdGhlcg0KPiAgIHZhbHVlLg0KDQpUaGlzIHBhcnQgZGlmZmVycyBiZXR3ZWVu
+IGZpcm13YXJlcy4gU29tZSBub3RlcyBmcm9tIHRoZSBvdXQtb2YtdHJlZQ0KZHJpdmVyIHRoYXQg
+bWF5IGJlIHVzZWZ1bCBmb3IgeW91ciBzZXJpZXM6DQoNCi0gUTdDTiAoODNGNSk6IEZhbl9TZXRf
+VGFibGUgaWdub3JlcyB0aGUgbW9kZSBieXRlLiBJdCBjb3BpZXMgdGhlIGJ5dGUNCiAgYXQgZWFj
+aCBldmVuIG9mZnNldCAweDA2Li4weDE4IG9mIHRoZSAweDQwLWJ5dGUgYnVmZmVyIHRvIHRoZSBF
+QyBhbmQNCiAgY29tbWl0cywgd2l0aCBubyByYW5nZSBjaGVjay4NCi0gUTdDTiBhZ2FpbjogaW4g
+ZXh0cmVtZSBtb2RlIEZhbl9HZXRfVGFibGUgcmV0dXJucyBhIHN0YXRpYyAxLi4xMA0KICBwbGFj
+ZWhvbGRlciBpbnN0ZWFkIG9mIHRoZSBsaXZlIHRhYmxlLiBBIHJlYWQtb25seSBkcml2ZXIgcHJv
+YmFibHkNCiAgc2hvdWxkIG5vdCByZXBvcnQgdGhhdCBhcyB0aGUgY3VydmUuDQotIE5YQ04gKExl
+Z2lvbiA5IDE2SVJYOSk6IEZhbl9HZXRfVGFibGUgbmVlZHMgdHdvIHplcm8gYnl0ZXMgYXMgaW5w
+dXQuDQogIFRoZSBvdGhlciBmaXJtd2FyZXMgd2UgaGF2ZSBzZWVuIGlnbm9yZSB0aGUgaW5wdXQs
+IHNvIHdlIGFsd2F5cyBwYXNzDQogIHR3byB6ZXJvIGJ5dGVzLg0KLSBUaGUgbGV2ZWwgdGFibGUg
+aXMgc2hhcmVkIGJ5IGFsbCBmYW5zIChGU0lEIDApLCB3aGlsZSB0aGUgUlBNIGxhZGRlcnMNCiAg
+aW4gTEVOT1ZPX0ZBTl9UQUJMRV9EQVRBIGFyZSBwZXIgZmFuLg0KDQpUaGUgcGVyLWZpcm13YXJl
+IG5vdGVzIGFyZSBpbiB0aGUgY29tbWVudHMgYWJvdmUgZWFjaCBtb2RlbF9jb25maWcgaW4NCmtl
+cm5lbF9tb2R1bGUvbGVnaW9uLWxhcHRvcC5jOg0KDQogIGh0dHBzOi8vZ2l0aHViLmNvbS9qb2hu
+ZmFudjIvTGVub3ZvTGVnaW9uTGludXgNCg0KUGxlYXNlIENDIG1lIHdoZW4geW91IHBvc3QgdGhl
+IHNlcmllcyBhZnRlciB2Ny41LXJjMS4gSSdtIGhhcHB5IHRvDQpyZXZpZXcgaXQgYW5kIHRvIGFz
+ayBMZW5vdm9MZWdpb25MaW51eCB1c2VycyBvbiBvdGhlciBmaXJtd2FyZXMgdG8gdGVzdA0KaXQu
+DQoNClRoYW5rcywNClN0b24NCg==
