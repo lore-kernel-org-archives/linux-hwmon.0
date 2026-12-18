@@ -1,72 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626241;
-	b=LHl3ffWSY69EyWevGnJrj7IV6KpBKoYm+e410XjxNdgDn7QLjZkawn8ChIikHV4S3Yye
-	 Wf9EXQQ0xy41gbypAzZNlJ/hH5ztl6eZN3RjE5lgZN8Lcnp4rgIZCv+tQdVFS8IxTgHlP
-	 NWsXyjtHOLBeplLMpe+KEaZ8MxPqwkqw/WCmgRmL5PyZ+QSlg5i4SEzTNkGu9n13UnehL
-	 +JF9q+XD0Rng/QgIR5aBrlDRjRopdZ4GB4zZXV5r3XV2+pf0rqNu3m7XANFQWKHlrjYgW
-	 NH019ySUR8g+Xiwf5TIxNzzZplkktv57WL+EDgCP6uW2auIle6TqfZZEvcFSyOUQQcQ==
+	t=1797626579;
+	b=FWU+Zi8pUIoCEj5QfqQ5tRavLCJ9vs6tPnLHKdCZ5YTMeg5UQiiqHuj4K/jcTnTpjN6x
+	 +JXUTMIPY12LqNdyOUCqUi4a8+WYe4S6aJwhbmSzLJnuYvzMnqZiZ2FdIFALMPzcAbtXG
+	 QCRVDTUyt3qjVwV0C3FzjH8azAkkluEgpJKXOBSPK4vEHI4DpV9eGKR0WRhO5mV1XRcUX
+	 vGjGOF2LGb9JjTL1Q55JXxzUzijJcAxEXmUR4iO5Oxs9IHJvcPsSdeaKdW0ekWVSeeadY
+	 m5p4CLLf0NkTbtzrHIowj90iX9hK1dYcxQqn8iCshgVuSIrWHJZTgGAi13BlFOEcCoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626579;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=Zsd1QmhoNdkcO02himlrMKTX6I0iVNMIBRPDwkwOH4c=;
-	b=MW6yIW4DCJj/Z+OQgocxVfZqesPnOlnmPdzkHXEAgSQVu7upTePos90gIHBPQeudVUig
-	 oBhGiRUPO3rW1CVCr8pFfgDH4bLwfvEeq0tz4CneB+ncnyN+WSkksNNtMChgXKSgH/EEE
-	 ksSd9B5ktN5LDnCbhwgI9CyOG0QKejtZ0xq9EKRRJaMJs9Mhvl/vmF/TmK69bTSZl3NU1
-	 okbnD7O2Nla661P8yV0LudmGJqsuEFIq60mmecgLIXxYdDQqB55oqw5GfaGqulYQbRm45
-	 MsSsva9Kub06e0R158Ynn8umw/U7//+OC/OsEhIvOASelK/fGeztx1bCQQcPKj8+AKw==
+	bh=LVesbxkgzZV/byOaD8+dMRSNPYpVbw6eI6SY3iVKbSs=;
+	b=ouAJNMePFCHZv2yWfT7cShsPix6PGlBO+WTqFUOx4Vdhyfd+YnzlJ62cJLZKORlyxCmV
+	 a8Y6V3E2pnHJmk3zuIfDX/7TgRCebaf20BYWl7hcIfxunjjZ0mVnkz0PlRJEen56aXP2g
+	 T29tySRA97OeD2oqNbAtrc763NMAk9XyPkXGUN6HneLz7LnueC5wpZWrImBl+RNdr5mLj
+	 SjXJ9PvZ3yDRm3E2KP77Vu3/6yDFreXnY3Hyb5q09nc8w/if2i89mOMCtVZA61t9UZqet
+	 hilA5JZzAw6DoXNDrnZiniG/cG25h7KD9adDM6N58iXziXLPwdogLlAws3+/jxaQodQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0bDtRfEM;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XCHf4ZC8;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC1D1606A32D
-	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 20:37:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC1D1606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B633E606A32E
+	for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 20:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B633E606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=0bDtRfEM
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XCHf4ZC8
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
 	by cmsmtp with ESMTPS
-	id ebUpxOaI3X1kweehcxJbuL; Fri, 18 Dec 2026 20:37:20 +0000
+	id ebsJxB95C4vCDeen4xjDwk; Fri, 18 Dec 2026 20:42:58 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id eehbxRmG3XduOeehcxojWS; Fri, 18 Dec 2026 20:37:20 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b259980
+	id een2xGg6QhDA5een3xLuJQ; Fri, 18 Dec 2026 20:42:57 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b259ad1
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=IJFN6i_dTbGR7nkIyxAA:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
- a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=hPBAQ6bgVzt7eBwhNBIA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	In-Reply-To:From:References:To:Subject:MIME-Version:Date:Message-ID:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=Zsd1QmhoNdkcO02himlrMKTX6I0iVNMIBRPDwkwOH4c=; b=0bDtRfEMu+2O
-	S5/rEfz7n4BA7QyPhouPfN3kJ163AuI7ZnQPNAy+XamBdKCZLquIeAfRnjsWBnb060PB7yci6hnRB
-	FVopNY6dv/h5tjK8zAvacl+DiANCSeXOegFXQwBcraxwPcCOsg/XsehDfIpwGvoT6cbRg1eBuuv6o
-	01khhjn0jWsZXDPFPsHwItdgq15dIdzQyve6gGoiDvynuBwCn6t9yXN2XnWoWeu3bwT5+YNNSXIna
-	GUP4R3K0jyK8ahd3AKnRjB2QjiVbuzvXCR1vvmrjuIhYvq3NG0tgyQUULrvDwciFDICDHkwUPti+X
-	rCNQ1VtvBEqOs4hxyBpU7g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53496)
+	List-Archive; bh=LVesbxkgzZV/byOaD8+dMRSNPYpVbw6eI6SY3iVKbSs=; b=XCHf4ZC8p5oO
+	oQbCdYOGOHMBjAFjO/pDT5ByNXNeYjDwmgqt9jL2/NMrvhYhzCs/045B7M2NiwX7g7ZynY+iyH3VG
+	R/ZmhtAnl/iFi8y96Ra24MWuviyWVxxyWqbxk8ivZpEmpXUQ/d5txw+FEMbCoesK88MkLT3LV1IdM
+	t1m9lWvSvuvhMRDWQKxX4jNzgI2Xkl48upwLJ+VFCIkf8A8B6CHU8/dXnwrFRXZhvhG/aBAK+VA2T
+	4HjuBlhJ5c7B+vwriAWR6zx8VWVZtv9/8uMihDnnLFWEXt3ENogZgLVs5JNTjmGGz+jyTa/ArRLj3
+	bB1DVvfqiwFFJQVOzDua6g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42608)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xeehb-00000002Nex-2W3C;
-	Sat, 19 Dec 2026 02:07:19 +0530
-Message-ID: <aaf5eafc-3ff8-44fe-a161-94891c4388e7@roeck-us.net>
-Date: Fri, 18 Dec 2026 12:37:18 -0800
+	id 1xeen2-00000002R34-333q;
+	Sat, 19 Dec 2026 02:12:56 +0530
+Message-ID: <2097b476-fc1e-49dc-8c23-703930a889f9@roeck-us.net>
+Date: Fri, 18 Dec 2026 12:42:56 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -77,16 +76,11 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] hwmon: consumer interface
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Michiel van Beers <michielvanbeers@gmail.com>,
- Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>, antoine@ayakael.net,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
- Jonathan Cameron <jic23@kernel.org>
-References: <20261218-hwmon-readout-v1-0-8d4cdeb2c2d1@kemnade.info>
- <987186c4-3781-46c3-aa83-8b382183f90c@roeck-us.net>
- <20261218201525.2c627f7e@kemnade.info>
+Subject: Re: [RFC/RFT PATCH 0/3] hwmon: (core) Add IIO subsystem registration
+ support (HWMON_C_REGISTER_IIO)
+To: sashiko-reviews@lists.linux.dev, linux-hwmon@vger.kernel.org
+References: <20261218184630.3957362-1-linux@roeck-us.net>
+ <sashiko-outbox-278475@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -132,7 +126,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218201525.2c627f7e@kemnade.info>
+In-Reply-To: <sashiko-outbox-278475@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -143,88 +137,40 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xeehb-00000002Nex-2W3C
+X-Exim-ID: 1xeen2-00000002R34-333q
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53496
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:42608
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
+X-Email-Count: 11
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfPqvFOpDWrvG/rMUuxHl0mP/e/fMNP0s2hrfUsjcvYMyNN6QP9vfOvTvn8lG1o/BPi6TlCTiYrtKYIHNDB69Q6bg0rgjuA6KE8ehzDm0JmadiUoyZosV
- +kwkJDNsYxoIOFgzvVft2qj1EOO08m+lAVlBxmZHitZuiioA//2elcTe5GGipKWqautM/IP8YD5ECDZFcK/HrNvv8Mi2nMzaxcntHYMD/kzXwNe3Pzc6eSm/
+X-CMAE-Envelope: MS4xfANi5EG8eGUqKwQX+4fY5SWgIOhnr+qjiA2CNwUMW6lBhNlt9+GOuk4TMve9S/8RRU7fn5zaqmAeRDMLtmj5QK6e3sf8Hzm4KFvzcl/RANsAcyr82Guk
+ sleHMp0wotUJOcmceCXl4P+SuWWx/YnJfhS6Emm47EXZG8vUTnChREC8nVRZ1MHJcIZzFFYutfgTRajccKj8ZK/Yg5/qFsx2ZBnaxX+/2f6KO/QqX7TOlLXw
 
-On 12/18/26 11:15, Andreas Kemnade wrote:
-> On Fri, 18 Dec 2026 08:49:50 -0800
-> Guenter Roeck <linux@roeck-us.net> wrote:
+On 12/18/26 11:06, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 3-patch series:
 > 
->> Hi Andreas,
->>
->> On 12/18/26 07:04, Andreas Kemnade wrote:
->>> A bunch of patches pops up these days regarding EPD PMICs. These chips
->>> usually also provide temperature information to tune the refresh of
->>> EPDs.
->>> Provide an interface to hwmon now, so everyone can build upon that.
->>> That prevents people from creating iio duplicates or thermal zone wraps
->>> like described in Documentation/devicetree/bindings/display/repaper.txt
->>> To be useful this needs of course #hwmon-sensor-cells added at several
->>> places.
->>
->> I keep thinking about this. I suspect it won't solve the problem that some
->> people just prefer IIO. Those people will come up with other reasons to
->> implement IIO drivers. I tried myself with a random driver, just asking an
->> AI agent to give me reasons for implementing an IIO driver instead or in
->> addition to a hwmon driver, and it gave me lots of compelling sounding
->> arguments.
->>
->> I wonder it a better approach might be to finally implement a hwmon->iio bridge,
->> similar to HWMON_C_REGISTER_TZ (i.e., add HWMON_C_REGISTER_IIO and, if provided,
->> register the driver with the IIO subsystem). I never found the time to do that,
->> but now it should be quite straightforward to implement (or, rather, ask some
->> AI agent to do the work). Drivers with HWMON_C_REGISTER_IIO set could then simply
->> access the data provided by the driver through the existing IIO in-kernel API.
->>
->> Would that work for your use case ?
->>
-> Hmm, it should work. But what should the decision ta add
-> HWMON_C_REGISTER_IIO based on?
-
-My prototype code just bases it on HWMON_C_REGISTER_IIO and a new
-configuration flag, but I am absolutely open to suggestions.
-Making it dependent on the existence of a devicetree node makes sense
-to me.
-
-> Of course, yes TPS65185 / SY7636A / FP9931 should declare it.
-> But in the Repaper case it is an ordinary LM75 clone.
+> - Patch 2: no issues found.
+> - Patch 1 ("hwmon: (core) Add hwmon_has_chip_config() and decoup..."): 2
+>    potential issues (1 High, 1 Medium)
+> - Patch 3 ("hwmon: (core) Add IIO subsystem registration support..."): 3
+>    potential issues (2 Medium, 1 Low)
 > 
-> Or should that bridge just be created because of the presence of the
-> #io-channel-cells property or if such a wireup is found.
+> Detailed reviews have been sent as separate replies to patches 1 and 3.
 > 
 
-That might be an option (or whatever else would be a mandatory iio
-property).
+I guess I should have run the series through Sashiko. I'll of
+course fix all that. I actually fixed the issues reported with
+the first patch already, since that is really an independent problem
+that I'll need to fix anyway.
 
-> Somehow I would expect to be able to throw in a devicetree against a system,
-> and if the drivers are there, I expect to have it working and do not want
-> to patch drivers to accept my wireup and not adding flags at random places.
-
-Yes, sure, that is the idea. Maybe we can even drop HWMON_C_REGISTER_IIO
-and fully use some means to identify iio support via devicetree. I actually
-like the idea a lot (though I'd want to keep the configuration option).
-Jonathan, any thoughts ?
-
-> 
-> I am also wondering if we can somehow see it as two systems having a
-> common base and have an API to just access the common base (polling
-> of values).
-> 
-
-That would add a lot of cross-dependencies (as with mfd). Personally I'd
-prefer to avoid that.
+For the actual IIO support, I'd like to get some more feedback if this
+is the right approach before I (or, rather, Gemini) spend much more
+time (tokens) on it.
 
 Thanks,
 Guenter
-
 
