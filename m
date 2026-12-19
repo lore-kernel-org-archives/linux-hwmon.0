@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797697310;
-	b=0ht0GfqnWQ0V6jTTEyR2h9k9Khy7BhNdtq5/equcGHV9OGxPpJhZlZUVm64F9kBAf3b4
-	 rJ44YU1FGTyhs7QHAvSHSSWnjtQz2XdUg3NMhAHYebtry9UBxbE2Eh3LZDh/pqXKbcFAi
-	 +eLAEZARekGr6ap+yxSb4mDfbL1Avr1coLaQ3ZS/C6hyYC4L0zybhx+GqYWQbWwm2V+g4
-	 iMsdvTMZl+g7XSBjj3ZPEQT5sIWGrOvHrGLKGGR91DWjGTCPwTEXvaDdgj6xCQQpOP5yL
-	 H5h9ZIppitSYxUzcOZfLCM8ajx1gNCz2HA0QuWwE5BRTDV+hcfjAaRADOjC539YLJsQ==
+	t=1797697315;
+	b=e8LCRD/nOl+0WAJ0pZZ3z9ekFizVm86IcKvZWgxqdC40cFcgzj9PGEErOrP9OUeB/FkT
+	 WpBYB4w3/nVJ7XzAlQqpN1Co++j2pLEituRWKaQWtDpGj6M8OqegXVhaOVe7AkKzQ9qZr
+	 ci1pKmiqBffx7TSBTcYj1Fr+QB2wDUEfbho+7jjFoYFBi9pPG7u2okFvhEP1vrsQ/fBAC
+	 ordD3erKXY+Y7AD3PYGMAu/I3LMhVK+wXSBMOvoOO70ZdJHB+Q1jWOBqRvC+W4hrmAd8E
+	 FqJSi/LRpHJNyifOT6TOys7M/dVy8ARMLsTFqTffSeZEPig2hZpjlWO33Lzs2QGHDyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697315;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wf4Y7G0FGHjVxmiJNu0NKENflgzDNMMmE8ly/zzSvJc=;
-	b=yiAe83s4Syuf+nn0lurF/AHlRNwxAyxruGY+E+OhlTGSoyqB6Mo1SVWf8M6A4o9fJP8i
-	 VY16GWZKY1CA0rKTo7a2xlEukbfyrz2O9X7WQfIdl22dFF26NPc7MvzKZBUyHSpLcrZjF
-	 9fF2acoRp/hUBYauROAse525U25OueZbNXDSzMYEx/44Qzsy694LtBhKGQBuGSMG3RHBX
-	 O8zOHfcwzIpmOiHH7VIiWnbapl4f1ABmkz5YZI9RCKEgh7MPvNeAH7PicjQqYjaX5ND7e
-	 UNyU/7S6aMqa6LxEsrt7qrN0G8OYQUtfRYMeYFKu+JJBSTAQWdRPykC/I6Q553yudbw==
+	bh=XF2qu41LKTUmyjf7572cov9s4JPpizpVS/pggKQ51ek=;
+	b=RihnEr4gjOeRLeoXUTgERpe2Cw1tBrdKwUnGz4/YIYHn+aXUo6MkG6Jse3MLn3Zf3CZ7
+	 jaETf+iUeogWSeq1TChzRtJydsGSh1LkjmtfJ4eGTossY3LmLYlRl74Gnk5bWWPW7bOGg
+	 CCStAFEsw4Akr8laHZFbqnYMOv3XTjXdZ/UhxpJjEsbPIwCiQY+qLXCMnlNTk+NkadBc5
+	 HRzCMIQlLNCwsEKN8KGx/c+1kcCM9xZyHgfc1vTQSQ53Ykqoa8jDl8nvxZmeZM2Ks7QFD
+	 w46igSIbu37/mxGLMSVY0LNuwcvrAncJYGyPEgsAn6helOsxtIjL8cSRpiZx0Qpf3bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lpo6eHmT;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phvMO5rq;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E8A9606A33A
-	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 16:21:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E8A9606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECE5606A32F
+	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 16:21:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ECE5606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Lpo6eHmT
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-921d253bb28so27483906d6.1
-        for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 08:21:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phvMO5rq
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-952c36154ceso12107685a.0
+        for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 08:21:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797697308; x=1798302108; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797697314; x=1798302114; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Wf4Y7G0FGHjVxmiJNu0NKENflgzDNMMmE8ly/zzSvJc=;
-        b=Lpo6eHmTzr3aD6IJiLrr/HvNpSSujlmUB6zyWFkJQc81WitEP8Z/D6HM+fYhw3PZdq
-         Tu+EDd8AJIzEE9jFMWPoL2Ymvqry8BvNiuXd/7/I9phkRPsdVei5h/Y6oJZFaw4uNcpv
-         zVDJAK2EnBZX2RVpHdAZsp+S63SUIUD6QFD+d4nuiUgXMK9JkiRPfFrlqfU1oqmNVWDj
-         pXh3CPlmzEoUWlG7Yhkz3AeTzU1Ty3rU9CJnUsz7fy6dHuyV9eEjodMOJoohbLB7lJ8a
-         ouAhQkq+XDL4ffA+TuGpxfvjJ4zVFShphk78PPsc8AOhSDc+JdCM0ZQ80QnRXmMf7IHO
-         cnYQ==
+        bh=XF2qu41LKTUmyjf7572cov9s4JPpizpVS/pggKQ51ek=;
+        b=phvMO5rq3SyMEYR+J6HfusKyiCOz/htj79GKhrkPJZ/7mSyvF22368hzMSgKI0Xvb5
+         I3ENIdeHlY2YJPebrldcSA4bJ7m8i9GAkw4bO8fh9qk3idU/pIoeCmyaN3Wt9adX3DTs
+         8AJ9sQuxYp84o4VzcysRS0dm3mb9O6QwyR8i3H3R9o4DVAusAbS+cq/EizAhHyy9t3rk
+         5dRZHqFDz0GS/Jno4GDeLuHEt7WCljVXKvlkFkMUnllxwtQ7yGjU1goiCx/xreHlexu1
+         FadDdWFQsi9eHs8Uq5vK32Wc+47+vAHGKiKZtLtAmu92gmhqbmP3/7bA7y9pwq2km+Mc
+         UtDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797697308; x=1798302108;
+        d=1e100.net; s=20260707; t=1797697314; x=1798302114;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Wf4Y7G0FGHjVxmiJNu0NKENflgzDNMMmE8ly/zzSvJc=;
-        b=RdR2xPF1ywBjGDX5GfDYTKImz494kMJ3iiS1ig70hQBJiOUDgSbzMDg9n1G5MgKqOi
-         XemNL5sxPo6fvxR2NQUYfegBKTStCl0tXJ5EomNumIuLfdbo7+h+euqJllxaMLQqtmOU
-         NmwrQJTNKBcEEl9mLWgPQdwnzA/ahyEGERghchR0xUqVXoHC9KH1n3vpRi3lyJmySbGs
-         U9mBIVGfRjAtF/rXAA0iJGHo/qpl2fjhTZ54ET/6JdV/hCR5awX2/nkjmkFg+ZeqKTRV
-         eC9z4RL9F+1vsy5ETZexo2fJ+qBgdm8XxsV9sngYcJR9tKipUJ0DzcfPi5f0u34JP2Zi
-         coJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHBf54yj5LUmvh0G++2xpvUOE9HFAkO7jQv8Das/zhYZ82x+ZpzM1ecOuzdLhT7jkjcI/Gn0rzAxNRm1Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKnjfgovVWIPl8OvZ4WfQvOxVk8MU256ciocDxZbCGkms1BT1C
-	eYHSwgw5rWtaJg2KnWIadMSDR78+q6rphqD94p+1EV4DsRU/paLRAVk2
-X-Gm-Gg: AZFdTZeHUX983hcLKMwGGepI/4+V0oux+J2lRc5hM5aSr0c4EsRS22n6qBjGwyQraW0
-	8UTqmhAk5j8sTvztXmcrRVRyH3npdAL0Ad2GBrC5G4PXWk1romTFgbpc4Qn+N9uiGlB8XGeK5yP
-	PYELr0snifolQ9Xvs6sb+2vbSyODCHzZYby7oimiFJeegoV9OmNMJCsPWKczm6H58bUAjk8HTPp
-	thcz7gqw39XWJ9JuwyZABQwlb2iGLLJqrUZNaikKoYpyEK+u+NLc+Fci8OvBqqPQ1Qp9NTOtWLE
-	DhwlVPL89XnLEQjmixkJBVQ8aLUCcxwvXgxbBuy/n/6FfgzN5v7BUALeOddgvjyrZ3y1K/YIs7I
-	6jWKHa6o8otP1rBdRAonqTSxTnZSdzTagWdyA2SXo6zuIMECVJztIrXRSDq470fsIQKCRUKgWSx
-	Ivm0l7/OUyabcclIzRHKpZrEdVJi/yBMaQEbnaHnynT/I6+rm+gi/rmwE5QjNTglSooEbxwItqB
-	uEoUWhuEOP36LcnxBjoaFKydhxNZ6Da7+xFr54bITarrSphAHpzADSlUNASRqguhOXxFiijN1KG
-	Q6uXsF2e0ljqfsAlR/zEUI6InODPJuN38KLqUudeG7U+NzYu079zmNiNx73lmk/jY3QkG8ibu/l
-	f
-X-Received: by 2002:a05:620a:44d4:b0:94c:92aa:f9d8 with SMTP id af79cd13be357-951de27c94bmr372710385a.78.1797697308148;
-        Sat, 19 Dec 2026 08:21:48 -0800 (PST)
+        bh=XF2qu41LKTUmyjf7572cov9s4JPpizpVS/pggKQ51ek=;
+        b=ZNCUDBMqV73rY5xAS7lCbtzBBeCFFA4CQkVD1iGAUJXRP/gnIQ+XTmLFooIxIQ2RLj
+         GNNnO1xNu6hxcA7jWJshiiAbmdg4qTu3LnObc3Hd56fAOUZPOlPZvj7gxyoaplnjahw/
+         Ed+A6JYhpTYkRzxrY5Oe4UWzerHyfTkUuFIL4PacSARqUGXYfbBY9ZAhnHvWXP+RcTQ4
+         1G39H8/lSUSFbrtYMgeZAzH4ItmQnVBQ2mrEsg4fnyOWqdIeQglWU3KJBxmdONDErhUk
+         NcSNctFlvLR2EeUSChFsyPOWl3/CyF6dnXjbxybhZKC5gVbY3YcKjj8rg+NmKpXECs3W
+         ZcZw==
+X-Forwarded-Encrypted: i=1; AL+hErHnTpraxU+vzOUaaNbe3DqdC0jTYlkalOSAL6tz5h5jMK+zt0V5hw5wZNjc0C74fkRsoQddAkCdTZ8tmA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpTPrxbepERX8W80ODayQLkyumv/2f0fQUjVPJBBt4k86dT5Ry
+	9yfvf+lxJ1UG/HqZzg5lMp4TfQda7MkLm/tenZ3KBCSbF1HZ5WQp8+0M
+X-Gm-Gg: AZFdTZdNG587dmAw6DGC1VAKWg0C76o4jS9IwSriv2BHDu7COwdlsgmLw5K4G7hH/1O
+	zZmtnJa+VxOyVWJVyO+t4gjaiUlsDzSMWHTKV+a5wZHltcErxdwN3i+dfrUh6agqk8SqKsr+/5M
+	CmFqPU4v+yV6ov9TKFD76gXblwCGwExiAbj7QnBHDCxP6GknQw5JltnlEHtfvnD+32lXs8B0q0N
+	FCst8LucN2DXVl4Lip7x3syY9UNyBROMUh1IqLQbbB6GRRvPTejUFKfCrakNajcRxCSo+6btDer
+	b9ZZftC5KiKwBrZlr8X/A6QjfU5TFCL2BAYsR3pTwLzwBOinXwYMrBw3jrT3OhPdOrhgTR4LDdQ
+	9lRWXNN/xCdBvAJc4kEvu/4+2JAQ3mt1szp0osjDXyxfLL4CQKoqj2431xwgGIPDMoLP3A1tfJs
+	Chu0+QWhPdBkOz9Q4xdug5dl7+Af5aGkDT3l2DoyB5VhSJdlRTstFYd5W3+KsF7M9G49Y5/4YkP
+	ueyx+iaquinamyWyP+tKOFYxm9Cv0pWlHHC/XOYCsmkL2aVdlzPZPW9rohyo8TJxSPTT9pC3JR7
+	8lfkKQsvr70luzWrObSoprPNmqR3wtIRyfx/5N6NQa1f/fNPBmP3E3DHM2wrVGcLoC0lmTWP37V
+	h
+X-Received: by 2002:a05:620a:40c7:b0:93f:34b0:4880 with SMTP id af79cd13be357-951dd4bd992mr386884485a.22.1797697313589;
+        Sat, 19 Dec 2026 08:21:53 -0800 (PST)
 Received: from debian.tfbnw.net ([2620:10d:c091:400::4:1ffe])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350e64sm156636885a.5.2026.12.19.08.21.42
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350e64sm156636885a.5.2026.12.19.08.21.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:21:47 -0800 (PST)
+        Sat, 19 Dec 2026 08:21:53 -0800 (PST)
 From: Pablo Mazzini <pmazzini@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>,
 	Mark Brown <broonie@kernel.org>
@@ -99,9 +99,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	mfd@lists.linux.dev,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/3] hwmon: register inputs as IIO channels
-Date: Sat, 19 Dec 2026 16:21:01 +0000
-Message-ID: <20261219162102.25791-3-pmazzini@gmail.com>
+Subject: [RFC PATCH 3/3] dt-bindings: regulator: silergy,sy7636a: add #io-channel-cells
+Date: Sat, 19 Dec 2026 16:21:02 +0000
+Message-ID: <20261219162102.25791-4-pmazzini@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219162102.25791-1-pmazzini@gmail.com>
 References: <20261219162102.25791-1-pmazzini@gmail.com>
@@ -116,234 +116,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-There is no API for kernel drivers to read hardware monitoring sensors,
-so a driver that needs one, such as an e-paper display driver needing
-the panel temperature from its PMIC, has to look up a thermal zone by
-name.
-
-With CONFIG_HWMON_IIO, register the voltage, current, temperature and
-humidity inputs of a device whose devicetree node has #io-channel-cells
-as IIO channels, so that consumers can read them with the IIO consumer
-API and reference them with io-channels. Using the property rather than
-a driver flag lets a board use any hwmon driver without changing it.
-These sensor types have the same units in both subsystems, and reads go
-through the driver's read callback under the hwmon lock, as sysfs reads
-do.
+The SY7636A measures the panel temperature, which a display driver
+needs to pick its waveforms. Let it reference the sensor as an IIO
+channel.
 
 Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
 ---
-For hwmon.
+For the regulator tree, on top of patch 1.
 
- Documentation/hwmon/hwmon-kernel-api.rst |   7 ++
- drivers/hwmon/Kconfig                    |   9 ++
- drivers/hwmon/hwmon.c                    | 138 +++++++++++++++++++++++
- 3 files changed, 154 insertions(+)
+ .../devicetree/bindings/regulator/silergy,sy7636a.yaml        | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/hwmon/hwmon-kernel-api.rst b/Documentation/hwmon/hwmon-kernel-api.rst
-index c3eb433a78f6..cc84ed4707f6 100644
---- a/Documentation/hwmon/hwmon-kernel-api.rst
-+++ b/Documentation/hwmon/hwmon-kernel-api.rst
-@@ -105,6 +105,13 @@ the sensor is attached to a thermal zone, it also notifies the thermal
- subsystem to update the thermal zone. hwmon_notify_event() returns 0 on
- success or a negative error code on failure.
+diff --git a/Documentation/devicetree/bindings/regulator/silergy,sy7636a.yaml b/Documentation/devicetree/bindings/regulator/silergy,sy7636a.yaml
+index 06164d6191cd..a2e386e74907 100644
+--- a/Documentation/devicetree/bindings/regulator/silergy,sy7636a.yaml
++++ b/Documentation/devicetree/bindings/regulator/silergy,sy7636a.yaml
+@@ -27,6 +27,9 @@ properties:
+   '#thermal-sensor-cells':
+     const: 0
  
-+There is no API for other kernel drivers to read hardware monitoring
-+attributes directly. With CONFIG_HWMON_IIO, if the devicetree node of the
-+device has an ``#io-channel-cells`` property, its voltage, current,
-+temperature and humidity inputs are also registered as processed IIO
-+channels, in the order of the chip description, so that other drivers can
-+read them with the IIO consumer API through an ``io-channels`` property.
++  '#io-channel-cells':
++    const: 0
 +
- Using devm_hwmon_device_register_with_info()
- --------------------------------------------
+   epd-pwr-good-gpios:
+     description:
+       Specifying the power good GPIOs.
+@@ -82,6 +85,7 @@ examples:
+         pinctrl-names = "default";
+         pinctrl-0 = <&pinctrl_epdpmic>;
+         #thermal-sensor-cells = <0>;
++        #io-channel-cells = <0>;
  
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 247507a4ddde..8a550f106aba 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -36,6 +36,15 @@ config HWMON_DEBUG_CHIP
- 	  a problem with I2C support and want to see more of what is going
- 	  on.
- 
-+config HWMON_IIO
-+	bool "Register hardware monitoring inputs as IIO channels"
-+	depends on IIO=y || IIO=HWMON
-+	help
-+	  Say Y here to register the voltage, current, temperature and
-+	  humidity inputs of a hardware monitoring device as IIO channels
-+	  when its devicetree node has an #io-channel-cells property, so
-+	  that other drivers can read them with the IIO consumer API.
-+
- comment "Native drivers"
- 
- config SENSORS_ABITUGURU
-diff --git a/drivers/hwmon/hwmon.c b/drivers/hwmon/hwmon.c
-index 73a818806d3d..9fad19a7e52e 100644
---- a/drivers/hwmon/hwmon.c
-+++ b/drivers/hwmon/hwmon.c
-@@ -16,10 +16,12 @@
- #include <linux/hwmon.h>
- #include <linux/i2c.h>
- #include <linux/idr.h>
-+#include <linux/iio/iio.h>
- #include <linux/kstrtox.h>
- #include <linux/list.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/of.h>
- #include <linux/pci.h>
- #include <linux/property.h>
- #include <linux/slab.h>
-@@ -311,6 +313,133 @@ static void hwmon_thermal_notify(struct device *dev, int index)
- 	}
- }
- 
-+/* IIO channel handling */
-+
-+#if IS_ENABLED(CONFIG_HWMON_IIO)
-+
-+/* sensor types whose input attribute has the same unit as the IIO channel */
-+static const struct hwmon_iio_type {
-+	enum hwmon_sensor_types type;
-+	u32 input;
-+	enum iio_chan_type iio_type;
-+} hwmon_iio_types[] = {
-+	{ hwmon_in, hwmon_in_input, IIO_VOLTAGE },
-+	{ hwmon_curr, hwmon_curr_input, IIO_CURRENT },
-+	{ hwmon_temp, hwmon_temp_input, IIO_TEMP },
-+	{ hwmon_humidity, hwmon_humidity_input, IIO_HUMIDITYRELATIVE },
-+};
-+
-+static const struct hwmon_iio_type *hwmon_iio_find_type(enum hwmon_sensor_types type)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(hwmon_iio_types); i++)
-+		if (hwmon_iio_types[i].type == type)
-+			return &hwmon_iio_types[i];
-+
-+	return NULL;
-+}
-+
-+static int hwmon_iio_read_raw(struct iio_dev *indio_dev,
-+			      struct iio_chan_spec const *chan,
-+			      int *val, int *val2, long mask)
-+{
-+	struct device *hdev = iio_device_get_drvdata(indio_dev);
-+	struct hwmon_device *hwdev = to_hwmon_device(hdev);
-+	const struct hwmon_iio_type *t = &hwmon_iio_types[chan->address];
-+	long v;
-+	int ret;
-+
-+	if (mask != IIO_CHAN_INFO_PROCESSED)
-+		return -EINVAL;
-+
-+	guard(mutex)(&hwdev->lock);
-+
-+	ret = hwdev->chip->ops->read(hdev, t->type, t->input, chan->channel, &v);
-+	if (ret < 0)
-+		return ret;
-+
-+	*val = v;
-+
-+	return IIO_VAL_INT;
-+}
-+
-+static const struct iio_info hwmon_iio_info = {
-+	.read_raw = hwmon_iio_read_raw,
-+};
-+
-+/*
-+ * Register an IIO channel for each visible input of the supported sensor
-+ * types, in the order of the chip info, so that in-kernel consumers can
-+ * read them with the IIO consumer API.
-+ */
-+static int hwmon_iio_register(struct device *hdev)
-+{
-+	struct hwmon_device *hwdev = to_hwmon_device(hdev);
-+	const struct hwmon_channel_info * const *info = hwdev->chip->info;
-+	const struct hwmon_ops *ops = hwdev->chip->ops;
-+	void *drvdata = dev_get_drvdata(hdev);
-+	struct iio_chan_spec *channels;
-+	struct iio_dev *indio_dev;
-+	int i, j, n = 0;
-+
-+	for (i = 0; info[i]; i++) {
-+		const struct hwmon_iio_type *t = hwmon_iio_find_type(info[i]->type);
-+
-+		for (j = 0; t && info[i]->config[j]; j++)
-+			if ((info[i]->config[j] & BIT(t->input)) &&
-+			    hwmon_is_visible(ops, drvdata, t->type, t->input, j))
-+				n++;
-+	}
-+
-+	if (!n)
-+		return 0;
-+
-+	channels = devm_kcalloc(hdev, n, sizeof(*channels), GFP_KERNEL);
-+	if (!channels)
-+		return -ENOMEM;
-+
-+	n = 0;
-+	for (i = 0; info[i]; i++) {
-+		const struct hwmon_iio_type *t = hwmon_iio_find_type(info[i]->type);
-+
-+		for (j = 0; t && info[i]->config[j]; j++) {
-+			if (!(info[i]->config[j] & BIT(t->input)) ||
-+			    !hwmon_is_visible(ops, drvdata, t->type, t->input, j))
-+				continue;
-+
-+			channels[n].type = t->iio_type;
-+			channels[n].indexed = 1;
-+			channels[n].channel = j;
-+			channels[n].address = t - hwmon_iio_types;
-+			channels[n].info_mask_separate = BIT(IIO_CHAN_INFO_PROCESSED);
-+			n++;
-+		}
-+	}
-+
-+	indio_dev = devm_iio_device_alloc(hdev, 0);
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	indio_dev->name = hwdev->name;
-+	indio_dev->info = &hwmon_iio_info;
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->channels = channels;
-+	indio_dev->num_channels = n;
-+	iio_device_set_drvdata(indio_dev, hdev);
-+
-+	return devm_iio_device_register(hdev, indio_dev);
-+}
-+
-+#else
-+
-+static int hwmon_iio_register(struct device *hdev)
-+{
-+	return 0;
-+}
-+
-+#endif /* IS_ENABLED(CONFIG_HWMON_IIO) */
-+
- static int hwmon_attr_base(enum hwmon_sensor_types type)
- {
- 	if (type == hwmon_in || type == hwmon_intrusion)
-@@ -1028,6 +1157,15 @@ __hwmon_device_register(struct device *dev, const char *name, void *drvdata,
- 		}
- 	}
- 
-+	if (chip && chip->ops->read &&
-+	    of_property_present(hdev->of_node, "#io-channel-cells")) {
-+		err = hwmon_iio_register(hdev);
-+		if (err) {
-+			device_unregister(hdev);
-+			goto ida_remove;
-+		}
-+	}
-+
- 	return hdev;
- 
- free_hwmon:
+         regulators {
+           reg_epdpmic: vcom {
 -- 
 2.53.1
 
