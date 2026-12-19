@@ -1,71 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797653513;
-	b=gyAJfecIkogRyNCDniKLSxQU3lsEsF1ttoFy/oSyrt76IfKv60lkirernecX7QoIKM+x
-	 eayWLCKOKr3Axsgvt2AVytADPdYC7JvdzFCFSjIGr63s6tYZ5D33d0i4MPAW1KcakbeIj
-	 mcG6Hx7FRVfoc/Dt2N9P00+C0r1zBv2+Wk8jphxmam7Akdxau8tTGWJwJyWCEG66vbTQa
-	 lGvj9dEYNckADVCZE/hUb7NDThTLCluBbdFUJ7mk/VGuOPAJzElvjzDoUCRJIbtWAFida
-	 ttpbTLEzWgUACWmWY6u2Z5PwH5S1MA25jBiR3aI9YQBPL0gjnFE99M5oNQ6oGkjn71w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653513;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=JZGrR1fiVle3eFQjiemWf/n8/TtH4N1OBV4rCJ2NWis=;
-	b=vPOd9KZjovUqf9adetAgi+T9VobJMRTJE704fiaoLJ30cADV1iS+dFTTxe+lZJlo+B0m
-	 l7tn0XlRpo4h0blwDBov3PP7zP0xYD2GjPLSMkE7LZiIVMuYClWBuHZr7E4G+J1/Ntkds
-	 kuT6PGVWgdGy9bndXBRwLput3Yn/OOPWBAzJdEoHTA4oHABIV0oQhnr9FQBM1i4FBP8n+
-	 luhRfENpDdDtlgjUSa7u8+T16rzDgKV3McWibgubXGROnpZ6NV6842qxJfqNluw4hEIuS
-	 d3oknEJ3gQ3hdY53gEft6QDhgjJF6lrITFwW1Cnvn4DTP8PMY42Aw8ad+GQdmygZ71w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ABfu3T8e;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797660280;
+	b=vwAJ7V+Bt7cyKCuip1+0tIEzZBWUOqSP2CfCLyc5reLeS3ZPyQBI9CKJFJJTnt4SRibt
+	 Xqs4ai8riW1eb6FJbW3prsocobjt6NdXlZz1Vsmg8I5r6slI5wbChGorGiE+66deYIC/H
+	 3i6PH4oJrhG5T4ItP/WxT1p5aN2coIRFyFm+gaylQiUsnlgmY6jvkpCOI4pyEP9ZQ9+I7
+	 32YsGKmv+jJcuOOhlcsGVaSZILh1/xLWQ94AMMOHAazzAgzP/4eQz8xKQXGR6HIpqosgA
+	 VAuf0LI5Z3wv7ZeklZVMcSmlNMKZBLVCOdmZ6CGV/Vm6vK/Ede35lv1565bfGzRQHmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797660280;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tWy6Bxf+sUvFLjw7n6ucrKfKKvH93BVMy7WQLuxl980=;
+	b=qKUugfh5X1E1j831TPw5li2bGb3kMcV/c5ObL9oMTw1T535E/YDP00hukoVbYKqvcNcq
+	 /+d9O/tHFc09A/pUOMISvDooec2J/+3tMGArnQ+6agcLTJB3SvktVWUJadQmI1kZJl5lc
+	 ffXt/z+2x8ZIQozSErQ0rM8UeiOQNFCDT154PlM45/C4KOEb2HeInXjo//5XJ6zO74XyM
+	 rwL9pzydH+23mM4durcdZ3gu5zkPTOilBjpQ3w+P4+Eni5uPdoulKmw6uT4qhU28qOf95
+	 FGMqWfY3r4BP6Y4i1oXKK3fA8XWf7YQf+8M5NU3UBpvp/NIZJG0xacHNEzcXvIfUVkg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNLcchfJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE78606A32F
-	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 04:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE78606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2EF606A32D;
+	Sat, 19 Dec 2026 06:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ABfu3T8e
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id ecFRxBGSU4vCDelnTxl7Cn; Sat, 19 Dec 2026 04:11:51 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id elnTxKU6nPGlCelnTxBN1H; Sat, 19 Dec 2026 04:11:51 +0000
-X-Authority-Analysis: v=2.4 cv=Re2QC0tv c=1 sm=1 tr=0 ts=6b260407
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=vh4xdrGcpWS3Dzd--FAA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=JZGrR1fiVle3eFQjiemWf/n8/TtH4N1OBV4rCJ2NWis=; b=ABfu3T8eFw5s
-	EOpALzQ+yNnKaQfEuns8R6cvnEJw1geyMtEePNFVsn5MAacGOVSdchiLWTEvz4f5xPSQAJBk6g6lj
-	C5mjljZ1rU9Bq8cuw1wylsPSVCnGfgduQFldnxMIzGRTdJOk69M23sWostnsq4anQOMvYr+K4tPxy
-	BngslUJKjfdUv6C4MMIQwEqhbXsPWarh2WuU7JOapt3viNjUl15EmQYcHlBSiGPRknTqjbm6JNcIg
-	/pSngbIDAefiT/KtZ9Icxkv0vdU6WOB/viH0RjAvoHFGe57TQmt8Ory3HLQ4nVtjzPAe/WurdDraw
-	2uroAuLtpv3RtKosbVHalA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35052)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xelnS-00000001Kel-3MhG;
-	Sat, 19 Dec 2026 09:41:50 +0530
-Message-ID: <8e975f55-b013-459e-9607-2302b9c19133@roeck-us.net>
-Date: Fri, 18 Dec 2026 20:11:49 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNLcchfJ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797660279;
+	b=MK9d6eQS88qR8AsP9l2qeBTBFT5HzT8cdWh9xhEj5a8vmj/36Owo0deBMDSmgPw9x4kX
+	 78rBF6HvEaxJj/SlYNLS7CnewWw3JzPUsJN/74YcUuzSZBgQmDhF6bIqlaZxAdRUN7le2
+	 ORTJ0t2Mqh50omeAjt5sfqemcjqscZuohMRoYB01tB+no7xfBnqwfpG7iYl+FDf/iu/eK
+	 0wdMmNwwxqKhF/B5RER6AlLXX7t2Fm07lA5rmySSzezSn1Iq2FKuTa/1WLTwZuIKt6Ubn
+	 9Nu6W9bofI4OUxi4BKwoErAGTXxJM3gEYFq7Ya/0zgqq3XaAa1Qmlf83Fp8ESHo3vfg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797660279;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=tWy6Bxf+sUvFLjw7n6ucrKfKKvH93BVMy7WQLuxl980=;
+	b=JOjQcFKga9uAQIfIuRt1fu2i9B7NLmjU8jbbiDxZFgp15G3yCtNFRJCyIJ1KI1Gmrxx8
+	 bkqpK+Kp2iD1Nb17if083tq5Y8bo5d7C9Wl2q2lUfkxUzVTJQicdmgD3261Aq9RUxldb1
+	 VcrrggbfsvPvASZr9+p9FZ52KCkCbzRWQ3k5Xy5EmHG7y63MW0poljjdRh+fUFK8dliWL
+	 fHLZ4Supxo6dz3nVt+Hpmo6I3hP/qxQ30bNETlRTBsap7Hs1EfF7TGBi5tdfB7v52Xz0/
+	 IW0sWd9whBIXgqGU9tWl6+aEGAblXzkB5T0lYZnqSbFkkLABqKhyEWQjJz9uowmPdEw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 202861F000D9;
+	Sat, 19 Dec 2026 06:04:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797660279;
+	bh=tWy6Bxf+sUvFLjw7n6ucrKfKKvH93BVMy7WQLuxl980=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QNLcchfJDG8ney0BGtzS9T6RYZaGAlNjfy2fMYc4qC4IyR1Dc+bprrqKamt3qEBDQ
+	 aaSQFDScs9nr3Ykrdt6P2Ep085fW4aUfLtiEUE3SF7fgjBmgIDj3E4XYdl8sM79vcy
+	 UoHHBHKXo/JCPROqn/0Esb6uxxMvjq7AVpW0NvPxJA34IX6zeti8QICP/9x/bs1gJu
+	 e7yVcE9E250au8//eUsftQq3t59pM2LkRwaMyHJkxZlmQtJQD1tH2SZPnJeO6YT3zf
+	 fnCLovpZyXVy1y9Zvs+CFeuADJSdG4Az9hF9svk8Ld4QPWK9yUd67dr+GBfZi7CLqo
+	 CQ1rrNFb9/v3g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 751E5556F6;
+	Sat, 19 Dec 2026 06:04:38 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 13:04:37 +0700
+Subject: [PATCH] hwmon: (pwm-fan) Turn the fan supply off on forced power
+ off
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,116 +83,65 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] hwmon: (pmbus) Select page 0 before reading
- registers on probe
-To: Arthur Korn <akorn@google.com>
-Cc: =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1797645133.git.akorn@google.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <cover.1797645133.git.akorn@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-pwm-fan-suspend-supply-v1-1-2ac258296dd5@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQrCMAwA0F8JOS/QVhisvyIe1jbVitbQWHWM/
+ ftQj+/yVlRuhRU9rNj4VbQ8KnqwA2C8zPXMVBJ6QGfcaJ2dSN53ynMl7SpcE2kXuS00xZyNSSH
+ E8YADoDTO5fOLj6e/tYcrx+d3w23bAfRXQoh6AAAA
+X-Change-ID: 20261219-pwm-fan-suspend-supply-9cff00dbbc63
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Johannes Kirchmair <johannes.kirchmair@skidata.com>, 
+ linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797660277; l=1101;
+ i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=J+/0mmT+1VxD3Y9e5j0whKeLfa1pbV/i8GKOz2x2e4g=;
+ b=gjdRBuTbiMym+W2m8kFDUfMWu8l3+wWBotFDSIkzH3aBSg2z3VLDabpjO4KluxMvxhDJ+Fumg
+ 0qTnDJdnGkwCb/nUee9BgyezhDnx3GNHHP/SNAX5Omt27UXCwR3WDH7
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
+ auth_id=1925
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xelnS-00000001Kel-3MhG
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35052
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLvQlB5OcJ58qgoF4Xpl6gkV1i9O34oss1OfyTcc1nVtmtwYnvKpcFdpP7kKsV/5VGEvJG4U55roOwElJjdN77vMj+Zhlue+9ABzyhOivoA7Ity3OR7+
- pSv2avlihqmdPLgo3Wq0TSr73mwJ/CuoRrTQEwgGzZvHhUqOr+/k60s4gupZwuEANBdrFU45XiSYjI3oQo08yEG2fL2tcRssJOG9qzBFbsBL6rwAQXfVDsAN
 
-Hi Arthur,
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-On 12/18/26 18:14, Arthur Korn wrote:
-> pmbus_do_probe() initializes data->currpage to -1 and calls
-> pmbus_init_common(), which reads PMBUS_CAPABILITY, PMBUS_STATUS_WORD
-> (or PMBUS_STATUS_BYTE), PMBUS_WRITE_PROTECT, and PMBUS_REVISION before
-> pmbus_set_page() is ever called.
-> 
-> Hardware testing on both Delta Q50SN12072R (bound via the generic pmbus
-> driver, which enters pmbus_init_common() with info->pages == 0) and
-> Infineon XDPE1A2G5B shows that when a chip is left on the PMBus
-> broadcast page (PMBUS_PAGE = 0xff):
-> - PMBUS_CAPABILITY returns 0xff without PEC and fails with -EBADMSG
->    with PEC.
-> - PMBUS_STATUS_WORD returns 0xffff, PMBUS_STATUS_BYTE returns 0xff,
->    PMBUS_WRITE_PROTECT returns 0xff, and PEC reads of PMBUS_PAGE itself
->    fail with -EBADMSG.
-> - Binding the generic pmbus driver on Delta Q50SN12072R fails with
->    "PMBus status register not found" (-ENODEV).
-> - On Delta Q50SN12072R, PMBUS_WRITE_PROTECT is also paged (0x80 /
->    PB_WP_ALL on page 0 vs. 0x00 on page 1), so probing from page 1
->    misreads WRITE_PROTECT and exposes limit attributes as writable.
-> 
-> Writing PMBUS_PAGE = 0 without PEC succeeds on both chips and restores
-> valid PMBUS_CAPABILITY (0xb0 / 0xd0), STATUS_WORD, WRITE_PROTECT, and
-> working PEC. Selecting page 0 in pmbus_init_page() right after clearing
-> I2C_CLIENT_PEC and before reading PMBUS_CAPABILITY therefore solves
-> both the probe failure and PEC detection on the first pass, with no PEC
-> retry logic.
-> 
+A forced power off disables the PWM but leaves the regulator enabled.
+Across suspend the fan then stays powered with no PWM. On boards where
+a low PWM line means full speed, like the NVIDIA SHIELD Portable, it
+runs flat out until resume.
 
-Looks good. I plan to apply the series (likely skipping patch 2) after
-the upcoming commit window closes.
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+---
+ drivers/hwmon/pwm-fan.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Thanks,
-Guenter
+diff --git a/drivers/hwmon/pwm-fan.c b/drivers/hwmon/pwm-fan.c
+index f21150a56625..13bb9b51521d 100644
+--- a/drivers/hwmon/pwm-fan.c
++++ b/drivers/hwmon/pwm-fan.c
+@@ -184,8 +184,10 @@ static int pwm_fan_power_off(struct pwm_fan_ctx *ctx, bool force_disable)
+ 				    state,
+ 				    &enable_regulator);
+ 
+-	if (force_disable)
++	if (force_disable) {
+ 		state->enabled = false;
++		enable_regulator = false;
++	}
+ 	state->duty_cycle = 0;
+ 	ret = pwm_apply_might_sleep(ctx->pwm, state);
+ 	if (ret) {
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261219-pwm-fan-suspend-supply-9cff00dbbc63
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
 
