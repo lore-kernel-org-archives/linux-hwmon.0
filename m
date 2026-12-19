@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698260;
-	b=1bVIdifnfWPaGPMwpjzGe5dsZXyM4JhEnsELbBlt2PA1GqzjqWsgwTNrca1A1xKqOHxu
-	 mABq6YnSj9BrD6wWzzybDbbRGhU2TqJ3VrezNN0S3UGnfmfvBBlE/qs4znfqDZrixCzZ6
-	 E6aP2oMqFGVbDZMPZBUPsgsAa8oiaCJSS6DHtTTSDTt3w5mn8ZhOnysfaCqA0cOc9/zBR
-	 JXTrXJUZ7mvS7y0i+DfdOnwNcF6PNR2whTYhc8Sc7jEqI+oUHwKqRaLokucFPMezY0csZ
-	 7AaZlJdrcCwKJIgpJprZjxvKvncE/n9w/X2rGnru+O1G+eQFH9hXhD6geo3qFTeFbtg==
+	t=1797700282;
+	b=HB5YWivnLBflkFr9zX6Ty5zUoSkWQhaisIIEwmABGZTW8mwMAbTq2JNIl2f/RAcBkTGm
+	 T6JWveHqPAs49Kk/+5x+DlO95FBCGJBE+tKrPirQHmqv5xAycp+JP/FzQ+lnOnaK6i1Xr
+	 HT0p/EHR43rrNzmBn660AEBStSsqF7/RaIrAoXwwwg+V+2A2tGgD6D5vLnBntJ5AMj1jH
+	 seNOY8Yz2xLPmzTtrE+g6XfanoqEpdSTH6Tgoe4etxOrSFW/ZPa0BLACLoxGH+ej+8gkw
+	 GXKwf0U0yAVEhtpDMjuTzoDAc1Mi9dPQ8WWqsX8vxn34F59domTRjZEHTsVUgXkP7Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698260;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=VIJmHz7TXhAEx5LZeLnngpkKM7VaxiWV0550dAAZzco=;
-	b=e0epZWSiVHhHM0Q+XjXy2+41cK73xRdT1qL2+HO5aOVj0NI4R4D4PVyzorkDEAiUN+6b
-	 EA/tRr4Z+SDElnJK4EOyhNpzKI57ChmXLq73fr/K/F2GZO9/TCMM4KRqpmye06q5/W77X
-	 XpF4lkjG9KcR3Ev3/RKFNO+Ot5cl/xjg++U6ndTw/2Crp/7gzmPXp//JORORJQxmsLdqW
-	 h7xQr6YqrThdedLK+iZ4K3sneyQHuSGuZDujKD6anbGoRc5MYLQJXTxPE8UpJ2o2QdF0R
-	 kaDIL5WNab1xZE3WFuVgCx48vTT8+E8au0z71o3vjaLtsCrzb3FgnWpRy/PZ64xiwkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797700282;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=kzwuRYogR1Hnr7bpsrFVtmjWWmlaoJuVrA/+/6q9PKI=;
+	b=x4ZUwle5pgJsf8sXMriFhdu/u7gw+bSmRhcoo5+IIP3G2ua2aK+lcx7B8ToBm9ajcDy0
+	 +y1G/84wRCNl3kR/sUC0omCTvGWwfhX8qmd/azYns5RnVqGPcVTatRSA2WO3o6Ilv/s7u
+	 jYEOZvoz4pB17mcqsJAn74JT3u0creNkxjpB3z+oafIndU8oUY5C0SwJm6n8rOoGHTiQf
+	 m2l1NgF3h2H/IhSVyD2GQcExrEzy3zqn9ZCzUnHn458NosHLK51MWyqMar4QUE/9Mcr2a
+	 Y64CEQ8f0ZV1fkQaTFmbyDNp0+8qfe43dKzHvorVPwOviRzW/NMKiT9KEm6tt4DgYBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFAfMqOe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkrUm4e8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BCEA606A32F;
-	Sat, 19 Dec 2026 16:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D883606A32F
+	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 17:11:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFAfMqOe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E19CE1F000E4;
-	Sat, 19 Dec 2026 16:37:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkrUm4e8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F8131F000D9
+	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 17:11:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698260;
-	bh=VIJmHz7TXhAEx5LZeLnngpkKM7VaxiWV0550dAAZzco=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mFAfMqOe+YgwCfxevRJT4ProDIjIlLPI7R9Go3ghF0lgxWzCtIJXsYKMFTF3OPE0t
-	 /Z8aGCjTHOZdJYkARTGddB9iJPMPhsdJKC/oB+rLzLvfhVcFXo6nyAkVa+y7pfRSpF
-	 AFWTRA9hfAGmo6iwDKGFyc5pSmjKlOJc88nhuV3rH8VGZpIaVmdPsv0ApkqcGVrpka
-	 k4lXvrqx+DKGWW4WA9STifu/WojHCW5aRHjIJMzKCRqn18sA39PK9zXUI6GCSjmzdT
-	 DHmfILUz4w+V4ME57uemdlsdU7toU6xdO8ZkgJkjS4178IHgTacfN6Pw6mXo/OvtvD
-	 g7O9cX+fEn+4Q==
-Message-ID: <sashiko-outbox-279672@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 0/3] hwmon: register inputs as IIO channels
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pablo Mazzini" <pmazzini@gmail.com>
-Cc: linux-hwmon@vger.kernel.org, mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261219162102.25791-1-pmazzini@gmail.com>
-References: <20261219162102.25791-1-pmazzini@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797700282;
+	bh=kzwuRYogR1Hnr7bpsrFVtmjWWmlaoJuVrA/+/6q9PKI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jkrUm4e8io79hdaffEs8NBcOWP2tQbwLYcbo0/oes0SlgK51mdJko4JYokGlfwsvy
+	 kfun/nGiqPL0D05l4qLlOgSlHNRoir48oQ7yJkBGnamvBBbnTxZ8l0iuBpMulB/erH
+	 aBp6yHKBOkc8VY2mM9nKqSRbM1JU3urZj2qDYxHlh1YN7cxyitxgNlrtvG0hLSWvS9
+	 HXCxQaYO64he/CgtAToLgVsWR9SXLAZ0CXspGVTSYh88XMsohXkiyq40GsvaPwxe04
+	 ZR0N8XbPwJ6EmferivuJqu5zvE/hKDgwLiKysWNRwT8E4XqKfMHOKWzmasNcu88g1a
+	 /5+Im85cE3plg==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so2022896e87.1
+        for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 09:11:22 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHAUstYGGyR4r7QJWt7KbI/YvL/k24dakQ+0Puzkju/no48AFbA5WxL/PqT+WSudhm6m0Kc0ZC2rsdQrQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3HM9V8Pa+nOihcyv2s2NVfhxtL6aQAvXjaVKm+7jVm91ZqGxu
+	TCR/YWAZ5pYKuiqBvfuXSgkcR1AUKHS5g/VyE0HbRN3mRNyZxSYSedtRYfCsLOKTD7HG5EaR4jL
+	v8hAqtwgc+p91s5o6Sc2cPKTqIX64GjY=
+X-Received: by 2002:a05:6512:33ca:b0:5c5:2f3c:11c8 with SMTP id
+ 2adb3069b0e04-5c580a76d46mr387163e87.65.1797700280948; Sat, 19 Dec 2026
+ 09:11:20 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,16 +59,56 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 16:37:39 +0000
+References: <20261218062003.2728167-1-li.richking@gmail.com> <20261218062003.2728167-2-li.richking@gmail.com>
+In-Reply-To: <20261218062003.2728167-2-li.richking@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 19 Dec 2026 18:11:08 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkdaaf3oZwROyt83tkDH5szpktDCV_wJwT9TSZuuQvivA@mail.gmail.com>
+X-Gm-Features: Aa3M54qzoqOQZ3xdaceHCP4r20ATbzcVsog1_uHTMLFE65RCKAtwNko_Vq6i67w
+Message-ID: <CAD++jLkdaaf3oZwROyt83tkDH5szpktDCV_wJwT9TSZuuQvivA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] fixp-arith: Avoid overflow in fixp_linear_interpolate()
+To: Li Ruijian <li.richking@gmail.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, linux-pm@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Sashiko has finished reviewing this 3-patch series:
+On Fri, Dec 18, 2026 at 7:20=E2=80=AFAM Li Ruijian <li.richking@gmail.com> =
+wrote:
 
-- Patches 1 and 3: no issues found.
-- Patch 2 ("hwmon: register inputs as IIO channels"): 9 potential issues
-  (1 High, 5 Medium, 3 Low)
+> In fixp_linear_interpolate(), (y1 - y0) * (x - x0) is evaluated in
+> 32-bit int before dividing by (x1 - x0). Callers passing microvolts,
+> microohms, ohms or millicentigrades can overflow int even when all
+> endpoints and the interpolated result fit well within 32 bits:
+>
+> - drivers/power/supply/power_supply_core.c: power_supply_vbat2ri()
+>   overflows across 31 intervals in the 12 Samsung SDI battery resistance
+>   tables (up to 2.19e10). At 3.775 V on the EB535151VU discharge table,
+>   100000 * 25000 wraps and returns 169101 uOhm between endpoints of
+>   205000 and 305000 uOhm.
+> - drivers/hwmon/ntc_thermistor.c: get_temp_mc() overflows across 14
+>   cold-temperature intervals in four NTC tables (ncpXXwb473, ncpXXwl333,
+>   ncpXXwf104 and ncpXXwm474, up to 6.54e9). At 1715500 Ohm on
+>   ncpXXwb473, (-35000 - -40000) * (1715500 - 2228000) wraps and returns
+>   -36253 mC instead of -39677 mC.
+>
+> Widen the product to s64 and divide with div_s64(), which is already
+> included via <linux/math64.h> and used by fixp_sin32_rad() in the same
+> header.
+>
+> LLM tooling assisted with the treewide caller range audit, KUnit test
+> sweep and patch drafting.
+>
+> Suggested-by: Linus Walleij <linusw@kernel.org>
+> Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Li Ruijian <li.richking@gmail.com>
 
-A detailed review has been sent as a separate reply to patch 2.
+Excellent work Li, exactly like this! :)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219162102.2579=
-1-1-pmazzini@gmail.com
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+
+Yours,
+Linus Walleij
