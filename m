@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700282;
-	b=HB5YWivnLBflkFr9zX6Ty5zUoSkWQhaisIIEwmABGZTW8mwMAbTq2JNIl2f/RAcBkTGm
-	 T6JWveHqPAs49Kk/+5x+DlO95FBCGJBE+tKrPirQHmqv5xAycp+JP/FzQ+lnOnaK6i1Xr
-	 HT0p/EHR43rrNzmBn660AEBStSsqF7/RaIrAoXwwwg+V+2A2tGgD6D5vLnBntJ5AMj1jH
-	 seNOY8Yz2xLPmzTtrE+g6XfanoqEpdSTH6Tgoe4etxOrSFW/ZPa0BLACLoxGH+ej+8gkw
-	 GXKwf0U0yAVEhtpDMjuTzoDAc1Mi9dPQ8WWqsX8vxn34F59domTRjZEHTsVUgXkP7Jg==
+	t=1797700339;
+	b=T+iyZ5Ff4znNGfE2kA9g27e9iCCcThWKT8ly4ebvqgH5h1vwcilhNG6ymT03eAg6O20o
+	 H09CrZZBq2DsgCq6of3Mg2e/SImymQt++0yV56S354uIGGfwDtYsyj5OIIIlHTr04h9S+
+	 RUo5IHvibbOfgZk+CavLmA1uqyqdbemkLUig5z5Ypg8FfaLdLCgFLTtSOQvLeoUrk1H0u
+	 KCIPyh/zLfDd9dE5FYdrHBNsqXNlUInQ0hh6qwf/XC1nrkMZHwWCxOXpxmrQ8go/FwSYa
+	 /6aG7x6Og5v4Ryv6foLprh/n7aJf5CZizQ9WD1Z3BV5k4WCicgp94xX+wIinNMj1VeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797700339;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kzwuRYogR1Hnr7bpsrFVtmjWWmlaoJuVrA/+/6q9PKI=;
-	b=x4ZUwle5pgJsf8sXMriFhdu/u7gw+bSmRhcoo5+IIP3G2ua2aK+lcx7B8ToBm9ajcDy0
-	 +y1G/84wRCNl3kR/sUC0omCTvGWwfhX8qmd/azYns5RnVqGPcVTatRSA2WO3o6Ilv/s7u
-	 jYEOZvoz4pB17mcqsJAn74JT3u0creNkxjpB3z+oafIndU8oUY5C0SwJm6n8rOoGHTiQf
-	 m2l1NgF3h2H/IhSVyD2GQcExrEzy3zqn9ZCzUnHn458NosHLK51MWyqMar4QUE/9Mcr2a
-	 Y64CEQ8f0ZV1fkQaTFmbyDNp0+8qfe43dKzHvorVPwOviRzW/NMKiT9KEm6tt4DgYBQ==
+	bh=pZ3Pt9IJHoPJOZH7w1tXnb0aG9gBivrbvJtXRgithdk=;
+	b=ClhroyYyrOSX4nOwe4WJGy9thYaWyNATob066PbvVZzp79txllvuLbfxT/d/o4KUUJ/F
+	 w8pmFKbdiDu9AWwykg+4xVoN6FV716MqeiFJ53LOJGKR98z/yVe2AEoGMiIdz5xACmvxd
+	 pmXLzDhWCVtCA4kmppJlpGBZzNvEy2g9tPGOrR4pndrLhtwplNH7ScNQgye45bhehRyis
+	 xAH/vCXM43CSIj9/VoFKZ+oj+anJFqaag8/oWPHgF8+Fv1YC6IdSw7lXzV+6yfn5uUfvh
+	 9EXr7muvJIO2lN3vyjefojYsJ9qKd8KyUnfmkjs3qwQv0vqw8auCbkTvZGXgRsP0+5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkrUm4e8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imHYdAon;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D883606A32F
-	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 17:11:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343AF606A333
+	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 17:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkrUm4e8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F8131F000D9
-	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 17:11:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imHYdAon
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA13D1F000DD
+	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 17:12:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797700282;
-	bh=kzwuRYogR1Hnr7bpsrFVtmjWWmlaoJuVrA/+/6q9PKI=;
+	s=k20260515; t=1797700338;
+	bh=pZ3Pt9IJHoPJOZH7w1tXnb0aG9gBivrbvJtXRgithdk=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jkrUm4e8io79hdaffEs8NBcOWP2tQbwLYcbo0/oes0SlgK51mdJko4JYokGlfwsvy
-	 kfun/nGiqPL0D05l4qLlOgSlHNRoir48oQ7yJkBGnamvBBbnTxZ8l0iuBpMulB/erH
-	 aBp6yHKBOkc8VY2mM9nKqSRbM1JU3urZj2qDYxHlh1YN7cxyitxgNlrtvG0hLSWvS9
-	 HXCxQaYO64he/CgtAToLgVsWR9SXLAZ0CXspGVTSYh88XMsohXkiyq40GsvaPwxe04
-	 ZR0N8XbPwJ6EmferivuJqu5zvE/hKDgwLiKysWNRwT8E4XqKfMHOKWzmasNcu88g1a
-	 /5+Im85cE3plg==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so2022896e87.1
-        for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 09:11:22 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHAUstYGGyR4r7QJWt7KbI/YvL/k24dakQ+0Puzkju/no48AFbA5WxL/PqT+WSudhm6m0Kc0ZC2rsdQrQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3HM9V8Pa+nOihcyv2s2NVfhxtL6aQAvXjaVKm+7jVm91ZqGxu
-	TCR/YWAZ5pYKuiqBvfuXSgkcR1AUKHS5g/VyE0HbRN3mRNyZxSYSedtRYfCsLOKTD7HG5EaR4jL
-	v8hAqtwgc+p91s5o6Sc2cPKTqIX64GjY=
-X-Received: by 2002:a05:6512:33ca:b0:5c5:2f3c:11c8 with SMTP id
- 2adb3069b0e04-5c580a76d46mr387163e87.65.1797700280948; Sat, 19 Dec 2026
- 09:11:20 -0800 (PST)
+	b=imHYdAon5mXEiBP8RJSvi01lz1IRLLFZf8AF63Z7bBTbfQiClHrD+RTmx1HbsOnlv
+	 e7aXPgII6EvgnGOCRoFC+De3Ges+kYBks74OXwqjekbke+26G9S6iujXsS/LaMpdW1
+	 C0OrwRAdMhmaSBFhBbsbIIMlQkjqcRSb5sTKTq7s6M6eHxzodOidkwRdaZhReaYEVf
+	 KVL5YcQ3SK5wIn+m7lRgX6VyC8JHw4FugZAtXtfuvHt9hmFB0loAof5jxdFjoB9ZHJ
+	 a2si7xqMDPEhFJMAjyr6q9iUmmUHZ7yta+xpHymB9ctsdnu2mvQae6O5sGzXAY18k5
+	 F2Ry/j8jrV1Jw==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so29010221fa.3
+        for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 09:12:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFU3zns/R9hYLlMfxOV9wywUAjjuClS1sSgq6TcTq7tDH9hNmdMemzTKZxGzkxf7Q9d0pVyVahy9KBt/w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzhho+NPS7CWfik0+QS6ZImQWVoTSi6nsGaJI9E/KbFyO4HgxX
+	6bLQjhQ5KJnfcjNXo6sPGX+t2p9kiEj15LH21l7PAROx0l3UUAxmspkWmTi2OtwZEnzIVITLybS
+	DJyQj5MpabKzrlav4HANloWpK+zhXnlg=
+X-Received: by 2002:a2e:9a16:0:b0:3b0:2bbb:e7ee with SMTP id
+ 38308e7fff4ca-3be72d00153mr5109681fa.6.1797700337543; Sat, 19 Dec 2026
+ 09:12:17 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,14 +59,15 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218062003.2728167-1-li.richking@gmail.com> <20261218062003.2728167-2-li.richking@gmail.com>
-In-Reply-To: <20261218062003.2728167-2-li.richking@gmail.com>
+References: <20261218062003.2728167-1-li.richking@gmail.com> <20261218062003.2728167-3-li.richking@gmail.com>
+In-Reply-To: <20261218062003.2728167-3-li.richking@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 19 Dec 2026 18:11:08 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkdaaf3oZwROyt83tkDH5szpktDCV_wJwT9TSZuuQvivA@mail.gmail.com>
-X-Gm-Features: Aa3M54qzoqOQZ3xdaceHCP4r20ATbzcVsog1_uHTMLFE65RCKAtwNko_Vq6i67w
-Message-ID: <CAD++jLkdaaf3oZwROyt83tkDH5szpktDCV_wJwT9TSZuuQvivA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] fixp-arith: Avoid overflow in fixp_linear_interpolate()
+Date: Sat, 19 Dec 2026 18:12:05 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=2ETp3Gmw25BHFGVqPJ-GZLCtFZhYN1L86Zic46k9A0g@mail.gmail.com>
+X-Gm-Features: Aa3M54qm13U88NphXJXqNdEymtRsXJJZQgy9jmNuFFr-tG9rl0X8xPaOmv_C7ME
+Message-ID: <CAD++jL=2ETp3Gmw25BHFGVqPJ-GZLCtFZhYN1L86Zic46k9A0g@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] power: supply: core: Interpolate the last interval
+ in power_supply_vbat2ri()
 To: Li Ruijian <li.richking@gmail.com>
 Cc: Sebastian Reichel <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
 	Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>, 
@@ -78,36 +79,32 @@ Content-Transfer-Encoding: quoted-printable
 On Fri, Dec 18, 2026 at 7:20=E2=80=AFAM Li Ruijian <li.richking@gmail.com> =
 wrote:
 
-> In fixp_linear_interpolate(), (y1 - y0) * (x - x0) is evaluated in
-> 32-bit int before dividing by (x1 - x0). Callers passing microvolts,
-> microohms, ohms or millicentigrades can overflow int even when all
-> endpoints and the interpolated result fit well within 32 bits:
+> Commit 093d27bb6f2d ("power: supply: core: Fix boundary conditions in
+> interpolation") fixed the descending lookup loop in
+> power_supply_temp2resist_simple() and power_supply_ocv2cap_simple(),
+> which stopped at table_len - 1 and clamped the entire final interval to
+> the last row.
 >
-> - drivers/power/supply/power_supply_core.c: power_supply_vbat2ri()
->   overflows across 31 intervals in the 12 Samsung SDI battery resistance
->   tables (up to 2.19e10). At 3.775 V on the EB535151VU discharge table,
->   100000 * 25000 wraps and returns 169101 uOhm between endpoints of
->   205000 and 305000 uOhm.
-> - drivers/hwmon/ntc_thermistor.c: get_temp_mc() overflows across 14
->   cold-temperature intervals in four NTC tables (ncpXXwb473, ncpXXwl333,
->   ncpXXwf104 and ncpXXwm474, up to 6.54e9). At 1715500 Ohm on
->   ncpXXwb473, (-35000 - -40000) * (1715500 - 2228000) wraps and returns
->   -36253 mC instead of -39677 mC.
+> power_supply_vbat2ri() still has the same loop bound. Any voltage in
+> (vbat2ri[table_len - 1].vbat_uv, vbat2ri[table_len - 2].vbat_uv],
+> including the upper endpoint of the last segment, terminates at
+> i =3D table_len - 1, sets high =3D low =3D table_len - 1 and returns the =
+last
+> row without interpolating. On the Samsung EB585157LU charging table,
+> 3.65 V returns 565000 uOhm instead of 534500 uOhm between 3.7 V
+> (504000 uOhm) and 3.6 V (565000 uOhm).
 >
-> Widen the product to s64 and divide with div_s64(), which is already
-> included via <linux/math64.h> and used by fixp_sin32_rad() in the same
-> header.
+> Search through table_len, clamp at both ends and keep using
+> fixp_linear_interpolate().
 >
-> LLM tooling assisted with the treewide caller range audit, KUnit test
-> sweep and patch drafting.
+> LLM tooling assisted with the table audit, KUnit test sweep and patch
+> drafting.
 >
-> Suggested-by: Linus Walleij <linusw@kernel.org>
-> Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
+> Fixes: e9e7d165b4b0 ("power: supply: Support VBAT-to-Ri lookup tables")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Li Ruijian <li.richking@gmail.com>
 
-Excellent work Li, exactly like this! :)
-
+LGTM, but honestly can not interpret that code in my head.
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
