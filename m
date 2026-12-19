@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797644466;
-	b=vODOR5NAeJ6iv8gp311IjgNbhGxikPAD/wtl9I2UgmKvcmakq2okSoZIi7avGRuNpFJi
-	 x6XfhIoUSfyIiZrEkuFVOhcAclULq4JFiKCiXkrWUYa6ceRTz0JoTAo6azZ5QSme/vqwv
-	 q4FmzxHSmGbkjuPz07E+Fk/sBTiInNrVpOo7nWOp4L6ePtcmudNSxB/Qfkh6iGkJh6d7b
-	 mUDjN73VXuLoOyLrYUvGGCyydpK8hawJE9OGJr/Cy7IhXmroZmpCD2M0pbOGqrKpEr9Qf
-	 fInUx5yEId7p63zAd/OlRVksCM5DcARU3g6pyrX5UjxJ/jsi3VJmOnn7+Z9Hx57AwBg==
+	t=1797646478;
+	b=wMBBFz5yQPw+TV/umJawBiUPD67rwgUHWg2vD6LPzD/mntiHpHdSDeTpuapTJMjK1g8C
+	 k/d1dMF8XUw9QzRTZLc13f3O4Fdn9uHj94ZU5YKbxWTMP+evY7cDVAjdAfKPgmlcaCU+n
+	 5pI2EzkIpgitKVrGR711CiVJBSif4pEkWkKGpCGDkU3gxCvPZiE955xhOauIv1CLvs6A0
+	 BYjLefwT1A0qJqH3CHa8wVRCZ/H5dfgmhhyWQpoN/gP+hr5QFnWrjAriFGmm1VuXcIwIr
+	 qY9siqiIG6reEUQjD0xBxaornjhTNqdSSyFRxxU40x7qmeOw2oP+ZhpZs/9RQ8N5BHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797644466;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=zpnwYnObS6JtRr4yqf66M3DOF5i+1CKOM6cbRxg3wRc=;
-	b=ptgQF48IjszV/lLNlOk0MC8VKITbK3Bb9CnDYJucGFIXe2Nn7ltHQDxx73BETlYpvJPF
-	 13pZaOK+U8PYQMisIiCntye8X3Ob2XDrM1h9bll7868l0FZoMB3GTNJ99ipSqt6vGX2sh
-	 G0+MPRrKxhY0chRPK5ta/zOj2N9pmYj/OPf0AX/jB3Gnd4gW5eI4ojXD0Np24Xu2CLyN3
-	 eoazm00MDmQhTxofSkgorHwknTmMyA2sAcYGUd6SlbsnN+A10NXtugGmB8TVJE12/k6Ao
-	 QmeQO2reCAFVvvbz8FP7KUDTyOP8/677vMBsedAW/uXT6jk/AH3K5Kpd7sLiBO1Pvtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LGveGMaxTxNl6KvoR2OeqqJsJD4ayge84+/kifFpHSE=;
+	b=e+AaJMhjEqGLPZdQSxHuOAyb9m0lD0r5PCqHef+dgBc6IG7Bkm5tIdKS4/ee2EUIirGK
+	 iU3dF5trbcQR2dmTNWY6QPNAdNJUDBtF+9QxkLYmHele6RdlvUk8MkBkj+z7QXmEJ6i7N
+	 XgoQCn/MhcNF6u1RsBar+j9UXXT5WOK5RIld1L5Q2xb/SWtYJWtzfb+UckxDHnmq+Zqkl
+	 OUSCXJhqUkpF0fnSo0c+qq80b7J2c5UPthRUGSQSwlDbH8VEoAOPDn8gPMqd90lx34wKJ
+	 ekf3Y7X58prAaIbhVeBp5LldFT0MTCJxfY5LSUi6/oP1sPghrA6D87mddvVX+d7sg5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ChFt+7pY;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--akorn.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=URQocINB;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E4A606A32D
-	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 01:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E4A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64009606A32D
+	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 02:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64009606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--akorn.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ChFt+7pY
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id eY28xENU7yb4YejRZxQUex; Sat, 19 Dec 2026 01:41:05 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ejRYxAIBKl0cZejRYxc6nT; Sat, 19 Dec 2026 01:41:04 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b25e0b0
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
- a=_jlGtV7tAAAA:8 a=wSVfZ5P2d4qtL_t4uaQA:9 a=QEXdDO2ut3YA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=zpnwYnObS6JtRr4yqf66M3DOF5i+1CKOM6cbRxg3wRc=; b=ChFt+7pYvp51
-	b0VPhl3c0NyS1bhhLicp+/0+zugp/NGf2UEWFsWKO5sCncgkfjlLzFyKf0HN3JTGQN2jXvqQ8JCKO
-	6mDxGWt5B0TMEhRIsfU+wTLIUl5B/B/Q1UOAXzxIhUyFt1UVP08gcwwG30449YaVijYK27omtVUVb
-	dsZ0TzyEYis1rLtzXtx5d12tyzxfmQQg3fjci2eJZHLYZai1NezWjQC9Qdj76wN3Gl7MRe2bILKfJ
-	hEDe46OXkQp7FgxqZ50rbuWFF9nW/HmFUqWdGCuFoGFNWm4QxsZuK4hKx8POU4GTGCrtPVa9/XgQ8
-	f6CIJGAiZGFwPl/qJlOM8g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55282)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xejRY-00000000FoI-0Xqz;
-	Sat, 19 Dec 2026 07:11:04 +0530
-Message-ID: <4eeac558-6192-49a5-ac14-34925abad4bb@roeck-us.net>
-Date: Fri, 18 Dec 2026 17:41:03 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=URQocINB
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b958aea9f9so1278001a91.1
+        for <linux-hwmon@vger.kernel.org>; Fri, 18 Dec 2026 18:14:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797646478; x=1798251278; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LGveGMaxTxNl6KvoR2OeqqJsJD4ayge84+/kifFpHSE=;
+        b=URQocINBHyEiLhCSZqKzr+9BUjMD4ekBN/M8jxbO/xMnlvKRcwgsq9l/BRWypOLdwX
+         n1DTcq/SB2clHYG9r86Y1lRCxy+uMbTAOaDuz4JZbxHFRkl9GE5afBUoi9fl8v/GFnez
+         kAN7ylOEb3+akCSEBo/n7JeJ8l3j2/VzwtalBlNMKKM0aq3b9SebqJrPu8HsVJB+fDPR
+         NN7XoEFMnqgtYmO88E2uiixE/d0teZCMJVgeR6UA8urfRxW0kRpOGrfyJvY6sQ43LMZ/
+         UmMd6S3LIhKiJHtisQmkaDPJ2Ko1h3RLW2sFgsXrNQN91+5uUVdt/qm0DfP0fc3sUSOd
+         gZ7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797646478; x=1798251278;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LGveGMaxTxNl6KvoR2OeqqJsJD4ayge84+/kifFpHSE=;
+        b=GT4Khh9gVAFlR0Wi2OdFi62SiIR/Gn22Ouz8nnh6yW9vzJ+RvaU+ZLZ+Plgvr+jhZQ
+         asfK4q8DmHjX3obo27taOMwJbDUqN4Ycr6SPlE5yRNHY6WZTiEBqWCUFLxnMUcatmAOq
+         WPPDijSwP5/zzrkrlU6v+ghbYy4LvTWYGcm60JP+bv8t18A/M/QPK90IfP+PMNU1AxVZ
+         +p1F1ZEoyQyAy4wM8Edx59Q5t932f3VmwM9ndheYzm2kvOYk9mU5m2DjhoMw2Dh2w9qE
+         wAw6Tyf5/9aapogfWPb3ZBsTdkr7jMbHZKihHYxenmRLB9DLUtVIsVd/9unA4Xh9qjpc
+         t2ZA==
+X-Forwarded-Encrypted: i=1; AL+hErGVhSwwi5tog8B/0mUUBHLMIXYnGdaDkC89vX/w4vnO3XsYlWR7M7TKB077pOMkKG9Wmobnet1XoKc4zQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFI8eI3yco3p3fS3v59rTRIh2hTQ2OEQFzpQ/F6CPLAHBfv1W9E
+	+YkopzeRdhdB8v0Rr7cUnTcZxqnbxM1G+uUBJhOY0rG5M7Eke2IJpbvbrDw4/z1/NOkxniZSlNF
+	H3w==
+X-Received: from pjzp16.prod.google.com ([2002:a17:90b:110:b0:3b3:87bf:2187])
+ (user=akorn job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90a:fc46:b0:3b0:9bfa:72ac
+ with SMTP id 98e67ed59e1d1-3b9b417fd6bmr266634a91.21.1797646477502; Fri, 18
+ Dec 2026 18:14:37 -0800 (PST)
+Date: Sat, 19 Dec 2026 02:14:30 +0000
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -75,111 +77,102 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: (lm73) Convert to
- hwmon_device_register_with_info()
-To: Darren Horrocks <killallthehumans@gmail.com>
-Cc: Guillaume Ligneul <guillaume.ligneul@gmail.com>,
- linux-hwmon@vger.kernel.org
-References: <20261218103831.1492374-1-killallthehumans@gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218103831.1492374-1-killallthehumans@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xejRY-00000000FoI-0Xqz
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:55282
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfAXBMEb0G+8czFlF0pOBrwHWyNY45tqbigHLVxjWUznfR2oWTfqPXNYlJ5GsnpXi8vFoAx0fk/+fJf0IOTGbAX7Er1bExfmaLm+8vyTbtFuM7LmnVDxR
- hFAVatkeLFRhuiuYHqfjkLdATTK9hizCJ09Owu9xObdJ45y7NdW5YqTr4BS33dYl4I5HtrtMsxgCM9wWx8OcPkvoek2eY8rxRI6HYzJYVNAQ+3XVKnPGLkDz
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <cover.1797645133.git.akorn@google.com>
+Subject: [PATCH v2 0/4] hwmon: (pmbus) Select page 0 before reading registers
+ on probe
+From: Arthur Korn <akorn@google.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: "=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, linux-hwmon@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Arthur Korn <akorn@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Darren,
+pmbus_do_probe() initializes data->currpage to -1 and calls
+pmbus_init_common(), which reads PMBUS_CAPABILITY, PMBUS_STATUS_WORD
+(or PMBUS_STATUS_BYTE), PMBUS_WRITE_PROTECT, and PMBUS_REVISION before
+pmbus_set_page() is ever called.
 
-On 12/18/26 02:38, Darren Horrocks wrote:
-> Register temp1_input, temp1_max, temp1_min, temp1_max_alarm,
-> temp1_min_alarm and update_interval through the
-> hwmon_device_register_with_info() API instead of the driver's own sysfs
-> attributes.
-> 
-> The hwmon core serializes the read and write callbacks, which covers the
-> read-modify-write of the cached control register that the driver's own
-> mutex protected, so drop the mutex.
-> 
-> The attribute names, permissions and values do not change. The hwmon
-> core parses all values with kstrtol(), where update_interval was parsed
-> with kstrtoul(): negative values are still rejected with -EINVAL, but
-> values above LONG_MAX now return -ERANGE instead of selecting the
-> slowest conversion rate.
-> 
-> Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
+Hardware testing on both Delta Q50SN12072R (bound via the generic pmbus
+driver, which enters pmbus_init_common() with info->pages =3D=3D 0) and
+Infineon XDPE1A2G5B shows that when a chip is left on the PMBus
+broadcast page (PMBUS_PAGE =3D 0xff):
+- PMBUS_CAPABILITY returns 0xff without PEC and fails with -EBADMSG
+  with PEC.
+- PMBUS_STATUS_WORD returns 0xffff, PMBUS_STATUS_BYTE returns 0xff,
+  PMBUS_WRITE_PROTECT returns 0xff, and PEC reads of PMBUS_PAGE itself
+  fail with -EBADMSG.
+- Binding the generic pmbus driver on Delta Q50SN12072R fails with
+  "PMBus status register not found" (-ENODEV).
+- On Delta Q50SN12072R, PMBUS_WRITE_PROTECT is also paged (0x80 /
+  PB_WP_ALL on page 0 vs. 0x00 on page 1), so probing from page 1
+  misreads WRITE_PROTECT and exposes limit attributes as writable.
 
-Nicely done.
+Writing PMBUS_PAGE =3D 0 without PEC succeeds on both chips and restores
+valid PMBUS_CAPABILITY (0xb0 / 0xd0), STATUS_WORD, WRITE_PROTECT, and
+working PEC. Selecting page 0 in pmbus_init_page() right after clearing
+I2C_CLIENT_PEC and before reading PMBUS_CAPABILITY therefore solves
+both the probe failure and PEC detection on the first pass, with no PEC
+retry logic.
 
-For my reference:
+Series overview:
+- Patch 1 marks max20826 pages as virtual in direct addressing mode
+  (where Rail B uses a separate I2C client and PMBUS_PAGE is unused).
+- Patch 2 marks fsp-3y pages as virtual so pmbus_init_page() does not
+  issue raw, undelayed PMBUS_PAGE writes behind fsp3y_data->page.
+- Patch 3 ignores 0xff when reading PMBUS_CAPABILITY.
+- Patch 4 adds pmbus_init_page() and runs it before PMBUS_CAPABILITY.
 
-Reviewed-by: Guenter Roeck <linux@roeck-us.net>
+Changes since v1 (<cover.1797575971.git.akorn@google.com>):
+- Patch 1 (max20826): Picked up Reviewed-by from Nuno S=C3=A1.
+- Patch 2 (fsp-3y): Dropped the four speculative write/block-read
+  wrappers and -ENODATA translation per Guenter's feedback; kept only
+  PMBUS_PAGE_VIRTUAL to avoid bypassing fsp-3y's 20-30 ms settling
+  delay and page cache during probe. Moved Fixes: below the AI note.
+- Patch 3 (pmbus/core): Split PMBUS_CAPABILITY !=3D 0xff out into its own
+  patch per Guenter's review, with Fixes: tag.
+- Patch 4 (pmbus/core):
+  - Moved page-0 selection before PMBUS_CAPABILITY (while
+    I2C_CLIENT_PEC is cleared) and dropped the v1 PEC retry logic.
+  - Restricted scope to !(info->func[0] & PMBUS_PAGE_VIRTUAL) &&
+    (!info->pages || info->pages > 1 ||
+     (data->flags & PMBUS_FORCE_PAGE_CHANGE)), preserving generic pmbus
+    auto-detection (info->pages =3D=3D 0) while leaving explicit
+    single-page drivers untouched.
+  - Read PMBUS_PAGE first and only write 0 when the read returns > 0
+    (caching data->currpage =3D 0 with zero writes when already on 0).
+  - Added real-hardware repro and verification results (Delta
+    Q50SN12072R, Infineon XDPE1A2G5B, Renesas RAA228234, TI TPS546B25W).
 
-I'll apply the patch after the upcoming commit window closes.
+Based on groeck/linux-staging hwmon-next (cc857992480e,
+hwmon-for-v7.5-rc1).
 
-Thanks,
-Guenter
+Testing:
+- Compile-tested with W=3D1 (ARCH=3Dum) under both CONFIG_PM=3Dy and
+  CONFIG_PM=3Dn with CONFIG_PMBUS=3Dy, CONFIG_SENSORS_PMBUS=3Dy,
+  CONFIG_SENSORS_MAX20826=3Dy, CONFIG_SENSORS_MAX20826_REGULATOR=3Dy,
+  CONFIG_SENSORS_FSP_3Y=3Dy, CONFIG_REGULATOR=3Dy, and CONFIG_DEBUG_FS=3Dy.
+- Runtime-tested (backported to 6.12 on arm64) on Delta Q50SN12072R
+  (pmbus), Renesas RAA228234 (isl68137), TI TPS546B25W (pmbus), and
+  Infineon XDPE1A2G5B.
+
+These patches and this cover letter were drafted with assistance from
+Gemini.
+
+Arthur Korn (4):
+  hwmon: (max20826) Mark pages as virtual in direct addressing mode
+  hwmon: (fsp-3y) Mark pages as virtual
+  hwmon: (pmbus/core) Ignore 0xff when reading PMBUS_CAPABILITY
+  hwmon: (pmbus/core) Select page 0 before reading registers on probe
+
+ drivers/hwmon/pmbus/fsp-3y.c     | 11 ++++----
+ drivers/hwmon/pmbus/max20826.c   |  6 +++++
+ drivers/hwmon/pmbus/pmbus_core.c | 45 +++++++++++++++++++++++++++++---
+ 3 files changed, 54 insertions(+), 8 deletions(-)
+
+
+base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
+--=20
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
