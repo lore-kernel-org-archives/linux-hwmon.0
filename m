@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797650237;
-	b=p8Q0UqaKXTAEdgVSh9qYJQIYbDLQJv/vrlaeByfnz8Qaaj9oIlRvuxr18lQksVRVkUNA
-	 XhRTdJvlgPoRf7qV9cnsy9plD122A9+nPq4XZNlNkg1G8vbzlyEgzkqwk0nxFAgdZYNni
-	 TUbreYYTMgwXODpL1BsZe4QGfzXA5ykTC97dy+mKihlgA5dHARQ7jMsEb16/zMbPwZR3k
-	 22U71Z4wYldkL0KZfYzGAA256jmHJDbNzLG0LYOEUxdYykHfGyuBZw7e9iOSCSMlqljSW
-	 +ZDX9wHw8Mdreowjct6Fs82B4oPfbGfLJxrN1QiA27D3yGU6mQjiE4S4A5IxbWT6koA==
+	t=1797650983;
+	b=X9u+eKsF54ZidtWZmzN+/zo6IdTajTCEGTIttW4/Da05jfhJ55XpAu5myLiZeeRiohFs
+	 Rc4MVmlqyP/uGIypFvRkvVRNejoG4fyvGsd1rSG2+5UAfAwKt1EA0M0wk7c4aed/Smb+9
+	 zVzvyQOS5UNfYJ9JCOa/NRnM3LjZG5WScZuqlbYvI+0J0dKHpTlEmVK2C+mLVysnpIsDt
+	 lapH4FDTgektuCWjcUd4Eypt6kCuGUuoteYwVgJ26u66sBcAW07S9hbxR7lyYo6pycYI8
+	 jl3A0weZb/rueJCppToaPXSMid1SoCq3jhsjoNBxR40NdQBw3oJDfQDsC49WqRJalAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797650237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650983;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=ttm+GCr8Sq200wMDeI+HvLWasacyUe4FAfecetTum5k=;
-	b=cjZTEMESZgFcVNNgQYxTcLWdXaNMXywwPdAROZkixKZ+h1l21J4oMxl2xtoeONNDX529
-	 gJD9oEmoxJWhkIuqrEnrcGQ34VtVnX7VBsNabC1+oqu/jgRdT+khcKXnikbmmKHkNzj/V
-	 ZoQ0YECB+8Rkhegt/RfmkL3y75cdyWyUa8q+AFgbnut9BQVDI7klZ1BU9FKPXAK0rff+n
-	 G9S/1gcWAifsn/0HqvpeUFnXCdHQmf5OBCmpOKrhkm52+L5ypNXzhiku13uIqRODzgDED
-	 1SL2Emw1pg35uFsDXx2Arn8cKnucohkBWNxV2iGkz7Z5mDUGIe19cayjj/7cBYEdnxw==
+	bh=lZ+I56UdKr8VMGgoM8R6PDx3zW3+RyD5mFGrxbilhtQ=;
+	b=oxK0HjAtvKqu1SZnnHGmpm4ASUvfoGvZ9rFgz5vGKNf44ru/WtO7SJWsZqKGcNhWHjdr
+	 4r9+yd5Yrb0G/KNnqsVjhYYjmH2vyQnYZYzl7LR4v8jOEA5dFahkF5IYizzx+82MhUrDx
+	 YW4K31b0sYDymoef6vntAJJFfC8FmA9452bpOzZeoEwuErOlu/714mFsjiglGDYJsjtrN
+	 1hnzdRj6O1hU5uXu5eP9R4bTN1gIr5cqy/y8OVsKlRn7bxezRimQowEhwZFY8yUv9FHWm
+	 k2m6AIW36YZCjsWqL71TFwWTT6b3hSSJRRppYZl6ZXy6w5Kku1OHnhaQJAIze7Rv2vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=nnr82dyl;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=k8ht1YSg;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC16606A32D
-	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 03:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BC16606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F281606A32D
+	for <linux-hwmon@vger.kernel.org>; Sat, 19 Dec 2026 03:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F281606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=nnr82dyl
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=k8ht1YSg
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
 	by cmsmtp with ESMTPS
-	id ejjvxQynqX1kwekwexLNp4; Sat, 19 Dec 2026 03:17:16 +0000
+	id ekQuxCFdgVK9Uel8gxWj1a; Sat, 19 Dec 2026 03:29:42 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id ekwdxzf7c4QrnekwdxLnFG; Sat, 19 Dec 2026 03:17:15 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b25f73b
+	id el8gx73noqJ31el8gxMGS2; Sat, 19 Dec 2026 03:29:42 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b25fa26
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=QyXUC8HyAAAA:8
- a=_jlGtV7tAAAA:8 a=PJl8W5u18f7wKe7CS-cA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
+ a=Aasx55k_nIUFDB-DoA8A:9 a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=ttm+GCr8Sq200wMDeI+HvLWasacyUe4FAfecetTum5k=; b=nnr82dyl6Zbp
-	nLjAHuogcXYpfj1757MdRAs8r4B80GXMCYOgcXHHBzxFV64uBjaRgxEC3MtPycBdCn7/Z9Gf6fkbY
-	desiD5sbzRktHkS5fI7Mcv+NZfNGplOG880RiHYR/RFr6z0jp4aY3bxTXEuI4gIdAwGUaPe9CoXug
-	yXGCk3KblZA6w+EKHnrfqGjbo+ePYgnIkByTbepdlCJv9/WYUnieKHZcMEMpCxnhHu/+cULuiu31c
-	xGxNmuiW2OBDWOsz89+etsHlMy0hTHfrrwLBl3lIyPhY8XX1HtHWRqCGrQI36pYESlTZheG4mAPir
-	DJlqQTp8976+AtyTA7L6iQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:54744)
+	List-Archive; bh=lZ+I56UdKr8VMGgoM8R6PDx3zW3+RyD5mFGrxbilhtQ=; b=k8ht1YSgdJpm
+	yyrM2O75+Noop/8+fbBocR9QF7y5OHU356XQ2RyxhdIsv4Xf50laeGReNgBqAoXVgXvu+8Tjix7dM
+	cFf1gwAZbM89nDnILru9nB5O9KlMwq80Qar/q/j7BByzsMJQYLlJ1RUuO5btR7VdGeeEhgpCMSA/3
+	TY/+uW+DHeaVlqPJcGrpMdRqC0nKZe+6VrCYeAzI1mudDtodvvQYBiMXMedD0Dt9372XgE9A3DeFU
+	b881oifh2y7HwSUDo8oWNRm0vipcUxb3WeBn1cZ7/Fo5FKXOX2apODB8eR2eStA6lNKVN5nc/wfIC
+	6ZRAQ6UEUdXsXPaLuHBK+A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58450)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xekwc-00000000x4a-3pCc;
-	Sat, 19 Dec 2026 08:47:14 +0530
-Message-ID: <05e3d88d-198b-4b6a-ba0e-596f8bafb52b@roeck-us.net>
-Date: Fri, 18 Dec 2026 19:17:12 -0800
+	id 1xel8f-000000012dO-3wrF;
+	Sat, 19 Dec 2026 08:59:42 +0530
+Message-ID: <02a968f5-4cc4-4f51-8f9d-654a6f45da75@roeck-us.net>
+Date: Fri, 18 Dec 2026 19:29:34 -0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -77,15 +77,14 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] MAINTAINERS: Add Ricardo Neri as coretemp maintainer
-To: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
-Cc: Aveline Noir <jm5905938@gmail.com>,
- =?UTF-8?Q?Asaf_Nuri_Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
- ricardo.neri@intel.com
-References: <20261218-ricardo-maintainer-v1-1-686f2ccbca49@linux.intel.com>
+Subject: Re: [RFC/RFT PATCH 3/3] hwmon: (core) Add IIO subsystem registration
+ support (HWMON_C_REGISTER_IIO)
+To: linux-hwmon@vger.kernel.org
+Cc: Jonathan Cameron <jic23@kernel.org>,
+ Andreas Kemnade <andreas@kemnade.info>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261218184630.3957362-1-linux@roeck-us.net>
+ <20261218184630.3957362-4-linux@roeck-us.net>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -131,9 +130,9 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218-ricardo-maintainer-v1-1-686f2ccbca49@linux.intel.com>
+In-Reply-To: <20261218184630.3957362-4-linux@roeck-us.net>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - vger.kernel.org
@@ -142,37 +141,66 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xekwc-00000000x4a-3pCc
+X-Exim-ID: 1xel8f-000000012dO-3wrF
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:54744
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:58450
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
+X-Email-Count: 13
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJuEogiHQr/bnF6wrR4HIxn9163I5B+xHXwv5n3ONYoJ6Hlw9f5RF/P7W1vVjbKVnAp61Ui2AG8ht29Oh3Q5U3sV/mkWFIqt5RWUJrm0eWVGaDYsdXmY
- HtBViIqsottVsCV4KXGSw5V9N1jYXj51UHBRgthKh6icNfZ6c92NgPvOxQoCmGFg4O/j5oEA/qj7tLlgxeRLCjnGhGsG69unhQ7Hm3D7/s7aInAo37yOu/zn
+X-CMAE-Envelope: MS4xfJcVR4sT0HtI+hq3Li0aF0XELA27I/o3bLG01AzYE0igDX2gtWVWIJrfFpQbsbrNUlNv2eBCS6Hb41l+RTKoMHvZOCq6x/rwve2pGZ0HUcUM0L04N4mo
+ xRcD/xunkSzR5tpoPnqNyW4g2y/wIU0mfLKXWlLC474fGQU/NTc0XWoGYeo+XHClReU+SksKcuhCS92gN6aigP8tzwqJPQeXCVaeLBcyfp2j1k+ryIA4IbEw
 
-On 12/18/26 17:29, Ricardo Neri wrote:
-> The coretemp driver supports only Intel processors. I work at Intel
-> and can test coretemp changes on many Intel processors and check the
-> driver against their documentation. I have contributed to x86 since
-> 2014, to the scheduler and Intel thermal management since 2021, and to
-> coretemp since 2024.
+On 12/18/26 10:46, Guenter Roeck wrote:
+> Introduce HWMON_C_REGISTER_IIO and CONFIG_HWMON_IIO to allow hardware
+> monitoring drivers using the with-info API to automatically register
+> with the Industrial I/O (IIO) subsystem, analogous to HWMON_C_REGISTER_TZ
+> for the thermal subsystem.
 > 
-> Add me as a maintainer alongside Aveline Noir and Asaf Nuri
-> Bertizlioğlu to share the review and testing of coretemp patches, in
-> particular for new processors.
+> When CONFIG_HWMON_IIO is enabled (selecting IIO_BUFFER and
+> IIO_TRIGGERED_BUFFER) and a driver sets HWMON_C_REGISTER_IIO in its
+> hwmon_chip configuration, drivers/hwmon/hwmon_iio.c registers a matching
+> IIO device attached to the parent device and tears it down via devm when
+> the hwmon device is unregistered.
 > 
-> Signed-off-by: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+> Supported functionality includes:
+> - Sensor channels: hwmon_temp (IIO_TEMP), hwmon_in (IIO_VOLTAGE),
+>    hwmon_curr (IIO_CURRENT), hwmon_humidity (IIO_HUMIDITYRELATIVE) as
+>    processed channels, and hwmon_power (IIO_POWER, uW with 1/1000 scale)
+>    and hwmon_energy/hwmon_energy64 (IIO_ENERGY, uJ with 1/1000000 scale,
+>    merging split energy/energy64 descriptors) as raw+scale channels.
+> - Channel attributes: input, average (mean_raw), highest/lowest
+>    (peak_raw/trough_raw), enable (en), temp*_offset (calibbias),
+>    power*_average_interval (integration_time in seconds), and *_label
+>    (read_label), plus datasheet_name for in-kernel iio_map consumers.
+> - Chip attributes: update_interval_us / update_interval
+>    (sampling_frequency in Hz) and samples / per-type *_samples
+>    (oversampling_ratio).
+> - Events and thresholds: rising and falling thresholds with hysteresis
+>    converted between absolute hwmon values and relative IIO deltas (or
+>    passed through for power*_cap_hyst), plus alarm and fault notifications
+>    forwarded from hwmon_notify_event() via iio_push_event().
+> - Triggered buffers: automatic triggered buffer setup with a software
+>    timestamp channel whenever at least one channel provides input or
+>    average readings.
+> 
+> Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 
-For my reference:
+In addition to reporting various issues, Sashiko (in its design mode)
+suggests to implement this as auxiliary driver and place it into
+drivers/iio. That would avoid layering issues (an iio driver should
+really reside in drivers/iio/), it would leave the hwmon code (mostly)
+alone, and it would avoid the awkward
 
-Reviewed-by: Guenter Roeck <linux@roeck-us.net>
+	depends on IIO=y || IIO=HWMON
 
-I'll apply this patch after the commit window closes.
+dependency (the auxiliary driver could be built as module even with
+HWMON=y).
+
+Jonathan, does that make sense ?
 
 Thanks,
 Guenter
