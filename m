@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.18.0.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795341;
-	b=CDQHvjS66JBfoNkm7r5sACcZtujEXZPopuNL7o79+lyQrMEbC//wToG/Soft0mDs5cLO
-	 61ZznPcS65kVGKkPP1ek852o2NOllIKE/T3KSBfv1edsMIXGIYwCD+z4hxSq5P6cUrrMw
-	 /qznhHn5XoOZ0Ll/ydirBBHuXVXQiUeO2PC6ujqNeeVJ2BQRpVL4s4/G3ViCFqH3ZsOHB
-	 JNvJuRum9+QXyGVp9ce14uXydzfzqfBQVFwRUJH6F63WxdPsCaXSQ1LR+4ERoX10YBBS8
-	 0ZV1wBIrP/6xohkWISb4+WHJ0HrUYeylBbZUpZbJVwW4mIzCKoSVmiokk8h20iRu03w==
+	t=1797795611;
+	b=uzBceOx1RbclAMHZBLTA6X5hte9XwlS+AAQLLxNgroKJ3aWUGZIk+4txKHxrwXetChFA
+	 ue0KjE/eu5qEZ8Ov6/LjWyKITDrlRd/IXoKGNaC2MnuqJ7Ow/NnfSNKZGkYX7WtbFze7p
+	 QXQe268a+l/vW0Q3hNn3c0zGN3oHehwwtUy3QcDZORAPfI0yYYoeEsmCk2Vd30DjlNpQP
+	 8oenycntuIvZqII75QDLtkW4KvO6sEnk2zVmUjRBd3lmjg+7Cj3tbPJmVs7Fh7DGQYE7a
+	 Xhl5SVBN2kJs7rAdsYtVT+u6+szw6SpfX8nTeDHSlDImxwOdnerU+xNPG/jpzdUYpXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795341;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Auth-Info:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sP5md0exBJK7eiIW95yY2UVGSGc0ZCbK3SkxWNT4Fms=;
-	b=JNhQ1weH+4GNULJ2NDEd0q6QcyfD8JcumRuy4bIs2Q6STjZWh4QyB8HAhGnbHHOXISJH
-	 K8hdkjBmT7GvPkdHlFIYF5gKlRgBXortTX3wRvPULgtMJ7std70sy8mKjtSYAdVMd4k3v
-	 txExGm1jwenmSCcsT8dL7p4qL/5vcs9LusQ6E7cESWRyx5MlUyWbgegXYFvvmC16dVoxK
-	 FPrcK2Xd1wWzFjtPGgGzm9ryRT2HpXSRCouik9pAhdQuTR92le/NWZ8V8MzromSoQPuwS
-	 poKIFDGRvqqPOBVPdJ7wns50fjBwlZLkglFD4wdtNAeeK4iuP+Hm3SUcdiEFRW7qjDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795611;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JpYvgZMU3ZY5EO3ns0Tl2w5owygqUmLVFRHLgjmzMGs=;
+	b=oQp9XX2vYR3ADo79q1cRc8p/tBnSn9C7tWd6tGpfw+zeEUPPounAC6nB12D7OAB8I9SP
+	 J0OVXQvf1cUC1cqi7mKFvQNJRx9cylV9yGgC1oSCq8U6RmHCqGrWZNGWzf4Bz9OEVZ3nU
+	 1dQKNyxp9/df8QiVweSscgUdPR11x/n55R+Kx/TKGitXVbt4IbMDa9EQaH5TJpoCnuvIT
+	 ukp6T3j3PevmpjAUzIDLCCL6rVmwnjEI/4BH3G5tcro3r8junZfGlWitgvLV4zZmDjXi2
+	 ta2khFKk4aGNgtZEtQ+I25qctdV7Kq8ywwmB1BUd62lF891M+Ddou/jWp9jpC/ItoaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mnet-mail.de;
-	spf=pass smtp.mailfrom=mnet-mail.de;
-	dkim=pass header.d=mnet-mail.de header.i=@mnet-mail.de header.a=rsa-sha256 header.s=r1 header.b=QHYIs4cq;
-	arc=none smtp.remote-ip=212.18.0.9
-Received: from mail-out.m-online.net (mail-out.m-online.net [212.18.0.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2A7606A31A
-	for <linux-hwmon@vger.kernel.org>; Sun, 20 Dec 2026 19:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mnet-mail.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mnet-mail.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mnet-mail.de header.i=@mnet-mail.de header.a=rsa-sha256 header.s=r1 header.b=QHYIs4cq
-Received: from mail-out.m-online.net (mail-out.m-online.net [212.18.0.9])
-	by mail-out.m-online.net (Postfix) with ESMTP id 4jss7635pNz1r6n0;
-	Sun, 20 Dec 2026 20:35:30 +0100 (CET)
-DKIM-Signature: a=rsa-sha256; bh=sP5md0exBJK7eiIW95yY2UVGSGc0ZCbK3SkxWNT4Fms=;
-        c=relaxed/relaxed; d=mnet-mail.de;
-        h=Date:From:To:Message-ID:Subject;
-        s=r1; t=1797795330; v=1;
-        b=QHYIs4cqnFPKsMNVu/BzTd/8WVRuDFkb2v/NaVFk1UwvsUKpGdRO4dOlHAYTfGZQ
-         4Jg0ju3nby+r9PAGNhIwRJTswQCYrcxJluda4GUsYK7iI2gvTP8zm/qu2fvk0us4
-         Peitbv/a8KqilNsEPO50r7ZbPt/rjxspLcc9EMDz8IzgFPgOUaWfbvWXozRmzfmg
-         wb1CIzS/M8+2cX5ht7uXPlQ81HCreHNc6PQbcz436E/X2swNi48+KFsdOCUngbyA
-         bXaZthRaOeYENQNCkuljz1xaa6985ywJYQbr4bQ9KtZrgCl+NFhV7/MGfXvftiNQ
-         jMvTcjZxtZBwwbsWKuEOnQ==
-Received: from frontend03.mail.m-online.net (unknown [192.168.6.182])
-	by mail-out.m-online.net (Postfix) with ESMTP id 4jss760dcCz1r6mr;
-	Sun, 20 Dec 2026 20:35:30 +0100 (CET)
-X-Auth-Info: ISprRZ0Gv7jguYwG09Vpg/+Zl0cSgltkOLZsTcLEguePQXpnEgwgpRHd5L5G3/Lw
-Received: from HeavyHitter.fritz.box (ppp-88-217-66-125.dynamic.mnet-online.de [88.217.66.125])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgKPmdIp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by mail.mnet-online.de (Postfix) with ESMTPSA id 4jss755d0jz1qqlR;
-	Sun, 20 Dec 2026 20:35:29 +0100 (CET)
-From: Tobias Weber <webertob@mnet-mail.de>
-To: Guenter Roeck <linux@roeck-us.net>,
-	linux-hwmon@vger.kernel.org
-Cc: Tobias Weber <webertob@mnet-mail.de>
-Subject: [PATCH 0/2] hwmon: (nct6683) Support ASRock X870 Taichi Creator
-Date: Sun, 20 Dec 2026 20:33:55 +0100
-Message-ID: <20261220193427.1011696-1-webertob@mnet-mail.de>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F8A606A31A
+	for <linux-hwmon@vger.kernel.org>; Sun, 20 Dec 2026 19:40:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgKPmdIp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16EF1F000D9;
+	Sun, 20 Dec 2026 19:40:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797795611;
+	bh=JpYvgZMU3ZY5EO3ns0Tl2w5owygqUmLVFRHLgjmzMGs=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=UgKPmdIplxn4ok+pgzx1XVOEWWP9hFMNRKHwGD9eqoyGD/FPq6U5W7ebWR3XdATnz
+	 0o1Cd+6IqRzZNVSw0xmmriyqrm2iSFRmMc97QZQM3TarQ1J7cbkx8+/fhiGFUrc4bO
+	 jy3K3skVX/c7yJOfdUBkOLlM5JbPxzd1EntvZragstz55c2VgDrsyLqqW+aSLxROGC
+	 yv3KXlAOGtuRFCPF8ceksrZAJfdZXIXtbS5rHqQ8uhN70umbkCN4mGKoSKoo/12T6p
+	 9FFTdT7z6r7IMkvzXehYpeSCpe1otRUmhafcLs4LhXx/4ipQSmdDPBY4n4B3kNSHFn
+	 e0/BY1Swudo5A==
+Message-ID: <sashiko-outbox-280646@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/2] hwmon: (nct6683) Support ASRock X870 Taichi Creator
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tobias Weber" <webertob@mnet-mail.de>, linux-hwmon@vger.kernel.org
+In-Reply-To: <20261220193427.1011696-1-webertob@mnet-mail.de>
+References: <20261220193427.1011696-1-webertob@mnet-mail.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -72,23 +58,10 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 19:40:10 +0000
 
-Add the customer ID of the ASRock X870 Taichi Creator (NCT6686D, 0x1655)
-and enable fan control on it. Patch 2 depends on the fan control support
-in hwmon-next; the series is based on hwmon-next.
+Sashiko has reviewed this 2-patch series and found no issues.
 
-The patches were prepared with an AI coding assistant (Qwen3.8 in
-opencode); I reviewed them and tested them on the board.
-
-Tobias Weber (2):
-  hwmon: (nct6683) Add customer ID for ASRock X870 Taichi Creator
-  hwmon: (nct6683) Enable fan control on ASRock X870 Taichi Creator
-
- Documentation/hwmon/nct6683.rst | 4 +++-
- drivers/hwmon/nct6683.c         | 3 +++
- 2 files changed, 6 insertions(+), 1 deletion(-)
-
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220193427.1011=
+696-1-webertob@mnet-mail.de
