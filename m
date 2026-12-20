@@ -1,70 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.18.0.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797795341;
-	b=KEyhUuGUPSSb4uLD0mLprDTD0Fk+HGgxcMjXx4EY9wS5fcrTVnfPyh2bgb89fKHbmXxU
-	 6OHMia1JFTZIaP6BeRQjdwx5V2y71+nQ1D0JAiCyWO/o+/9EeRF8SpLGQ3et0xHUlvsSO
-	 PWvsSI+8tDcMZ7EQI22v10H29uyudIAGzDrOW9BAxevy5VmyicMxWEGyhQ1qJj6+ihwBr
-	 nluPCBNgVYJFeT2AKT5YhfeJqerFMFIf8R0Ao4ns45cXj1SCcXlZ4Al7tFbAM2aNA6jyX
-	 m60/n51pH9NMf0Y7SjE0FiFUY4e8/CL4Tl+HSfclPfsaGWVHMwhzxbLROhZp5Q69q5g==
+	b=CDQHvjS66JBfoNkm7r5sACcZtujEXZPopuNL7o79+lyQrMEbC//wToG/Soft0mDs5cLO
+	 61ZznPcS65kVGKkPP1ek852o2NOllIKE/T3KSBfv1edsMIXGIYwCD+z4hxSq5P6cUrrMw
+	 /qznhHn5XoOZ0Ll/ydirBBHuXVXQiUeO2PC6ujqNeeVJ2BQRpVL4s4/G3ViCFqH3ZsOHB
+	 JNvJuRum9+QXyGVp9ce14uXydzfzqfBQVFwRUJH6F63WxdPsCaXSQ1LR+4ERoX10YBBS8
+	 0ZV1wBIrP/6xohkWISb4+WHJ0HrUYeylBbZUpZbJVwW4mIzCKoSVmiokk8h20iRu03w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797795341;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Auth-Info:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3IUjR/N0LAGjyhT2N/jcbPxQEhNrJaPNedPFDyj0iRw=;
-	b=uCaG16M5OrWtHrNz52FOZFjUsmDIMxT+ci+RNDw9pJGyp4hH3Vc4pbKUK/TgJHzf+PjA
-	 IJHCPip4MUVDmxHnISf5NwFvX5e/fQCNjy0gtXE40x19TtylvfxhJyI+/vO/1Pd0TiMPL
-	 1p1o1NqLkUio75nPAUvQdgAN+JK5jfywWOsFPqZggYhtxG4gwxghAGyHVo2VnbziPEdxu
-	 ZAjJGkop59ZUIvXq+EfB58Q77RPjZY3pHq3YjsWhTbGndg5ffK2vjtp2d+ZEvaqOe53av
-	 UK4/S8Gqk1Es2hR641KzukRA6VCnHZspgE9I7Z4+4zLGnBB5u2qe5cLt1EU2JFcViZw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sP5md0exBJK7eiIW95yY2UVGSGc0ZCbK3SkxWNT4Fms=;
+	b=JNhQ1weH+4GNULJ2NDEd0q6QcyfD8JcumRuy4bIs2Q6STjZWh4QyB8HAhGnbHHOXISJH
+	 K8hdkjBmT7GvPkdHlFIYF5gKlRgBXortTX3wRvPULgtMJ7std70sy8mKjtSYAdVMd4k3v
+	 txExGm1jwenmSCcsT8dL7p4qL/5vcs9LusQ6E7cESWRyx5MlUyWbgegXYFvvmC16dVoxK
+	 FPrcK2Xd1wWzFjtPGgGzm9ryRT2HpXSRCouik9pAhdQuTR92le/NWZ8V8MzromSoQPuwS
+	 poKIFDGRvqqPOBVPdJ7wns50fjBwlZLkglFD4wdtNAeeK4iuP+Hm3SUcdiEFRW7qjDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mnet-mail.de;
 	spf=pass smtp.mailfrom=mnet-mail.de;
-	dkim=pass header.d=mnet-mail.de header.i=@mnet-mail.de header.a=rsa-sha256 header.s=r1 header.b="iC/XffJU";
+	dkim=pass header.d=mnet-mail.de header.i=@mnet-mail.de header.a=rsa-sha256 header.s=r1 header.b=QHYIs4cq;
 	arc=none smtp.remote-ip=212.18.0.9
 Received: from mail-out.m-online.net (mail-out.m-online.net [212.18.0.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF33A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF2A7606A31A
 	for <linux-hwmon@vger.kernel.org>; Sun, 20 Dec 2026 19:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF33A606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF2A7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mnet-mail.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mnet-mail.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mnet-mail.de header.i=@mnet-mail.de header.a=rsa-sha256 header.s=r1 header.b=iC/XffJU
+	dkim=pass (2048-bit key, unprotected) header.d=mnet-mail.de header.i=@mnet-mail.de header.a=rsa-sha256 header.s=r1 header.b=QHYIs4cq
 Received: from mail-out.m-online.net (mail-out.m-online.net [212.18.0.9])
-	by mail-out.m-online.net (Postfix) with ESMTP id 4jss764THYz1r6nJ;
+	by mail-out.m-online.net (Postfix) with ESMTP id 4jss7635pNz1r6n0;
 	Sun, 20 Dec 2026 20:35:30 +0100 (CET)
-DKIM-Signature: a=rsa-sha256; bh=3IUjR/N0LAGjyhT2N/jcbPxQEhNrJaPNedPFDyj0iRw=;
+DKIM-Signature: a=rsa-sha256; bh=sP5md0exBJK7eiIW95yY2UVGSGc0ZCbK3SkxWNT4Fms=;
         c=relaxed/relaxed; d=mnet-mail.de;
         h=Date:From:To:Message-ID:Subject;
         s=r1; t=1797795330; v=1;
-        b=iC/XffJU7Wq3AxDb1KvYMjxD1UubpOwqTY5VX7SiL/9FV1vJcInsKf7jv5aWGl0I
-         tOFXQt061//zFfljoyhBtvDJi/SGiFlpTKoVT1OjJSBvrEReRo5BlJEJgjGL7EU7
-         jtqaHv4YsPN46sPZ8VdhEhxHuz9gNfszV8VVl/jSpuM9xyErDyN4wC61z0nQ25fR
-         gXl5lvFD+2iEtPFKwNJa3AmMsirR1lscheX8Oet/0tXhFqjTeSPF7gk5ZxnCROHm
-         xWdyuooyhzHWVDM0+8dEzQJPmhNjeilJAJ4gj14fkD05Jtb2nhlC1pOiZdNIZZXd
-         M+kb1s9MAb/978LnlAGFtw==
+        b=QHYIs4cqnFPKsMNVu/BzTd/8WVRuDFkb2v/NaVFk1UwvsUKpGdRO4dOlHAYTfGZQ
+         4Jg0ju3nby+r9PAGNhIwRJTswQCYrcxJluda4GUsYK7iI2gvTP8zm/qu2fvk0us4
+         Peitbv/a8KqilNsEPO50r7ZbPt/rjxspLcc9EMDz8IzgFPgOUaWfbvWXozRmzfmg
+         wb1CIzS/M8+2cX5ht7uXPlQ81HCreHNc6PQbcz436E/X2swNi48+KFsdOCUngbyA
+         bXaZthRaOeYENQNCkuljz1xaa6985ywJYQbr4bQ9KtZrgCl+NFhV7/MGfXvftiNQ
+         jMvTcjZxtZBwwbsWKuEOnQ==
 Received: from frontend03.mail.m-online.net (unknown [192.168.6.182])
-	by mail-out.m-online.net (Postfix) with ESMTP id 4jss7649d2z1r6nC;
+	by mail-out.m-online.net (Postfix) with ESMTP id 4jss760dcCz1r6mr;
 	Sun, 20 Dec 2026 20:35:30 +0100 (CET)
-X-Auth-Info: BLLhIYz6tvJ4e/MMVN2p2jk66AeixctvWbk47i3CQL5+luJ1LkCctg3KbpqkFsjT
+X-Auth-Info: ISprRZ0Gv7jguYwG09Vpg/+Zl0cSgltkOLZsTcLEguePQXpnEgwgpRHd5L5G3/Lw
 Received: from HeavyHitter.fritz.box (ppp-88-217-66-125.dynamic.mnet-online.de [88.217.66.125])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.mnet-online.de (Postfix) with ESMTPSA id 4jss762HXFz1qqlS;
-	Sun, 20 Dec 2026 20:35:30 +0100 (CET)
+	by mail.mnet-online.de (Postfix) with ESMTPSA id 4jss755d0jz1qqlR;
+	Sun, 20 Dec 2026 20:35:29 +0100 (CET)
 From: Tobias Weber <webertob@mnet-mail.de>
 To: Guenter Roeck <linux@roeck-us.net>,
 	linux-hwmon@vger.kernel.org
 Cc: Tobias Weber <webertob@mnet-mail.de>
-Subject: [PATCH 1/2] hwmon: (nct6683) Add customer ID for ASRock X870 Taichi Creator
-Date: Sun, 20 Dec 2026 20:33:56 +0100
-Message-ID: <20261220193427.1011696-2-webertob@mnet-mail.de>
+Subject: [PATCH 0/2] hwmon: (nct6683) Support ASRock X870 Taichi Creator
+Date: Sun, 20 Dec 2026 20:33:55 +0100
+Message-ID: <20261220193427.1011696-1-webertob@mnet-mail.de>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220193427.1011696-1-webertob@mnet-mail.de>
-References: <20261220193427.1011696-1-webertob@mnet-mail.de>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -76,49 +74,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The ASRock X870 Taichi Creator has an NCT6686D with customer ID 0x1655,
-so the driver only probes on it with the force module parameter.
+Add the customer ID of the ASRock X870 Taichi Creator (NCT6686D, 0x1655)
+and enable fan control on it. Patch 2 depends on the fan control support
+in hwmon-next; the series is based on hwmon-next.
 
-Add the customer ID so the driver probes on this board by default.
+The patches were prepared with an AI coding assistant (Qwen3.8 in
+opencode); I reviewed them and tested them on the board.
 
-Signed-off-by: Tobias Weber <webertob@mnet-mail.de>
----
- Documentation/hwmon/nct6683.rst | 1 +
- drivers/hwmon/nct6683.c         | 2 ++
- 2 files changed, 3 insertions(+)
+Tobias Weber (2):
+  hwmon: (nct6683) Add customer ID for ASRock X870 Taichi Creator
+  hwmon: (nct6683) Enable fan control on ASRock X870 Taichi Creator
 
-diff --git a/Documentation/hwmon/nct6683.rst b/Documentation/hwmon/nct6683.rst
-index 8cef7fa..92df221 100644
---- a/Documentation/hwmon/nct6683.rst
-+++ b/Documentation/hwmon/nct6683.rst
-@@ -140,6 +140,7 @@ ASRock B650 Steel Legend WiFi	NCT6686D EC firmware version 1.0 build 11/09/23
- ASRock Z590 Taichi		NCT6686D EC firmware version 1.0 build 01/25/21
- ASRock Z790 PG-ITX/TB4		NCT6686D EC firmware version 1.0 build 01/22/21
- ASRock B850 Steel Legend WiFi	NCT6686D EC firmware version 1.0 build 10/29/24
-+ASRock X870 Taichi Creator	NCT6686D EC firmware version 1.0 build 06/04/25
- ASRock X600DC-ITX		NCT6686D EC firmware version 1.0 build 12/23/25
- MSI B550			NCT6687D EC firmware version 1.0 build 05/07/20
- MSI B550M			NCT6687D EC firmware version 1.0 build 05/07/20
-diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
-index 13f4de3..f7586bf 100644
---- a/drivers/hwmon/nct6683.c
-+++ b/drivers/hwmon/nct6683.c
-@@ -224,6 +224,7 @@ superio_exit(int ioreg)
- #define NCT6683_CUSTOMER_ID_ASROCK8	0x164a
- #define NCT6683_CUSTOMER_ID_ASROCK9	0x165f
- #define NCT6683_CUSTOMER_ID_ASROCK10	0x161f
-+#define NCT6683_CUSTOMER_ID_ASROCK11	0x1655
- 
- #define NCT6683_REG_BUILD_YEAR		0x604
- #define NCT6683_REG_BUILD_MONTH		0x605
-@@ -2074,6 +2075,7 @@ static int nct6683_probe(struct platform_device *pdev)
- 	case NCT6683_CUSTOMER_ID_ASROCK8:
- 	case NCT6683_CUSTOMER_ID_ASROCK9:
- 	case NCT6683_CUSTOMER_ID_ASROCK10:
-+	case NCT6683_CUSTOMER_ID_ASROCK11:
- 		break;
- 	default:
- 		if (!force)
+ Documentation/hwmon/nct6683.rst | 4 +++-
+ drivers/hwmon/nct6683.c         | 3 +++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
 -- 
 2.56.1
 
