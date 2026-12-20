@@ -1,56 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.18.0.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786562;
-	b=H9vdP0UYjqzfipypiemoNhtrjzIFkY42Qt5qmg3fVV3IjCr5PFRYBpMRbqz5DOXXgYoN
-	 YscqlyJWAOjpFAHAmIBy+wvrdFG3Xu7vEU46mn6qaPEV3YDSAcmdG0bvnLoBecTt8ci6C
-	 INf4WxHfwrFxzcdfhVLsJ+IxKLzpWPogsTSRd1Ji+Smm64elUrio3Wq2xFI4I+Tlhtkwq
-	 bH7MempXnNIJjxICRbT4WV5Ki/mUl8X2c5iUD5InJpayyY0OlKlawAHnuJkIdHgKllQII
-	 kaavQN4sXghCQil0RCR9ghEsa7kGEEsRzWNajnb6MkSGxumGFnA9sh8qyLJ735trSSg==
+	t=1797795341;
+	b=FmBocmoCpjAkx/UZnnIs9CVfkNUQ9UFhlAKNiP8mKJvzWO0zRI6mX/trGR0Ke8Ukyiqu
+	 j0ERsK89CuLCK1sdgyaWsJSKFUwy76z5CtDQpw7fF5aEkdEwkuh8rbx4OhSOSPLj0LQi0
+	 yEN78LGDjXk+p7OJWKpeIrF2z0/9bmbobyVhVlEL7yra6Y3I08Q+B4BJJGbin4cub4gfp
+	 jxs9lJpGV+g8uAzkVLZBX/ojfa224kn7+xG0T52Nym5cvnczzQ0DJiTRtHbPnQX/cn0GK
+	 FtPtZ0td64xxRzD+vv4eMsefcGB1xOiFdPyMZDQ7uNw7J5s7njix6f+fhCgvjE0gIIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786562;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=k2/E+dcejJY2S5vMzkTGrseWEXxMil5VgbPcupQtshU=;
-	b=EzWz8i2qt8bOmz9Pg0HX0jCs4CnGYeSiaO1BIBfzjIXOn8PuESG3qd5jMTj0AKIPiB76
-	 1xak/fFOf/CB3anMugpJCYHJiGWU8zNh/wJtlNs+NJD97ASIWmnkKxZ6f/KMMobodgdCf
-	 ng+UXuTb1tvIvQwwqVYR8XUr7SR/h/Edm0R9yL3NSvO81zjwQWTsg9SzsA7oiYoyCzYzD
-	 SpEBdMh++y/CDHzhZphreKiOMJm8tS4YRGhf0SRfvv+NozT5iVeiA7cO2UEk9MF3DIasT
-	 fZWStYEhMNu+btDmKnOMcGqVR12LHXYg21g/p7dCpuQvyXzNM7tFWhi5kmSZlbZBCiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795341;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Auth-Info:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4959Irfm7guKybFGtMdvboSsU1bVvqJP6W08KVe2jug=;
+	b=PiVR0iskA1sBLkKQolgoMsgqi3mNL0zTSSDf1Hmxq4YEvs1i4dDC1EjFaMo7DmUgrwUs
+	 MjYQ//zb/SMLjlQla07bgnOPYrP2UVBVLLi2MpcqQf/IrUaE05XB4faqHBijh/4MIDaxI
+	 JFF2uk9iFd3jrUlZ0VoSVbUtsZyKlWBmYi+DtqajSzzRQl9QRNyeSGYw2AlOa2F2c0y8h
+	 VYw98j9bP4Fu1pfUKFnBHI2cKjHdEWKbk9N/F7p9sDoabHb5REenk7G7YTOVZPSFQIbZL
+	 b3T5hFIZIFAYg3fJCdC9IJFHM8AcWEY2N4DUZdElsuDi+DNN7dp0Ty4Jp1kCi9G8Fsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5yZrlI1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=mnet-mail.de;
+	spf=pass smtp.mailfrom=mnet-mail.de;
+	dkim=pass header.d=mnet-mail.de header.i=@mnet-mail.de header.a=rsa-sha256 header.s=r1 header.b=0uHiZulO;
+	arc=none smtp.remote-ip=212.18.0.10
+Received: from mail-out.m-online.net (mail-out.m-online.net [212.18.0.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60AD606A31A;
-	Sun, 20 Dec 2026 17:09:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1422606A332
+	for <linux-hwmon@vger.kernel.org>; Sun, 20 Dec 2026 19:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1422606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mnet-mail.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mnet-mail.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5yZrlI1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28CEB1F000D9;
-	Sun, 20 Dec 2026 17:09:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797786562;
-	bh=k2/E+dcejJY2S5vMzkTGrseWEXxMil5VgbPcupQtshU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L5yZrlI1ADMv1nBV/pQyDWxSm95Q9/ZhdlCvaRGnNN71RuLa3HPlIiiVDGXnjxiLY
-	 xo/KrvXJUxcwwqMoYNzPpRttu0mMXyDWr+gUZUYCJJIsQxq8AIPS6fluWg0xT9WAxc
-	 5R37EJK9Tg4sy4V9CriwP/gyUn6GXL+C50EP5vf28KcfInT7y57bejjUvyCkg4jVCf
-	 09tnjOiUJU5jnhCfUDctu1+cHH2s+IG8aMr2KRb4Pg9WS1g5yhQzjYRivMg/h55jtD
-	 9u/CrIm5wL8v1RvgKJUoegZ50VxrzeRHqBMWUnsv4BxKgF9klm2BxMlCU+iPFpH2Cp
-	 5++eWZ8yh0thg==
-Message-ID: <sashiko-outbox-280542@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: codecs: wsa883x: Disable vdd on all probe error
- paths
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Luyao Bai" <bailuyao1997@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-hwmon@vger.kernel.org
-In-Reply-To: <20261220170019.3834498-1-bailuyao1997@gmail.com>
-References: <20261220170019.3834498-1-bailuyao1997@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mnet-mail.de header.i=@mnet-mail.de header.a=rsa-sha256 header.s=r1 header.b=0uHiZulO
+Received: from mail-out.m-online.net (localhost [127.0.0.1])
+	by mail-out.m-online.net (Postfix) with ESMTP id 4jss772JfKz1sQVS;
+	Sun, 20 Dec 2026 20:35:31 +0100 (CET)
+DKIM-Signature: a=rsa-sha256; bh=4959Irfm7guKybFGtMdvboSsU1bVvqJP6W08KVe2jug=;
+        c=relaxed/relaxed; d=mnet-mail.de;
+        h=Date:From:To:Message-ID:Subject;
+        s=r1; t=1797795331; v=1;
+        b=0uHiZulOHOWmj2Y7GfoDkdHnij9AJo5UaK8tjCx2La2b51mYfMTd7urI/OJ5YhKE
+         N8IzV+jeg1trS9Eyf1G0/zoc3IVhq8wO9J6kIUtnO1BRbhpPbzY7qeUDazdcz/1D
+         ub5PP2ahtVyT+3pwPDA1ObR+dPeQrQPiPbCPzXjf4eFSMv/wO4U9NThMJxCKQEEL
+         ziRbF+Si3bOyzy0HRjw7uv8XhMdOc2v05QU2B2FZL2Xrc4+MQUbNGssKdlsr1lcg
+         TRu6Julin/Eh0P/YyLLnH7iLvmDKq+v+rf9IElOEBSzoWUOJwX2iOYhuJRZY3Qrl
+         vMLPKsYl8rIlxl8DPcdcfQ==
+Received: from frontend03.mail.m-online.net (unknown [192.168.6.182])
+	by mail-out.m-online.net (Postfix) with ESMTP id 4jss766pHxz1sQV5;
+	Sun, 20 Dec 2026 20:35:30 +0100 (CET)
+X-Auth-Info: BLLhIYz6tvJ4e/MMVN2p2jk66AeixctvWbk47i3CQL5+luJ1LkCctg3KbpqkFsjT
+Received: from HeavyHitter.fritz.box (ppp-88-217-66-125.dynamic.mnet-online.de [88.217.66.125])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.mnet-online.de (Postfix) with ESMTPSA id 4jss765JmDz1qqlR;
+	Sun, 20 Dec 2026 20:35:30 +0100 (CET)
+From: Tobias Weber <webertob@mnet-mail.de>
+To: Guenter Roeck <linux@roeck-us.net>,
+	linux-hwmon@vger.kernel.org
+Cc: Tobias Weber <webertob@mnet-mail.de>
+Subject: [PATCH 2/2] hwmon: (nct6683) Enable fan control on ASRock X870 Taichi Creator
+Date: Sun, 20 Dec 2026 20:33:57 +0100
+Message-ID: <20261220193427.1011696-3-webertob@mnet-mail.de>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220193427.1011696-1-webertob@mnet-mail.de>
+References: <20261220193427.1011696-1-webertob@mnet-mail.de>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,67 +74,50 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 17:09:21 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] ASoC: wsa883x: manual regulator_disable() inverts devm
-  teardown on probe error
---
+The NCT6686D on the ASRock X870 Taichi Creator (customer ID 0x1655) uses
+the same fan control registers as the B850 Steel Legend WiFi.
 
-commit 1ea5d923bd9663d8b3b8af3d79139e9fb20d7ce5
-Author: Luyao Bai <bailuyao1997@gmail.com>
+Enable fan control for channels 0 to 7 on this board as well.
 
-ASoC: codecs: wsa883x: Disable vdd on all probe error paths
+Tested with pwm6_enable set to 1: pwm6 written as 255, 120 and 60 gives
+1337, 763 and 417 RPM on fan6. Writing 255 to pwm2, pwm5 and pwm7 also
+raises their fans above the firmware curve, and writing 2 to pwmN_enable
+returns the fans to it.
 
-This commit updates wsa883x_probe() to jump to the err cleanup label on
-devm_add_action_or_reset() and devm_hwmon_device_register_with_info()
-failures so that the vdd regulator is disabled before returning.
+Signed-off-by: Tobias Weber <webertob@mnet-mail.de>
+---
+ Documentation/hwmon/nct6683.rst | 3 ++-
+ drivers/hwmon/nct6683.c         | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-> diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
-> index 64391d654a08b..deb0acc7aa27c 100644
-> --- a/sound/soc/codecs/wsa883x.c
-> +++ b/sound/soc/codecs/wsa883x.c
-> @@ -1644,7 +1644,7 @@ static int wsa883x_probe(struct sdw_slave *pdev,
->  	wsa883x_reset_deassert(wsa883x);
->  	ret =3D devm_add_action_or_reset(dev, wsa883x_reset_assert, wsa883x);
->  	if (ret)
-> -		return ret;
-> +		goto err;
-> =20
->  	wsa883x->regmap =3D devm_regmap_init_sdw(pdev, &wsa883x_regmap_config);
->  	if (IS_ERR(wsa883x->regmap)) {
-> @@ -1660,9 +1660,11 @@ static int wsa883x_probe(struct sdw_slave *pdev,
->  							     wsa883x,
->  							     &wsa883x_hwmon_chip_info,
->  							     NULL);
-> -		if (IS_ERR(hwmon))
-> -			return dev_err_probe(dev, PTR_ERR(hwmon),
-> -					     "Failed to register hwmon sensor\n");
-> +		if (IS_ERR(hwmon)) {
-> +			ret =3D dev_err_probe(dev, PTR_ERR(hwmon),
-> +					    "Failed to register hwmon sensor\n");
-> +			goto err;
-> +		}
->  	}
+diff --git a/Documentation/hwmon/nct6683.rst b/Documentation/hwmon/nct6683.rst
+index 92df221..9ffbee4 100644
+--- a/Documentation/hwmon/nct6683.rst
++++ b/Documentation/hwmon/nct6683.rst
+@@ -61,7 +61,8 @@ It is also supported on MSI boards with an NCT6687D (customer IDs 0x200,
+ 0x201 and 0x207), where pwm1 to pwm8 control the fan headers reported by
+ fan1 to fan8, on the ASRock B850 Steel Legend WiFi (NCT6686D, customer ID
+ 0x164a), where pwm1 to pwm6 control the fan headers reported by fan1 to
+-fan6, and on the ASRock BC-250 (NCT6686D, customer ID 0x162b).
++fan6, on the ASRock BC-250 (NCT6686D, customer ID 0x162b), and on the
++ASRock X870 Taichi Creator (NCT6686D, customer ID 0x1655).
+ 
+ pwmN_enable selects the fan control mode:
+ 
+diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
+index f7586bf..177d2cf 100644
+--- a/drivers/hwmon/nct6683.c
++++ b/drivers/hwmon/nct6683.c
+@@ -1939,6 +1939,7 @@ nct6683_setup_fans(struct nct6683_data *data)
+ 	}
+ 
+ 	if (data->customer_id == NCT6683_CUSTOMER_ID_ASROCK8 ||
++	    data->customer_id == NCT6683_CUSTOMER_ID_ASROCK11 ||
+ 	    data->customer_id == NCT6683_CUSTOMER_ID_AMD ||
+ 	    nct6687_msi_fan_ctrl(data))
+ 		data->have_fan_ctrl = data->have_pwm & GENMASK(7, 0);
+-- 
+2.56.1
 
-[Severity: Medium]
-Does jumping to err here disable vdd before devres tears down reset and
-regmap?
-
-When devm_hwmon_device_register_with_info() fails, the err label calls
-regulator_disable(wsa883x->vdd) before wsa883x_probe() returns, while
-wsa883x_reset_assert() and devm_regmap_release() only run later in
-devres_release_all().
-
-That inverts the power-up sequence and cuts power while reset is still
-deasserted, risking back-powering through the active shutdown line.
-
-Since wsa883x->vdd is only used in wsa883x_probe(), replacing
-devm_regulator_get(), regulator_enable(), and the err label with
-devm_regulator_get_enable() (as in wsa885x_probe()) would tear down vdd
-last in reverse order on all probe errors and also disable it on removal.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220170019.3834=
-498-1-bailuyao1997@gmail.com?part=3D1
