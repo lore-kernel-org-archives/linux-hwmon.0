@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797746726;
-	b=nefjd9H2rCUJDPmiwDVOIZV8qvg+FRenB6ZoVbDJoi0THdEBzpvpWqN/dBzJWZDK2yIp
-	 Jituxuu/SO/3AKzsjygVSLWJ1ie60Atx1Ej+loyfEBzQn0o7dirtSUr6Xa4AzdgREOO5m
-	 CHzOyMdo4uqY9J0W+LISk4PaGl+EbMF7OIxdHUmaQO3nF+/QCb4K9Iu3L/hxwXZysp47s
-	 Vqn4evakCvVKYIYe+hok5MEps7wGYroSIlvK4q91X5PSbpXtG59WpCzAEbKsM2iiJ5gvV
-	 QTofMOmV7x2Ip/cGb8WGMFZGwlxN0NbdKZlHLGXvoqCI2hP/B2Vfq/dZsAJ/rQfj4/g==
+	b=GqujGteMABpGYYu5Su9YbWPwQbmek0RQYOzNxFU99Yie3zlKcAnk2ZRCX9GUi9k1V+/3
+	 cXFZEJ4Vg4Q3VKAwB6G5892ow/d2mfFLlBKDZqq2mvUut0G4nyhBTDOVYL3HC84WMnsQl
+	 hlkj5eDiiwiSCrYirqU6kQS7/OOlQA09anBkg19zimtRMp3+hfq1s2TmOKQ4hmgENdlZl
+	 snfueMwFdZf6uWG9Zdsi75UWF9/IuKV9IXC5LcQY1jPcp4tk+sYAter/TE638RVEZIbfE
+	 cvkpZzqdMU0ccTmmm9Uj8iLiV85ty74jBlWkZ8aO24HZsSsn4TDNCPStAK8ZW4Wkhxw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797746726;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q6OuBPVn+7JpWEZPYQnprOVbMK42g5zIcBF8weR3sV4=;
-	b=OPpfdby18WWQU8lICKdMcBQg9dEAltuLKH8zbr2QL2aTFrBy9wko8DM3ZpM2FZQV6B0L
-	 Ml6JFmIyQ1Z7W1U05ozJh5m0AAV57mFeMmuRYSDfEABvCWj7VpoCQkukiU/QMr5gS/3tX
-	 G006TUZIJVDO9IR5l0X3N4vjhlXrEzchAzOKqUlbYzulFi/z+rwj48wwC15rQnmIubW6O
-	 nOEv7gtqGAr9MA0NrbgkOoa6CdNWkfe11dtw/lSDF/Allrsq5BfDDHtyBvw2i+o8jlICs
-	 gRD3Pf/kfLZtmJpzT6JdNiAn0eZTcjnXrlpCpQFeVVFLaNCH2wryzIP+zwfHfefiw0A==
+	bh=9B89DQ5TRx2cyAuMCWXYLc3pih5LqU4XhvQHFbRklcc=;
+	b=oa4mHV2yU5jRGtKur1w2uCzdEi5R4qU0OU8VtzcVOOcC3B7ZdNV/+2yTRtzG09LF7YvL
+	 Oxplgw4I60wx/mAeKrfBx3zIcO76fcpK054n9kS4ab09Bmo5oZLiMUydeVnoA3QUO6bkZ
+	 QrzFmRk2PQQRC9RNdYZHGQuGCDclW6/Tpxkr2QE7nK5n2/khUMZe1OngtGe8Sbk/Ps5uY
+	 nHUKaBtif0Fktyn3z1sJZ6iiVqLb1l5FrcdIjlFd0zwePFIc1d75HcF/+ADq5nHIhwRqC
+	 WasmbzOvi+EwyQsbwW+HZeFqpncvu/E39lqvhh11373wor4AD3GSgjPF42tyl4SVzAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/v8KvJ3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5bP3Jjw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EB4D606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C41B606A336;
 	Sun, 20 Dec 2026 06:05:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/v8KvJ3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5bP3Jjw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797746726;
-	b=ndxu4Lmq2kEtSKIaXg0tVNCxL1TbVj+pBYyW9RFTHZVrHvOVQLPs9VlR9UVu3xkAqeOT
-	 q7cEzerSbu23M14Dz647w6XoODVgdoqNfEiElwA3N9dY7Q/c+fMUf0RVBAiqYtxYh4oRz
-	 gXOo4VceonDLyqWHT/tDH+AHx5kPrgTMShwJXnpU6RV9s7O2dEttbNMnlgOBOsLiqYap+
-	 RezJNdMrZpg9UaC3p9NaQ5gDt6Du34mw4MtGMrcBmGQiXLZJprqqvqOjAmkmBiH9HcywC
-	 9QYXviRrHe1zZLmhEIlvWlkgWEEuDgVQIx1CVlHybaj1JSjLip7bU860QuKZ5nqhsTQ==
+	t=1797746725;
+	b=mGGGhJ1aY5xpyf1xxBCEcClJOo09j675lY1QM7uXAeq3Q7u2DinaZ2MX/hkOMgYofIiH
+	 vrAw3aoXLWxYEW/TIrJpY9iBNmRqq/DBTy7XVezy+MW6XVIF1ULkSpANG7fLo5FFOLOpt
+	 E3pUPc7Q4qwVxTSK8xlppN8tUcGr0uj+vX/ijGzYOFwuHX8y6Oq4rCe8EriQ8ErP8R5F8
+	 SAOae1dAj3KP2DVUqdHER5C0/NtO4moYzkhxPKk1EBs/cGyRrj9PE/OpsaF1Hx9moz8gO
+	 0wjTbXBloIJ6Eg5Tia0ecqA6TVYk6sF/571wQ9Q8HpBWdA7l/YMZOcE0mZZ21phI08w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797746726;
+	c=relaxed/relaxed; t=1797746725;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q6OuBPVn+7JpWEZPYQnprOVbMK42g5zIcBF8weR3sV4=;
-	b=U9x9yyN5kQwsMuXAGKkShDIIyVfQLWDlM/oGcpEaWQKzJpSRLJ7lwNwEU2OF8FDCXXAk
-	 kVEQVcH6uXC51Ms4DgUJCyBl9xsiHRWTj7Q7emFZUouggHRzPOViefsY7XBA1h2RZeYyB
-	 q9OvU5z0TEh3S5+kCxbZOxiJ8aaWjLtVbAy8HqnuH+cI11XpU8ybzpxkl4jG7ZnFuYSoj
-	 qRdXK5o8Vdd+XbpyYECXh0D332X99mfndSMgZ/YkBYec1ecylHaJYJWxubGB4pl+/sgaO
-	 YDL3w7TTbEOkYlyEafc4Waq7AL8nD4Bh0W23pVSErBar6CtFt9Ao8LZRptO4FyGK2Yw==
+	bh=9B89DQ5TRx2cyAuMCWXYLc3pih5LqU4XhvQHFbRklcc=;
+	b=2xWPizG37Qx4ftJl0ADnnpCUh9Gq/jF55g9IsC3Ia0SEHfNMrxyVNG9y050L8caJjWPo
+	 22dTJCQD221a62vsjv3JmHb5CISlYCyupiMqlM9Bs3qeQUz8YZoFB6kyS+pUq8LtDkC18
+	 cqowPdOPtVaMBO2eaUwBKT4D73prKSneSldmVhyPsqmnb+yZx6Z0rJT1rInWGeMscRpM7
+	 2E22HAtElcE9jv9fI4qq//1opTeVuZNXJTWw6QuMLCHMeVKu8BR3WcH9NChY5FNc7dwis
+	 XCHWct0TcU9R32rhQojCr/3zXJcqhNJZueLHDZJVJfZqb7pGVgNd4HTKQYJbrnOIKDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C7B161F000E7;
-	Sun, 20 Dec 2026 06:05:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4CD2E1F000D9;
+	Sun, 20 Dec 2026 06:05:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797746726;
-	bh=q6OuBPVn+7JpWEZPYQnprOVbMK42g5zIcBF8weR3sV4=;
+	s=k20260515; t=1797746725;
+	bh=9B89DQ5TRx2cyAuMCWXYLc3pih5LqU4XhvQHFbRklcc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I/v8KvJ3muSC5p5nxBbFDnTnw6AqRKzLUpCCz3WDQth8bIrCEYxPzdQ54Py2xQFCb
-	 984OveTV7vQeOK6aC9k9Hxz4aTipwT50Qu84OeLi9OBVjdOMJyriBc9q98TdtkZfHB
-	 DvfX5npylHabd83AyRYhY3+uf8hvFFeylszBLUie75llvY4cjJev74+1stqmdDYUXu
-	 AtTTBfRFzPPneuHuo7JLAmfVWiVCOXgvPu8uToHBZK6sV7t5lTCuB7VupVowkyPLP/
-	 +6ZHoPC098YQJd+R5Q6HsUI9O4UrROWyutzhFc0z4qUDFZZaoTtl0WiEHQ48mNnIIp
-	 3M1f5U0H6q+0g==
+	b=N5bP3JjwHjNFLhrrDlquxuQZaFJZ9s/ufo7Vbo3iNcIIyJk5lCP95tBKz2gDp4UuT
+	 8+zfKlej4rGFN3qCVyMjF6DgT7SH+JL52nOCnJPtvOU9CsnTDpI2ImwhezgDk8/Jqa
+	 Eaqko5Yv85Tr76Wg2SobpUqQkedpdyfbJE3Su6whk6xmT/D59Z9k6ahsLXd6S8qDhr
+	 zEdl/AaIS9gMgnV+ZxRP2MEdx8DNp3ck4/D+ZQHQCf+Lm16FZHQ+gwS4+ABDuqART/
+	 VylTTC8t4oG8gtk9xFIGwhdzzetQIOiiBqIrDUZfSAgLzh2jDL23bemddRqAXeLyq3
+	 vqCMtpEq643vg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 55D8155B3D;
+	by lkml.kernel.org (Postfix) with ESMTP id CE63855B45;
 	Sun, 20 Dec 2026 06:05:24 +0000 (UTC)
 From: Miao Tianzhong via B4 Relay <devnull+3514767322.qq.com@kernel.org>
-Date: Sun, 20 Dec 2026 14:05:31 +0800
-Subject: [PATCH v5 4/6] hwmon: (ds1621) wait for nonvolatile writes
+Date: Sun, 20 Dec 2026 14:05:33 +0800
+Subject: [PATCH v5 6/6] hwmon: (ds1621) add device tree support
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-ds1621-v1-v5-4-fedbd9ed7771@qq.com>
+Message-Id: <20261220-ds1621-v1-v5-6-fedbd9ed7771@qq.com>
 References: <20261220-ds1621-v1-v5-0-fedbd9ed7771@qq.com>
 In-Reply-To: <20261220-ds1621-v1-v5-0-fedbd9ed7771@qq.com>
 To: Guenter Roeck <linux@roeck-us.net>
@@ -91,11 +91,11 @@ Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Miao Tianzhong <3514767322@qq.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797746730; l=3699;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797746730; l=2130;
  i=3514767322@qq.com; s=default; h=from:subject:message-id;
- bh=8w/V38zvPVKvQAJxZJuh00H1XOmQ7ODLALhXxmcVPUo=;
- b=FNhPsyWtllbYOAuTGkKgVdTVr3GMBrR4JJDmtZwQqmx8zjaaRGPifMwVM5TFl/pmTaYtCpfji
- +PshmoKT5VrCR7rUXdl4dmDtyq8COVlDP/6y46KSWv1n4b5iLm5Pm6N
+ bh=0nPs2XjWPqCXrRByGqtJmN29CyfkOeT3gOlkma5MQqM=;
+ b=BQvvhL51EJzZi92eC/tcoMTI3EbFqrDOwJNf/Rb2V50Ot4Uz2Qxeluck4CbEpbtDtpe7x30iE
+ CuDuf3iDezWCKX4gDE+xJeyqvBdVt2+Zra1n/kII8hHYVlWygzYAUKQ
 X-Developer-Key: i=3514767322@qq.com; a=ed25519;
  pk=VaXiL+9MRiErF9XrJB+1t1IDrfFIVne11twJP7ImNgY=
 X-Endpoint-Received: by B4 Relay for 3514767322@qq.com/default with
@@ -106,138 +106,71 @@ Content-Transfer-Encoding: 7bit
 
 From: Miao Tianzhong <3514767322@qq.com>
 
-TH, TL and the configuration register are stored in nonvolatile memory.
-A write can take up to 10 ms, and a second write issued too early can be
-lost. Wait for the NVB bit to clear before and after such writes.
-
-The DS1721 has no NVB bit and is skipped.
+Add an of_match_table for the supported chips and use the chip type as
+the hwmon name, matching the other instantiation methods.
 
 Signed-off-by: Miao Tianzhong <3514767322@qq.com>
 ---
- drivers/hwmon/ds1621.c | 51 +++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 50 insertions(+), 1 deletion(-)
+ drivers/hwmon/ds1621.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
-index 0af860545886..7fa16556b93b 100644
+index 2c12741982a6..5c129796a56f 100644
 --- a/drivers/hwmon/ds1621.c
 +++ b/drivers/hwmon/ds1621.c
-@@ -29,6 +29,7 @@
- #include <linux/hwmon.h>
- #include <linux/hwmon-sysfs.h>
- #include <linux/err.h>
-+#include <linux/delay.h>
- #include <linux/mutex.h>
- #include <linux/sysfs.h>
+@@ -27,12 +27,21 @@
+ #include <linux/i2c.h>
+ #include <linux/init.h>
  #include <linux/kernel.h>
-@@ -137,12 +138,36 @@ static inline u16 DS1621_TEMP_TO_REG(long temp, u8 zbits)
- 	return temp;
- }
++#include <linux/of.h>
+ #include <linux/regmap.h>
+ #include <linux/slab.h>
  
-+static int ds1621_wait_nvb(struct ds1621_data *data)
-+{
-+	struct i2c_client *client = data->client;
-+	int i, conf;
+ /* Supported devices */
+ enum chips { ds1621 = 1, ds1625, ds1631, ds1721, ds1731 };
+ 
++static const char * const ds1621_names[] = {
++	[ds1621] = "ds1621",
++	[ds1625] = "ds1625",
++	[ds1631] = "ds1631",
++	[ds1721] = "ds1721",
++	[ds1731] = "ds1731",
++};
 +
-+	if (data->kind == ds1721)
-+		return 0;
+ /* Insmod parameters */
+ static int polarity = -1;
+ module_param(polarity, int, 0);
+@@ -563,7 +572,7 @@ static int ds1621_probe(struct i2c_client *client)
+ 		return dev_err_probe(dev, err, "failed to initialize chip\n");
+ 
+ 	return PTR_ERR_OR_ZERO(devm_hwmon_device_register_with_info(dev,
+-								   client->name,
++								   ds1621_names[data->kind],
+ 								   data,
+ 								   &ds1621_chip_info,
+ 								   NULL));
+@@ -579,10 +588,21 @@ static const struct i2c_device_id ds1621_id[] = {
+ };
+ MODULE_DEVICE_TABLE(i2c, ds1621_id);
+ 
++static const struct of_device_id ds1621_of_match[] = {
++	{ .compatible = "dallas,ds1621", .data = (void *)ds1621 },
++	{ .compatible = "dallas,ds1625", .data = (void *)ds1625 },
++	{ .compatible = "dallas,ds1631", .data = (void *)ds1631 },
++	{ .compatible = "dallas,ds1721", .data = (void *)ds1721 },
++	{ .compatible = "dallas,ds1731", .data = (void *)ds1731 },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, ds1621_of_match);
 +
-+	for (i = 0; i < 20; i++) {
-+		conf = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
-+		if (conf < 0)
-+			return conf;
-+		if (!(conf & DS1621_REG_CONFIG_NVB))
-+			return 0;
-+		usleep_range(1000, 1500);
-+	}
-+
-+	return -ETIMEDOUT;
-+}
-+
- static int ds1621_init_client(struct ds1621_data *data,
- 			      struct i2c_client *client)
- {
- 	u8 conf, new_conf, sreg, resol;
- 	int err;
- 
-+	err = ds1621_wait_nvb(data);
-+	if (err)
-+		return err;
-+
- 	err = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
- 	if (err < 0)
- 		return err;
-@@ -161,6 +186,9 @@ static int ds1621_init_client(struct ds1621_data *data,
- 						new_conf);
- 		if (err)
- 			return err;
-+		err = ds1621_wait_nvb(data);
-+		if (err)
-+			return err;
- 	}
- 
- 	switch (data->kind) {
-@@ -251,11 +279,17 @@ static ssize_t temp_store(struct device *dev, struct device_attribute *da,
- 		return err;
- 
- 	mutex_lock(&data->update_lock);
-+	err = ds1621_wait_nvb(data);
-+	if (err)
-+		goto unlock;
- 	reg = DS1621_TEMP_TO_REG(val, data->zbits);
- 	err = i2c_smbus_write_word_swapped(data->client,
- 					   DS1621_REG_TEMP[attr->index], reg);
--	if (!err)
-+	if (!err) {
- 		data->temp[attr->index] = reg;
-+		err = ds1621_wait_nvb(data);
-+	}
-+unlock:
- 	mutex_unlock(&data->update_lock);
- 	return err < 0 ? err : count;
- }
-@@ -270,6 +304,10 @@ static int ds1621_read_alarm_flags(struct device *dev, u8 mask)
- 
- 	mutex_lock(&data->update_lock);
- 
-+	err = ds1621_wait_nvb(data);
-+	if (err < 0)
-+		goto unlock;
-+
- 	err = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
- 	if (err < 0)
- 		goto unlock;
-@@ -299,6 +337,11 @@ static int ds1621_read_alarm_flags(struct device *dev, u8 mask)
- 							new_conf);
- 			if (err < 0)
- 				goto unlock;
-+			err = ds1621_wait_nvb(data);
-+			if (err < 0)
-+				dev_dbg(&client->dev,
-+					"NVB wait failed after clearing alarms: %d\n",
-+					err);
- 		}
- 	}
- 
-@@ -360,6 +403,9 @@ static ssize_t update_interval_store(struct device *dev,
- 		resol++;
- 
- 	mutex_lock(&data->update_lock);
-+	err = ds1621_wait_nvb(data);
-+	if (err < 0)
-+		goto unlock;
- 	err = i2c_smbus_read_byte_data(client, DS1621_REG_CONF);
- 	if (err < 0)
- 		goto unlock;
-@@ -367,6 +413,9 @@ static ssize_t update_interval_store(struct device *dev,
- 	conf &= ~DS1621_REG_CONFIG_RESOL;
- 	conf |= (resol << DS1621_REG_CONFIG_RESOL_SHIFT);
- 	err = i2c_smbus_write_byte_data(client, DS1621_REG_CONF, conf);
-+	if (err < 0)
-+		goto unlock;
-+	err = ds1621_wait_nvb(data);
- 	if (err < 0)
- 		goto unlock;
- 	data->update_interval = ds1721_convrates[resol];
+ /* This is the driver that will be inserted */
+ static struct i2c_driver ds1621_driver = {
+ 	.driver = {
+ 		.name		= "ds1621",
++		.of_match_table	= ds1621_of_match,
+ 	},
+ 	.probe		= ds1621_probe,
+ 	.id_table	= ds1621_id,
 
 -- 
 2.56.1
