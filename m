@@ -1,69 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797845948;
-	b=ta0dvmbthjhPEm2R1uAvsvoj7mTWMH9OR73NXsC8gZujMQ4TnG4FCYQsruwEfD90EAZO
-	 DBzr6TqJUoZz4XxqAVPaGSss3v2RwUztdnsgoCxqCth0wGVeU/o8egv1p7+HjYcXcYzFL
-	 9qkkLJ4VkeCW7S72IfmrmXPcqAf19CKIy0M4cw5IVV4K3TIVs4a/aFJ/b9QgWVACL5Jxj
-	 ga5ZMschhjGRDyJ2i3eORLhz2wO6ccGxgru4MS/WOYNnI+YFr9eG2jEolzSaZrFliRsDH
-	 /UxxlCBULTNRcMcGDmPyGmHNQ8gcm65PSl1DDSR5x4IAd3wmXpYLxy/gw+xfBJX3Ncw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845948;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=;
-	b=xU+ay7egErJ6E+KihQye13EaQXQiF6ilbwchs3cSlnqa7nh6zXx73S5kWbbRSlZqd1T9
-	 YTG+TJubVylbSspvBUprQudDo+qp98oNcjA816HFdd6qMh38Y134p7xtrhPPuqwE68Aaz
-	 ToqFd0ozYp6Kl0vY4TePJ5uvScNNot49Fex+224/XANtydrB8KzqKCOL4LBRIn7sCSE/Q
-	 NpBOod8LfYkAxSzmxvmNx7tzBF5QIeSq+/S0qfNlE5OVsEZYtQIXxyduBDGnXsrtWtZId
-	 RLESqkEa2xxNr75xy8oLDjhdTTU570ZCnIogOFVDSsWJKTE3Xnf5MDkG2wVVlyzw6yw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bmak.me;
-	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b="NIY/J0qk";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
-Received: from sender5-pp-e108.zoho.com (sender5-pp-e108.zoho.com [165.173.182.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797846428;
+	b=jHqxHquZTMDVd7C1sNxzOVuqQ6ZnMe5ZhxA/sHc8xDGDC9PtBN4h5lAZBniE3akau7xK
+	 lpg8VRajnco45vAPTAvPsakDpo1sBfspg6D2HdcKA6QdcOfeGLHumkjuvQSAe1QiPr/LR
+	 kv49UrgD0v+pp1zu+JAIwgJiVSsTQuw4WbTubAJCP4r/63Mjcz2cO5O2/ovn9rbP5XZWf
+	 VW4zmK0Qrk2J6o3rjU5dHdtxH71x4kEXq4+h13SEARQFoodQIKMT4I2gsFbQfEKhdBYLZ
+	 4lLrLeErGJQlMnwhoisqgo8CT1YkJ3NxoZRfmsHS8MTmF+Cmx5jGIvHbVc8K7qmRjIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846428;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=SPWDuMFZKKF8ZhY8jR9Yw0kddQi/9truBTmDk38yWAM=;
+	b=gygdrw9Qudi0gLgqQUOmhPraVJ59RaEtQXIVP/QW2xi6KrIBNdPD96CsdEi9GVWNgonS
+	 GcVO5Efc5tb5Z4vMtX0kn0rkxsx429M4zfFPKJ1J/SY47W/A/HPH+RuZo1lbIgvrQ7Vvj
+	 KTtaOh4yUa+1Wf0mdHykcyeNdNRr8y1ni5PWs9CpBhbfuntN/L1r8rC0tkSRGDzrJdXCO
+	 5AGhdqGPakTXi26DvfgTmRwukiFaL+q5lpzAcGFlZUSEu6bHMMhBg+SgGv0y8kjBtoDsi
+	 Vgt+5xaU2ibTt3asCSpxJhyHLOipu39e2WzXPSdiIcJ4PTMyUjAmtK0Kwtek/7YhHcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiqXhO+6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717FE606A31A;
-	Mon, 21 Dec 2026 09:39:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717FE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F4F606A31A
+	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 09:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NIY/J0qk
-ARC-Seal: i=1; a=rsa-sha256; t=1797845387; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=F9BzRDHivcty+azzPWxNKVYJeNHQNRBpSW9wIaHqdMX/TfefTjs6Erh0kZ/J6iBN9S1XhnXU2IjwwLscYPKri7pcRFVV1uyf2rLDkwAOkag2ikn3v6ipcylb30JeaXDk924vCSVwRn1965oeBIAyFtNoqIIHQQs1rmYlIpQm41s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797845387; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=; 
-	b=ezV6dBv0OxHp5Y3CRdieZ+7DmlDCUhVqPuisL/iPr/r9KpvHUJw3GtXK9vbNK4qtDkne5upPZfIql2MXVWXUmBS1VlgKUIr18cEtUCGahnYWFBiAwzG3qwWSd3JoLKG2UtxmXszFycOXthOS3+nlDXlLBU1qtSpWSKw2sNs37lQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=bmak.me;
-	spf=pass  smtp.mailfrom=brian@bmak.me;
-	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=NIY/J0qkfUZMsllQXM3h5+vSQOp6vk3bz1bCqyMoCU/0AW2q4s9vCnELNgz6i9aOFkPtRiT2gprTFyR23E9IRcjAktKjOtz/6vUqTLvxIDGY/6qyik+t7aE1Bdg8M6Ma2+B9iFJpB2G56rqGcPBoYvqhBU/epAXyrkeONwIiCjY=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17978453865131007.189795171161;
-	Mon, 21 Dec 2026 01:29:46 -0800 (PST)
-From: Brian Mak <brian@bmak.me>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Jean Delvare <jdelvare@suse.com>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>
-Subject: [PATCH 9/9] hwmon: (it87) Restore limits and settings after resume
-Date: Mon, 21 Dec 2026 01:28:29 -0800
-Message-ID: <20261221092829.1053733-10-brian@bmak.me>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221092829.1053733-1-brian@bmak.me>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiqXhO+6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD571F000D9;
+	Mon, 21 Dec 2026 09:47:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797846428;
+	bh=SPWDuMFZKKF8ZhY8jR9Yw0kddQi/9truBTmDk38yWAM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kiqXhO+6YP8+C9+YvpFTgtvWjrFvYiz3bPyDyiYadZykJJQB0jfnTZF4EpdNK4Y7l
+	 3+VQqU69SlJkZyXeL77pKtKPHVO2GnDL/xLBzzyabWKHOwePNCzbFUXdvjmeGxZ4Pd
+	 tE3szPPfBtiOcR/KhoshHYxuuFaIEaH183pJ0raFx72Iy1CRmvm7omXOj5Gm0eumSp
+	 p0pJI0sJijaLpct6OcpyLYABYZsXVZ8weEA8jSjGkaNCt/hXJK7pzRJRv06PoNZQ1Q
+	 ndLSNWxmhJtwo0YOn4PBBu0XvZ28eM+ApCeRXhX0zNGGSKe20F/rGYjthHnTXVYKjH
+	 OO52c02HgHzeg==
+Message-ID: <sashiko-outbox-281367@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/9] hwmon: (it87) Add MMIO support for IT8696E
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Brian Mak" <brian@bmak.me>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261221092829.1053733-6-brian@bmak.me>
 References: <20261221092829.1053733-1-brian@bmak.me>
+ <20261221092829.1053733-6-brian@bmak.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -73,168 +60,91 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Date: Mon, 21 Dec 2026 09:47:07 +0000
 
-Some systems reset the chip during suspend, which loses the limits and beep
-settings set by the user. This was seen with IT8696E on a Gigabyte Z890
-AORUS ELITE WIFI7, where the limits and beep settings are back at their
-defaults after resume from S3.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: (it87): it87_find_mmio() acpi_check_region() warns and
+  breaks lax mode
+--
 
-Refresh the cached register values before suspend, and write the voltage,
-fan, and temperature limits, the temperature offsets, and the beep settings
-back on resume. On chips with fan clock dividers, restore those as well,
-since the fan limits depend on them.
+commit 256da5e2df7804bf80b9e23c26d9a11327bcd957
+Author: Brian Mak <brian@bmak.me>
 
-Do not restore the fan control settings, since the BIOS can set its own
-values. On this board, it sets its own fan curves again before the driver
-resumes. The nct6775 and w83627ehf drivers do not restore fan control
-either.
+hwmon: (it87) Add MMIO support for IT8696E
 
-This applies to all chips supported by the driver, but has only been tested
-on IT8696E. If the chip was not reset, the same values are written again.
+This commit adds MMIO register access support for the IT8696E Super-I/O
+chip, controlled by a new mmio module parameter that defaults to using
+MMIO when ACPI claims the I/O ports.
 
-Signed-off-by: Brian Mak <brian@bmak.me>
----
- drivers/hwmon/it87.c | 83 ++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 73 insertions(+), 10 deletions(-)
+> diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+> index 0325eb5607d5c..2593f86be6763 100644
+> --- a/drivers/hwmon/it87.c
+> +++ b/drivers/hwmon/it87.c
 
-diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index ecb22f9b0f52..097bf02afb9c 100644
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -1827,6 +1827,18 @@ static ssize_t set_fan(struct device *dev, struct device_attribute *attr,
- 	return count;
- }
- 
-+static void it87_write_fan_div(struct it87_data *data)
-+{
-+	u8 val;
-+
-+	val = it87_read_value(data, IT87_REG_FAN_DIV) & 0x80;
-+	val |= (data->fan_div[0] & 0x07);
-+	val |= (data->fan_div[1] & 0x07) << 3;
-+	if (data->fan_div[2] == 3)
-+		val |= 0x1 << 6;
-+	it87_write_value(data, IT87_REG_FAN_DIV, val);
-+}
-+
- static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 			   const char *buf, size_t count)
- {
-@@ -1835,7 +1847,6 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 	int nr = sensor_attr->index;
- 	unsigned long val;
- 	int min, err;
--	u8 old;
- 
- 	if (kstrtoul(buf, 10, &val) < 0)
- 		return -EINVAL;
-@@ -1844,8 +1855,6 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 	if (err)
- 		return err;
- 
--	old = it87_read_value(data, IT87_REG_FAN_DIV);
--
- 	/* Save fan min limit */
- 	min = FAN_FROM_REG(data->fan[nr][1], DIV_FROM_REG(data->fan_div[nr]));
- 
-@@ -1860,12 +1869,7 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
- 		else
- 			data->fan_div[nr] = 3;
- 	}
--	val = old & 0x80;
--	val |= (data->fan_div[0] & 0x07);
--	val |= (data->fan_div[1] & 0x07) << 3;
--	if (data->fan_div[2] == 3)
--		val |= 0x1 << 6;
--	it87_write_value(data, IT87_REG_FAN_DIV, val);
-+	it87_write_fan_div(data);
- 
- 	/* Restore fan min limit */
- 	data->fan[nr][1] = FAN_TO_REG(min, DIV_FROM_REG(data->fan_div[nr]));
-@@ -4256,6 +4260,61 @@ static void it87_resume_sio(struct platform_device *pdev)
- 	superio_exit(data->sioaddr, has_noconf(data));
- }
- 
-+/*
-+ * The chip can be reset during suspend. Restore the limits, temperature
-+ * offsets, and beep settings from before. Do not restore the fan control
-+ * settings, since the BIOS can set its own values before the driver resumes.
-+ */
-+static void it87_restore_settings(struct it87_data *data)
-+{
-+	int i;
-+	u8 reg;
-+
-+	for (i = 0; i < NUM_VIN_LIMIT; i++) {
-+		if (!(data->has_in & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_VIN_MIN(i), data->in[i][1]);
-+		it87_write_value(data, IT87_REG_VIN_MAX(i), data->in[i][2]);
-+	}
-+
-+	/* The fan limits depend on the clock dividers of older chips */
-+	if ((data->has_fan & 0x07) && !has_16bit_fans(data))
-+		it87_write_fan_div(data);
-+
-+	for (i = 0; i < NUM_FAN; i++) {
-+		if (!(data->has_fan & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_FAN_MIN[i],
-+				 data->fan[i][1] & 0xff);
-+		if (has_16bit_fans(data))
-+			it87_write_value(data, IT87_REG_FANX_MIN[i],
-+					 data->fan[i][1] >> 8);
-+	}
-+
-+	/* Bit 7 enables writing the temperature offsets */
-+	reg = it87_read_value(data, IT87_REG_BEEP_ENABLE) & ~0x87;
-+	it87_write_value(data, IT87_REG_BEEP_ENABLE,
-+			 reg | (data->beeps & 0x87));
-+
-+	for (i = 0; i < data->num_temp_limit; i++) {
-+		if (!(data->has_temp & BIT(i)))
-+			continue;
-+		it87_write_value(data, IT87_REG_TEMP_LOW[i], data->temp[i][1]);
-+		it87_write_value(data, IT87_REG_TEMP_HIGH[i], data->temp[i][2]);
-+		if (has_temp_offset(data) && (data->beeps & 0x80))
-+			it87_write_value(data, IT87_REG_TEMP_OFFSET[i],
-+					 data->temp[i][3]);
-+	}
-+}
-+
-+static int it87_suspend(struct device *dev)
-+{
-+	/* Update the settings to restore on resume, see it87_resume() */
-+	it87_update_device(dev);
-+
-+	return 0;
-+}
-+
- static int it87_resume(struct device *dev)
- {
- 	struct platform_device *pdev = to_platform_device(dev);
-@@ -4275,6 +4334,10 @@ static int it87_resume(struct device *dev)
- 	it87_check_tachometers_reset(pdev);
- 	it87_check_tachometers_16bit_mode(pdev);
- 
-+	/* Without valid data, there is nothing to restore */
-+	if (data->valid)
-+		it87_restore_settings(data);
-+
- 	it87_start_monitoring(data);
- 
- 	/* force update */
-@@ -4287,7 +4350,7 @@ static int it87_resume(struct device *dev)
- 	return 0;
- }
- 
--static DEFINE_SIMPLE_DEV_PM_OPS(it87_dev_pm_ops, NULL, it87_resume);
-+static DEFINE_SIMPLE_DEV_PM_OPS(it87_dev_pm_ops, it87_suspend, it87_resume);
- 
- static struct platform_driver it87_driver = {
- 	.driver = {
--- 
-2.56.1
+[ ... ]
 
+> @@ -2931,6 +2954,45 @@ static const struct attribute_group it87_group_aut=
+o_pwm =3D {
+>  	.is_visible =3D it87_auto_pwm_is_visible,
+>  };
+> =20
+> +/*
+> + * Return the MMIO address to use, or 0 to use the I/O ports.
+> + *
+> + * This does not apply to all chips. IT8790E, IT8792E, and IT87952E repo=
+rtedly
+> + * use a different interface and other address registers for MMIO. With
+> + * mmio=3D1, FEAT_MMIO is not checked, and the user has to know that the=
+ chip
+> + * supports it.
+> + */
+> +static phys_addr_t __init it87_find_mmio(int sioaddr, unsigned short add=
+ress,
+> +					 const struct it87_devices *config)
+> +{
+> +	u8 reg;
+> +
+> +	if (mmio !=3D 1 && mmio !=3D -1)
+> +		return 0;
+> +	if (mmio =3D=3D -1 && !has_mmio(config))
+> +		return 0;
+> +
+> +	/* Bit 5 is set if the BIOS enabled MMIO */
+> +	reg =3D superio_inb(sioaddr, IT87_EC_HWM_MIO_REG);
+> +	if (!(reg & BIT(5)))
+> +		return 0;
+> +
+> +	/* With mmio=3D-1, only use MMIO if ACPI claims the I/O ports */
+> +	if (mmio =3D=3D -1) {
+> +		if (ignore_resource_conflict)
+> +			return 0;
+> +		if (!acpi_check_region(address + IT87_EC_OFFSET,
+> +				       IT87_EC_EXTENT, DRVNAME))
+> +			return 0;
+> +	}
+
+[Severity: Medium]
+Can calling acpi_check_region() here emit spurious resource-conflict warnin=
+gs
+and disable MMIO auto-selection under acpi_enforce_resources=3Dlax or no?
+
+acpi_check_region() delegates to acpi_check_resource_conflict(), which calls
+acpi_check_address_range() with warn=3D1.  Under the default strict mode, t=
+his
+logs ACPI resource-conflict warnings on every probe even though the driver
+switches to MMIO and never claims the I/O ports.
+
+Under acpi_enforce_resources=3Dlax or no, acpi_check_resource_conflict()
+returns 0 despite an overlapping OpRegion, so it87_find_mmio() declines MMI=
+O.
+In lax mode, it87_device_add() then checks the same ports a second time,
+logging duplicate warnings and binding to the racy I/O ports instead.
+
+Calling acpi_check_address_range(ACPI_ADR_SPACE_SYSTEM_IO,
+address + IT87_EC_OFFSET, IT87_EC_EXTENT, 0) under CONFIG_ACPI would detect
+ACPI I/O port claims quietly regardless of acpi_enforce_resources.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221092829.1053=
+733-1-brian@bmak.me?part=3D5
