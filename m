@@ -1,89 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848553;
-	b=h7AZ18XtgE9DChsBUQFglU3EZ3J1G0UTLAVSNxWeQCXy4DtSWo1ECQZwpG649Cf/zLYt
-	 +zZCm4VheGstzuku0lLvV0DtiTWA0N8L7tCPG6+DpltrdFHA1MMbYt02jrDwgrK6+LdWE
-	 eIDrwIwQlwSoT8XT8oC1LUcUlwcQL6XuxWjQWhiW36rukLQ4hMNO4VfU2qR4RZBA9YjWW
-	 hwu/Be3P16jXJDGsk8R8aakwBhDa8U8lY9UVgDYr4lxESf34Vzu7yrfp8RdHRq7YBaDDZ
-	 nGNImqq0meoxZykD1mkKCJ6WNrdoqvfR0X2mtyqwT7O2pbG0iM2xyLH6aT2TJygaD6g==
+	t=1797848554;
+	b=CaYroYGaKtJTTE7cd0QfjixI0zeMywE/YuMjcM7MaBvaLyqktRolmTaMy80hw/CQfk55
+	 5WGdOfVWlwJquT04/72vd92jkY4uAPJQ92oI7rWSGwr/b0mYd9I7FY3fFVAFniPcYo4Ex
+	 xlNTVVHDdFE3USLgYF5LARAv3aw9cW/Ifg1/Vzaqm6rxPXpzq+t+sYvi4c02BZHF2QLOQ
+	 kZtVPlbKGST16bw8MorVL6qO/t0o8ERuV2wkkP4zg6GOxUQtak+IU/snP7JmPYFWJUO23
+	 MdMLR+aMkV2JJiaYPp8rY1n+dX8DFyjVGW0UE7KMXMeoRa9MIGVGBKd552JdYUjKkwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848554;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ss1htv44qY0lLeEUIfSlV+hUGSpQ29gbBoh2pNXFH2I=;
-	b=ImL/Ifoo0XLHs3oXkDK1oWIQaQDwJVe/MaVBD5dL6A8hWFgu9/E1WjEHGNj4GeeEnh1I
-	 CBGHSYoIUjKPSixnkI3IABHdZjH3F1fRh/eZ+8ZGPBPuCLam5VCHtHRPoQyJVOwi1gzoy
-	 y5xUTcj6o6Qf46L1GTNrfffDcy34UpLrh77jIU4UN4KvVNnsttZuBDPHzCpqkVjkXJadz
-	 GMdFO/ugYkyGb5o2owJv5EFIKHzEnDzidgzdvNQrHlusmIKnsBeTU7sLHzBrNzo9StqNa
-	 1/fo9C84vEsmHSz6CtMhshJHg0SNYuUrnbWqobJxLdauk8Io2zxZXLfb7OF/AUE/ECw==
+	bh=cTad/7Ke/U5EHcK9RWNMVt0NmXkESO4zDivYdI81/lE=;
+	b=wzbJgxo3B8xweIvp6sHEBisYgGJRq9/il7M/a7tVGi1znfieXsiAv/+rxzI6d3uqYeMs
+	 FsJMdJpc/9K98QDOstPjR1WjglRur9oSOOxHKrlI++wW1tMLhV0wZ1ZL+0A3uKXJ8vwrJ
+	 P3TJXjUSTai3KqxjXl/EP+nJ23yclW2FZ/i+ksMzO+uyXIWY+hMXOR/xnAE6tC5iiMKgk
+	 9VS2PP0NqlT4aqg5v4bwaBk/+InvyWROC3m6GK/u23J4yUwWjsd2aTtiYwalLJIQisZWy
+	 nOcC+8oDhmJ+m+XsQbFqTq4wNa4BaHe4/ZdL9FVQRmn6eoO4G3xgwbsVhy+CKYzeixw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n8Tu+unh;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IRHU6I//";
 	arc=none smtp.remote-ip=209.85.128.52
 Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152C4606A31A
-	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 10:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 152C4606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D068606A31A
+	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 10:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D068606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n8Tu+unh
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso10384255e9.0
-        for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 02:22:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IRHU6I//
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso38086335e9.1
+        for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 02:22:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848551; x=1798453351; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797848553; x=1798453353; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ss1htv44qY0lLeEUIfSlV+hUGSpQ29gbBoh2pNXFH2I=;
-        b=n8Tu+unhd8WL6mNzaV0MzNH1dVSAAHH3bTzC8pgU+y5MnQD/B8kYlSURpJz7lyfyl5
-         RXrOxIGhh63deHGXJnuqw9tS6DLvQO8R+S5d0CYL3OMxKDNZFgOvOqZ0zE42/pExLj5l
-         O3AyaXwfcleerGLLuR4EzgJ5mSk2ta3ejGuusy4Iqt6tzc7nNGYZciYGlMH4vnlW1v+M
-         pdwKtia/BKPbhdB11EKwvn5JZFN/UbJfrZAHM0yUgsLjcH6+vqw9JFeSFMUWDitzv4ie
-         7tt2hm/vCxXZqsdwfOLFiiSUdsXvtzxMQVzz6WnONfkNfhWAYtcDbry6fd2XWiIvkHD+
-         WyRg==
+        bh=cTad/7Ke/U5EHcK9RWNMVt0NmXkESO4zDivYdI81/lE=;
+        b=IRHU6I//s/Y5ABewLHvNXHeQ1lD3MKYUNT/1Z5b0ao1MDzSdEBWI5cma3evEGbbOUL
+         s1gOGMYKoqxgy/+6DzJhIvvcKy5FQk4eqRMO/ecNrrHi3mHsPVb0idyGBBXZAV3MR+u1
+         BKT+bAhgChc3odBpbYMMJ4BzYmWC2s4TQhNuurkR/0xz8RQruZQBxLxDnO6mt+pO/0jI
+         sowbr+yqX5o3MdEOraRaHmCYHUUOapYrT3thjUnFfW/C8/RVPvqbqtrR3waIvqaG/PJh
+         iywQcW7DXyJxP46OcVu6lgMYumQIYAsvY/j5nM/5VRnCV6jXMnlVP4J/+lwmZ69IYofO
+         5xKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848551; x=1798453351;
+        d=1e100.net; s=20260707; t=1797848553; x=1798453353;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ss1htv44qY0lLeEUIfSlV+hUGSpQ29gbBoh2pNXFH2I=;
-        b=QcjAoRfXzwFMwNecx0vMpahkyG8AQ4ulPet+p4feNQR1RtH9JNbW5nQ6DqXhKsfe7I
-         J1Yzi5A7H3RMKJdwXI3pZh6NRa/nk3gEonMPJtULPq+gqtgnARw7gMxiIeBRQGzqVmpL
-         qKvaEk/gYrOVW4djwWKvBcEWDBFRjvUxieVk31bXDJCd1/USmObm/cZTYCgSOsTVjIAF
-         0Pmn/44orVI/4FL5kvhYKB2y+bJyJxcMIFVN7mLm3syBc8oNjtC59zx0F3QRMHVAOn1L
-         4YXdOB0eXzbqwFwaLSx2fwgSvQXNjx95PgRl3tm1AYNHitFv1/AHVPkqC42zZSjm8y4m
-         1p3w==
-X-Gm-Message-State: AB4q+uGMJS7DSokwsjVhAqHfNKe/GsfMsYKirzXmLpKmA3a17kfhQGg0
-	wJUCpgUBWtfrBfdELHtP/wfQT0czuTjFHFGCk9qITJRWbOKVKkI8wgjW+Y6/T8XA
-X-Gm-Gg: AZFdTZdg4tVCWA0p7nZv4fOGAn6UEo0sheZkB7ddNrOpVEy8J98KSiI2LWKILUGiCGm
-	RTwye3yBfiZMhVn1UujF6vkzRGUUjkicoTl2kiH+mFEOuCouoUrI5nnfJ+cGV+X+QOv15sKJFtj
-	QKRKhp73rhORYPyQ76bffTvO++QkbE/RFpKx7G1cl10CT7FH2g6zUCO21S0ZNQa2YdVt2vYfCEM
-	uN/7X7ancb2IBT4LnbArzce8OY3CXgmPrRZUvfw/kk88PLIE2A3C1pl+X0Nk4y32X2/b1POIStr
-	wPdXfgkGgF16+wTP/Ms7KZUPFFkvL+762Vqes30DXM2NzvmwcOq17twO+lDSFAlCBY0WQ4n118Y
-	8+oXxwgtKZb/SXbifYdJ1qbVch3GK3+G3cod8EH65ZDkHw8xZcO+I43UFDqhnqn83lijk7jBGRX
-	xVLMSFo3ptg+PAlUfnAGWgCxjSMCph9qPm87i6IF4uo8U3XBch1pnLCgWQNndeF4utLE0r6GGwu
-	K4EFz+FPHK8iLryWDtg+Lu0h3IjFyljF6l+gl94xJDW+jz586yIRyBR6pgVftrtkK/f0OQ3NWFE
-	DMhShSzMPhZusw+aCt0aeY/on/DA8CUPkP1IcLY2S3ap9tUjxrkzjAoYZSk5xQ09EOt6EAz6VVk
-	tbA2HNSURtycSVc0sMoP2BnCb1RZwmGtwB/JeHEswi3gMM/WySZGu
-X-Received: by 2002:a05:600c:a016:b0:4bc:32b9:c413 with SMTP id 5b1f17b1804b1-4bdb2734050mr108098705e9.1.1797848551320;
-        Mon, 21 Dec 2026 02:22:31 -0800 (PST)
+        bh=cTad/7Ke/U5EHcK9RWNMVt0NmXkESO4zDivYdI81/lE=;
+        b=ST8ndB0GYyMyKV+URmpYugmCYoPxGcxj5u4IRiPcyZgkzhMSRxnHz1o8EItzSHIlIQ
+         /aYphbLaM9CMs+aAuaOq2QiZkhcZ/Uzqq2gTjxa0EcQYq/ermx4+byDpWNkPjvHy1GF8
+         Dc0+V8SfK/OTjkegDK5tvKS6dThLtSXYKsxiWuEx0ukB0Yp2NynxJ2ZgpgVDlmvHVI/6
+         xH49dVo9hj+JBhbEWUye0lReSbbfD8uGOkS08p8LzAhEtptDkIqU9N1bPhDJWarpBLzA
+         W5LnGmRwzeo+1P/+Vj9l8g2CC8cB3l+xLaSmbBqv8JmIRVWUhfi83AKAMiw5gDNnsyrs
+         5Txg==
+X-Gm-Message-State: AB4q+uHZh8xkAc6wUH8vNuAfokt9oRwi+xys7Pp40ys6QjVQjNjA+bim
+	ROPf23WWi9Vn1qHhDNYBsA//TkHOC4Ro9qhhRVxm0EGCR0z/gM7J2CH/MPa0oM5p
+X-Gm-Gg: AZFdTZdbbTZfEJjorpcdoWkMFPQumPP9CcoiKF7c4fhPGj8XhjlpyjXTLaXEhdeir3/
+	Mju2710l9OMNt68hdn7r2MsMVkBmwLbg14n9EcjLghyG6QN47t4frX1B97VC09X82+xah1ljOA0
+	xdD39oh6WPQgynqEvwwhY+FyCts712N3ELkRCQvYG80pxmfyziL3WIdjqIL9SJLlZX0Hyf0aPX8
+	34TyL31nzbHM6USlyFcvPxid+VL2iYI+Vxc/88X3f/VuYmVr057Nu4Ufy2gRHwB+X/y04fv8JDj
+	L3Amks9cvsNLNNFnYw8DcFJ7TbPcvfr9D3/Bnfswct3puYIc3CjgGkLUDBaMF4XQknspIJCKrX+
+	mHvMeDtaHDYU1BMl5j1fOgmQiVx18gh0Vq/sPrpOtY4MXmdSLs4QRxqil+B/YL0+U8mz7UHpMRw
+	2NmNAC7mNJOzpkRuytAqQqwYg2JBV2an2DsGqWWw9QnmICLOdjIJeJfHfF0OR/5lUgWyA145IZo
+	6US2OC5AJAu63a8nqZYdFuA6zaE5x7s3xsv9OiH9tPC9dLsK+bmCDQWiOd5dMujfqKIB0V690tI
+	MV4uvzpgRqOHujb857Gdp7S5c9XiyV5t0pgO6TURuqiiOhSahpzemiGX+kS0m6ToWkiiWJGglbl
+	jc4n7d/zG3o4DwEOt5v83iHoXTDFK0FU=
+X-Received: by 2002:a05:600c:e551:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bdb2590182mr83973905e9.27.1797848552770;
+        Mon, 21 Dec 2026 02:22:32 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm97838085e9.10.2026.12.21.02.22.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm97838085e9.10.2026.12.21.02.22.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:22:31 -0800 (PST)
+        Mon, 21 Dec 2026 02:22:32 -0800 (PST)
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org
-Subject: [PATCH 07/14] hwmon: (ltc4222) Convert to hwmon_device_register_with_info()
-Date: Mon, 21 Dec 2026 10:22:18 +0000
-Message-ID: <20261221102225.3299763-8-killallthehumans@gmail.com>
+Subject: [PATCH 08/14] hwmon: (ltc4261) Convert to hwmon_device_register_with_info()
+Date: Mon, 21 Dec 2026 10:22:19 +0000
+Message-ID: <20261221102225.3299763-9-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221102225.3299763-1-killallthehumans@gmail.com>
 References: <20261221102225.3299763-1-killallthehumans@gmail.com>
@@ -98,9 +98,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register in1_input to in4_input, curr1_input, curr2_input and their
-alarms through the hwmon_device_register_with_info() API instead of the
-driver's own sysfs attributes.
+Register in1_input, in2_input, curr1_input and their alarms through the
+hwmon_device_register_with_info() API instead of the driver's own sysfs
+attributes.
+
+The hwmon core serializes the read callback, which covers the register
+cache update that the driver's own mutex protected, so drop the mutex.
 
 The attribute names, permissions and values do not change, and reading
 an alarm still clears the reported fault in the chip.
@@ -109,146 +112,215 @@ Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
 ---
 
 Notes:
-    Not tested on real hardware, I don't have a LTC4222.
+    Not tested on real hardware, I don't have a LTC4261.
     
     Tested in QEMU with i2c-stub:
     
-    - module-test.sh ltc4222 passes before and after this patch. I wrote a script for it:
+    - module-test.sh ltc4261 passes before and after this patch. I fixed its existing script, which no longer ran:
       https://github.com/groeck/module-tests/pull/3
     
     - I also dumped every attribute before and after the patch and wrote a
       set of values to each writable one. The results are identical.
 
- drivers/hwmon/ltc4222.c | 200 +++++++++++++++++++++++++---------------
- 1 file changed, 124 insertions(+), 76 deletions(-)
+ drivers/hwmon/ltc4261.c | 214 +++++++++++++++++++++++-----------------
+ 1 file changed, 121 insertions(+), 93 deletions(-)
 
-diff --git a/drivers/hwmon/ltc4222.c b/drivers/hwmon/ltc4222.c
-index 4fc69be5f2..9bccd96293 100644
---- a/drivers/hwmon/ltc4222.c
-+++ b/drivers/hwmon/ltc4222.c
-@@ -12,7 +12,6 @@
- #include <linux/bitops.h>
+diff --git a/drivers/hwmon/ltc4261.c b/drivers/hwmon/ltc4261.c
+index 6c0f5fd213..85d1d657fb 100644
+--- a/drivers/hwmon/ltc4261.c
++++ b/drivers/hwmon/ltc4261.c
+@@ -19,7 +19,6 @@
+ #include <linux/slab.h>
  #include <linux/i2c.h>
  #include <linux/hwmon.h>
 -#include <linux/hwmon-sysfs.h>
- #include <linux/jiffies.h>
- #include <linux/regmap.h>
+ #include <linux/ktime.h>
  
-@@ -44,9 +43,8 @@
- #define FAULT_FET_BAD	BIT(5)
+ /* chip registers */
+@@ -44,7 +43,6 @@
+ struct ltc4261_data {
+ 	struct i2c_client *client;
+ 
+-	struct mutex update_lock;
+ 	bool valid;
+ 	ktime_t last_updated;
+ 
+@@ -52,39 +50,32 @@ struct ltc4261_data {
+ 	u8 regs[10];
+ };
+ 
+-static struct ltc4261_data *ltc4261_update_device(struct device *dev)
++static int ltc4261_update_device(struct ltc4261_data *data)
+ {
+-	struct ltc4261_data *data = dev_get_drvdata(dev);
+ 	struct i2c_client *client = data->client;
+-	struct ltc4261_data *ret = data;
+-
+-	mutex_lock(&data->update_lock);
+-
+-	if (ktime_after(ktime_get(), ktime_add_ms(data->last_updated, 250)) ||
+-	    !data->valid) {
+-		int i;
+-
+-		/* Read registers -- 0x00 to 0x09 */
+-		for (i = 0; i < ARRAY_SIZE(data->regs); i++) {
+-			int val;
+-
+-			val = i2c_smbus_read_byte_data(client, i);
+-			if (unlikely(val < 0)) {
+-				dev_dbg(dev,
+-					"Failed to read ADC value: error %d\n",
+-					val);
+-				ret = ERR_PTR(val);
+-				data->valid = false;
+-				goto abort;
+-			}
+-			data->regs[i] = val;
++	int i;
++
++	if (data->valid &&
++	    !ktime_after(ktime_get(), ktime_add_ms(data->last_updated, 250)))
++		return 0;
++
++	/* Read registers -- 0x00 to 0x09 */
++	for (i = 0; i < ARRAY_SIZE(data->regs); i++) {
++		int val;
++
++		val = i2c_smbus_read_byte_data(client, i);
++		if (unlikely(val < 0)) {
++			dev_dbg(&client->dev,
++				"Failed to read ADC value: error %d\n", val);
++			data->valid = false;
++			return val;
+ 		}
+-		data->last_updated = ktime_get();
+-		data->valid = true;
++		data->regs[i] = val;
+ 	}
+-abort:
+-	mutex_unlock(&data->update_lock);
+-	return ret;
++	data->last_updated = ktime_get();
++	data->valid = true;
++
++	return 0;
+ }
  
  /* Return the voltage from the given register in mV or mA */
--static int ltc4222_get_value(struct device *dev, u8 reg)
-+static int ltc4222_get_value(struct regmap *regmap, u8 reg)
- {
--	struct regmap *regmap = dev_get_drvdata(dev);
- 	unsigned int val;
- 	u8 buf[2];
- 	int ret;
-@@ -85,91 +83,140 @@ static int ltc4222_get_value(struct device *dev, u8 reg)
+@@ -120,76 +111,113 @@ static int ltc4261_get_value(struct ltc4261_data *data, u8 reg)
  	return val;
  }
  
--static ssize_t ltc4222_value_show(struct device *dev,
+-static ssize_t ltc4261_value_show(struct device *dev,
 -				  struct device_attribute *da, char *buf)
-+static int ltc4222_get_fault(struct regmap *regmap, u8 reg, unsigned int mask)
+-{
+-	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
+-	struct ltc4261_data *data = ltc4261_update_device(dev);
+-	int value;
+-
+-	if (IS_ERR(data))
+-		return PTR_ERR(data);
+-
+-	value = ltc4261_get_value(data, attr->index);
+-	return sysfs_emit(buf, "%d\n", value);
+-}
+-
+-static ssize_t ltc4261_bool_show(struct device *dev,
+-				 struct device_attribute *da, char *buf)
++static int ltc4261_get_fault(struct ltc4261_data *data, u8 mask)
  {
 -	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--	int value;
-+	unsigned int fault;
-+	int ret;
-+
-+	ret = regmap_read(regmap, reg, &fault);
-+	if (ret < 0)
-+		return ret;
-+	fault &= mask;
-+	if (fault)		/* Clear reported faults in chip register */
-+		regmap_update_bits(regmap, reg, mask, 0);
+-	struct ltc4261_data *data = ltc4261_update_device(dev);
+-	u8 fault;
+-
+-	if (IS_ERR(data))
+-		return PTR_ERR(data);
++	u8 fault = data->regs[LTC4261_FAULT] & mask;
  
--	value = ltc4222_get_value(dev, attr->index);
--	if (value < 0)
--		return value;
--	return sysfs_emit(buf, "%d\n", value);
-+	return !!fault;
+-	fault = data->regs[LTC4261_FAULT] & attr->index;
+ 	if (fault)		/* Clear reported faults in chip register */
+ 		i2c_smbus_write_byte_data(data->client, LTC4261_FAULT, ~fault);
+ 
+-	return sysfs_emit(buf, "%d\n", fault ? 1 : 0);
++	return fault ? 1 : 0;
  }
  
--static ssize_t ltc4222_bool_show(struct device *dev,
--				 struct device_attribute *da, char *buf)
-+/* in1 and in2 belong to channel 1 of the chip, in3 and in4 to channel 2 */
-+static const u8 ltc4222_in_reg[] = {
-+	[1] = LTC4222_SOURCE1,
-+	[2] = LTC4222_ADIN1,
-+	[3] = LTC4222_SOURCE2,
-+	[4] = LTC4222_ADIN2,
-+};
-+
-+static int ltc4222_read(struct device *dev, enum hwmon_sensor_types type,
+-/*
+- * Input voltages.
+- */
+-static SENSOR_DEVICE_ATTR_RO(in1_input, ltc4261_value, LTC4261_ADIN_H);
+-static SENSOR_DEVICE_ATTR_RO(in2_input, ltc4261_value, LTC4261_ADIN2_H);
+-
+-/*
+- * Voltage alarms. The chip has only one set of voltage alarm status bits,
+- * triggered by input voltage alarms. In many designs, those alarms are
+- * associated with the ADIN2 sensor, due to the proximity of the ADIN2 pin
+- * to the OV pin. ADIN2 is, however, not available on all chip variants.
+- * To ensure that the alarm condition is reported to the user, report it
+- * with both voltage sensors.
+- */
+-static SENSOR_DEVICE_ATTR_RO(in1_min_alarm, ltc4261_bool, FAULT_UV);
+-static SENSOR_DEVICE_ATTR_RO(in1_max_alarm, ltc4261_bool, FAULT_OV);
+-static SENSOR_DEVICE_ATTR_RO(in2_min_alarm, ltc4261_bool, FAULT_UV);
+-static SENSOR_DEVICE_ATTR_RO(in2_max_alarm, ltc4261_bool, FAULT_OV);
+-
+-/* Currents (via sense resistor) */
+-static SENSOR_DEVICE_ATTR_RO(curr1_input, ltc4261_value, LTC4261_SENSE_H);
++static int ltc4261_read(struct device *dev, enum hwmon_sensor_types type,
 +			u32 attr, int channel, long *val)
- {
--	struct sensor_device_attribute_2 *attr = to_sensor_dev_attr_2(da);
- 	struct regmap *regmap = dev_get_drvdata(dev);
--	unsigned int fault;
-+	u8 fault_reg;
- 	int ret;
- 
--	ret = regmap_read(regmap, attr->nr, &fault);
++{
++	struct ltc4261_data *data = dev_get_drvdata(dev);
++	int ret;
++
++	ret = ltc4261_update_device(data);
++	if (ret)
++		return ret;
++
 +	switch (type) {
 +	case hwmon_in:
-+		fault_reg = channel <= 2 ? LTC4222_FAULT1 : LTC4222_FAULT2;
 +		switch (attr) {
 +		case hwmon_in_input:
-+			ret = ltc4222_get_value(regmap, ltc4222_in_reg[channel]);
-+			break;
++			*val = (int)ltc4261_get_value(data, channel == 1 ?
++						      LTC4261_ADIN_H :
++						      LTC4261_ADIN2_H);
++			return 0;
 +		/*
-+		 * UV/OV faults are associated with the input voltage, and
-+		 * power bad and fet faults are associated with the output
-+		 * voltage.
++		 * The chip has only one set of voltage alarm status bits,
++		 * triggered by input voltage alarms. In many designs, those
++		 * alarms are associated with the ADIN2 sensor, due to the
++		 * proximity of the ADIN2 pin to the OV pin. ADIN2 is, however,
++		 * not available on all chip variants. To ensure that the alarm
++		 * condition is reported to the user, report it with both
++		 * voltage sensors.
 +		 */
 +		case hwmon_in_min_alarm:
-+			ret = ltc4222_get_fault(regmap, fault_reg, FAULT_UV);
-+			break;
++			*val = ltc4261_get_fault(data, FAULT_UV);
++			return 0;
 +		case hwmon_in_max_alarm:
-+			ret = ltc4222_get_fault(regmap, fault_reg, FAULT_OV);
-+			break;
-+		case hwmon_in_alarm:
-+			ret = ltc4222_get_fault(regmap, fault_reg,
-+						FAULT_POWER_BAD | FAULT_FET_BAD);
-+			break;
++			*val = ltc4261_get_fault(data, FAULT_OV);
++			return 0;
 +		default:
 +			return -EOPNOTSUPP;
 +		}
-+		break;
 +	case hwmon_curr:
 +		switch (attr) {
 +		case hwmon_curr_input:
-+			ret = ltc4222_get_value(regmap, channel ?
-+						LTC4222_SENSE2 : LTC4222_SENSE1);
-+			break;
++			*val = (int)ltc4261_get_value(data, LTC4261_SENSE_H);
++			return 0;
 +		case hwmon_curr_max_alarm:
-+			ret = ltc4222_get_fault(regmap, channel ?
-+						LTC4222_FAULT2 : LTC4222_FAULT1,
-+						FAULT_OC);
-+			break;
++			*val = ltc4261_get_fault(data, FAULT_OC);
++			return 0;
 +		default:
 +			return -EOPNOTSUPP;
 +		}
-+		break;
 +	default:
 +		return -EOPNOTSUPP;
 +	}
-+
- 	if (ret < 0)
- 		return ret;
--	fault &= attr->index;
--	if (fault)		/* Clear reported faults in chip register */
--		regmap_update_bits(regmap, attr->nr, attr->index, 0);
- 
--	return sysfs_emit(buf, "%d\n", !!fault);
-+	*val = ret;
-+	return 0;
 +}
-+
-+static umode_t ltc4222_is_visible(const void *data,
+ 
+-/* Overcurrent alarm */
+-static SENSOR_DEVICE_ATTR_RO(curr1_max_alarm, ltc4261_bool, FAULT_OC);
++static umode_t ltc4261_is_visible(const void *data,
 +				  enum hwmon_sensor_types type,
 +				  u32 attr, int channel)
 +{
@@ -256,12 +328,9 @@ index 4fc69be5f2..9bccd96293 100644
 +	case hwmon_in:
 +		switch (attr) {
 +		case hwmon_in_input:
-+			return channel ? 0444 : 0;
 +		case hwmon_in_min_alarm:
 +		case hwmon_in_max_alarm:
-+			return channel == 1 || channel == 3 ? 0444 : 0;
-+		case hwmon_in_alarm:
-+			return channel == 2 || channel == 4 ? 0444 : 0;
++			return channel ? 0444 : 0;
 +		default:
 +			return 0;
 +		}
@@ -276,96 +345,55 @@ index 4fc69be5f2..9bccd96293 100644
 +	default:
 +		return 0;
 +	}
- }
++}
  
--/* Voltages */
--static SENSOR_DEVICE_ATTR_RO(in1_input, ltc4222_value, LTC4222_SOURCE1);
--static SENSOR_DEVICE_ATTR_RO(in2_input, ltc4222_value, LTC4222_ADIN1);
--static SENSOR_DEVICE_ATTR_RO(in3_input, ltc4222_value, LTC4222_SOURCE2);
--static SENSOR_DEVICE_ATTR_RO(in4_input, ltc4222_value, LTC4222_ADIN2);
-+static const struct hwmon_channel_info * const ltc4222_info[] = {
-+	HWMON_CHANNEL_INFO(in,
-+			   HWMON_I_INPUT,	/* dummy, skipped in is_visible */
-+			   HWMON_I_INPUT | HWMON_I_MIN_ALARM | HWMON_I_MAX_ALARM,
-+			   HWMON_I_INPUT | HWMON_I_ALARM,
-+			   HWMON_I_INPUT | HWMON_I_MIN_ALARM | HWMON_I_MAX_ALARM,
-+			   HWMON_I_INPUT | HWMON_I_ALARM),
-+	HWMON_CHANNEL_INFO(curr,
-+			   HWMON_C_INPUT | HWMON_C_MAX_ALARM,
-+			   HWMON_C_INPUT | HWMON_C_MAX_ALARM),
-+	NULL
-+};
- 
--/*
-- * Voltage alarms
-- * UV/OV faults are associated with the input voltage, and power bad and fet
-- * faults are associated with the output voltage.
-- */
--static SENSOR_DEVICE_ATTR_2_RO(in1_min_alarm, ltc4222_bool, LTC4222_FAULT1,
--			       FAULT_UV);
--static SENSOR_DEVICE_ATTR_2_RO(in1_max_alarm, ltc4222_bool, LTC4222_FAULT1,
--			       FAULT_OV);
--static SENSOR_DEVICE_ATTR_2_RO(in2_alarm, ltc4222_bool, LTC4222_FAULT1,
--			       FAULT_POWER_BAD | FAULT_FET_BAD);
--
--static SENSOR_DEVICE_ATTR_2_RO(in3_min_alarm, ltc4222_bool, LTC4222_FAULT2,
--			       FAULT_UV);
--static SENSOR_DEVICE_ATTR_2_RO(in3_max_alarm, ltc4222_bool, LTC4222_FAULT2,
--			       FAULT_OV);
--static SENSOR_DEVICE_ATTR_2_RO(in4_alarm, ltc4222_bool, LTC4222_FAULT2,
--			       FAULT_POWER_BAD | FAULT_FET_BAD);
--
--/* Current (via sense resistor) */
--static SENSOR_DEVICE_ATTR_RO(curr1_input, ltc4222_value, LTC4222_SENSE1);
--static SENSOR_DEVICE_ATTR_RO(curr2_input, ltc4222_value, LTC4222_SENSE2);
--
--/* Overcurrent alarm */
--static SENSOR_DEVICE_ATTR_2_RO(curr1_max_alarm, ltc4222_bool, LTC4222_FAULT1,
--			       FAULT_OC);
--static SENSOR_DEVICE_ATTR_2_RO(curr2_max_alarm, ltc4222_bool, LTC4222_FAULT2,
--			       FAULT_OC);
--
--static struct attribute *ltc4222_attrs[] = {
+-static struct attribute *ltc4261_attrs[] = {
 -	&sensor_dev_attr_in1_input.dev_attr.attr,
 -	&sensor_dev_attr_in1_min_alarm.dev_attr.attr,
 -	&sensor_dev_attr_in1_max_alarm.dev_attr.attr,
 -	&sensor_dev_attr_in2_input.dev_attr.attr,
--	&sensor_dev_attr_in2_alarm.dev_attr.attr,
--	&sensor_dev_attr_in3_input.dev_attr.attr,
--	&sensor_dev_attr_in3_min_alarm.dev_attr.attr,
--	&sensor_dev_attr_in3_max_alarm.dev_attr.attr,
--	&sensor_dev_attr_in4_input.dev_attr.attr,
--	&sensor_dev_attr_in4_alarm.dev_attr.attr,
--
+-	&sensor_dev_attr_in2_min_alarm.dev_attr.attr,
+-	&sensor_dev_attr_in2_max_alarm.dev_attr.attr,
++static const struct hwmon_channel_info * const ltc4261_info[] = {
++	HWMON_CHANNEL_INFO(in,
++			   HWMON_I_INPUT,	/* dummy, skipped in is_visible */
++			   HWMON_I_INPUT | HWMON_I_MIN_ALARM | HWMON_I_MAX_ALARM,
++			   HWMON_I_INPUT | HWMON_I_MIN_ALARM | HWMON_I_MAX_ALARM),
++	HWMON_CHANNEL_INFO(curr, HWMON_C_INPUT | HWMON_C_MAX_ALARM),
++	NULL
++};
+ 
 -	&sensor_dev_attr_curr1_input.dev_attr.attr,
 -	&sensor_dev_attr_curr1_max_alarm.dev_attr.attr,
--	&sensor_dev_attr_curr2_input.dev_attr.attr,
--	&sensor_dev_attr_curr2_max_alarm.dev_attr.attr,
--
--	NULL,
-+static const struct hwmon_ops ltc4222_hwmon_ops = {
-+	.is_visible = ltc4222_is_visible,
-+	.read = ltc4222_read,
++static const struct hwmon_ops ltc4261_hwmon_ops = {
++	.is_visible = ltc4261_is_visible,
++	.read = ltc4261_read,
 +};
-+
-+static const struct hwmon_chip_info ltc4222_chip_info = {
-+	.ops = &ltc4222_hwmon_ops,
-+	.info = ltc4222_info,
- };
--ATTRIBUTE_GROUPS(ltc4222);
  
- static const struct regmap_config ltc4222_regmap_config = {
- 	.reg_bits = 8,
-@@ -193,9 +240,10 @@ static int ltc4222_probe(struct i2c_client *client)
- 	regmap_write(regmap, LTC4222_FAULT1, 0x00);
- 	regmap_write(regmap, LTC4222_FAULT2, 0x00);
+-	NULL,
++static const struct hwmon_chip_info ltc4261_chip_info = {
++	.ops = &ltc4261_hwmon_ops,
++	.info = ltc4261_info,
+ };
+-ATTRIBUTE_GROUPS(ltc4261);
+ 
+ static int ltc4261_probe(struct i2c_client *client)
+ {
+@@ -211,14 +239,14 @@ static int ltc4261_probe(struct i2c_client *client)
+ 		return -ENOMEM;
+ 
+ 	data->client = client;
+-	mutex_init(&data->update_lock);
+ 
+ 	/* Clear faults */
+ 	i2c_smbus_write_byte_data(client, LTC4261_FAULT, 0x00);
  
 -	hwmon_dev = devm_hwmon_device_register_with_groups(dev, client->name,
--							   regmap,
--							   ltc4222_groups);
+-							   data,
+-							   ltc4261_groups);
 +	hwmon_dev = devm_hwmon_device_register_with_info(dev, client->name,
-+							 regmap,
-+							 &ltc4222_chip_info,
++							 data,
++							 &ltc4261_chip_info,
 +							 NULL);
  	return PTR_ERR_OR_ZERO(hwmon_dev);
  }
