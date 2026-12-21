@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846978;
-	b=Xs6ZI6cFEKOVjTKX2XLEiCKvX9r2DYVGxxJ04Qdcne+y3LB7ua5iK63L/2qpPZ/OFwl0
-	 bgpUPdwxoP7AJyoRQ9HTTTQX/VaGzRqjp0TYAJnFjjLLgmtklbHvJI825pj+YnPcA5bNC
-	 CyvfAkk3JFBcC+4JpqFUH58CHxeSuQbLineLkOw8t5n1MEsA5j1spB3KLXtJfwDqw+8Jw
-	 AKckKuOoNDYC+Hz2lm/A9ip8ncAGqRdi2aa0LnCz1dK8akHelszIxFcPt1IQm7mSSRy7q
-	 OoEMOo9BzRGKlKYrOjd+EQ8LkTPC71twubTIers6Rw0V1NKeys/iB06uWuwz6nRHPAA==
+	t=1797847004;
+	b=xHRP/VQM2G4bwJhOK/e9r+Dua2D7Lz/mcB7CH2PQLom6hifeIRSoBs8G6BV1KS7qB6tO
+	 QbR6q2uulLntekTKO0QTt7MxCrIo7fSSzwzifPBK9GUA7Eckzs6TwFjV2QnVOK/xWxKvj
+	 OnYP4dj9v+ZCGjtqVwTE915fP4Iydd6Ggcf6Xhl8pHVcM/P4R8z8u/Sk4TIpMn1/JDHgY
+	 1DQ4Lc/Jdj/4pO7OqMtjpcpApTsJHPpl8mQTfhYRVsBYhLOj0vc70ah3WCyTB+A0EMlja
+	 E62sLzYEsuy8R8IEs/jI9dKWxORytIoFVbhdFkqzk8Pjb+VEwu/1ToantqE3Q3dCowg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847004;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XirR6OSBtkNIJzxjjjs7ocrU+V4bcC6L+tP0ZHvXCM4=;
-	b=0MZUAS3zOZN2Qd7OOLKVVUPvVlk5WC9iv49l+M2B+63DyaxcNsWWDBrvXhc/CKuxvbLk
-	 I75jfsjNOHpTNtge9jN4kqdQRZnPfFA+wxDaBVuU3M///nef5GCld5vw59UDgedfq8QlZ
-	 7QCP4FYiW8dEXSl2S9rWdDkQ4d0HqQh9Q0GOW/fHmE+tXe+FuQfYHmxUKtC9AfiUIhj8Y
-	 Gm2TJQXjRl8Z4C9+bLxpigsFc53lFD9AExzRkpIQ21K1g+WdvI+esSQMX6/uNdCqAxh2T
-	 +5gkvowhIAQwgAeEO3ZmCnP2KqznVNgpMuGi12RrLqcwwO8aESHqYVuL098R7HF9aDQ==
+	bh=5vZrn6OvsyiLTg9i6OT5/pNmPRlNtFHuunt8EUvdgkI=;
+	b=rNe/c9Ynntih2Nzt1jHgz4MVJEU8Jjd4voxRCaYpxLzE2uIOXAH4cLzOJlY+U+6BTxW1
+	 P+FgpP9hveyyOWfDMGB2LwNTqGh7z/qIFeK63x7vWW9jxl+cEUS3J08/3v8TgA8EbFtRH
+	 LfItGOo5RC2qv4h5GBOaIuxnVat2i0q6lriwQFo6s1DUpSxhf7e7ocCtN3FQMDFxWeyZM
+	 78aCM3ALn4u8rzNNTrDjqEtWMzNYF/Niellgy2eFcBd+lzw1X2131R3R6wabrfWtW2zmC
+	 Gxm5xlFlCMkXP76IOkEyHm7T0I3eAq2AIq0tJ8dcGfxG4JRAaKrZlFtP9DNib78OuQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blRl8sP0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dJALCre/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A612C606A31A
-	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 09:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F98606A337
+	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 09:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blRl8sP0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3107C1F000D9;
-	Mon, 21 Dec 2026 09:56:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJALCre/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C151D1F000D9;
+	Mon, 21 Dec 2026 09:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797846978;
-	bh=XirR6OSBtkNIJzxjjjs7ocrU+V4bcC6L+tP0ZHvXCM4=;
+	s=k20260515; t=1797847003;
+	bh=5vZrn6OvsyiLTg9i6OT5/pNmPRlNtFHuunt8EUvdgkI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=blRl8sP08GtnM/TSgiwbv/NHkP1g/d4Nil37hNhT/ElFSFWpbaN46yq37LwFTYcLd
-	 Al69lJZWhyQIbMVXW2gFxQGWn/uOzdZjiQ3aFlhDeSmlN0nBxNWbkkZmXJ3DxO9rVq
-	 Bm1vdbQtKLMTpHn9xLlj+z7vvSze8aUwVCWknesZNXxaAdW/PUYLM7NiXCUZeNWPn4
-	 9V7tfOis9Az4aNsCJ6qoeZuKhOSLXs8aQXwUl7rsDQ2S4bQtrFv7KK/MNW27vhSHcx
-	 ljJnLDJ1WaKAI+YzrfP6AO1WIaSlz93ONlxFK6jxU8HiwjPVTPLaSY79wPX16s56Tx
-	 +1jTjU7nyIPQw==
-Message-ID: <sashiko-outbox-281384@kernel.org>
+	b=dJALCre/bDMmfgJCiRDBM9Y3jXpMaPZQWZPjvm8KWjVmD/U00kq1TamnnDr3nAI/f
+	 MgbohvEk4eIvuB26M4QKMLn42/UCKko+6unCF3d28+vJ+8aI1kvR0nXpbmeAL4cILA
+	 saWqRfB8SmG2himqRFcWmiA0IS1KvFbd8+71Xa5yFoVFz5t0NEEYIXZod/rvlZBccF
+	 a3+0T/OPubVf3Qgnlxkal4MIrLtLmK3V0VJbcxxPX34cpVanIENzXEjY3Dr7wI9rPB
+	 k2EUh8Rigfe40FZhdThI+xpEGOCtiGkjp0zF0uTq+cLu6WVG9EZGnMALYIIAasFTx8
+	 AjdrT0kc5oQMQ==
+Message-ID: <sashiko-outbox-281386@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] hwmon: (nct6683) Report the customer ID, add ASRock
- X670E Steel Legend
+Subject: Re: [PATCH 0/9] hwmon: (it87) Add IT8696E support, MMIO, and fan
+ control fixes
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Darren Horrocks" <killallthehumans@gmail.com>
+To: "Brian Mak" <brian@bmak.me>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261221095341.3244348-1-killallthehumans@gmail.com>
-References: <20261221095341.3244348-1-killallthehumans@gmail.com>
+In-Reply-To: <20261221092829.1053733-1-brian@bmak.me>
+References: <20261221092829.1053733-1-brian@bmak.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -60,10 +60,23 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:56:17 +0000
+Date: Mon, 21 Dec 2026 09:56:43 +0000
 
-Sashiko has reviewed this 2-patch series and found no issues.
+Sashiko has finished reviewing this 9-patch series:
+
+- Patches 1-3, 7, and 9: no issues found.
+- Patch 4 ("hwmon: (it87) Fix in5 and in6 high limits on IT8696E"): 2
+  potential issues (2 Low)
+- Patch 5 ("hwmon: (it87) Add MMIO support for IT8696E"): 1 potential
+  issue (1 Medium)
+- Patch 6 ("hwmon: (it87) Take ACPI global lock on resource conf..."): 2
+  potential issues (2 Medium)
+- Patch 8 ("hwmon: (it87) Enable low limits of temp1 to temp4 on..."): 2
+  potential issues (1 Medium, 1 Low)
+
+Detailed reviews have been sent as separate replies to patches 4-6 and
+8.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221095341.3244=
-348-1-killallthehumans@gmail.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221092829.1053=
+733-1-brian@bmak.me
