@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797879529;
-	b=YaNXr9B/A82LLVzvx9taZT/n0crsrf+r3YoanLwg2s7FrrN0hs3qKwdK0NGqkU8kYD0U
-	 W5Vg92iihxRDwl9pcx++umtVA4SjE63kCTGV+Bsag+pDlK2QKhdz8gQicMMfGtXxi6ID5
-	 3lHPutkUkUVUHv5HLzY6XovyljqhG/sDo094QNF4qXyX9E/vWCbshJoWbhafrHL307iBw
-	 TiaHXVYy1x5zrHU6PD+VvmNTH9fotuDARyV7l9fP4Yv24v+HdN+OQoDOldl2at0W7G+wb
-	 K04497t/VgnuPXgOhyc3GGubC57ObaIGO0gkjZ+tWs2ebCHQQXhl+BsuxmzPOAlzyQA==
+	t=1797891136;
+	b=Q6UB0ST/4P/XpFuhy27brJxAxtV3ZkTX2C1cFIXPIIpsfNFzFaRhhG2WO7e6f02hU5zj
+	 tAlJq3MWqUd3Z6jifMls5PiiVlPJCZuYpj+PA5KRLP7tmTKamWy3aX8/Bd2+FhnJCcFJ5
+	 +atbacV6Gth4gmJjEvYFHqGf8zSvThUyNdekhopX1lBI7P0kovDo2QwvTU7xBucKosmEC
+	 +skbT0PwSXQwk7W9+8zeyvqw034jqhjB/W8kAxcaJgXwTEzXCrss2v8Ml2oCA/qPBlwlw
+	 R3gsQSPUu9oc4XlIcvsm77tUUdSmagiPEs9Dxjo/PZtB8JphCsdUmA51KV8vd1JHQHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797879529;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=nV0+Lfe56snJeaiUSApxt/NpOpFgDhWF4LZSW5gLK4A=;
-	b=e8jA5KQb/6Nv7V52lQSR/L+lmh6lABXnsk3XeRZLTVWHwPjvcbQVpKnqsNC8xUdGgze0
-	 4SjgJEtqtFYz6IaYKckJsC/V4keprRiGCraCqtxZFU7Ji/TPg8+NtkDM2ctfe6XqlpftY
-	 nDr2IBwEDqK/Ckc8RfIcgKvLAhX4dq85SS0kJVycDUmak0dEfBCrnbprUdOYLK7TXpPyx
-	 0BdPcuc41SPDcx7ROP5QHactUzC49owzsLiP9SYTDHIMQfLIkl1GCi741BGPQN1nrJhBm
-	 h7/Y6af62RBbXNeVfsNXxH9KQI6lUoyYklDiGgHPlhg9rbLhfXkEs6K34waocvrRNAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891136;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=K2cIZu8L99MXK6ElWorYfxX/QdNhMphhap0Je5Wdz1I=;
+	b=3UOethNAI3RGalKGP61zpMbz7VS/DgcylkmfACLG672P5I3owmvVklleKnYRKM8tsHPl
+	 iM/Nzoelp6iAcIOeSLtGQ5zH50BAejDqK+U+jh5uv4klxXBonHM6leUTpNIiOlNgI64E4
+	 iL2ypN64fHZjuJ09ABSHZOcLd8DOXO2UsNqiuRPsiprGDdeBCeg2OwV0AtlnRixlb9QOM
+	 4iF5ItZmh5PuwJ/xoxk3zkJ5cVnTw7kubzCPk3ZN+QYig9wL0kgoq7VSc1c3CbjsOcHsK
+	 AzJmrmNIBYgMYDSdzi1JsKHJ96frIKihn0X0VdPcyLoH05yHSE9DSygV7KR0Zj42JzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixNVEEzi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PJbF/Yux";
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94797606AF3F
-	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 18:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2ED606A334
+	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 22:12:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2ED606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixNVEEzi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E9A51F000D9;
-	Mon, 21 Dec 2026 18:58:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797879529;
-	bh=nV0+Lfe56snJeaiUSApxt/NpOpFgDhWF4LZSW5gLK4A=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ixNVEEziH61kKl1bRYHIKIRFFYsZw391u6gOkY7qOepPcrGGRfucbyD9sOehuprHJ
-	 SOUCkw4vJLJKkXum/iSFOBy65kXFK55iavhLRRv2GvScOC+s1rHDwh7hw4AZW7VCjP
-	 Sw86fODLkp1cI/XrhZMPxTBc9xZtcE3THn5tMS65xmc+BZFo6WhurGrNFJlrcNsRIL
-	 4L0oHX5/rzsObiZi1tRTR7Rkg3BBaBGFgzsLuZ0O2/e03PlumFqlocLC54s4qnpG1l
-	 s0iHj7WYW+pXXZC218mek1ulz8YSU/u0Le+WdrLLPpW2zdzoV7m9iUHpKzqljePyGv
-	 VE5MceZX3Qgzg==
-Message-ID: <sashiko-outbox-282639@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] hwmon: (asus_wmi_sensors) Reword BIOS
- upgrade advice
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261221171316.1184659-680-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-680-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJbF/Yux
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b6202bd026so53745c88.0
+        for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 14:12:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797891134; x=1798495934; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=K2cIZu8L99MXK6ElWorYfxX/QdNhMphhap0Je5Wdz1I=;
+        b=PJbF/YuxErJVDkQXu0KQni3Fb6mK0HvbnIQXT3Q509gUYG55DigKkvFsxQIzt4jm8g
+         L5Q9rSpmnHKy1s8aNayO4JAXdr+PSjZJgfd7aGyVwiNG5mcHjXHLY8pCCWrmO/HU3HSv
+         JV4BDBFeLXDFggru2UGL8vh1DGFWmQfmFpQD2MLHdlgXvPo3c1bFL/lqWyZ8B4fDEcyU
+         NxT9jauP8QmaESR9Uo8PHlw2ESKoJ3yNsiYdWPafmHca+AaBjcshpLTsI9kzztHXvn6h
+         Pi/S7Br9WQ05cF9RRRshfQxrjZtc7F03m+C+WnCKc2P6uYb2zYCMu1JeaFkb1/HpxQv5
+         8a6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797891134; x=1798495934;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=K2cIZu8L99MXK6ElWorYfxX/QdNhMphhap0Je5Wdz1I=;
+        b=kypoON2TM0ZqlOzUA5qewQGYD0VVCX3FkwaS79t+/YfuBZBfag1n5tcIzvueIOZWxf
+         CPjeDldy2luHSqb1XHRz9BqaxQT7T31yyB3+cQlrAEXj+FemIWRxkXGajNYtwRCviL3O
+         E+ERJUMxBDs2lfYLAVkrYrYCAdCZzAm3X4vIy1+6q7Px07pV9//AL8/zpvvSmT+jMs7P
+         SbdmS5K4hc66zCQap7RfNo4WCQCh1vAMciurRK6zqzhPzm8CJd3SJYowwt6wda6k+lpJ
+         GZBN4KTrP/+D5smIYhGS+lZv7iGD7fdfJQMgN9M8INLDducWR1ACdMlaPEgMoOySxkpW
+         BdXQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZKz99L2pIMcqR6Qs3kdJuWQM/Mw/aGlo5KfiRiNCVafSPF6NElFFDGccZCLSLo5bkISDvNsnamQ+1bw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHrZmSph8qlBx/uSvyCVKRFxpZNi/8y9I+DnhgbKXv8clRl6mC
+	fl3d8AEDkHAXy3f7QH/+w/H6+2AZ7QO9GAiX5CeCADayA6cODMGyMRKw
+X-Gm-Gg: AZFdTZc5LmDnVRKSNLTTtV7xzyK66DPKQb9+EKnkdx62TQuDvD4hNNafY9OEq5letG+
+	DckVqpVzjqcA5ivYz+p946d2fmMlHKE9dEJwIWZeI7DKxafnlgqjph2u9ldB3011nIP9bc/sIuK
+	3EtSnTsaPPFIZ2h0Om+VJXYeMgnv+5pI0MaGcaSSd06KebMV8X93TgvvLs9KDCk1DtfBqOWpIK3
+	Mb8fK5og6jNVWc49z0VxuK+WuzbiiJ9Vn6nv8eWaAJo9gOsB/0l9oWNkWpreC7DYegYjb3KwZFL
+	oqkz5rOi5LWoEUd0EAi9yhJd/4GRC7yrA1C9SbdUiwuA/E+KC/Dt5gUAwZ7Gm31PZL9sEny8mbv
+	+BPrv9LxdZC+QhJLBBWPoSRnQwZPa0pSMWIrB5OXbD31XnBozutC8ua6IGfRQCK8AunScNw0aWu
+	WfJP+nhhjh8cIaldE961Kgjl2xT/5f/Bar4Nuh+WO0xskcg8255XRN73b/xlov7wQg8pgFO+bZM
+	jWH+uGzaYBWlfNfLFQh7qTF2XH9W2WEsHaTK4aXxjLBQe9pS6sK/B1P6v3qnop50kDKkgCicLj8
+	pOffHxyHl71MGdh9c0XLRyqp54g4ki8pXKpRxKQwqtg/N9HFJJeM1WUJyrqA0rHuTiC/GKhoX/S
+	zRTovWnuDW4aGONKVRQEHhN3GGG9Gsws0SGDl5wPVWdGmy23gbzpgBfaoWPmEh3mPLl13cXTCFt
+	XUOvY=
+X-Received: by 2002:a05:7022:b14e:20b0:1c5:8625:9f81 with SMTP id a92af1059eb24-1c8ae99b3f1mr1266395c88.1.1797891134160;
+        Mon, 21 Dec 2026 14:12:14 -0800 (PST)
+Received: from lenovo (r186-50-68-169.dialup.adsl.anteldata.net.uy. [186.50.68.169])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm26351677c88.12.2026.12.21.14.12.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 14:12:13 -0800 (PST)
+From: =?UTF-8?q?Luis=20Felipe=20Dom=C3=ADnguez=20Vega?= <ldominguezvega@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/2] Add Bitland EC driver for Lenovo ThinkBook 16p Gen 2
+Date: Mon, 21 Dec 2026 19:10:37 -0300
+Message-ID: <cover.1797890969.git.ldominguezvega@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797215076.git.ldominguezvega@gmail.com>
+References: <cover.1797215076.git.ldominguezvega@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -61,31 +108,83 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:58:48 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> From: Qian Xiao <heyheyco@gmail.com>
->=20
-> [ Upstream commit 58d7d43e48044642d22c4c7afc4c5b99103dd684 ]
->=20
-> The Known Issues section suggests that upgrading to a BIOS with WMI
-> method version two or greater should rectify the problem. However, the
-> driver refuses to bind when the BIOS reports a version below two, so
-> every system using the driver already meets that condition and the
-> advice does not help.
->=20
-> Instead, suggest that upgrading to a more recent BIOS version might
-> help. While at it, fix a typo in the preceding sentence.
->=20
-> Link: https://lore.kernel.org/linux-hwmon/CAFGXJCm6ZWK0NsFhZ1_ycgYtTTT3nh=
-qj9mose60t+Rrry1aPvw@mail.gmail.com/
-> Suggested-by: Guenter Roeck <linux@roeck-us.net>
-> Signed-off-by: Qian Xiao <heyheyco@gmail.com>
-> Link: https://patch.msgid.link/20261016163509.249020-1-heyheyco@gmail.com
-> Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+The Lenovo ThinkBook 16p Gen 2 (AMD) keeps its fan and battery charge
+control state in Bitland EC RAM that ACPI does not expose. This series
+adds a platform driver that sets the battery charge thresholds and
+creates an auxiliary device for the fans (patch 1), and a hwmon driver
+that binds to it to report fan speed and duty and to switch each fan
+between the EC fan curve and full speed (patch 2).
 
-Sashiko has reviewed this patch and found no issues.
+Both drivers bind only to the BIOS and EC firmware release whose EC
+firmware was analysed (GXCN50WW, the final release). They share inline
+EC RAM access helpers from <linux/platform_data/x86/bitland-ec.h> and no
+state: each fan access is a single ec_transaction(), and only the
+battery code uses the EC command mailbox, under its own lock.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-680-sashal@kernel.org?part=3D1
+Changes in v5:
+- hwmon: drop <linux/mod_devicetable.h>, <linux/auxiliary_bus.h> already
+  provides struct auxiliary_device_id (Uwe Kleine-König)
+- platform/x86: drop the duplicated module-name paragraph from the
+  BITLAND_EC Kconfig help (Sashiko review of v4)
+- Add Guenter's Acked-by to the hwmon patch
+
+Changes in v4:
+- Split the hwmon support out of the platform driver into an auxiliary
+  device driver in drivers/hwmon/ (Sashiko review of v1 to v3, hwmon
+  subsystem policy); the platform driver now only sets the charge
+  thresholds and creates the auxiliary device
+- Move the EC RAM access helpers to a shared header
+- Probe check now reads only the RPM high bytes, so a reading the EC is
+  updating cannot fail it
+- Add Documentation/hwmon/bitland-ec-hwmon.rst; linux-hwmon added to
+  MAINTAINERS for the new files
+
+Changes in v3:
+- Reject an out-of-range end threshold read back from the EC before
+  deriving a new start threshold from it (Sashiko review of v2)
+
+Changes in v2:
+- Clear the mailbox status byte before each command and verify the limit
+  flags as well as the thresholds after setting a limit (Sashiko)
+- Only clear a user limit, and verify the clear; writing only the start
+  threshold without an active limit no longer touches the EC (Sashiko)
+- Clamp the end threshold to 50 before deriving the start threshold, so
+  end=49 gives 45/50 instead of 44/50 (Sashiko)
+- Block pwm_enable writes from shutdown onwards under the hwmon lock, so
+  a racing write cannot leave a fan at full speed across a reboot (Sashiko)
+- Move the Makefile entry out of the WMI drivers section (Sashiko)
+
+v4: https://lore.kernel.org/all/cover.1797215076.git.ldominguezvega@gmail.com/
+v3: https://lore.kernel.org/all/20261213145730.1770845-1-ldominguezvega@gmail.com/
+v2: https://lore.kernel.org/all/20261213142924.1736593-1-ldominguezvega@gmail.com/
+v1: https://lore.kernel.org/all/20261213014233.901273-1-ldominguezvega@gmail.com/
+
+Luis Felipe Domínguez Vega (2):
+  platform/x86: bitland-ec: Add driver for Lenovo ThinkBook 16p Gen 2
+  hwmon: Add Bitland EC fan driver for Lenovo ThinkBook 16p Gen 2
+
+ .../admin-guide/laptops/bitland-ec.rst        |  54 +++
+ Documentation/admin-guide/laptops/index.rst   |   1 +
+ Documentation/hwmon/bitland-ec-hwmon.rst      |  45 ++
+ Documentation/hwmon/index.rst                 |   1 +
+ MAINTAINERS                                   |  11 +
+ drivers/hwmon/Kconfig                         |  12 +
+ drivers/hwmon/Makefile                        |   1 +
+ drivers/hwmon/bitland-ec-hwmon.c              | 280 ++++++++++++
+ drivers/platform/x86/Kconfig                  |  15 +
+ drivers/platform/x86/Makefile                 |   3 +
+ drivers/platform/x86/bitland-ec.c             | 427 ++++++++++++++++++
+ include/linux/platform_data/x86/bitland-ec.h  |  42 ++
+ 12 files changed, 892 insertions(+)
+ create mode 100644 Documentation/admin-guide/laptops/bitland-ec.rst
+ create mode 100644 Documentation/hwmon/bitland-ec-hwmon.rst
+ create mode 100644 drivers/hwmon/bitland-ec-hwmon.c
+ create mode 100644 drivers/platform/x86/bitland-ec.c
+ create mode 100644 include/linux/platform_data/x86/bitland-ec.h
+
+-- 
+2.56.1
+
