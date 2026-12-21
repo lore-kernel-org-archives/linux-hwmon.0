@@ -1,57 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846625;
-	b=mWsLsiJhopE0uCdFu4s5N+5hh6A2KIFcoR279JswdABpNNyZtz5D51EzOGCR8Uekms/N
-	 0mgzi/kICbxDpuKlPo6y3PIHqibr4ghJQgh0kVpqVsk2zkrRHItFGNyQoAMO2GBR2iM+b
-	 4XhRQvL9iaty5GsOlKL3Yr87F9/6ooqlmQS3hcCvATEyx1gu4QLaeRrsN93S8Xz2CxUSd
-	 VAf6b3ZGeA2NLCOvahOB4ff/XQCSla1Z7P6OGOCAOLQfev3GtUuGWlNlOU7qCsttp4pcl
-	 uFqep+EzoYFXUYnwzOoV9TEylz0PwHwAr2bw9/w+qKxMCbdpCvqhSPrP+GD8wK+cN4g==
+	t=1797846825;
+	b=gPTSH1a3WpHEGnPXa/IEeWPJXdpMy6SeKANwnyWdflk9LJ+RwTgrQ7F6UCxGGvkH+a9I
+	 V6CAuhyfZT4NxP/VDvmTvmRJRUjRLirfyEL8VGH2UOZzNCxoC6aemH4IzBAGuyPXuiu83
+	 MjY+H4hTXuOtFRHIy0/30En6jZ4U5uRxnoXg5u8h3S6B09FowvXuVHNKo7ue8mzXdP9GR
+	 l6D0Sctrs8uHZNcRtxF8l2MQQDfuM3h6caHzrjL3US9k+5csSp/e6G5hz5wMg5M9vf9MB
+	 5ZWSIm46KX+W46QkjyYXrFS2FjFQ4cvezFTEduHQxGe59zkYLhOswJ6msR8ea8ojOGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846625;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6XGfqBxjmO352RYsgZYyoxYOBeGGGN21NQfAopF2LzM=;
-	b=y5QBgD8pQhrG62Sc0o9Iz19IlnlD1DIE1FkYJ/vgStZP/EqBjNGPrASU0UGGY9c9jeJm
-	 lStND8Ebo03jAFzDidiu3+apdVKSw0PIrksl5pQvxMRKgINB3GE2boYZn4b3jPMz+ytUN
-	 y4caHvJz6ML9jfX9CVk/H2Gcw7mWXeHdyS6DUPKldjrcu+7RvV4/vQMOlAaoPU1q9/L3A
-	 WV3KglkMVTQYf7RqMU6kF313VBG80AUKRM19tFSY+22h2NpXynLUgGV50g73PEgk5jTzo
-	 J37I+lVPMnUBPBbsPH3eoNvF1suNi/QT08cR87MzkoeaMxudIUmr9iea+KDMV2qTh0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846825;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CtaUFXrxMWQBlo9s0Cn9P/4GbmyiES9ozcEApQ23yWg=;
+	b=00J0e+s0aA7JNHLvPxfE0epPP1ILIHPkU0dICkEvNGn4wva1N2UuO7sIoAi6FK/2uI3i
+	 lT+jYrnEvjSVFIiXH9/ln+7B+vu4fsBTYdsTtUkzoJ8ehJAdYpE17yVD/CuLqcUhbTrdI
+	 JIZwGWXyXEJYMGI95dBV+hxYV8RHaTNvNQSFBVINA50DOCEGu6bsaMNZfGjomdIAjicoF
+	 XfcqwmyUDaKqwc80J1oV4sT5YR8OJTvJxFRDeaYlAL6fpdEpn+zg/4yFJsFSwQPDCPCYv
+	 jE7v2ZgYzOxKspoJVgsa2VGyP0/zPl5ZFbAdvsyBlny/W26G2WgPDkMaPWM8vWMW/vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYYGETVn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rcqaRISR;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DE8606A31A
-	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 09:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DFD606A33F
+	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 09:53:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94DFD606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYYGETVn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C83A1F000D9;
-	Mon, 21 Dec 2026 09:50:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797846625;
-	bh=6XGfqBxjmO352RYsgZYyoxYOBeGGGN21NQfAopF2LzM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XYYGETVnKVB6pYLeC/drKv52A5f3g5R25uIlvr1Jwex4nUkwkq4RLauaO16bjAiNg
-	 q7qfzCOnrwaOCKmPsqdLX89XH6sxzHFr3wbqSofBOa4scnrAxUyr/oLtiSAi8o2A8l
-	 o7SaN8y8GkHK9V2E8wDMKIsQX+HWrL6Ez5T9csFFB82l/e9nUE6v9BxyNFrsRHHBrX
-	 pveiyYaKbEvR4z2akwlsW3mJS7/4lTHMfHoRkdklehHJ5bPfUYc0x2bGBX5cWZqwo5
-	 B90ob66n51vPOrLnETlhMcsCPslTX3sdMFsluqIDRBTGsSU3zCWKR5fTGCspptypi7
-	 ntYjgPdQrGpfA==
-Message-ID: <sashiko-outbox-281371@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 8/9] hwmon: (it87) Enable low limits of temp1 to temp4
- on IT8696E
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Brian Mak" <brian@bmak.me>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261221092829.1053733-9-brian@bmak.me>
-References: <20261221092829.1053733-1-brian@bmak.me>
- <20261221092829.1053733-9-brian@bmak.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rcqaRISR
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdc862b885so2907255e9.2
+        for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 01:53:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797846823; x=1798451623; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CtaUFXrxMWQBlo9s0Cn9P/4GbmyiES9ozcEApQ23yWg=;
+        b=rcqaRISRYcu1C6THTrWIOMlRRoS5P3AJ8bzeKn8wHQg9LH+7RtbLNR599EasUKWJhq
+         d7tt2c3ijs3FkMnxURw2k0HAbLhjNiPOUXT7GSObtsmf8WKY6IWQ9zthRVC6ewQRUeut
+         sGQtGYlOy9zYnGJP8ZnNn0+GHX0bUDfKt9yVDFz0g9DwlmRQp+czZTf3Xp3vM2XZisg8
+         MSrI+0CQflarMaoKHLYzfdOc5qjfkUnaLS44TVBw+LxSrDfRDt5wQ/DulquooxR02jge
+         2txCx+qBoSxB1kuvtGjU5qAcmoR3hWs15wVSNgHBqqCG+swKg2oo5E6Fg+fN3Bk/cmLf
+         cmdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797846823; x=1798451623;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CtaUFXrxMWQBlo9s0Cn9P/4GbmyiES9ozcEApQ23yWg=;
+        b=gy5Ac1iyI+4Zxn1MJhVr+OShgyjzGhAenhNC3Ha4pKsdlx4ifacJTGE2EbVd1jPWth
+         k/yWn1d25AAagxJU6t3atahAEeueoDG4OszxQOSbpi4fPjF+hix+isNv2u/rhEJVc+cC
+         qd+3gNHJ3NDoMdm71hhvsatxju3zUpViOcz7PWE578ECH4ACthXjD5R9OE2NlpXmJeO4
+         Qsr1AZ9OMy9+6G4c0+wV/L5qJsbCuaWoswuKRXdd7f5z1w9BtdY1vQ5p4E1R2U+kBlq1
+         gLMeJiV9oqzKpwDAmSiRTXFdmwefExTCc/NxXPui+caDHPp2904A3an+JatOorpRGW4M
+         q5cQ==
+X-Gm-Message-State: AB4q+uFS9DMidH2ZvJUrdOygnlX2SBxH3r74PuoDrHarA/412LskeCJB
+	KFMu4C6PSrxN+lwarJvtm+jEzDtz47RO6w/LwdNaiw+ejAQlhn+fgpbR
+X-Gm-Gg: AZFdTZex0wXCE2UTKJ0u1FRYLo9JJtdjiguUpzUDJ8m9wgS5ztGxu+YKVvDBaRP32f4
+	IpYkCPIUIvDD90yHscE6LtAWiWaJqpXHf12zgUzQctL2uwJUaeQmY1p1GDgOZBbULXRm54Jhn/w
+	ZVvDYVEHURsFOSnnSVsxEGwaYeyEZ1JaGloFlKhMKLjdsydnj6pc03tQ8kYEonIhzFWCqQ0NENQ
+	Ofj40apuLjxzdfOvRwJqV4NfyFtXKAFuPBwTVGgrUbLmV+rLoU9mnotPrPJY3XktwptAB077NDH
+	LDYiZAwR4fIVl2M4NeLCsulo/5V75QrkwFOhHTIRqenMmeOMhBjLI/FrYKhX2FMcQxHTYTXQiSl
+	Cokra/eWqbsOmaXOClsD5C0hsGR9swGgDfNt4+XrulEJbsh2x1P6CpSCeyj8FV9IXzf/x+h8+3D
+	TwqQ2ZA6YGl/Y5P1ljxiNi6TBOcPwSgpHeX1ZtgixytFun3m/fzkCCxJIEfky7jX3AYIlAp23qp
+	jg/9De5nle0gVJ6EO1ETTjX/PGC724VZUZVy1/Dxw6C79Z7SCD1T3vBCgXg/mSRKhYYISpe3P6r
+	i2dxCrRGbdP63SAEd5yFfYD46bTAyaRNxnRsFR/SezBTT2mrxGNQzZlsOUf3ighfN6kLc/huuZP
+	T5MrOIx6pDhyHmQpC62wQIxAiF0Nr3YU=
+X-Received: by 2002:a05:600c:4ec6:b0:4bd:a1a6:70e1 with SMTP id 5b1f17b1804b1-4bdb254dc8amr123477775e9.12.1797846822732;
+        Mon, 21 Dec 2026 01:53:42 -0800 (PST)
+Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda36873absm181685105e9.0.2026.12.21.01.53.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 01:53:42 -0800 (PST)
+From: Darren Horrocks <killallthehumans@gmail.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	Tobias Weber <webertob@mnet-mail.de>
+Subject: [PATCH 0/2] hwmon: (nct6683) Report the customer ID, add ASRock X670E Steel Legend
+Date: Mon, 21 Dec 2026 09:53:39 +0000
+Message-ID: <20261221095341.3244348-1-killallthehumans@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -61,96 +93,55 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:50:24 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] hwmon: it87: missing has_temp check in
-  it87_enable_temp_low_limits()
-- [Low] hwmon: it87: it87_enable_temp_low_limits() clobbers enabled 127
-  C limit
---
+The driver only binds on boards whose EC customer ID it knows, and it
+only shows the ID when it is forced to load on a board it does not know.
+Patch 1 logs the ID when the driver refuses to bind, with a hint about
+force=1, and adds it to the EC firmware version message. When the driver
+is forced to load on an unknown board, it also asks the user to report
+the board and customer ID to linux-hwmon if the readings are correct.
+I've put the list address in the message rather than "see MAINTAINERS";
+I'm happy to change or drop that line if you prefer.
 
-commit 76fde363894b23c0bd63d779ba546642f1e0cf42
-Author: Brian Mak <brian@bmak.me>
+Here is what an unknown board shows, without and with force=1:
 
-hwmon: (it87) Enable low limits of temp1 to temp4 on IT8696E
+  nct6683 nct6683.2592: Unknown customer ID 0x1234, use force=1 to enable
 
-This commit adds FEAT_TEMP_LOW_ENABLE for the IT8696E and introduces
-it87_enable_temp_low_limits() to sanitize default 127 C low limits to
--128 C before enabling the temp1 to temp4 low-limit alarm bits in
-IT87_REG_FAN_16BIT during probe and resume.
+  nct6683 nct6683.2592: Enabling support for unknown customer ID 0x1234
+  nct6683 nct6683.2592: If the readings are correct, please report the board and customer ID to linux-hwmon@vger.kernel.org
 
-> diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-> index 5323bfda0bc2d..ecb22f9b0f52e 100644
-> --- a/drivers/hwmon/it87.c
-> +++ b/drivers/hwmon/it87.c
+Patch 2 adds the customer ID of the ASRock X670E Steel Legend (0x1632).
+The board owner tested the readings with force=1. I'll send more IDs
+as other users of the out-of-tree nct6687d driver report them.
 
-[ ... ]
+This series is based on hwmon-next and depends on Tobias Weber's
+"hwmon: (nct6683) Support ASRock X870 Taichi Creator" series, which adds
+NCT6683_CUSTOMER_ID_ASROCK11:
+https://lore.kernel.org/linux-hwmon/20261220193427.1011696-1-webertob@mnet-mail.de/
+so the new ID is NCT6683_CUSTOMER_ID_ASROCK12.
 
-> @@ -3815,6 +3825,30 @@ static void it87_check_limit_regs(struct it87_data=
- *data)
->  	}
->  }
-> =20
-> +/*
-> + * On some chips, low temperature limits only trigger alarms if this is =
-enabled.
-> + * The limits default to 127 C, which would then always trigger an alarm=
-. Change
-> + * such limits to -128 C, which no reading can be below, before enabling=
- them.
-> + */
-> +static void it87_enable_temp_low_limits(struct it87_data *data)
-> +{
-> +	int i, reg;
-> +	u8 enable =3D 0;
-> +
-> +	if (!has_temp_low_enable(data))
-> +		return;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(IT87_TEMP_LOW_ENABLE); i++) {
-> +		reg =3D it87_read_value(data, IT87_REG_TEMP_LOW[i]);
-> +		if (reg =3D=3D 0x7f)
-> +			it87_write_value(data, IT87_REG_TEMP_LOW[i], 0x80);
-> +		enable |=3D IT87_TEMP_LOW_ENABLE[i];
-> +	}
+I don't have the EC firmware build line for the X670E Steel Legend yet,
+so I haven't added it to the board list in the documentation.
 
-[Severity: Medium]
-Should this loop check data->has_temp & BIT(i) before touching
-IT87_REG_TEMP_LOW[i] and setting the enable bit?
+Tested in QEMU with an emulated NCT6683D/NCT6686D/NCT6687D (port I/O
+replaced by an in-memory register file) on top of Tobias's series: with
+customer ID 0x1632 the driver now binds without force=1, with an unknown
+ID it logs the new message and does not bind, with an unknown ID and
+force=1 it logs the report request, and on the other boards only the
+firmware version message changes.
 
-On IT8696E, temp4 is optional and shares its pin with in10 based on
-IT87_REG_TEMP456_ENABLE in it87_probe().  Unlike it87_check_limit_regs(),
-this rewrites IT87_REG_TEMP_LOW[3] (0xb5) and sets BIT(0) in
-IT87_REG_FAN_16BIT even when temp4 is disabled or muxed as in10.
+Darren Horrocks (2):
+  hwmon: (nct6683) Report the EC customer ID
+  hwmon: (nct6683) Add customer IDs for more boards
 
-Skipping channels without data->has_temp & BIT(i) set, and only writing
-IT87_REG_FAN_16BIT when enable is non-zero, would avoid modifying disabled
-or voltage-muxed channels.
+ drivers/hwmon/nct6683.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-> +
-> +	reg =3D it87_read_value(data, IT87_REG_FAN_16BIT);
-> +	it87_write_value(data, IT87_REG_FAN_16BIT, reg | enable);
-> +}
 
-[Severity: Low]
-Can this overwrite an already-enabled 127 C low limit with -128 C?
+base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
+prerequisite-patch-id: cf29dc90c62ce1f0f05b45f4e0fac240d924fc0a
+prerequisite-patch-id: 713f6ccf74fdb5ca19341223a30884d6317e11ad
+-- 
+2.53.0
 
-Userspace can legitimately write 127000 mC (0x7f) to temp1_min through
-temp4_min via set_temp().  Because IT87_REG_FAN_16BIT is read only after
-the loop, a channel whose enable bit is already set still has 0x7f
-replaced with 0x80 on driver reload or on resume, disabling the alarm.
-
-Commit "hwmon: (it87) Restore limits and settings after resume" later in
-this series restores cached limits on normal resume, but driver reload,
-firmware-enabled 127 C limits at boot, and resume with data->valid false
-remain affected.
-
-Reading IT87_REG_FAN_16BIT before the loop and skipping channels whose
-IT87_TEMP_LOW_ENABLE[i] bit is already set would preserve active 127 C
-limits while still sanitizing reset defaults.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221092829.1053=
-733-1-brian@bmak.me?part=3D8
