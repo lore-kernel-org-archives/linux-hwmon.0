@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.119
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797891400;
-	b=badi0ftDOlk7QD5lRApdb6l/rAhuDJrGkMqIk+QLSYhwowBBXBLoC91AM6DYBfC9Qm3i
-	 /gKtpA2M3Fqzf1pztnyapXpCorniozyjkApiVhXH9M5CUXJyEJUW7gsF8pppPEBn/MQ4L
-	 6xB0RkR0+Ug+fIauFlUW7RkKcgmDoSuid4x2Ox4/eJ32SIUK97jcG52bdpQ3wJ1q46Bst
-	 32Pg/uXXXcI+UmeuX2rnc/GplvddLpI24rObwhZDAgn2Tsd5F9NTPCBA5Jr79FeIKT4w1
-	 SHt31CXxjw5Lwfhh+NZrBEgTmRiqU7F992tdctFpOYriGZXiE90SWhvjgohIcNts0ew==
+	t=1797891430;
+	b=m0+6cI7bAXYlUb4BLCN68ZHJJL7Dm5WHwo7Ylwy8YAXhhzUDxQYXTHWuM8ZVMGW/YzyJ
+	 ii6xj5T5nKNXeHcR4V9f4Aahg4wOYTEgRqXWYIRE7QdczG3NvCZee3abdtpHDhL3kydGw
+	 8zMEqe5Ee825/UbY7RJWTsEfMG+zidvE5HbGqwezwShF2yPJCn8dKEhsieViRwWAGVYIk
+	 2CUPGz20gZp/GUkTAjQsUUbfleD1xNaOSUKE7psHNHxCwXIOwhKFwW5FKvbhWjqipShDq
+	 eEYT5CQ2+fZFkLn7UsC1+QvWheb9lTnFj+4/nNSY+ZX8zHUY7LGJTgf7SfrFKC2MOpA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891430;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=;
-	b=Lot/CsOIBs2jBZHWCEU+HwMvRPh/E8VP8OvmZUMopQfTOUxK3fkUzUXTlUS6axts6mlE
-	 GeoIoUSUf4D1UEU5HZUx72pCAia5QhQqrskzd3zVnYoYKEk45tUvdctqjLqPmZ+vQePJX
-	 3c+7h1Wrf9UWsU/pCsUaiAIn7E6mLZ7+0dzYVBu2gF9BzqVG7CesQRYcBY+ovYHiaJeVl
-	 bYhtvPdCU5AM27ga4Ree9JsOTl6EZe0zcqfrK3EijTNGuFGs5HMWKZOHfEWpvaBNJrCYX
-	 4AkqbmHvdUaC1AL4sF/mppUSnPgFGQq28MGhzxmb3uWCN/W6CriDlkAw+d/0osuejug==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=;
+	b=xkh3F5uN354rGeXRZ2x2LIcqT5CAyvHP85JWMVf94t+l1StV4l9LOYFo4qURSTqggN26
+	 rH1Q4bD6EGjt+HH7dWNhNR6a7+PrWCt6rHsi0jhhD5Skr9wVftomLr3fr1ZE/KTh/2F0k
+	 fAJIykObbckOarNRBWQCQuD1RDnvlLc6QRx8vrzxkwKN5FpY4k2CVdwWZREjF3rF/mOAM
+	 qjLGj7DePbi4vtbkqmJJbKjImutKpPNKgXgshvcMT5RFZywYNT7yRsB3OZd4NXZLZfXAj
+	 kSDTlWYwHNNH3+t68157esNkY4jTqfLgOBGkuNeCHLdzfT+nzKNsFmnXor7TTEKAq7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bmak.me;
 	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=OJmHLpQA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.119
-Received: from sender5-pp-f119.zoho.com (sender5-pp-f119.zoho.com [165.173.182.119])
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EQNP1qzE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.119
+Received: from sender6-pp-f119.zoho.com (sender6-pp-f119.zoho.com [165.173.180.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4115A606A31A;
-	Mon, 21 Dec 2026 22:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4115A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E74606A31A;
+	Mon, 21 Dec 2026 22:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E74606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=OJmHLpQA
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EQNP1qzE
 ARC-Seal: i=1; a=rsa-sha256; t=1797891365; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=dkkl+flvMSXlj56jHLOYzhjuU0qPgDWq+jyw8mBphQl+NWydMxlVZSh7KNLs8BAHjjPsqiLRyOg3mptWTG/uAHh+nF9qfafC+RlIxDcPQuukuJOLI6yjgJidB6mVKLbSxtyLQXf9Y/Yv2xLjmV6uTUqVd7llT17PUn41HsWXbHA=
+	b=ZC+pTVOg3qb6mk4kcMkQQaE3Zxb6z0cl1hsD5pB0ocJnTE8zRYHA5dmXTnCQkFJSxBoFns15Wr1GwxIiyHB8cCndRZcVDsTPIChPqBZe9hPyTVL52jkq1WYdVvBWLrjrH7ytCjRwyd57P10dX2hM49TS4rCTTIbsigyL92Mq4Yc=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797891365; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=; 
-	b=f66ucnzeSbDvzXYRfgXKF19Lc5sD/EAcUMrlfLChXtZQPliS14RnoLw0QiOX8iMcPazDzXqsS5kjziBxUteELDrvDrBjiBPK0rDp3mJ2v6Abcj39vZgBaIhhtu6BQNhaCUGodUu/OhOfqD+hYwSIVBLSNZKEHXRyxxQ7Bf2ljoU=
+	t=1797891365; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=; 
+	b=dsicGAjSJEeI6kcNgFLJgzbf+0293V6ehtey31o6kk3+9awcuA0H230gNjeRrKv+vHbBpq0nyOUH6r0QPq78nC2tFbtVy1OAcVUezIhxSRjX7rJcmc5UUhBdp7hGvtxi+9K82nZPfZAswEgaShGYi1XHG2QfdnPf4vs+NDkAwJo=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=bmak.me;
 	spf=pass  smtp.mailfrom=brian@bmak.me;
 	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=OJmHLpQAvXA+RI3MNFldv4wgMDJzLzvWPszENBuf9Ec2PefpO4x4ehHOJ+PlAJUs5FTRMgNNQD1POLRCgnRoohPX9NRuVf27y131e7GvrSOAoRi4s2VnT594rOJ08WincM86sxub20WA1xPFqQa1lg9tkZTCOHzvibsjQK0G49o=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=OlScqjQdZidZtXITPbUg2DCO0E/4us5AoDdkdQ+P/Go=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797891363793116.51133485956109;
-	Mon, 21 Dec 2026 14:16:03 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=EQNP1qzE0x1Xp6sc11YpswHthm5Y0oPCvaseQr5QOeqcmbdnpLdU/PWXg80fhkxZPl3RT2WzV9KwKYBXRfqtDBqnOnuwC27poPVD/0NdgVq67nnJgo1VfDoLz4ZdsGeyQsetECc2OJNTBfm7sQIKNzNR9A85Oyp4RgY9f2J595A=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797891364623686.441061690848;
+	Mon, 21 Dec 2026 14:16:04 -0800 (PST)
 From: Brian Mak <brian@bmak.me>
 To: Guenter Roeck <linux@roeck-us.net>,
 	Jean Delvare <jdelvare@suse.com>
@@ -57,11 +57,14 @@ Cc: linux-hwmon@vger.kernel.org,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Frank Crawford <frank@crawford.emu.id.au>,
-	Brian Mak <brian@bmak.me>
-Subject: [PATCH v2 0/9] hwmon: (it87) Add IT8696E support, MMIO, and fan control fixes
-Date: Mon, 21 Dec 2026 14:15:33 -0800
-Message-ID: <20261221221542.12374-1-brian@bmak.me>
+	Brian Mak <brian@bmak.me>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/9] hwmon: (it87) Restore start pwm value when leaving manual mode
+Date: Mon, 21 Dec 2026 14:15:34 -0800
+Message-ID: <20261221221542.12374-2-brian@bmak.me>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221221542.12374-1-brian@bmak.me>
+References: <20261221221542.12374-1-brian@bmak.me>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -74,132 +77,122 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-This series adds support for the ITE IT8696E Super I/O chip, which is used
-on recent Gigabyte boards, and fixes issues found during testing.
+On chips with the newer automatic fan control, the start pwm value of the
+fan curve and the manual duty cycle share a register. Setting a manual duty
+cycle overwrites the start value. When switching back to automatic mode,
+the last manual duty cycle is then used as the start value of the curve.
 
-Patch 1 restores the start value of the fan curve when leaving manual mode,
-on chips with the newer automatic fan control. The manual duty cycle and
-the start value share a register, so the start value is overwritten in
-manual mode. Without this patch, a case fan on my machine retains its
-manually set speed when switching from manual to automatic mode.
+This was found while adding support for the IT8696E. A fan which was set to
+full speed in manual mode kept running at full speed after switching back
+to automatic mode.
 
-Patch 2 reads the temperature sensor types in the probe function, while
-SMBus accesses are disabled. On chips which need SMBus accesses disabled,
-the types are currently read with SMBus accesses enabled when the sysfs
-attributes are created. This is also in preparation for patch 6.
+Remember the start value while the channel is in manual mode, and write it
+back when automatic mode is selected.
 
-Patch 3 adds support for the IT8696E through the I/O ports.
+For the same reason, writing pwmN_auto_start in manual mode changes the
+current fan speed, and reading it returns the manual duty cycle. Report the
+remembered value instead, and apply a new value when automatic mode is
+selected.
 
-Patch 4 fixes false alarms for in5 and in6 on the IT8696E. High limit
-register values of 0x80 and above, including the default, always trigger an
-alarm for these two inputs. The high limits are restricted to the range
-that works. It appears this issue only affects the IT8696E, so other chips
-are not changed. On the IT8696E, the low limits of these inputs have no
-effect, so in5_min and in6_min are not created.
+If a channel has been in manual mode since the driver was loaded, the start
+value is not known, and the behavior does not change unless the user sets
+pwmN_auto_start.
 
-Patch 5 adds MMIO support for the IT8696E. On my machine, the ACPI tables
-claim the I/O ports of the chip, and the driver refuses to load unless
-ignore_resource_conflict=1 is set. With this patch, the driver uses MMIO in
-this case, provided that the BIOS has enabled it. This also applies with
-acpi_enforce_resources=lax or no. The I/O ports are still used if there is
-no conflict, or if ignore_resource_conflict=1 is set. Other chips are not
-affected, unless the user sets mmio=1, which skips the check for whether
-the chip supports MMIO.
+Fixes: 6229cdb23648 ("hwmon: (it87) Fix manual fan speed control on IT8721F")
+Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
+Cc: stable@vger.kernel.org
+Signed-off-by: Brian Mak <brian@bmak.me>
+---
+ drivers/hwmon/it87.c | 42 +++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 5 deletions(-)
 
-Patch 6 takes the ACPI global lock if the driver uses the I/O ports and
-ACPI claims them. This can happen with ignore_resource_conflict=1, or with
-acpi_enforce_resources=lax or no. This applies to all chips. It is only
-effective if the ACPI code takes the lock as well, so the I/O ports are
-still not used by default if there is a conflict.
-
-Patch 7 adds limits, alarms, beep settings, and offsets for temp4 to temp6
-on the IT8696E.
-
-Patch 8 enables the low limits of temp1 to temp4 on the IT8696E, which do
-not trigger alarms by default. It changes the default of these limits from
-127 C to -128 C, so there are no alarms initially, until the user sets and
-triggers the limits.
-
-Patch 9 restores the limits, temperature offsets, and beep settings after
-resume, since some systems reset the chip during suspend. This applies to
-all chips. Fan control settings are not restored.
-
-There is no public datasheet for this chip. However, the changes were
-tested on my machine.
-
-Test results on a Gigabyte Z890 AORUS ELITE WIFI7:
-- Manual fan control and the return to automatic mode work through MMIO and
-  through the I/O ports with the ACPI global lock.
-- The start value of the fan curve is restored when switching back to
-  automatic mode, and the fan returns to its normal speed.
-- in5 and in6 do not report false alarms anymore. Alarms now work properly.
-- The driver selects MMIO or the I/O ports as expected for the different
-  values of the mmio and ignore_resource_conflict parameters.
-- Sensor readings through the I/O ports and MMIO work properly.
-- Reading the chip through gigabyte-wmi while this driver reads or writes
-  it results in wrong values without the ACPI global lock, and none with
-  it. The update interval was reduced to 5 ms for these tests.
-- High limits of temp4 to temp6 work properly, and offsets change the
-  reading of the right input. Negative high limits do not work for temp5,
-  but do for the other temperature inputs.
-- The low limits of temp1 to temp4 work properly, even across suspend and
-  resume.
-- Fans and temperatures are correct after suspend and resume, both with the
-  I/O ports and with MMIO. The chip is reset during suspend on my machine.
-  All voltage, fan, and temperature limits, the offsets, and the beep
-  settings are restored.
-
-Changes in v2:
-- Patch 4: Do not create in5_min and in6_min on the IT8696E, and do not
-  write their registers. Store only the clamped value of a high limit.
-  Rename it to "hwmon: (it87) Fix in5 and in6 limits on IT8696E".
-- Patch 5: Check for the conflict with acpi_check_address_range(), which
-  does not log a warning, and which also reports the conflict with
-  acpi_enforce_resources=lax or no.
-- Patch 6: Take the ACPI global lock if the I/O ports are used because of
-  acpi_enforce_resources=lax or no. Do not take it on kernels built with
-  CONFIG_ACPI_REDUCED_HARDWARE_ONLY. Drop the stubs for CONFIG_ACPI=n, as
-  they are not needed.
-- Patch 8: Skip temperature sensors which are not present, and low limits
-  which are already enabled.
-- Patch 9: Do not restore the low limits of in5 and in6 on the IT8696E.
-
-These changes mainly address the review of v1 by Sashiko.
-
-v1: https://lore.kernel.org/all/20261221092829.1053733-1-brian@bmak.me/
-
-Based on the latest hwmon-next tree.
-
-Guenter, patches 5 and 7 are based on code you wrote for the out-of-tree
-driver. Patch 5 is based on your MMIO support (commits "Add MMIO support",
-"Fix mmio resource request", and "Print MMIO address into kernel log").
-Patch 7 is based on your limit support (commits "Add limit support for temp
-4-6", "Various improvements", and "Fix up temp offset register addresses").
-In patch 5, new behavior includes using MMIO by default on the IT8696E when
-encountering an ACPI resource conflict, and mmio=1 for other chips. In
-patch 7, new behavior includes the alarm bit of temp6 and the restriction
-to the IT8696E. The changes that patches 5 and 7 are based on are only
-acknowledged in the commit messages of both patches. Would you prefer to be
-credited differently, such as with authorship or a Co-developed-by tag?
-
-Brian Mak (9):
-  hwmon: (it87) Restore start pwm value when leaving manual mode
-  hwmon: (it87) Read temperature sensor types in probe
-  hwmon: (it87) Add support for IT8696E
-  hwmon: (it87) Fix in5 and in6 limits on IT8696E
-  hwmon: (it87) Add MMIO support for IT8696E
-  hwmon: (it87) Take ACPI global lock on resource conflicts
-  hwmon: (it87) Add limits and offsets for temp4 to temp6 on IT8696E
-  hwmon: (it87) Enable low limits of temp1 to temp4 on IT8696E
-  hwmon: (it87) Restore limits and settings after resume
-
- Documentation/hwmon/it87.rst |  65 +++-
- drivers/hwmon/Kconfig        |   4 +-
- drivers/hwmon/it87.c         | 617 ++++++++++++++++++++++++++++++-----
- 3 files changed, 590 insertions(+), 96 deletions(-)
-
-
-base-commit: cc857992480e1d4a9a945bbdcc3c63770cac488e
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index d0bfc8e3fa08..e72271800f7f 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -735,6 +735,7 @@ struct it87_data {
+ 
+ 	/* Automatic fan speed control registers */
+ 	u8 auto_pwm[NUM_AUTO_PWM][4];	/* [nr][3] is hard-coded */
++	u8 has_auto_start;	/* Bitfield, auto_pwm[nr][0] is known */
+ 	s8 auto_temp[NUM_AUTO_PWM][5];	/* [nr][0] is point1_temp_hyst */
+ };
+ 
+@@ -1035,9 +1036,17 @@ static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
+ 		/*
+ 		 * 0: start pwm value (base + 3)
+ 		 * 1: pwm slope (base + 4, 1/8th pwm)
++		 *
++		 * The start pwm value and the manual duty cycle share a
++		 * register. In manual mode, keep the last known start value.
+ 		 */
+-		data->auto_pwm[nr][0] =
+-			it87_read_value(data, IT87_REG_AUTO_TEMP(nr, 3));
++		if (data->pwm_ctrl[nr] & 0x80) {
++			data->auto_pwm[nr][0] = data->pwm_duty[nr];
++			data->has_auto_start |= BIT(nr);
++		} else if (!(data->has_auto_start & BIT(nr))) {
++			/* Not known yet, use the manual duty cycle */
++			data->auto_pwm[nr][0] = data->pwm_duty[nr];
++		}
+ 		data->auto_pwm[nr][1] =
+ 			it87_read_value(data, IT87_REG_AUTO_TEMP(nr, 4));
+ 	}
+@@ -1739,6 +1748,10 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
+ 
++	/* Get the start pwm value before it is overwritten in manual mode */
++	if (has_newer_autopwm(data))
++		it87_update_pwm_ctrl(data, nr);
++
+ 	if (val == 0) {
+ 		if (nr < 3 && has_fanctl_onoff(data)) {
+ 			int tmp;
+@@ -1775,8 +1788,13 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 			ctrl = pwm_temp_map_set(data,
+ 						data->pwm_ctrl[nr] & ~0x80,
+ 						data->pwm_temp_map[nr]);
+-			if (val != 1)
++			if (val != 1) {
+ 				ctrl |= 0x80;
++				/* Replace manual duty cycle with start value */
++				data->pwm_duty[nr] = data->auto_pwm[nr][0];
++				it87_write_value(data, IT87_REG_PWM_DUTY[nr],
++						 data->pwm_duty[nr]);
++			}
+ 		} else {
+ 			ctrl = val == 1 ? data->pwm_duty[nr] :
+ 				pwm_temp_map_set(data, 0x80,
+@@ -1975,12 +1993,26 @@ static ssize_t set_auto_pwm(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
+ 
+-	data->auto_pwm[nr][point] = pwm_to_reg(data, val);
++	/* Get the current mode, this can overwrite the start pwm value */
+ 	if (has_newer_autopwm(data))
++		it87_update_pwm_ctrl(data, nr);
++
++	data->auto_pwm[nr][point] = pwm_to_reg(data, val);
++	if (has_newer_autopwm(data)) {
++		data->has_auto_start |= BIT(nr);
++		/*
++		 * In manual mode, the register holds the duty cycle. Write
++		 * the start value when switching to automatic mode.
++		 */
++		if (!(data->pwm_ctrl[nr] & 0x80))
++			goto unlock;
++		data->pwm_duty[nr] = data->auto_pwm[nr][point];
+ 		regaddr = IT87_REG_AUTO_TEMP(nr, 3);
+-	else
++	} else {
+ 		regaddr = IT87_REG_AUTO_PWM(nr, point);
++	}
+ 	it87_write_value(data, regaddr, data->auto_pwm[nr][point]);
++unlock:
+ 	it87_unlock(data);
+ 	return count;
+ }
 -- 
 2.56.1
 
