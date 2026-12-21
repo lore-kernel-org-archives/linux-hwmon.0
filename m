@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848557;
-	b=zVmXYJ467QfIsdJOmOs/21m2WIG1sgLCyPxFvGDY/PpjVGsSEuzbRHTbF8vzKvevuHtx
-	 zxNeGXOdVsVwscgHkrNMuEewhaKqigSBMOlJegGWbJjUFj2iBzsc1MZafamCPSbOUhX2z
-	 HWI9jbAPmlOAb4rx/AomkWkS8d2ivOC6bbI4L7gtG4zFZg8fGjrrXWdyD0gwqV82Io1s1
-	 ZnuktsSuRRs6IQFdZ3psf7BX9o3ylcNskzZACN16oB5tdGwRQZlw8u/bY/RxD6JUPQ0kV
-	 x25D2JT0GhiBuJJq3mRWhCmiwC8SotiUV88Cup5Fzsb955MXfRuZPS4z2IGls3cvkFw==
+	t=1797848558;
+	b=AOUa9Y1E+UN1FTqAEucyQz1z3VgcTt2LbwnXVV+lbc7iQG+qBLZOcDZel5FaP9R8tskw
+	 9AGyeJXbon5d8P2zTbjSUhldl9P5oxKBAhn0Wm9Cdkrxl9ywkDwHxNSka3VKZQtjUG3B2
+	 ZhHNE6B6kaW+HTRqMifud0xT07VuVDBR7DptHGUNdGoZh6zRE8+TTKKGg6qJu7J4bf0fp
+	 TCHB9FNkQwzG8VaSSuwxTCdLPm05KfiRRLTl+wKzaJlrjqE1j92B6wvJNkSOnUj+2n/xT
+	 TcxsIsb8Nv1gTB6iUgg546L0me46f0DEBuwoLULYURxYquees5wnfU4PjWt+DsvscMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848558;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Qkbdkp9Swvw/2JnccLzwPm/+rY5aAJ09khmCc2s7Fh4=;
-	b=0g7JYh+kA7mVwvGobdq5C0/ZqYkepPUqot7bflxZUVAD7Y+m62F1uJAeaBuzLirrOfYX
-	 eLFqow+eT2dtNGDu4HvLDPtvtd4kMKCfEsgHx7VH/gNKUZrqRnHxYarPdsfMPkWg8rB9A
-	 vuKAjzJ7Fel12c3lZURHYrDavQifL46KK/o/TMr57x/e3oG9m2DQvJqXItvBwV/zrqdYp
-	 gWht3AXgTHtwu4QoLEjduMrhaFT7Y6xOhrKoYORxOWHFqTmt5Umaka5OSn2szDIvdbWFM
-	 VgrvI0WYk4zZcA9QXnSXb0zyBSPsT6aSb2PS6hIxB6FJJxTwoWmp+zY6buocNdVnrqQ==
+	bh=pWm5DZGuie6ZnmFJzyYNbWm5RV6+xEa1b6sBUyuZXco=;
+	b=SAPBDwxQYucqD2kKFGEjjpZDZp3ANPA4Ny50bL7+BJlePEBLUw4ZLqERmhHNKjrBwtHW
+	 0SV1Zh6DaoccCk5WS8NYpbptqxmanKVhQEZS+zsFUu3tgdfoWvvGR13kQXp2qeulgIIpk
+	 Nc2p7c1kpiBuxUFL520rFqh45gTBW0UTrPXw+VkFXd4pd56N+aX1fKg2h08emwElbd/bs
+	 o+pH0zzg1R4Nqnt7gPKFUWlLzDH4THrAifbS72ANcJKL+MZYUBlT+PU9LWjXVM5CYMdDr
+	 RkzgNhcQdbHZt+bTwVG5JeDomGJcNYYCaDkfySRu81b24Y0cSYauT++eliyep/okVkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eirxq9C9;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQBEWnTV;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A02606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC72606A332
 	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 10:22:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A02606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC72606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Eirxq9C9
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so22955965e9.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQBEWnTV
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so35921355e9.2
         for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 02:22:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797848556; x=1798453356; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qkbdkp9Swvw/2JnccLzwPm/+rY5aAJ09khmCc2s7Fh4=;
-        b=Eirxq9C9NF/21PD+9HwzF9kQOv2BQDcIVvl7l4+LK8qQiV5Jm4tOuS3MhhCTdK0GtK
-         +P1ONVuKCQ1fecbXUQecSpDRxx9NjRNjUdF2vRMfysJ9fil0ROjN8Q82rlc/hcDlaPyE
-         SmKdobWA6e24Rx+5Hkr/l0G5jp+VHOUCnA7CHKpffQUyP/cfXlJZOSyjqPirRp8IEfcj
-         iM3oAEuz6iBT7wLNo2XHWFbkQQAHni0rty3u3Tj7AiOdpaSnsD9HTKjB8W4b4wyUV0fV
-         NO3liH0JJuljOzVJLpeHnEweLGo0zXkb/KOFpk3l8Qn3azvut6afPZXuBp024ZIcuC6R
-         Uf6Q==
+        bh=pWm5DZGuie6ZnmFJzyYNbWm5RV6+xEa1b6sBUyuZXco=;
+        b=AQBEWnTVCnfZC3aLMusbteSiA5IoqvMRy4j7XCY58RaJT4xWPheXmd/OvGxuwmLJbg
+         5z8/4a8zoEcVczHU+VdOd0K6mtxtlK0Ll62uArTcHRgEwDdNsDARVHmHUCP6K/YZBaZu
+         4JEzwqbGBiHnIkgIBHgSlm+4LDOh+XUt1yNAtjHhL82pN4KmGW3P1ul3cpM0dGPVgOOl
+         6vilCYT3VcrG3JbB5zA/z0f7hFXkJY7nEGAwDLihufmaRW1muRMZnTtdf7JuaQfjkb24
+         18vtk7GCOz8BGvyJHOCex+jAtGvoTmrK3Kmh055JKDOAVsinyOmFrdgUFdhZ7PatrBkK
+         2nvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797848556; x=1798453356;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qkbdkp9Swvw/2JnccLzwPm/+rY5aAJ09khmCc2s7Fh4=;
-        b=hHT8qWyiu5RwEejfWcNdQQetzrUXV4G48J9anCIexkN1vdbI3dn19YGp750o5Gwktd
-         XPn9ltDbcMAkvXSlP1m0VsCTNF6nPHIfM1Jk626NyvEUDKgLkr2O5bQGT0+1WSi7SAZx
-         xFxKSt6B3d9zOD6S3k5ie4dZlJcWlXtxqWWdykjXw2UmuxQeZSJbneDdFqQGLk7xgECE
-         s9UZ5BBE/rurAHAt5Z4Gl0KJo3Lx7E8QydkwdqqohPqwru47MDIUUh18piOrJh4QYakl
-         +5m1PuhZSBW+QXBs3TB6jIx//yHHw/z18FaHrsZUuRx1wu3+BYpR9O4iUClNaBQVuZEu
-         qJCg==
-X-Gm-Message-State: AB4q+uG/AfaKKyLTVExCXd7GpyDWEaAyB5lqzsLN56rgWEt0CREg+0UT
-	LgAz+nma6M0/9Id7Jxc+mtOxgNqNdoaQ5J55VSwwCn807wMvzY5QKAznNLQMlN1d
-X-Gm-Gg: AZFdTZcpPCynvUUwS7jdnN6C/yXOkfZP1HAs9S3hK5BF8kPIdoEsTxNOeJ4tYqPoOe1
-	IXYdZDKssI12ytOXC81EBN5rukd0aG2VQJ9GTSXbkZVFq6PztPtK9KQo6XcnMUoAdw98RxhVvFw
-	oN75NbpNEyDMpURoUpeuY8L67y2nwMvuYvzjnZiECF+u8uxaohBGKXMFb0xzDWrQ1lEe+lYU/36
-	e6+TtAIyu+Lq3l8eHQS2kx+258l3r1Pre+Po7mTTcHcq5U3xLYQjtdplYMkbDoLfHeJrtn9TR6p
-	7ClA4rzDbHufvUeapVpRTJ1tCp3kr7tAQqK9/R4LiuksvTmYu9hFAuKez0RAf9NFO/I28oN7eXJ
-	utHGAtmWSAd2hDS3mZSJ0TuA2Isn0YDT1wzErk7dlPg1GRuNYwspDQlAlcDvUIQzV5kt1mcbyv2
-	Rxoj6luFgzTckRQlR2lcDF7IH1Ov4h+TgN11Rm5y2FARBKsj0pZgcXuor6x2bUL/7VI/oTjoUua
-	JtJRIBk27PdIqsgsuRF9oAK43aFz0k6JxeEbLEq/r/4PEFAVTg3IdFya8l+1/VIakIHtC82kYSI
-	X0EDzmvf3bATsFBnKXHrbJ2EnJDfQfA6ETGka5Mh7dmaKz9KaFfaBsKnK5CujR/Dn3yYldOwqi+
-	HNmlBBrtE+gXuf0MVUdYN1QH5xcSSYbgJsijU/0zkmP0y3fJ3VkV0tg==
-X-Received: by 2002:a05:600c:3e10:b0:4bd:848b:553c with SMTP id 5b1f17b1804b1-4bdb2890e09mr103175005e9.8.1797848555562;
-        Mon, 21 Dec 2026 02:22:35 -0800 (PST)
+        bh=pWm5DZGuie6ZnmFJzyYNbWm5RV6+xEa1b6sBUyuZXco=;
+        b=aaJAO9ja/2UY7YbBWeHRUFqyva1paz7c9igtE6sjB1pZA1jDnu38X8jSiGCAEcyeK3
+         N9GyW+Q9SAsMGbF+QP1ytrZEaFmvSuXQ7Bz5f1a6RUTHFuXK1oDK+KjaqcAq4PbvTLNn
+         ab3kGV1Qo7LrKHMe7852QTJkSbKnGJSZJqz0TtsyzJ1XjvCkmR32+GdOIFvdyReAp47R
+         E7vw95YpIRSZONM8QZPu3LtvRi82colcgFktzkPi/W2v7al651ZyHmAGlyihMGk4vPT/
+         ERtvtaXxl1mcFq8SeY/AT3BYwY3WKPjc2O1RcKibnu1UO+xhsF9Mg6l/5KtNqSHCOpV2
+         1mcA==
+X-Gm-Message-State: AB4q+uFZmMyj3ohPrXINupCxSf3GGy70lWWxzM4A6ztW2cqDPZFbMBgt
+	9B1tgk+uuldwXYxgAdnhVzrBmLujb1uGxwqI7wkDTgKNljM8azyEL0fVHhu/Mac7
+X-Gm-Gg: AZFdTZdEDnODah79iUK4Vn9zmKcAQRRc0vP6VhBVLBSG4zH7aEnGOMf9+XlgDu37JD1
+	UaXbfoj944cYmC3yEBXEekoLFMC/Ob5zho7Dj3+8q5oDR9DIoXGEA/+V90DavJeKPeoGIMWC5w0
+	LW37SPOHroCur9Y+55FXIu7ZBCi6QfaFAs2c9glOlqbKIKKk20eEcHUiCQm0Ivt74CvVj9N7VtT
+	njo4jVEkQ2/dgFN89SM1FS5aEUz7AWLuE4h7YN0xl4ZSUcGwhMzYCswmoc4/r7v09SZRvq4hfP/
+	XjhQ7Mb0i0N7QlpNmt63+HDvWZn3L4tn4kABg1glk/ZkxDkDzUSl/dREPrBRhpRYX8KmvwrGB+x
+	a/PCBUOdy3m5Y8ZwirTh5XcMK6YWeSQyZaAHzORwmMGMtBKVJ0PrnEr+L+G9YQ1THb2yB48ZNgB
+	ZMhy1sdceDl43tqHw7pa0aQcc656h+TyXOd1B4FgsA4lTG3jenS5YTh3OVDaxX2FNIYBUkjHWY+
+	xdMXtqHp0Sw3L+cFTZx5Pyjx3twmcHfxnw6nsdOaw4zI1hArihJW6oBtdRdQdmaF+H3jha4//OO
+	FxAYnrPXjoPXub1+rlOmVyK6FKp5XPmcMs+hyWBLVPgCRkSnQlNGD9v3SKGRYsWkGQdyxtVOaTv
+	8XSmKyDyqdV3s4O9Jj/wrCtEVZjS+e/uhI1vZCuTMZrrwSkgw0o2S
+X-Received: by 2002:a05:600c:c16e:b0:4bd:c0ee:2047 with SMTP id 5b1f17b1804b1-4bdc0ee252amr45182165e9.26.1797848556129;
+        Mon, 21 Dec 2026 02:22:36 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm97838085e9.10.2026.12.21.02.22.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -81,9 +81,9 @@ Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org
-Subject: [PATCH 13/14] hwmon: (hih6130) Register temperature sensor with the thermal subsystem
-Date: Mon, 21 Dec 2026 10:22:24 +0000
-Message-ID: <20261221102225.3299763-14-killallthehumans@gmail.com>
+Subject: [PATCH 14/14] hwmon: (shtc1) Register temperature sensor with the thermal subsystem
+Date: Mon, 21 Dec 2026 10:22:25 +0000
+Message-ID: <20261221102225.3299763-15-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221102225.3299763-1-killallthehumans@gmail.com>
 References: <20261221102225.3299763-1-killallthehumans@gmail.com>
@@ -99,7 +99,7 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 Set HWMON_C_REGISTER_TZ, so that on device tree systems the hwmon core
-registers temp1_input with the thermal subsystem, and a HIH-6130 can be
+registers temp1_input with the thermal subsystem, and a SHTC1 family can be
 used as the sensor of a thermal zone.
 
 If no thermal zone refers to the sensor, the core logs that temp1_input
@@ -114,17 +114,17 @@ Notes:
     changes. I haven't been able to test the thermal zone registration
     itself.
 
- drivers/hwmon/hih6130.c | 1 +
+ drivers/hwmon/shtc1.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/hwmon/hih6130.c b/drivers/hwmon/hih6130.c
-index 937bae4de3..bb17e62a99 100644
---- a/drivers/hwmon/hih6130.c
-+++ b/drivers/hwmon/hih6130.c
-@@ -178,6 +178,7 @@ static umode_t hih6130_is_visible(const void *data,
+diff --git a/drivers/hwmon/shtc1.c b/drivers/hwmon/shtc1.c
+index 5f7d4a9ca9..1fc8f405a9 100644
+--- a/drivers/hwmon/shtc1.c
++++ b/drivers/hwmon/shtc1.c
+@@ -165,6 +165,7 @@ static umode_t shtc1_is_visible(const void *data, enum hwmon_sensor_types type,
  }
  
- static const struct hwmon_channel_info * const hih6130_info[] = {
+ static const struct hwmon_channel_info * const shtc1_info[] = {
 +	HWMON_CHANNEL_INFO(chip, HWMON_C_REGISTER_TZ),
  	HWMON_CHANNEL_INFO(temp, HWMON_T_INPUT),
  	HWMON_CHANNEL_INFO(humidity, HWMON_H_INPUT),
