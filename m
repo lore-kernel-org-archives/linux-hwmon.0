@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797857936;
-	b=299TNig5yu3nwXFjMSEBLAgkNbT5V9YjsoUfZvuDt0MX+ywpW+Isx93EDljgiljrTLRC
-	 ZMG+Adz3kHHKtDyzDC3kTUaSnXPe/4GgFdVdxWlZ6OjKgwRBe+uyzCrSW0B4KYPWU9SAk
-	 kfqpclTTruzuCl1NnKjOo7vIUtnBnLXxBediCinGbJzWsCb30ZGSAg6su18s9d/WuS1RN
-	 4mz2CBdVyICk31PkcraKLs5h73jh0Y5svGWqIOW+zGlGKRuAAfFnzx007EHEGGDqDOPbe
-	 XdALnRqSuqHiUfL0EnjKjlZrXT+xG1DA0Pk1i48c6Q/4py59WRQpiqwIgs9bQCBPgEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797857936;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Y2dBJAueQMXXO6lSLqJGR/K+TiGy7OLq3Za1NFgJqJE=;
-	b=LBqoPQHhN6u28V9phYUJKrkmMxFbq2Ie43Mn3Pis64Tk656/BigZstNVdSI78L/EV9lg
-	 rhPfBpl21SUhICDagvCjtHjparjAC8SxEglc7ItvTh6HsNWYyuDDTV6/t+2GV5yg8r4pV
-	 1HcjkD4qrlY31K7PCcc63Nilpplfq38hSOUXnU5Uwh5yYob6KYJI1tbTxH/KDzCnsph2I
-	 lpRhm4TbtpkudETLOsMEpMED3tNFLTpmNAXWRfHCRxXstxlOMNvmeb1wdBLUcUigqtASA
-	 vQupPD1bVXWQBbmaTDfV6R1uH0jSWvlIf46hnvoQ0R1e7x/NY1DX4fUHO0jCyatLxkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+6P1XDw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.74
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797858243;
+	b=QZvRA12ZnU4CX3mnbs0vNICrx9KhY0PGyHRF29LW/Ibyo31FOt8spiLHGtY0rsChhatR
+	 fXwBKt7NjBmzV6tglPcyXBHvaYqyz4yQKD0t8oRhPK1N1K4yQaYe7vis3fh5OE0nbhyxO
+	 4kDfaA+oaoLe84T1GeT+2oUp5pU/fW5jZv3DJAZevwvG4d8pTdsSCdjjw+G5fg/FQIIFs
+	 B6kcTnB/oj8iUiqzbHVFoYe+2fWUDbnQta75Bpqx2AcmskBYmTG+V55Cl8ZXNiiph0Tfs
+	 e6KeLOCh5Ae2f0E5N8w/sZXavabDo78aAq+2drvDTwOJvFEKqTmy6qOJ4tLevakB+Qg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858243;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pPkZvAD1Z1N+8XyrTWdLHxXTmhs4AZ4/z2FCTXQ1p1Y=;
+	b=NErcT6VVJ4evuY4mtKTimFt6g6sxv9hl3T16rJbU5AiminfI4YIGwAMh7kL8pmPW2nvE
+	 8nVMrW9pJn+Vfm3SVMC/g6ULbjNLPpEXa9DUPT/VzDPDHhz+Zn7thb8Nk1xWZGz7buKMZ
+	 W4PE2B1O+iPhXiCPzPtse6Ypce31vHeOM28opFkML7co93QOdhpLO7MlFuU4sWka6FJJa
+	 Oa1et+t35AIr9FOKJtCl2bNzsWJC+ARcK7ZeMHQSn9uRKOQpgY6nRNH7fBhNleEYOPgIz
+	 GrHzqG/I1fYEyPtRnw/ERso2+FwZQgyCEB9oss/Kjn+Ebe69X3QYcPRXYxAVNfX1ihA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=vNJbhLm2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.11.74
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazolkn19012074.outbound.protection.outlook.com [52.103.11.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DCF606A31A
-	for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 12:58:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7D3606A333;
+	Mon, 21 Dec 2026 13:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7D3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m+6P1XDw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3D251F000D9;
-	Mon, 21 Dec 2026 12:58:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797857936;
-	bh=Y2dBJAueQMXXO6lSLqJGR/K+TiGy7OLq3Za1NFgJqJE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m+6P1XDwqcH7kuH2aYakYzzwnujNmnXQVhzBceWRYFdhpnX0igi4cLOL2w21bq8si
-	 kFq3CFaz3BBopEWcyfOPvWdgNMmYiQ+lGBw8oe8W1L6tkuuFJd6q6nF3X3gXCUPSBf
-	 +Uj930p8vzrzm/cpRqP/VE7lbhfM5sHMb22G/kVsLfFfZ4XjXYKSudxU+e8h7Jk1i0
-	 1hh8296kzLWTGmEVlUiqDsdLfCgAeRn/soJodG8TIfGuGs0HespOzOBhQM3S1BFDQr
-	 3HhlYMx51DgnV9O+ib5m2I5aiphG9pIVoTScXfvav9D9JbZIq+EiSLMfrlgf9+XFF9
-	 NG6yueEMvGw5g==
-Message-ID: <sashiko-outbox-281646@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5] platform/x86/tuxedo: Implement TUXEDO TUXI ACPI TFAN
- via hwmon
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aaron Erhardt" <aer@tuxedocomputers.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261221-b4-tuxi-v5-1-ae4acc714825@tuxedocomputers.com>
-References: <20261221-b4-tuxi-v5-1-ae4acc714825@tuxedocomputers.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=vNJbhLm2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=me8NvuWzzGsI3hST1a9ISkb87XT1k4E1LmnwyCqUpIU9gduGq32l5ZKlRnymbCHiaziI5O1j7eSY4SJmJVYHlMqABUO6QgUHXXasNjtWZWxQuy/v2AHTRD1rFtFc4OCREvXoYgOjS44JDRuYHIfzz+blLmdvRSthUwNvYBroYHeBfrmWnGIka3jIgIntlrqhniWf2doEFPt7n2EBfZgqs/HLmJjC/l+MXEch9c0JNEeMJ+sbog59i64cGCMomG2CAkhV2X/ZOt+QREFML4jZP3oXw3Rl919ZHl3n+5YQ1vErWoFgrw0VzFfbWhFNFuLPOMd9br3ugRw1DoRwv1pdlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pPkZvAD1Z1N+8XyrTWdLHxXTmhs4AZ4/z2FCTXQ1p1Y=;
+ b=DnKZhDeUl1zpVo7anVJn1/9lEvqFSLtESBJOPGtLjXkehEJPgwR0Xp3GZMEh3V7Nec0fiws3wH74bdceShiLkAFKGPr5/PF/RFhhUg6Jfb9+dLcSdPgz5Ep2fqtBFkfcVKSxf+0ww5ZxLH4fFA775ClZ06yuu4GDhhn3jTxkSHZzQMfeIVk/yDYeNM3LmFm7H0A32yuoQP9m35P8TLJ+yG9Zg4LY38SgqJAlTpzdht53LNNZT1I9/cTRPOpFRg2NoRnpTh886AaPVp8FiDvGbEzO/tFvpXww5vAVIfG1tCulWcNEW+fNCedsw08TY9N0huXd7/LF21sFWKUPlea+VQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pPkZvAD1Z1N+8XyrTWdLHxXTmhs4AZ4/z2FCTXQ1p1Y=;
+ b=vNJbhLm2ewtIQur6uSoFndP93hgZE+zlZk4H7XdaQ/6OsUa1/ar9EURxEkv3f6EE7LR+7GJYHqQpdftKR7oAs+cY+6rXZsGQBVC9Hn0dCUW7ydpxv9BZpLJqbm0jXSMMrrZflLulB+TLB7DO6XUOcTXwFCWcK7oK9zgAQ2s+N0ZoeD7gapD8n8K484sIw6LMvieSK++xKx1Uem6xDfyr19Vz4CMOx3lvkVWfCjZ1YQvGRRvi54xTqiFZ5yeHJwqSwSxyAGQkvI9iSZT5dgzhUxK2rJpOAhWScjK6trXepuL9Fb6KUrEYvD/k8oawVXFvFrdwcGxTtKjuu6htMLhIYQ==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by SA6PR12MB999200.namprd12.prod.outlook.com (2603:10b6:806:450::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
+ 2026 13:04:01 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 13:04:01 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Subject: [PATCH 0/2] hwmon: remove __maybe_unused from OF match tables
+Date: Mon, 21 Dec 2026 07:03:46 -0600
+Message-ID:
+ <SN1PR12MB25281AFFF52F34DFB602BC02A5592@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0P221CA0029.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:610:11d::7) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261221130350.193029-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,349 +94,145 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 12:58:55 +0000
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|SA6PR12MB999200:EE_
+X-MS-Office365-Filtering-Correlation-Id: 34f649a9-76b9-4313-ed2d-08df5f62e131
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|260925184616899003|24021099003|24121999003|15080799012|22091999003|23021999003|5072599009|25010399006|19110799012|8060799015|8022599003|26121999007|440099028|3412199025|3071699003|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?rzE4++tW6n171T0I1+Jy2x0zBWopBYpS6cCU+EaHGXZM8sxC4CVIJ2lBu/5s?=
+ =?us-ascii?Q?HAoyE0Cz879677WygESIdRpm9wskNl9GoJZ6X4vwsw0gaJ5XNmPfsMLk9tHx?=
+ =?us-ascii?Q?sAyoA8HeJyj7SUrTx+Z0dp/7FyB4ULPDqgAmZuoRphihQwMzpARI0Fr2Zcug?=
+ =?us-ascii?Q?VKmiFJhLuMFM9QCfOFgGRSsprGRv700EpI7ZUbTuLbtphQIBlzel5lKWPwKP?=
+ =?us-ascii?Q?2LcmZZm2Fq8T66oFhLRb0wqEr6fXO9t9JWkcQkdUvT3YG0Aot6WOz3oVcHnj?=
+ =?us-ascii?Q?FasCTOU0QYvf8Z7wJydbfWsiNEWOTxj1WLb1kgyj0alYFuxvu4xRBz8cy138?=
+ =?us-ascii?Q?Nu2djFbYtafC3kVbXBVAukPL4iVNx7T3Z4IUpxwpq+YLn155PEBKEbTQQxBb?=
+ =?us-ascii?Q?0Ccyo2Go62LJh2mN8g8moVfWnPZmZlxD/G1oYxh38FJGT9pTf1eVMfamAfh0?=
+ =?us-ascii?Q?qNBG/AXbGPLNG4XeXPygglklKYG2VXvu8nwdv6MxomjbYIHUHeZDs5D+KiiD?=
+ =?us-ascii?Q?9zsJJwBnxLbNcCSWDpCdfraVMGFtbzLAHZFHOX0tosxRMTQh8OXWpp1iDTfZ?=
+ =?us-ascii?Q?3jsS80GVF9Q2HyNsO+QRwY9hYGAi3jaA/vaKgHpko72BE6PYZL+QmD3/N9CC?=
+ =?us-ascii?Q?ALDWobB1SReHjctEGNVUM9KIdqxcYn4tPSw+wZV3dpVTGPfKwmz/BKUTpwzP?=
+ =?us-ascii?Q?oeSh1jAxisWmBXXi3B/urBPEboFhUk11CczoKpH/W3FIR3axaROWUmVc826C?=
+ =?us-ascii?Q?AQuWK58lXVazIGRlFmxlB0o8Fk5auVy6Iyql0orfMQI67Aujzb+IDnFYPIKC?=
+ =?us-ascii?Q?HiftEtoue/DDkZrPzjx/ic3VvzYrRx0Wv49GoA22cFt4k5qc7iRfw4shcxnn?=
+ =?us-ascii?Q?Ad73muF7hCglOBzcsga9I3WP99a0jqub6WNb2GTOJ5ypfYPfqwruL36ZDoJI?=
+ =?us-ascii?Q?OSqL2jgVoYKRtkMdopxNVS9PhkPWWcaPqaPLK8o57BzwMdzEE5f2IEHEAn+I?=
+ =?us-ascii?Q?K0bdaS7z3HDO0cP8wdHxuAikH5czGqpVkld7c7rzuYHEoau+D7WE2cq2E0Zz?=
+ =?us-ascii?Q?GqG5cOVw?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?AYHee06HFrXAK2ZC7E+/npTbjHh8/g9aVlVRURKwR0D4Q8qeqQwqHFa9UFxX?=
+ =?us-ascii?Q?EF3KN/0AkHZA4ooHfKZe8OAQXoDm/gvK8ECECvJ7iMH30OOOZQNGJpiz9twt?=
+ =?us-ascii?Q?z29t2g1Ol+W0uCxORFQRTZOqcrmr9ZS8oBstU97brdsQo3YBfF7DVIqlT0Aw?=
+ =?us-ascii?Q?CteHYk9Z1JkVVWjT4HQXZdmnHfVOdfMwwg7p+zKW/5zIgEdJj7Iw5EePI1Nx?=
+ =?us-ascii?Q?w1M7bK2295py/2PMuKTJjZ+KGbsVqgnagcSSfSNfvFuHx1l6eVnEOCmy5vl8?=
+ =?us-ascii?Q?DeBfSmmcKeiuMfhuYSo7wFjs+fZiZ13ppwwKel2u5pMELqwHrmOhsmLozuEV?=
+ =?us-ascii?Q?v5LKm6Qr5B/PXYuAuXY4YsaALUIqzZThds3XfsicZlzpLMz+M+976a2pRDtL?=
+ =?us-ascii?Q?GEuAHV45km2+GIxHxfVDfCwFw2QaC/Isd/Yaz7M9B3e7ySqZFt4ZgejX0y80?=
+ =?us-ascii?Q?InIOJvDdsJ/GnBlfwAXMZ6o57hrhX6BMDUUN5HBbwnHpEE5ChkQmoMFN/qWJ?=
+ =?us-ascii?Q?M46Ey09PoQT0n/6bRE+dzsfCDSJOHwusMQxsyorrMshtsOJH/r8737zjdewh?=
+ =?us-ascii?Q?qgH60lY9/JO/wy+IZ0SaNl6+2VEBfvBbGWX/Y39uioRkAYvGJOac1s5lmOoL?=
+ =?us-ascii?Q?zlKtGl3+E0jgsdpK9A55RI+o14qRyP2vQN3Z58oyvaPux5k6l+SdXFx/yoy/?=
+ =?us-ascii?Q?+J4CMfpaj1+D/+0gt8Q/DSsZmXUKLcNM5WrvH5LzhCSbL5rMM/3++O/KJXYX?=
+ =?us-ascii?Q?CK6dDKtigOqGobdtL0p9q7jaVu8IAhMFmpEOdn+GhiXSD3KobI7VptFVJokP?=
+ =?us-ascii?Q?tWkjiE1XyNq4rhjUAXMWKldh/87F2j/zM1lH9sx03qymgYRgbUKW6CfQ6Jqp?=
+ =?us-ascii?Q?2niX0ZmN7cQNzE4Wo2rVyPXwurbRCtKCEdEHXuwW6I0gNi2eVPEbbtpW3pux?=
+ =?us-ascii?Q?yCQXM9UAytVMgDGfGc2Vwl8wZndG5JoHbHxzSEfPDVrISLgtdxYeUr4YXYoG?=
+ =?us-ascii?Q?qtt+lbNBNEkk4uoFAdUMttYJvNrJKR9GrdInBxO84jelmNhKZFlIFUzz2mzL?=
+ =?us-ascii?Q?5mQzgBWuMSn08sCilMa3IZ1sHsJ1XVh+A94JiRSCqPE7/WDVMmfAqmxJhLFy?=
+ =?us-ascii?Q?OO9H1jxIzDOT7knYtK7ykV8+xirsgfgE+5ncpCjpZGZTddSY9KVasJDeuNMa?=
+ =?us-ascii?Q?rsB3JzdX8LVEK3GIz+rs5NXpa3GqfgIVV+oevMDY1p+VDYZHudeXHb5z+0DY?=
+ =?us-ascii?Q?oibneu7InOSD/feeaZM/L/aav0ZpIc6jisYsa/Z/EE+/q+oN8vgLq+5Yyt3Q?=
+ =?us-ascii?Q?Dpjm9Ph2jlLLoucsXxovuP8A5EC5oRvR4ECzDnnNBK6BjNXShbYmWyDrTqaB?=
+ =?us-ascii?Q?G2K6xH8e9Cry/6d2Jc3bHAjQI+C4v+XDGlhckS8TzHFBplW44g=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34f649a9-76b9-4313-ed2d-08df5f62e131
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 13:04:01.2069
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA6PR12MB999200
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] platform/x86/tuxedo: missing break after bailout in
-  tuxi_sg_periodic_work()
-- [Medium] platform/x86/tuxedo: broken PM error handling in
-  tuxi_resume()/tuxi_suspend()
-- [Medium] platform/x86/tuxedo: zeroed req_duty stops unwritten fans on
-  manual mode
-- [Medium] platform/x86/tuxedo: stale curr_duty cache after partial
-  manual-mode failure
-- [Medium] platform/x86/tuxedo: probe-time sysfs race before hwm_dev
-  init and teardown
-- [Low] hwmon: new tuxedo_nbxx_acpi_tuxi driver placed outside
-  drivers/hwmon/
-- [Low] platform/x86/tuxedo: temp overflow and 0 mC clamp in
-  tuxi_hwm_read()
-- [Low] platform/x86/tuxedo: unused includes, enum, and macro in
-  acpi_tuxi.c
---
+This patch drops __maybe_unused on OF match tables, as
+simply passing the tables to MODULE_DEVICE_TABLE now always counts
+as a use and prevents the warning.
 
-commit ea1389afd787c1c73bc0de7a304061892bf9a276
-Author: Aaron Erhardt <aer@tuxedocomputers.com>
+This of course only works when there actually is a MODULE_DEVICE_TABLE,
+and a few drivers are missing it, so patch 1 first goes and adds those.
 
-platform/x86/tuxedo: Implement TUXEDO TUXI ACPI TFAN via hwmon
+Victor Chernyakin (2):
+  hwmon: add missing MODULE_DEVICE_TABLE(of, ...)
+  hwmon: remove __maybe_unused from OF match tables
 
-This commit adds the tuxedo_nbxx_acpi_tuxi driver to expose fan speed,
-temperature, and PWM control for the ACPI TUXI TFAN interface through hwmon,
-along with a periodic temperature safeguard worker.
+ drivers/hwmon/ad7414.c                  | 2 +-
+ drivers/hwmon/adc128d818.c              | 2 +-
+ drivers/hwmon/ads7828.c                 | 2 +-
+ drivers/hwmon/amc6821.c                 | 2 +-
+ drivers/hwmon/hih6130.c                 | 2 +-
+ drivers/hwmon/ina209.c                  | 2 +-
+ drivers/hwmon/ina238.c                  | 2 +-
+ drivers/hwmon/ina2xx.c                  | 2 +-
+ drivers/hwmon/isl28022.c                | 2 +-
+ drivers/hwmon/lm63.c                    | 2 +-
+ drivers/hwmon/lm85.c                    | 2 +-
+ drivers/hwmon/lm95245.c                 | 2 +-
+ drivers/hwmon/ltc2945.c                 | 2 +-
+ drivers/hwmon/ltc4151.c                 | 2 +-
+ drivers/hwmon/max31730.c                | 2 +-
+ drivers/hwmon/max6621.c                 | 2 +-
+ drivers/hwmon/max6650.c                 | 2 +-
+ drivers/hwmon/max6697.c                 | 2 +-
+ drivers/hwmon/mc34vr500.c               | 2 +-
+ drivers/hwmon/nct6775-i2c.c             | 2 +-
+ drivers/hwmon/pmbus/aps-379.c           | 2 +-
+ drivers/hwmon/pmbus/bpa-rs600.c         | 2 +-
+ drivers/hwmon/pmbus/delta-ahe50dc-fan.c | 2 +-
+ drivers/hwmon/pmbus/dps920ab.c          | 2 +-
+ drivers/hwmon/pmbus/ina233.c            | 2 +-
+ drivers/hwmon/pmbus/ir36021.c           | 2 +-
+ drivers/hwmon/pmbus/ir38064.c           | 2 +-
+ drivers/hwmon/pmbus/lm25066.c           | 2 +-
+ drivers/hwmon/pmbus/lt3074.c            | 2 +-
+ drivers/hwmon/pmbus/lt7182s.c           | 3 ++-
+ drivers/hwmon/pmbus/mp2856.c            | 2 +-
+ drivers/hwmon/pmbus/mp2888.c            | 2 +-
+ drivers/hwmon/pmbus/mp2891.c            | 2 +-
+ drivers/hwmon/pmbus/mp2925.c            | 2 +-
+ drivers/hwmon/pmbus/mp29502.c           | 2 +-
+ drivers/hwmon/pmbus/mp2985.c            | 2 +-
+ drivers/hwmon/pmbus/mp2993.c            | 2 +-
+ drivers/hwmon/pmbus/mp5023.c            | 2 +-
+ drivers/hwmon/pmbus/mp9941.c            | 2 +-
+ drivers/hwmon/pmbus/mp9945.c            | 2 +-
+ drivers/hwmon/pmbus/mpq82d00.c          | 2 +-
+ drivers/hwmon/pmbus/mpq8646.c           | 2 +-
+ drivers/hwmon/pmbus/mpq8785.c           | 2 +-
+ drivers/hwmon/pmbus/pm6764tr.c          | 3 ++-
+ drivers/hwmon/pmbus/stef48h28.c         | 3 ++-
+ drivers/hwmon/pmbus/tda38640.c          | 2 +-
+ drivers/hwmon/pmbus/tps53679.c          | 2 +-
+ drivers/hwmon/pmbus/tps546d24.c         | 2 +-
+ drivers/hwmon/pmbus/ucd9000.c           | 2 +-
+ drivers/hwmon/pmbus/ucd9200.c           | 2 +-
+ drivers/hwmon/pmbus/xdpe12284.c         | 2 +-
+ drivers/hwmon/pmbus/xdpe152c4.c         | 2 +-
+ drivers/hwmon/pmbus/xdpe1a2g7b.c        | 2 +-
+ drivers/hwmon/pt5161l.c                 | 2 +-
+ drivers/hwmon/stts751.c                 | 2 +-
+ drivers/hwmon/tmp103.c                  | 2 +-
+ drivers/hwmon/tmp401.c                  | 2 +-
+ drivers/hwmon/tmp421.c                  | 2 +-
+ drivers/hwmon/tmp464.c                  | 2 +-
+ drivers/hwmon/tps23861.c                | 2 +-
+ drivers/hwmon/tsc1641.c                 | 2 +-
+ drivers/hwmon/w83773g.c                 | 2 +-
+ 62 files changed, 65 insertions(+), 62 deletions(-)
 
-> diff --git a/drivers/platform/x86/tuxedo/nbxx/Kconfig b/drivers/platform/=
-x86/tuxedo/nbxx/Kconfig
-> new file mode 100644
-> index 0000000000000..4d0c4967674a9
-> --- /dev/null
-> +++ b/drivers/platform/x86/tuxedo/nbxx/Kconfig
-> @@ -0,0 +1,15 @@
-> +# SPDX-License-Identifier: GPL-2.0-or-later
-> +#
-> +# TUXEDO TUXI PLATFORM DRIVERS
-> +#
-> +
-> +config TUXEDO_NBXX_ACPI_TUXI
-> +	tristate "TUXEDO TUXI ACPI HWMON Driver"
-> +	depends on ACPI
-> +	depends on HWMON
+-- 
+2.53.0
 
-[Severity: Low]
-Should this driver live under drivers/hwmon/ rather than
-drivers/platform/x86/?
-
-Hardware monitoring and fan control is the driver's sole function (it only
-registers an hwmon device via devm_hwmon_device_register_with_info()), and
-MAINTAINERS routes its documentation solely through platform-driver-x86.  N=
-ew
-hwmon drivers belong in drivers/hwmon/ so they follow subsystem layering and
-hwmon maintainer review; if non-hwmon functions are added later, the hwmon
-part can be an auxiliary device driver in drivers/hwmon/.
-
-> diff --git a/drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c b/drivers/platf=
-orm/x86/tuxedo/nbxx/acpi_tuxi.c
-> new file mode 100644
-> index 0000000000000..8fed7425513ce
-> --- /dev/null
-> +++ b/drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c
-
-[ ... ]
-
-> +#include <linux/devm-helpers.h>
-> +#include <linux/err.h>
-> +#include <linux/hwmon.h>
-> +#include <linux/init.h>
-> +#include <linux/jiffies.h>
-> +#include <linux/limits.h>
-> +#include <linux/minmax.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-
-[Severity: Low]
-This file has several unused definitions that can be dropped: the includes
-linux/devm-helpers.h, linux/init.h, and linux/mutex.h, enum
-tuxi_tfan_fan_type, and TUXI_TFAN_METHOD_GET_FAN_MODE.
-
-[ ... ]
-
-> +static void tuxi_sg_periodic_work(struct work_struct *work)
-> +{
-> +	struct tuxi_drv_data *data =3D container_of(work, struct tuxi_drv_data,=
- sg_work.work);
-> +	unsigned int i, k;
-> +	int ret;
-> +
-> +	guard(hwmon_lock)(data->hwm_dev);
-
-[ ... ]
-
-> +	for (i =3D 0; i < data->fan_count; i++) {
-> +		for (k =3D 0; k < 3; k++) {
-> +			/* Reapply requested duty cycle with the new min_duty. */
-> +			ret =3D tuxi_sg_write_duty(data, i, data->req_duty[i], false);
-> +
-> +			if (!ret)
-> +				break;
-> +
-> +			dev_warn_ratelimited(data->dev,
-> +					     "Failed to write pwm duty cycle from safeguard\n");
-> +			msleep(20);
-> +		}
-> +
-> +		/* Writing the new pwm duty failed. Let the EC take over for safety. */
-> +		if (ret) {
-> +			dev_crit(data->dev,
-> +				 "Failed to write pwm duty cycle, falling back to auto mode\n");
-> +
-> +			/*
-> +			 * Don't return here. If bailing worked, the next iteration
-> +			 * will cancel the work. If not, keep the safeguard alive in
-> +			 * the hope it will be able to write to the device eventually.
-> +			 */
-> +			tuxi_sg_bail_to_auto_mode(data);
-> +		}
-> +	}
-> +
-> +	schedule_delayed_work(&data->sg_work, msecs_to_jiffies(TUXI_SAFEGUARD_P=
-ERIOD));
-> +}
-
-[Severity: Medium]
-Should this break out of the fan loop after tuxi_sg_bail_to_auto_mode(data)?
-
-Without a break, the loop continues to the remaining fans and keeps sending
-manual-mode SSPD writes even after the EC was switched to auto mode.  On
-persistent ACPI errors, each remaining fan also repeats up to 120 ms of
-msleep(20) retries while holding hwmon_lock, blocking hwmon sysfs operations
-and stalling cancel_delayed_work_sync() during suspend or teardown.
-
-In addition, schedule_delayed_work() runs unconditionally even when bailing
-to auto mode succeeded and cleared data->fan_mode_is_manual; guarding it wi=
-th
-if (data->fan_mode_is_manual) avoids the extra wakeup.
-
-[ ... ]
-
-> +	case hwmon_temp:
-> +		if (attr !=3D hwmon_temp_input)
-> +			return -EOPNOTSUPP;
-> +
-> +		ret =3D tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_TEMP,
-> +				      channel, &retval);
-> +
-> +		/* TUXI uses 273=C2=B0C as constant for temperature conversions. */
-> +		retval =3D deci_kelvin_to_millicelsius_with_offset(retval, 273000);
-> +		break;
-
-[ ... ]
-
-> +	if (!ret)
-> +		*val =3D clamp(retval, 0, LONG_MAX);
-
-[Severity: Low]
-Can clamp(retval, 0, LONG_MAX) corrupt valid negative temperatures?
-
-hwmon tempN_input values are signed millidegrees Celsius, so clamping the
-lower bound to 0 turns any sub-zero GTMP reading (below 2730 decikelvin) in=
-to
-0 mC instead of preserving negative values.
-
-Unlike tuxi_sg_calc_min_duty(), this path also passes raw 64-bit retval to
-deci_kelvin_to_millicelsius_with_offset(long, long) without checking ret or
-bounding retval, risking 32-bit truncation and signed multiplication overfl=
-ow
-before the clamp runs.  Similarly, tuxi_eval_int() aliases unsigned long lo=
-ng
-from acpi_evaluate_integer() into signed long long data, turning values abo=
-ve
-LLONG_MAX negative so they clamp to 0 instead of LONG_MAX.
-
-[ ... ]
-
-> +			/* Write last requested duty cycle. */
-> +			for (i =3D 0; i < data->fan_count; ++i) {
-> +				ret =3D tuxi_sg_write_duty(data, i, data->req_duty[i], true);
-
-[Severity: Medium]
-Does enabling manual mode via pwm1_enable abruptly stop unwritten fans?
-
-data->req_duty[] is zero-initialized by devm_kzalloc() and never populated
-from GSPD during probe.  If userspace writes 1 to pwm1_enable before writing
-every pwmN attribute, this loop writes 0 duty cycle to each unwritten fan a=
-nd
-turns off running fans whenever temperatures are below the 70 C safeguard
-threshold.
-
-> +				if (ret) {
-> +					/* Try to reset fan mode. */
-> +					if (!tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE,
-> +							     TUXI_TFAN_FAN_MODE_AUTO))
-> +						data->fan_mode_is_manual =3D false;
-> +
-> +					break;
-> +				}
-> +			}
-> +
-> +			/* The safeguard disables itself automatically in auto mode. */
-> +			schedule_delayed_work(&data->sg_work,
-> +					      msecs_to_jiffies(TUXI_SAFEGUARD_PERIOD));
-
-[Severity: Medium]
-Can data->curr_duty[] remain stale after a mid-loop SSPD failure and defeat
-the safeguard for the remaining fans?
-
-data->curr_duty[] is not invalidated when switching to auto mode or
-suspending.  If tuxi_sg_write_duty() fails mid-loop here or in tuxi_resume()
-and resetting the EC to auto mode also fails, the remaining fans are never
-written to the EC, yet later tuxi_sg_periodic_work() runs call
-tuxi_sg_write_duty() with force=3Dfalse and skip SSPD whenever new_duty mat=
-ches
-the stale data->curr_duty[i].
-
-Invalidating curr_duty[] on auto-mode and suspend transitions (or tracking a
-dirty mask cleared only after a successful SSPD write) would prevent this.
-Also, schedule_delayed_work() above runs even when the auto-mode reset
-succeeded and cleared data->fan_mode_is_manual.
-
-[ ... ]
-
-> +	INIT_DELAYED_WORK(&data->sg_work, tuxi_sg_periodic_work);
-> +
-> +	data->hwm_dev =3D devm_hwmon_device_register_with_info(&pdev->dev, "tux=
-edo_nbxx_acpi_tuxi",
-> +							     data, &tuxi_hwminfo, NULL);
-> +
-> +	if (IS_ERR(data->hwm_dev))
-> +		return PTR_ERR(data->hwm_dev);
-> +
-> +	return devm_add_action_or_reset(&pdev->dev, tuxi_start_teardown, data);
-> +}
-
-[Severity: Medium]
-Can a concurrent sysfs write to pwm1_enable race with probe and trigger a
-use-after-free or NULL pointer dereference in tuxi_sg_periodic_work()?
-
-devm_hwmon_device_register_with_info() exposes writable sysfs attributes in
-device_add_attrs() before device_add() completes, before data->hwm_dev is
-assigned, and before tuxi_start_teardown is registered.  Because
-data->teardown_active starts as false, a userspace writer can schedule
-data->sg_work during registration:
-
-CPU0                                    CPU1
-tuxi_hwmon_init()
-  devm_hwmon_device_register_with_info()
-    device_add()
-      device_add_attrs()
-                                        hwmon_attr_store() (pwm1_enable=3D1)
-                                          tuxi_hwm_write()
-                                            schedule_delayed_work(&sg_work)
-      bus_add_device() -> fails
-  return PTR_ERR(data->hwm_dev)
-devres frees data
-                                        tuxi_sg_periodic_work()
-                                          hwmon_lock(data->hwm_dev)
-                                            <-- use-after-free / ERR_PTR
-
-Even when registration succeeds, tuxi_sg_periodic_work() reads data->hwm_dev
-without synchronization, risking a NULL pointer dereference in hwmon_lock()
-if it runs before probe stores data->hwm_dev.  Setting data->teardown_active
-to true before registering the hwmon device and clearing it under
-hwmon_lock(data->hwm_dev) after devm_add_action_or_reset() would close both
-windows.
-
-[ ... ]
-
-> +static int tuxi_suspend(struct device *dev)
-> +{
-> +	struct tuxi_drv_data *data =3D dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	cancel_delayed_work_sync(&data->sg_work);
-> +	guard(hwmon_lock)(data->hwm_dev);
-> +
-> +	ret =3D tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, TUXI_TFAN_=
-FAN_MODE_AUTO);
-> +	if (ret)
-> +		tuxi_sg_bail_to_auto_mode(data);
-> +
-> +	return 0;
-> +}
-> +
-> +static int tuxi_resume(struct device *dev)
-> +{
-> +	struct tuxi_drv_data *data;
-> +	int ret, i;
-> +
-> +	data =3D dev_get_drvdata(dev);
-> +	guard(hwmon_lock)(data->hwm_dev);
-> +
-> +	/* Restore state. */
-> +	ret =3D tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, data->fan_=
-mode_is_manual);
-> +
-> +	if (ret)
-> +		tuxi_sg_bail_to_auto_mode(data);
-> +
-> +	if (data->fan_mode_is_manual) {
-> +		tuxi_sg_calc_min_duty(data);
-> +		for (i =3D 0; i < data->fan_count; i++) {
-> +			ret =3D tuxi_sg_write_duty(data, i, data->req_duty[i], true);
-> +			if (ret) {
-> +				dev_warn(data->dev, "Failed to restore pwm duty cycles\n");
-> +				tuxi_sg_bail_to_auto_mode(data);
-> +				break;
-> +			}
-> +		}
-> +
-> +		schedule_delayed_work(&data->sg_work, msecs_to_jiffies(TUXI_SAFEGUARD_=
-PERIOD));
-> +	}
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can ACPI errors in tuxi_suspend() and tuxi_resume() desynchronize
-data->fan_mode_is_manual from EC state or return a stale error?
-
-In tuxi_resume(), if restoring SET_FAN_MODE to manual fails and
-tuxi_sg_bail_to_auto_mode() also fails, data->fan_mode_is_manual stays true
-and execution falls through into the manual duty-restore loop, sending SSPD
-writes while the EC is still in auto mode.  If those writes succeed, ret is
-overwritten with 0 and tuxi_resume() reports success with driver state out =
-of
-sync with hardware.
-
-Conversely, if SET_FAN_MODE or tuxi_sg_write_duty() fails and
-tuxi_sg_bail_to_auto_mode() succeeds, tuxi_resume() still returns the stale
--EIO to the PM core, and on duty-restore failure still schedules sg_work.
-
-In tuxi_suspend(), if the first SET_FAN_MODE(AUTO) fails transiently and
-tuxi_sg_bail_to_auto_mode() succeeds on retry, tuxi_sg_bail_to_auto_mode()
-clears data->fan_mode_is_manual, silently discarding the saved manual mode
-that tuxi_resume() is meant to restore.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-tuxi-v5=
--1-ae4acc714825@tuxedocomputers.com?part=3D1
