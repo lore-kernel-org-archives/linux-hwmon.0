@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797845892;
-	b=QDGtO/ffHExd0XiQjRVA3N4QRqd4PLeIuw+HQeF11Fds2zpif0NTqnJrWXYuTcccgaaf
-	 bcbh507HD7iL0eo9OyegOo69rp1uNiPlfajK+REDmXSO3STnQXp6a/yOwStI9d8dxe/bU
-	 owBJ9VyPSLS3oWgcbOV493W/9pUc53yvhlxHeUZuouRDiUZRaW1sDvTRk0hMYZ9aQQOoo
-	 BTlEBIFjptnNCORA7+wElFoSZ3EaBQZ93UObNQpKxHP/YncnWUWviGAFggKcX965feRm+
-	 U/5G3x1pRs9/I8enY9cMSsbAOLEgFeG+wtPV6yxJcTSWZjNoqK5jZ8sv05ng2VVEjqQ==
+	t=1797845948;
+	b=ta0dvmbthjhPEm2R1uAvsvoj7mTWMH9OR73NXsC8gZujMQ4TnG4FCYQsruwEfD90EAZO
+	 DBzr6TqJUoZz4XxqAVPaGSss3v2RwUztdnsgoCxqCth0wGVeU/o8egv1p7+HjYcXcYzFL
+	 9qkkLJ4VkeCW7S72IfmrmXPcqAf19CKIy0M4cw5IVV4K3TIVs4a/aFJ/b9QgWVACL5Jxj
+	 ga5ZMschhjGRDyJ2i3eORLhz2wO6ccGxgru4MS/WOYNnI+YFr9eG2jEolzSaZrFliRsDH
+	 /UxxlCBULTNRcMcGDmPyGmHNQ8gcm65PSl1DDSR5x4IAd3wmXpYLxy/gw+xfBJX3Ncw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845948;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=wrHOIYE6yYDEdpUna5FVW8+ipHvkmtvC1oYoEl9l1H0=;
-	b=lK9r7DGE8aITxpdoPIgu7VgO39znE1s9irIdafT7x7hwpV79oOo7kjApDSrVgCJOZSeU
-	 2EEOV4YWqsWU4eaChUGkKAsTXO5HoSPyXAbnKVtJp64nYKmqJXd9B2wYf60saruXqiZc+
-	 Cgh+9r/Fg5gNRoPgA+JUroBR3AHI1Jr27ZuijfQN2hqddGxoCXfFd7+myT0YEtRNOEIuv
-	 IiYMnq0bBYgrQF14WkRdxnwKDw+ckbHNabtn/T8aNp3m+gnVliBy4s3KQzHic7V3WGO5a
-	 /iTlnrNNZteVZtkrnesBaKosQ+ew8E9U2IcyRkJWh2QAWp/ENm3Xl5XhGvM4BzsZgLQ==
+	bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=;
+	b=xU+ay7egErJ6E+KihQye13EaQXQiF6ilbwchs3cSlnqa7nh6zXx73S5kWbbRSlZqd1T9
+	 YTG+TJubVylbSspvBUprQudDo+qp98oNcjA816HFdd6qMh38Y134p7xtrhPPuqwE68Aaz
+	 ToqFd0ozYp6Kl0vY4TePJ5uvScNNot49Fex+224/XANtydrB8KzqKCOL4LBRIn7sCSE/Q
+	 NpBOod8LfYkAxSzmxvmNx7tzBF5QIeSq+/S0qfNlE5OVsEZYtQIXxyduBDGnXsrtWtZId
+	 RLESqkEa2xxNr75xy8oLDjhdTTU570ZCnIogOFVDSsWJKTE3Xnf5MDkG2wVVlyzw6yw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bmak.me;
 	spf=pass smtp.mailfrom=bmak.me;
-	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=eO+c9022;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.109
-Received: from sender5-pp-e109.zoho.com (sender5-pp-e109.zoho.com [165.173.182.109])
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b="NIY/J0qk";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.108
+Received: from sender5-pp-e108.zoho.com (sender5-pp-e108.zoho.com [165.173.182.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FE2F606A31A;
-	Mon, 21 Dec 2026 09:38:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FE2F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717FE606A31A;
+	Mon, 21 Dec 2026 09:39:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717FE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=eO+c9022
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NIY/J0qk
 ARC-Seal: i=1; a=rsa-sha256; t=1797845387; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=OyZJHvsCAknEfxnt6emOyH8K4fBScooJ0rnOfQHDpQnJMUjzovpBoFWwt3UoKzhd/qOBFAxcEZg31vjuSyxx1JoLmnn/hwbL7adr3k4zCewQP6NOEr5zE2TA/llkxUf7nldNOmrgveNGrjaFjEiZqXsJ5185XBko1qVGqZPI1tE=
+	b=F9BzRDHivcty+azzPWxNKVYJeNHQNRBpSW9wIaHqdMX/TfefTjs6Erh0kZ/J6iBN9S1XhnXU2IjwwLscYPKri7pcRFVV1uyf2rLDkwAOkag2ikn3v6ipcylb30JeaXDk924vCSVwRn1965oeBIAyFtNoqIIHQQs1rmYlIpQm41s=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
 	t=1797845387; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=wrHOIYE6yYDEdpUna5FVW8+ipHvkmtvC1oYoEl9l1H0=; 
-	b=eCfqqawJWy420guxQn0+eKYXuKy2hdkKqBcPSFtKoyDsVJ5755pmSEy3u3Nx+wasSocEjimaE6fyS9klKSne4seRc7o+9G+sKOasDKb6ssxdrWivIDEQMM20nKIQKInQtxKL29zL5nc+CGExsrikUosl7ISuh3lrliLPRFOyNmQ=
+	bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=; 
+	b=ezV6dBv0OxHp5Y3CRdieZ+7DmlDCUhVqPuisL/iPr/r9KpvHUJw3GtXK9vbNK4qtDkne5upPZfIql2MXVWXUmBS1VlgKUIr18cEtUCGahnYWFBiAwzG3qwWSd3JoLKG2UtxmXszFycOXthOS3+nlDXlLBU1qtSpWSKw2sNs37lQ=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=bmak.me;
 	spf=pass  smtp.mailfrom=brian@bmak.me;
 	dmarc=pass header.from=<brian@bmak.me>
-DKIM-Signature: a=rsa-sha256; b=eO+c90225GDwS1y2fFnu/T5LIwcvhroarzMXR90al9TTAAv4zNMfxje8kFfJ/ziXeI+codkyVxOFBEGCZPCJIC+/6RqjcrbeKmAFYvXKZm9uErQNXMdV3fuioCgGWQIqppKvHph4aHxMx5mkzKxo5DnveHWCaPPgklZt+oF7Y7I=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=wrHOIYE6yYDEdpUna5FVW8+ipHvkmtvC1oYoEl9l1H0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797845385720698.3499621756433;
-	Mon, 21 Dec 2026 01:29:45 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=NIY/J0qkfUZMsllQXM3h5+vSQOp6vk3bz1bCqyMoCU/0AW2q4s9vCnELNgz6i9aOFkPtRiT2gprTFyR23E9IRcjAktKjOtz/6vUqTLvxIDGY/6qyik+t7aE1Bdg8M6Ma2+B9iFJpB2G56rqGcPBoYvqhBU/epAXyrkeONwIiCjY=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=EkLQutmnsMj2l2M97uNK8IOxB1sySoHPcYhfpNP+7i8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17978453865131007.189795171161;
+	Mon, 21 Dec 2026 01:29:46 -0800 (PST)
 From: Brian Mak <brian@bmak.me>
 To: Guenter Roeck <linux@roeck-us.net>,
 	Jean Delvare <jdelvare@suse.com>
@@ -58,9 +58,9 @@ Cc: linux-hwmon@vger.kernel.org,
 	Randy Dunlap <rdunlap@infradead.org>,
 	Frank Crawford <frank@crawford.emu.id.au>,
 	Brian Mak <brian@bmak.me>
-Subject: [PATCH 8/9] hwmon: (it87) Enable low limits of temp1 to temp4 on IT8696E
-Date: Mon, 21 Dec 2026 01:28:28 -0800
-Message-ID: <20261221092829.1053733-9-brian@bmak.me>
+Subject: [PATCH 9/9] hwmon: (it87) Restore limits and settings after resume
+Date: Mon, 21 Dec 2026 01:28:29 -0800
+Message-ID: <20261221092829.1053733-10-brian@bmak.me>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221092829.1053733-1-brian@bmak.me>
 References: <20261221092829.1053733-1-brian@bmak.me>
@@ -76,140 +76,165 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-ZohoMailClient: External
 
-Low temperature limits do not trigger alarms on the IT8696E unless they
-are enabled in register 0x0c. Bits 3, 6, and 7 enable the low limits of
-temp1, temp2, and temp3. The datasheets of older chips, such as the
-IT8728F, describe these bits as "Enhanced Interrupt Mode Enable". With
-these bits set, an alarm is triggered if a temperature is above its high
-limit or below its low limit. Bit 0 does the same for temp4.
+Some systems reset the chip during suspend, which loses the limits and beep
+settings set by the user. This was seen with IT8696E on a Gigabyte Z890
+AORUS ELITE WIFI7, where the limits and beep settings are back at their
+defaults after resume from S3.
 
-There is no datasheet for the IT8696E. This was found by setting each bit
-on a Gigabyte Z890 AORUS ELITE WIFI7, where none of them is set by default.
-No such bit is known for temp5 and temp6.
+Refresh the cached register values before suspend, and write the voltage,
+fan, and temperature limits, the temperature offsets, and the beep settings
+back on resume. On chips with fan clock dividers, restore those as well,
+since the fan limits depend on them.
 
-Add a feature flag for chips which need this, and set the bits when the
-driver is loaded and on resume. Only set the flag for the IT8696E, since
-this was not verified on other chips.
+Do not restore the fan control settings, since the BIOS can set its own
+values. On this board, it sets its own fan curves again before the driver
+resumes. The nct6775 and w83627ehf drivers do not restore fan control
+either.
 
-The low limits default to 127 C, which would trigger constant alarms once
-the bits are set. Change such limits to -128 C first, so there is no alarm
-until the user sets a limit. Do not use 0 C, since disconnected sensors can
-report negative temperatures, such as -55 C, and would trigger constant
-alarms.
+This applies to all chips supported by the driver, but has only been tested
+on IT8696E. If the chip was not reset, the same values are written again.
 
 Signed-off-by: Brian Mak <brian@bmak.me>
 ---
- Documentation/hwmon/it87.rst |  5 ++++-
- drivers/hwmon/it87.c         | 38 +++++++++++++++++++++++++++++++++++-
- 2 files changed, 41 insertions(+), 2 deletions(-)
+ drivers/hwmon/it87.c | 83 ++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 73 insertions(+), 10 deletions(-)
 
-diff --git a/Documentation/hwmon/it87.rst b/Documentation/hwmon/it87.rst
-index 9ff09ec5821c..15520559834e 100644
---- a/Documentation/hwmon/it87.rst
-+++ b/Documentation/hwmon/it87.rst
-@@ -351,7 +351,10 @@ currently implemented by the driver.
- 
- Temperatures are measured in degrees Celsius. An alarm is triggered once
- when the Overtemperature Shutdown limit is crossed. On the IT8696E, negative
--values do not work for temp5_max.
-+values do not work for temp5_max. On this chip, an alarm is also triggered if
-+temp1, temp2, temp3, or temp4 is below its minimum limit. The driver changes
-+the default of these limits to -128 C, which effectively disables them. The
-+minimum limits of temp5 and temp6 have no effect.
- 
- Fan rotation speeds are reported in RPM (rotations per minute). An alarm is
- triggered if the rotation speed has dropped below a programmable limit. When
 diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-index 5323bfda0bc2..ecb22f9b0f52 100644
+index ecb22f9b0f52..097bf02afb9c 100644
 --- a/drivers/hwmon/it87.c
 +++ b/drivers/hwmon/it87.c
-@@ -260,6 +260,13 @@ static bool fix_pwm_polarity;
- #define IT87_REG_FAN_DIV       0x0b
- #define IT87_REG_FAN_16BIT     0x0c
+@@ -1827,6 +1827,18 @@ static ssize_t set_fan(struct device *dev, struct device_attribute *attr,
+ 	return count;
+ }
  
-+/*
-+ * IT87_REG_FAN_16BIT bits which enable the low limits of temp1 to temp4 on
-+ * IT8696E. Older chips do not use bit 0 for temp4. On them, bits 0 to 2 are
-+ * reserved, or select 16-bit mode for fan1 to fan3.
-+ */
-+static const u8 IT87_TEMP_LOW_ENABLE[] = { BIT(3), BIT(6), BIT(7), BIT(0) };
++static void it87_write_fan_div(struct it87_data *data)
++{
++	u8 val;
 +
- /*
-  * Monitors:
-  * - up to 13 voltage (0 to 7, battery, avcc, 10 to 12)
-@@ -375,6 +382,7 @@ struct it87_devices {
- #define FEAT_NEW_TEMPMAP	BIT(24)	/* PWM uses extended temp map */
- #define FEAT_11MV_ADC		BIT(25)
- #define FEAT_MMIO		BIT(26)	/* Chip supports MMIO */
-+#define FEAT_TEMP_LOW_ENABLE	BIT(27)	/* Low limits of temp1-4 need enable */
++	val = it87_read_value(data, IT87_REG_FAN_DIV) & 0x80;
++	val |= (data->fan_div[0] & 0x07);
++	val |= (data->fan_div[1] & 0x07) << 3;
++	if (data->fan_div[2] == 3)
++		val |= 0x1 << 6;
++	it87_write_value(data, IT87_REG_FAN_DIV, val);
++}
++
+ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
+ 			   const char *buf, size_t count)
+ {
+@@ -1835,7 +1847,6 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
+ 	int nr = sensor_attr->index;
+ 	unsigned long val;
+ 	int min, err;
+-	u8 old;
  
- static const struct it87_devices it87_devices[] = {
- 	[it87] = {
-@@ -665,7 +673,7 @@ static const struct it87_devices it87_devices[] = {
- 		.features = FEAT_NEWER_AUTOPWM | FEAT_12MV_ADC | FEAT_16BIT_FANS
- 		  | FEAT_TEMP_OFFSET | FEAT_SIX_FANS | FEAT_IN7_INTERNAL
- 		  | FEAT_SIX_PWM | FEAT_PWM_FREQ2 | FEAT_SIX_TEMP | FEAT_AVCC3
--		  | FEAT_NEW_TEMPMAP | FEAT_MMIO,
-+		  | FEAT_NEW_TEMPMAP | FEAT_MMIO | FEAT_TEMP_LOW_ENABLE,
- 		.reg_pwm = IT87_REG_PWM,
- 		.num_temp_map = 7,
- 		.num_temp_limit = 6,
-@@ -725,6 +733,8 @@ static const struct it87_devices it87_devices[] = {
- #define has_fanctl_onoff(data)	((data)->features & FEAT_FANCTL_ONOFF)
- #define has_new_tempmap(data)	((data)->features & FEAT_NEW_TEMPMAP)
- #define has_mmio(data)		((data)->features & FEAT_MMIO)
-+#define has_temp_low_enable(data) \
-+				((data)->features & FEAT_TEMP_LOW_ENABLE)
+ 	if (kstrtoul(buf, 10, &val) < 0)
+ 		return -EINVAL;
+@@ -1844,8 +1855,6 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
  
- struct it87_sio_data {
- 	int sioaddr;
-@@ -3815,6 +3825,30 @@ static void it87_check_limit_regs(struct it87_data *data)
+-	old = it87_read_value(data, IT87_REG_FAN_DIV);
+-
+ 	/* Save fan min limit */
+ 	min = FAN_FROM_REG(data->fan[nr][1], DIV_FROM_REG(data->fan_div[nr]));
+ 
+@@ -1860,12 +1869,7 @@ static ssize_t set_fan_div(struct device *dev, struct device_attribute *attr,
+ 		else
+ 			data->fan_div[nr] = 3;
  	}
+-	val = old & 0x80;
+-	val |= (data->fan_div[0] & 0x07);
+-	val |= (data->fan_div[1] & 0x07) << 3;
+-	if (data->fan_div[2] == 3)
+-		val |= 0x1 << 6;
+-	it87_write_value(data, IT87_REG_FAN_DIV, val);
++	it87_write_fan_div(data);
+ 
+ 	/* Restore fan min limit */
+ 	data->fan[nr][1] = FAN_TO_REG(min, DIV_FROM_REG(data->fan_div[nr]));
+@@ -4256,6 +4260,61 @@ static void it87_resume_sio(struct platform_device *pdev)
+ 	superio_exit(data->sioaddr, has_noconf(data));
  }
  
 +/*
-+ * On some chips, low temperature limits only trigger alarms if this is enabled.
-+ * The limits default to 127 C, which would then always trigger an alarm. Change
-+ * such limits to -128 C, which no reading can be below, before enabling them.
++ * The chip can be reset during suspend. Restore the limits, temperature
++ * offsets, and beep settings from before. Do not restore the fan control
++ * settings, since the BIOS can set its own values before the driver resumes.
 + */
-+static void it87_enable_temp_low_limits(struct it87_data *data)
++static void it87_restore_settings(struct it87_data *data)
 +{
-+	int i, reg;
-+	u8 enable = 0;
++	int i;
++	u8 reg;
 +
-+	if (!has_temp_low_enable(data))
-+		return;
-+
-+	for (i = 0; i < ARRAY_SIZE(IT87_TEMP_LOW_ENABLE); i++) {
-+		reg = it87_read_value(data, IT87_REG_TEMP_LOW[i]);
-+		if (reg == 0x7f)
-+			it87_write_value(data, IT87_REG_TEMP_LOW[i], 0x80);
-+		enable |= IT87_TEMP_LOW_ENABLE[i];
++	for (i = 0; i < NUM_VIN_LIMIT; i++) {
++		if (!(data->has_in & BIT(i)))
++			continue;
++		it87_write_value(data, IT87_REG_VIN_MIN(i), data->in[i][1]);
++		it87_write_value(data, IT87_REG_VIN_MAX(i), data->in[i][2]);
 +	}
 +
-+	reg = it87_read_value(data, IT87_REG_FAN_16BIT);
-+	it87_write_value(data, IT87_REG_FAN_16BIT, reg | enable);
++	/* The fan limits depend on the clock dividers of older chips */
++	if ((data->has_fan & 0x07) && !has_16bit_fans(data))
++		it87_write_fan_div(data);
++
++	for (i = 0; i < NUM_FAN; i++) {
++		if (!(data->has_fan & BIT(i)))
++			continue;
++		it87_write_value(data, IT87_REG_FAN_MIN[i],
++				 data->fan[i][1] & 0xff);
++		if (has_16bit_fans(data))
++			it87_write_value(data, IT87_REG_FANX_MIN[i],
++					 data->fan[i][1] >> 8);
++	}
++
++	/* Bit 7 enables writing the temperature offsets */
++	reg = it87_read_value(data, IT87_REG_BEEP_ENABLE) & ~0x87;
++	it87_write_value(data, IT87_REG_BEEP_ENABLE,
++			 reg | (data->beeps & 0x87));
++
++	for (i = 0; i < data->num_temp_limit; i++) {
++		if (!(data->has_temp & BIT(i)))
++			continue;
++		it87_write_value(data, IT87_REG_TEMP_LOW[i], data->temp[i][1]);
++		it87_write_value(data, IT87_REG_TEMP_HIGH[i], data->temp[i][2]);
++		if (has_temp_offset(data) && (data->beeps & 0x80))
++			it87_write_value(data, IT87_REG_TEMP_OFFSET[i],
++					 data->temp[i][3]);
++	}
 +}
 +
- /* Check if voltage monitors are reset manually or by some reason */
- static void it87_check_voltage_monitors_reset(struct it87_data *data)
++static int it87_suspend(struct device *dev)
++{
++	/* Update the settings to restore on resume, see it87_resume() */
++	it87_update_device(dev);
++
++	return 0;
++}
++
+ static int it87_resume(struct device *dev)
  {
-@@ -3899,6 +3933,7 @@ static void it87_init_device(struct platform_device *pdev)
- 	}
- 
- 	it87_check_limit_regs(data);
-+	it87_enable_temp_low_limits(data);
- 
- 	/*
- 	 * Temperature channels are not forcibly enabled, as they can be
-@@ -4235,6 +4270,7 @@ static int it87_resume(struct device *dev)
- 
- 	it87_check_pwm(dev);
- 	it87_check_limit_regs(data);
-+	it87_enable_temp_low_limits(data);
- 	it87_check_voltage_monitors_reset(data);
+ 	struct platform_device *pdev = to_platform_device(dev);
+@@ -4275,6 +4334,10 @@ static int it87_resume(struct device *dev)
  	it87_check_tachometers_reset(pdev);
  	it87_check_tachometers_16bit_mode(pdev);
+ 
++	/* Without valid data, there is nothing to restore */
++	if (data->valid)
++		it87_restore_settings(data);
++
+ 	it87_start_monitoring(data);
+ 
+ 	/* force update */
+@@ -4287,7 +4350,7 @@ static int it87_resume(struct device *dev)
+ 	return 0;
+ }
+ 
+-static DEFINE_SIMPLE_DEV_PM_OPS(it87_dev_pm_ops, NULL, it87_resume);
++static DEFINE_SIMPLE_DEV_PM_OPS(it87_dev_pm_ops, it87_suspend, it87_resume);
+ 
+ static struct platform_driver it87_driver = {
+ 	.driver = {
 -- 
 2.56.1
 
