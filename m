@@ -1,103 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797930536;
-	b=bqNpLINslIciZaVxntJVawF6ly0cMlORLd0iRWBil9ZoZsozbJln12x6XyzoX+TPGoOk
-	 YwVKefslz0+vgf36fyIsIMA3AK/XbnjEaB9lhB8Kpz5Q//4thzYnDcvAR8Ij90CCHaWNB
-	 vts0V7ZI9iOxlKnJkkIS5+xbMj1KOyaVfZDhML8zQ+ss9FVL6U6dvRaZB0mJ+VcTPcP5B
-	 QWSFtOzMrrXKdM6K2lDfVgxFp/x+c1VB28IaD52RQ7gy3P15Ypg/2W/DHU6hlrv34auw5
-	 Y/LkuElCQreOT2ILC/UsRV554v7tMWbzkTdLQJfQUdVZjRBOxJs5GIRwkUaWGgk/mew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797930536;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=da3GUpstboL6FFDmw0vN/nLLfsd2cyjd3WK2+L4/YLY=;
-	b=cuun1AjlgNKOjPhLiQ6RQCWu8h4Ljf6bzqOJr+D+iOZGeF4ooBgO+19FIBCtzzstNRzV
-	 heGWl8BSzcIyDzvS7BAvmm3H7IzESeC3f9Xh406MXW137t1+YlsbYB3VoIwloKVcdNWRF
-	 mZSfYMVgYOb6hwT79H3L84gNuWJcw4r/h0mPQiP0LVw/EMe1jhtAt7c/WC5d11OXIrOWo
-	 OiWr2705vtk2HakHEFLUDiG6DWDRPopXiQcXV4FVip6II2eICy/DLX44k1SUgRQy3hhdg
-	 nKYBtM3pHjEWZXbVG5ajxsaDIj7ydpYfGDEcZsyi+HUx3XlahDcFScIUGuDl512v8Hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDLT8xKN;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797937852;
+	b=zOPjJLUQDjvOZJ2GPuf/ZUwHDLwJoLMxspn252fQTxD/hQyVV90mlUhBpn+N3RTYIPBh
+	 zFGRMfOlLvH5ytZ90go/fbrjuH6I1Fl/1Lb+JQC4qKzHA2eoEWrgkiHMHvbW5jsQkQVjJ
+	 en6eGgzNod0DbYMLeZm5a4DtxqMx2/QRevNNFEeT8s5CjDbUfsPr5YF58WtLe6GRIC+BM
+	 PDKoW+h6A5X1Ek4tEZCUv+Y0FeIL5xy/X4t4KWhIz1OU5Zu6P6/7pDMC9VhDH+zDl8+zN
+	 tekOYHhg0Wxohs79i6KcBmNRSL9Q2K0X2xMyP6n4+j6PfE0T4s50D+s4AX2A643kzqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937852;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tpQvBOAjZTUVzKBvdvSBMKkSJxMeFdAricqA1ECWn+o=;
+	b=fVUpJ715EJvXrxAsLLHiVXuHhqA+d54TCT90IOjaD5QN4uglavZVgKKxy9zZEyxMH2fF
+	 iuVgloImoMGzXbHNSieJ9xLBrpw/taHFBosYVNUSnNoObWSb0TurKUl60OcKuS/Dp2b7u
+	 ZK1721TlElyGkVsPzgp+tQ1TmitJMQ4q29neT67So6FOa9DG8aTc39pMjxOv+9cmQScW1
+	 SVxfxNgPLC9Rw0DE+9teA1zXrPuyLU+UXiRWowMRY1J3hDQra3GQF+IxT/eWLiM0eJpLj
+	 HHgZcwHD58vsecaylij+lrUahj8zvseu5nuQRczj2pvC+yJel1AonJ6k7XawNhiU2tQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=p6ap7yS2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.53
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010053.outbound.protection.outlook.com [40.93.198.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DBF4606A31A
-	for <linux-hwmon@vger.kernel.org>; Tue, 22 Dec 2026 09:08:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DBF4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD38606A31A;
+	Tue, 22 Dec 2026 11:10:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD38606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tDLT8xKN
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8d1aec63541so228863b3a.3
-        for <linux-hwmon@vger.kernel.org>; Tue, 22 Dec 2026 01:08:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797930535; x=1798535335; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=da3GUpstboL6FFDmw0vN/nLLfsd2cyjd3WK2+L4/YLY=;
-        b=tDLT8xKNU6dkM0luV1ZXoUmVtdzMsmWsAAr0h60RApEN5jloM9S5leTZTmJfgQyMBF
-         BWl0/9TTmA6frUPikm9VQdco2MgzLiyKhD3J/cCxKP4BW1WyG7GkXl48JrJQh7bvUrdl
-         Y1FnO9ae7yXELGRApLMhwEiNZPnMRa2HNHr1k80GIC8xr+SIlM9GLEEAOIeAxiheY08l
-         fnnFvyAIi3/DwzQJb2qgtQdQoxosvRjBxDUKQROBjqRBAIiOjSS2yzBPxHSf7qMd0zI6
-         Wd+diVwYE3Iwg5EbE5QPZGK8Tn5sFb0eowmrg5gjjXnMe6kBV68E5fnz3FksCDx9w7cU
-         2REQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797930535; x=1798535335;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=da3GUpstboL6FFDmw0vN/nLLfsd2cyjd3WK2+L4/YLY=;
-        b=jGZZxabxrU0bn+ieVFT2roODo67ORmIxKmht+QowZvYSmHYs8eC3tPce45/Fd+5JbW
-         FlAQ3He2TCjaEhRyQgf+Q5bmvSBuPLj2fkdrUoMO87bxL9cPv62xaOcugE53goV0/vN6
-         aonmZvCn4OLZWaZ/oyeBbFz8bmZBri72k8XC4tRzlnGSQ503yfkRhRXNgqmGup1lFp4J
-         yE6cbqeZ/qYKhm8s1rZ20M9Q+Auzm8P7397NyDsED3tPVff/KmltLha90DfD2jvRXimW
-         76J9AOyNB2DNdc5sWImVOtzZCLy+KvRORfGtOKkLN7JlDw7KVnGQToeFR+tl0fx2ptld
-         vzBw==
-X-Forwarded-Encrypted: i=1; AL+hErGcgjMp18Q/JhXqYjIF8DaXBgvhqOA4UOVM6VaoFJj+OlCB4aCqkOR8Id29No2UIokpy0XkL029d7BHpA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHenT2ZAk7yjj1jQqCP60pW4iJuA5tWITBGevv41RLqSCueiQmF
-	r51K0rSMpUMzzLopQlWqEfU7x3QenslPDw6UKVQSxz8rcpaIFMfMtdmSdVo/+Q==
-X-Gm-Gg: AZFdTZfScCJ+skksvrTM8KDdkROU7Jn7wbocle9Rk4Y1PwDdToe9BQfRmKGuQ0JwBJl
-	nHaRe7YpmKxRhwTJuScxPXAgkHrlAzCaJ5Ue02m2ZYpw9sZT9ubrtdMeHmKszCZXsyo9IJuc+hv
-	yyw07Y8rImafq9aoOAPt40ujwZv2xA+xW/ZJ7GfIlFh1zc41qwO50x/o37gh0u5kCsntJAhX9TM
-	PJt9YAyyCxHjJgTbOt7+oQZRPeGjemlgNrb1urWBaEwMnWhm5dCvSyEFnjVFD7891VMBA/P7M/v
-	w1gffccQAODGMgiHix5+Vg+FlQxk9TAZ84GtD/pn17PP+jCKGAPliPYUA1jvmNheRwvZymjYLcU
-	C7gvIP4lNkSNu87S60kIwnLdJPOPMYM1UrMDM2Wq6zybLgG9/N7hp0lC206oHCS6oxHo97YsYiL
-	J+afib+mcQUJc1snnUpOLwAMb1js59d3EUG4HZh8WNfpaLSdAWsR/bgv9k+Fu8CQZNbMA+iXEaY
-	olZYCryJO+2cmBvOa8ixDf62UTByKh+m+PbAlE8KfCdlp/NxC/qJofuib+RVyoJHUGVcPZhQc8c
-	PHmOtCcdE1nqQ6O0CxMfsQf5uxRJ5jc40vxOVqVYRynbRdQ0sqOaf08kbX7wSKZ+OAgAOdWB1A5
-	yaKuLw5ZVDxF1u+mF
-X-Received: by 2002:a17:90a:f944:b0:3b9:b782:b6f5 with SMTP id 98e67ed59e1d1-3bbbb48d6a2mr1258290a91.25.1797930535155;
-        Tue, 22 Dec 2026 01:08:55 -0800 (PST)
-Received: from localhost ([2401:4900:1c2a:7122:b8eb:5770:4481:42a7])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm13899985a91.10.2026.12.22.01.08.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:08:54 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: Rong Zhang <i@rong.moe>
-Cc: Jia Ston <ston.jia@outlook.com>,
-	Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
-	Aditya Dash <mradityadash@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org
-Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
-Date: Tue, 22 Dec 2026 14:38:07 +0530
-Message-ID: <20261222090807.867688-1-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <05b977be4ac2fc4bfc4cacd53225ea56326fc5a4.camel@rong.moe>
-References: <179757393008.187073.10858116710642468145@outlook.com> <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe> <179761362567.524388.7867011146823368110@outlook.com> <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe> <CANw-i3mEg8V62-M0Has5BA3c4qLY1Pbc1KYcv7=++xs-ncx0Dw@mail.gmail.com> <05b977be4ac2fc4bfc4cacd53225ea56326fc5a4.camel@rong.moe>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=p6ap7yS2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zQqhOw1XeHhoNuSnmeQJCmWOXvGfRB9/FcJi3Ukt4eIKvRrt2M0Qf4HLd2kwZRJlJz4IfOe2QxwyVhDadFwAMWyKOKENhSD0ogzqWEz1VIzNCq2Qt+h3tg0C4a05RzFYo1F7HTLblEo+M7vbQ6ZXHuwt+Qm19TG15BVDv8YpDrcVXdm4bxJ6oLMPK172oM5Oo91UhGo2DX1gSyhsBSuUCIwqDi/zuaIWpR1AnTWKOq5aEmoX8XQv+UHTe4vRb7s/TbxD0trOjxDmrCjC/zjQWpW/nrNyXquaaXT8LclOPeJhkkNmpj3b2mZhwDeNXCTxK56Lh9McOWzXCga1fAAVPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tpQvBOAjZTUVzKBvdvSBMKkSJxMeFdAricqA1ECWn+o=;
+ b=bLESYLG1qmVdPbON+zEhot/TggukNAkrrRdwpCPSUyte49uLCxH73Bx1WJSKKYmsrsaDqI9+qDBaIF/wSAecoUD32GLC5NkOZHTv37ksHNz04d7fjtv6z/JXsmxESkAtsPSJtK1wrWXIBbJGXUEs6DqNaBgMIFw2wLo3f6yiKNivWVN3urVO3NuKZGDVjU/hG50rL4DDgsay/4p8Co2bQ57Web00vaGViFgIW2ITVYqd50rPktCtu7PRsr+MIhyF7xc1DdLJluPB5vuMK4IX39/xBJfjcCKnvqVG4M6ry3yAJCD2wTZkIHIOLzfM07LyM/BbTxICkuabNPItsmuiKQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tpQvBOAjZTUVzKBvdvSBMKkSJxMeFdAricqA1ECWn+o=;
+ b=p6ap7yS2sfd+zgTfm5YwQGfv/I4KF67a9dtUoYlslPUagwzhx7xK7BHkaaZgsfwuadwVxtFmDXCL4Hj1kif0gBA89FAjYtlXOysPcaIJRhjY5WQyEtp8XIM0iecqH7EA/+N5bDXac+YdiXO7uJkhgjtRzhkR4IVYhTl/AbUt8ko=
+Received: from CH5PR04CA0009.namprd04.prod.outlook.com (2603:10b6:610:1f4::15)
+ by MW4PR12MB7432.namprd12.prod.outlook.com (2603:10b6:303:22d::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 11:10:47 +0000
+Received: from CH01EPF000BE947.namprd02.prod.outlook.com
+ (2603:10b6:610:1f4:cafe::10) by CH5PR04CA0009.outlook.office365.com
+ (2603:10b6:610:1f4::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 11:10:47 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH01EPF000BE947.mail.protection.outlook.com (10.167.244.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 11:10:47 +0000
+Received: from dcsm-trdripper1.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 05:10:43 -0600
+From: Akshay Gupta <Akshay.Gupta@amd.com>
+To: <linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
+CC: <linux@roeck-us.net>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+	<conor+dt@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
+	<rdunlap@infradead.org>, <arnd@arndb.de>, <gregkh@linuxfoundation.org>,
+	<naveenkrishna.chatradhi@amd.com>, <Anand.Umarji@amd.com>, Akshay Gupta
+	<Akshay.Gupta@amd.com>
+Subject: [PATCH v2 0/4] misc: amd-sbi: add DIMM thermal sensors to sbrmi
+Date: Tue, 22 Dec 2026 16:40:08 +0530
+Message-ID: <20261222111012.35092-1-Akshay.Gupta@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -107,143 +108,114 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE947:EE_|MW4PR12MB7432:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8d1cc1d3-74d7-45fa-516d-08df601c3afe
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|11063799006|56012099006|6133799003|18002099003|261028144727099003|261026140227099003|261021123027099003|261026121527099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	QkIKm2rix+we2NnUzNOdAqc6xaJgKZJTUZKhyxjWNFTbJ5S5JsWI9YRbVh7LXkeWAwuUEl5xiRMjakRTRM6Qeqxk60oSRp2xjJaz/NKWmqZUpBzwapZkNdPBEHgx80jkc+fl04dUAIauZo3tt3kU5R8r/Ky0QmTagVqiNZQr7MopxrsSy2Md+o+T2hTzBwDgo5kUkk2AyV8PPxnx5c44mDd3OAGflrg2e6Ur+2U4WKDXv1sd94rvEIImX3FcGBIxe/XgOUwUPtAKbPABfb+4B5F9E1MmelQK5izXLxaKFEG7jyqT1XQ51/e3RkaijT/LHnIUBKh30TBSuDP3cE+lvq47uA/Jz6/n+fA8f8lAZnsLBNREOx9Tu2GrsDgA7MyMN4dwQHIAXhNUtfyyiZXDB4KQ3v1wMfK33UOjAf5pgGUJkV6sJMVz3OkrcfxlUqczFA1ZUzPXWAyKHUUIJild4WTdWBOISScjnvK4/sfS2cCReA60/gvdcJaAdFIkg+mpDUI89K/l1LxMM85BrCLaguKkml235J6gF5hXoW37ptVNOalKTs8QUkmIjO4xlj13poja+sJn1VaGFB/KIDyogYilPi9btbfJNjtTCntEkaLAjTcvq4z1trH1cSG0iACFWDCCEfiAl6mwW4xQfmvK61kwrNL94cS0ztSAFSGzgiN46VcNPalPWlaBzEm+iFxAy67HZn1UzPnC3oT4frqdsA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(11063799006)(56012099006)(6133799003)(18002099003)(261028144727099003)(261026140227099003)(261021123027099003)(261026121527099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	EsuXgRyGANDe+3qErPSGkipbu3i8iItzmlhudqeYdC3vNYTrhfTptErbUEvN+tQDihZFrXKZLirvHIWbvkFsX/VDrt/6p4Hyi5ha7tsXEFItu6Qb6dgvaWPlpYvoQpeOn3HyJda6JM4M0CxZrkvJ9pbHGPjYFVLKIjrpbL/JHBqlPfyzmXXI1GGLo0GQULUBmI5qm7QbOT9ABqjtS+XH/EPkvrtqHlznBasldExks9vtGtLvjoyML25dn1rfqJeVwVclsQKW0kQNzkhhtfkvguz61RyX4L10PHN+I6LFP/qPHZiFWbj2DV/6ICu2D2TfqcgWaucKbgL7ocBUP74SNWmEjMQmqJNzD4mM6mu6s/z8NnKmx+QAAWGt45r4quANBJYoDz/ouSk9aJx4Nny3lr+y1zuDUhVJyzCLC0j9W9Z5ohCdCadVQvjE5b5f4yxQ
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:10:47.4388
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d1cc1d3-74d7-45fa-516d-08df601c3afe
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH01EPF000BE947.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7432
 
-Hi all,
+The sbrmi hwmon device reports socket power. SB-RMI can also read the
+TS0 and TS1 thermal sensors on each DIMM, which a BMC needs beside the
+power attributes. This series reports those sensors as temperature
+channels on the same hwmon device.
 
-This answers Rong's mail. There are also a few open questions at the
-end, and an answer from anyone would help. I added Guenter to Cc.
+The read is mailbox command 0x48 with a Mode 1 DIMM_ADDRESS:
 
-On Sun, 2026-12-20 at 05:51 +0800, Rong Zhang wrote:
-> ...since you asked about pwm1, could you confirm how many models:
->
-> - support Fan Method (i.e., custom fan curve)
-> - support Fan Test (i.e., fanX_target we currently support)
-> - support Fan Full Speed
-> [...]
+  bit[7]   1 (Mode 1)
+  bit[6]   sensor select (0 = TS0, 1 = TS1)
+  bit[5]   reserved
+  bit[4]   DIMM slot
+  bit[3:0] memory channel
 
-I found some more ACPI dumps (47 in total now) and counted them with a
-script. These are BIOS dumps, not models.
+Up to 16 DIMMs are reported, two sensors each. DIMM n is temp(n+1)
+for TS0 and temp(n+17) for TS1. Each channel is labelled
+DIMM_TS<t>_UMC<n>. With one DIMM per channel, n is the memory channel.
+With two, n is channel * 2 + slot, and the addresses interleave
+(0x80, 0x90, 0x81, ...). The temp index is the DIMM number, so a DIMM
+keeps the same tempN when other sensors are left out of the map.
 
-                               dumps   BIOS families
-  Fan Method                      32              27
-  Fan Test                        16              14
-  Full Speed                      35              29
-  Method + Test                   16              14
-  Method + Full Speed             32              27
-  Test + Full Speed               16              14
-  all three                       16              14
+DataOut[31:21] is an 11-bit two's complement value in steps of
+0.25 degC. The driver reports it to hwmon in millidegrees Celsius.
 
-So every dump with Fan Test has the other two as well, and 16 dumps have
-Method + Full Speed without Fan Test. The Legion Go and Go S (3 dumps)
-only count for Full Speed, as their Fan_Get_Table works differently.
+Boards differ in how many DIMMs are fitted per memory channel and in
+which sensors are populated. Two optional firmware properties describe
+that:
 
-> Hmm, I wonder why they are the same. Could you dump the fan tables and
-> attach it in the reply? Perhaps each level maps to an internal PWM value
-> and thus maps to different RPMs on different fans
-> [...]
+  amd,dimms-per-chan	DIMMs per channel, 1 or 2. The default is 1.
+  amd,dimm-ids		Mode 1 address of each sensor to expose. Only those
+                 	channels are visible. If the property is absent, all
+                 	32 channels are exposed, and a read of a sensor that
+                 	is not fitted returns the firmware error.
 
-What I wrote was wrong, sorry. In the two-fan tables, only the Fan Test
-ranges are equal. The speeds of the levels differ between the fans on 15
-of the 29 dumps with such a table. So an internal PWM value is possible,
-but the tables don't prove it.
+The binding and the driver reject an address without bit[7], with the
+reserved bit[5], with the slot bit set when amd,dimms-per-chan is 1, with a
+memory channel above 7 when amd,dimms-per-chan is 2, or listed twice. An empty
+or unreadable amd,dimm-ids property is rejected as well. With one DIMM
+per channel the allowed values are 0x80-0x8f and 0xc0-0xcf. With two
+they are 0x80-0x87, 0x90-0x97, 0xc0-0xc7 and 0xd0-0xd7.
 
-I published the tables, as you suggested. Please refer to the website
-for them. The source of each dump is there too:
+The mailbox transaction and the existing hwmon registration both live
+in drivers/misc/amd-sbi, so the new channels are added there, on the
+hwmon device the driver already publishes.
 
-  https://punnay299.github.io/lenovo-fans/
+Patches:
 
-I am not a web dev, but I tried my best and published the website by
-burning some tokens :) I hope it works for everybody.
+  1. Switch sbrmi_data->lock to guard(). No functional change. The
+     DIMM reads go through rmi_mailbox_xfer(), and this lets the error
+     paths in that function return directly. The patch stands on its
+     own.
 
-> [1]Any fan that:
->
-> - has a valid LENOVO_FAN_TABLE_DATA instance
-> - is controlled by Fan Method
+  2. Add amd,dimms-per-chan and amd,dimm-ids to the amd,sbrmi binding, and
+     mention the DIMM sensors in the title, description and example.
 
-I think we should show the points for each fan that has a valid table
-and fanX_input. On 4 of the 32 dumps this hides a fan that has a table
-but is not listed in Capability Data 00.
+  3. Report the sensors from rmi-hwmon: tempX_input and tempX_label,
+     visibility taken from the DIMM map, and the 0.25 degC conversion.
 
-> What about the other fans on the same model? If their speed drops at the
-> same levels, we can sort levels before interpolation.
-
-They don't drop. Fan 3 of NXCN19WW is the only one in all dumps, and it
-is one of the hidden fans. So I think we can show the speeds as they
-are, without sorting.
-
-> pwmX_auto_pointY_pwm: visible if fanX satisfies [1] above; read/write
-> values are interpolated using fanX's RPM range; writing to it
-> synchronizes other fans' channels
-
-I think this is better than the mean, and it doesn't need Fan Test, so
-16 dumps would have the points without pwmX. I have a question: which
-RPM range do you mean if the fan also has pwmX? Fan 1 on my LOQ 15IRX10
-has 1900-5400 in Fan Test Data. With the first of its three tables it
-would read:
-
-  RPM:               0 1100 1600 1700 2100 2400 3000 3300 3600 4100
-  (a) table range:   0   68   99  105  130  149  186  205  223  255
-  (b) Fan Test:      0    0    0    0   14   36   80  102  123  160
-
-(a) is the lowest and highest speed in the fan's custom row of
-LENOVO_FAN_TABLE_DATA. It doesn't need Fan Test, and in all 32 dumps
-different speeds of a fan get different values. But the same value then
-means another speed in pwmX, and I found no other hwmon driver that has
-two scales.
-
-(b) is the range of pwmX, but the first four levels all read 0 here, and
-relax_fan_constraint changes nearly every point. Fans without pwmX would
-still need (a).
-
-I prefer (a), with a note in the documentation. Is that OK for you?
-
-> pwmX_auto_pointY_temp: visible if fanX satisfies [1] above; writing to it
-> synchronizes other fans' channels
-
-On 30 of the 32 dumps fan 1 has two custom rows, for sensors 4 and 1.
-The speeds are the same, but the temperatures are not. I'd use the row
-of sensor 4 if the fan has one, and its first row otherwise. On 3
-dumps fan 1 only has sensor 1 (on one of them not in every table), and
-points 5 to 10 are 127 there. I'd show that as it is.
-
-On 11 of the 32 dumps I can see that Fan_Set_Table writes three sets of
-speeds and temperatures to the EC. All three sets get the speeds of
-fan 1, although fan 2 has other speeds on 3 of these dumps. On 3 others,
-some temperatures differ from LENOVO_FAN_TABLE_DATA, like Vladyslav
-found on LZCN45WW. I can't see what the EC does with them, so I think
-it's best to show LENOVO_FAN_TABLE_DATA for each fan and document this.
-
-> -EBUSY is preferred when can't control of something because others are
-> controlling it.
-
-OK, I'll return -EBUSY outside custom mode, and -ENODATA if the mode is
-unknown.
-
-Please tell me if you don't agree with one of these.
-
-I can't answer these from the ACPI dumps. Does anyone know:
-
-1. Does a fan speed set through LENOVO_OTHER_METHOD (fanX_target, pwmX)
-   override the custom curve? Does it survive a mode change?
-
-2. What do sensors 1 and 4 in LENOVO_FAN_TABLE_DATA measure?
-
-3. Does a temperature of 127 mean that the point is never reached?
-
-4. Which fan does each of the three sets above drive?
-
-And two questions about the pwmX_auto_point* files, which are read-only
-in my series:
-
-1. They return -EBUSY while the firmware runs another thermal mode,
-   because the curve isn't used then. pwmX_enable can still read 2
-   (auto) in that case. Is that acceptable?
-
-2. With (a) above, the auto points and pwmX of the same fan have
-   different scales. Is that acceptable if it is documented, or should
-   they always share one?
+  4. Document the temperature attributes and the DIMM-to-temp mapping
+     in Documentation/hwmon/sbrmi.rst, and point to it from the SB-RMI
+     section of Documentation/misc-devices/amd-sbi.rst.
 
 Thanks,
-Punnay
+Akshay Gupta
+
+Prathima Lk (4):
+  misc: amd-sbi: use guard() for data->lock mutex
+  dt-bindings: hwmon: add DIMM thermal sensor properties
+  misc: amd-sbi: add DIMM thermal sensor support
+  Documentation: hwmon: document DIMM thermal sensor channels
+
+ .../devicetree/bindings/hwmon/amd,sbrmi.yaml  |  57 ++++-
+ Documentation/hwmon/sbrmi.rst                 |  37 +++
+ Documentation/misc-devices/amd-sbi.rst        |   4 +-
+ drivers/misc/amd-sbi/rmi-core.c               | 148 ++++++-----
+ drivers/misc/amd-sbi/rmi-core.h               |  10 +
+ drivers/misc/amd-sbi/rmi-hwmon.c              | 236 ++++++++++++++++--
+ 6 files changed, 393 insertions(+), 99 deletions(-)
+
+-- 
+2.34.1
