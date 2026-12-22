@@ -1,74 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797965220;
-	b=iS3nSbfrWy/sF4QLo6G1w/qG/UKB/CV5Da7QHGzeAq00saJ0AA6e88I8wYNSPZEnG26t
-	 4NyB5Bajv0E9ir9zuGq6xKU8eUUTSAU9ojU1R+siLsB+pir+AxT0yFINwS2AwRT+WW0zv
-	 Grom5cV8RLNXOZUNHMEx7eMQKUBpPLiiykxdTqhsc1avoO9jRam5KXTjSfNsH1HQQYLv1
-	 8c1YsxFoFvznGg5Iz2uEzokYbt70g9grx7iV1JzZlhBqyW+XfZljVOq7mTzIxnW6OR752
-	 5GLWyRFdASBWdkSppUrI7kjRx2S3LZ4d4/lScwNMB1mxVXbAspwNeLS3L++6cU+tcwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965220;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=JTPsKUNjcOjYiVD/cjcujsVvUHhIdi0w4UHs+c5pKks=;
-	b=wL5lBU2YP9Bywuin60+cxzEOnADPBk4XXxKOhQH/2ZEbYT470FzUdOWyEVjIrZorY/ss
-	 zDm0pT0TTGxCmCpifdudij2xN5WwK1drV6cjGNcGVL9Eqj/pN5xFnta6j/XyYB0FCYKqy
-	 dOoZBcMHBlcagJNwuSDA3LLFKxm4Hi1l1alHBsXy/c4hAsbIcL+XqE19yYuU4QNm7Egim
-	 IiXogGi2GfnRL0s1H2FAiHzWKN5sX/lml9Vz8uOQdLRNB5zTtKle2H6vDAPUv6r4bVAIT
-	 KN7caINaiL41JX2aM15E55xg3pU8u82RwUFCHvXEY53rTmFPpq07vuNJxuiytTICA+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=b72wunGr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-Received: from sender5-op-o13.zoho.com (sender5-op-o13.zoho.com [165.173.182.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797966385;
+	b=oYdZzaf+9h+CqF9bREHRIYpDIMqmj2I17Xb6dgBcrejRYjTtsMjCCiITl0jRaXEzgBQ+
+	 ym+FeKPESMlqZJw91e2snx4eEs5ICjlIt+FpKD1n3Q27fpiR6oq5P9pZpEFZW8Sm26+Uh
+	 9yWAADvCo4U8pXwf9dM6jyKh9Avbe7KhUEkZlv8tSf1/SIUlJs4hdVlYx6WCnd7NJyB50
+	 yvLXXU3aivJtGBm9vBpRfW2a1iIT2CmUo1K8eVd0wESINaUq/SlGxMcS5Jlx/OJEyjjkQ
+	 WawiSfeeijHqZu5SLpw3YNY8t0EDrpcK4fVXTQ7SJN77clmru8AylPkTE9GGxcu7uuA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966385;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GG31t7akhBb0VMmIhheHOgwOzZKYWS1ecXAUJ1Xe5TM=;
+	b=jdpqriWqecpYUFpg7MPflvSqi22HvW5OuqjFKPSAgoHHG4Mtaf80TypGLGIuOF8MvONf
+	 LMf0aBt80H5YJQZ3r7JnAQaZF5POQn//pkxjv10XnLTUfA0mN4R/ATwnZlVoIX9TvtiLu
+	 Wm27hlGgDJ+80Y5hUQ4yRJAn+407N/B7sBWE3wAzkGL7HOA2PxgJFeGFLe645T6cPN/1x
+	 YPdxWjC/N3FdsoSbFLNQoY1J9xrhF0haFHRdrT1cPGUBdC0OPNDqkU7qKyoVIqWFiIlf1
+	 cJPs2oe9eOPQ4XQxDqDSYE1F8iA23npUmeSZMBI91mAm+3ex9F/vc7hjMmk3vhDYRRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYW1uPNU;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E2C606A31A;
-	Tue, 22 Dec 2026 18:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E2C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467F7606A334
+	for <linux-hwmon@vger.kernel.org>; Tue, 22 Dec 2026 19:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 467F7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=b72wunGr
-ARC-Seal: i=1; a=rsa-sha256; t=1797965209; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=OaSodxSNuZvS0GuCMMVJjfHZF83FeFB4DYuJrcpbsQAqHsdI+S3Vxz7xknwBhD6L3Ly/lmP/RECDRyGWqxo1u4L4dE4Ei/g7pgKhuKg3G+vzUPBkwUdY1sqoysJbUghooDPHm0aZ0dBMAcU6/jEsNXcOza/qtzuCkYpKQyqxtUw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797965209; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=JTPsKUNjcOjYiVD/cjcujsVvUHhIdi0w4UHs+c5pKks=; 
-	b=XfeLQQtfTd/LZX5AXK/YAmOui4Ffn81Y2GllMIDhU3p3ijx7ok6QOIHGO7DtIoSlNfuEZlBcy+hrVJbwk+6C8t/CLR51etNEsQVAIzzIzRF3OU8RX9jeZf3yIZXOdRwkMAlgIdHBK9gFXnYuHDgwFs5x2xVrNbX4LNi0pB/YIl0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=b72wunGrF+XtKXTHY76JZ5WBOvjQ0bnKRZHXskVVtuPT4hxh6zp/PGJk0uwykWg3pDPyWei1rjS32tzlfA466xkyUJmbcc56Hc2s4BE/d6jGHRWF1eT/OBLlcQDvKh29YQ3g3oXTJaBSrKGBd9ys9QJddgu44apgjeZCfk/QWDuSKCcss/USiudJq95V0G321lz847A+H/2cESOJp0rXmRtNXru6D9juslRmUX3ujLMEbx8fs/oZXUG2V8I04Ryf4DcNJ03oy69gE6OXOehshz9Q22fhxFC/O+6pPRuFCde9cGViihMfHdgexF1wgC91g78lnBM2rVsKIvZ3Q3oraw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=JTPsKUNjcOjYiVD/cjcujsVvUHhIdi0w4UHs+c5pKks=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179796520859678.23349271728011;
-	Tue, 22 Dec 2026 10:46:48 -0800 (PST)
-Message-ID: <5ebf4df266bdfab20959666ff580d69e8d8fdc6f.camel@rong.moe>
-Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
- curve support
-From: Rong Zhang <i@rong.moe>
-To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Jia Ston
-	 <ston.jia@outlook.com>, Punnay Sharma <punnaysharma805@gmail.com>
-Cc: Aditya Dash <mradityadash@gmail.com>, Mark Pearson	
- <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
- <ilpo.jarvinen@linux.intel.com>, 	platform-driver-x86@vger.kernel.org,
- linux-hwmon@vger.kernel.org
-In-Reply-To: <20261222003038.2765283-1-karpenkovladyslav227@gmail.com>
-References: <179757393008.187073.10858116710642468145@outlook.com>
-	 <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe>
-	 <179761362567.524388.7867011146823368110@outlook.com>
-	 <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe>
-	 <179766483640.696560.5163132851603718041@outlook.com>
-	 <ea992220d8861a9b4cb2ea044c8bf73d4951720b.camel@rong.moe>
-	 <20261222003038.2765283-1-karpenkovladyslav227@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 23 Dec 2026 02:41:43 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QYW1uPNU
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c598e3634b5so226188766b.1
+        for <linux-hwmon@vger.kernel.org>; Tue, 22 Dec 2026 11:06:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797966383; x=1798571183; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GG31t7akhBb0VMmIhheHOgwOzZKYWS1ecXAUJ1Xe5TM=;
+        b=QYW1uPNU7yFiTJrtksweMfA5SfAViHyv8STxRVoVXLxa4CLhzG/spDxoKZ13SQdl6v
+         EpfF8262JuP7jL2eiU3N3f+XGvB9ARC74o3zRfjTAV9krvLi2//L/ru2Hrw5JOLeqI++
+         iyuoPliLHNVT1JGVmWe7WO+0WReWU9HFXmKh/M+ZiDKC2uC67ZeOG9Pkrg3QLYCERL2Q
+         28GfUvyLxEohndTsAdFe9Q+dIrTdHtMZmO0ExSmzQSuBM35pkPUhjWACXnwkcJoZ/nnE
+         6hQAkbD8nyInv0V0OTagSk+hyG/jKSRz6QXm9AEIISO/prvkZUY/ezFv9/DVDUjzHdjH
+         as2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797966383; x=1798571183;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GG31t7akhBb0VMmIhheHOgwOzZKYWS1ecXAUJ1Xe5TM=;
+        b=d378GrIqHdjX166Oz0yZ7NjVJlxiOTSOd2K/wLVFh9E75ml5RPcHcr7EpTKF5wMHFK
+         Zgqa5rDUK/B4wPU7QtIlyUDfK1XoV1yiatrwxO4VZMTYAP4/iXmvRdTf1l1/vz7pJllJ
+         BSjDD04zhM47/cP8HI3KcHB2b82687IieubaagtX9DmKr6UugPq8GNT2cmFrXj+KjL++
+         70IPkgyynXOkdBn32oyfd3mTN+jurEo92iDkxG3o91KE+6x75P9Iu3Yc/VqWhKi1x56+
+         E+RWV4QFB0+vpeCAVoi6/ECjYv6EapYBRNoGIR17gh8jmmRv3sgPehg+g63Yye1nB2xQ
+         6V+w==
+X-Gm-Message-State: AB4q+uFEc3HUIMfuycQHGXIzTK69p6blK0nmCxgQhGS0dJ5TMXEXAEbK
+	pcdt5x2XeFowsN201bTeirVEu6Grm8hHRu4mtq1+bcLrsHQFz5IYFa7k
+X-Gm-Gg: AZFdTZdIkd5WjuiGNrIT8vltL5fbq6ktq0WX3XzNYBIFQzqFalQG1HqaOpeVJXtmunS
+	NZZXozMDpW6z+Q1el1qH+sFOuMVYQJ6mQF5UqhYj1fxdapjVe5mxYV4czAaV+Lgf4xTFSYDpCA7
+	vfl13kbbKYBpPQX8eA4zS6+Z8Yfupnrkd2DyxRNlsEOB9OziFPeY9v7Iw0dgu7ci4UKgehZWEUy
+	Q/4y84wgg666Kj5hn4tzIiiRP6LlkOADwlsi/9UrMoiigj9zWrX2VeaPYyDz3xkMlTKis6L5jdu
+	rJdCSCuZjlgTl2dI6N5CiL/6/6zMUHwQu4gCXLrxoGQw0NpxQrn8ZxMDCDbPcv3aJ3EeTdDF/ot
+	o+JteD0MbBsrkf6LhLjE22k4f4P4BP816oATAHh8UB19/RacAZ/wRQoD3C6miSKqNCGpcbUOYFp
+	JhCOFFnd2EtMmGM3EwnLGxMv7NMPt/vDoDwQKOcOQuXMKtQT2ZKRMFZ7YpRfMJcFrAO/dpPMJ2a
+	0EOCO0kTnxkPDc/Q+hlphXVXVRU+lt9QndAkUhPlu0u+ve5Eo5UGPnQv9TYNOZYPNNuJrwfLWxs
+	rsN8ONTpmn2PFF9gskJzvVhx05qH9mdCug4zUiC94Meucy3szzDkJ9LwDkEgNYHHpVmRXGOpelv
+	UJBaRKQKftigglxZDezxfHSa1snG00P3D5WzDpKTW+c8=
+X-Received: by 2002:a17:907:9688:b0:c55:36c9:5907 with SMTP id a640c23a62f3a-c59ea7f87d6mr225938466b.10.1797966382373;
+        Tue, 22 Dec 2026 11:06:22 -0800 (PST)
+Received: from MacBookPro ([193.69.138.50])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f293esm266119966b.33.2026.12.22.11.06.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 11:06:21 -0800 (PST)
+From: Vegard Hagen <veghag@gmail.com>
+To: linux@roeck-us.net,
+	jdelvare@suse.com
+Cc: linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	yahoo@perenite.com,
+	jerome.tollet@gmail.com,
+	brian@bmak.me,
+	Vegard Hagen <vegard@stonegarden.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH] hwmon: (it87) Select register bank 0 on IT8613E
+Date: Tue, 22 Dec 2026 20:06:03 +0100
+Message-ID: <20261222190603.2223-1-veghag@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -78,111 +99,222 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-Hi Vladyslav,
+From: Vegard Hagen <vegard@stonegarden.dev>
 
-Thanks a lot for the test.
+The IT8613E has several register banks, selected by bits 7:5 of register
+0x06. The driver only uses registers in bank 0, but never selects it. The
+BIOS of the Hardkernel ODROID-H5 leaves bank 2 selected. The chip ID
+register then reads 0x7f instead of 0x90, and the probe fails with -ENODEV
+without a message. No hwmon device is created:
 
-On Tue, 2026-12-22 at 01:30 +0100, Vladyslav Karpenko wrote:
-> Hi Rong, Ston, and Punnay,
->=20
-> On Sun, 2026-12-20 at 06:17 +0800, Rong Zhang wrote:
-> > On Sat, 2026-12-19 at 07:20 +0000, Jia Ston wrote:
-> > > What we have seen is that outside custom mode the firmware accepts an=
-d
-> > > stores the bit, but the fans do not change. That agrees with Vladysla=
-v's
-> > > report on LZCN45WW. We have not tested whether a bit set in balanced
-> > > starts to act after a later switch to custom, because our driver reje=
-cts
-> > > that write. Vladyslav's description suggests it does.
-> > >=20
-> > > I would lean to not enforcing. It needs no quirk table in either
-> > > direction, and the hwmon code stays independent of lenovo-wmi-gamezon=
-e.
-> >=20
-> > Fine. I have no objection as long as you three can reach an agreement.
->=20
-> Agreed on not gating Full Speed writes on custom mode.
->=20
-> To confirm the mode-switch behaviour on my Lenovo LOQ 16IRH8 (82XW,
-> RTX 4060, BIOS LZCN45WW, AC power):
-> - I switched from performance to balanced and wrote 0 to pwm1_enable.
->   The fans went from 4500/4500 to 3800/3800 RPM in 6 s. After switching
->   to custom without another write, they reached 5000/5100 RPM at 12 s.
-> - I switched back to balanced. The fans read 5100/5100 RPM at 2 s and
->   3800/3900 RPM at 12 s. Switching back to custom brought them to
->   5000/5100 RPM at 12 s. pwm1_enable read 0 throughout, with no
->   further writes.
+  it87: Found IT8613E chip at 0xa30, revision 12
+  it87: Beeping is supported
 
-Fine. It seems that we don't necessarily need to enforce the gamezone
-mode constraint on Fan Full Speed.
+Select bank 0 before accessing the chip, and restore the previous bank
+afterwards in case the firmware depends on it. Do this in the same places
+where SMBus accesses are disabled and enabled again.
 
->=20
-> For the capability list Rong suggested in the reply to Punnay:
->=20
-> Capabilities:
-> - LENOVO_FAN_TEST_DATA: absent (no pwm1 exposed)
-> - LENOVO_FAN_METHOD: present
-> - LENOVO_FAN_TABLE_DATA: present (15 rows: 5 modes x 3 sensor rows)
-> - Fan Full Speed in LENOVO_CAPABILITY_DATA_00: present (GET/SET)
->=20
-> LENOVO_FAN_TABLE_DATA (from the active table in SSDT4):
-> - Mode IDs are 0x01 (quiet), 0x02 (balanced), 0x03 (performance),
->   0xFF (custom), and 0xE0 (extreme) directly (not 0x100/0xE1).
-> - Each mode has three rows: (fan 1, sensor 4), (fan 2, sensor 5), and
->   (fan 1, sensor 1). Fan 1 and fan 2 share identical monotonic 10-point
->   RPM ladders in every mode:
->   - 0x01 (quiet):       0, 1400, 1700, 1900, 2200, 2500, 2900, 3500, 4500=
-, 5300
->   - 0x02 (balanced):    0, 1400, 1900, 2200, 2500, 2900, 3500, 4500, 5000=
-, 5300
->   - 0x03 (performance): 1700, 1900, 2200, 2500, 2700, 2900, 3100, 3500, 4=
-500, 5300
->   - 0xFF (custom):      1400, 1700, 1900, 2500, 2700, 2900, 3100, 3500, 4=
-500, 5300
->   - 0xE0 (extreme):     1700, 1900, 2200, 2500, 2700, 2900, 3500, 4500, 5=
-000, 5300
-> - Custom mode temperature thresholds in LENOVO_FAN_TABLE_DATA:
->   - sensor 4: 60, 70, 73, 77, 79, 82, 85, 92, 97, 100
->   - sensor 5: 48, 60, 66, 70, 74, 77, 81, 85, 89, 100
->   - sensor 1: 42, 63, 74, 76, 78, 80, 90, 95, 105, 120
->=20
-> A few details from the LENOVO_FAN_METHOD implementation:
-> - Fan_Get_Table (method 5) ignores both fan and sensor ID arguments. If
->   the 10th EC level is 0, it writes a balanced-derived default
->   (1, 2, 3, 4, 5, 6, 7, 7, 7, 7) to the EC first. It returns the same
->   10 levels in both FanTable and SensorTable.
-> - Fan_Set_Table (method 6) accepts mode bytes 0x01, 0x02, 0x03, 0xFF,
->   and 0xE0 with no bounds check on the level values.=C2=A0
->=20
+With this change, fan2_input on the ODROID-H5 matches the value read
+directly from the tachometer registers, about 1230 RPM.
 
-Could you test a custom fan curve in every mode and see if it works?
+The problem was found, and the fix written and tested, with the help of
+Claude Code, an AI coding assistant.
 
-> Level 0 gives a
->   target of 0 RPM in every mode. Level 1 also gives 0 RPM in quiet and
->   balanced.
+Fixes: 600a85f556b7 ("hwmon: (it87) add IT8613E support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vegard Hagen <vegard@stonegarden.dev>
+---
 
-I assume this implies that the 10-point RPM ladder describes level 1-10.
+Tested on one ODROID-H5 (Intel N300, BIOS 1.02), with it87.c from mainline
+built as an external module on Debian's 7.3.4 kernel, because I have not
+booted a mainline kernel on it. devm_kzalloc_obj() was replaced with
+devm_kzalloc() for that build.
 
-> - In custom mode (0xFF), the upper temperature thresholds Fan_Set_Table
->   writes to the EC match LENOVO_FAN_TABLE_DATA for sensor 4, but differ
->   for sensor 5 (48, 55, 58, 60, 65, 77, 79, 82, 89, 100) and sensor 1
->   (42, 63, 70, 72, 74, 75, 76, 90, 105, 120).
+- Without this patch: no hwmon device, 3 of 3 module loads.
+- With this patch: fan2_input reads 1222 to 1231 RPM. The bank register is
+  back at its original value (0x42) after unloading.
 
-Hmm, interesting.
+I don't have a datasheet. Bank selection in register 0x06 is how the
+out-of-tree driver at https://github.com/frankcrawford/it87 does it for
+other ITE chips, and reading the ODROID-H5 this way gives the expected chip
+ID and fan speed. I only know that the IT8613E needs it, so FEAT_BANK_SEL is
+not set for other chips.
 
-Punnay, if you have more tokens to burn, could you kindly check your ACPI
-dumps and determine every model's preference for sensors?
+This conflicts with "[PATCH v2 0/9] hwmon: (it87) Add IT8696E support, MMIO,
+and fan control fixes", which adds functions with the same names around the
+same calls. I also tested the change ported on top of that series, and it
+works there. it87_temp_is_visible() still reads the sensor type without
+selecting the bank. Patch 2/9 of that series fixes that, so I left it out.
+I can rebase if that series goes in first.
 
-Thanks,
-Rong
+ drivers/hwmon/it87.c | 68 ++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 60 insertions(+), 8 deletions(-)
 
->=20
-> Note: an AI assistant helped parse the ACPI tables and draft this reply;
-> I checked the numbers against the dump and hardware logs.
->=20
-> Thanks,
-> Vladyslav
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index d0bfc8e..4d0597f 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -221,6 +221,10 @@ static bool fix_pwm_polarity;
+ 
+ #define IT87_REG_CONFIG        0x00
+ 
++/* Register bank selection, on chips with FEAT_BANK_SEL */
++#define IT87_REG_BANK          0x06
++#define IT87_REG_BANK_MASK     0xe0
++
+ #define IT87_REG_ALARM1        0x01
+ #define IT87_REG_ALARM2        0x02
+ #define IT87_REG_ALARM3        0x03
+@@ -340,6 +344,7 @@ struct it87_devices {
+ #define FEAT_FANCTL_ONOFF	BIT(23)	/* chip has FAN_CTL ON/OFF */
+ #define FEAT_NEW_TEMPMAP	BIT(24)	/* PWM uses extended temp map */
+ #define FEAT_11MV_ADC		BIT(25)
++#define FEAT_BANK_SEL		BIT(26)	/* Chip has multiple register banks */
+ 
+ static const struct it87_devices it87_devices[] = {
+ 	[it87] = {
+@@ -529,7 +534,7 @@ static const struct it87_devices it87_devices[] = {
+ 		.features = FEAT_NEWER_AUTOPWM | FEAT_11MV_ADC | FEAT_16BIT_FANS
+ 		  | FEAT_TEMP_OFFSET | FEAT_TEMP_PECI | FEAT_FIVE_FANS
+ 		  | FEAT_FIVE_PWM | FEAT_IN7_INTERNAL | FEAT_PWM_FREQ2
+-		  | FEAT_AVCC3 | FEAT_NEW_TEMPMAP,
++		  | FEAT_AVCC3 | FEAT_NEW_TEMPMAP | FEAT_BANK_SEL,
+ 		.reg_pwm = IT87_REG_PWM_8665,
+ 		.num_temp_map = 6,
+ 		.peci_mask = 0x07,
+@@ -652,6 +657,7 @@ static const struct it87_devices it87_devices[] = {
+ 						     FEAT_11MV_ADC))
+ #define has_fanctl_onoff(data)	((data)->features & FEAT_FANCTL_ONOFF)
+ #define has_new_tempmap(data)	((data)->features & FEAT_NEW_TEMPMAP)
++#define has_bank_sel(data)	((data)->features & FEAT_BANK_SEL)
+ 
+ struct it87_sio_data {
+ 	int sioaddr;
+@@ -688,6 +694,7 @@ struct it87_data {
+ 
+ 	u8 smbus_bitmap;	/* !=0 if SMBus needs to be disabled */
+ 	u8 ec_special_config;	/* EC special config register restore value */
++	u8 saved_bank;		/* Bank register restore value */
+ 
+ 	unsigned short addr;
+ 	const char *name;
+@@ -986,6 +993,51 @@ static void it87_write_value(struct it87_data *data, u8 reg, u8 value)
+ 	outb_p(value, data->addr + IT87_DATA_REG_OFFSET);
+ }
+ 
++/*
++ * All registers used by this driver are in bank 0, but some BIOSes leave
++ * another bank selected. Select bank 0 and remember what was selected.
++ *
++ * Must be called with data->update_lock held, except during initialization.
++ * Must be called with SMBus accesses disabled.
++ */
++static void it87_select_bank0(struct it87_data *data)
++{
++	if (!has_bank_sel(data))
++		return;
++
++	data->saved_bank = it87_read_value(data, IT87_REG_BANK);
++	if (data->saved_bank & IT87_REG_BANK_MASK)
++		it87_write_value(data, IT87_REG_BANK,
++				 data->saved_bank & ~IT87_REG_BANK_MASK);
++}
++
++/* Undo it87_select_bank0(). The same locking rules apply. */
++static void it87_restore_bank(struct it87_data *data)
++{
++	if (has_bank_sel(data) && (data->saved_bank & IT87_REG_BANK_MASK))
++		it87_write_value(data, IT87_REG_BANK, data->saved_bank);
++}
++
++/* Must be called with data->update_lock held, except during initialization. */
++static int it87_start_access(struct it87_data *data)
++{
++	int err;
++
++	err = smbus_disable(data);
++	if (err)
++		return err;
++
++	it87_select_bank0(data);
++	return 0;
++}
++
++/* Undo it87_start_access(). The same locking rules apply. */
++static void it87_end_access(struct it87_data *data)
++{
++	it87_restore_bank(data);
++	smbus_enable(data);
++}
++
+ static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
+ {
+ 	data->pwm_ctrl[nr] = it87_read_value(data, it87_reg_pwm(data, nr));
+@@ -1048,7 +1100,7 @@ static int it87_lock(struct it87_data *data)
+ 	int err;
+ 
+ 	mutex_lock(&data->update_lock);
+-	err = smbus_disable(data);
++	err = it87_start_access(data);
+ 	if (err)
+ 		mutex_unlock(&data->update_lock);
+ 	return err;
+@@ -1056,7 +1108,7 @@ static int it87_lock(struct it87_data *data)
+ 
+ static void it87_unlock(struct it87_data *data)
+ {
+-	smbus_enable(data);
++	it87_end_access(data);
+ 	mutex_unlock(&data->update_lock);
+ }
+ 
+@@ -1071,7 +1123,7 @@ static struct it87_data *it87_update_device(struct device *dev)
+ 
+ 	if (time_after64(get_jiffies_64(), data->last_updated + HZ + HZ / 2) ||
+ 	    !data->valid) {
+-		err = smbus_disable(data);
++		err = it87_start_access(data);
+ 		if (err) {
+ 			ret = ERR_PTR(err);
+ 			goto unlock;
+@@ -1178,7 +1230,7 @@ static struct it87_data *it87_update_device(struct device *dev)
+ 		}
+ 		data->last_updated = get_jiffies_64();
+ 		data->valid = true;
+-		smbus_enable(data);
++		it87_end_access(data);
+ 	}
+ unlock:
+ 	mutex_unlock(&data->update_lock);
+@@ -3769,14 +3821,14 @@ static int it87_probe(struct platform_device *pdev)
+ 
+ 	mutex_init(&data->update_lock);
+ 
+-	err = smbus_disable(data);
++	err = it87_start_access(data);
+ 	if (err)
+ 		return err;
+ 
+ 	/* Now, we do the remaining detection. */
+ 	if ((it87_read_value(data, IT87_REG_CONFIG) & 0x80) ||
+ 	    it87_read_value(data, IT87_REG_CHIPID) != 0x90) {
+-		smbus_enable(data);
++		it87_end_access(data);
+ 		return -ENODEV;
+ 	}
+ 
+@@ -3842,7 +3894,7 @@ static int it87_probe(struct platform_device *pdev)
+ 	/* Initialize the IT87 chip */
+ 	it87_init_device(pdev);
+ 
+-	smbus_enable(data);
++	it87_end_access(data);
+ 
+ 	if (!sio_data->skip_vid) {
+ 		data->has_vid = true;
+base-commit: 19a5241d15ae20c422520e241d77c6bf4ce1f675
+-- 
+2.54.0 (Apple Git-157)
+
