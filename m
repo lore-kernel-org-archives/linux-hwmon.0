@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797898271;
-	b=D6z243c0mDQjhyKRGgFd+eVzAWHoXgKUco+egN4nwZXvsBK9nB5dX++9A4xhisV0nHCr
-	 9Hp8kJMBkQxFJafbrSCkq9pjyMhs2iLYi7Hm3THQtXKvPgfDBkTapBTFe3F2sMvqF7RQq
-	 XJhicojz6K2/0O6XvN5WsuWXiVHgf5i1ooSax65mqDUiUgxc0+lFdv/Ngpj6ydnWsSLmY
-	 N3/IfEW6a3orVlvR3XRpL4lt9niN3JFb3SfWLwri8EWYA8baiKboyHRWjkV1k9YpNMoLS
-	 x+Y/FiYG7gZFkz7PXA03G/kpL0D4q8dO/r2TbZYmkBo7LTe41bS1BlZ6QgdmeqVUi/w==
+	t=1797899443;
+	b=qYlYVN/b2uOdohCIL8wzkoFIAO/QmWguXXwNsZpNCqv2aqhrKoZP5DgQFhe5hYbeH8xh
+	 kUzFEYvhtC0hxMi1yULlNKqI6fivXpkwOlr1TFUH/XK+IcYOH3FkM/VEiWSwOa4ehcFRO
+	 kL42kHIp7DbRJD+cqAVAlR56rIkEMtaegOrTJn0dAprBWfKxUCxdu1auUGbm58846NoKY
+	 vjKcRJh5GTk/1K/Y1qBIL+uLoMDn4UwUrjveIMz2xFiI7V2iiLK2EVZn8QB2jIMddFu2k
+	 p96VdkQanFPzftRoIfDIKE4T8/UW7DT7qSZ+XrW4K82cZ6dx1QOZJsT84YcPdLjzlKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797898271;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YlnPjiXUitBESe1b+3rtAPjUMXCWEVO9lb682DiV5Hk=;
-	b=XEyxlauazcCHmBWyVt+z/yJ7HKFNwJhu/ZNNp7M+MEhCHfhmaGbKhR2foSgRUeneLHMO
-	 MclwXDSPyqw5Tr5hSZtagINTaMfF9Vk7G5SRTOYvCM/M9oEbl7o2khdY1yGp6k5oN2vun
-	 hUouOCwabvqae3qULb1Yxh3Ks5qZgPvktuvoI2+5G2sdRf1jNSmGo8mDqKEFE0s1y8NR2
-	 230RvqSFR4JOU3NBJ7Ba6eC2YyQvwHQ/NH+uUpVjgGY3tpFjI6PHq1eFoRUn3ZcZtFo8P
-	 qHWhiLlSE1Yu5fWzkdwlullaF3InMd9BIx08onXO/8jZFsE2BrhdLQf7la6gSfBffzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797899443;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=23IJ3NXpri5OGDnR5s0j3A4EGjYo9bA40QxU5E54w9I=;
+	b=BFdEtNJZxE5M70JoevFTwidNtBTuJAaHy9rbNMxuC4lk12KTPqP+szU26Z9PwBFRi2mp
+	 E327xrcAWC6FkyYy2kOnwEfxktJL1sZpTZyQ2fGJ9/JknZgZarKktv9lC6cehR2QNyuGX
+	 +1EsgVbb3NIAvWU05hEG0Wq5sKrv/dAsMBKmRdgDZuvWhCR11Hw5qx25KHK97U1kp6gGL
+	 UcixN2xLsH3YolOlH+RWZvUImGnyQr504yNE6ae5XaSwonr8U1w1NBq0MQ/NScB8gCb5q
+	 dpKwNwmc0KnlUoQnRQpn6UF84bOiwk5sWN/d6ASj9d3Zf243UzATINW3zVAxENjWe1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXi1kqR2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMzZLyQ3;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A72A3606A31A
-	for <linux-hwmon@vger.kernel.org>; Tue, 22 Dec 2026 00:11:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2931A606A31A
+	for <linux-hwmon@vger.kernel.org>; Tue, 22 Dec 2026 00:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2931A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXi1kqR2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705411F000D9;
-	Tue, 22 Dec 2026 00:11:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797898271;
-	bh=YlnPjiXUitBESe1b+3rtAPjUMXCWEVO9lb682DiV5Hk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iXi1kqR2+BVvTfpKMKml1xUa7uplsy+7S7dhl70CxilZGCiSCmyQTL6DsJM1C5TMF
-	 TsnuSUdmtUqkmmfXRW4nak78FbXnBJOgSdeXBWmakvkydG2+nJC4QFkMO3VxPrrb2c
-	 LvbhXbLjt6Kzm9mz1Y8Sf4cvcCw+XTa1QmkHnyuRWN32EsDaJFN/xD9V5+Ln0TPWw3
-	 opZaQ4j4QFTwL7QOayE2Sn1MzeDHAWSCwSm2zC7fZqiKsYy/4eNwJgRXrr9AQKk7Ol
-	 D2V2icyK4tl//Q5Iv5Fe1SM7ve1ze3uysefPzjTJXV0v/VKDpE/+DDxorl/ZAlyDLE
-	 Fbjk/Z1Wzsh3w==
-Message-ID: <sashiko-outbox-283528@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] i2c: piix4: Serialize with the AMD CPM SMBus code
- in ACPI
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?UGlvdHIgQmXFm2th?= <piotr.beska.dev@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261221235545.25251-2-piotr.beska.dev@gmail.com>
-References: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
- <20261221235545.25251-2-piotr.beska.dev@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMzZLyQ3
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so2623255e9.0
+        for <linux-hwmon@vger.kernel.org>; Mon, 21 Dec 2026 16:30:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797899441; x=1798504241; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=23IJ3NXpri5OGDnR5s0j3A4EGjYo9bA40QxU5E54w9I=;
+        b=iMzZLyQ3/TAz4t6ogctgw9Mdgn4FxUqTxbRfXAswj89JSg42BZe/FAeRYAgZgRKDuG
+         pb4ADGzFgX/YBk/XvyTPA87ERd9TH+GZ+fX7Er3TQC2mbb+krOMI45INR8E4SIOC1+nZ
+         ST1LJBIQ9nAn2wGgjznXBaS56bWQzOpikE8isW22a7QR9Xy8TpFeSlHdKMn7baU0eQ3m
+         4LsV8bT6o5W7On2USLdEdwGTG3/spK0423CHK7X1hjkxHpNo2U+vYSBw8WtHz1YvJd0D
+         lpavBx/Hmr8+KbcHbSxk4AUzosRDhotPQxGb5NqsNEwzXqMFh3M3jCyXDouML43/lCWl
+         XGPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797899441; x=1798504241;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=23IJ3NXpri5OGDnR5s0j3A4EGjYo9bA40QxU5E54w9I=;
+        b=z06mhcbtm8Ctpvk81EvJv6Kffk9MNt5IIR9QpY4EZ4xLRLTaRLEzwkf3Th8pXNiK1d
+         aoI2JvzFKz2E4GO4Wbq6hYSArAZcoD9Ldaxl6RkbhoSNHYQHJsEMoPVj2sE4x6hwV3/c
+         U9pzkGNB8a7E2h1h93vKTAhdJ0YI84P69e9wAeOkl5g8LpMwm3KWp1xc8/pIeUZNiTV+
+         1izCjLm7gK9nU9vKSD/OKB5hIBKQhoyiJNAN0eDyMK3vj8dYj9Jn6XrsCS3MW1aPWrMa
+         jTM+O4UXlFLgGJbuw2c+DkndlBCgg3lDHkthnF2lmXUg1+Qq/DS3Vh8VvIP/JI2rNPKB
+         Zv+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGf1wPZMwm1pUpctT2rm1uK428AivovHl30xYo31OoX+3tTIsdINafvA4sj7P2NxmQvIBxVEHnITZdC0A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTwrjOMEiFRNZJQb+SFr0cou5L6igur6W8MObXcjjhOY9xYvM4
+	wqHIkTBTlsA1FBxrr5ZGesqG38eI4LyEscDy3NINIyka+qtjBZsdFOsF
+X-Gm-Gg: AZFdTZfMEvq8S6Ba3ciP6l8KJwGWPjbUf0AVJ4X8GM51gvlYsxZ6PKFu5cC1b85Cqtx
+	QH0EeC89926fc/ur2osWjNoyII/U8tbs3j6ovhSqWvoYkIPJGdk5l0OtYJKkntxFoN4NuBkCfef
+	eBdRYD08VPs55SjxWERvQMoMUT+EU5DKoTputVq52E/z/u0ko/82XThJ7z640Yb12pLNbHowOJX
+	vGkS2/C7t7ST/6tIAZ9Vuc00C26tyKpaV0mLkzpax2OM08zQDmMnpRi+djXTDyO8t+dEiWLOvfh
+	2nL4Wtm0hyvhIdsrCOMTzTc1MW3bx56ibU67cuePoavV03DVxWSYj3wZ/Ip3WweFbrNE2MKxf19
+	9/zdK+082QI3lXHT/JnwTOWDrw/1i+yOYTmvDRGbVbG7HqZVjmLmsc+WcxmjfRiI68SFeI8n2vS
+	3Wm6+ddzellYzFII1HfPAU9z6dLN/vcsPXXn5zedba/5kXb/5+Bn0XyICrgSmPqPszg7L6IXrnM
+	0H+FOJMCdxM9ZoFZLQTi2u5p1eiZ27+sjxfhOjjOnnWjKW/yiT0z7oq3b7RkDqTlDSvnTbkWzos
+	NCMuHB+FDkn4Yo4hUiTux5A9POI2aqKjnE8hT9qTn4nyXKjlQa/ILZGrAUWltY8VMgzy4Vj0L19
+	7Mfeq3+uiRnvVo7WpDXalmk/EZ8nYuLmAaoQB8cNA8VG8s5qRFM0ELWgJabUgZw==
+X-Received: by 2002:a05:600c:4e86:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bdcf8aa528mr6985035e9.17.1797899441383;
+        Mon, 21 Dec 2026 16:30:41 -0800 (PST)
+Received: from dev.tailad3858.ts.net ([158.47.184.26])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm252763835e9.11.2026.12.21.16.30.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 16:30:40 -0800 (PST)
+From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+To: Rong Zhang <i@rong.moe>,
+	Jia Ston <ston.jia@outlook.com>,
+	Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Aditya Dash <mradityadash@gmail.com>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
+Date: Tue, 22 Dec 2026 01:30:38 +0100
+Message-ID: <20261222003038.2765283-1-karpenkovladyslav227@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ea992220d8861a9b4cb2ea044c8bf73d4951720b.camel@rong.moe>
+References: <179757393008.187073.10858116710642468145@outlook.com> <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe> <179761362567.524388.7867011146823368110@outlook.com> <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe> <179766483640.696560.5163132851603718041@outlook.com> <ea992220d8861a9b4cb2ea044c8bf73d4951720b.camel@rong.moe>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -61,200 +105,75 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 00:11:11 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] i2c: piix4: ACPI GSB OpRegion self-deadlock and
-  generated-name mutex matching
-- [Low] i2c: piix4: piix4_is_acpi_method() evaluates AML via
-  acpi_get_object_info()
-- [Low] i2c: piix4: piix4_access_sb800() holds FCH_PM_BASE across
-  piix4_cpm_lock()
-- [Low] i2c: piix4: piix4_cpm_mutex logged early and never cleared on
-  error or remove
---
+Hi Rong, Ston, and Punnay,
 
-commit 43c592e1fa388db0fe454321e97ff8e7c2840065
-Author: Piotr Be=C5=9Bka <piotr.beska.dev@gmail.com>
+On Sun, 2026-12-20 at 06:17 +0800, Rong Zhang wrote:
+> On Sat, 2026-12-19 at 07:20 +0000, Jia Ston wrote:
+> > What we have seen is that outside custom mode the firmware accepts and
+> > stores the bit, but the fans do not change. That agrees with Vladyslav's
+> > report on LZCN45WW. We have not tested whether a bit set in balanced
+> > starts to act after a later switch to custom, because our driver rejects
+> > that write. Vladyslav's description suggests it does.
+> >
+> > I would lean to not enforcing. It needs no quirk table in either
+> > direction, and the hwmon code stays independent of lenovo-wmi-gamezone.
+>
+> Fine. I have no objection as long as you three can reach an agreement.
 
-i2c: piix4: Serialize with the AMD CPM SMBus code in ACPI
+Agreed on not gating Full Speed writes on custom mode.
 
-This commit serializes AMD PIIX4 SMBus transactions with AMD CPM firmware
-AML accesses by acquiring the ACPI mutex \M408 around each transfer when
-\M408, \M409, and \M410 match the expected ACPI object types and argument
-counts.
+To confirm the mode-switch behaviour on my Lenovo LOQ 16IRH8 (82XW,
+RTX 4060, BIOS LZCN45WW, AC power):
+- I switched from performance to balanced and wrote 0 to pwm1_enable.
+  The fans went from 4500/4500 to 3800/3800 RPM in 6 s. After switching
+  to custom without another write, they reached 5000/5100 RPM at 12 s.
+- I switched back to balanced. The fans read 5100/5100 RPM at 2 s and
+  3800/3900 RPM at 12 s. Switching back to custom brought them to
+  5000/5100 RPM at 12 s. pwm1_enable read 0 throughout, with no
+  further writes.
 
-Link: https://lore.kernel.org/linux-hwmon/77e8caab-18b4-4953-8b66-887d5a7b3=
-1b1@roeck-us.net/
+For the capability list Rong suggested in the reply to Punnay:
 
-> diff --git a/drivers/i2c/busses/i2c-piix4.c b/drivers/i2c/busses/i2c-piix=
-4.c
-> index 7b6a4e201be4a..092b380163b70 100644
-> --- a/drivers/i2c/busses/i2c-piix4.c
-> +++ b/drivers/i2c/busses/i2c-piix4.c
+Capabilities:
+- LENOVO_FAN_TEST_DATA: absent (no pwm1 exposed)
+- LENOVO_FAN_METHOD: present
+- LENOVO_FAN_TABLE_DATA: present (15 rows: 5 modes x 3 sensor rows)
+- Fan Full Speed in LENOVO_CAPABILITY_DATA_00: present (GET/SET)
 
-[ ... ]
+LENOVO_FAN_TABLE_DATA (from the active table in SSDT4):
+- Mode IDs are 0x01 (quiet), 0x02 (balanced), 0x03 (performance),
+  0xFF (custom), and 0xE0 (extreme) directly (not 0x100/0xE1).
+- Each mode has three rows: (fan 1, sensor 4), (fan 2, sensor 5), and
+  (fan 1, sensor 1). Fan 1 and fan 2 share identical monotonic 10-point
+  RPM ladders in every mode:
+  - 0x01 (quiet):       0, 1400, 1700, 1900, 2200, 2500, 2900, 3500, 4500, 5300
+  - 0x02 (balanced):    0, 1400, 1900, 2200, 2500, 2900, 3500, 4500, 5000, 5300
+  - 0x03 (performance): 1700, 1900, 2200, 2500, 2700, 2900, 3100, 3500, 4500, 5300
+  - 0xFF (custom):      1400, 1700, 1900, 2500, 2700, 2900, 3100, 3500, 4500, 5300
+  - 0xE0 (extreme):     1700, 1900, 2200, 2500, 2700, 2900, 3500, 4500, 5000, 5300
+- Custom mode temperature thresholds in LENOVO_FAN_TABLE_DATA:
+  - sensor 4: 60, 70, 73, 77, 79, 82, 85, 92, 97, 100
+  - sensor 5: 48, 60, 66, 70, 74, 77, 81, 85, 89, 100
+  - sensor 1: 42, 63, 74, 76, 78, 80, 90, 95, 105, 120
 
-> @@ -769,6 +784,93 @@ int piix4_sb800_port_sel(u8 port, struct sb800_mmio_=
-cfg *mmio_cfg)
->  }
->  EXPORT_SYMBOL_NS_GPL(piix4_sb800_port_sel, "PIIX4_SMBUS");
-> =20
-> +static bool piix4_is_acpi_method(const char *path, u8 param_count)
-> +{
-> +	struct acpi_device_info *info;
-> +	acpi_handle handle;
-> +	bool match;
-> +
-> +	if (ACPI_FAILURE(acpi_get_handle(NULL, path, &handle)))
-> +		return false;
-> +
-> +	if (ACPI_FAILURE(acpi_get_object_info(handle, &info)))
-> +		return false;
-> +
-> +	match =3D info->type =3D=3D ACPI_TYPE_METHOD &&
-> +		info->param_count =3D=3D param_count;
-> +	kfree(info);
-> +
-> +	return match;
-> +}
+A few details from the LENOVO_FAN_METHOD implementation:
+- Fan_Get_Table (method 5) ignores both fan and sensor ID arguments. If
+  the 10th EC level is 0, it writes a balanced-derived default
+  (1, 2, 3, 4, 5, 6, 7, 7, 7, 7) to the EC first. It returns the same
+  10 levels in both FanTable and SensorTable.
+- Fan_Set_Table (method 6) accepts mode bytes 0x01, 0x02, 0x03, 0xFF,
+  and 0xE0 with no bounds check on the level values. Level 0 gives a
+  target of 0 RPM in every mode. Level 1 also gives 0 RPM in quiet and
+  balanced.
+- In custom mode (0xFF), the upper temperature thresholds Fan_Set_Table
+  writes to the EC match LENOVO_FAN_TABLE_DATA for sensor 4, but differ
+  for sensor 5 (48, 55, 58, 60, 65, 77, 79, 82, 89, 100) and sensor 1
+  (42, 63, 70, 72, 74, 75, 76, 90, 105, 120).
 
-[Severity: Low]
-Can piix4_is_acpi_method() evaluate unrelated AML methods during probe?
+Note: an AI assistant helped parse the ACPI tables and draft this reply;
+I checked the numbers against the dump and hardware logs.
 
-acpi_get_object_info() runs _HID, _UID, _CID, _CLS, _ADR, _SxW, and _SxD
-methods whenever handle refers to an ACPI_TYPE_DEVICE or
-ACPI_TYPE_PROCESSOR node, and allocates variable-length buffers for them.
-If non-CPM firmware happens to define a Device or Processor object at \M409
-or \M410, those methods will be executed unexpectedly.
-
-Checking acpi_get_type(handle, &type) =3D=3D ACPI_TYPE_METHOD before calling
-acpi_get_object_info(), as piix4_find_cpm_mutex() already does for \M408,
-avoids this.
-
-> +
-> +/*
-> + * The object names are generated, so check that the mutex comes togethe=
-r with
-> + * the SMBus byte read and write methods it protects before relying on i=
-t.
-> + */
-> +static acpi_handle piix4_find_cpm_mutex(void)
-> +{
-> +	acpi_object_type type;
-> +	acpi_handle handle;
-> +
-> +	if (ACPI_FAILURE(acpi_get_handle(NULL, PIIX4_CPM_MUTEX_PATH, &handle)))
-> +		return NULL;
-> +
-> +	if (ACPI_FAILURE(acpi_get_type(handle, &type)) ||
-> +	    type !=3D ACPI_TYPE_MUTEX)
-> +		return NULL;
-> +
-> +	if (!piix4_is_acpi_method(PIIX4_CPM_READ_BYTE_PATH, 3) ||
-> +	    !piix4_is_acpi_method(PIIX4_CPM_WRITE_BYTE_PATH, 4))
-> +		return NULL;
-> +
-> +	return handle;
-> +}
-> +
-> +static int piix4_cpm_lock(struct i2c_adapter *adap)
-> +{
-> +	acpi_status status;
-> +
-> +	if (!piix4_cpm_mutex)
-> +		return 0;
-> +
-> +	status =3D acpi_acquire_mutex(piix4_cpm_mutex, NULL,
-> +				    PIIX4_CPM_MUTEX_TIMEOUT_MS);
-
-[Severity: Medium]
-Can piix4_cpm_lock() self-deadlock if AML holds \M408 across a
-GenericSerialBus OpRegion access?
-
-piix4_add_adapter() sets the PCI device's ACPI companion on the adapter, so
-i2c_add_adapter() registers i2c_acpi_space_handler() for GenericSerialBus
-OpRegions.  When AML evaluates such an OpRegion while holding \M408, the
-handler runs synchronously on the same thread:
-
-AML method
-  Acquire(\M408)
-  GenericSerialBus OpRegion access
-    acpi_ev_address_space_dispatch()
-      i2c_acpi_space_handler()
-        ...
-          piix4_cpm_lock()
-            acpi_acquire_mutex(\M408)  <-- self-deadlocks for 1000 ms
-
-Unlike AML Acquire() in acpi_ex_acquire_mutex_object(), acpi_acquire_mutex()
-does not check mutex.thread_id for recursive ownership and calls
-acpi_os_acquire_mutex() directly, stalling the thread for 1000 ms and
-failing the OpRegion transfer with -EBUSY.
-
-In addition, piix4_find_cpm_mutex() binds to the generated root-scope names
-\M408, \M409, and \M410 on every AMD system based only on mutex type and
-argument counts, without board or firmware matching or an opt-out, which
-risks colliding with unrelated AML mutexes on non-CPM firmware.
-
-[ ... ]
-
-> @@ -792,6 +894,11 @@ static s32 piix4_access_sb800(struct i2c_adapter *ad=
-ap, u16 addr,
->  	if (retval)
->  		return retval;
-> =20
-> +	/* Keep the firmware's AML code off the SMBus */
-> +	retval =3D piix4_cpm_lock(adap);
-> +	if (retval)
-> +		goto release;
-
-[Severity: Low]
-Should piix4_cpm_lock() be acquired before piix4_sb800_region_request()?
-
-Right now piix4_access_sb800() holds the shared muxed FCH_PM_BASE (or 0xcd6)
-region and its ioremap() mapping across the up-to-1000 ms wait in
-piix4_cpm_lock(), even though adapdata->mmio_cfg is not used until
-piix4_sb800_port_sel().
-
-That blocks other callers sharing FCH_PM_BASE (such as i2c-amd-asf-plat and
-sp5100_tco) in uninterruptible sleep while waiting on \M408, and wastes an
-ioremap()/iounmap() cycle when piix4_cpm_lock() times out.  Taking the CPM
-mutex outside the region request/release avoids both.
-
-[ ... ]
-
-> @@ -1037,6 +1146,14 @@ static int piix4_probe(struct pci_dev *dev, const =
-struct pci_device_id *id)
->  		bool notify_imc =3D false;
->  		is_sb800 =3D true;
-> =20
-> +		/* Must be set before the adapters are used */
-> +		if (dev->vendor =3D=3D PCI_VENDOR_ID_AMD)
-> +			piix4_cpm_mutex =3D piix4_find_cpm_mutex();
-> +		if (piix4_cpm_mutex)
-> +			dev_info(&dev->dev,
-> +				 "Sharing the SMBus with the firmware using ACPI mutex %s\n",
-> +				 PIIX4_CPM_MUTEX_PATH);
-> +
-
-[Severity: Low]
-Can piix4_cpm_mutex be left stale after a failed probe or device removal?
-
-piix4_probe() sets the module-global piix4_cpm_mutex and logs sharing before
-piix4_setup_sb800() or piix4_add_adapters_sb800() succeeds, and neither the
-probe error paths nor piix4_remove() reset it to NULL.  The dev_info() check
-also sits outside the PCI_VENDOR_ID_AMD guard.
-
-A later probe of a non-AMD controller would inherit the leftover handle,
-falsely log sharing, and acquire it on every SMBus transfer.  If a dynamic
-SSDT defining \M408 was unloaded while unbound, acpi_ut_get_mutex_object()
-would dereference the stale namespace node without validating the handle.
-
-Moving the lookup and dev_info() inside the AMD check after
-piix4_setup_sb800() succeeds and clearing piix4_cpm_mutex on error and in
-piix4_remove() (or storing it in struct i2c_piix4_adapdata) avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221235545.2525=
-1-1-piotr.beska.dev@gmail.com?part=3D1
+Thanks,
+Vladyslav
