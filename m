@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798025049;
-	b=lB4rwf/YptOEz8ILv4eaWuiE7+ZvrAKC6aWCAjzny8Da0rLlDH1bKZoIZUv5pvMgQOkl
-	 tGGkuUGnStV0R1anPrZDQ800JAqLUy9GVjPtdOzvHjZczJjVNOJJWlqej2FVcrssOwMfh
-	 ihQdv5bNk1nMS+MHcl1qDN72ztppSS5DGF5TZYHo0jvvjX4R4EF2qfrnFirsQL06dEXyH
-	 9mKOTwZmd+Mr/BsF9pgP/wdfnXvZy+vxdqHS2rrGcSHi9yo1KQmERRFGoA7TegP5GZ1vk
-	 sr/6bY5qZKe1NXyd+kww+FwcGFZYK1g5YiT0Dn0GBhZeFKpH6xsYGGKKbocAIPEIVDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025049;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798025087;
+	b=E2LuNJ8T4y7EpZzwNvxGUFcGpKl6PzOCns4Sq/4M0FujuyUHUoYAORDNQ600lAD1x+Dv
+	 EY1MED9eizAVkGC6FcorPldLWo4zKbe/pZCuL3BAyeyWAW5h/q47eJaAR8x+PIDe7ruSh
+	 TF/1XCpVATF7aOB9gTby83adjJj32MGzE7zsEAfUBQhXIfBo8/SzdBSKzVgX8z6gUrE9a
+	 DDxF7kx944lA6aPNaA3sTnrjBmoBZE5FLeI0mxjnABTzf5MHFN/C7UAF3AYOqHurulEwB
+	 aQuqi1Bs58iwf8yuPkvvB8JdySgCW68/azq02wy+4VrHZqZJxbRhRnpE47xe5T2Hlmw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+/DTmzbgPDgoyGymPGFQA1ZEVz2dQGdjR6X30eyBWZs=;
-	b=Y9345ST7UFALViPFoT5VA+VB5lvlJq3pQRPU5LgBtyQYtobWpCyI1+bMMPs3oUODjd+c
-	 +0O8eCHDknN7qOfWRmUQ9mO392O8QZ1OpQZf2SwLVaxV+TteqHP3gM3vK4IrYDESGALtH
-	 V0+6SK7NK1eS5Uohoo7tzOaz9FZhyVUQySV/bntKb45KTK6ZO5LI7m6JAmiFZFPduVKsg
-	 +S/tJ2GqguAKpRkZakyDf1vZn6SkqF53qxxzida4G2YkJmOAn3V8L7CxzOoGYFV+Ft8nI
-	 Vb7NQB9b13lvU7ta2cSqPGDYvUt4U88lggYV3qLTLBxXnm0W/j77tvKlAsOYUQIzBag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XkkxzbuC1GHJlIov2M/o6f7wA0yZFVBpjFW6OAYgkPE=;
+	b=gE3SKUnOpvy7mxyViUv2cvXlg/40CO0o7SmjxdwUnwP8aYNg5xlfB0Hq5D4KLwD1o2Gp
+	 oDWnyp7uNBYs80l5jJqQGoSonzBbwm9zHyiEBICRbNTFuaCO44JUpHCnfkxw9EZKobIrI
+	 YsGuck5W66AehxUB02toMJAw5wB8E+XsPKdfaYam+qXUCaFDhAtQOnKflwtm3kqut88rR
+	 n0p5zud4k1Vj/ROx6lT5rWv5hOz7RRMT+5yQ+5+GdsHhcreh1tJwX2hnR1yJEzR4OICkv
+	 xXwHT0WIlALrTodeO8UseW7zTgRwRCpNkrGfKrnK8M4Tb5faPDS4PMXwICfGIS1NVyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cj6Yk01X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzzzv4yn;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA4F606A31A
-	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 11:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA4F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC3E606A336
+	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 11:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC3E606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cj6Yk01X
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-681ff2aeaeaso1670983d50.1
-        for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 03:24:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798025048; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Won1OsfX3gcZVgCqU0F/yLYebBpvyLIkIN2LbNMWbumox/+x30X6CngdajQzezq385
-         gytE9A1OvF0tcG6Hh1onC5tfoTtAutDLcF1SYdLM6IKpudkYjwyX+ZsnEzpj+zxdfHxt
-         7FInW/sFj3/U/soWDlHrI3x+gckytGGx5OVkWsRQatOMq6DRZW/ShnOhZ4NdDkQ4eTD+
-         05KeSAeVJ2+w0Sek2yypxg5swewr+MfX89CesTX1/H6nY+jPKPKOP/mvFnOEAjKGkRlp
-         pBkybBYxtcT+nb2GqpGOSdXZnkxTqWHr2npccC9u5TbgqLbSC5TYoPwX6GIowIYUIM9n
-         MXoA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+/DTmzbgPDgoyGymPGFQA1ZEVz2dQGdjR6X30eyBWZs=;
-        fh=CVNHBQEejHdUnsvaHtaRZIPMeNevtdVrqKrv7+Q4OlU=;
-        b=BLwEujsTCTU2Zfobkw56wt1yJSUQlElWmF7/t3ICTjUzjQx+d+8psY/Ui7y1aTxegz
-         hOWLfn0Sh+jIkV5cpVAt8UzfblfkC9RRSS2tObBQ8q09/DvPyYah5xpNwoyStUcFEY4C
-         veuYTpLRPxvS0R+gdgbcZK1RyIPRInSr9QhDy9oI3tJG1teBZ+tOVwGLvAZ/aEFnXv2X
-         3/PXw4c9iKg7/vIaFrCXUivguY7ZISk/x1jihAQ1OlMUFiQPQMHWGIPb8a6stojTWH49
-         pWAjraNLZ6mMhnVg0+vsWV2DugX2EuZGXcRXTjNoi696UFKnRappwQ+lHecPK/TVTz9/
-         8Q6w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzzzv4yn
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c521de65d01so262507866b.1
+        for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 03:24:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798025048; x=1798629848; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+/DTmzbgPDgoyGymPGFQA1ZEVz2dQGdjR6X30eyBWZs=;
-        b=Cj6Yk01XaTy2DcuxQ+3Fi2hyZ9xqiOSnX592DBuNwKveFwYpQzY/twDYW6vn73bVbF
-         WZDroOm3BBd68KC6GGy9o07ywaHc8Xv/DXkndIy2mww8E28LYAEMm/DGMYljgIKBxkxL
-         D/wByHBrxndvZU8OzwE5Vzd/Qyj8pw4I4QPGgLd7AdPNo48mNBtPURNLmBgneSmS7qNw
-         t2hOmclueCXSTgs+Gj7agQUuITKaPSPZWnjJZmeycuQUT6KYOOXCbTXZ8R0IiTNX3Ry6
-         FjKXANZBqembk4E3mC3J6YkdJfjBGG54aptytWpwtLr/i14lzDT99GrDaZSvaBpoJRKC
-         UwOw==
+        d=gmail.com; s=20260707; t=1798025086; x=1798629886; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XkkxzbuC1GHJlIov2M/o6f7wA0yZFVBpjFW6OAYgkPE=;
+        b=uzzzv4ynAHRmmy1IYrcggdnvBozccHFQ9QXiHDbL8qOLiPAHnOVc1Xau70M2yRGyO6
+         /Nn8WKEQDFNqoZiRKIr/J4oZeSIxEQECCOW0T4oOvdD+wQmo3/B3r3lxFAqMMRN2Je6o
+         MhOqkIn4srWHDrKTv42jgaRvQmkXCvo1gjAFGHL1BaaZIbd0WQ/qTlL1YrdwmcDfDKMN
+         ufF7ufx/3z512jI2f5p+7dRNCvr6m4Asj5+pxAs6PlLx1f997y3gGuSiI9OOeg9q74qn
+         kEuw3Y1AiePgIbkilbNjL+thf6EdE1BeIyFLRjyaSoqhEPkI0fmBHr7L3G77dRNrIRAG
+         z39A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798025048; x=1798629848;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+/DTmzbgPDgoyGymPGFQA1ZEVz2dQGdjR6X30eyBWZs=;
-        b=S2t/NGPfE1/PH7xtIlqucFSdGhpg4nGE5SELxXTNtbEfkEAx83HuKGUlCBpPA7LqIa
-         iWCyLS4MRSGWemaG97NhLZjgHEpNq8TbNJ+o1LYeOKBfgfi3JgKDhfUeWJxYAn+EK9d7
-         ePC410RkQS44cN5FfkArBdcWM+Fbh4UyXvLo1eilBHLohXg1q2TC8x7KJOtM6G2xf4sN
-         O1qlZ4is9ygLGSBjxpnkW0QfvdmjS6DpiLpqDWQTlB+zbWmc1YsHKFAa1giJjSCBzGq2
-         DdXDnQ0W7F9Sih42Jc5ZXBQJnlVeqbKeA6N82JDu2VxlFqzmbNsnRlH79gAXgTrGdwZd
-         hYFg==
-X-Forwarded-Encrypted: i=1; AL+hErGHBy1mym9eRGhuMabW7IkXf2jtsZBkZskB3dzN/jPJP0QPqOvzdC6wYUSP8Vl/+pS5w93HV4HIBa5VHQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3+W5u2Nn0g1RrOcIAu3/3ywArLCdTSqH6r3koOAI9tHG3mTzK
-	6bTrbqeLMOuJFXcuhoKuUWSCNRHfSUNszfe3QaoXDY2R87IEEKbh9XN8jCXEmM2BvdQj5iBvsZW
-	JL4RcAC2WWqeY4/kzxbPLMkBliKbEPn4=
-X-Gm-Gg: AZFdTZcKwV9DfDWx7IZto29RaoR9NeX+jsdxAkBVKAA6vBS/3//gNIqs74JPUGJy5B8
-	XNGJYoG8coDpvWjh2NDaixsEWeVQhmNVV8NBb/jRJXxq1pNozjcmETnXl2o+x5VLzCLVS0T/wUN
-	TOhu2r454Lf9PswD+iQG8yaD9vfE9hTDU3tMGFUB/tv6CWFDsbP9R8Co1iliMgvIWiToPMhbTQ5
-	KaIz0mWYlx3AqB5c4Mp2Obn01oEEuvn5O2olv4vjpuIITDLdGX1F71CojLjabzganSGKLzk5UYO
-	5CSjldWwlWX/MqeP7wjNIWLwuPzf6biVvWm1t7MfAHG3tOT4PNpE/KALxRwfU56seH/fxrjFqfh
-	5XtDT3STFSeDqpDt6x8drQcHwO2XIq0ocq1FJiBXonJejaI+h1eaaxx45V77H9BDMqHuqzljgLl
-	xDiAjK86eN1Gmce0sUTfsWszqtzmwtx8c/LihyZrVyap0=
-X-Received: by 2002:a05:690e:458a:20b0:681:e818:d87e with SMTP id
- 956f58d0204a3-6820eb83d0amr931306d50.83.1798025047832; Wed, 23 Dec 2026
- 03:24:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798025086; x=1798629886;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XkkxzbuC1GHJlIov2M/o6f7wA0yZFVBpjFW6OAYgkPE=;
+        b=nZNQBM8MPFewqNwpt0rfJOAL1bp8LLbv1Vm1lheXg23n9KsGZlupqAyhsd39SsQEL+
+         mztFH8ou/Jsi6G1l97GQ8eWKXaselgRy2Qaa2/EYt4m+O4QIal4sB3gnTFHynPU4AsFc
+         qZaRagv7+SIwa2mYBv6xynzqUMVzgfI1SUZd7xVNN0MVgHSx7uswVY+9LwYP3JZaQVux
+         hi4agVeQJwlL/ZOCPftiPkzZodZLN3PSVpxt32JQLwgG5gSNboMMg3Kp8qjlh6VxZgD5
+         EKbg0XpjXKxXFJ/WYUr3oH+vYVlVBn1bvzNhNBib/VAjBn2R0X4Z/VUpoJ+rlufhdx1C
+         SksA==
+X-Gm-Message-State: AB4q+uE/itfltSM/4vQGs1m+lG8P8ynwvxkDVTw1+GaYeqIdVLkKXRhr
+	nc+YsII5TbIc8/FAYMWQouoKVEBQ8srLxB8g4ChFVYoOf9cpMqBgFkMW
+X-Gm-Gg: AZFdTZftPH5r5UJUS6ztIv7t6bxUhceLHVgApoc7NHsblX53XWIxVVv4ghnFpEcabRm
+	vijVhjfuv8zh5tUBwILp0CZMLn24KLu0E0BXGHudaJ9QfGHeTnawBFhHtEYufcl+LhorL0RuO7V
+	J9ElCoBrBdCkd1K/UYlbbj6dHGZPVZhCAPkU7o67+uN2nJ1pSguVoQBPMhVq4TxGST2O8eYYzIc
+	RYmiU80DTwPip7SRv+T0lUtkZVLjlpE5uquMLIoMjDoRbRcP0ftMxHOexve+1E+lc5OtK2IeFPU
+	g8+zm4Qh+iEHI8UtrJF8uKca+B1zwofwFdGoiezoyHBWXeSLm+MzUSPteEK0tWcMFmUxby1OPUk
+	r2MF1Ho1wfg6ixSRE9nQZ5A87YpwAbfPIuBb86k+pgynUjstr0qpyz4Gj/1e0YfHpqBFBo9NSrx
+	v+i/mQCvn1pClffJAU+lbJ0UvCEgjg6RU6OKm2nTCcxmphqQ8QFMdM1ryFlIhv/gDuALTYsi+dw
+	2ax+KvvDOaq05hn2iInIo6Xya80sN3MSUj0jsY4M820z+MqqmED7nh3t/SP7XscUdAfT0mntM57
+	vMrv+LRAwZcFih8KnR3SSHEWPO1+BxqP2zEmuxbvm+qCf/mymzyGPVYdJWVmGfKr4et4SzOsiFZ
+	+FsXlg1ZFmo4TbNdNlR7Euwo+/j2bBbwfOSsjYpsmC3I=
+X-Received: by 2002:a17:907:3e23:b0:c59:91cc:a651 with SMTP id a640c23a62f3a-c59ea948a99mr349524466b.40.1798025085386;
+        Wed, 23 Dec 2026 03:24:45 -0800 (PST)
+Received: from MacBookPro ([193.69.138.50])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a7739e0sm323733666b.86.2026.12.23.03.24.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 23 Dec 2026 03:24:44 -0800 (PST)
+From: Vegard Hagen <veghag@gmail.com>
+To: linux@roeck-us.net,
+	jdelvare@suse.com
+Cc: linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	yahoo@perenite.com,
+	jerome.tollet@gmail.com,
+	brian@bmak.me,
+	Vegard Hagen <vegard@stonegarden.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] hwmon: (it87) Lock the device while checking the sensor type
+Date: Wed, 23 Dec 2026 12:24:09 +0100
+Message-ID: <20261223112410.48011-1-veghag@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -104,29 +99,71 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222190603.2223-1-veghag@gmail.com> <179802181896.70096.2257902671314865134.it87@gmail.com>
-In-Reply-To: <179802181896.70096.2257902671314865134.it87@gmail.com>
-From: Vegard Hagen <veghag@gmail.com>
-Date: Wed, 23 Dec 2026 12:23:56 +0100
-X-Gm-Features: Aa3M54pRb9QSvAPoJPEwjkReO-t4d5DDHSFyv_MyVQj1YmHYp5qdOgNqIWMByNU
-Message-ID: <CAP-OWdomyZW4LLne_WdbNYKMz2VSU95YMRma4KgHGwSe36XBSA@mail.gmail.com>
-Subject: Re: [PATCH] hwmon: (it87) Select register bank 0 on IT8613E
-To: Jerome Tollet <jerome.tollet@gmail.com>
-Cc: linux@roeck-us.net, jdelvare@suse.com, linux-hwmon@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, yahoo@perenite.com, Brian Mak <brian@bmak.me>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> I can repeat the same check with v2 once it's posted.
+From: Vegard Hagen <vegard@stonegarden.dev>
 
-Thanks for checking. My guess is that your BIOS leaves bank 0 selected,
-while the one on the ODROID-H5 leaves bank 2 selected.
+it87_temp_is_visible() calls get_temp_type(), which reads registers from
+the chip since commit 6593eac89920 ("hwmon: (it87) Add support to detect
+sensor type AMDTSI"). It does so without holding the lock and without
+disabling SMBus accesses. Other attributes can already be read from user
+space at that time, and the driver accesses registers through an index and
+a data port. Concurrent accesses can therefore end up at the wrong
+register.
 
-It would be very helpful if you could repeat the check with v2. It also
-changes when the temp*_type attributes are shown, and I can't test that
-here because all sensor types are disabled on my board. All three should
-still show up on yours. I will keep you on Cc.
+Take the lock while reading the sensor type.
 
-Thank you again for taking your time to look into this.
+The fix was written and tested with the help of Claude Code, an AI coding
+assistant.
 
-Vegard
+Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vegard Hagen <vegard@stonegarden.dev>
+---
+
+v2: New patch. Sashiko pointed out that it87_temp_is_visible() reads from
+    the wrong bank without it.
+
+"[PATCH v2 2/9] hwmon: (it87) Read temperature sensor types in probe" by
+Brian Mak fixes the same problem in a different way. If that goes in first,
+this patch can be dropped. This one is included so that the series works on
+its own and can be backported.
+
+My ODROID-H5 does not show any tempX_type attributes, with or without this
+patch, because all sensor types are disabled there (register 0x51 is 0x00).
+I could therefore only test that nothing else breaks.
+
+ drivers/hwmon/it87.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index d0bfc8e..822d59a 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -2544,6 +2544,7 @@ static umode_t it87_temp_is_visible(struct kobject *kobj,
+ 	struct it87_data *data = dev_get_drvdata(dev);
+ 	int i = index / 7;	/* temperature index */
+ 	int a = index % 7;	/* attribute index */
++	int type;
+ 
+ 	if (index >= 21) {
+ 		i = index - 21 + 3;
+@@ -2554,9 +2555,12 @@ static umode_t it87_temp_is_visible(struct kobject *kobj,
+ 		return 0;
+ 
+ 	if (a == 3) {
+-		if (get_temp_type(data, i) == 0)
++		if (it87_lock(data))
+ 			return 0;
+-		return attr->mode;
++		type = get_temp_type(data, i);
++		it87_unlock(data);
++
++		return type ? attr->mode : 0;
+ 	}
+ 
+ 	if (a == 5 && !has_temp_offset(data))
+base-commit: 19a5241d15ae20c422520e241d77c6bf4ce1f675
+-- 
+2.54.0 (Apple Git-157)
+
