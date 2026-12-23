@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798028483;
-	b=Y1qUJHoJA8nN3UGXvolZn617dr00vxyKLTwdc9QuWFFMwij0q+lkQGL3fN6BlZ338aXk
-	 iaWUgn4/XE3qk+bcGeL11bSdcpRjVU/NPAMlS6KlPz+QaE/4RkurEhIgX00uicVQke8YN
-	 ZS3pe/u3/KaaAUz5OuUahiqt6cfXh2b24vdCCcwTiTSGFH5qR6v38NBrn1tDf236CFn6V
-	 89iMOpZU3ntupfBQL3mn9+Oq5S/jNZ0ng1DrHzOPoVLQM1It9QSBE7P/u3p+xxtGJxiiq
-	 RSySymzKOyT3WnwhtUZcOrtXYQjcPejefCRvWZS2TwiocwCTjHCCUgx71O1v3y97s3g==
+	b=tuC87aq7Bov9bHyE9PiA9ag3T5gxtqnQ2c9FKSV6wiiFuaOaDnd6/S0tFNChxnx3SxVW
+	 JUxDMQDCJGToQ4+30uQZfS93Mj2qE5DBYQeAucyfPDcFM7BVOwTPPOAH9oC1Vz3f65TOj
+	 7hFpmzW0eVMVJE3Fg2O0xXZ8kSRzq/xdvhIA+SRQGfU3cz14b0tAtRRC7MPgEz/CA7Xpo
+	 5hXiRU6EXl1+lyWN5+C7gxzz6mRllCCLA/3jPbn+WM14q3xl1O3emF2r0Joxu/m2gMoyp
+	 CicbfJZ0xuPlxT7WT2ARLkQAR8IkmyzPDjchyel608OhDSRk+Di0ztyZXTP+RLDsr2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798028483;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w4zJAKRBydDEX5KVGg2BT59TeRWZc/kNZOWCxbfce7I=;
-	b=vHheet547S6awb7JlE9A6c2KdrqKOgqpqRWhRYTRXwx0ODYdZrK3GlGHP9URnL3FQ9Ho
-	 ooygCBsI7LuihZ8cBvoL0/zENGRdE6HP5y5ExEzTQmgQtqGhW4mDEYvnCTPSU4Npk8tUZ
-	 AOPvc9lVrI3PjeNp16FKp3S9XlAablTAvoULpDub8vEjA6wRq/Gav8cYlV1FXkFOo+3Fu
-	 s//fymsXyrqfmtlGhE1GAZlYrtz4OyS/IuSck4sLakgAkvLSIMd/yQQcLRYtXHwFPFtNk
-	 Izk/bDo37iB7wubY0YHNNbkj4JUMY36lrSL5pBScpl8CmnVmydbbtyrR0iHRPdZa5WA==
+	bh=MNWWWwy4sl9EHYsC+W/kJ9B1HFX+IP0mmJ8TTaXmPbM=;
+	b=dAxheygEQm5fQoT4Eo0euOKgIPVvU9aiIsOevBYZmUYF7iuJPADVRyj3Uiih6kczas9u
+	 VtNybyY3cF3QkGthlWkSOs4enfTvPm7BuQGyOFBl2oan2GySjyUEpzKdlN/rfuy1Om+zr
+	 LCf4fBkm/D81pO7Eva1+nYBZcTCeazIb33OEQ3+V3AnE5OnEfa1b/xrtUf6cRSed2UW0H
+	 uBkGEMzC71CTlY9BEjIEwZKDwaKkFjpbBiEmtvDdiaoNR3HJUWPLciThJplu+I/Q22K6Q
+	 jwdb9+7PcmO/vVUJD6RRKY5ujV1XIUfV4V7BL1xyhaTicLC1fL0aHxLo30UPRRvMNBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Qympcsgx;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=opEZASCg;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99869606A33C
-	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 12:21:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99869606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794BE606A337
+	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 12:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794BE606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Qympcsgx
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5690bc00e9so302750766b.3
-        for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 04:21:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=opEZASCg
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c526cd606f0so255685766b.3
+        for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 04:21:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028481; x=1798633281; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798028482; x=1798633282; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w4zJAKRBydDEX5KVGg2BT59TeRWZc/kNZOWCxbfce7I=;
-        b=Qympcsgxhzjfn9hWngVZTSol77eEdrg7G+C6Gj+zLEDQA/74AmvdJ/eTsWBw4gS42R
-         Qlc1P0gCw0aNWcnbLItKHf7f2O47FaQQEb0qky5HqzGa2RH8lxxFz1dc+OMQuXPXPyds
-         637Jt+g3P0eyNT1tas5sytXU9FzkuPDBOmeQxWCcNQmtTA6Wl+5BE+FCDib3RptHx7vG
-         RLnAV1BgCTfel9fbHcewr6bMTv7l0mKZnmrERy95GGgb712HuCMko4Q+8EhUbtMP7QNq
-         sORiNCIiNjIEknxApPo/HCt5w1c58tEFLTZyojRi48jlDA2dNI3fP7WaVHu1eJYDQDGb
-         2n6g==
+        bh=MNWWWwy4sl9EHYsC+W/kJ9B1HFX+IP0mmJ8TTaXmPbM=;
+        b=opEZASCgqtQkxwQH43GUa5Xri+UgXzS8dBNnyiO1eGvIvgY//p/2gEkrz8q0a7qGyB
+         f2ak5Atm0JoLm8VoQATDBiF5Wy/fk0gSKIv9E9zSyJpWOU7Yzn/jIVZBMPxWp3kIY6f6
+         UfZWqboK3OknR58IT+wteRR/yqiSV7XalzC1o635sgENsEVNwMNgwG9j+q6Fclr1jF8E
+         vCEtiMSgtCjslnj12/B8wIlyUT8gMppozxBTJLSaxamHyo+KKHDkKsIaYd34x8lSaFUh
+         mhq98aCYH3m04aMlR/IPH/TjuU7iXGp4py64UJp5Q27deCIvcG0t9aDBO8xr8O+7+B/A
+         ojwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028481; x=1798633281;
+        d=1e100.net; s=20260707; t=1798028482; x=1798633282;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w4zJAKRBydDEX5KVGg2BT59TeRWZc/kNZOWCxbfce7I=;
-        b=gu3f6TX+s/j//y2igX0gzdVd67/ObmpnRqhxPdmGvim/P1M0NGarzR8m4uzpjUa2Ly
-         B1tBgT9abSH1TwmajvPsbx+wFKbW500xPDeFdEPjI6wCXxj8//B2IcT3w11tbEiuX43V
-         IdnT3iV2EOw2p+cqFs0fBqhR4+Jwv3lB9DfM6nVruNtY2Tu/xOZeGtgqnkta1gZumQrf
-         dsL1vIUyYa9sBv/vjNZ9Eu8MeNHfpAhaMlcmkze8v5aLg9pHG0Xb1Z0+LAx8QgUS8/fd
-         C3od/okOXa4UfJudm1zn3N5od+WX1IC+HjAiQymbsIiSnR1G/hKBaqX3mHca8hF6qGmr
-         LmkA==
-X-Forwarded-Encrypted: i=1; AL+hErHZ3flDx8gfGBoAzQw2R/0KdV1E4ncRsSK6d25SPrmm2/IvkkPJPLBYM+2WaZvwZnJgJAttVrolBowgfA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1MRGA9p6juGqSqt1eK4dFCTXFlc3RzMME0Rq5NRPuvXRLmu3L
-	a8/Z7tsbvF8j87UuyV4f4JACR5ltFBeZ47Tt58D6/yiHHkmGLkyRat8cnLBMxxE10g==
-X-Gm-Gg: AZFdTZdHUh9xEICDuPPHQBVnNeXpGw2nHV30Cts9KbyWYxxh1lAUnDs3dan0A4pU/Je
-	gBgjk4AIXA2MEqeUkdDfbMEEhK2PG/GfZUZFUsXAw2/s1j20lWpfpfZmIV23wwQ3twpA4czjBqb
-	9yviguzGkGc0uYmZanrqdVPM4/BqtSlJ1bvpnFpVVN0vnKCJUrBL5tetQ9eOmWSmxdOUh23Ukvd
-	bggPDNWyJhq13UWpT9894ItE1Jbi7mlOgmJ2e+9yaBv+tkgxDhk39SFFzussbZSJwYvEsgWmGFG
-	CpWSdx5SDRYr6t9eQnuIuD6q2G/qyDPDJkNE0tBsVflZl7YSuPFqOZhOx4wdtleAVXI4Izi7B50
-	JpdAH3mxK7o5mbV7gIWxe83V4NKIEuC1LZaJqKxG85uAfmPHTGrgd5jEnpaiCId+T3rzrEE1le9
-	Lokxl7HExbezxvwJ9i/H/F7B5PJFcakI+CZU3fKhIXCQRBx1GbFKQffKgo8YwoVfqocLF16rgkZ
-	ddU06tGxaA31aSFnWZiashbY3yzIIRRT87pkKnvHKJIFaFp88LJCJ9lT7eqfoyOBTQ3my1QrF1E
-	oyKc0eXITLU74lf4TcCPt6rQzNOTBbFC8MYXDVbRHE32jPlbfaT4vkdopBJfd6DJ5Fpqt4IZCsh
-	SGJxy+bploTDg/qTjl5QihxCkbnNDFnAmFUjkcYvOmJB23F8VUObMUOrVpt27h1NeON/L5NTzzO
-	OybK6jFjQU7E8kA4oMcv7T/pqR6J1nlq7LanTIdZKsqCjNmC8dcdoAbUqMnMHGFrchQdHRqYpKp
-	w5qmGhU0yQIDGo/CWKjPmfdyDDxGQ5HgTQlrB3NOFHnOUdPpD2f9fdOHhRRcwkVdunpCA8fs5R0
-	jUVS+QyZ7EglnNzUFTUiRXHb1USjePdZ6w==
-X-Received: by 2002:a17:907:a287:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c59ea7bfd12mr369532966b.14.1798028480894;
-        Wed, 23 Dec 2026 04:21:20 -0800 (PST)
+        bh=MNWWWwy4sl9EHYsC+W/kJ9B1HFX+IP0mmJ8TTaXmPbM=;
+        b=R++83dvXwPLTU5dOumYyc9D7+IShsJOkihWnqW20Ec0OiGm8Hmp/I+TVpn26ioe/+v
+         9NzWY01hZz7qA8meiDmgMHYRIa/amS+jr2hSuisF5xD9071soSzwS5P29myctKr0p6/k
+         EyzHBo3n1zwrbTE57y0MM9ZiDFvBETv786VMvxTzOjV6GraXaktAKcuBgXyoasX9P4uG
+         mHVaUXbkizrtIIy9UWdn+8XPPS91LMroQ5jf+RGAKbRysE56wNNCmkLIyZ2ikdaZozuM
+         Atxny1pBkm9QYDaqcDrA3uOAhQwD/nX1n2jALVWMGQz4hEMr+snaKLmP17HStK2PnBHA
+         dCLA==
+X-Forwarded-Encrypted: i=1; AL+hErE2DEP7eHiEsXttlfgMglK8Oz7wMXWJkw1EO3vhNasKJ1GYg+W6FnxWHoqmTyZ56V6HoTy0h2Oro/vXqQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9GZfdrEAprZ4kpR+JB62Xn4QTt8aL+eBIkEi4Vn3SpykZfx72
+	lthOSVdlpxOHeHcUNTuhg4Xm7rkRbmtCLRr6xHO5NYRvjmJCaQwvTH/UaQUU/QF2Jg==
+X-Gm-Gg: AZFdTZdmAeHci3BiUFsTSPuF8oQIZnXbj3z2mngnIecIT7dUfz0T9f304lwqjw9isEF
+	mwEtYk2ZpAuvfkieKW3NXp0pPZvYa5R3qIjCHyLzmjbVCUnj8JzGDW17GgjH8LkVPo+uMJTvPcY
+	wfRCIfPrwqsi0IyMZJCPZh3rl8dH9gccQXNVYloJr89Ku6cReDRmWFmUvDXEUBkopT9beJa6LZO
+	tR4T5MK5gerOL0gT34mpFJ/l+wYchAMhft7D4NOHkzNeZqlh3bRmOeTwFJNFUmQjsnTlq0HnrxG
+	yqHFVWP9cGbZXy5eKx8dScDbLzeQ3wvSEX46IgKamka8k4Z2lN9bx/MF+grla0GYHQRaCTB+EdH
+	muN1N3ilJEyAZJAs5KWMj2V5wAliGq2b/OrJsnWk45/ZBo9rjFBCXZKcrf4UVG/TFsl/hKTYg6e
+	qYtSaCijLqQx9TcYv8q3XtwiyJWR/p5OvR9wvcAuEC3PrIqg9OS9HYavZDAqphAyoORmIoAbxTm
+	p90Vrtd4qVvZFXl5KwALpBm94GTp9GGFEsoap1KUhsg4UN6cVDh61FpLHDmaETmIS1a4dj3hHf6
+	bXO+8LFTCxO0YT5biqy28xXxl4ufxySIqK46vjc5rwf0mwdUr69O3FeDPGKSIbx2BzTt08RW/O6
+	9y9Qj5+DwnPQUqK/xvupSH/9+1u95OZ01+kLhXKACvZtgsapT6CQqyWbGNgtybRNaB8og5Zibmx
+	40lewLhMkoKInJT5We+mole6M0TE03GkPRNXJUjOKFz68NMUVQXCxb5YQepY13YXBgIu899LBfS
+	oGX4b1qRj8WFWMS2OWnFNMGzABxaJm9e2OVqZ8x+Y9zyYhxo/uBxKHDdNRLL/JWanxSv6In5ncO
+	OBNnhXOoSudo5sMdgSTPI+cLuGe3MYy/dPTu6Cj/+udzWV7poEOwrxY=
+X-Received: by 2002:a17:907:608d:b0:c2e:317e:d711 with SMTP id a640c23a62f3a-c59ea80edadmr329916766b.27.1798028481996;
+        Wed, 23 Dec 2026 04:21:21 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.19
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:20 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:21 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -105,9 +105,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>,
 	Christopher Griffin <christophergriffin05@gmail.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 3/7] wifi: ath11k: register the cooling device of every radio without hwmon
-Date: Wed, 23 Dec 2026 13:21:11 +0100
-Message-ID: <b788164bc31585c072b66ceb17205a37a09c856e.1798010044.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 4/7] wifi: ath12k: register the cooling devices without hwmon
+Date: Wed, 23 Dec 2026 13:21:12 +0100
+Message-ID: <9eb6225b9d454362d9b267fb2313f02ebf50e568.1798010044.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798010044.git.julius@bairaktaris.de>
 References: <cover.1798010044.git.julius@bairaktaris.de>
@@ -122,32 +122,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k_thermal_register() returns from the loop over the radios when the
-hwmon core is not reachable, for example with a built-in ath11k and hwmon
-as a module. Only the first radio then gets its cooling device. The others
-cannot be throttled by the thermal framework.
+ath12k_thermal_register() returns before it does anything when the hwmon
+core is not reachable, for example with a built-in ath12k and hwmon as a
+module. The function also registers the cooling devices, which do not need
+hwmon. Without them the thermal framework cannot throttle the radios.
 
-Skip only the hwmon sensor of the radio and go on with the next one.
+Skip only the hwmon sensors.
 
-Fixes: a41d10348b01 ("ath11k: add thermal sensor device support")
+Fixes: e12d2d3983ac ("wifi: ath12k: add thermal cooling device support")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/thermal.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath12k/thermal.c | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/thermal.c b/drivers/net/wireless/ath/ath11k/thermal.c
-index 67246b5ca5bf1..ad3b53d992eaf 100644
---- a/drivers/net/wireless/ath/ath11k/thermal.c
-+++ b/drivers/net/wireless/ath/ath11k/thermal.c
-@@ -192,7 +192,7 @@ int ath11k_thermal_register(struct ath11k_base *ab)
- 		}
+diff --git a/drivers/net/wireless/ath/ath12k/thermal.c b/drivers/net/wireless/ath/ath12k/thermal.c
+index 97fc49c40ac15..55799afbc0769 100644
+--- a/drivers/net/wireless/ath/ath12k/thermal.c
++++ b/drivers/net/wireless/ath/ath12k/thermal.c
+@@ -229,6 +229,9 @@ static int ath12k_thermal_setup_radio(struct ath12k_base *ab, int i)
+ 		goto unregister_cdev;
+ 	}
  
- 		if (!IS_REACHABLE(CONFIG_HWMON))
--			return 0;
-+			continue;
++	if (!IS_REACHABLE(CONFIG_HWMON))
++		return 0;
++
+ 	ar->thermal.hwmon_dev =
+ 		hwmon_device_register_with_groups(&ar->ah->hw->wiphy->dev,
+ 						  "ath12k_hwmon", ar,
+@@ -260,8 +263,10 @@ static void ath12k_thermal_cleanup_radio(struct ath12k_base *ab, int i)
+ 	if (!ar)
+ 		return;
  
- 		hwmon_dev = devm_hwmon_device_register_with_groups(&ar->hw->wiphy->dev,
- 								   "ath11k_hwmon", ar,
+-	hwmon_device_unregister(ar->thermal.hwmon_dev);
+-	ar->thermal.hwmon_dev = NULL;
++	if (IS_REACHABLE(CONFIG_HWMON)) {
++		hwmon_device_unregister(ar->thermal.hwmon_dev);
++		ar->thermal.hwmon_dev = NULL;
++	}
+ 
+ 	scnprintf(pdev_name, sizeof(pdev_name), "cooling_device%u",
+ 		  ar->hw_link_id);
+@@ -275,9 +280,6 @@ int ath12k_thermal_register(struct ath12k_base *ab)
+ {
+ 	int i, ret;
+ 
+-	if (!IS_REACHABLE(CONFIG_HWMON))
+-		return 0;
+-
+ 	for (i = 0; i < ab->num_radios; i++) {
+ 		ret = ath12k_thermal_setup_radio(ab, i);
+ 		if (ret)
+@@ -296,9 +298,6 @@ void ath12k_thermal_unregister(struct ath12k_base *ab)
+ {
+ 	int i;
+ 
+-	if (!IS_REACHABLE(CONFIG_HWMON))
+-		return;
+-
+ 	for (i = 0; i < ab->num_radios; i++)
+ 		ath12k_thermal_cleanup_radio(ab, i);
+ }
 -- 
 2.53.0
 
