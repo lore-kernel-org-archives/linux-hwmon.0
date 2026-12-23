@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028478;
-	b=DKxompqugH3uKMk72/o7eL830w++BunE145uKqzV7dKtwpi459smWi2h/kgl1qU7pcys
-	 tEo9YkrU6y1/67MCn/FFb9eRDev2IvyFAgDOHpVAr+HJaFzgGlVyp0tiTITCmlo7GcV4k
-	 2kqUYebeBAQQIjWRPyco3b9AFWWADC/ispXFmlMvBTBY03F1NLvYqQ6ThKbhh8HyFnxM6
-	 y99iYn3kXxV6Ine/6HKR8rswk7v3LMkVJpdE+KWbKJLmcHaoZNHfZ48Z/r2djwRH2ai5z
-	 KYhbp5qrNGn9vRGHg6M5CQuUHoDTPrQ8lAufxtjngT2flRoajDWb0a2ltYCcLRW40vQ==
+	t=1798028479;
+	b=eKB6SluBF+pxlHLlyclPmqWdDkM4nUCHADAftoal33YzPc47TcwZ0PdFixOhZzpaGzzt
+	 G3xrBZdHX0TJlWoIcUm+8fYFH6zOWjX2EWdXEOM4tZxzMN/EoHW4ztcOqRAeUkQx2onFV
+	 8khAEj/wN37rckrO70+oOmIixFgxEOw6Trub+oVLNYqUlwU3aIun8chrGGx3Y6OyL11/v
+	 JwPd05/affPwhAwbO9MDHruBLxs7Lg2nQY6MDrsbl+t7lmyZS0UN4xk6CuffFFpn7ohND
+	 GAE3tN3onn4ZZwISbxt1hkvzHveK9kX0tI2zDjDg4ButkoHRhpoYWPTsU8F6aPyyU0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028479;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iTcwLGJ6Y7o9uW/pNi2rn3IZAbSTl7ED8SFUHEL4EQQ=;
-	b=iaKKjOXMwt5jbYjPB+BndA3xvRV2VoyBvxh/WXddRWmlqWM74wb8bQeBIxjZDqv5MYpa
-	 iePAdKNP7A9FK/Bqo5HGNzqxHlEZHWvuKXtjl/XL5ynkvkVnwR26d+BLeiB+4Db/fYKz/
-	 MiVVbC5oECMCq+8gEg4/Yc6UE7uy2VY9lMtllV3QKno6pbmlmcBpfh3ppH87icaDGJOC9
-	 eNUJ4nG4pg1LCWKRnlkME3VMXIVFL1PkWn3n3l7Ri3wcBiFqsgwa3x2TZrZScpqTE8YF7
-	 GBuZuiAvRVjQHSXaCuyJLAGdHnsUwRiGUavodXrb+0Q2dhfNRl5MMgt9FsteBNV4KMA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KYzBxHI6YIvwkuEWHbbbIzjv0F4YMc3b/+5W0DE2WIs=;
+	b=Yc6L01yyLhr+PoRwND76ovlGoTR/7tFJe2VkUmQlIk3dFI0enLGJk1Z4c9PVZKojkA1w
+	 NWkCoq9yPsX1qehBM6QUSCp+Y/f9saiNy2QE9yZFs08LExvJl0PmL0gnCOp3Qe718+8DM
+	 FcIpdcj/69ws4rCOb1sRk29cwdBHWy4h0ayKa08KMCn5qsqzAZ0IuciqWkBrdjPyZ7NuA
+	 ivjGmxG9gGIv+qOLa9/f6S8DnzeOu6xE3VZV6VmWFaoh8P6hY+w1FrvHQyVJGzS0yYX8t
+	 Hw3TTt1bi5VNipbCZCDJRa9XuFcKYCPLXezXnvyO7wd75aG2jwm5/PV4JVSVn0WTH5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ww6qKmSJ;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ej+1IXo3;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770A3606A31F
-	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 12:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 770A3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B05606A337
+	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 12:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B05606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ww6qKmSJ
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c566b9e2899so292129466b.0
-        for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 04:21:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ej+1IXo3
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c56c646b924so273627566b.3
+        for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 04:21:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028477; x=1798633277; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iTcwLGJ6Y7o9uW/pNi2rn3IZAbSTl7ED8SFUHEL4EQQ=;
-        b=ww6qKmSJ/ol8cNmTYOxafHQ3FTlBgxE13tNy6Uh7oj9G93h1JJ2WHq3I31wJckW9cW
-         dPn1W+kx/blzKq+VUvFuQOYQJMO6aJTMpirc8xdfUgiA3LageczdZOClxZyEsGHNAMf7
-         QnKYsHZRZSriksS0pHVHMQNui8vg4FhgaPip6s9VhCkMmTJHeN70YW8tY4l+SLwunHEk
-         Ej9baU0yT41WJD2IDimLnV7mkb7utrFbZ97U3xT4vAgyKWEXdUmDaGUmrof/M46Jtpo6
-         8A7ynqfG3DTjWfA8eJGc/UAQ3r7RmFnxff/Px0vavk3Gk4+ammYQ7nwlO8NiXGUjLben
-         5YAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028477; x=1798633277;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1798028478; x=1798633278; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iTcwLGJ6Y7o9uW/pNi2rn3IZAbSTl7ED8SFUHEL4EQQ=;
-        b=tXUmVesLDSGLU+LUsC2qIhK6MtOlUHdQxrOq9kj5FS+DKIP9mwQoPu6VFWXFqElyuo
-         MD2XuaepFM2XzOto2gDW7yaduKHMltDM1eDWI5pkHy0Eno0x51UUYgUUamGNii/xSPbR
-         yiIB45oK+xMhoGkFXV6ZaVUN7bZsOVr/YrFPQNt08jLDy7HBDhqK6RURVdhEU3BC8/wP
-         9RtgEOsRsKuqbzqIH/v5TqiwVv5+tv5dONp6ya4rE0/ZodFgnuO575VKTRNuG4WZtkGX
-         Dq/uE8/RH6fdmZNsCb2sGt+uDRdaZA984JY15AbBSdk2C8BQj21s5cixW53HrLNGALgV
-         6Glw==
-X-Forwarded-Encrypted: i=1; AL+hErGJa7ba467ypdBcOhDp8MCk8A0jTXKMOmrN6Ls04ADsuxlOFUtWw/MSi8QcN996eogOpzKuwvR2905qhw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUo7lYMV8yD7NvsV+sjEO3uFDljJS9sbRhJ368CuVUmSgoK2Cz
-	V3C0rczKE9SzqaO2krBbGamTQiqS8Dfi/PcKiWJZE65EHXfy+75qyBLuKgwOfg5yCg==
-X-Gm-Gg: AZFdTZcT7q7yfgsOZAbvV2uTExzzgzRbiQmvQRS9bZCD8nhPgjD9D9hveyu4yNfRlit
-	YJTQQVIHp16vgWCU/mC2NY25tIp8rRFr+5TMqNqaAKB6owvHM47xWrc89lxWAbEvAYTnMfB//xj
-	5H31CiNaz7LTqSFVHwELweUL1jGKn2BTo/da4SLiFADo5u0/i2M50bUSTeDL/rh3MdeW2B1uQtV
-	i1ZHzAFryGCrEFdZmJdiaREh74UliKkag92Oe+KhqXHSZIkdxNnlwqmWAWk2f2vGhPo3FOGyFWU
-	S5OrhAZJBhASUrgKzUEOu7ORwKhicPsjicE2/JWUQrBif/mDlfO9+Gi6qCfQFg6qiPqsXq/OrE+
-	B8P+i7v5r32nDdR+9UzRvO0ILolpqlqb4efi+sOIMcob/K8S9DGX3VeXu09qsmSuN2Z5d6HonAG
-	38vGi6Y9+/655lMx8Q77dPqm/EAj4lrxRIcbcw3Ivmk2DsV/UVCvTv63m9EzLkihkppKieu/xys
-	PsflMKMjREOAjOh9/BnS7M0ItSF1giEIFrRStwy8TSqDEgXRRGAJh0FvVe5H8Y6g5duC4EcR8V9
-	WtCGRziSEDdYl7GodmyYWIHy4YcvOQy5gd3YWqZ9U8weQtPpNVenXPCxS8mTjKi2dHANc+CdjjE
-	ketKmdwRxazZmRacb4zTWScRiB7iXPdtw45UZWxCYZogYd2bIIoW4r4ZqRatkPTWGsiJwbsxGUK
-	U2So03WlfcGHnTGiKz0on/hgeKdI07rXM1nCa3RaMWmWxBlN7Dcfe96/TzGcCxsh9TcM0AvILZT
-	XcAX/2QZeb2YqhbCXMqHVm8Twq2nX+3M/RF9a4u4wly5kHEpA6qr2W36SLrYX4VCkWlTtalNURv
-	LcXVBRqynigcdTnjZujgV+Nc46LVuaU8LA==
-X-Received: by 2002:a17:907:dab:b0:c55:e789:18a8 with SMTP id a640c23a62f3a-c59ea819a46mr369996166b.26.1798028476677;
-        Wed, 23 Dec 2026 04:21:16 -0800 (PST)
+        bh=KYzBxHI6YIvwkuEWHbbbIzjv0F4YMc3b/+5W0DE2WIs=;
+        b=Ej+1IXo3p4v2ou8uV5Ft4GeiagYUodpnY8AHOlgJ9LlZtTSHBzRfVen4B/f79uS229
+         QQyuwDntWK9u7/6Mh3S3CmgCg3uOzXLP7q+3nZdgNwBt21h23aS3lSOh8IaoBLLOoR/s
+         rJ8W5HR9Mww1+NNfxXfGX9JbJrJxc412WKwRx3Nhk7wc+Ae4Iv+N+cfMNmpPjJ/0Hb7G
+         amEikPuyB0DAarn4vErRVAgfcRi24Vpv5l09ZcBS0oLHR/CfjWpkpOuYvgQ+m4f26GQD
+         wQRxf72phLPBvMn9kC+2NdTHpMF7PLisxASVWgIss8J8sZVynWttx6D6aWWINTPwpgbg
+         uhng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798028478; x=1798633278;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KYzBxHI6YIvwkuEWHbbbIzjv0F4YMc3b/+5W0DE2WIs=;
+        b=TeoAHShC3eU3OAiSv/u6ZL7cB1wxpm0Bhy9uq7cQCPeo55HYyXf+4rjMFVDecQwnqH
+         Bthb1VWwmk2/P3pTaqQASmP1QkSy0NcJH52WxI13+NHhPTkB5yzGji2+L5pZI7HfDPPm
+         pmXIJ5NOAVcBb7jHS44xAW2WZv6jvrO/UHOUuRaHXT5kuXX6yKMh74rAgbMCy/u2OPcS
+         bxmXUMSgsRQ665D31buHs1sbk6qpgMZFA9+NG+akXgQnGh1aREbHsUEctYVfDDy2b4EN
+         iawrcRtNRpwtuidTwV+eC6cva4qCwOFaiDXE+0qfKeajw3AhjY4NKjiX/8QQa2GGTV9H
+         PqsA==
+X-Forwarded-Encrypted: i=1; AL+hErF37QXJ45CFkSbpwYknZLKJdfSAGK3KEJ69/JHKotUD+Bui2VuMDnDmjQZRcRE2rxiSGgHhuRPVCGblWQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkSiqju0qv5wX9Atk3Sw30cexX2kbUcTk8/40+rVHlfNyCte3o
+	BkDfGr9N5o/21pg1nzjtw/W5yis87hBZKSizOk64fmEivn1Jg3GxvE1zchZaKSB9kw==
+X-Gm-Gg: AZFdTZcf9HBAGPx6kPeJWyum+Oowu7cD35J/52wV0/nv7xV/4Pps+JNrJRv4GAzTZPm
+	nM2cCI+3FrsGzFGBBdxcoLpho8pEvjB+DqzfvB2Iw64quzIX+/arndPPaV4jsgl/NdZf6sqinpG
+	Z5qJFbGvYKra7WnRvdeDFSErk7LVAY2h0E+MyHcNmu35mCzGxJJrLwA4ks/0lGy+ae4xFanlxLn
+	Emy01gxuSqf1L6sddUJh9uUva4FUIN9obllBkAAAAPVnS4eOmOu/6yhUa5gF11urH56/UGCyKoo
+	yz37BM73pSdM3rk9P5MY+zEmSNmy5aebkvcVU5xSIlfFrzyiVX/Xt70wg3NfGpXukmD6vSKW+T6
+	AFOfF+Y4jkW5LdnB3mbCGkg4mRRFfUw0Qi0SMGqc5LBRoV+ZF4/gcDsKDd0KA8YiEud/pPIfyha
+	AUucvABDU61VVoh4mgpO9abhfgEYszPafoZcp4XydOH5X3CZaj2TPTPR+ed+iv30QIFR32lHrLX
+	NUuyjwaS5ZrJFgfP7fmoC2CCPKVdn/PAOV+R63rF0Fq4tYXLbyhRM4dLnEkht9gehJvEcd6fTFV
+	gpSE3nweo+8sNuT6Mpu4v741Jo/mzebWNrgDz4xBui5r81PANc+HMbJcrZQb256AOLwMIA+CfE0
+	r/SesNIRKSJTBeM8v4oyoYJgTObQtbhZG6fk/5ig/16d1/My7QhDE/EZaOaKycTPd/M+KDr5Oys
+	nnik1b0Nz5JAU6vL/gmDQrBBgRJP4wwbO9iAARd4Mh1BhsVyoJ/fuaQOq9k3cQtrJXoWD2qXoyC
+	oUYMGOCt6E98TRhBec1M6WSeY0I+vNlDzA34aEbZwrXPQaJlrEsFyLSC5TR0+mcmz4KhnwqikME
+	FrSQ96N8g87zujQoNJ+FpfFFcfiLLQwdUsIJte2UD0xbXXPo5sKpKIc=
+X-Received: by 2002:a17:907:2d22:b0:c55:678c:5cf0 with SMTP id a640c23a62f3a-c59ea80202emr378338266b.13.1798028477788;
+        Wed, 23 Dec 2026 04:21:17 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.15
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:16 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:17 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -104,10 +105,12 @@ Cc: linux-wireless@vger.kernel.org,
 	Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>,
 	Christopher Griffin <christophergriffin05@gmail.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 0/7] wifi: ath11k, ath12k: channel switch, radar and cooling device fixes
-Date: Wed, 23 Dec 2026 13:21:08 +0100
-Message-ID: <cover.1798010044.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 1/7] wifi: ath11k: report radar hits during a channel switch
+Date: Wed, 23 Dec 2026 13:21:09 +0100
+Message-ID: <42276d3aae2720433916c90b4ac5980cee67d737.1798010044.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1798010044.git.julius@bairaktaris.de>
+References: <cover.1798010044.git.julius@bairaktaris.de>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -119,56 +122,200 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-1/7 and 2/7: a radar hit that the firmware reports during a channel switch
-is lost, and the AP can stay on a channel with radar.
+The firmware can report radar while mac80211 switches the channel context
+of an AP: on the old channel until the vdev is restarted, on the new one
+from then on. ath11k passes the hit to ieee80211_radar_detected() without
+a context, which marks every context the driver knows, except those that
+replace another one. During the switch only the old context is marked. It
+is freed before the work that handles the mark gets the wiphy mutex.
 
-3/7 and 4/7: without hwmon only the first radio gets a cooling device in
-ath11k, and none in ath12k.
+A hit on the new channel is then lost, and the AP keeps transmitting on a
+channel with radar. A hit on the old channel is lost as well, and the
+channel stays available although it has to be left alone for 30 minutes.
 
-5/7: after a channel switch ath11k sends the beacon of the countdown on the
-new channel. 6/7 and 7/7 fix two cases in which ath12k, which already waits
-for the new beacon, leaves a vdev down.
+Handle the event in a wiphy work, which runs after the switch. Find the
+context by the frequency in the event and report the hit for this context
+only. If the frequency belongs to the channel that was left, mark that
+channel unavailable. If the channel is not known, report every context as
+before.
 
-I found these bugs in a code review with an LLM (Claude).
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ drivers/net/wireless/ath/ath11k/core.h | 13 ++++
+ drivers/net/wireless/ath/ath11k/mac.c  | 85 ++++++++++++++++++++++++++
+ drivers/net/wireless/ath/ath11k/mac.h  |  1 +
+ drivers/net/wireless/ath/ath11k/wmi.c  |  2 +-
+ 4 files changed, 100 insertions(+), 1 deletion(-)
 
-On IPQ8074 hw2.0 with WLAN.HK.2.12-01460, an access point that goes from
-channel 36 to 44 sends five beacons with the countdown on 36, and none of
-the beacons on 44 has it.
-
-Two posted series touch the same code. Hangtian Zhu's 4/7 [1] gives the
-radar event to one channel context, 1/7 does so by its frequency and after
-the switch. Christopher Griffin's patch [2] sets the group keys after the
-vdev is up, which 5/7 moves to ath11k_mac_vdev_up_after_switch().
-
-[1] https://lore.kernel.org/r/20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com
-[2] https://lore.kernel.org/r/20261129-b4-ath11k-csa-group-keys-v1-1-63fbdb792656@gmail.com
-
-I used Claude (Anthropic) to help write these patches.
-
-Julius Bairaktaris (7):
-  wifi: ath11k: report radar hits during a channel switch
-  wifi: ath12k: report radar hits during a channel switch
-  wifi: ath11k: register the cooling device of every radio without hwmon
-  wifi: ath12k: register the cooling devices without hwmon
-  wifi: ath11k: do not send the old beacon on the new channel after a
-    CSA
-  wifi: ath12k: bring up the non-transmitting vdevs after a CSA
-  wifi: ath12k: keep the vdev up when the width changes during a CSA
-
- drivers/net/wireless/ath/ath11k/core.h    |  15 ++
- drivers/net/wireless/ath/ath11k/mac.c     | 161 ++++++++++++++++++++--
- drivers/net/wireless/ath/ath11k/mac.h     |   1 +
- drivers/net/wireless/ath/ath11k/thermal.c |   2 +-
- drivers/net/wireless/ath/ath11k/wmi.c     |   2 +-
- drivers/net/wireless/ath/ath12k/core.h    |  13 ++
- drivers/net/wireless/ath/ath12k/mac.c     | 121 ++++++++++++++--
- drivers/net/wireless/ath/ath12k/mac.h     |   1 +
- drivers/net/wireless/ath/ath12k/thermal.c |  15 +-
- drivers/net/wireless/ath/ath12k/wmi.c     |  12 +-
- 10 files changed, 302 insertions(+), 41 deletions(-)
-
-
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index a0d725923ef24..52326c9db6aac 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -790,6 +790,19 @@ struct ath11k {
+ 	struct ath11k_spectral spectral;
+ #endif
+ 	bool dfs_block_radar_events;
++
++	/* Radar hits wait here for the wiphy mutex, so that a channel switch
++	 * in progress is over when they are reported.
++	 */
++	struct wiphy_work radar_work;
++	/* protected by data_lock, 0 when the channel is not known */
++	u32 radar_freq;
++	bool radar_pending;
++	/* The channel that a switch left while a radar hit was waiting,
++	 * protected by the wiphy mutex.
++	 */
++	struct cfg80211_chan_def prev_chandef;
++
+ 	struct ath11k_thermal thermal;
+ 	u32 vdev_id_11d_scan;
+ 	struct completion completed_11d_scan;
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 74e552149bcdb..524dcbbddd7a9 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -6807,6 +6807,9 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
+ 
+ 	synchronize_rcu();
+ 
++	wiphy_work_cancel(hw->wiphy, &ar->radar_work);
++	ar->radar_pending = false;
++
+ 	atomic_set(&ar->num_pending_mgmt_tx, 0);
+ }
+ 
+@@ -7783,6 +7786,76 @@ ath11k_mac_change_chanctx_fill_iter(void *data, u8 *mac,
+ 	arg->next_vif++;
+ }
+ 
++static bool ath11k_mac_chandef_has_freq(const struct cfg80211_chan_def *def,
++					u32 freq)
++{
++	int half_width = cfg80211_chandef_get_width(def) / 2;
++
++	if (!def->chan)
++		return false;
++
++	if (def->width == NL80211_CHAN_WIDTH_80P80)
++		half_width = 40;
++
++	return abs((int)freq - (int)def->center_freq1) < half_width ||
++	       (def->center_freq2 &&
++		abs((int)freq - (int)def->center_freq2) < half_width);
++}
++
++struct ath11k_mac_radar_arg {
++	u32 freq;
++	struct ieee80211_chanctx_conf *ctx;
++};
++
++static void ath11k_mac_radar_iter(struct ieee80211_hw *hw,
++				  struct ieee80211_chanctx_conf *ctx,
++				  void *data)
++{
++	struct ath11k_mac_radar_arg *arg = data;
++
++	if (ath11k_mac_chandef_has_freq(&ctx->def, arg->freq))
++		arg->ctx = ctx;
++}
++
++static void ath11k_mac_radar_work(struct wiphy *wiphy, struct wiphy_work *work)
++{
++	struct ath11k *ar = container_of(work, struct ath11k, radar_work);
++	struct ath11k_mac_radar_arg arg = {};
++	struct cfg80211_chan_def prev;
++
++	spin_lock_bh(&ar->data_lock);
++	arg.freq = ar->radar_freq;
++	ar->radar_pending = false;
++	spin_unlock_bh(&ar->data_lock);
++
++	ieee80211_iter_chan_contexts_mtx(ar->hw, ath11k_mac_radar_iter, &arg);
++
++	prev = ar->prev_chandef;
++	ar->prev_chandef.chan = NULL;
++
++	if (!arg.ctx && prev.chan &&
++	    (!arg.freq || ath11k_mac_chandef_has_freq(&prev, arg.freq))) {
++		cfg80211_radar_event(wiphy, &prev, GFP_KERNEL);
++		if (arg.freq)
++			return;
++	}
++
++	ieee80211_radar_detected(ar->hw, arg.ctx);
++}
++
++void ath11k_mac_radar_detected(struct ath11k *ar, u32 freq)
++{
++	spin_lock_bh(&ar->data_lock);
++	/* The work reports one channel. After hits on two, report all. */
++	if (ar->radar_pending && ar->radar_freq != freq)
++		freq = 0;
++	ar->radar_freq = freq;
++	ar->radar_pending = true;
++	spin_unlock_bh(&ar->data_lock);
++
++	wiphy_work_queue(ar->hw->wiphy, &ar->radar_work);
++}
++
+ static void
+ ath11k_mac_update_vif_chan(struct ath11k *ar,
+ 			   struct ieee80211_vif_chanctx_switch *vifs,
+@@ -8568,8 +8641,19 @@ ath11k_mac_op_switch_vif_chanctx(struct ieee80211_hw *hw,
+ 	ath11k_dbg(ar->ab, ATH11K_DBG_MAC,
+ 		   "chanctx switch n_vifs %d mode %d\n",
+ 		   n_vifs, mode);
++	if (n_vifs)
++		ar->prev_chandef = vifs[0].old_ctx->def;
++
+ 	ath11k_mac_update_vif_chan(ar, vifs, n_vifs);
+ 
++	/* A hit on the old channel is reported before the answer to the
++	 * restart, so none can follow.
++	 */
++	spin_lock_bh(&ar->data_lock);
++	if (!ar->radar_pending)
++		ar->prev_chandef.chan = NULL;
++	spin_unlock_bh(&ar->data_lock);
++
+ 	mutex_unlock(&ar->conf_mutex);
+ 
+ 	return 0;
+@@ -10828,6 +10912,7 @@ int ath11k_mac_allocate(struct ath11k_base *ab)
+ 		INIT_WORK(&ar->channel_update_work, ath11k_regd_update_chan_list_work);
+ 		INIT_LIST_HEAD(&ar->channel_update_queue);
+ 		INIT_WORK(&ar->regd_update_work, ath11k_regd_update_work);
++		wiphy_work_init(&ar->radar_work, ath11k_mac_radar_work);
+ 
+ 		INIT_WORK(&ar->wmi_mgmt_tx_work, ath11k_mgmt_over_wmi_tx_work);
+ 		skb_queue_head_init(&ar->wmi_mgmt_tx_queue);
+diff --git a/drivers/net/wireless/ath/ath11k/mac.h b/drivers/net/wireless/ath/ath11k/mac.h
+index 127cb476b44b7..85ee431c03921 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.h
++++ b/drivers/net/wireless/ath/ath11k/mac.h
+@@ -169,6 +169,7 @@ enum nl80211_he_ru_alloc ath11k_mac_phy_he_ru_to_nl80211_he_ru_alloc(u16 ru_phy)
+ enum nl80211_he_ru_alloc ath11k_mac_he_ru_tones_to_nl80211_he_ru_alloc(u16 ru_tones);
+ enum ath11k_supported_bw ath11k_mac_mac80211_bw_to_ath11k_bw(enum rate_info_bw bw);
+ enum hal_encrypt_type ath11k_dp_tx_get_encrypt_type(u32 cipher);
++void ath11k_mac_radar_detected(struct ath11k *ar, u32 freq);
+ void ath11k_mac_handle_beacon(struct ath11k *ar, struct sk_buff *skb);
+ void ath11k_mac_handle_beacon_miss(struct ath11k *ar, u32 vdev_id);
+ void ath11k_mac_bcn_tx_event(struct ath11k_vif *arvif);
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 82f85df481cbf..d21d75d034249 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -8492,7 +8492,7 @@ ath11k_wmi_pdev_dfs_radar_detected_event(struct ath11k_base *ab, struct sk_buff
+ 	if (ar->dfs_block_radar_events)
+ 		ath11k_info(ab, "DFS Radar detected, but ignored as requested\n");
+ 	else
+-		ieee80211_radar_detected(ar->hw, NULL);
++		ath11k_mac_radar_detected(ar, ev->chan_freq);
+ 
+ exit:
+ 	rcu_read_unlock();
 -- 
 2.53.0
 
