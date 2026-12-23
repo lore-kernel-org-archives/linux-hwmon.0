@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798058935;
-	b=HiSQSXATuhIC+VpncFi8wg0b8jh4RE2h3gYrBCPVJrOETFK9zztTePDDhLJbGWjLXBEG
-	 zIzIz7t+M6+M4DfRkUgNIMLRypYaMxRDmvVeehy3zfNjwaqQsv04XWCgdj6jrehNFmW8A
-	 /jIWAq/5ZOIr7GXBBID0GEeB5otamnybPC9QKUdMHMVyJ5rjSUeG5XHQOywEGjnJwsfeS
-	 FH/ywzDaNBNZyM8iAPq3FYK+Nq+wnUuFukEzSPyD+hWGaOMEqqI/XlqQ4JePtaaaXwV8d
-	 Pd3npFx5yo6QxI6mCk3i/wSxXyayYjB4iBDcIA/qwraP48n2o0sQIDfT8vHuLiAFZeg==
+	t=1798059295;
+	b=N6z2kawTwT/ETypwRI9ABgAqLIufrMNcy/zAFle0KfT/GpfmHyMToHMjtMDXu89apzcT
+	 zH8LBKfrRH02rIh2Pi3JvbHJkOJfYUoRvQQdRMeMJkfatqSu3oaQPtzoXuWSj7EjZGyMb
+	 Tls/pvHDmBR75Sm+mswfKAkjyKdMQY8OpV67tp4pIBxDGL5DmAlt3DSja56e0Ixc0jaxm
+	 vKtI7vF/gzESxZWIg3C/fRYeQ2MJ8Rqz7N+xqYShhJuVsneUUPbQeQFq/OhSuuUnWZAnE
+	 H1J4Uvl+U/XXQGKOim+7/lCosD3wqmfkVnBPkrZxeZJp29r+Svb4cwmoXhEPyjtZAvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798058935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798059295;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=LdRXoK5CKoOahhNohK2iuEf8lGafQldddPuAAKFYrWs=;
-	b=p+QB0Pp7ibFi91iXK3hKy+iGa0j80v0CsyC6vR432xeKH0MZRNOLFV6Ozuv0SD29D9YM
-	 5tvTNRs4bdmJ4FVaA2aytxQf2hYrc0u4OpUHGJFoWZTIM6Czlhnei4e+B8/eRYqC5UPhl
-	 ptYSbLktof+Tldsl7YXsxpTyAhOssc/nQw0XSpsdKVCs+WYroYzuKk5znAZVl3Iqcfkq5
-	 S4TjhESuyt5M61CaM3V31pb8KWELNtV3JF4Z8Pr6KZl+3H3HMGbMGAUmuG5SqAjYPqZTB
-	 LhVK9/MMJ4GtU6hv1jc5CJ6pCsFJcZBOjofG+tAGyCvD/DKPf6r0lgHM4sqtVyKvbuw==
+	bh=zAu4rxRH6xLT8JBLcwZKDCdc7Jm59F9c67ZuYI3LYUk=;
+	b=r/Nsrw5gnxmAdrjVe6Aj9E64/xgiXdIJaMRHafQ3mEMJO2v/fiQTtIWrgBwDqvqLHfQ2
+	 ujJS9qfiOSEln2wj3w5jUrw/HSYgwGFG38EtvWqWYSXk++5lzQeBaeO6rczaq9OzlTNMd
+	 cTiibNPMNcubaxLXQRIpwl1du/2lWsmSv0bdXFWTmdhRl4vUnlqjsWudhu857LB24YL8q
+	 QSm72qfDBhObHtWAEQwAsaNW8V0jdZMloVifz9o0qlkqlu+JI+Jm8sIYo9VEtxQCCr4FN
+	 WxPKRNHc35MxIZS5+eB52V/MQ78V9u03clml6ENLHnaF9Ne1sfci/07LndYvS1gwB7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLlshRrp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nx1HB8EH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF744606A31A
-	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 20:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4CE606A31A
+	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 20:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLlshRrp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C65B1F000D9;
-	Wed, 23 Dec 2026 20:48:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nx1HB8EH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4E01F000D9;
+	Wed, 23 Dec 2026 20:54:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798058935;
-	bh=LdRXoK5CKoOahhNohK2iuEf8lGafQldddPuAAKFYrWs=;
+	s=k20260515; t=1798059294;
+	bh=zAu4rxRH6xLT8JBLcwZKDCdc7Jm59F9c67ZuYI3LYUk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CLlshRrpbGYMxHoSh0kMkHKs2TG8V0XE52GwMCmKIJ+daURkEko0UpSm2JzD61++Q
-	 +VzlaxSJtuzvExW/5iH+YN2cNqc3f0q/V5hKaAh9wjeWiq5rTVln0oSmLMoXbgnGwi
-	 4JOGNhAD+RuW+izrBJ+qadxAPeYuO3XjTdQSecCTew7Wd8yl8AygCQNqFay/X5/o3a
-	 oHUSDCHrjmEGQ0CUzc5q9Ig9CNzL1WMHIgLZbcgQ6V1Q7zdkTzEfPoKpjelg64lCsj
-	 3bbDfDrlr3JgwL1U+9JSU+4Gi6skg5UgtpIEOnJf9264EDUIRZct5b4ky9khnfwB2E
-	 d02bjdd6jb7bw==
-Message-ID: <sashiko-outbox-286588@kernel.org>
+	b=nx1HB8EHWTnAhjf3DZe7tSVlj8rcEj36oBHFxHPldhdH/jEGQJmNC9kcwzA3lOr88
+	 4X253UE3rRq9AZUFxtt0IoaFIJz5Kh21/6mAlccwprTeciQXu6ALi2+/4iFuk7Pwo2
+	 cNNBt5r8e8PJp1k2/w+fIiSLCHldJghKXA4I/cEZzkK+B/Kzzz0fB73uDGFC1F0w38
+	 d/UD+tQBTp+dWEwRa1x2CFpJKdq0n4/STziWQrdpjjNJTw5QA+0cAuZWOEzqlRtkFn
+	 V6p/2gsLKjWQoujRwzdw2RRZfl8AOqqOMb5gLiGirDnpK3fE4U0a5sBizXDzH1NGDC
+	 52s2T7cYillSw==
+Message-ID: <sashiko-outbox-286590@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/9] hwmon: (it87) Restore start pwm value when
- leaving manual mode
+Subject: Re: [PATCH v3 9/9] hwmon: (it87) Restore limits and settings after
+ resume
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Brian Mak" <brian@bmak.me>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261223202922.1968227-2-brian@bmak.me>
+In-Reply-To: <20261223202922.1968227-10-brian@bmak.me>
 References: <20261223202922.1968227-1-brian@bmak.me>
- <20261223202922.1968227-2-brian@bmak.me>
+ <20261223202922.1968227-10-brian@bmak.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,52 +61,78 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 20:48:55 +0000
+Date: Wed, 23 Dec 2026 20:54:54 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] hwmon: it87: set_pwm_enable() leaves cached pwm_duty stale in
-  auto mode
+- [Low] hwmon: (it87) temp beep enabled before restoring temp limits and
+  offsets
 --
 
-commit e5812948624806a068abb48b8652befd5b49f4c4
+commit bb80d14fc2f7ea28035f69a477f21e9d95caf5f4
 Author: Brian Mak <brian@bmak.me>
 
-hwmon: (it87) Restore start pwm value when leaving manual mode
+hwmon: (it87) Restore limits and settings after resume
 
-This commit caches the automatic start PWM value while a channel is in
-manual mode on chips with newer automatic fan control, and restores it
-to the shared hardware register when switching back to automatic mode.
+This commit refreshes cached sensor settings before suspend and restores
+voltage, fan, and temperature limits, temperature offsets, fan clock
+dividers, and beep settings on resume.
 
 > diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-> index d0bfc8e3fa088..f05fbc8e2f3da 100644
+> index 382f10e29a45c..0ee06fd95519d 100644
 > --- a/drivers/hwmon/it87.c
 > +++ b/drivers/hwmon/it87.c
 
 [ ... ]
 
-> @@ -1775,8 +1788,12 @@ static ssize_t set_pwm_enable(struct device *dev, =
-struct device_attribute *attr,
->  			ctrl =3D pwm_temp_map_set(data,
->  						data->pwm_ctrl[nr] & ~0x80,
->  						data->pwm_temp_map[nr]);
-> -			if (val !=3D 1)
-> +			if (val !=3D 1) {
->  				ctrl |=3D 0x80;
-> +				/* Replace manual duty cycle with start value */
-> +				it87_write_value(data, IT87_REG_PWM_DUTY[nr],
-> +						 data->auto_pwm[nr][0]);
-> +			}
+> @@ -4279,6 +4283,65 @@ static void it87_resume_sio(struct platform_device=
+ *pdev)
+>  	superio_exit(data->sioaddr, has_noconf(data));
+>  }
+> =20
+> +/*
+> + * The chip can be reset during suspend. Restore the limits, temperature
+> + * offsets, and beep settings from before. Do not restore the fan control
+> + * settings, since the BIOS can set its own values before the driver res=
+umes.
+> + */
+> +static void it87_restore_settings(struct it87_data *data)
+> +{
 
-[Severity: Medium]
-Should this also update data->pwm_duty[nr] to data->auto_pwm[nr][0]?
+[ ... ]
 
-Earlier in set_pwm_enable(), it87_update_pwm_ctrl() populates
-data->pwm_duty[nr] with the manual duty cycle.  Because
-it87_update_device() caches register values for 1.5 seconds, reading
-pwmN via show_pwm() right after switching back to automatic mode will
-return the stale manual duty cycle instead of the restored start value.
+> +	/* Bit 7 enables writing the temperature offsets */
+> +	reg =3D it87_read_value(data, IT87_REG_BEEP_ENABLE) & ~0x87;
+> +	it87_write_value(data, IT87_REG_BEEP_ENABLE,
+> +			 reg | (data->beeps & 0x87));
+> +
+> +	for (i =3D 0; i < data->num_temp_limit; i++) {
+> +		if (!(data->has_temp & BIT(i)))
+> +			continue;
+> +		if (temp_has_low_limit(data, i))
+> +			it87_write_value(data, IT87_REG_TEMP_LOW[i],
+> +					 data->temp[i][1]);
+> +		it87_write_value(data, IT87_REG_TEMP_HIGH[i], data->temp[i][2]);
+> +		if (has_temp_offset(data) && (data->beeps & 0x80))
+> +			it87_write_value(data, IT87_REG_TEMP_OFFSET[i],
+> +					 data->temp[i][3]);
+> +	}
+> +}
+
+[Severity: Low]
+Can writing IT87_REG_BEEP_ENABLE here trigger a spurious temperature alarm
+beep on resume?
+
+Bit 2 of IT87_REG_BEEP_ENABLE enables temperature alarm beeping, while the
+temperature limits and offsets are restored in the loop below.  If monitori=
+ng
+is already active on resume (for example after firmware reinitializes the
+chip), enabling bit 2 before restoring those limits can briefly trip the be=
+ep.
+
+Setting bit 7 before the temperature loop and restoring the beep enable bits
+(0x07) afterward would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223202922.1968=
-227-1-brian@bmak.me?part=3D1
+227-1-brian@bmak.me?part=3D9
