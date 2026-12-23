@@ -1,74 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798039178;
-	b=M/TRxV6pLYfhZSuWjod/KMDzO2rfeXBJJX7vwWK6cCAoMmn85zP8i9Side36LNa2bJxN
-	 wSqSrxVpmkrkjskFx3TNa83ahFthKogZWnksTPQ/IS6MrQ4Z0UG3hvVjgJSL1Aq4Rc38O
-	 /ci5zEaigA2k/Fd6QhDg2H6zc2w37UTo4XNCtp2RrmHmpPgCTGPFjdRt0Qk7a/lGyw+7J
-	 zTDRf2XD+BqSzUjNZE2KRYwWBhD0O3uG5R18RfpOKxjF+S1SI/4chAnWeeKIKh7zwBzqN
-	 hUWzvCGZVFxgnjpOhsZqM1tG4aQbLI9bGsdRHM7f+zB7P7YE+YW5lGcwcQwb3I2plbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798039178;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=tfjzPKizjAx1zj4SsOkMy2x88ml4jzdFbYbuwGUCFNI=;
-	b=sW9j0Xk4JSc3inGbpWQpTmpBbanJgnWHv9jFcfN+cV6ebwFqMm6p3tAjVzp01BAg7tbe
-	 OvT/j4vcc1ME9clj5bd8UEPWSINgiMQO8f1axNA3FK64cBbMaSAEGz9+vb5w5rGeQvrXC
-	 1JysG1dWpI4r16gFrrdHAZTFACNB629NNobVtYJ8uGcRDoGcPFMtUgWXf71cdMm5EL5XQ
-	 IGQqO359H9a9phCab0WgDeL7DiJL6tD0FVUO66IwloSw6t2s/yYsbE1nEbLdsCat1rx2i
-	 D81vUUfpN4pnkP3ZNYa211+b3KNu4wR4GSQgT8KbqbvZEZr2Y9dnnKinH7osPvnrbuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wYQFASNB;
-	arc=none smtp.remote-ip=91.218.175.198
-Received: from mta0.migadu.com (out-198.mta0.migadu.com [91.218.175.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798044000;
+	b=m9fzwaocrHwKv0ENQ6W16hmvSq3hdZIqqvONKORawllKU4CTxs6kbFrI6WndnaZWt/BE
+	 IR6Rvx+9XHFxGXPKjYUe0Sum3I7I8prpP2JrORrbvSwlxhA6wTgOND6DVPwzPQGuJrvRR
+	 jnD+6+Zlc4lbxaBZFPYdMSuuHTecBETo8MDC+VgjfU77dB7AMMnWKZr6H15aAnT0XIhwh
+	 or1F4P4iVc/IHJuNm3I9hzObPz+f/KTV6qrXA2tYmNWVcMThM0RNKWepZBpFgcX4fBwJ5
+	 s/EC/KvAVUmOKp4gDzMR9GbWevfOcL5L9ECpGFMthkiv0C4qpRYtcNGIs1Z+Bg+mBwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044000;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=jDP7jj43Vf1p8NTsGWqUl9bvOWX5brPANMoxRrVz+iM=;
+	b=T7TNtzI+E+hXh0l1snRkJZQjVOt0+Cv3N+0wJetETKCWR9AJSDd/GiHVIZsR0jsWUJA8
+	 MhZrzjC1fFTbFdnNEZyiq5WzdF74fNK7yEOS5JtH1Yi3qfAMfSLkmFiqsx5rQqVpmj+H1
+	 bJB69T/odspXVenI8/8v0akw2HPBnRApVRwZPYjD3jn+kyVO8sP23LdTbBe6Wzmbzp3GZ
+	 EQXkXgmM0PdJGdTCpuRlisDcS+N3U/K3omdFc1JbvD0zuDHSXBBDiu6KOi4oXPNuROd42
+	 T/NtULW8dMhyectnLGl7xJxiyJyMQE5oVBcFkU5fw5edueEz2gldZ1Bph1zMbsnAKjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b="C/J/fCsG";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.13
+Received: from sender6-op-o13.zoho.com (sender6-op-o13.zoho.com [165.173.180.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16AD606A31A
-	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 15:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16AD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E0F606A31A;
+	Wed, 23 Dec 2026 16:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E0F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wYQFASNB
-X-Envelope-To: linux-hwmon@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=sFFiAz9MGussUPmwk6iDOFazc5Pkplryyw2J6GlLTl8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798039175; v=1; x=1798643975;
- b=wYQFASNBUIp7VmoJ4Vk/Vs2PG5Z6hLfLYBMnVlWHiB75SzRX0E3CVtCgKJ01tCTwGhTREr+s
- gEtOXPdr5/Fsi1mlF5k0V0mvmzZJZIbh2eIV4UNyrHkjekiSKmtSFVzcJA0gOLSPGjeCiAxiAhu
- r0RiEOtLQuVNCFCrXhdZ8KoU=
-X-Envelope-To: linux-hwmon@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b9a136418cbd8ff1;
-	Wed, 23 Dec 2026 15:19:34 +0000
-X-Mizu-Trace-ID: b9a136418cbd8ff1
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 23 Dec 2026 23:19:22 +0800
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Guenter Roeck <linux@roeck-us.net>, Phil Elwell <phil@raspberrypi.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Stanimir Varbanov <svarbanov@suse.de>, Andrea della Porta <andrea.porta@suse.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com, 
-	Jonathan Bell <jonathan@raspberrypi.com>
-Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
-Message-ID: <20261223231641.573e@ccyhp.duckdns.org>
-References: <20261213171954.86438-1-cheng-yang.chou@linux.dev>
- <717559ee-36eb-49ef-a670-c5367b73aca1@gmx.net>
- <20261214155220.1137@ccyhp.duckdns.org>
- <f4651a65-cd71-49da-9a17-b23ef9d6dd29@gmx.net>
- <d77a3995-f0c2-46f1-8598-1a5a7723e37c@roeck-us.net>
- <73c687a9-ea4d-4cc8-a2c1-7ed1e4a3b594@gmx.net>
- <cf292867-0549-4469-bd56-f19f38e57176@roeck-us.net>
- <20261217001506.fa77@ccyhp.duckdns.org>
- <20261223222405.d56e@ccyhp.duckdns.org>
- <36ac6bcb-bec7-4c37-8f9e-7b0345ae40d4@gmx.net>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=C/J/fCsG
+ARC-Seal: i=1; a=rsa-sha256; t=1798043985; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ajAd6ZEl4AcBNuGebQkUHwdXIMAobXE94MxXtP5GC2jAAB0Bjhnd5bKTGMFTKU+ERG+T03m8zZFIqnDzmmRyhqhgASa54/AW3m1KlMNnD1W1ijuvJbNzWwwnxAKDC0kX3sNhoF4K858Yy0DRXazLDsvulGlSvNHuJrKqln0s/jA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798043985; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=jDP7jj43Vf1p8NTsGWqUl9bvOWX5brPANMoxRrVz+iM=; 
+	b=kfEGyUCFj7Wp/ARvkVlK5kKnQvZpU6UByxXmEGyMqzFg2QzlpShjQ4/c40uJDGrn8BW/jmD0cOUNLECNU2lz+NHikI7ZWRy/qpzzQgL7wToOdVe2ueln+ToJUYZWqyD5PvDlnaivUDoJ7aHfIWX+8jqWThR8RsK8xp5KKpvf1n8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=C/J/fCsGHRh67YCvm3H93XXj8/SFISBh/QabV1clDbXDBJ60Lr7pyc0Zl81hXuGDlBg0zdgL9R8BZaGVz+Mv1laVuwGDv89cqB1X2vc32d5Q+DAVK657p5QlCvL1S1nRfHbQvvairi3qXx1kNMki2KSNROX7bY9bVaVSWue80eTK+EuLySX7QAGgq0YYjJiWzZTnaPaU+xOhl1WJRhcXQg/uko7duEzmsoFBHOaY6/ktOzzT7Akm4gxElaXTe1s67+iF//uGIqbdFQDxYdWxP+LvnOL+4wU/l3+Us95qFvHp4aodkFX5ICok1sF/iNJ2NWVcMhbH4M4O0R0kZgtAeg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=jDP7jj43Vf1p8NTsGWqUl9bvOWX5brPANMoxRrVz+iM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798043976513713.9124107162569;
+	Wed, 23 Dec 2026 08:39:36 -0800 (PST)
+Message-ID: <25d32a0a1be89bfb2598db83d96b501ca2ce73be.camel@rong.moe>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
+ curve support
+From: Rong Zhang <i@rong.moe>
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>, Jia Ston
+	 <ston.jia@outlook.com>, Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Aditya Dash <mradityadash@gmail.com>, Mark Pearson	
+ <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, 	platform-driver-x86@vger.kernel.org,
+ linux-hwmon@vger.kernel.org
+In-Reply-To: <20261222195421.637346-1-karpenkovladyslav227@gmail.com>
+References: <179757393008.187073.10858116710642468145@outlook.com>
+	 <70f23ffbe516d84d07449f289428ba60fc4f915e.camel@rong.moe>
+	 <179761362567.524388.7867011146823368110@outlook.com>
+	 <d4fc64eefbd820d20b16b7bdf0d537ec3ad2c8a4.camel@rong.moe>
+	 <179766483640.696560.5163132851603718041@outlook.com>
+	 <ea992220d8861a9b4cb2ea044c8bf73d4951720b.camel@rong.moe>
+	 <20261222003038.2765283-1-karpenkovladyslav227@gmail.com>
+	 <5ebf4df266bdfab20959666ff580d69e8d8fdc6f.camel@rong.moe>
+	 <20261222195421.637346-1-karpenkovladyslav227@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 24 Dec 2026 00:34:30 +0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -78,51 +80,88 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <36ac6bcb-bec7-4c37-8f9e-7b0345ae40d4@gmx.net>
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Hi Stefan,
+Hi Vladyslav,
 
-On Wed, Dec 23, 2026 at 04:09:01PM +0100, Stefan Wahren wrote:
-[...]
-> > I looked into what ain0 - ain3 are on my RPi 5 (8 GB):
-> > 
-> > - ain0: steady at 1.467 V. That matches a 10K pull-up to 3.3 V and an
-> >    8K resistor to ground. A reverse engineered CM5 schematic [1] uses 8K
-> >    to mark 8 GB of RAM, so I think this is the RAM size resistor.
-> > - ain1: steady at 2.59 V. Probably another configuration resistor, but
-> >    not sure.
-> > - ain2, ain3: drift between about 1.4 V and 0.9 V, depending on how
-> >    often they are read. The CM5 schematic only has two ADC inputs wired,
-> >    so I think these two are not connected.
-> > 
-> > Phil, does this look right to you? No worries if you can't share the
-> > details.
-> > 
-> >  From what I see, only the die temperature is useful for monitoring on
-> > this board. I would keep the hwmon driver, add the channel sub-nodes,
-> > and disable all four inputs in the rpi-5 dts.
-> Thanks for the investigation. I mostly agree with your suggestion, but I
-> would enable the first 2 analog pins for RPI 5.
+On Tue, 2026-12-22 at 20:54 +0100, Vladyslav Karpenko wrote:
+> Hi Rong,
+>=20
+> On Wed, 2026-12-23 at 02:41 +0800, Rong Zhang wrote:
+> > On Tue, 2026-12-22 at 01:30 +0100, Vladyslav Karpenko wrote:
+> > > - Fan_Set_Table (method 6) accepts mode bytes 0x01, 0x02, 0x03, 0xFF,
+> > >   and 0xE0 with no bounds check on the level values.
+> >=20
+> > Could you test a custom fan curve in every mode and see if it works?
+>=20
+> Tested on my Lenovo LOQ 16IRH8 (82XW, BIOS LZCN45WW) at idle on AC
+> power (pwm1_enable=3D2) using test curves that are flat at the low points
+> (so this checks whether each mode applies the written RPMs at idle, not
+> temperature breakpoints under load):
+>=20
+> - custom (mode 0xFF): works. Writing levels [8, 8, 8, 8, 8, 8, 8, 8,
+>   9, 10] (3500 RPM at the low points) ramped both fans from 1700/1700
+>   to 3500/3500 RPM in about 18 s. Writing [6, 6, 6, 6, 6, 6, 8, 9, 10,
+>   10] (2900 RPM) brought both fans to 2900/2900 RPM in about 9 s.
+> - low-power (0x01, 3500 RPM target), balanced (0x02, 4500 RPM target),
+>   performance (0x03, 3500 RPM target), and max-power (0xE0, 4500 RPM
+>   target), each with [8, 8, 8, 8, 8, 8, 8, 8, 9, 10]: the
+>   Fan_Set_Table call returned without error in every case, but the fans
+>   did not react. Both stayed at baseline for at least 25 s (1400/1400
+>   RPM in low-power and balanced; 1900/1900 RPM in performance and
+>   max-power).
+>=20
+> Mode-switch persistence (unlike Fan Full Speed):
+> - Switching custom -> balanced released the active 2900 RPM curve (both
+>   fans dropped to 1400/1400 RPM in about 17 s). Switching back
+>   balanced -> custom without another write kept both fans at 1400/1400
+>   RPM for at least 30 s.
+> - Writing mode 0xFF with [8, 8, 8, 8, 8, 8, 8, 8, 9, 10] while in
+>   balanced was also ignored (both fans stayed at 1700/1700 RPM for at
+>   least 25 s) and did not take effect after switching to custom
+>   (remained 1700/1700 RPM for at least 30 s).
+> - Calling Fan_Get_Table after switching custom -> balanced -> custom
+>   still returned [6, 6, 6, 6, 6, 6, 8, 9, 10, 10], and calling it
+>   after each ignored write returned [8, 8, 8, 8, 8, 8, 8, 8, 9, 10],
+>   even though the fans were not following those tables.
+>=20
+> So your first condition for not enforcing custom mode (the firmware
+> keeps the custom fan curve after switching modes) does not hold on
+> this BIOS. The table was still readable, but the fans did not resume
+> following it within 30 s of switching back to custom.
 
-No strong opinion on this, will keep ain0 and ain1 enabled in v4.
+Then we will have to depend on lenovo-wmi-gamezone and return -EBUSY when
+not in custom mode, as Punnay has proposed.
 
-> > Guenter, Stefan, does that sound good to you, or would you prefer an
-> > IIO driver? I'll hold v4 until this is settled.
-> IMO, please stick with hwmon.
-> 
+>=20
+> > > Level 0 gives a
+> > >   target of 0 RPM in every mode. Level 1 also gives 0 RPM in quiet an=
+d
+> > >   balanced.
+> >=20
+> > I assume this implies that the 10-point RPM ladder describes level 1-10=
+.
+>=20
+> Yes. Fan_Set_Table maps level N to entry N (1-based) of the 10-entry
+> LENOVO_FAN_TABLE_DATA ladder for the mode byte. On hardware I could
+> only confirm it in custom: level 8 gave entry 8 (3500 RPM) and level
+> 6 gave entry 6 (2900 RPM).
 
-Will do, thanks.
+Hmm, I wonder, how many models have level 0 defined? I am not sure if the
+ACPI dumps will answer the question. Punnay, Jia, could you kindly check
+your dumps and test it on your devices?
 
-> Best regards
-> > 
-> > [1] https://github.com/schlae/cm5-reveng/blob/7fe61ca84dcf674cf672bb0abd472722dad6702e/CM5RevEng.pdf (page 11, top left)
-> > 
-> > Thanks
-> > 
-> 
+It's not a big deal not to support level 0 by default though --
+supporting  level 1-10 is good enough :)
 
--- 
-Cheers,
-Cheng-Yang
+Thanks,
+Rong
+
+>=20
+> Note: an AI assistant helped write the temporary probe module and test
+> scripts, run the tests on my machine, and draft this reply; I reviewed
+> the results and reply before sending.
+>=20
+> Thanks,
+> Vladyslav
