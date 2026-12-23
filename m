@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798058646;
-	b=LliXuPzvjSwjdEaKtJqK2S32QVg5/MwUsTnZv8KoNCk65Fj4c3ZmTjHfhPLEmslL5qEe
-	 z8KCKXNA5RGfuzGKEnf+5pm0X1l2Pd2TLGsvZOJrg2ACwYfZQ1ZUpZ1hOltLJ0JBYKuJ1
-	 lZjLx7yrTvwKvs0AE4kLfl/R7RsjlBn2YpFofO7DoDYeXHoJCLks3K3P5TY6XPyiaDumU
-	 Za5fDwpH06lVZhfEdeuwEBabpSG4J4JB/+QuNCgvRvGFwZy6xaG5+f9V+ryUZlm5jb+NM
-	 fRzRaD6+MSMYwFMOlC3cHdViYROCVvDsNyC33q69TeA7n8P96BzVY4C/y+Sz/SOkfeQ==
+	t=1798058935;
+	b=HiSQSXATuhIC+VpncFi8wg0b8jh4RE2h3gYrBCPVJrOETFK9zztTePDDhLJbGWjLXBEG
+	 zIzIz7t+M6+M4DfRkUgNIMLRypYaMxRDmvVeehy3zfNjwaqQsv04XWCgdj6jrehNFmW8A
+	 /jIWAq/5ZOIr7GXBBID0GEeB5otamnybPC9QKUdMHMVyJ5rjSUeG5XHQOywEGjnJwsfeS
+	 FH/ywzDaNBNZyM8iAPq3FYK+Nq+wnUuFukEzSPyD+hWGaOMEqqI/XlqQ4JePtaaaXwV8d
+	 Pd3npFx5yo6QxI6mCk3i/wSxXyayYjB4iBDcIA/qwraP48n2o0sQIDfT8vHuLiAFZeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798058646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798058935;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EokTphVJ9toHEd6zSdNGiFgsrHsfpIuftopnXMdieys=;
-	b=pK7UrsulRN1Ihs0g6R1Fn7gEjDD4cOEqIhquiLO66HtcG/uRkcD7K96uKSDaswNGXnb1
-	 aKjD/5mNcMKFP5b1lculODq57QGDz1s38rZhDtvilZ5OZXg/wFEpqy75/mjP8N66XU5LJ
-	 R1pzRIziNshTePZLri9LwC3PiMY+ZwuqevSYq/8BA8lAUCP9BF4QTi/60zq4HrRK/nPd9
-	 hpuTd96wHJHH2Ni2zborKNVT/+droFKc3ghf0JU9tLqNhHh8r8quywFnyLyXC8hV2d/tW
-	 2LTd2CkgP33NJ3Py8z7fDQZNNALk8wDqDsPMEGR74+shClQwQL3L8Sp649jYwQKx75A==
+	bh=LdRXoK5CKoOahhNohK2iuEf8lGafQldddPuAAKFYrWs=;
+	b=p+QB0Pp7ibFi91iXK3hKy+iGa0j80v0CsyC6vR432xeKH0MZRNOLFV6Ozuv0SD29D9YM
+	 5tvTNRs4bdmJ4FVaA2aytxQf2hYrc0u4OpUHGJFoWZTIM6Czlhnei4e+B8/eRYqC5UPhl
+	 ptYSbLktof+Tldsl7YXsxpTyAhOssc/nQw0XSpsdKVCs+WYroYzuKk5znAZVl3Iqcfkq5
+	 S4TjhESuyt5M61CaM3V31pb8KWELNtV3JF4Z8Pr6KZl+3H3HMGbMGAUmuG5SqAjYPqZTB
+	 LhVK9/MMJ4GtU6hv1jc5CJ6pCsFJcZBOjofG+tAGyCvD/DKPf6r0lgHM4sqtVyKvbuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8Qe4Bgx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLlshRrp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DFEE606A31A
-	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 20:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF744606A31A
+	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 20:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8Qe4Bgx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9DE31F000D9;
-	Wed, 23 Dec 2026 20:44:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLlshRrp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C65B1F000D9;
+	Wed, 23 Dec 2026 20:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798058646;
-	bh=EokTphVJ9toHEd6zSdNGiFgsrHsfpIuftopnXMdieys=;
+	s=k20260515; t=1798058935;
+	bh=LdRXoK5CKoOahhNohK2iuEf8lGafQldddPuAAKFYrWs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M8Qe4Bgxf9FPhZ40oO+Xh/u7xl4BJU8b/2OM+u1S9cu54MKZP9uxKZHDJz4hOhkAI
-	 RQLCGy8UJ+TTOLETLbiSBx30hj4LLcIEHDFAMKqKJ6939w5ttEyPLKN1xcoBxjCHWd
-	 OBPjREnTn1Mr9LnrO/jFQPIx96cRMw6jng3QKL/PnNUsfLZ5SmYh49+YANX3sB27AV
-	 MBIvp2s4dHbglivWXB2d1Josz706U67Dr5bpM5Ds6h0D1kc484PWAcBBNCBHSPPhGr
-	 ZrlH3O9qGpkM72xU/jz9K9WUtFxDFDdK42S60VV4NgLIk9U6jIvwQN4YPzSsxlh1J5
-	 9kk2+lOwTme7g==
-Message-ID: <sashiko-outbox-286585@kernel.org>
+	b=CLlshRrpbGYMxHoSh0kMkHKs2TG8V0XE52GwMCmKIJ+daURkEko0UpSm2JzD61++Q
+	 +VzlaxSJtuzvExW/5iH+YN2cNqc3f0q/V5hKaAh9wjeWiq5rTVln0oSmLMoXbgnGwi
+	 4JOGNhAD+RuW+izrBJ+qadxAPeYuO3XjTdQSecCTew7Wd8yl8AygCQNqFay/X5/o3a
+	 oHUSDCHrjmEGQ0CUzc5q9Ig9CNzL1WMHIgLZbcgQ6V1Q7zdkTzEfPoKpjelg64lCsj
+	 3bbDfDrlr3JgwL1U+9JSU+4Gi6skg5UgtpIEOnJf9264EDUIRZct5b4ky9khnfwB2E
+	 d02bjdd6jb7bw==
+Message-ID: <sashiko-outbox-286588@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/9] hwmon: (it87) Fix in5 and in6 limits on IT8696E
+Subject: Re: [PATCH v3 1/9] hwmon: (it87) Restore start pwm value when
+ leaving manual mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Brian Mak" <brian@bmak.me>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261223202922.1968227-5-brian@bmak.me>
+In-Reply-To: <20261223202922.1968227-2-brian@bmak.me>
 References: <20261223202922.1968227-1-brian@bmak.me>
- <20261223202922.1968227-5-brian@bmak.me>
+ <20261223202922.1968227-2-brian@bmak.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -60,90 +61,52 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 20:44:05 +0000
+Date: Wed, 23 Dec 2026 20:48:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] hwmon: (it87) it87_update_device() reads unknown IT8696E in5/in6
-  min regs
-- [Low] hwmon: (it87) it87_check_limit_regs() reads VIN_MAX when
-  high_max is 0xff
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hwmon: it87: set_pwm_enable() leaves cached pwm_duty stale in
+  auto mode
 --
 
-commit c35079b65e1cf6c61d14549ffe2abe02a8d2f721
+commit e5812948624806a068abb48b8652befd5b49f4c4
 Author: Brian Mak <brian@bmak.me>
 
-hwmon: (it87) Fix in5 and in6 limits on IT8696E
+hwmon: (it87) Restore start pwm value when leaving manual mode
 
-This commit caps the in5 and in6 high voltage limits to 0x7f (1.524 V) and
-hides their low-limit attributes on the IT8696E to avoid spurious alarms.
+This commit caches the automatic start PWM value while a channel is in
+manual mode on chips with newer automatic fan control, and restores it
+to the shared hardware register when switching back to automatic mode.
 
 > diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
-> index 8201241ebbe3a..2f570fda3be94 100644
+> index d0bfc8e3fa088..f05fbc8e2f3da 100644
 > --- a/drivers/hwmon/it87.c
 > +++ b/drivers/hwmon/it87.c
-> @@ -787,6 +787,27 @@ static u8 in_to_reg(const struct it87_data *data, in=
-t nr, unsigned long val)
->  	return DIV_ROUND_CLOSEST(val * 10, lsb);
->  }
 
 [ ... ]
 
-> +/*
-> + * On IT8696E, the low limits of in5 and in6 have no effect, and it is n=
-ot known
-> + * what the registers are used for.
-> + */
-> +static bool in_has_low_limit(const struct it87_data *data, int nr)
-> +{
-> +	return !(data->type =3D=3D it8696 && (nr =3D=3D 5 || nr =3D=3D 6));
-> +}
+> @@ -1775,8 +1788,12 @@ static ssize_t set_pwm_enable(struct device *dev, =
+struct device_attribute *attr,
+>  			ctrl =3D pwm_temp_map_set(data,
+>  						data->pwm_ctrl[nr] & ~0x80,
+>  						data->pwm_temp_map[nr]);
+> -			if (val !=3D 1)
+> +			if (val !=3D 1) {
+>  				ctrl |=3D 0x80;
+> +				/* Replace manual duty cycle with start value */
+> +				it87_write_value(data, IT87_REG_PWM_DUTY[nr],
+> +						 data->auto_pwm[nr][0]);
+> +			}
 
-[Severity: Low]
-Should it87_update_device() also guard its read of IT87_REG_VIN_MIN(i)
-with in_has_low_limit()?
+[Severity: Medium]
+Should this also update data->pwm_duty[nr] to data->auto_pwm[nr][0]?
 
-On IT8696E, it87_update_device() still reads registers 0x3b and 0x3d into
-unused data->in[5][1] and data->in[6][1] slots on every refresh cycle.
-Since the purpose of those registers is unknown, polling them wastes port
-I/O and risks unintended hardware side effects.
-
-[ ... ]
-
-> @@ -3548,18 +3577,27 @@ static int __init it87_find(int sioaddr, unsigned=
- short *address,
-
-[ ... ]
-
->  static void it87_check_limit_regs(struct it87_data *data)
->  {
-> -	int i, reg;
-> +	int i, reg, high_max;
-> =20
->  	for (i =3D 0; i < NUM_VIN_LIMIT; i++) {
-> -		reg =3D it87_read_value(data, IT87_REG_VIN_MIN(i));
-> -		if (reg =3D=3D 0xff)
-> -			it87_write_value(data, IT87_REG_VIN_MIN(i), 0);
-> +		if (in_has_low_limit(data, i)) {
-> +			reg =3D it87_read_value(data, IT87_REG_VIN_MIN(i));
-> +			if (reg =3D=3D 0xff)
-> +				it87_write_value(data, IT87_REG_VIN_MIN(i), 0);
-> +		}
-> +
-> +		high_max =3D in_high_limit_max(data, i);
-> +		reg =3D it87_read_value(data, IT87_REG_VIN_MAX(i));
-> +		if (reg > high_max)
-> +			it87_write_value(data, IT87_REG_VIN_MAX(i), high_max);
->  	}
-
-[Severity: Low]
-Should this skip reading IT87_REG_VIN_MAX(i) when high_max is 0xff?
-
-it87_read_value() returns an 8-bit value, so reg > 0xff is never true.
-Every other chip now does 8 extra port I/O reads on probe and resume,
-including on unpopulated channels on chips like IT8603E, only to discard
-the result.  Guarding the read with if (high_max < 0xff) avoids this.
+Earlier in set_pwm_enable(), it87_update_pwm_ctrl() populates
+data->pwm_duty[nr] with the manual duty cycle.  Because
+it87_update_device() caches register values for 1.5 seconds, reading
+pwmN via show_pwm() right after switching back to automatic mode will
+return the stale manual duty cycle instead of the restored start value.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223202922.1968=
-227-1-brian@bmak.me?part=3D4
+227-1-brian@bmak.me?part=3D1
