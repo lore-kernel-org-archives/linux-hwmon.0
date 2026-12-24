@@ -1,92 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798119670;
-	b=xIGUrJY6mM5T4MCyU0s0mVIgxMWO2JyXA9B779Lw5m+CmO94vkv6s6grcSo2fBWFRzar
-	 tvauD6j4dSAGJfN+maosLV2Mim1vBdJtWY3YfEFhju4vkoXSEdkG7cFUViBm21AHwpBIg
-	 cO/eyc/7jJsQTZbs6UXwYgxieTQnAiOVfmVzgNGDc57vUagIA1b0SnfcNh+7m+2hVQYuv
-	 Nsve5ypb6v05cmQH+vKQqNWif8QsXUE8MEe9R3fpZ63lHBzjstfRxajF/YPjdOR8m0vzw
-	 lz8/By5Bgp4uHY6JPQJnvvzQoeAUXn28JICrQ6/88mm6uN7VbctY2kqd4RsrIDe4kcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798119670;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798133824;
+	b=RVks3DjwP1k0pfy1iBVIJCFckBiS1Z8Krvd6Mhv29w+zb/Ji79ga6Itnu/QpZ6nHyrUM
+	 JWNp9Qk9Cj4jfpjR6r811scPNaTMJ11HrS9umgrojx8njmB5VwYPvso3x4h/GppSIm4oz
+	 Jz2a+1hhhWeJVuRmTTGmVBQZn3piT18oYzceZ9oRfDM9x4crAfk/BE3OavTskGNi2yKgT
+	 eHSoIXqOun+JlHI+eYePvjq7BRezy+TCQXv/GUQ3W/kYDc2NCn5I09finzijqIgQSEar7
+	 yFgygIlZG0D7Rc7JYG60qcowQVRmR0KlXHFYoWDIjKO2JZBP/mLNM3A4bNiRSwvZKgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798133824;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6kjVVH4CXFNMB83wIRxGOYDDdXosBo+0MV/aq4B/O0Q=;
-	b=A//6gfK5/BiEceAJd65zdUsPVW5Bav0PJ8/V6LznILh06mpvOWs4wb2wu/HsLm0y0dY4
-	 r1bXn87HESZN8kUExbGTOTQ08C2XGfMwmm4jkuo0W/MUdKNImcBP91KaU/KguO12BplCQ
-	 6UFLkHhkEvnqMiriQhxm15VBBC0qAeuKcoC7tck3XzeKi7qEDdrj4z4M2y8oO0ndLZKUb
-	 0wLYFXiKkxy0hE5dVgmcp+jvRsmxg4FxEJkdED4InkXmzog+AmXnDQTLQttlZ39Zu1NlD
-	 Yipn/D5sEvt8c5o8Oxtsza1RI0WOEDloPkWZrO2xeARXFjz5FgtW4c2SIwJKx6mJO/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=YueAM0wY4+VmvtdXedInkZaVavd/RB3m+NmJeMRAroo=;
+	b=KNDgyPn9HYlsqNORoIGs5s6rwaZ0URioCVkOevDmV+20V67qmmBir5731d0uKvUbj7Wf
+	 0fZ+QSzB+ixsHQvBFBeX0ccupAhI/Y4EKc2RjBhUezYbQmcE8EnAaBl9rL31EWTinquNB
+	 HnP11FyEq2PC3YFVlBDv+z+mthr1/4dadYy0h0umSrF1Yt0YeViJFGFZo+XHGUzibmrML
+	 w0YkyDlaEV8qFzCz9j4eTFUlsVgPK89RkAj16xZCQzkYkxKrDuCXG7iT/5wjWFrKBrpRW
+	 Cu4cKbPMSpKVVaI5j3KhJ90A/hS7BSY0vfkWQHRuRi4so5L9fdBjvsFEz/BZc7mHrlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l8aE8LRm;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AqCl/ToS";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F987606A31A
-	for <linux-hwmon@vger.kernel.org>; Thu, 24 Dec 2026 13:41:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F987606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D35606A321
+	for <linux-hwmon@vger.kernel.org>; Thu, 24 Dec 2026 17:37:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D35606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l8aE8LRm
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ef23c94113so2078946f8f.1
-        for <linux-hwmon@vger.kernel.org>; Thu, 24 Dec 2026 05:41:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqCl/ToS
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b92735a6a5so18359077b3.1
+        for <linux-hwmon@vger.kernel.org>; Thu, 24 Dec 2026 09:37:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798133823; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qYqOl3idOL0GjyzmdHF6QQgCBBQCSafAJHpGv4RU6yFLVFF4ZdtrwDK8dkWMFjeAHB
+         GlnjRq7CA5SwAhxyVTgDUlJCOI7t1wy9WsVV51IwEzEiRsQIVSEZxU3VbAc+Ww+0rGGl
+         kOwLbRUjOaNLuiDM98C8uyuuE/lJ19idwi4Ygcm6fVG9OW8db/2g8LN9dknWuOo69C4+
+         1nUXgUvpQ/glI9pDLZUABzassNCcSiwjPNIbR6UoxVNlxfA9W7vKjk7oFc3xft7eWieg
+         HA0wiGCtfox66ekReeEBClft27d9Vr5UbnjBM6Vt9ib3ncomftq/vNyYNoVBCUf7mFki
+         oH2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=YueAM0wY4+VmvtdXedInkZaVavd/RB3m+NmJeMRAroo=;
+        fh=AsvUWTNXIb7mdoNfYPRohxdJHT3a9X0Q6GK5+3w5Niw=;
+        b=Zsdn+Ye3oThu3G0y0+5QPiOeZp1e0a62KhARqdvJEOa30QGYm+cfnM98cCbSPP1UVG
+         ccTsTfrR+JPB2tJrKWuSGFXpAz+VBrNDK/bq7n/hA+JViJyEZ8anCWTHxzC68VfQzsxN
+         8TmRh1WsuOsRjAHJxTznQBKIrhcXnX91S1aOagHxKQPOTUMvSXhKeKtARM4xL1loEjdx
+         xCOkFuMFa4nIkI+dmpqYRL6/ux1DkWpZw4f/ybTKUGYdrKQ5mTaKUsknOPI+MsQTzzA9
+         LLRRCMihzQgzMRWThM3CK4rQ8r87NzJYDm92CoHO7jsF/h7jTTgYpHOKETodxMYN7/+Y
+         fUxA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798119668; x=1798724468; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6kjVVH4CXFNMB83wIRxGOYDDdXosBo+0MV/aq4B/O0Q=;
-        b=l8aE8LRmBQY6RwmFcffvja5O5PPXWZfk29rP2Mo/JiC1wNtIsC0W3MCMhwytZCAarh
-         aAh1/cR61kOM894U9j+5PevvL/ODzbCN9do6326zuBdbLc1sHllOb1DRL+a+QWugbI5a
-         TuuoSAohOlmHqbjLm16PLY3Oh/JxbFpcWuINlPBxnT5AiMJE+piFtolbGnwRf0vKa/q2
-         phGDrNwxdxH8/gHyseWp6UC4mVk0z0HUOTSKwocFOwQTdgFdzWH6hO+PBS1D743bgNQ5
-         BKv/7eo+Hb9Z0ZVvf8/bZFgefS5E3Jx4fvLcufHhah28aMP5X1jWUgXsrJHiCFibonuK
-         HlJA==
+        d=gmail.com; s=20260707; t=1798133823; x=1798738623; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YueAM0wY4+VmvtdXedInkZaVavd/RB3m+NmJeMRAroo=;
+        b=AqCl/ToS7RTBzYmUs3OWZaBUC8QSLBsZUMxbpx1MhTzvkzRWMb/RqMHNRSK98r+TUD
+         3sVcStiUhSFw6Mxkd5Gf77PgGYD292YGZvw4ibbB53wEco5ZEW633pRj6LSWeYmSR9Y6
+         Sh+bTNbYNFZC6TEscVNIXvriiG1o68cQ1NvMQyUxebIuj5NLisBh/D2IaK5b+//7grmh
+         nVw4gzms5B/tEB4vd+e/DLDuNJN2KR4HkO1Z7WrAU52YkQlZKQ/PSZT7J+LwOoGV1zbB
+         JznMSDUJnMWutmsCUuKWiRY2tS3CHTIVXcGA43EGNWK4OFmyWwpGyXbmnONWh0toZDol
+         BdGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798119668; x=1798724468;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6kjVVH4CXFNMB83wIRxGOYDDdXosBo+0MV/aq4B/O0Q=;
-        b=roIQoUxVOUteadsGlX8+fBSkVPQEUgkitPB0w4u6+at4S8SwpPWDmhSNoIMuT5XGKv
-         yqRB5i5/k9OKWuhe8B1+XoH5aOWoyqSfC37aAxR62lGgIV+2hq4QyGukETGEQlCsHHQD
-         8FHg6u/lgZE4UVL11FANCB5DizmJh8s8O6VPk01c3TkbZHH6uEc6iAk7W9iRiT3XCGtb
-         DGQ6YuR4/cWvcrNbqmZW7ypvDU9e+2uZmQi/qxxTXB9N6I7wK29YDZZ9Y+3uY++PASaC
-         ISbDUvVseCVhsUB5JpvasDFRkD+0+X5wE7xTS7z2k5KBOLkQPD2DJW1HwxeKQQtX78Bf
-         JSsQ==
-X-Gm-Message-State: AB4q+uG/pS0bxtlYVOsYXes+0vSygn6qRgkM9DiYy1K3hdd0T1AHDcu8
-	0G4lIiRp622121Is8O+fUlZKpdFQ+sOEIB2aBcjqlZZw9POT9ln3obVZsPOwtUEY
-X-Gm-Gg: AZFdTZd19SgUmnGeIelxrCLjHHSigtDX6Bm15kRJlM4E5eHXBXgEOTjy8GTrZDxyDFs
-	WH37te1WhoISMgRQ7cpQwxF7HWND8LLj7yl0sm68Lafrs6mby9qZOJJ1LYI8k3UAJOLmLgEq6nG
-	aIXtGqhOQ1WOFNAO4GaGydXUrYNr1CMvG/tAAnPMjf0g5HtFm4WFJezaIQg7+BTho1t0D0S0/9L
-	2R9HPMbXfy9P7ZPG3x+WqoeVpQSMcP2wiKjSzGRMMqGKoPiBAFBKgQsjawBytXypEtFECPIS/qM
-	tgzdKNWjL+LXemmXNXlGQDqdCFlg6w+Vy0bZW0b1VC7l7d7OajAc/qbdBAt6J5c5SnoWUKQk1H1
-	Zsz5tNIpeOfJsJ7nPCrwbfEKPzdLQE7S3FI3K5Ey6KWDoynMk1ty+jLxC7LG0vlYuAX/3/J3gqO
-	RJWI/bsvMk6uMrIw08mp6mX2wLyl4I+dQOc/fkPn/KxpgQackRSdMGy5+5mObtq347dsLOCy2vc
-	swWqf5pBAKcmzjS/gdEz1K4S4cDpObHtM3JFVQdnzo5ApJsxw1Uk5becFqtWc8fVv4pJDoJm17v
-	OgVPUvHRsAPmtoQQT7HQMOedEszMObK5UU/l45lj1ezcTfEryr7hEYisd6/AAsfwp83Gx1/AOTD
-	xmHJRkBN5eiw2Zm18ftT8eH7511jN0Mwa9A==
-X-Received: by 2002:a5d:5f86:0:b0:4ab:1d39:92c3 with SMTP id ffacd0b85a97d-4eff7c2179fmr18503219f8f.20.1798119667773;
-        Thu, 24 Dec 2026 05:41:07 -0800 (PST)
-Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm30234440f8f.25.2026.12.24.05.41.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:41:07 -0800 (PST)
-From: Darren Horrocks <killallthehumans@gmail.com>
-To: linux@roeck-us.net
-Cc: linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH 3/3] hwmon: (core) Add hwmon_has_chip_config() and decouple HWMON_C_PEC from OF/read
-Date: Thu, 24 Dec 2026 13:41:06 +0000
-Message-ID: <20261224134106.20941-1-killallthehumans@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219033939.4045643-4-linux@roeck-us.net>
-References: <20261219033939.4045643-1-linux@roeck-us.net> <20261219033939.4045643-4-linux@roeck-us.net>
+        d=1e100.net; s=20260707; t=1798133823; x=1798738623;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YueAM0wY4+VmvtdXedInkZaVavd/RB3m+NmJeMRAroo=;
+        b=EvCJw8G2/8snNvymqs1d5r66b76Kdi3XNU05Ta1J3Q1JdQ+1O0mg3ERLB8ee4L94Ca
+         dAvHyqgSTH9TwAiHdgVFUxw8zk3jLvLCvmmwExO9jc88SsqDidEKhpwnKfFLLZPO61FA
+         yctqjBZF6uR/4YgPbRI0sCQ2gosU5oPoFbKX0cpnY5NH9aLKFY8EE42CX4LWWfQno19W
+         EnzJ+y6GiOpdNnj/PO/b3juh3rYBMp9r967NlhfZHNyWRvT4PNYYRNHjYdOuRw8RlcjC
+         3jpKM9gZ3tAfXa1QDaLbOB14WX/P6V5hvoPK4oxx7TI8+s4iD39zsNthSE/c1R+YaOMk
+         GD4w==
+X-Forwarded-Encrypted: i=1; AL+hErETtvsmgUgjP0blHYR1wpmSNEtxYddgrJfWag7iS+ySXFzvyvZxiGjV+MnosAPASaJUvFGmfn8eda5VcQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHfEB9Rsp84my4xCYEVL/SElf7cFEPKEaARkRoOjkcWIduyBuq
+	33DreKcVDhnzaYbCm5/v7nagpnpVxar4w+PM7p+tXO66AaCi+OfugKN29MLksj0hcXnw4xJs5/F
+	ZrFwWC0ocnlbvHKCksb1oGNywRhOmSOQ=
+X-Gm-Gg: AZFdTZdTX1rRzWgylocr0B5b3Ey/OoATCQKeU9CjLi0KAylTtTSZ8a0bg02Y0+fCnwD
+	NzYySDo/SZBtRcaJLDNPNhIPC3YqqXHWhegyymWuD58vE3U8hRwmeFhWPznLikT9WiQqZbpviCF
+	p1npnL5Lvu54i2FF8kTRf13bvGn6RmMOLvIucQIKFKMirVDhPhhH6ZsUh/tWD4ykyOYC+zpS0RK
+	Ou4DA4lmfR81xZjDGcbD1NDKVaz70VmTdX69npRuCLv6u7u6fxzXNdECZSjGtjcUJfcv+mKtGvf
+	7B96lRkDdGu0ykz1zIvonHyWfRIRUzkZwZVv/lEs6GBl9Ci+tPSuNuPZog+8OM1+JwHE0DNijIV
+	eeWLWqi6RGDdgfa+KcUYKQ0tLWTWDYB9Qu/M5rKLnO/EnJF3aWz5GHNYfvGPvOMAk95LnWe39o2
+	t9MYSeoZXmnNaE8oyFJUN+8InMMQlyx5pfGKb1H7JvGVYi9lUoYg==
+X-Received: by 2002:a05:690e:4104:b0:67d:b8a9:2574 with SMTP id
+ 956f58d0204a3-6820eb1e9d3mr3276503d50.20.1798133822702; Thu, 24 Dec 2026
+ 09:37:02 -0800 (PST)
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -96,23 +104,46 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com>
+ <20261224000739.19686-1-punnaysharma805@gmail.com> <20261224003042.1493155-1-karpenkovladyslav227@gmail.com>
+In-Reply-To: <20261224003042.1493155-1-karpenkovladyslav227@gmail.com>
+From: Punnay Sharma <punnaysharma805@gmail.com>
+Date: Thu, 24 Dec 2026 23:06:51 +0530
+X-Gm-Features: Aa3M54pwIv0ecOypEBa8n6kX1ZOz-XpdJSDFmSdsw30q3Uh70WW12W-E3l-LoAM
+Message-ID: <CANw-i3k2Zor7YM81JYo-XiczKx6unjhM47BU5FiugmCtQJhCrA@mail.gmail.com>
+Subject: Re: [PATCH v2] platform/x86: lenovo-wmi-other: Expose fan full speed
+ via pwm1_enable
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Cc: Rong Zhang <i@rong.moe>, Mark Pearson <mpearson-lenovo@squebb.ca>, 
+	"Derek J. Clark" <derekjohn.clark@gmail.com>, Armin Wolf <W_Armin@gmx.de>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Antheas Kapenekakis <lkml@antheas.dev>, Aditya Dash <mradityadash@gmail.com>, 
+	Guenter Roeck <linux@roeck-us.net>, platform-driver-x86@vger.kernel.org, 
+	linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Guenter,
+Hi Vladyslav,
 
-I tested this on real hardware (x86, no devicetree), comparing hwmon-next
-at cc85799248 with and without this patch, using the same config.
+On Thu, 2026-12-24 at 01:30 +0100, Vladyslav Karpenko wrote:
+> May I add your Tested-by to v3, noting that Fan Test Data was ignored
+> for the test?
 
-The with_info devices were k10temp, 2x nvme, 2x jc42, nzxt-smart2,
-nzxt-kraken3, the RTL8125 PHY (r8169) and a hidpp battery (power_supply).
-All attributes, permissions, labels and limits are identical, there are no
-unexpected pec attributes, and there are no new hwmon messages in the
-kernel log.
+Please leave it out for now. I will add the tag myself after I have
+tested v3.
 
-None of these drivers set HWMON_C_PEC, so this only covers regressions,
-not PEC or thermal zone registration.
+> I will wait a day or two for feedback on the warning and CMFT, test the
+> warning on the 82XW, and send v3.
 
-Tested-by: Darren Horrocks <killallthehumans@gmail.com>
+I recommend not rushing v3 as contributors/maintainers are not active due to
+the holidays, so I'd wait until January when everybody is active again.
+
+> Yes, I will send you the LZCN45WW DSDT and SSDT tables off-list,
+> without the MSDM table.
+
+I got them, thank you ;)
 
 Thanks,
-Darren
+Punnay
