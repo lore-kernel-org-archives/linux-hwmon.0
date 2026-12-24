@@ -1,103 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798069229;
-	b=JObmr+Qe0iv/vWOrtB79OsAcM4pnaHvXexzW97rYeWLQiCY49BreOtiMaPQEnWz5QJ9d
-	 YMrNwHXCGD8o5/3isEyKoy7WKtj1BRFQ4BtdRcJWkOgp1E8njMbN9mxrD7ELSnrPK7y4V
-	 O0XNNYHLopU7rn9dQmQb0wMuau6jbWY7wdpQ6kcSwFpmQsBWt/8Fw7Oh8gsb60nbslpZb
-	 oHgexOXuI8xNLnN2tLIoHZBYvd++AJYUW8poNukpwPIV+k5Qjbh/5718GlHFitw0vtohe
-	 2Vsz7YdDXz+HU1rPfUEjdYDyZCM4TGOilMudmB8D4hPgZE4zrRKaeKjek8JP1D826Qg==
+	t=1798070880;
+	b=aRUxGT4E/2apF1oiB/Vefjl10C795Q5avjnfUoiWyhf4eGYrVkzDUZm5gjrkh+cvBsrJ
+	 U8kg/xACWmkk43FDj6djNqUwzYQz3/sghKNc1CPVmc8taIrLGOOYLAtHa0Gb1lj9iiwKk
+	 8otL2wC4q43lMzNXXWbMhXEKR/1irPKgAPIEmjM/YwmRqYI8f7AvEdQnojnXniceltgJU
+	 xySIu4dUE8pJ1U3IcrLAObHtw8/B901P1R7rXF2vI+iXM/0WQuHWN1MkutrCNSJDm9FdR
+	 wyeN9Y7lcSC6Hr2uj3vW2hHtPVWU6bpuj29v94F6vcRVGboCfJT5rf6nDhE9wzTjiRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798069229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798070880;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0ousLhioog0u9p4XYf2lomx+icfNxmlYnySpM2OUfeI=;
-	b=iQvwk/2sQG//zkRsU03zpu/IYXqU++iil7wPNE2FclzwFqo62DvYVlkE5UNwySS1n4WX
-	 mQTBtmXVse032C/1yyzO0fErq43hqiTDAmIVDA5JDkBuua9WHpOFLJuhCRxG090uchU74
-	 9m4gGE6wvCt1G1ONamSAR3VmG7Ft0ei10NpdJf6azLCbFxarjaQNN8FrXOM+BkYIqGJ/w
-	 nQjdZCQHqBtnR2vAscPlemDQ8IdX94BXlxt3YEs7D9Veii1A2oprWUyiuIm1vY9sKpLYO
-	 hkMLSWG164Bu4JC/tjHGswdAESmlJivK8RE7Em5skknzBcTIalgwbR25Cgf/HDt1h3A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1iI51vizulLNDkzKrNKl5pCrSUXm0QZ/XY3jMOP5JGU=;
+	b=14Xiz03LWLw6rf62jVkO2n8CfXQHgeYDtuwbMZ638w9bIZ3jyow+UqmETwQTFjZ8AXya
+	 clJeulGp0a3exJy7wIWN/KzQGkQRffdUskSfVIIZWx893WQsLIGC+aOZ+67ifuUzCrGq1
+	 kugVDOad/5eyMF2fDlHPOVRNn+DZGwHPlzwwqnK26T3eHTk6U1qWp8bMTjTde3WllEKCz
+	 7YICsnXV3e1fgrgU956SUfI46XNvM3x8Wu47CRKoeeZg7s9pFflpHyUbg0YtKDP0QRkgs
+	 aJNZRE6oZpwHd4JOlRwn9t+3GLL2CGQ8It2R7MavQ5rRakSb5pxxDAaRYmNB9rpquVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="w80/a+P/";
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tB7KWI/b";
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46E3606A31A
-	for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 23:40:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A46E3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7363606A334
+	for <linux-hwmon@vger.kernel.org>; Thu, 24 Dec 2026 00:07:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7363606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w80/a+P/
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f06b3122d6so1676036f8f.1
-        for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 15:40:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tB7KWI/b
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce3ea79807fso1676565a12.2
+        for <linux-hwmon@vger.kernel.org>; Wed, 23 Dec 2026 16:07:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798069227; x=1798674027; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0ousLhioog0u9p4XYf2lomx+icfNxmlYnySpM2OUfeI=;
-        b=w80/a+P/czuziTyrS3D/dbgXznjrbgwlrHqkbVVnBl1oRaWQaDzCB4vPNsmb3yXVhU
-         5ngLSJ/TowP0B0R7XzbH58dJ22b+u/2t6tG2kxpKZuA00+JEngfrthAGeFzpsYralxim
-         g9KBLLYOYaawad4pl33RxaLPSsaM6aCWf1Ao0F/kAgTC2In3YWTh2HXfWKeagMmPE6KJ
-         mDPGBWd5rSXTvL2kZK8LHJ+Y5pnF+amK2wiMZA+GGvBa96p8D2qIHi1TSXRBdsmb8iYH
-         OVio+rmKbqyMR9CyU0jlhlDQwpsfjfgt/WKF/kSiW5hH8jTyi/AvqxXvdoZEdswyfW48
-         +JWA==
+        d=gmail.com; s=20260707; t=1798070879; x=1798675679; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1iI51vizulLNDkzKrNKl5pCrSUXm0QZ/XY3jMOP5JGU=;
+        b=tB7KWI/bzbD2Ljp1uVa7lCVkLmop7K4UJNFJXzE/sdHa9Af48MKzWBEgpT0QZr1+7S
+         jw2x4PJ46C3sAnjUMtXAlhSrMKF2Bw3nIJ/Hu1Y4yHEF08engUya8chuJPb+p0Hs7UWQ
+         F9BlSpbVH78T2gTkw4wwZqZXDGQ5dX2D9Pu1oRC8wC0iQ42SdyWDn/r59lp6ohn1d9Wn
+         IP9cItsn9mc4lQLCYZF06O2CgQvBdQmLqdvZASn8aSCD1GtVhHkes3YYQNfAPLgE+/jj
+         9lBKxoI7TTQFRJl3rjw7xe2gaFIL87qX9LMBERP+fFz7H03pNy2xzhSNPsxe3dO5d6Gj
+         FEAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798069227; x=1798674027;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0ousLhioog0u9p4XYf2lomx+icfNxmlYnySpM2OUfeI=;
-        b=euu1p/re4f1pniTpDM++pef3WL20yyhWP/J4aBBuEJhxd+060ZBKRy/BdbmmZCWADf
-         Qmll0x0g69Edpq2cgighiGOhSRm+BHtCew7nlh51r0t/UHWJfLTqWVtMwswf7OVYprwY
-         NttO8G7QUS0fZHb+hSPplOFvOE35KNaokGVfXZNd5Rvq2XQlYtAH5+cVf7Nf+eVawLk4
-         DIe3xG/vOCI5lswPhfpnw1mP6NJjSgLiZmZREefs4WQQNRKWlXOCjZBvxu2qxQPZde4H
-         UOwBNkJxT3i9Ber7EiipDJyFzeAlygG/nP4+tari0M35UuSJ/aWeN9iUMasRfbLkEY3d
-         oz5A==
-X-Forwarded-Encrypted: i=1; AL+hErGWl1RW9YZ45rq40Y+YIZRHIVy+jwHmNLFye6gQmbXyYmJXhgncuFCGnBBh/GyGmQnmzHohAy9+YQGtiA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0C9TWygV1UK8pC6850zx0byI3MnOJIkeiu3j+KcV+MdDlvImU
-	IwoSmf7xGpxiY4mVyrpI5R/DYfbAwVN3DDaa7MNbk2nE6qmlPWxr7Chg
-X-Gm-Gg: AZFdTZfd0yAPD1e2qmmzmUTvv56tGCXbq7Nt+2DnS/ZHad796W1jp5jpDIFywVD/p1M
-	+FuUVe6UTK5AGzI07V6N9ZdShkwGLWUAO7KsJXwBDxlvyfawobkH4aeMG0IktTc10qqj43+D81i
-	sM6FyfXlwmQ8FMTYzUZFsKfFNYBIrFccFCY/l1wnjsjkuKKBHPiA5GsbWWtde8cdw0gm1zWEhM8
-	KavWBHHummBBnrX0M6nsi7yUBNbVK2CHuAp0vNUkWrMUDD34wnmrmc3+WQRDKnG9q+/mf3LIEyE
-	v0LIOS6nZl06E0ybdn7wz4YduJ6NyikCHEDDGNze168H1qG4aWeOPN1l3Y7Z2EigO1hBp6XgYXh
-	qvnf6WLzSVAYszvPKSj0+7px0zCxpg/ROPO5KjwLO3JrPcbQiedKxzZL1BhJNNgSUhlZ570Ymxs
-	zFKUsUszjxhR/fwBD6Whxtsf93lVI1vQTYNAyIYGidtEZLHNYesJulW3myKcREIZ1NSJSXjFAil
-	SUWliXPWVjNqKnLx0xlsQtIMR08R+tfTeb5L0Gb0a8OcXH+SmGBOwmKzWm1J8SDk69Vwdb+BMsj
-	VQQq1MbMCDfgg8QFtaZFGsxt5l9s6mCHbfDN1x66S2fC53/YUF6WSmaqC+o/xBj5JkQHFfUxuYA
-	SWZN9EE4p0ekjcfk1al7aVrgDH9UAbx6FtrWbIGWKGO1gTeaNqcs3gQhBbxBuqpVF0DGH4wrpf9
-	HtChf6ibs=
-X-Received: by 2002:a5d:5d0b:0:b0:4ef:f2ca:9793 with SMTP id ffacd0b85a97d-4effe8bf85amr12609978f8f.14.1798069226794;
-        Wed, 23 Dec 2026 15:40:26 -0800 (PST)
-Received: from dev.tailad3858.ts.net ([158.47.184.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm8895829f8f.45.2026.12.23.15.40.25
+        d=1e100.net; s=20260707; t=1798070879; x=1798675679;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1iI51vizulLNDkzKrNKl5pCrSUXm0QZ/XY3jMOP5JGU=;
+        b=DVCxwWuYqsXMxMFSb/ZjljpFQ6rrQLy5s6wbXZsdHUa2tLPlaSI5mmFhBN12TLqSxw
+         +PmmasN2V2SqPAHs31YlV4s2vCFATBBy4qLA+6cK5CJ8VVP+KJAtf8NFgvcX0oVP699R
+         OulmkoNHBSoWwbjlKpXCmqYceWck+yE9KVaFwx/kay79rITjs75lotsZ9KauU0Y1inUk
+         HopNPHa2pJTO+3EAj5GDhLTeKQYEvUgxWGbnyylQUsQ6Gelq/slGeXk1XwbQDimDAppC
+         3K2HiJdOQHsHHjG7x8vWr8crdcC5R8+4QskKAqLjb2XW+stZ+NCmEvKLsC0YPOxO3fBe
+         ov4w==
+X-Forwarded-Encrypted: i=1; AL+hErEexGzKNs0BTme3DfanR/Qfyoq7IZqAxdlF7uS+zeYPmqTkgIrr8qL+2D4fc4zFCoJ117t3U4myRqA/qg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBsFAAxvUSo6fKs6CUhHd2YWeCYUQSKhDO0CyexE/pbkAHRyK2
+	SeDgakmCiJr0QtgjFOwFZT7QDmyjvDGk1OA04q/mL2Jq9F/HbHdsFA9UtUfT/hdx
+X-Gm-Gg: AZFdTZcATDb0uzutJVDZKToPk2nTDBi4sVPeocQsR7QH99qDE4XypgiqoO3d+F5aKyo
+	TC+evz9hy15OJK4MtlVFPsEy2Q710iKaCulRh6ubP4o8fFgp+7CVThs0NdqdKqXUuUJ7q/ipJFJ
+	OjFROOOEn4KLXDk11X5Y8qvcW4EWI43wGrC/I1LPPx6G6HAzJsugXM0sgV+cQBBhVIR+Q19Nz7T
+	EGWkD8IsHWF8fRgv2iB5HPNIUAskciZT69HNsUNJd+l/Dg5PPJjXFyVziQ5nVYloGZjSeZOsrrC
+	rMTa0vi6TaPq/VGerHKmZOsJnDBVs6oDxbsWoT1qzgRZkTDV6LKsnnnIL4JzHv/ogvq4iFXoREn
+	RYf1woyB1JSO2RpIQKanK5aEyXCVZx3hPwKfMrCZLEiC+50e2DHj4k90Zfw8e2f1V75fyL7FeWo
+	mDGM2GDkgehvY82mYb72nzKi9XgpCtjGJc7fqT4v0Y91aXi1PiYa4anrigCjh4GSjzx8frWD8k7
+	TlBDyk3pczBRb6DGYxVH2UAqhrNStvsisJl+BmZt4tOtC8v+C/mW/lAtNJrOiI+EF7cOEsjAyws
+	hGqEE/W3RIJrwl6XF/uEqfIdZ04AzvRcgsMK6AcbvRnUq7/cr5lpm6lXuErWzJVbqsMw7UJAUZH
+	lmuSpfj6XjTgr0TZG
+X-Received: by 2002:a17:90b:39af:b0:3bb:7669:2256 with SMTP id 98e67ed59e1d1-3bbbb7dc1eemr5301403a91.52.1798070878896;
+        Wed, 23 Dec 2026 16:07:58 -0800 (PST)
+Received: from localhost ([2401:4900:1c2b:c31e:bd72:69c5:c218:6f41])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b43a6fsm25352348a91.12.2026.12.23.16.07.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 15:40:25 -0800 (PST)
-From: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
-To: Punnay Sharma <punnaysharma805@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Jia Ston <ston.jia@outlook.com>
-Cc: Aditya Dash <mradityadash@gmail.com>,
+        Wed, 23 Dec 2026 16:07:58 -0800 (PST)
+From: Punnay Sharma <punnaysharma805@gmail.com>
+To: Vladyslav Karpenko <karpenkovladyslav227@gmail.com>
+Cc: Rong Zhang <i@rong.moe>,
 	Mark Pearson <mpearson-lenovo@squebb.ca>,
 	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Antheas Kapenekakis <lkml@antheas.dev>,
+	Aditya Dash <mradityadash@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>,
 	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org
-Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan curve support
-Date: Thu, 24 Dec 2026 00:40:24 +0100
-Message-ID: <20261223234024.1422864-1-karpenkovladyslav227@gmail.com>
+	linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] platform/x86: lenovo-wmi-other: Expose fan full speed via pwm1_enable
+Date: Thu, 24 Dec 2026 05:37:39 +0530
+Message-ID: <20261224000739.19686-1-punnaysharma805@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223232141.16172-1-punnaysharma805@gmail.com>
-References: <7ee1925cf39b966316d5703a90533280dceb92ad.camel@rong.moe> <20261223232141.16172-1-punnaysharma805@gmail.com>
+In-Reply-To: <20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com>
+References: <20261218-feat-lenovo-wmi-other-fullspeed-v2-1-63d0446ed3f1@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -107,62 +113,84 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Punnay,
+Hi Vladyslav,
 
-On Thu, 2026-12-24 at 04:51 +0530, Punnay Sharma wrote:
-> - 16 of the 32 dumps with Fan Method have no Fan Test Data, but
->   Capability Data 00 says that the speed can be set. On a write, the
->   firmware does nothing (3 dumps), writes it to the EC field that the
->   current speed is read from (7), or writes only the low byte of the
->   RPM (6, 3rd point in [1]). So I'd show fanX_min and fanX_max for these
->   fans, but no fanX_target and no pwmX.
+On Thu, 2026-12-24 at 00:40 +0100, Vladyslav Karpenko wrote in the RFC
+thread [1]:
+> Keeping reporting limits separate from manual-control
+> constraints (or gating tunability on Fan Test Data / module parameters)
+> avoids that.
 
-That makes sense for the 82XW, where the all-mode Fan Table Data range
-is 0-5300 RPM for both fans.
+Ack.
 
-One thing to watch when populating those limits: with Rong's v2 and the
-Full Speed patch applied, lwmi_om_hwmon_add() treats any fan with valid
-min_rpm/max_rpm and LWMI_SUPP_SET as tunable. If the Fan Table Data
-range is stored directly in min_rpm/max_rpm, the fan skips the read-only
-probe that clears LWMI_SUPP_SET, sets has_tunable, and disables the
-global Full Speed pwm1_enable even if fanX_target and pwmX are hidden in
-is_visible(). Keeping reporting limits separate from manual-control
-constraints (or gating tunability on Fan Test Data / module parameters)
-avoids that.
+> I have a local
+> v3 of Full Speed with Rong's style fix and small documentation
+> clarifications (smoke-tested on the 82XW); I can send it over if useful
+> for your series. When you fold the patch in, please keep the AI
+> assistance note from below the "---" line.
 
-> As you agreed after Vladyslav's test, I'll keep -EBUSY for the auto
-> points. My laptop stops following the curve too (see below). And in
-> extreme mode, Fan_Get_Table returns a fixed table on 25 of the 32 dumps,
-> not the stored one.
->
-> Ston and Vladyslav, is this OK for you too?
+Ack, please send it when ready.
 
-Yes, -EBUSY outside custom is fine with me. On my 82XW (LZCN45WW), a
-table written in another mode is ignored by the fans but still returned
-by Fan_Get_Table.
+> Happy to test your series on the 82XW whenever it is ready.
 
-> So pwmX_auto_pointY_* would show the curve that is stored, even if the
-> fans don't follow it, and a read-only driver can't see the difference.
-> I'd say so in the documentation. Is that a good idea?
+Ack, thanks.
 
-Agreed. I saw the same after switching custom -> balanced -> custom.
+For v3 I would change the last sentence of the commit message.
 
-Leaving pwmX_enable = 3 for the write support series sounds right to me
-as well.
+On Fri, 2026-12-18 at 14:10 +0100, Vladyslav Karpenko wrote:
+> Do not gate writes on the GameZone thermal mode: the
+> HWMON interface does not depend on lenovo-wmi-gamezone, and GameZone
+> still reports custom on battery.
 
-Thanks for testing the Full Speed patch (and Rong's v2). I have a local
-v3 of Full Speed with Rong's style fix and small documentation
-clarifications (smoke-tested on the 82XW); I can send it over if useful
-for your series. When you fold the patch in, please keep the AI
-assistance note from below the "---" line.
+I think both reasons have a problem which you could fix now:
 
-Happy to test your series on the 82XW whenever it is ready.
+- The fan curve will ask lenovo-wmi-gamezone for the thermal mode, to
+  return -EBUSY outside custom. So the HWMON interface will depend on it.
+- On battery, only GetSmartFanMode still says custom. GetThermalMode
+  (method 55) says balanced on my laptop. So somebody could ask why we
+  don't use that one to gate the writes.
 
-Note: AI assistants helped review the driver code, run the v3 smoke
-test, and draft this reply; I reviewed the results and the reply before
-sending.
+Your own test is a better reason: you wrote 0 in balanced, and it worked
+after switching to custom, without another write. So something like this
+would work:
+
+  Do not gate writes on the thermal mode: the EC retains the switch
+  across profile changes, so a value written in another profile takes
+  effect once custom is active on AC power.
+
+I hope it is good?
+
+I tested your v2 with Rong's 2 changes on my LOQ 15IRX10, in custom and
+balanced on AC power. In custom, writing 0 took the fans from 1100/1400
+to 3400/3700 RPM in 25 s and they were still going up. In balanced
+nothing happened, but when I switched to custom after that, the fans
+went up without another write, same as on your laptop.
+
+I also have 2 questions about the code:
+
+1. If a fan is tunable, the switch is hidden without reading it. When it
+   is still on, for example from another tool, pwm1_enable reads 2 and
+   the driver never turns it off. Did you leave this out on purpose? I
+   think a dev_warn() at bind would be enough.
+
+2. On the Legion Go S (QCCN17WW), writing 2 also sets an EC bit called
+   CMFT, no matter which thermal mode is active. In the DSDT, only 2
+   other places set it: Fan_Set_Table, and _Q27 when it changes the mode
+   to custom. So maybe the EC starts using the custom table in another
+   mode after that. Derek, do you know what this bit does?
+
+Could you also upload the DSDT and SSDT tables of your LZCN45WW? I only
+have LZCN32WW, which is older. There is an "Add a machine" form here:
+
+  https://github.com/Punnay299/lenovo-fans/issues/new/choose
+
+Please don't upload the full ACPI dump, the MSDM table can have your
+Windows key in it. You can also send the tables to me off-list.
+
+[1] https://lore.kernel.org/all/20261223234024.1422864-1-karpenkovladyslav227@gmail.com/
 
 Thanks,
-Vladyslav
+Punnay
