@@ -1,77 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186646;
-	b=d2FAYU66PeQaInvF448qB3+H17cMGTYletY4GJBxq5s2hYncBeJTmsAjDQb8NzRh7I4j
-	 nG4fUMEBnk7Eg21fEiJ4t41HKtsSptVR8EHgjlxeHco+czmujmm95c1h9YWExnYzmAWSB
-	 uzDSuvtDQs9zyY7JAO7++301OsxwLgefsEuzZamC65JQgfWUhurIHtrtQF5aE11sp+Tp6
-	 YycW8rMT2GOxkAXTJFJSdmROpNAWxYRU+jffNKQhxxI2p7BsiFA0eTyG+28teklYDzHPH
-	 /xi9y5G/kmucm9c6xXt6Vr1xwN8nziuZtotoPaTuBVo/bRSsckEckdo5lNN/Wp75iMg==
+	t=1798203877;
+	b=TE+GU3gUhEzpfJuEqliV95yEfP8PXO7Y33qVb7lkgo4XO1zIO0nPuXzjP4MonbgKAK9E
+	 8e0hBHqiVUc3LV2RBqyE5+NQbRb/xntLkNVH7pW2pmQI0PqtZiNPBk7Dkuujc8J363Foa
+	 5H/XLAw2VevajA5fPUbKjwB1xnOT62gSf2DzWIvM0TXq4Vu+U3TS1xLaibJSihC7W8TrK
+	 CE+D98aWAo2v+V3rPwq1EMmGJQ5haGp56HKrx0PohdKBTxh6E/tVA14WK9BVSWFd2t2Jt
+	 vFYJ4dhP4AzwwIvJ/EuRhHk9n+97jAtiuXZA0C3B8utJoqO6fxlvUwKsQdXwOy48oPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186646;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=l7R2CSZPx+mzl86IMll5TzXGEscthseHoNuXiC9wYCQ=;
-	b=s3Rg7XE40RJ5yQYacIHB+1fWXT0ptd2wH9S8owlrsQbFJgDi2rkfLyOMOg2gJ1OEd677
-	 gplzb63fppwxbMPSUN9gDp/fB7h34gdkDEoJ9whfke6h/BZ6CEHBvXyoFJpI9FwoAMgUI
-	 ErolvNz3v5ggXl0RbQHeKVGqxatPMxd2UJAjDah7BqoRDSMXcko5oaZ7gQ7ytk15AxDlx
-	 3qn/mLyCGWDsCCA/dk+zUv2S79Eu/QxvZIwgyfD4hpJh5CAd61cksYiauB4sGhDPkyPCn
-	 k69LCXOpvAF/nvKomAh2Nbi5mB9rz4esVUiRjAC2AKlG6JHkSxiloi79zgOdm1MHuFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798203877;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=av4ilhGO7MaIjflBRCjNZtzDB7KKLlnK4WaNs0FLnJU=;
+	b=z/Zm6nYfla9wtCu8ONPQTMB+VqVWROwcwbXWfUL4dz7SKMYFOQQbR6k1vHEhmGoolFSd
+	 Bo3XXGHyHy85JdJegC5b/o2CmXlwxjNC92PSBMifJKEbQ5br3i+73azijf3S9fzeLOlSg
+	 DjCpHwivqbdf3Cyc/InhTtdSunAQHTuvUQaiVzZyx1GaRewdwGNyl+EsNThaKmBoAZFpq
+	 JsR6k+aBxzOXbY/QrJOGXNWVtgI4Xj1HlI3RHnf6KAASZ9rgUz0W6ZBJMZiwS9M63roMv
+	 sKnBKm2CF8WYol/aY/FQ9DVhLnW5ghKeJhZN0wcGuKRQUPuQI3xCitb0+AMy9AOLTpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBeEQHKv;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X5bvN6ag;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9203606A31A;
-	Fri, 25 Dec 2026 08:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9203606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB3A606A31F
+	for <linux-hwmon@vger.kernel.org>; Fri, 25 Dec 2026 13:04:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB3A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LBeEQHKv
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X5bvN6ag
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so26222965e9.2
+        for <linux-hwmon@vger.kernel.org>; Fri, 25 Dec 2026 05:04:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798186645; x=1829722645;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   in-reply-to;
-  bh=l7R2CSZPx+mzl86IMll5TzXGEscthseHoNuXiC9wYCQ=;
-  b=LBeEQHKv2ChNCTUD5lP85nuZnkTyhs+LAvkHFRB5cX5oVmQrr7j0TLiy
-   mT4u5MVMBnS7YpenWaydzQRLvEUfuC8Io+FtAMMmaXEqLGyU2OAzkpDdL
-   NbR3cp8zHrE3kT6Knegw8ru8JWgVlMhtY9CDvuNpmZzn3JDY6JmS6XghK
-   CXiahrtern/gUN73kiIMKefPXjS16zNyD1612ByCK/Q+YeAaLR2cd9CQA
-   4yBJkyghYx2AxPZUH6tUHCNxVtoJGMYV52qmLN4QwMIRc8cl73CaPE0HZ
-   A1Z5ChnmiZpQJp/vAhm9VEV4QmZ4UEMA4Uf35SRU7+A2M2uq6zWTCOZJt
-   A==;
-X-CSE-ConnectionGUID: 68tsir8mSmaGN7Iu53CL8g==
-X-CSE-MsgGUID: 5Hd3UK5oQ4WthYFj4Jt7MA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7406041"
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="7406041"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 00:17:24 -0800
-X-CSE-ConnectionGUID: L+qe8TNgQHK/BM0cmjg39A==
-X-CSE-MsgGUID: WhGP9R6TQOm3Gnpi8ClLog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,126,1794902400"; 
-   d="scan'208";a="19588235"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 00:17:22 -0800
-Date: Fri, 25 Dec 2026 16:17:18 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-hwmon@vger.kernel.org,
-	Guenter Roeck <linux@roeck-us.net>,
-	Michiel van Beers <michielvanbeers@gmail.com>,
-	Pablo Mazzini <pmazzini@gmail.com>, hrdl <git@hrdl.eu>,
-	antoine@ayakael.net, linux-kernel@vger.kernel.org,
-	Andreas Kemnade <andreas@kemnade.info>, yi1.lai@intel.com
+        d=gmail.com; s=20260707; t=1798203876; x=1798808676; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=av4ilhGO7MaIjflBRCjNZtzDB7KKLlnK4WaNs0FLnJU=;
+        b=X5bvN6agczXeLvyoBPwMcV63AIc+RAGErJKm1Ppofv4E4f1Qn99R5hSRWaMQ+bJ8qA
+         4gcgghUH4wYMlBgSAZ+vV3pQ5hq491ecFb8qJuLSVxTxRfU/8ALhz8cDyg7sXZbaGLxk
+         zCIliasO2UswAtzMjGIDCBX7bVKgi4OagBbi6GEEZBMVI9zDBnIFfn/HbTRdr6CPzh7c
+         I47FKFUp5AkiatWMSi5ZS5LHQsO1heif2StaQXhQ1I5LOrfGCWRr7zjgxaKmMgrIYg1n
+         iBKFCA62Cr2BI36S4jqZXIlyktC4CsQ7mjMYcyGv/2FK2Np+ueQf6pyZWxWr6vi58064
+         awUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798203876; x=1798808676;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=av4ilhGO7MaIjflBRCjNZtzDB7KKLlnK4WaNs0FLnJU=;
+        b=SLpSuOt46kRfIK1b7H72eK+vlSufACF5akMuaO63gLgmUq8rkmhFAw5lgwmEHJzPtS
+         fzFhSjr4hdMfcbZ0gzPN37RIHcmA5RQq31Ia9Ps217L3a99PC14Qt7mX7q9cImy+WFFG
+         2fhnesVXd0SJj+3ZFMVdi7kD0P9pocVwziDbav20oU7+X5rJkFUhkibTysTfflfoO4e6
+         j5q/4JbFg1kvMsFiYduwcQqYomVdvSJ5UURrSxSbOGkKUResfhkCOKy/+OA6MFHvJ4tH
+         5OIkr0pqhx21bVnwMa+CguxftAHKllfGUS2l9nvtaPXnIf9c7mtLfrbw+9cYKux792kq
+         zF3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGuaAIQ53h4yRuYP0zLXVS2am3QmMZtcoKdjGje821xaTsyakkTPfAGSuxvObuSa9NAqyRhVhUKQ/VVgQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uENobcRdvOQQ8mgkmLq/yDd64BRn6Ydpf2gPr8X0tVnJ4KxsMuh
+	AZyOfPMS5spfJcbHOAwuAqEKi2RMIZWHKo8u8uMWvx2BM1sNzdTFlaG+
+X-Gm-Gg: AZFdTZcolZvj6FL8y8bUCrY+ifa0I1p4+vdsQ5ckQMyVxNbbb9iURpiklCcl4+NVLg7
+	COAfiVv56g5jbpAsor9jB5l4N8k8Ub1jrZedh9V0MaFxzxJlq8AVCbJZDNWJYxewp1k80kg6vy+
+	WqTHTwGTIFSLB5IoaRPKYSOaEgynNREyCvAHVVHzis6ygeNxqhAX36imxzVOi6fyhlakcUXCod6
+	NTD064tHErG4xJ+wVJvv9dcLnlmywAhYTjbuBI1jK0QovnAWKTcRigM6JlVX6qcqx6fjBNOETra
+	vtDn9gkCEbIBWUHEU28G5wG4Xp7tQ/l3pHmR/mG2WXlUSqVy/6XUBYCo0yOSqmnXKZ2P8KHObpR
+	/kzto2fXDGr1BgJFRxXSjAESCIIOfr7T7UiLoIEgcvObUlV7xgukwcRhzjw05TliL9C6TgHMNDy
+	LgWmHv6vAlPQSOorytoSQmDXDLfdp0NaOFGq0L9vjenN3a8iw1kd5npkGRN27YR7iP2Oi3Q9Q7X
+	DUlQNvdciKsCadyQDxClni9TRBZBj4AqcXwh3e+JMNpP49e+ueaGCIDCLFmr7fP9Rctg/G6wv2w
+	JD+S25TmLccdHs1AE93EZ5zgWLtWobtD5vXvzaCE5q3ZrQQeKAZZCU4=
+X-Received: by 2002:a05:600c:a00c:b0:4bd:97e8:ff39 with SMTP id 5b1f17b1804b1-4bdcf8b88bfmr197270845e9.27.1798203875465;
+        Fri, 25 Dec 2026 05:04:35 -0800 (PST)
+Received: from CachyOS ([85.153.238.143])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm439982565e9.1.2026.12.25.05.04.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 05:04:35 -0800 (PST)
+From: =?UTF-8?q?Asaf=20Nuri=20Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
+To: andreas@kemnade.info
+Cc: linux@roeck-us.net,
+	yi1.lai@intel.com,
+	lkp@intel.com,
+	oe-lkp@lists.linux.dev,
+	michielvanbeers@gmail.com,
+	pmazzini@gmail.com,
+	git@hrdl.eu,
+	antoine@ayakael.net,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH 1/2] hwmon: Add consumer interface
-Message-ID: <20261225160117.6ef938ba-lkp@intel.com>
+Date: Fri, 25 Dec 2026 16:04:16 +0300
+Message-ID: <20261225130416.509600-1-asafbertizlioglu@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261225160117.6ef938ba-lkp@intel.com>
+References: <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info> <20261225160117.6ef938ba-lkp@intel.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -81,148 +106,58 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Hi Andreas,
 
-Hello,
+On Fri, 25 Dec 2026 16:17:18 +0800, kernel test robot wrote:
+> kernel test robot noticed "BUG:KASAN:slab-use-after-free_in_mutex_lock" on:
+[...]
+>  hwmon_device_unregister (linux/mutex.h:253 hwmon/hwmon.c:1299)
+>  coretemp_cpu_offline (hwmon/coretemp.c:784) coretemp
+[...]
+> Freed by task 1370:
+[...]
+>  kfree (linux/kasan.h:239 slub.c:2780 slub.c:6637 slub.c:6930)
+>  device_release (base/core.c:2640)
+>  kobject_cleanup (kobject.c:689)
+>  hwmon_device_unregister (hwmon/hwmon.c:1288)
 
-kernel test robot noticed "BUG:KASAN:slab-use-after-free_in_mutex_lock" on:
+The new block at the end of hwmon_device_unregister() takes
+hwdev->lock after device_unregister(). If nothing else holds a
+reference to the hwmon device, device_unregister() drops the last
+one, hwmon_dev_release() frees hwdev, and the following
+guard(mutex)(&hwdev->lock) uses freed memory. The "Freed by" trace
+above is that path.
 
-commit: 72b6a1b1d98cb20bc2c0d12998fd15feb83f979d ("[PATCH 1/2] hwmon: Add consumer interface")
-url: https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/hwmon-Add-consumer-interface/20261218-160426
-patch link: https://lore.kernel.org/all/20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info/
-patch subject: [PATCH 1/2] hwmon: Add consumer interface
+coretemp hits it when the last housekeeping CPU of a die goes offline
+(and on module unload), but it is not specific to coretemp: any driver
+that reaches hwmon_device_unregister(), including devm users via
+devm_hwmon_release(), can hit it if the device is freed before the
+mutex is released.
 
-in testcase: lkvs
-version: lkvs-x86_64-80afff8-1_20261222
-with following parameters:
+Taking a reference for the duration fixes it for me, e.g.:
 
-	test: pstate
+	get_device(dev);
+	if (likely(sscanf(dev_name(dev), HWMON_ID_FORMAT, &id) == 1)) {
+		device_unregister(dev);
+		...
+	}
 
+	scoped_guard(mutex, &hwdev->lock)
+		hwdev->chip = NULL;
+	put_device(dev);
 
-config: x86_64-rhel-9.4-func
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 256G memory
+I reproduced this in a two-socket QEMU guest with KASAN by taking the
+CPUs of the second socket offline, and by reloading the module. QEMU
+has no thermal MSRs, so I used a coretemp build changed to return
+fixed readings. The KASAN reports are gone with the change above.
 
-(please refer to attached dmesg/kmsg for entire log/backtrace)
+Clearing hwdev->chip before device_unregister() looks simpler, but
+the thermal zone callbacks and pec_store() still dereference
+hwdev->chip until the zones and the pec attribute are removed inside
+device_unregister().
 
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261225160117.6ef938ba-lkp@intel.com
-
-
-kern  :err   : [  207.892236] [   T1370] BUG: KASAN: slab-use-after-free in mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
-kern  :err   : [  207.892720] [   T1370] Write of size 8 at addr ff1100222afc1b30 by task cpuhp/223/1370
-
-kern  :err   : [  207.893686] [   T1370] CPU: 223 UID: 0 PID: 1370 Comm: cpuhp/223 Tainted: G S                  7.4.0-rc7+ #1 PREEMPTLAZY 
-kern  :err   : [  207.893693] [   T1370] Tainted: [S]=CPU_OUT_OF_SPEC
-kern  :err   : [  207.893694] [   T1370] Hardware name: Quanta Cloud Technology Inc. QuantaGrid D54Q-2U/S6Q-MB-MPS, BIOS 3A11.uh 12/02/2022
-kern  :err   : [  207.893696] [   T1370] Call Trace:
-kern  :err   : [  207.893698] [   T1370]  <TASK>
-kern  :err   : [  207.893702] [   T1370]  dump_stack_lvl (dump_stack.c:94 dump_stack.c:120)
-kern  :err   : [  207.893709] [   T1370]  print_address_description+0x70/0x300
-kern  :err   : [  207.893716] [   T1370]  ? mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
-kern  :err   : [  207.893719] [   T1370]  print_report (kasan/report.c:482)
-kern  :err   : [  207.893722] [   T1370]  ? __virt_addr_valid (linux/mmzone.h:2212 (discriminator 1) linux/mmzone.h:2291 (discriminator 1) x86/mm/physaddr.c:54 (discriminator 1))
-kern  :err   : [  207.893727] [   T1370]  ? mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
-kern  :err   : [  207.893730] [   T1370]  kasan_report (kasan/report.c:595)
-kern  :err   : [  207.893735] [   T1370]  ? mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
-kern  :err   : [  207.893738] [   T1370]  kasan_check_range (kasan/generic.c:186 kasan/generic.c:200)
-kern  :err   : [  207.893741] [   T1370]  mutex_lock (linux/instrumented.h:112 linux/atomic/atomic-instrumented.h:4456 locking/mutex.c:161 locking/mutex.c:318)
-kern  :err   : [  207.893744] [   T1370]  ? __pfx_mutex_lock (locking/mutex.c:1164 (discriminator 1))
-kern  :err   : [  207.893747] [   T1370]  hwmon_device_unregister (linux/mutex.h:253 hwmon/hwmon.c:1299)
-kern  :err   : [  207.893751] [   T1370]  ? __pfx_hwmon_device_unregister (hwmon/hwmon.c:395)
-kern  :err   : [  207.893753] [   T1370]  ? kfree (linux/kasan.h:239 slub.c:2780 slub.c:6637 slub.c:6930)
-kern  :err   : [  207.893758] [   T1370] coretemp_cpu_offline (hwmon/coretemp.c:784) coretemp
-kern  :err   : [  207.893763] [   T1370]  ? pkg_thermal_cpu_offline (thermal/intel/x86_pkg_temp_thermal.c:457) x86_pkg_temp_thermal
-kern  :err   : [  207.893767] [   T1370]  cpuhp_invoke_callback (cpu.c:194)
-kern  :err   : [  207.893772] [   T1370]  ? __pfx___schedule (sched/core.c:8161 (discriminator 1))
-kern  :err   : [  207.893774] [   T1370]  ? __pfx__raw_spin_lock_irqsave (locking/spinlock.c:190)
-kern  :err   : [  207.893778] [   T1370]  ? _raw_spin_lock_irqsave (linux/instrumented.h:55 linux/atomic/atomic-instrumented.h:1301 asm-generic/qspinlock.h:112 linux/spinlock.h:188 linux/spinlock_api_smp.h:156 locking/spinlock.c:181)
-kern  :err   : [  207.893781] [   T1370]  cpuhp_thread_fun (cpu.c:1109)
-kern  :err   : [  207.893783] [   T1370]  smpboot_thread_fn (smpboot.c:162)
-kern  :err   : [  207.893788] [   T1370]  ? __pfx_smpboot_thread_fn (usercopy_64.c:?)
-kern  :err   : [  207.893790] [   T1370]  kthread (kthread.c:436)
-kern  :err   : [  207.893793] [   T1370]  ? recalc_sigpending (linux/instrumented.h:97 asm-generic/bitops/instrumented-atomic.h:41 linux/thread_info.h:109 signal.c:163)
-kern  :err   : [  207.893796] [   T1370]  ? __pfx_kthread (linux/list.h:419 (discriminator 2))
-kern  :err   : [  207.893799] [   T1370]  ret_from_fork (x86/kernel/process.c:158)
-kern  :err   : [  207.893802] [   T1370]  ? __pfx_ret_from_fork (x86/include/asm/entry-common.h:53)
-kern  :err   : [  207.893804] [   T1370]  ? __switch_to (x86/kernel/process_64.c:403 x86/kernel/process_64.c:663)
-kern  :err   : [  207.893806] [   T1370]  ? __pfx_kthread (linux/list.h:419 (discriminator 2))
-kern  :err   : [  207.893809] [   T1370]  ret_from_fork_asm (x86/entry/entry_64.S:245)
-kern  :err   : [  207.893816] [   T1370]  </TASK>
-
-kern  :err   : [  207.910639] [   T1370] Allocated by task 358:
-kern  :warn  : [  207.910946] [   T1370]  kasan_save_stack (kasan/common.c:57)
-kern  :warn  : [  207.911255] [   T1370]  kasan_save_track (kasan/common.c:79)
-kern  :warn  : [  207.911561] [   T1370]  __kasan_kmalloc (kasan/common.c:412 kasan/common.c:429)
-kern  :warn  : [  207.911868] [   T1370]  __kmalloc_cache_noprof (linux/kasan.h:267 slub.c:5680)
-kern  :warn  : [  207.912178] [   T1370]  __hwmon_device_register (linux/slab.h:991 linux/slab.h:1312 hwmon/hwmon.c:1074)
-kern  :warn  : [  207.912484] [   T1370] coretemp_cpu_online (hwmon/coretemp.c:714) coretemp
-kern  :warn  : [  207.912790] [   T1370]  cpuhp_invoke_callback (cpu.c:194)
-kern  :warn  : [  207.913090] [   T1370]  cpuhp_thread_fun (cpu.c:1109)
-kern  :warn  : [  207.913381] [   T1370]  smpboot_thread_fn (smpboot.c:162)
-kern  :warn  : [  207.913666] [   T1370]  kthread (kthread.c:436)
-kern  :warn  : [  207.913943] [   T1370]  ret_from_fork (x86/kernel/process.c:158)
-kern  :warn  : [  207.914211] [   T1370]  ret_from_fork_asm (x86/entry/entry_64.S:245)
-
-kern  :err   : [  207.914725] [   T1370] Freed by task 1370:
-kern  :warn  : [  207.914982] [   T1370]  kasan_save_stack (kasan/common.c:57)
-kern  :warn  : [  207.915238] [   T1370]  kasan_save_track (kasan/common.c:79)
-kern  :warn  : [  207.915491] [   T1370]  kasan_save_free_info (kasan/generic.c:599)
-kern  :warn  : [  207.915745] [   T1370]  __kasan_slab_free (kasan/common.c:267 kasan/common.c:299)
-kern  :warn  : [  207.915997] [   T1370]  kfree (linux/kasan.h:239 slub.c:2780 slub.c:6637 slub.c:6930)
-kern  :warn  : [  207.916247] [   T1370]  device_release (base/core.c:2640)
-kern  :warn  : [  207.916503] [   T1370]  kobject_cleanup (kobject.c:689)
-kern  :warn  : [  207.916757] [   T1370]  hwmon_device_unregister (hwmon/hwmon.c:1288)
-kern  :warn  : [  207.917013] [   T1370] coretemp_cpu_offline (hwmon/coretemp.c:784) coretemp
-kern  :warn  : [  207.917272] [   T1370]  cpuhp_invoke_callback (cpu.c:194)
-kern  :warn  : [  207.917533] [   T1370]  cpuhp_thread_fun (cpu.c:1109)
-kern  :warn  : [  207.917791] [   T1370]  smpboot_thread_fn (smpboot.c:162)
-kern  :warn  : [  207.918048] [   T1370]  kthread (kthread.c:436)
-kern  :warn  : [  207.918302] [   T1370]  ret_from_fork (x86/kernel/process.c:158)
-kern  :warn  : [  207.918554] [   T1370]  ret_from_fork_asm (x86/entry/entry_64.S:245)
-
-kern  :err   : [  207.919039] [   T1370] The buggy address belongs to the object at ff1100222afc1800
-                                          which belongs to the cache kmalloc-1k of size 1024
-kern  :err   : [  207.919537] [   T1370] The buggy address is located 816 bytes inside of
-                                          freed 1024-byte region [ff1100222afc1800, ff1100222afc1c00)
-
-kern  :err   : [  207.920290] [   T1370] The buggy address belongs to the physical page:
-kern  :warn  : [  207.920552] [   T1370] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x222afc0
-kern  :warn  : [  207.920822] [   T1370] head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-kern  :warn  : [  207.921096] [   T1370] flags: 0x57ffffc0000040(head|node=1|zone=2|lastcpupid=0x1fffff)
-kern  :warn  : [  207.921376] [   T1370] page_type: f5(slab)
-kern  :warn  : [  207.921654] [   T1370] raw: 0057ffffc0000040 ff1100010c838dc0 dead000000000100 dead000000000122
-kern  :warn  : [  207.921942] [   T1370] raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-kern  :warn  : [  207.922232] [   T1370] head: 0057ffffc0000040 ff1100010c838dc0 dead000000000100 dead000000000122
-kern  :warn  : [  207.922527] [   T1370] head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-kern  :warn  : [  207.922826] [   T1370] head: 0057ffffc0000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
-kern  :warn  : [  207.923125] [   T1370] head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
-kern  :warn  : [  207.923429] [   T1370] page dumped because: kasan: bad access detected
-
-kern  :err   : [  207.924038] [   T1370] Memory state around the buggy address:
-kern  :err   : [  207.924350] [   T1370]  ff1100222afc1a00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-kern  :err   : [  207.924672] [   T1370]  ff1100222afc1a80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-kern  :err   : [  207.924989] [   T1370] >ff1100222afc1b00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-kern  :err   : [  207.925304] [   T1370]                                      ^
-kern  :err   : [  207.925618] [   T1370]  ff1100222afc1b80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-kern  :err   : [  207.925939] [   T1370]  ff1100222afc1c00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-kern  :err   : [  207.926266] [   T1370] ==================================================================
-kern  :warn  : [  207.926664] [   T1370] Disabling lock debugging due to kernel taint
-kern  :warn  : [  208.097777] [   T1372] CPU 223 has 40 vectors, 23 available. Cannot disable CPU
-kern  :info  : [  208.123370] [   T1370] intel_rapl_common: Found RAPL domain package
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261225/20261225160117.6ef938ba-lkp@intel.com
-
-
---
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
-
+Thanks,
+Asaf
