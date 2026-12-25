@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.32.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=1.95.21.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798184638;
-	b=gvgtVgmgKJKp41JQmnWoSKUcyITJb4lCTRDYNRH5wxXZAmPDUkDWa/I814idwZHTJNLK
-	 w2mCt/cnuitetKdCo2RcBaVSO5GzxtP6Zyvb7Pm8Jh9BgLXL7cSzeWsgFkwk9YyGUkyPg
-	 2cbBFszB3KjJPQBjR0ESo4wS5y6PAJL0Rp6No41GNxfjttcwOtUw97BhwhihKgJU8xHq7
-	 oXxr8cCK5esnkOEVg3qJQIyXfWcYLiK3PLbKJKPFRi90zw6v0cFIDyUL6ARPPqqqOcffA
-	 dn1vhLUC4RcQyfl9BEfdYQJQqVtzp+IjKTmu2ml/OHkSEZsreJj6+BmVZMyrEAJY3+A==
+	b=MixFKApEZwIOq+d2fM2xzTwgrsmEX5MFWgUIvRO1tSUr6l5MJ0PC73i4jk8nmSQsdpuq
+	 7HZZP1mi9BmJvMa2DLho3DD50rAkFfRNF/Iu1Az9ZeLPSdtRJ9rLWtftFNqUac/mwDWVE
+	 xSAghR8YkxWFgZONSpqiXyDv5jWYRCsxBFsVP0Q3sUBJFh2jQrpg4svmcJMc4Bso3ikjk
+	 7qnXF31MkOZn6QHxbjXer1BevY04Lka80tKVTNf4DMbeLGu3mm0vHCLSozBNn6m9AVQON
+	 4Tkcy2l2tt32V13f9GgrxL6+KDc8Ih3F3pC3kRdvhckQ8UbNSqgLQ03GpnF4VZpgpXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798184638;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=ZjC7tJ5S1q4uFk/rbd03mIrD+Hm+7ljlJ2Um49E2HBg=;
-	b=5hY8UkturkaiAHQx5zMbz2Gr6xQYH1Q46QDVLMHK6kO9NsGIJncXuf/8ByAPaBtMoVW6
-	 u6OIxOFTdBo/XivH+d+sdtlyUUjpOMrGjuK+n+VYMHAINHpUyG3w3IEMFSvI8YcOANJHg
-	 10rOpGtB+zRTeq/donXCXpBwZGkBOFm7OHgJuxDOybzi/KCc6RDwpSLpqpT4SM9H+1DNp
-	 +EhiHBvfROJamVR2C/8OvVgcqxSiNhBW0oQnc7+KWDoeVLAB4evJTvLyXrPhCabm0QxmT
-	 katF9e3VXfurhWgUVUD0XDvx+30Ez3eX5JWm3VeI0z/IUkFeA6LVK/7BprcQJI8IIaQ==
+	bh=fJZ+4S7z3M6GzYgkK/CNqpk+Hte+04JTL55luWgOWEc=;
+	b=S5p2HG4M0AzpOvztzDO2OpYr5cQNQmj0mbYy50Gqa9kelb7gYTN4fwA+omDvmSd122bI
+	 e919W6oDxvWWdXR9CsD5ONYgkgXWPQXZ2tFNMbNzcPB2o+EVsmlopa5bAjSG3T5hjn+xj
+	 tztnbItD4PSLdnaeNfouhrrJKdA1ZA6HwkoQqqq/QRiAt2uXgYE4a2rEiopsmcF4t1fgj
+	 qDJX+bJlXcFhBzt9pTwdmT40bcN5jSjNcNBNFF9KwHx4NejAfbdQ1QfHGx1S6NVlb98CN
+	 PmbRkB1eFRPJ0a9sLKNrzEQDew0OA3cO7jFbWupAdKD60K2KCLiDcVXebAA+djUiCGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yeah.net;
 	spf=pass smtp.mailfrom=yeah.net;
-	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=DnZCJR0H;
-	arc=none smtp.remote-ip=220.197.32.18
-Received: from mail-m16.yeah.net (mail-m16.yeah.net [220.197.32.18])
+	dkim=pass header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=KAsid7+E;
+	arc=none smtp.remote-ip=1.95.21.16
+Received: from mail-m16.yeah.net (mail-m16.yeah.net [1.95.21.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BA5606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B614F606A31F;
 	Fri, 25 Dec 2026 07:43:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69BA5606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B614F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yeah.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yeah.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=DnZCJR0H
+	dkim=pass (1024-bit key) header.d=yeah.net header.i=@yeah.net header.a=rsa-sha256 header.s=s110527 header.b=KAsid7+E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yeah.net;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Zj
-	C7tJ5S1q4uFk/rbd03mIrD+Hm+7ljlJ2Um49E2HBg=; b=DnZCJR0H+WM5EVjMOL
-	ADNI/pvSr7XMCZN03mk0mno+BuDuvv/4OWIt6x2bBq1qaCs6lB42tAul9aOkCZDR
-	JzvED/IStfUcBLs8ovSIZds3e+Y/CueLEFebobOA7wiJ4cV/JAPBD7snoEk5crKK
-	AmpGbmtzS/jM//wnDl0FzJsYM=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=fJ
+	Z+4S7z3M6GzYgkK/CNqpk+Hte+04JTL55luWgOWEc=; b=KAsid7+ESqr5zodJy+
+	rsrKS3HANabMM7YJCz9q1Ve5qIXHEwNO1ZiMRsQGKqM/qF9V7jm9WdLbYz0wovOX
+	3EVR2tp99tT6XkFSI6H6w+sYkvWtVEQvbvVdccBWLVSHaWYQMvdYeMuWPllKTlot
+	r7oTzANsLn4bcnZrxic+P5hGw=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with UTF8SMTPA id Mc8vCgCHxUeBHi5rOatwCQ--.52898S3;
-	Fri, 25 Dec 2026 15:43:03 +0800 (CST)
+	by gzsmtp1 (Coremail) with UTF8SMTPA id Mc8vCgCHxUeBHi5rOatwCQ--.52898S4;
+	Fri, 25 Dec 2026 15:43:07 +0800 (CST)
 From: wenswang@yeah.net
 To: linux@roeck-us.net,
 	robh@kernel.org,
@@ -56,9 +56,9 @@ Cc: linux-hwmon@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Wensheng Wang <wenswang@yeah.net>
-Subject: [PATCH v5 2/3] hwmon: (pmbus/mpq8785) Fix MPQ8785 telemetry and fault limit issue
-Date: Fri, 25 Dec 2026 15:42:49 +0800
-Message-Id: <20261225074250.1915662-2-wenswang@yeah.net>
+Subject: [PATCH v5 3/3] hwmon: (pmbus/mpq8785) Add support for MPQ8746
+Date: Fri, 25 Dec 2026 15:42:50 +0800
+Message-Id: <20261225074250.1915662-3-wenswang@yeah.net>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261225074250.1915662-1-wenswang@yeah.net>
 References: <20261225074131.1915454-1-wenswang@yeah.net>
@@ -73,175 +73,102 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:Mc8vCgCHxUeBHi5rOatwCQ--.52898S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr18ZFW8CF1rWw1kCry8Krg_yoWruFy7p3
-	yrCrW3tr17tF17W39FkFs3ZFn8Zw1xJwsFyFZFk3Wru3W7CryrZFy2gF9IvF17GryYka1r
-	Ww47ZayDuF1ayrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:Mc8vCgCHxUeBHi5rOatwCQ--.52898S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCFWfJr4rAr47tr4kGryUZFb_yoW5Aw18pF
+	45Cw1Syr13X3WxArWjgFW8WF98Kwn7W39rKF4qka48uF13XryjvryUKFyqyrnFqr98XayS
+	v3s3tay8Wan7tr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRUUUUUUUUU=
-X-CM-SenderInfo: 5zhq24xdqjq5hhdkh0dhw/1tbiOAcPs2suHoeshAAA33
+X-CM-SenderInfo: 5zhq24xdqjq5hhdkh0dhw/1tbiNAsQtGsuHot6zAAA39
 
 From: Wensheng Wang <wenswang@yeah.net>
 
-The mpq8785 vin_ov/iout_oc resolution is different from
-vin/iout telemetry, vin_ov/iout_oc need to be handled
-separately. And for registers not supported by the
-MPQ8785, the driver should return -EINVAL directly.
+The mpq8746 has same pmbus register with mpq8785, so adding
+support for mpq8746 in mpq8785.c.
 
-Fixes: f20b4a931130 ("hwmon: Add driver for MPS MPQ8785 Synchronous Step-Down Converter")
 Signed-off-by: Wensheng Wang <wenswang@yeah.net>
 ---
+v4 -> v5:
+	Add mpq8746 to Kconfig
+
 v3 -> v4:
-    1. Remove useless sysfs in mpq8785.rst
-    2. Fix data overflow issue when writing a negtive limit value
+    Add mpq8746 to mpq8785.rst
 
-v2 -> v3:
-	Fix mpq8785 telemetry and fault limit issue
+v1 -> v2:
+	add support for mpq8746 in mpq8785.c
 
- Documentation/hwmon/mpq8785.rst |   4 --
- drivers/hwmon/pmbus/mpq8785.c   | 101 ++++++++++++++++++++++++++++++++
- 2 files changed, 101 insertions(+), 4 deletions(-)
+ Documentation/hwmon/mpq8785.rst | 1 +
+ drivers/hwmon/pmbus/Kconfig     | 2 +-
+ drivers/hwmon/pmbus/mpq8785.c   | 6 +++++-
+ 3 files changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/Documentation/hwmon/mpq8785.rst b/Documentation/hwmon/mpq8785.rst
-index 198d5dfd7c30..bd522f262b4a 100644
+index bd522f262b4a..ffd85cd93010 100644
 --- a/Documentation/hwmon/mpq8785.rst
 +++ b/Documentation/hwmon/mpq8785.rst
-@@ -66,10 +66,6 @@ for input voltage:
+@@ -7,6 +7,7 @@ Supported chips:
  
- **in1_max_alarm**
+   * MPS MPM3695 family
+   * MPS MPM82504
++  * MPS MPQ8746
+   * MPS MPQ8785
  
--**in1_min**
--
--**in1_min_alarm**
--
- **in1_crit**
+     Prefix: 'mpq8785'
+diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
+index f3395dfa3e0e..d07b75dd7e09 100644
+--- a/drivers/hwmon/pmbus/Kconfig
++++ b/drivers/hwmon/pmbus/Kconfig
+@@ -654,7 +654,7 @@ config SENSORS_MPQ8785
+ 	tristate "MPS MPQ8785"
+ 	help
+ 	  If you say yes here you get hardware monitoring functionality support
+-	  for power management IC MPS MPQ8785.
++	  for power management IC MPS MPQ8746 and MPQ8785.
  
- **in1_crit_alarm**
+ 	  This driver can also be built as a module. If so, the module will
+ 	  be called mpq8785.
 diff --git a/drivers/hwmon/pmbus/mpq8785.c b/drivers/hwmon/pmbus/mpq8785.c
-index bbde55028290..002df320a371 100644
+index 002df320a371..241e28947fb5 100644
 --- a/drivers/hwmon/pmbus/mpq8785.c
 +++ b/drivers/hwmon/pmbus/mpq8785.c
-@@ -12,6 +12,9 @@
+@@ -15,12 +15,13 @@
+ #define MPQ8785_VIN_OV_UNIT	8
+ #define MPQ8785_IOUT_OC_UNIT	16
  
- #define MPM82504_READ_TEMPERATURE_1_SIGN_POS	9
- 
-+#define MPQ8785_VIN_OV_UNIT	8
-+#define MPQ8785_IOUT_OC_UNIT	16
-+
- enum chips { mpm3695, mpm3695_25, mpm82504, mpq8785 };
+-enum chips { mpm3695, mpm3695_25, mpm82504, mpq8785 };
++enum chips { mpm3695, mpm3695_25, mpm82504, mpq8746, mpq8785 };
  
  static u16 voltage_scale_loop_max_val[] = {
-@@ -88,6 +91,102 @@ static int mpm82504_read_word_data(struct i2c_client *client, int page,
- 	return sign_extend32(ret, MPM82504_READ_TEMPERATURE_1_SIGN_POS) & 0xffff;
- }
+ 	[mpm3695] = GENMASK(9, 0),
+ 	[mpm3695_25] = GENMASK(11, 0),
+ 	[mpm82504] = GENMASK(9, 0),
++	[mpq8746] = GENMASK(10, 0),
+ 	[mpq8785] = GENMASK(10, 0),
+ };
  
-+static int mpq8785_read_word_data(struct i2c_client *client, int page,
-+				  int phase, int reg)
-+{
-+	int ret;
-+
-+	switch (reg) {
-+	case PMBUS_VIN_OV_FAULT_LIMIT:
-+	case PMBUS_VIN_OV_WARN_LIMIT:
-+		/*
-+		 * The resolution of PMBUS_VIN_OV_FAULT_LIMIT and PMBUS_VIN_OV_WARN_LIMIT
-+		 * is 200 mV per LSB, which is 8 times that of PMBUS_READ_VIN (25 mV per LSB).
-+		 */
-+		ret = pmbus_read_word_data(client, page, phase, reg);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = (ret & GENMASK(6, 0)) * MPQ8785_VIN_OV_UNIT;
-+		break;
-+	case PMBUS_IOUT_OC_FAULT_LIMIT:
-+	case PMBUS_IOUT_OC_WARN_LIMIT:
-+		/*
-+		 * The resolution of PMBUS_IOUT_OC_FAULT_LIMIT and PMBUS_IOUT_OC_WARN_LIMIT
-+		 * is 1A per LSB, which is 16 times that of PMBUS_READ_IOUT (62.5 mA per LSB).
-+		 */
-+		ret = pmbus_read_word_data(client, page, phase, reg);
-+		if (ret < 0)
-+			return ret;
-+
-+		ret = (ret & GENMASK(9, 0)) * MPQ8785_IOUT_OC_UNIT;
-+		break;
-+	case PMBUS_STATUS_WORD:
-+	case PMBUS_READ_VIN:
-+	case PMBUS_READ_IOUT:
-+	case PMBUS_READ_VOUT:
-+	case PMBUS_READ_TEMPERATURE_1:
-+	case PMBUS_OT_FAULT_LIMIT:
-+	case PMBUS_OT_WARN_LIMIT:
-+		/*
-+		 * These registers are not explicitly handled by the driver,
-+		 * as a result, return -ENODATA directly.
-+		 */
-+		ret = -ENODATA;
-+		break;
-+	default:
-+		/*
-+		 * The MPQ8785 do not support other telemetry and limit
-+		 * value reading, so, return -EINVAL directly.
-+		 */
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
-+static int mpq8785_write_word_data(struct i2c_client *client, int page, int reg,
-+				   u16 word)
-+{
-+	int ret;
-+
-+	switch (reg) {
-+	case PMBUS_VIN_OV_FAULT_LIMIT:
-+	case PMBUS_VIN_OV_WARN_LIMIT:
-+		ret = pmbus_write_word_data(client, page, reg,
-+					    clamp_val(DIV_ROUND_CLOSEST((s16)word,
-+									MPQ8785_VIN_OV_UNIT),
-+									0, 0x7F));
-+		break;
-+	case PMBUS_IOUT_OC_FAULT_LIMIT:
-+	case PMBUS_IOUT_OC_WARN_LIMIT:
-+		ret = pmbus_write_word_data(client, page, reg,
-+					    clamp_val(DIV_ROUND_CLOSEST((s16)word,
-+									MPQ8785_IOUT_OC_UNIT),
-+									0, 0x3FF));
-+		break;
-+	case PMBUS_SMBALERT_MASK:
-+	case PMBUS_OT_FAULT_LIMIT:
-+	case PMBUS_OT_WARN_LIMIT:
-+		/*
-+		 * These registers are not explicitly handled by the driver,
-+		 * as a result, return -ENODATA directly.
-+		 */
-+		ret = -ENODATA;
-+		break;
-+	default:
-+		/*
-+		 * The MPQ8785 do not support other limit value configuration,
-+		 * so, return -EINVAL directly.
-+		 */
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
- static struct pmbus_driver_info mpq8785_info = {
- 	.pages = 1,
- 	.format[PSC_VOLTAGE_IN] = direct,
-@@ -157,6 +256,8 @@ static int mpq8785_probe(struct i2c_client *client)
+@@ -212,6 +213,7 @@ static const struct i2c_device_id mpq8785_id[] = {
+ 	{ .name = "mpm3695", .driver_data = mpm3695 },
+ 	{ .name = "mpm3695-25", .driver_data = mpm3695_25 },
+ 	{ .name = "mpm82504", .driver_data = mpm82504 },
++	{ .name = "mpq8746", .driver_data = mpq8746 },
+ 	{ .name = "mpq8785", .driver_data = mpq8785 },
+ 	{ }
+ };
+@@ -221,6 +223,7 @@ static const struct of_device_id __maybe_unused mpq8785_of_match[] = {
+ 	{ .compatible = "mps,mpm3695", .data = (void *)mpm3695 },
+ 	{ .compatible = "mps,mpm3695-25", .data = (void *)mpm3695_25 },
+ 	{ .compatible = "mps,mpm82504", .data = (void *)mpm82504 },
++	{ .compatible = "mps,mpq8746", .data = (void *)mpq8746 },
+ 	{ .compatible = "mps,mpq8785", .data = (void *)mpq8785 },
+ 	{}
+ };
+@@ -253,6 +256,7 @@ static int mpq8785_probe(struct i2c_client *client)
+ 		info->R[PSC_VOLTAGE_OUT] = 2;
+ 		info->read_word_data = mpm82504_read_word_data;
+ 		break;
++	case mpq8746:
  	case mpq8785:
  		info->identify = mpq8785_identify;
  		info->read_byte_data = mpq8785_read_byte_data;
-+		info->read_word_data = mpq8785_read_word_data;
-+		info->write_word_data = mpq8785_write_word_data;
- 		break;
- 	default:
- 		return -ENODEV;
 -- 
 2.25.1
 
