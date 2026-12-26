@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217867;
-	b=f+Bc+ptPeFD0oMChCWIwcRwooSQ7IoJjUiwxHQHRiamiHr3l7wdF+zK6qmzVcBahKrln
-	 jZwSeG8L3SwY/OsF96T7wjrW5eIsn7ZnUX0nu/I3HZKUt1flLFhJE4dT6BUCKEjSvxAB6
-	 KqCkjqLsk2ydXcVlMhMtjq0HJB70byS0JUKb6icdOL4ZJdmKL+AvITDL4CnxbWV2MawwV
-	 c3ABvOKjZL16oFDgp29a6bNbBOpAGrr2FaAYQZ7SWJLUOtT/zKK/Tac/vqd0cbNOfxFAZ
-	 J5OKtyJlYhJcpIlChcWAKznfUlsNKloOXYK29a5Y03xNH30X6Ri+fPI/NvQhBRhjxsQ==
+	t=1798263891;
+	b=yycan2COCLA7A03Ntgp6KkpzSqJ2i4xQ0ukYHjGa0tIr5ERJ5JHa0oLTgDEKMRh4KPrY
+	 4m/0jkr4+rFJo4B2x3WEoaNCElulxmU35sxaaRfYnJKbZ5r7WTHDPW4ZV215SqQsP48mQ
+	 mjDIKP45N3RIDo6bL6cqzSsnfbqVHhDpiRTp0W5k5kDA6Oibo8D7sHWHUodiL2f6DpKkq
+	 1hpPwjt6b+yckAkVf8j+slHv+ZxkFyKfT4A5GdXSBzgl2IvS7iFVpO4sqcQjhfRc+GA6L
+	 MUGV+0ZE49P3v4Zqm+FHwd6+WGrumna40u854Ei6Y4GN1PZLeHnQPgqAt/mEG2Af1vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217867;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kDQnmTgLAh4qrDhre+H0i2BvYY3qs46lViehju+0WqE=;
-	b=08YCnMSnMQpPeMm58LY0/mnRF/QF5swua5OEAiqE0w1YNB4XCoM7kY/zmA0aSfRjGEFh
-	 gccATjgs+QzWQOvQzdDcrxr44pGgA1GCMZxGete1MMpjzcpYiaj8iNYFZzPt4fOKAS+fQ
-	 6IUCORSkk83PlA6m5qOdIgTIeGVWHIRA2wloSJB8aWUAel16thYAaSJeZiMOklfYGOUsd
-	 S9AGhjELuDl2DEJMbG1QchNV7RHfLCvhegaqyt8tB3xYEzOJslKolhuzC7bW34kOOEbZq
-	 i3JBtmvTLUFU3f+KZzY/x4QUaWm851phirsZ9gprjlru+usqAFW/anVWCGIepZ7HzIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798263891;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BSDyEON61EElZK4AxJTd4nbXYbkLOqhI3W5KWvYAP1k=;
+	b=uSUrs/O0t4fW1H0lSuLeJYFk+QcugqRjP/jwYhlWgXPpkciv82qOK05z+fE2kEiQ+/Fl
+	 Ypg+4VDFQPqmlD2QHSVTmPmN5aXy26sKbJpViaK43qdT7/T8t8wBUSThNFd/szovydPS+
+	 zNR0vnZ8FAg/ySYE33SwOI08GfMCq/PEooidyAas5w/12Hnguoyzd7wuCo1iIs46h3iwL
+	 cVzJZnULPlBquq67el1cmEyYnaKg0cSe4DjrRrU9/+ZsafR9KUsyXA2dyCALldprzvbCi
+	 y4shRMElgGCkX6EYeLpSRxmF4tQA/LGi7VLj8n0y9i5t1haCFjtd/4k1cycdwJQ9JWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=2p2xBUW6;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVl20zQX;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 197B0606A31A;
-	Fri, 25 Dec 2026 16:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 197B0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A3F606A31A
+	for <linux-hwmon@vger.kernel.org>; Sat, 26 Dec 2026 05:44:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A3F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=2p2xBUW6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=kDQnmTgLAh4qrDhre+H0i2BvYY3qs46lViehju+0WqE=; t=1798217866; x=1799427466; 
-	b=2p2xBUW6DCbi4vhCbCwdtN9lcaI+3d4erRDPcV+/rFpYk5y9yUUpFwwnlncIdLj/DBuF/CEEUzv
-	JpsHOSI/x43mdR/3/QupqReJUZrwrPzCzp6D0FaiXqk2alKsvoTwtTsge8XgYTnjr1UvOUDVduCUM
-	lVcxVL/ocgWASiLs50ZA3vWkdSn7a4o41MiHBNuswKUaWRzkNSSebdlgIBSBGeDZba5o+vmsQSppq
-	bdfm40e65GmWheOTeLoSpQ4F8VSi465njadD5oOjzfvo301YGbht725qg+LDtpJZf6mYdj4W1mZNH
-	smuSC+XSnDtFpHP3FuRFA38NNVZodPnTMOiQ==;
-Date: Fri, 25 Dec 2026 17:57:19 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Asaf Nuri =?UTF-8?B?QmVydGl6bGlvxJ9sdQ==?= <asafbertizlioglu@gmail.com>
-Cc: linux@roeck-us.net, yi1.lai@intel.com, lkp@intel.com,
- oe-lkp@lists.linux.dev, michielvanbeers@gmail.com, pmazzini@gmail.com,
- git@hrdl.eu, antoine@ayakael.net, linux-hwmon@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] hwmon: Add consumer interface
-Message-ID: <20261225175719.140cfbe0@kemnade.info>
-In-Reply-To: <20261225130416.509600-1-asafbertizlioglu@gmail.com>
-References: <20261218-hwmon-readout-v1-1-8d4cdeb2c2d1@kemnade.info>
-	<20261225160117.6ef938ba-lkp@intel.com>
-	<20261225130416.509600-1-asafbertizlioglu@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVl20zQX
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38af265f23cso8220112eec.1
+        for <linux-hwmon@vger.kernel.org>; Fri, 25 Dec 2026 21:44:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798263890; x=1798868690; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BSDyEON61EElZK4AxJTd4nbXYbkLOqhI3W5KWvYAP1k=;
+        b=yVl20zQXwqn9wlkKFdwu1dnc3pJY+UaxVOOxvzxvNFPxVS+4b3yFqqzQ7bh6vYAcM9
+         9RUWTUIaWBll2q2S1uKFtDTXIib3ZVk4x6ojb2fYsScy7T2NUxWsB04rpITpZFSJQjjB
+         UFjVpjPtlxnxRwC3VkHrDPqQ2AJx84Y56NLZfflgfj46HecFxg/LFW3iyEeBE4Ow3h/4
+         32hY3e1TC8j0w1AXl3AONQimW0BJP7fen4a80I85n3BASWae7xUN4uAWYYCGP+VicpyC
+         1nK1ZRykWNREVSDaw4yJQQCnTBAw53Q/HgVWUDn40nqhhcNmRNijobLgPikTkml7a5yt
+         C8XQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798263890; x=1798868690;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BSDyEON61EElZK4AxJTd4nbXYbkLOqhI3W5KWvYAP1k=;
+        b=jHZsUQ/u4RZUdv1GR7SrIRa9yDeckCE6fNuTPO36FCDg8nD/6Fy6XRuS48mC2kP6+h
+         GO9chbqz9nuO0SP6HeVPvBmcD8gtz6XB0Tr0RabH50qqra+0tUINbJWPI7/igD+VmWdZ
+         BewJWMqjphRjJIJANTfyI9zatjzUnYss+Law3cvRLVs53tL0tvr6AJvXwfMpTIFv4bFq
+         YFFtLwEfi/TSiMfuvq1pqQVhwvIzOSPg68sEgRfxhEBvLXJ/ZAfjXEwSb3yZsiF6+dJy
+         ptigQwFJG2Os5ewCw88CHu7vHJnNbHF9W75ESzLgNaqqkAe+Y8sxXMUqtxgxP1/ioUQS
+         77cQ==
+X-Gm-Message-State: AB4q+uH3n7oMp0TZchxsJ7jL5VCQvsadmorZDwGtEK+byC94vpXdpXbh
+	PaEVxWNTqSSumwovUwjf/cvuJju4s5WVAnjNff/EmDe5SdI7unaqWq9tKICyq97Qw2c8Xg==
+X-Gm-Gg: AZFdTZc0PjHI+vtKbNI/tzIarzA3i74xDsdsg8HU+5oow5u8aAIC+DkDIClF6AAf+QY
+	FP6aAaKm4roGXFZGq0fdbr9x/veqghZf0cv6cW7o28n/32x6cR+5ejQludxIOrvMYUKq4URJO+l
+	4YpjeIi22p/SOxVWbgrHu+7MUn8uKRoouTNmIJSBQeE7zGB6ypp8t2OmxefORqGrA7KhgFm/Aji
+	DgPUskI2tj2fmI8YPv0a+Pya99csLhqNsvgFRKQGmMcAf1RLAd+04tviBTeCaFqiMetCJyDTh5x
+	JaJcr+oaVZK4PtLQzuQr1Oz0Kag5MAbzFYa+OBnp+g/eYq1bReLfsFY7lRuEqQz//JWhpTSRVjg
+	+PFSEisyBBnooD8quR2GN80qSkZWI0oG1yd44jmQFqZEQ/fuBDMPGTaHgF2w/CqY58ssEHz7YMY
+	O6ekZku9c+oA6SXpK5+Fa7BJKECPdCBM9jXUlAlPHvAM0J552QoomA3n+FczWucxwBmdf9RYEdi
+	dwIDcyj8de4OqewF4OeGum/oALxr8/BJeS8fY92VgnmzlZUkGZTXqXbnO3EmhYKiqLoIQmwyWTK
+	A99X0o2db/aJYDSEa6ix0VXnjrdXTQTSguaed/xJqyQbCpC74lHYfNtnsOyLFFIpsGg3etf5vrT
+	jdw5Cog00zbs=
+X-Received: by 2002:a05:7301:6a05:b0:38d:176d:506d with SMTP id 5a478bee46e88-38d176d5e99mr11306058eec.31.1798263889548;
+        Fri, 25 Dec 2026 21:44:49 -0800 (PST)
+Received: from localhost.localdomain (104.194.92.52.16clouds.com. [104.194.92.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d217346eesm21075797eec.2.2026.12.25.21.44.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 21:44:49 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: linux@roeck-us.net,
+	tmyu0@nuvoton.com
+Cc: linux-hwmon@vger.kernel.org
+Subject: [PATCH] hwmon: (nct6694) Rely on subsystem locking
+Date: Sat, 26 Dec 2026 05:44:46 +0000
+Message-ID: <20261226054446.337054-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -65,70 +93,123 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026 16:04:16 +0300
-Asaf Nuri Bertizlio=C4=9Flu <asafbertizlioglu@gmail.com> wrote:
+The hwmon core serializes the read and write callbacks for each
+hwmon device. Once the NCT6694 hwmon device is registered, only
+these callbacks access the shared report and message buffers and
+the cached channel configuration.
 
-> Hi Andreas,
->=20
-> On Fri, 25 Dec 2026 16:17:18 +0800, kernel test robot wrote:
-> > kernel test robot noticed "BUG:KASAN:slab-use-after-free_in_mutex_lock"=
- on: =20
-> [...]
-> >  hwmon_device_unregister (linux/mutex.h:253 hwmon/hwmon.c:1299)
-> >  coretemp_cpu_offline (hwmon/coretemp.c:784) coretemp =20
-> [...]
-> > Freed by task 1370: =20
-> [...]
-> >  kfree (linux/kasan.h:239 slub.c:2780 slub.c:6637 slub.c:6930)
-> >  device_release (base/core.c:2640)
-> >  kobject_cleanup (kobject.c:689)
-> >  hwmon_device_unregister (hwmon/hwmon.c:1288) =20
->=20
-> The new block at the end of hwmon_device_unregister() takes
-> hwdev->lock after device_unregister(). If nothing else holds a
-> reference to the hwmon device, device_unregister() drops the last
-> one, hwmon_dev_release() frees hwdev, and the following
-> guard(mutex)(&hwdev->lock) uses freed memory. The "Freed by" trace
-> above is that path.
->=20
-> coretemp hits it when the last housekeeping CPU of a die goes offline
-> (and on module unload), but it is not specific to coretemp: any driver
-> that reaches hwmon_device_unregister(), including devm users via
-> devm_hwmon_release(), can hit it if the device is freed before the
-> mutex is released.
->=20
-> Taking a reference for the duration fixes it for me, e.g.:
->=20
-> 	get_device(dev);
-> 	if (likely(sscanf(dev_name(dev), HWMON_ID_FORMAT, &id) =3D=3D 1)) {
-> 		device_unregister(dev);
-> 		...
-> 	}
->=20
-> 	scoped_guard(mutex, &hwdev->lock)
-> 		hwdev->chip =3D NULL;
-> 	put_device(dev);
->=20
-seems like a convincing solution. But it seems that the whole problem gets
-solved by using a hwmon -> iio bridge, so I will not improve this patchset
-unless that bridge approach gets rejected.
+Drop the redundant mutex from the voltage, temperature, fan and PWM
+handlers. The MFD parent still serializes USB transfers between
+child devices.
 
-> I reproduced this in a two-socket QEMU guest with KASAN by taking the
-> CPUs of the second socket offline, and by reloading the module. QEMU
-> has no thermal MSRs, so I used a coretemp build changed to return
-> fixed readings. The KASAN reports are gone with the change above.
->=20
-> Clearing hwdev->chip before device_unregister() looks simpler, but
-> the thermal zone callbacks and pec_store() still dereference
-> hwdev->chip until the zones and the pec attribute are removed inside
-> device_unregister().
->=20
-yes, that was the intention to put it after unregister, just somehow assumed
-that a reference is still there (which would be the case if there is a cons=
-umer).
+Made with an AI coding assistant, reviewed by the submitter.
 
-Regards,
-Andreas
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+Built with W=1 on x86-64 (SMP, modular) and linux-next (UP, built-in).
+Tested concurrent sysfs reads and writes for voltage, temperature,
+fan and PWM channels in a two-vCPU QEMU guest with a mock MFD parent.
+No overlapping calls to the mock transport were observed before or
+after the change. Not tested on physical NCT6694 hardware.
+ drivers/hwmon/nct6694-hwmon.c | 20 --------------------
+ 1 file changed, 20 deletions(-)
+
+diff --git a/drivers/hwmon/nct6694-hwmon.c b/drivers/hwmon/nct6694-hwmon.c
+index 32f968676..eae1c2dc8 100644
+--- a/drivers/hwmon/nct6694-hwmon.c
++++ b/drivers/hwmon/nct6694-hwmon.c
+@@ -127,7 +127,6 @@ union __packed nct6694_hwmon_msg {
+ 
+ struct nct6694_hwmon_data {
+ 	struct nct6694 *nct6694;
+-	struct mutex lock;
+ 	struct nct6694_hwmon_control hwmon_en;
+ 	union nct6694_hwmon_rpt *rpt;
+ 	union nct6694_hwmon_msg *msg;
+@@ -247,8 +246,6 @@ static int nct6694_in_read(struct device *dev, u32 attr, int channel,
+ 	unsigned char vin_en;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	switch (attr) {
+ 	case hwmon_in_enable:
+ 		vin_en = data->hwmon_en.vin_en[(channel / 8)];
+@@ -327,8 +324,6 @@ static int nct6694_temp_read(struct device *dev, u32 attr, int channel,
+ 	signed char temp_max;
+ 	int ret, temp_raw;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	switch (attr) {
+ 	case hwmon_temp_enable:
+ 		temp_en = data->hwmon_en.tin_en[channel / 8];
+@@ -413,8 +408,6 @@ static int nct6694_fan_read(struct device *dev, u32 attr, int channel,
+ 	unsigned char fanin_en;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	switch (attr) {
+ 	case hwmon_fan_enable:
+ 		fanin_en = data->hwmon_en.fin_en[channel / 8];
+@@ -477,8 +470,6 @@ static int nct6694_pwm_read(struct device *dev, u32 attr, int channel,
+ 	unsigned char pwm_en;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	switch (attr) {
+ 	case hwmon_pwm_enable:
+ 		pwm_en = data->hwmon_en.pwm_en[channel / 8];
+@@ -515,8 +506,6 @@ static int nct6694_in_write(struct device *dev, u32 attr, int channel,
+ 	struct nct6694_cmd_header cmd_hd;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	switch (attr) {
+ 	case hwmon_in_enable:
+ 		if (val == 0)
+@@ -583,8 +572,6 @@ static int nct6694_temp_write(struct device *dev, u32 attr, int channel,
+ 	signed char temp_max;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	switch (attr) {
+ 	case hwmon_temp_enable:
+ 		if (val == 0)
+@@ -652,8 +639,6 @@ static int nct6694_fan_write(struct device *dev, u32 attr, int channel,
+ 	struct nct6694_cmd_header cmd_hd;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	switch (attr) {
+ 	case hwmon_fan_enable:
+ 		if (val == 0)
+@@ -701,8 +686,6 @@ static int nct6694_pwm_write(struct device *dev, u32 attr, int channel,
+ 	struct nct6694_cmd_header cmd_hd;
+ 	int ret;
+ 
+-	guard(mutex)(&data->lock);
+-
+ 	switch (attr) {
+ 	case hwmon_pwm_enable:
+ 		if (val == 0)
+@@ -919,9 +902,6 @@ static int nct6694_hwmon_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 
+ 	data->nct6694 = nct6694;
+-	ret = devm_mutex_init(&pdev->dev, &data->lock);
+-	if (ret)
+-		return ret;
+ 
+ 	ret = nct6694_hwmon_init(data);
+ 	if (ret)
+-- 
+2.47.3
+
