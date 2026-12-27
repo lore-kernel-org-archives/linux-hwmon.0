@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798408961;
-	b=gz1FO1gThXcYgxfdaJQa7pUGbK+LwY11tN7hrfV2SSjWioHLpITrb3SSKlNFC6Y4uA/1
-	 Jw1/wjI32GnPJOOHFwR0DF7eTQfhdJzGtTqmrtmk2iLDv10giMBonkZuLvX1wP2V0u4MM
-	 T3kPf/ikSPH++9MPXxrN393UalOz2xzDHj4ZSHpilNW532c2M0qkRbGZ6/24lD6C1N+c+
-	 6bgUCD2/4/WIVQU2YDzBn2iccWAmy9f++eEqUA7+4CLb/ngW/NKzOWX9TrPYJgLp6bkqd
-	 CY84BiMMcCY+2wfnYwpvth0UMQLdHCUo9xMUJ+/NB0ZsV/Tn6EcDtvpC9Z4TGlLGsCA==
+	t=1798408962;
+	b=PkwhVnu35icdeiQATBkrTXtusxXRAORBdbwg3o8e3XpQKpOmcNKjp4K27qvCTT3xfUby
+	 XvawswXX8KXfs9RzUoHEEdTgCsDYpydtuV0/ApH0sVvxTJnNpshCNkNyAWHxplk5XENZx
+	 h5FJ47ASzO5Acr9EPtygPoKjpax0tHzaPzLxHA7fLaTNHi7yONlxJeqhtId9Fg3OUtXeP
+	 y2kzsdYEr8EKZKZyjDbFXNrxAHdPL20vY4K7linlAp/lJt4yEtTJhm9FcT4X07lUcsIhf
+	 HEvNvoRRxIG0BZwQNNC0M26QsIpRQBTD6Yd07QqVJ6XMtcw+FyksfJ8SpKSDg8soVVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798408962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CxSDpzKYcJF+M4Y/HEHTaXsSmY2tSL/r5hCXuraw3Sg=;
-	b=cxixhAHqhvCBLzQcZa8yeAuv1xz/lV+t9Ifq9/owW8wuBg+0ZYZNUFMzLOz6S9i62Aog
-	 9ZWKcodBz/gtjrqZcxRvxdBrRl3PI84dlAFy8mTPGY2rFtQbjXOBzVOuSqKCqQLaU7va8
-	 U++qNVAtXT7SSa+yTr2uwP/lsnoDlJyhkvwWub08vwcEYfSYXH3OlShEDZRd6UKqaVz9v
-	 HzcmUuNhWpJITpcxbDFH1vekCWgQr1EXnp5p3qPrCplv7PpgvasKim89uNoK37s8MOIyw
-	 7dXfItQlwN7AbQpnPXwM5y2n2oEOXJ8bHWYE/QTwdx3pz/YQZI/pp5PPgY2XAKPGBHw==
+	bh=laEdwe9Ct4iqvwvELNEzmvc/qu2OiCrtN5ixT7T/NmQ=;
+	b=cDnaSZbx8Mjl2H6pIT2/LsmHmQQsVV/Tursv4Fn/pRA2E3LfFC7CKHhUrU/yfe6roDuL
+	 uH+gUZgpoayJbJfHZO+K+if8v1Rnq1Sd/+w+Fc+EkcG/xvWpxqsxJlqS6MxGTpcBqJ2Wb
+	 jN1vbivL36B/Ik3wCT89R22sSNA4HUdubwYtvnFCbwG+OsxX6BMtTdkCIt+1adVTDoUiq
+	 E6i0jnb67zHqO+2MLlcH+Xv/onAWnzqk2hvy5nhZgJ+nGOodoDyvf6ex4kkY9FNoleLAg
+	 WPrCZOfkkXb2upFzrTPuB/6lCQITLDDjBPlW05SeRpUXUeIGrbnyS34mBajMf2hCOhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0Gk3VxX;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oeniT4is;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BCB606A31F
-	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5BCB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B395F606A31F
+	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:02:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B395F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0Gk3VxX
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so28995035e9.2
-        for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 14:02:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oeniT4is
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so44449175e9.1
+        for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 14:02:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798408959; x=1799013759; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798408960; x=1799013760; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CxSDpzKYcJF+M4Y/HEHTaXsSmY2tSL/r5hCXuraw3Sg=;
-        b=I0Gk3VxXonWZCq5KULreumlgHCykYcrrkA5afGSR8Q7f92MhZyLtnYHTt8TVwCeETF
-         8qT6WkW05CNs+lM0fomQkoSUcOXWFGX/fzOYGJSXbkSHHA0RGX95H+qpobRqxRXCVKJx
-         n/zBV2DproY7Q8Dmipr3d2jxHtpIefLAok6uQMWTphxJpPNDIEZU3cRW5IWcOme3ucT5
-         70+9askFZ627zhCTqjdtVbwy/ha1m2LarCtu4PCo6UvcYqw9yA8qZHkRJikw7I6FaKjj
-         I2YLquo0/wIsC5N6bIrMDsE/5ek6j8Az2Ofv4VoYRc8faJ8becwflRnReBdv7tuFK1Fb
-         yYoQ==
+        bh=laEdwe9Ct4iqvwvELNEzmvc/qu2OiCrtN5ixT7T/NmQ=;
+        b=oeniT4isB/X+fy8mrx9VbT7i9SvZedeM3kwqJpVYfHNBvbnJZCfS1N8lKdGRJgSugZ
+         Rch3ry59Vzlw+y4VMGdrSD+QbYS3EJrfBwd5OUe3Pj+OGn0I9bKuLxiJVtHLizwjjQWt
+         4J02k5mkESMY+RfLsJJmYwA2htZKPdWArV+me6CGtLaQ2gpWu4fs0j21Ig6aizYezt9p
+         4dt6Og3ZJRrvIqqeKUgd1iioxYsWTm+I6k81FXy+Ao3EgfLNZC2Q2nBifjDGp5WzLSuE
+         wjUBuGPMBBxrEwLtdwHoZih6JZqTEp0OJhzaC6uyRXKnlbJTP5pTkchcrDWrlbRIlAgG
+         GCig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798408959; x=1799013759;
+        d=1e100.net; s=20260707; t=1798408960; x=1799013760;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CxSDpzKYcJF+M4Y/HEHTaXsSmY2tSL/r5hCXuraw3Sg=;
-        b=slNtBjqKxhGQ3fV1qeBDxDdMeaS8tUF9VpMIGb2FyyLnmsknkp6NFv8mXF9RtzrOKN
-         U4nJ3DOmRdEXrZ2cbp9kQO9T6O549dNEBxk1sUX7qxm+gUctpZZu2kvlFlEpeF/xrRBa
-         v7LwNUPfXWFB5oMULTlRDG8IP528eNK9tWi17z1mY515QJu8MvqTSpmyMzWf+r8XwNo7
-         kY3DO401Ad6GidGXzXwfT9ZFdZsiYTGiaPY33+l2MnI8/qRNMeyn3CHTkvovnoxL5dPt
-         L8XNjnocmsKwR60dqfBdWl7fGTeEYkBLKbrH5Yc2nxn83eUtKYfskQKgPhkt7TfjfGGk
-         Ve0g==
-X-Forwarded-Encrypted: i=1; AL+hErEzgdILDheQdxxCGCv9hvtT+XtHNmnyuKnxJxEu7Z1OftKx+5U4td9zwa8xvSYo8HmnuHXLXeHDAdcQ2Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIx6rZWx54UTIese2xekt3y8j/Sz03Bx+78Wfaa/xxu6Fc8Qqs
-	A9vZDkErb9JRVnwaFUpFTG+eqmELW0qko1KieXWkGSpQF8+BHNWhtp7fmjezYvItbHc=
-X-Gm-Gg: AZFdTZeJALQS4EPuGJv3ZXa2vPg4QpHvapYjw3wqmKI6M0M+cTvBqc4pv/F+2zJg2nx
-	Lsv5e1r3R+XDshUKLdIAESV0KEA7XoAaQ24IV3DYJFOvGV2hjTchy+m5kucAKMDPip09r5WLsuw
-	nBd+fvvt8Ie9SH26uA8KfJMl/yoDczTUPgLMOaNtr6gxqG/ol9vF5C1wzjmdMMf1l8spUPiLnZS
-	wSFVA06qn9f1oIJBDTHSG4GyJQL2ia0F2JPmgQx8LXbQRhMH2IfEPsmbTkKjAWDD9pMwbyOAXZ+
-	GIfnD7Bj4e5iYnZZsoc0uJPKHQ7M7YXypTIjCNSvWyAJKzdlCrmyX7LcPX7FI8D5pog+JrDP5Ca
-	28cxqLbo6ysPvbsTci0bXhXuoCGVIjJ3qtHDFIHgRU6CBHIM98+dIM67pjtfe/tJ5Pn/VNNu8Hr
-	4OUXaI16N/POeBdy5xdqI2t+nuQFaDdyKcXRFZZKZV9Me4cSfNbiiL81rztnzkLz28eTGmi8Rj3
-	gJxofhGaofOosz9hR8lZ/RKXZ9PdBq+7LWpr7zUMbQAOw3MoKErnISinqpp3Jc+mQ9wN7CFL3Jr
-	/GPKvpvOpKlgdjuE+pHVqtxzjvDpB0C3bj17sCKKVnnbReQEZUVzzmDq20lHdYP+SXy88Y6Sofj
-	vKw6HZvXqgy6RTj8wjOAc8Ns2gGN2UM4=
-X-Received: by 2002:a05:600c:e41a:b0:4bc:33bf:4a0 with SMTP id 5b1f17b1804b1-4bdcf85be78mr236862725e9.2.1798408959331;
+        bh=laEdwe9Ct4iqvwvELNEzmvc/qu2OiCrtN5ixT7T/NmQ=;
+        b=yMgi+MF2aVvdC8r3gkncuFSRf6NFZijR1wYPs2mrBbKW7ec3f+VN0BTP5Cy1YMPRL5
+         6CdJeh/X1Jumd0aPcwLg/Nrpq3IjtJmmTCo8MTP78b62NXsDig8x2QqJtLhXAUsXaZLo
+         D10dbiIdv+btU50vw8kcxCuX4OwzdGS3uRNXomIcZuEt7YfKEbwvkPwyEK0T7uMyDSQq
+         E1rZWgqmZ6cjWyQtpSZZhhyrgzTwE2DyZv7qWtVpAHTe2yxjQV5IWkb3whRntzsnvpda
+         5pOVFsTtQlngyVNvbe5JaM4Ph9c0Ut0+xI7IoNSRkyvgS1De8ygtuoNCITmgGh+ebk4r
+         O/qg==
+X-Forwarded-Encrypted: i=1; AL+hErGe+2ukWQd+rr+ZA+OMkSZD9YvvG2tlpfXsG8WK1XXiXGKhVB8Ds4a5FtRNKmStENkQjHmZh0ZS2zNdaQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAtRTlkN9CM70emGvvnYxi6+bNN1BKXec3bwPBHjgZzfW7Fg5J
+	7K6gMyla6zB2E/4+Gx9zpVDzS0XJe7U8ys7U7vLDq8mumd4fNWzAcjq0bOmaFIDc6v8=
+X-Gm-Gg: AZFdTZeQg7VuCRu95L5MVUB/n4uD51ss68u9ACU14rVyjrwFnKR7KIegmM6c5G4xDEZ
+	79a4T1zwv+lGwKap7kW69K+9e16ishSSFVkdIv7d1EdWB//XiZ+RQhwPLeMUI/JG7NsSWU4M1mp
+	yk4MgV5ufnktpchqdATyW2HtCxl0c8MMYwRa5QpT6VFLYTzhhtkLfE9Nb8AfMKifp0qiG69iskB
+	g2kqiw3YVR7aRP3o0zXLuvPiQYx762lKFMz7LVxR3IuPwRohU1suPJYNJGhBWDJGwAUwkgwa0gQ
+	yavKuC7POD/UEuEZ54u8eTTnzGX3Hw00SOwrITE/v5+bOuj2IXeOOL5XCjhbf5ARGMpbNNktDq3
+	iBSuh6W1VjrjenRtPq31HVShmEypPSgiR7MBQZC+2ih0G3Mfspzqbso9k31fy4legyr6k72iifg
+	nppDfq3kIk8ItgMPuzAuMlP7mi+LmqX2hLAtwBAF09BgLylyE9X5X1JyBullhFmUUFPKvrzqVEN
+	ETW1RWB/DGVH7wejUZ57st/gd4SODhZV8dJ/C2M2ZUApyKUtaPFG+tQjEkwpE7RGpjjL0qZ3rwm
+	7NJGk2jVhrehEoqpCkddxqJzJDCPWmnGrxgK49eBF+eUvEqBzQKZ/ehS9/WjNmFTdBYCfVpNxPN
+	DS/xndiwoiGUdZ4hFI0zZ5rvy29o9VUC9ll/ZLYOil+jOCJaAWrH4
+X-Received: by 2002:a05:600d:2:b0:4bd:cbbf:ef26 with SMTP id 5b1f17b1804b1-4bdcf8b1e9emr211804795e9.25.1798408959880;
         Sun, 27 Dec 2026 14:02:39 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm249213425e9.9.2026.12.27.14.02.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm249213425e9.9.2026.12.27.14.02.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sun, 27 Dec 2026 14:02:39 -0800 (PST)
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: Darren Horrocks <killallthehumans@gmail.com>,
 	linux-hwmon@vger.kernel.org
-Subject: [PATCH 2/9] hwmon: (ltc2990) Convert to hwmon_device_register_with_info()
-Date: Sun, 27 Dec 2026 22:02:29 +0000
-Message-ID: <20261227220236.12980-3-killallthehumans@gmail.com>
+Subject: [PATCH 3/9] hwmon: (sht21) Convert to hwmon_device_register_with_info()
+Date: Sun, 27 Dec 2026 22:02:30 +0000
+Message-ID: <20261227220236.12980-4-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261227220236.12980-1-killallthehumans@gmail.com>
 References: <20261227220236.12980-1-killallthehumans@gmail.com>
@@ -100,13 +100,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register the temperature, current and voltage inputs through the
+Register temp1_input and humidity1_input through the
 hwmon_device_register_with_info() API instead of the driver's own sysfs
-attributes.
+attributes. The eic attribute is not a standard hwmon attribute, so keep
+it and pass it as an extra group.
 
-The LTC2990_* measurement bits are consecutive for each sensor type, so
-derive the bit from the sensor type and channel. The measurement mode
-still selects which attributes are visible.
+The hwmon core serializes the read callback, which covers the
+measurement cache update that the driver's own mutex protected. eic does
+not go through the callbacks, so take the hwmon core's lock there with
+guard(hwmon_lock) and drop the mutex.
 
 The attribute names, permissions and values do not change.
 
@@ -114,168 +116,234 @@ Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
 ---
 
 Notes:
-    Not tested on real hardware, I don't have an LTC2990.
+    Not tested on real hardware, I don't have an SHT21.
     
     Tested in QEMU with i2c-stub:
     
-    - module-test.sh ltc2990 passes before and after this patch. I fixed its
-      existing script, which did not add up the failures correctly:
+    - module-test.sh sht21 passes before and after this patch. I extended
+      its existing script, which failed because it did not expect eic:
       https://github.com/groeck/module-tests/pull/4
     
-    - I also dumped every attribute before and after the patch in 15 of the
-      measurement modes. The results are identical.
+    - I also dumped every attribute before and after the patch. The results
+      are identical.
+    
+    - i2c-stub does not support plain I2C transfers, so I tested eic with a
+      test build that answers them with fixed data. The results are
+      identical.
 
- drivers/hwmon/ltc2990.c | 101 +++++++++++++++++++++-------------------
- 1 file changed, 54 insertions(+), 47 deletions(-)
+ drivers/hwmon/sht21.c | 124 ++++++++++++++++++------------------------
+ 1 file changed, 53 insertions(+), 71 deletions(-)
 
-diff --git a/drivers/hwmon/ltc2990.c b/drivers/hwmon/ltc2990.c
-index bd915f8f96..d190324329 100644
---- a/drivers/hwmon/ltc2990.c
-+++ b/drivers/hwmon/ltc2990.c
-@@ -9,7 +9,6 @@
- #include <linux/bitops.h>
- #include <linux/err.h>
+diff --git a/drivers/hwmon/sht21.c b/drivers/hwmon/sht21.c
+index 02a4cb3686..e8d57ded77 100644
+--- a/drivers/hwmon/sht21.c
++++ b/drivers/hwmon/sht21.c
+@@ -11,9 +11,7 @@
+ #include <linux/slab.h>
+ #include <linux/i2c.h>
  #include <linux/hwmon.h>
 -#include <linux/hwmon-sysfs.h>
- #include <linux/i2c.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-@@ -135,70 +134,78 @@ static int ltc2990_get_value(struct i2c_client *i2c, int index, int *result)
- 	return 0;
- }
+ #include <linux/err.h>
+-#include <linux/mutex.h>
+ #include <linux/device.h>
+ #include <linux/ktime.h>
  
--static ssize_t ltc2990_value_show(struct device *dev,
--				  struct device_attribute *da, char *buf)
-+/* Return the LTC2990_xxx measurement bit for a hwmon channel */
-+static int ltc2990_channel_bit(enum hwmon_sensor_types type, int channel)
-+{
-+	switch (type) {
-+	case hwmon_in:
-+		return LTC2990_IN0 << channel;
-+	case hwmon_curr:
-+		return LTC2990_CURR1 << channel;
-+	case hwmon_temp:
-+		return LTC2990_TEMP1 << channel;
-+	default:
-+		return LTC2990_NONE;
-+	}
-+}
-+
-+static int ltc2990_read(struct device *dev, enum hwmon_sensor_types type,
-+			u32 attr, int channel, long *val)
+@@ -28,7 +26,6 @@
+ /**
+  * struct sht21 - SHT21 device specific data
+  * @client: I2C client device
+- * @lock: mutex to protect measurement values
+  * @last_update: time of last update
+  * @temperature: cached temperature measurement value
+  * @humidity: cached humidity measurement value
+@@ -37,7 +34,6 @@
+  */
+ struct sht21 {
+ 	struct i2c_client *client;
+-	struct mutex lock;
+ 	ktime_t last_update;
+ 	int temperature;
+ 	int humidity;
+@@ -77,84 +73,58 @@ static inline int sht21_rh_ticks_to_per_cent_mille(int ticks)
+ 
+ /**
+  * sht21_update_measurements() - get updated measurements from device
+- * @dev: device
++ * @sht21: SHT21 device specific data
+  *
+  * Returns 0 on success, else negative errno.
+  */
+-static int sht21_update_measurements(struct device *dev)
++static int sht21_update_measurements(struct sht21 *sht21)
  {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
- 	struct ltc2990_data *data = dev_get_drvdata(dev);
- 	int value;
- 	int ret;
+-	int ret = 0;
+-	struct sht21 *sht21 = dev_get_drvdata(dev);
+ 	struct i2c_client *client = sht21->client;
++	int ret;
  
--	ret = ltc2990_get_value(data->i2c, attr->index, &value);
-+	ret = ltc2990_get_value(data->i2c, ltc2990_channel_bit(type, channel),
-+				&value);
- 	if (unlikely(ret < 0))
+-	mutex_lock(&sht21->lock);
+ 	/*
+ 	 * Data sheet 2.4:
+ 	 * SHT2x should not be active for more than 10% of the time - e.g.
+ 	 * maximum two measurements per second at 12bit accuracy shall be made.
+ 	 */
+-	if (!sht21->valid ||
+-	    ktime_after(ktime_get(), ktime_add_ms(sht21->last_update, 500))) {
+-		ret = i2c_smbus_read_word_swapped(client,
+-						  SHT21_TRIG_T_MEASUREMENT_HM);
+-		if (ret < 0)
+-			goto out;
+-		sht21->temperature = sht21_temp_ticks_to_millicelsius(ret);
+-		ret = i2c_smbus_read_word_swapped(client,
+-						  SHT21_TRIG_RH_MEASUREMENT_HM);
+-		if (ret < 0)
+-			goto out;
+-		sht21->humidity = sht21_rh_ticks_to_per_cent_mille(ret);
+-		sht21->last_update = ktime_get();
+-		sht21->valid = true;
+-	}
+-out:
+-	mutex_unlock(&sht21->lock);
++	if (sht21->valid &&
++	    !ktime_after(ktime_get(), ktime_add_ms(sht21->last_update, 500)))
++		return 0;
+ 
+-	return ret >= 0 ? 0 : ret;
+-}
+-
+-/**
+- * sht21_temperature_show() - show temperature measurement value in sysfs
+- * @dev: device
+- * @attr: device attribute
+- * @buf: sysfs buffer (PAGE_SIZE) where measurement values are written to
+- *
+- * Will be called on read access to temp1_input sysfs attribute.
+- * Returns number of bytes written into buffer, negative errno on error.
+- */
+-static ssize_t sht21_temperature_show(struct device *dev,
+-				      struct device_attribute *attr,
+-				      char *buf)
+-{
+-	struct sht21 *sht21 = dev_get_drvdata(dev);
+-	int ret;
+-
+-	ret = sht21_update_measurements(dev);
++	ret = i2c_smbus_read_word_swapped(client, SHT21_TRIG_T_MEASUREMENT_HM);
++	if (ret < 0)
++		return ret;
++	sht21->temperature = sht21_temp_ticks_to_millicelsius(ret);
++	ret = i2c_smbus_read_word_swapped(client, SHT21_TRIG_RH_MEASUREMENT_HM);
+ 	if (ret < 0)
  		return ret;
- 
--	return sysfs_emit(buf, "%d\n", value);
-+	*val = value;
+-	return sprintf(buf, "%d\n", sht21->temperature);
++	sht21->humidity = sht21_rh_ticks_to_per_cent_mille(ret);
++	sht21->last_update = ktime_get();
++	sht21->valid = true;
++
 +	return 0;
  }
  
--static umode_t ltc2990_attrs_visible(struct kobject *kobj,
--				     struct attribute *a, int n)
-+static umode_t ltc2990_is_visible(const void *_data,
-+				  enum hwmon_sensor_types type,
-+				  u32 attr, int channel)
+-/**
+- * sht21_humidity_show() - show humidity measurement value in sysfs
+- * @dev: device
+- * @attr: device attribute
+- * @buf: sysfs buffer (PAGE_SIZE) where measurement values are written to
+- *
+- * Will be called on read access to humidity1_input sysfs attribute.
+- * Returns number of bytes written into buffer, negative errno on error.
+- */
+-static ssize_t sht21_humidity_show(struct device *dev,
+-				   struct device_attribute *attr, char *buf)
++static int sht21_read(struct device *dev, enum hwmon_sensor_types type,
++		      u32 attr, int channel, long *val)
  {
--	struct device *dev = kobj_to_dev(kobj);
--	struct ltc2990_data *data = dev_get_drvdata(dev);
--	struct device_attribute *da =
--			container_of(a, struct device_attribute, attr);
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--
-+	const struct ltc2990_data *data = _data;
- 	int attrs_mask = LTC2990_IN0 | LTC2990_TEMP1 |
- 			 (ltc2990_attrs_ena_0[data->mode[0]] &
- 			  ltc2990_attrs_ena_1[data->mode[1]]);
+ 	struct sht21 *sht21 = dev_get_drvdata(dev);
+ 	int ret;
  
--	if (attr->index & attrs_mask)
--		return a->mode;
-+	if (ltc2990_channel_bit(type, channel) & attrs_mask)
-+		return 0444;
- 
- 	return 0;
+-	ret = sht21_update_measurements(dev);
++	ret = sht21_update_measurements(sht21);
+ 	if (ret < 0)
+ 		return ret;
+-	return sprintf(buf, "%d\n", sht21->humidity);
++
++	switch (type) {
++	case hwmon_temp:
++		*val = sht21->temperature;
++		return 0;
++	case hwmon_humidity:
++		*val = sht21->humidity;
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
  }
  
--static SENSOR_DEVICE_ATTR_RO(temp1_input, ltc2990_value, LTC2990_TEMP1);
--static SENSOR_DEVICE_ATTR_RO(temp2_input, ltc2990_value, LTC2990_TEMP2);
--static SENSOR_DEVICE_ATTR_RO(temp3_input, ltc2990_value, LTC2990_TEMP3);
--static SENSOR_DEVICE_ATTR_RO(curr1_input, ltc2990_value, LTC2990_CURR1);
--static SENSOR_DEVICE_ATTR_RO(curr2_input, ltc2990_value, LTC2990_CURR2);
--static SENSOR_DEVICE_ATTR_RO(in0_input, ltc2990_value, LTC2990_IN0);
--static SENSOR_DEVICE_ATTR_RO(in1_input, ltc2990_value, LTC2990_IN1);
--static SENSOR_DEVICE_ATTR_RO(in2_input, ltc2990_value, LTC2990_IN2);
--static SENSOR_DEVICE_ATTR_RO(in3_input, ltc2990_value, LTC2990_IN3);
--static SENSOR_DEVICE_ATTR_RO(in4_input, ltc2990_value, LTC2990_IN4);
--
--static struct attribute *ltc2990_attrs[] = {
+ static ssize_t eic_read(struct sht21 *sht21)
+@@ -224,30 +194,42 @@ static ssize_t eic_show(struct device *dev,
+ 	struct sht21 *sht21 = dev_get_drvdata(dev);
+ 	int ret;
+ 
++	/* Not a hwmon core attribute, so take the core's lock here */
++	guard(hwmon_lock)(dev);
++
+ 	ret = sizeof(sht21->eic) - 1;
+-	mutex_lock(&sht21->lock);
+ 	if (!sht21->eic[0])
+ 		ret = eic_read(sht21);
+ 	if (ret > 0)
+ 		memcpy(buf, sht21->eic, ret);
+-	mutex_unlock(&sht21->lock);
+ 	return ret;
+ }
+ 
+-/* sysfs attributes */
+-static SENSOR_DEVICE_ATTR_RO(temp1_input, sht21_temperature, 0);
+-static SENSOR_DEVICE_ATTR_RO(humidity1_input, sht21_humidity, 0);
+ static DEVICE_ATTR_RO(eic);
+ 
+ static struct attribute *sht21_attrs[] = {
 -	&sensor_dev_attr_temp1_input.dev_attr.attr,
--	&sensor_dev_attr_temp2_input.dev_attr.attr,
--	&sensor_dev_attr_temp3_input.dev_attr.attr,
--	&sensor_dev_attr_curr1_input.dev_attr.attr,
--	&sensor_dev_attr_curr2_input.dev_attr.attr,
--	&sensor_dev_attr_in0_input.dev_attr.attr,
--	&sensor_dev_attr_in1_input.dev_attr.attr,
--	&sensor_dev_attr_in2_input.dev_attr.attr,
--	&sensor_dev_attr_in3_input.dev_attr.attr,
--	&sensor_dev_attr_in4_input.dev_attr.attr,
--	NULL,
-+static const struct hwmon_channel_info * const ltc2990_info[] = {
-+	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_INPUT,
-+			   HWMON_T_INPUT,
-+			   HWMON_T_INPUT),
-+	HWMON_CHANNEL_INFO(curr,
-+			   HWMON_C_INPUT,
-+			   HWMON_C_INPUT),
-+	HWMON_CHANNEL_INFO(in,
-+			   HWMON_I_INPUT,
-+			   HWMON_I_INPUT,
-+			   HWMON_I_INPUT,
-+			   HWMON_I_INPUT,
-+			   HWMON_I_INPUT),
+-	&sensor_dev_attr_humidity1_input.dev_attr.attr,
+ 	&dev_attr_eic.attr,
+ 	NULL
+ };
+ 
+ ATTRIBUTE_GROUPS(sht21);
+ 
++static const struct hwmon_channel_info * const sht21_info[] = {
++	HWMON_CHANNEL_INFO(temp, HWMON_T_INPUT),
++	HWMON_CHANNEL_INFO(humidity, HWMON_H_INPUT),
 +	NULL
 +};
 +
-+static const struct hwmon_ops ltc2990_hwmon_ops = {
-+	.is_visible = ltc2990_is_visible,
-+	.read = ltc2990_read,
- };
- 
--static const struct attribute_group ltc2990_group = {
--	.attrs = ltc2990_attrs,
--	.is_visible = ltc2990_attrs_visible,
-+static const struct hwmon_chip_info ltc2990_chip_info = {
-+	.ops = &ltc2990_hwmon_ops,
-+	.info = ltc2990_info,
- };
--__ATTRIBUTE_GROUPS(ltc2990);
- 
- static int ltc2990_i2c_probe(struct i2c_client *i2c)
++static const struct hwmon_ops sht21_hwmon_ops = {
++	.visible = 0444,
++	.read = sht21_read,
++};
++
++static const struct hwmon_chip_info sht21_chip_info = {
++	.ops = &sht21_hwmon_ops,
++	.info = sht21_info,
++};
++
+ static int sht21_probe(struct i2c_client *client)
  {
-@@ -250,10 +257,10 @@ static int ltc2990_i2c_probe(struct i2c_client *i2c)
- 		return ret;
- 	}
+ 	struct device *dev = &client->dev;
+@@ -267,10 +249,10 @@ static int sht21_probe(struct i2c_client *client)
  
--	hwmon_dev = devm_hwmon_device_register_with_groups(&i2c->dev,
--							   i2c->name,
--							   data,
--							   ltc2990_groups);
-+	hwmon_dev = devm_hwmon_device_register_with_info(&i2c->dev, i2c->name,
-+							 data,
-+							 &ltc2990_chip_info,
-+							 NULL);
+ 	sht21->client = client;
  
+-	mutex_init(&sht21->lock);
+-
+-	hwmon_dev = devm_hwmon_device_register_with_groups(dev, client->name,
+-							   sht21, sht21_groups);
++	hwmon_dev = devm_hwmon_device_register_with_info(dev, client->name,
++							 sht21,
++							 &sht21_chip_info,
++							 sht21_groups);
  	return PTR_ERR_OR_ZERO(hwmon_dev);
  }
+ 
 -- 
 2.53.0
 
