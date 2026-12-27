@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798384881;
-	b=kQBaP/B7o4zgNn0EKMKGfrn1HCuOPKY79wMr9iiLLdfss0OeLpZJXjgaT27eWDE1DujO
-	 NRPbW8oRm9mnTlbHQQs0CbP9sJfWnY6dzYzD9R7OtuWFWvQhEDPESb+Bb8N7I+xrwbJs+
-	 kC8k2DYlK9aCMt7HPe+09fw9puPF1q1Pg5vJMxGvqJ+WQwcRihjDA4jwZD7BvuCIIPunX
-	 arO+xQe/HgVpQ1XEMp8KEPJgtpVhWwJ6QDM9Sqd2bjwLpmM2yrH/2XXEYcVicUzWSggGm
-	 DuPW4VQyBNPX2n23VZO/IoKHHRZMs2V+TrXCIBbtzzV1apDW3+L/9HYvohNzCJBKzIg==
+	b=HFM9HVvZymHOqXMxhCMwNqberLOkysT8qm+StIaUWtqYPXj3OjhC1PL5mwQMZ4rLm3Fo
+	 XnrAWtwxWpL1l2Eb1LjNxflBpoxs9sczg9c5iUkSAhXayXbd4Z8Sk7WjCmtmcn8CXsYzY
+	 bk4YW428IEpbGAVdc9JM2Mbg3lv+2HnFTKPamsei3Uw0G2IbWUho6sfmMk4q1yl0lWC72
+	 GVQOkIEC1+S/fNAVZ/HZNh4zjH3kyx6REUYcZbIrSCH3SfLGqYgGOTm7fsTqBxIlGNgyj
+	 0woYNqxkSqTPcZ99EJlUoZBkyvbyeRqCWqezKwMxESgQu0ST1lTev2JnTw02rL11qDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798384881;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MmXmBvszCBMitZuhcB5RslUn52Pd8hoZQb7EXD8Tv0s=;
-	b=xUg5as8E1+jYqx49fbgK9eHnVMqZIYSD0pEgnnKJMXRXK7xuKbiSx8MvvQOARHYxMzSp
-	 3uCAvKmpL/BBkpQMdegQvmZODhCqfh9eBvboqLSwrOXeAwc965wmoKDuUSPVmENcBpcPj
-	 SddBzD7+EFvOduBKD6EeKJmRFln5bw1KheGRFvuKGDKhWJvJDDJmASdcRbpcYBhXDMkwc
-	 naCYwsasP9BjePHRuPbTusxNYWIunUxVyq/uPVwmUTFnlWP+v9IVr+toHzE+mvgpMZLhE
-	 nqpT462js43uK0x2tDl5fm/qbYqm35SRt91Jg8tZJEnHoUOrU9+DGTGIEKtxRcA5hbw==
+	bh=coGbPjtt6TIksEuXvhUy1CUKC7NB1W4P7h+Ybbkau/I=;
+	b=tSrlhvkProNGPbsNahxVBhMJN0yWWKtXhnFyJW15NdxWoXjnahaOj4y2P8ph2RueFEQc
+	 d+GuQVNN3UNvL7sP1/T8U0DR4kmzI8dFAoLMe5cQmPBdGV1RAB0JXZh3kEwSMKUAE0wB9
+	 pBOEupcCyQe17jFDLOJ9IKGxy5PT1fkG9xK3Vdrz5CK2h5W2M+ef4TSv4yds1U51qxV/G
+	 plwNIg1ZemHA7OE8TqdGnAGTY11XCVLqIrWPJNKjbA6m0Pk1S5+GlGCVaJNkvl1SyMt3G
+	 xtpMhxpkApLcSAiohK7uJAz5uP2B2GeFH6bRdZbNamULXS/nM/gCRCFyRz19/If2Mcg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbPSigaW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2k0tQyn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73854606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2052606A69E;
 	Sun, 27 Dec 2026 15:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbPSigaW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y2k0tQyn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798384881;
-	b=XTb/5sTSEhirAT6fyEh6EVr+eSWe0b1Zeq3pzu3kAakRzOHoSH0SYMn6iyFLPBah6FpG
-	 3HgtwH9Pr0unuQgsvgciR0z8uK787+CUPDt5IRhSYq7cLfsMtsNgu2dgp8VqgOZJoO6Dd
-	 Q4voCMkyTcZejbbd3heM/P6JOxwFdhBiTmK/D9JHdbsyRI7He6flFFt0n82nLuQ8gVLnt
-	 Pn/0QCeqLdT5RnaLqaPAYfI1jN1VesgLVkhE5JjxI/6RCDO3DonxuIAOnEiYMHdgQ7meB
-	 vs8ix0aWVO0WvWq2YW+hKoYtXg/gl+JHBjnENbC7vgmrY+1za02plkB/3MPCGe7yV0g==
+	b=WJ462LPlYetpcuLHK/vinJv1Qj75J2/scTdQQXbaYACu1THuOPcAHKdEQClqErQO6sPX
+	 zSlXYKw7SPhc2cJFxCiDhaKyBcArMm4T9TsWjINjjR+p9/jUjQCeZS8qTGwPnKA05IPJ5
+	 cEj2kYiFvJDYQq43YtNZzlC4r2N8D7F/d78mEeDC5EL8NFO2LjyvG48NF9nawz0oyVper
+	 NQ73hrZ+NfC7wg2GzK8VKiE4XtikaFEtzDmHE7nj3dJfgINIeinWv4K2L7dt4Z6YjNQc7
+	 EWNX1wXOXTrMGUdTIwu0rRrq3AMQ26sCG5B21CZZJxOQ7C+vVkbcUbQB4TuKHvN3QZw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798384881;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MmXmBvszCBMitZuhcB5RslUn52Pd8hoZQb7EXD8Tv0s=;
-	b=fClPia/QckBqJ1p5RtBG3YXoy6A4K+wiwmztI/P8Cj9VGbTPw1epis8ymc5S0I7cp+H0
-	 a31wli20qJzygnWYlDmCmbW56Jia5JGl5PmhOVXaYOqHWESTDmhbqZ34ED/jqu17I9uig
-	 NEvX48FzKtaDZoA8M2+Piqqsqu4AmgpGvz0J8Twr5EpjUciV2nvira5l+wFOvKKVXyJ0C
-	 b2VGY6k3mQEfUS/oVMgS8yoM7WYCBlqLwa8SZn1zPFIUI0MjwMoEww86/2jbD4RKQYoKU
-	 P8Mvwn14Yp7lftFf/Y6vSwqOCCRbm9ln9xz0qG5bNHrE9yF7CqRTZUOUNUBks/hjqjg==
+	bh=coGbPjtt6TIksEuXvhUy1CUKC7NB1W4P7h+Ybbkau/I=;
+	b=Ep5wJP6LR+N3nVC4CP71z4WFcVP1ayzwYTsVsUn8NA8mJ2qyEOfYdYVKR//QRnb4KCM5
+	 nBJF1EUD1zk6JRgr3IJhvTwkuEXMsWdzOk7/cw0lxWtnIQKR05OzOZj/UR+uEKXryY9+Z
+	 1eAKeAtfxJPBqGYd2Vg7eScXI6ZTMT7+8RmyxbbUv9iuWnUOPlUHCx9vnLXztAL7/5/q3
+	 22p+7WEPYIHBQBvYlB1NO7Qwwob1fCwjuPfzTmkT4VA5YMPexQbagdr9XOBYDyUlaCQ/3
+	 fai354uVVUcM3tmR+trQNeFBTzCT2+GwRsDYNRQ9akKuD3J9fIPDNOeJGXf1QD/Dqeg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A456C1F008B4;
-	Sun, 27 Dec 2026 15:21:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0BD021F000DE;
+	Sun, 27 Dec 2026 15:21:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798384881;
-	bh=MmXmBvszCBMitZuhcB5RslUn52Pd8hoZQb7EXD8Tv0s=;
+	bh=coGbPjtt6TIksEuXvhUy1CUKC7NB1W4P7h+Ybbkau/I=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=PbPSigaWwOy/fmAoHXsHlotE1XyV7I3dsxlxZxKxTNz5lUodvGUVAXFsE9ppp+A8J
-	 SsIrVmoAAojdMJ9aejop3be4+E9O3wIFz5y4i5G/eDXFIrtekJDYjom3LHfaXDzb22
-	 KmFUaotuW1VYjR6adsC+P9vrzvUAI6UnaKPEfZ6889LRz7zdBipHGq076ynzU3ix9C
-	 t4aObcI3hSPgW4ycAv0nq1VpGQ329NDz1p6xdhi0owViOQwKLuMrn2zzo7t1pfvMPP
-	 tHe5QCYtqS20PknSKyyvjAPLfMBEbYpvmGIiPZIsLMmLs24hPhw0V00pMjNTmAYxxQ
-	 QMmm8Yh8bl0wQ==
+	b=Y2k0tQynNLN/ccxn+h6HHQ+t5nIfimYHs1FaOmmqfcAa7JJwAkGJqry9zERFW3mtE
+	 H8HhCuYkZ5n6n5mXFtR3FCoVsiUTHmUMXFPEJtkLQbHceE8Zf43lUkeE3t4wv1XWwZ
+	 0KGXeLm2FebFdgkaDsKbgJT51hW2uFgnzL1jVO+TlHitrh0rZpC0VCCx599tGN7Jpf
+	 3eDgJe62P21DutI+G64OJXVaKUVGP81+VB1jUd8COUOzZ/17em0Sjxxv760DvLb5fO
+	 2lzdavFmVsh1Yc6JO9cj50AJUnrFBht9YNTJwVFiTBELA1UV7bTExQf7G0nXbQKIF1
+	 pLd9hxzOqzjIw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2730058116;
+	by lkml.kernel.org (Postfix) with ESMTP id 8203F58119;
 	Sun, 27 Dec 2026 15:21:20 +0000 (UTC)
 From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
-Date: Sun, 27 Dec 2026 16:21:21 +0100
-Subject: [PATCH 5/6] platform/lenovo: wmi-gamezone: Probe thermal mode when
- SmartFan version query returns 0
+Date: Sun, 27 Dec 2026 16:21:22 +0100
+Subject: [PATCH 6/6] platform/lenovo: ideapad-laptop: Support WMI keyboard
+ backlight OSD events
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lenovo-arm64-83sr-v1-5-8e873b6646fc@how.dk>
+Message-Id: <20261227-lenovo-arm64-83sr-v1-6-8e873b6646fc@how.dk>
 References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
 In-Reply-To: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
 To: Sergio Melas <sergiomelas@gmail.com>, 
@@ -102,11 +102,11 @@ Cc: linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
  ibm-acpi-devel@lists.sourceforge.net, Peter Favrholdt <linux@how.dk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798384877; l=1834;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798384877; l=4406;
  i=linux@how.dk; s=20261224; h=from:subject:message-id;
- bh=ZhvDleYLOH0KaesdcIVlYGiO8PPPzFLtohqAMKTE/FY=;
- b=3ExDcRBFTpYSWpdgRRovFykwftS+Xo8nKGiLo2IoRI/KAa0gGihCOIqjXCbVAcl6qsgjJlsWB
- y6wYMKDVwI9B6zqsCcjNZOacOfr9Xi4fnVm6FrRK5etx7TvqBWjCcit
+ bh=LimXKPOxFJf8iHq2v9rp1cqaHsWKHZMWK7I9aHfRjnM=;
+ b=0b6R8sRFqvHUfBX90axe8aMxX9SkZZBFY7RUhVCaaqXNlAZ1jcejvf5piCKLnvVIhlRIXcfnm
+ nXdNYn5eTloD2ZnmBFZzUchK8dwTsAZm1HVk9Rkm3US09KaCF/6Dki/
 X-Developer-Key: i=linux@how.dk; a=ed25519;
  pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
 X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
@@ -117,50 +117,130 @@ Content-Transfer-Encoding: 7bit
 
 From: Peter Favrholdt <linux@how.dk>
 
-On the Lenovo Yoga Pro 9 15N1X11 (83SR), GZFD.WMAA stubs method 0x2B
-(LWMI_GZ_METHOD_ID_SMARTFAN_SUP) to Return (Zero) even though methods
-0x2C (SMARTFAN_SET) and 0x2D (SMARTFAN_GET) are fully implemented and
-backed by the embedded controller thermal mode register.
+On the Lenovo Yoga Pro 9 15N1X11 (83SR), the embedded controller manages
+the tristate/auto keyboard backlight directly on Fn+Space and reports
+state transitions over the Lenovo WMI event GUID
+(8FC0DE0C-B4E4-43FD-B0F3-8871711C1294) using event codes 0x40..0x43
+(Off, Low, High, Auto), without exposing ACPI read/write methods.
 
-When SMARTFAN_SUP returns a version < 1, probe lwmi_gz_thermal_mode_get()
-and register the low-power, balanced, and performance platform profiles
-if a valid quiet/balanced/performance mode is returned, while keeping the
-custom profile gated behind profile_support_ver >= 1.
+Register platform::kbd_backlight at probe time on DMI-matched models
+when this WMI event GUID is present without EC VPC/KBLC methods
+(treating software brightness writes as no-ops so systemd-backlight and
+UPower/desktop OSD daemons bind cleanly at login), and report hardware
+state transitions via led_classdev_notify_brightness_hw_changed().
 
 Signed-off-by: Peter Favrholdt <linux@how.dk>
 ---
- drivers/platform/lenovo/wmi-gamezone.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/platform/lenovo/ideapad-laptop.c | 54 ++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-diff --git a/drivers/platform/lenovo/wmi-gamezone.c b/drivers/platform/lenovo/wmi-gamezone.c
-index 94a57b0160..cb6d2ac053 100644
---- a/drivers/platform/lenovo/wmi-gamezone.c
-+++ b/drivers/platform/lenovo/wmi-gamezone.c
-@@ -331,13 +331,21 @@ static int lwmi_gz_platform_profile_probe(void *drvdata, unsigned long *choices)
- 	if (ret)
- 		return ret;
+diff --git a/drivers/platform/lenovo/ideapad-laptop.c b/drivers/platform/lenovo/ideapad-laptop.c
+index 830359d99a..658110ba86 100644
+--- a/drivers/platform/lenovo/ideapad-laptop.c
++++ b/drivers/platform/lenovo/ideapad-laptop.c
+@@ -238,6 +238,7 @@ struct ideapad_private {
+ 		bool usb_charging         : 1;
+ 		bool ymc_ec_trigger       : 1;
+ 		bool has_vpc_ec           : 1;
++		bool kbd_bl_wmi_osd       : 1;
+ 	} features;
+ 	struct {
+ 		int initialized; /*  0: initializion pending/ongoing/failed
+@@ -1902,6 +1903,9 @@ static int ideapad_kbd_bl_brightness_parse(struct ideapad_private *priv, unsigne
  
--	if (profile_support_ver < 1)
--		return -ENODEV;
-+	if (profile_support_ver < 1) {
-+		enum thermal_mode mode;
+ static int ideapad_kbd_bl_hw_brightness_get(struct ideapad_private *priv)
+ {
++	if (priv->features.kbd_bl_wmi_osd)
++		return priv->kbd_bl.last_hw_brightness;
 +
-+		ret = lwmi_gz_thermal_mode_get(priv->wdev, &mode);
-+		if (ret || (mode != LWMI_GZ_THERMAL_MODE_QUIET &&
-+			    mode != LWMI_GZ_THERMAL_MODE_BALANCED &&
-+			    mode != LWMI_GZ_THERMAL_MODE_PERFORMANCE))
-+			return -ENODEV;
+ 	return ideapad_kbd_bl_kblc(priv, KBD_BL_OP_GET_BRIGHTNESS, 0);
+ }
+ 
+@@ -1927,6 +1931,9 @@ static int ideapad_kbd_bl_hw_brightness_set(struct ideapad_private *priv,
+ {
+ 	int ret;
+ 
++	if (priv->features.kbd_bl_wmi_osd)
++		return 0;
++
+ 	guard(mutex)(&priv->kbd_bl.mutex);
+ 
+ 	ret = ideapad_kbd_bl_kblc(priv, KBD_BL_OP_SET_BRIGHTNESS, hw_brightness);
+@@ -2107,6 +2114,25 @@ static int ideapad_kbd_bl_init(struct ideapad_private *priv)
+ 	return 0;
+ }
+ 
++static void ideapad_kbd_bl_wmi_notify(struct ideapad_private *priv,
++				      unsigned int hw_brightness)
++{
++	int brightness;
++
++	if (unlikely(priv->kbd_bl.initialized <= 0))
++		return;
++
++	guard(mutex)(&priv->kbd_bl.mutex);
++
++	brightness = ideapad_kbd_bl_brightness_parse(priv, hw_brightness);
++	if (brightness < 0 || priv->kbd_bl.last_hw_brightness == hw_brightness)
++		return;
++
++	ideapad_kbd_bl_notify_hw_control(priv, hw_brightness);
++	priv->kbd_bl.last_hw_brightness = hw_brightness;
++	led_classdev_notify_brightness_hw_changed(&priv->kbd_bl.led, brightness);
++}
++
+ static void ideapad_kbd_bl_exit(struct ideapad_private *priv)
+ {
+ 	if (priv->kbd_bl.initialized <= 0)
+@@ -2213,6 +2239,17 @@ static void ideapad_sync_touchpad_state(struct ideapad_private *priv, bool send_
+ 	priv->r_touchpad_val = value;
+ }
+ 
++static const struct dmi_system_id kbd_bl_wmi_osd_dmi_table[] = {
++	{
++		/* Lenovo Yoga Pro 9 15N1X11 */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83SR"),
++		},
++	},
++	{ }
++};
++
+ static const struct dmi_system_id ymc_ec_trigger_quirk_dmi_table[] = {
+ 	{
+ 		/* Lenovo Yoga 7 14ARB7 */
+@@ -2739,6 +2776,17 @@ static int ideapad_check_features(struct ideapad_private *priv)
+ 		}
+ 	}
+ 
++#if IS_ENABLED(CONFIG_ACPI_WMI)
++	if (!priv->features.kbd_bl && !priv->features.has_vpc_ec &&
++	    dmi_check_system(kbd_bl_wmi_osd_dmi_table) &&
++	    wmi_has_guid("8FC0DE0C-B4E4-43FD-B0F3-8871711C1294")) {
++		priv->features.kbd_bl = true;
++		priv->features.kbd_bl_wmi_osd = true;
++		priv->kbd_bl.type = KBD_BL_TRISTATE_AUTO;
++		priv->kbd_bl.last_hw_brightness = KBD_BL_AUTO_MODE_HW_BRIGHTNESS;
 +	}
++#endif
++
+ 	return 0;
+ }
  
- 	set_bit(PLATFORM_PROFILE_LOW_POWER, choices);
- 	set_bit(PLATFORM_PROFILE_BALANCED, choices);
- 	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
--	set_bit(PLATFORM_PROFILE_CUSTOM, choices);
-+	if (profile_support_ver >= 1)
-+		set_bit(PLATFORM_PROFILE_CUSTOM, choices);
+@@ -2813,6 +2861,12 @@ static void ideapad_wmi_notify(struct wmi_device *wdev, union acpi_object *data)
+ 		if (data->integer.value == 0x02 || data->integer.value == 0x03)
+ 			ideapad_fn_lock_led_notify(priv, data->integer.value == 0x02);
  
- 	priv->extreme_supported = lwmi_gz_extreme_supported(profile_support_ver);
- 	if (priv->extreme_supported)
++		/* 0x40..0x43 keyboard backlight OSD (Off / Low / High / Auto) */
++		if (data->integer.value >= 0x40 && data->integer.value <= 0x43) {
++			ideapad_kbd_bl_wmi_notify(priv, data->integer.value - 0x40);
++			break;
++		}
++
+ 		ideapad_input_report(priv,
+ 				     data->integer.value | IDEAPAD_WMI_KEY);
+ 
 
 -- 
 2.55.0
