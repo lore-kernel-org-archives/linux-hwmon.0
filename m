@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798408965;
-	b=Le/HXYmZtI4Agi6B8CMuuy02fZcz9YKUdKXPwrHEbAkz05sRv80Nnz5T3BJ95ewQR8wv
-	 WoFSEwtiZXCrH69IXx/cFn9EKFpyYlyNs38a8LiKlWRgjYj/rS5+Nxmc7MwhsAT+Ih+Rc
-	 e3Tba3TOEKniEOlu0c0YyDCDF5Ek8MBRT8Y6sOy05ujIeNmI4rQuV+TiNEJvAPGQoeNvq
-	 GJj81mO0Ke2NIB9BRbgLHeCkOW33k7FbAxe6Zwd/7rgvb8OMJv1CybJas+vsuSst5gCli
-	 LxXVQ7b9xf8wHT5a2M5/O5fUSQhhV3DasyVLdU+Cl9c20JZkp97+AaYQ6UC4KXzF60g==
+	b=DN5A7Y/uLVWgA3q2XFhn6Ih4q/bEdlPzCRPqBRBWYA8nrjRswHBIhkFdQUwiMXANuB+W
+	 SSLAODNPvnK6jxTambyEPLfiVfRGRt30zGq2GhaG9wgrKR0Gpbq+krgZqzD69ilfKrANn
+	 0wNEKdVxobBibhDBrvTXzh+w3MYNUN5mJ51Koku3HG+Q4ofs9N1Pw4nfwjHm7e75OD70a
+	 A1WSfkTqF3/2TBXQSySS6HIclY0CnJbtpNT6e6cWS0ihXDKsa8d7WQ2eQ1XkOeIw0X3Hh
+	 dnugDXqLQe/5bfvrW0JffD87g3vypNrtV5rzuFt6ps3zKQYtGx66wdDEqnUusUc9yow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798408965;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6E0h0KF4T4vIWP/zqDizydVhu3VWRO8NWwvTiuA2lPw=;
-	b=A7qklC5rMWVSPLFoWH7qBjaoZHXzXJVsvR9QJzUvlFVvtLQV2V07XESdDC6uCq3u7WNM
-	 5g7mUJnZnu8WWj6saO0PSxhfh6i0qYcCY7a51AFVHRmXarAoCc7g2LUGxNvsVMT2dHFNa
-	 c/aKPYuhIc69r3LmzKK/QTpTwd2PJY/vKXaBDOCGSczKv+GGHLMHnPHmPU8ACoa+ou12R
-	 FoA9BH+syfE1pW9S/OJcCS3DoHiqTK3V1LNPf0WUrn320LMWVOwAQAictWM+mJGO8WZUO
-	 TgEk3y7IlqWVImBYjW3knu7scP5smAyLqpT3y7rtVimsHNl1WsaSj7e2s3zR3d0E9uw==
+	bh=G9QGVAXTQeL10bS9509weuKT98D5i/vZ0WcerKJSFKk=;
+	b=b4J7QLDcEnPnWWveD0jJ3Hh4uOfox2ksbfTZtArfr1QKMoVn8pndI4cII/uKyIijfzb3
+	 0isemgCP/krt4K9oNBUgJZjCwR3RUkRYMor2I0GvgVUfDncnSVcyVgjHEEZPqxD0BYTBC
+	 BtoZPVsovVgoFne7Fhu+tCkznKim+S0lLrapNtinAwh4H6mCIqa5uInGwf9X+2LENKUZU
+	 WL9dArY4pOnw5+cW/+Op94+n/zvnPvBn1mkz3cZF1V9PV9+fPRGJMlue6GqDyLaMHU9BV
+	 allQjk56S0Ho1wqvw9n1p5UxK1eXDTLgbvHh3tKP/37de2rcw29u+E0ZtwJ51TL0Dnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyDcO6Sj;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=keSrX++H;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B181D606A32A
-	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:02:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B181D606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54042606A32C
+	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54042606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyDcO6Sj
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so40620645e9.2
-        for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 14:02:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=keSrX++H
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so28258735e9.3
+        for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 14:02:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798408963; x=1799013763; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798408964; x=1799013764; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6E0h0KF4T4vIWP/zqDizydVhu3VWRO8NWwvTiuA2lPw=;
-        b=xyDcO6SjZANnkHYxjkIHkhwMclu1CDaL6JuajhSVZVLGdAX42rPkqdExT8byU2hspm
-         oq0n2bzWTXigaT05YV9XpMfQeZEIkZbCJQrtLW1guC1xx1lwoZCs1/6VbkDWFQvKWWFb
-         RS3g3irkL0Qv4d//KE6AYegf0TXh4ZuCLbnWgaXgPR7mVSTwbp80Pc3+xsaxHyuPNsDw
-         GGHkcyG5GQcUWNHplZ5kTU1r/A3E+KVnZtpoZnfCir1fx7BPD0nwoXYqCd5aD5HoJca1
-         B3xKw4AWNpow9vRGpQGydTlGFQS3YVvfQfkL4L4VgLYOFEUL+xrf2OyLQZ8ok6HpctKX
-         UqjQ==
+        bh=G9QGVAXTQeL10bS9509weuKT98D5i/vZ0WcerKJSFKk=;
+        b=keSrX++HpKIaymYLfs/FJVNhl58qVNjxSNFYAo6A35HZtOBEMyaQ9tImjO2S0E53Lz
+         /FigOwKGroJF/APkBWuMbrdBs9d0ENvY/Okk3bguskyW2Gb1iphQIg/S0QY9myxtwbTo
+         BpDMYxWFeKUvIoL4d0EaHlVJ++oFzXBgCbRiy1EibdgUsUvd3zKixSbni+yyDj7fjS4f
+         PVmM835Bql1ju9mvCdgNw1PHa6BwHLKu/jTsiyR4Tc02uljfJL8lc/BsmdU+johFjIna
+         4bjON4lfNfZgS7CXOmATkfSubdwLjiGzzTaFSEYDKMpQDHDVLBV3ph8CQ6YI+lk36dC6
+         bI9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798408963; x=1799013763;
+        d=1e100.net; s=20260707; t=1798408964; x=1799013764;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6E0h0KF4T4vIWP/zqDizydVhu3VWRO8NWwvTiuA2lPw=;
-        b=wBDYbqR6JiuaU1TZEmTcIST+HYNUMLN71uYV7UQc/rZ1THmVJr6Spr5crgwoFscrAC
-         x1TK8V/Tnn+73AbrSZFUul4arJQavpQ9EoQ89eMSmSCliGHyyXnl0QJzP3RPfLB5R4UC
-         IPCaMdz3WPf7glgf0Xj9Zh4VCAxZE1W75YWKw/eXGG+sY6x/n2Ks+bMRH7mihES3MtuR
-         RQ5So8aDotNchx1D7DBKdY/h/clBGtzcAqpf18FaJmNUmp6PcIV6RPCl4cnwPsXWwUvX
-         BeTiBwNj7Nv9kqlzF0f5XE2V7OlE/EGw0QlVE9/H84EbndBJEtnmrQhrkfDUAISz9V2Z
-         9VNw==
-X-Forwarded-Encrypted: i=1; AL+hErGRdelop9umKrPn4dSkHRjKP0nbsubXi4M8EiPA08JIkzt5AwsKmVHf5Pu+YaZ4ryOd4hyhAJLx98ofbg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0hT3ZbQfZeYTzNv/8RdfntgJ6KjoTTYdsnl+QNZ0fWnvXqs7q
-	8WxpKEI3dke083ECRIP6NDdGUzGUFp+KzOMSsCkkjMKbkPCyKhIXKJBG
-X-Gm-Gg: AZFdTZcLuWel2UtJlBThp2FXzdf9t2YoZ/qirM6Lk/1fCNCFLyuHD6gAPt2WcRxesnE
-	0Ip2MDla68mm6JIX+7g/QcwPCqVjcJFryVQRY8AeltQp6/MNDENvaN2qKORTqVuixqwbRn3y9TW
-	eIJovndeS4glSlHXGU6ZtYFKJRLkpZUheJOOSiwBGtMaI+8zzNTRxXMDljbU7NLByDX/inD37jn
-	tK4In54i2PmNi4jNKos50qIjtvTKZTVwqxJAe/LnpuHtTRICbkTs6q1SF1dheXBiJdh1fmMNIAY
-	nw9Xr8/T/xoWwgSeFvNM8GFtYXtH+UtLdYck4TRXbZakPmeDHcvJyxVtOvpvmEy+tCPElOkE02I
-	qFcuL22/wZFKV2KCrIidxwfqZ813BV2O3lKgHUF4HerSAlEHYGi2jOGtkzJFXu45JfwYOGlloFz
-	Onq/y69uLYALxLhq1xbpy7cvBsiW7OfgakUHWDIVr10kHONxsOSV+6fD0OJdhPF54NQUG1XxNuU
-	R+YfHKbR3uY7EiXIVHaioMLYQK7YxpLPa4S3VVilv8CG/KHuLOA1oondy9qnuxrhU4+g3vlvjHy
-	hBw9nPLOv55NHJ3kFulUVrbYMJBS4D8WgQXcqM/OQVmVRfljg7xnepNSkxGfu1pypLo3lpO3Ab/
-	n9Io8IPtt/VwQNCedLsMU6GaRc725LYdE
-X-Received: by 2002:a05:600c:4fd6:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bdcf8b1971mr281324435e9.22.1798408963006;
+        bh=G9QGVAXTQeL10bS9509weuKT98D5i/vZ0WcerKJSFKk=;
+        b=hbTydt7Y7DS8RKRDUmF8sN8cXU4Ls6yXbHCsPzMeHG7D0rEa/Y99DG06xokowQqY98
+         r4Ea93+cMjUolgp6fMjTEc5H6x8Ljwq9PB6b1FmH6tiJz5kTolIOjw/0TJnTejNcKzEY
+         OVReCCA/+ze11Lq3+WkS/PulK6qZKBX7cxtjF0XyWrKolNAz43GSXZ3ylf0vgPSgwnq1
+         C8fyKd9Uvts7AFWdz2OYnV3ig6RAHrLv51iJjiXML0KUaEe2eu9pm68OQq/+orDOl2xA
+         gNHPefzXC5EUM5az0diKyJ8ybxyT+IeGcoryyF6XZIFT/waSEbS56u1ZLvknuARkTtZv
+         jvGw==
+X-Forwarded-Encrypted: i=1; AL+hErF4fIqUw8d7+MxylAVXjmSbjVSmvJXjHxvsSnkLx+yfesF9tIgGwrliGr8JYJ9weGuG5sTg6x/Q6TupWg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8tQTCRgf74CdnyuzdJ/IJ4j8Sd3Ozn/vPPTIctpo/8yeHLBBm
+	yCAB03QtAQyUTzcDVEY3RR9cUjdk6Zwl/tUi8gWMIPjYr1VqQWKv6MEA
+X-Gm-Gg: AZFdTZcnunAIoBi7cT9cMXXl56Qz8GEtyJ7Tj9I3BkLVVzikhbnvFRq0pu8fQpZ3nBh
+	EG05kE/E9HZLU84///xpHIvcg1dAfjrKLNmlAzs1pDP7dQTQG91m48kaK48ock7fnepPewOh1TI
+	r8TgoaPdgU3zgKsttUn2ESbzrZRLt4++jGhuJkc7xW5JcK3NwmVmtDkkgXshd8GGfSSPvZ00Ho8
+	MRZnGf58PdGee8dXv8DA4l1UeqtgWNHIvT2hfjbK9rruz1ra9oXgpfdDP4bchtPIYA9tqzbcgwD
+	Jq1729TkmK3iI8yqUlHYG8mr8rCpWkrPbaRXGmWnTTcArskjyUs6rGzRSNgXa4t0UH8VCQn+rnq
+	5owg7mEClt8LOU6MnE/QHoLeP+Zrl5I5WBjlwPUIKZIkik4/1/bR7lwI2TGXxo0eggv3O+CAhqu
+	l4e5E/sDMF4H40W/CdPf5/2of247pd8YRCjheIJ/OVlfSlCbDgVqomU89Z5y8r56DKmTSE6uoQ5
+	7gxunZx7606W0sXQEJZRUs6yw/ZlL1omwt0IhKyE6Zpebq5jTvEqHp000Ci/y9NmayqAunkJ3/Q
+	nNK7nrTajRZnLgs+JnhqMU6zWGCcAZ1Fc1Fcb4ID15b5Rvp+JjRjwt3KlmXBxguWBpuIPBg0sLT
+	+/meu7RV/3+hyvLC90/CgqrMtaWV65WA=
+X-Received: by 2002:a05:600c:4f06:b0:4bc:67b9:d1f1 with SMTP id 5b1f17b1804b1-4bdcf8beb44mr287128605e9.7.1798408963716;
         Sun, 27 Dec 2026 14:02:43 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm249213425e9.9.2026.12.27.14.02.42
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm249213425e9.9.2026.12.27.14.02.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:02:42 -0800 (PST)
+        Sun, 27 Dec 2026 14:02:43 -0800 (PST)
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: Darren Horrocks <killallthehumans@gmail.com>,
 	linux-hwmon@vger.kernel.org
-Subject: [PATCH 8/9] hwmon: (tc654) Convert to hwmon_device_register_with_info()
-Date: Sun, 27 Dec 2026 22:02:35 +0000
-Message-ID: <20261227220236.12980-9-killallthehumans@gmail.com>
+Subject: [PATCH 9/9] hwmon: (stts751) Convert to hwmon_device_register_with_info()
+Date: Sun, 27 Dec 2026 22:02:36 +0000
+Message-ID: <20261227220236.12980-10-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261227220236.12980-1-killallthehumans@gmail.com>
 References: <20261227220236.12980-1-killallthehumans@gmail.com>
@@ -100,460 +100,443 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register the fan and pwm attributes through the
+Register the temperature attributes and update_interval through the
 hwmon_device_register_with_info() API instead of the driver's own sysfs
 attributes.
 
 The hwmon core serializes the read and write callbacks, which covers
-what the driver's own mutex protected. The cooling device callbacks do
-not go through the hwmon core, so take its lock there with
-guard(hwmon_lock) and drop the mutex. This also covers the time between
-the cache update and the pwm write in tc654_set_cur_state(), where the
-mutex was released.
+what the driver's own mutex protected. The SMBus alert handler does not
+go through the hwmon core, so take its lock there with guard(hwmon_lock)
+and drop the mutex. The I2C core calls the handler with the device lock
+held and only while the driver is bound, so the hwmon device exists
+whenever it runs.
 
-The attribute names, permissions and values do not change. The hwmon
-core parses values with kstrtol(), where the driver used kstrtoul() and
-returned -EINVAL for every error: negative values are still rejected
-with -EINVAL, but values above LONG_MAX now return -ERANGE. For the fan
-minimums, values up to ULONG_MAX were clamped before.
+The attribute names, permissions and values do not change. The driver
+returned -EINVAL for every parse error. The hwmon core returns -ERANGE
+for values that do not fit into a long. This includes update_interval
+values from LONG_MAX + 1 to ULONG_MAX, which were accepted before.
 
 Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
 ---
 
 Notes:
-    Not tested on real hardware, I don't have a TC654 or TC655.
+    Not tested on real hardware, I don't have an STTS751.
     
     Tested in QEMU with i2c-stub:
     
-    - module-test.sh tc654 passes before and after this patch. I wrote a
+    - module-test.sh stts751 passes before and after this patch. I wrote a
       script for it:
       https://github.com/groeck/module-tests/pull/4
     
     - I also dumped every attribute before and after the patch and wrote a
       set of values to each writable one. The only differences are writes
-      above LONG_MAX, which now return -ERANGE as described above. Setting
-      the cooling device state gives identical results too.
+      above LONG_MAX, which now return -ERANGE as described above.
+    
+    - i2c-stub cannot raise an SMBus alert, so I called the alert handler
+      from a test build. The alarms and log messages are identical.
 
- drivers/hwmon/tc654.c | 396 +++++++++++++++++++-----------------------
- 1 file changed, 181 insertions(+), 215 deletions(-)
+ drivers/hwmon/stts751.c | 343 +++++++++++++++++-----------------------
+ 1 file changed, 147 insertions(+), 196 deletions(-)
 
-diff --git a/drivers/hwmon/tc654.c b/drivers/hwmon/tc654.c
-index dea26ebe3c..5c3ae25731 100644
---- a/drivers/hwmon/tc654.c
-+++ b/drivers/hwmon/tc654.c
-@@ -8,12 +8,10 @@
+diff --git a/drivers/hwmon/stts751.c b/drivers/hwmon/stts751.c
+index 7055102750..74b09f61ea 100644
+--- a/drivers/hwmon/stts751.c
++++ b/drivers/hwmon/stts751.c
+@@ -14,13 +14,11 @@
  #include <linux/bitops.h>
  #include <linux/err.h>
  #include <linux/hwmon.h>
 -#include <linux/hwmon-sysfs.h>
  #include <linux/i2c.h>
  #include <linux/init.h>
- #include <linux/jiffies.h>
+ #include <linux/interrupt.h>
+ #include <linux/ktime.h>
  #include <linux/module.h>
 -#include <linux/mutex.h>
+ #include <linux/property.h>
  #include <linux/slab.h>
- #include <linux/thermal.h>
- #include <linux/util_macros.h>
-@@ -59,9 +57,6 @@ enum tc654_regs {
- struct tc654_data {
+ #include <linux/sysfs.h>
+@@ -85,7 +83,6 @@ MODULE_DEVICE_TABLE(of, stts751_of_match);
+ struct stts751_priv {
+ 	struct device *dev;
  	struct i2c_client *client;
+-	struct mutex access_lock;
+ 	u8 interval;
+ 	int res;
+ 	int event_max, event_min;
+@@ -317,7 +314,8 @@ static void stts751_alert(struct i2c_client *client,
  
--	/* update mutex */
--	struct mutex update_lock;
+ 	dev_dbg(&client->dev, "alert!");
+ 
+-	mutex_lock(&priv->access_lock);
++	guard(hwmon_lock)(priv->dev);
++
+ 	ret = stts751_update_alert(priv);
+ 	if (ret < 0) {
+ 		/* default to worst case */
+@@ -348,8 +346,6 @@ static void stts751_alert(struct i2c_client *client,
+ 
+ 	if (priv->min_alert || priv->max_alert)
+ 		kobject_uevent(&priv->dev->kobj, KOBJ_CHANGE);
 -
- 	/* tc654 register cache */
- 	bool valid;
- 	u64 last_updated;	/* in jiffies */
-@@ -131,170 +126,140 @@ struct tc654_data {
- };
+-	mutex_unlock(&priv->access_lock);
+ }
  
- /* helper to grab and cache data, at most one time per second */
--static struct tc654_data *tc654_update_client(struct device *dev)
-+static int tc654_update_client(struct tc654_data *data)
+ static int stts751_update(struct stts751_priv *priv)
+@@ -374,79 +370,78 @@ static int stts751_update(struct stts751_priv *priv)
+ 	return 0;
+ }
+ 
+-static ssize_t max_alarm_show(struct device *dev,
+-			      struct device_attribute *attr, char *buf)
+-{
+-	int ret;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	mutex_lock(&priv->access_lock);
+-	ret = stts751_update(priv);
+-	if (!ret)
+-		priv->notify_max = true;
+-	mutex_unlock(&priv->access_lock);
+-	if (ret < 0)
+-		return ret;
+-
+-	return sysfs_emit(buf, "%d\n", priv->max_alert);
+-}
+-
+-static ssize_t min_alarm_show(struct device *dev,
+-			      struct device_attribute *attr, char *buf)
++static int stts751_read_temp(struct stts751_priv *priv, u32 attr, long *val)
  {
--	struct tc654_data *data = dev_get_drvdata(dev);
- 	struct i2c_client *client = data->client;
--	int ret = 0;
-+	int ret;
- 
--	mutex_lock(&data->update_lock);
- 	if (time_before64(get_jiffies_64(),
- 			  data->last_updated + TC654_UPDATE_INTERVAL) &&
- 	    likely(data->valid))
--		goto out;
-+		return 0;
- 
- 	ret = i2c_smbus_read_byte_data(client, TC654_REG_RPM(0));
- 	if (ret < 0)
--		goto out;
-+		return ret;
- 	data->rpm_output[0] = ret;
- 
- 	ret = i2c_smbus_read_byte_data(client, TC654_REG_RPM(1));
- 	if (ret < 0)
--		goto out;
-+		return ret;
- 	data->rpm_output[1] = ret;
- 
- 	ret = i2c_smbus_read_byte_data(client, TC654_REG_FAN_FAULT(0));
- 	if (ret < 0)
--		goto out;
-+		return ret;
- 	data->fan_fault[0] = ret;
- 
- 	ret = i2c_smbus_read_byte_data(client, TC654_REG_FAN_FAULT(1));
- 	if (ret < 0)
--		goto out;
-+		return ret;
- 	data->fan_fault[1] = ret;
- 
- 	ret = i2c_smbus_read_byte_data(client, TC654_REG_CONFIG);
- 	if (ret < 0)
--		goto out;
-+		return ret;
- 	data->config = ret;
- 
- 	ret = i2c_smbus_read_byte_data(client, TC654_REG_STATUS);
- 	if (ret < 0)
--		goto out;
-+		return ret;
- 	data->status = ret;
- 
- 	ret = i2c_smbus_read_byte_data(client, TC654_REG_DUTY_CYCLE);
- 	if (ret < 0)
--		goto out;
-+		return ret;
- 	data->duty_cycle = ret & 0x0f;
- 
- 	data->last_updated = get_jiffies_64();
- 	data->valid = true;
--out:
--	mutex_unlock(&data->update_lock);
- 
--	if (ret < 0)		/* upon error, encode it in return value */
--		data = ERR_PTR(ret);
+ 	int ret;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--	return data;
+-	mutex_lock(&priv->access_lock);
+-	ret = stts751_update(priv);
+-	if (!ret)
+-		priv->notify_min = true;
+-	mutex_unlock(&priv->access_lock);
+-	if (ret < 0)
+-		return ret;
+-
+-	return sysfs_emit(buf, "%d\n", priv->min_alert);
+-}
+ 
+-static ssize_t input_show(struct device *dev, struct device_attribute *attr,
+-			  char *buf)
+-{
+-	int ret;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
++	switch (attr) {
++	case hwmon_temp_min:
++		*val = priv->event_min;
++		return 0;
++	case hwmon_temp_max:
++		*val = priv->event_max;
++		return 0;
++	case hwmon_temp_crit:
++		*val = priv->therm;
++		return 0;
++	case hwmon_temp_crit_hyst:
++		*val = priv->hyst;
++		return 0;
++	default:
++		break;
++	}
+ 
+-	mutex_lock(&priv->access_lock);
+ 	ret = stts751_update(priv);
+-	mutex_unlock(&priv->access_lock);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	return sysfs_emit(buf, "%d\n", priv->temp);
++	switch (attr) {
++	case hwmon_temp_input:
++		*val = priv->temp;
++		return 0;
++	case hwmon_temp_min_alarm:
++		priv->notify_min = true;
++		*val = priv->min_alert;
++		return 0;
++	case hwmon_temp_max_alarm:
++		priv->notify_max = true;
++		*val = priv->max_alert;
++		return 0;
++	case hwmon_temp_crit_alarm:
++		*val = priv->therm_trip;
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
+ }
+ 
+-static ssize_t therm_show(struct device *dev, struct device_attribute *attr,
+-			  char *buf)
++static int stts751_read(struct device *dev, enum hwmon_sensor_types type,
++			u32 attr, int channel, long *val)
+ {
+ 	struct stts751_priv *priv = dev_get_drvdata(dev);
+ 
+-	return sysfs_emit(buf, "%d\n", priv->therm);
++	switch (type) {
++	case hwmon_chip:
++		if (attr != hwmon_chip_update_interval)
++			return -EOPNOTSUPP;
++		*val = stts751_intervals[priv->interval];
++		return 0;
++	case hwmon_temp:
++		return stts751_read_temp(priv, attr, val);
++	default:
++		return -EOPNOTSUPP;
++	}
+ }
+ 
+-static ssize_t therm_store(struct device *dev, struct device_attribute *attr,
+-			   const char *buf, size_t count)
++static int stts751_write_therm(struct stts751_priv *priv, long temp)
+ {
+ 	int ret;
+-	long temp;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	if (kstrtol(buf, 10, &temp) < 0)
+-		return -EINVAL;
+ 
+ 	/* HW works in range -64C to +127.937C */
+ 	temp = clamp_val(temp, -64000, 127937);
+-	mutex_lock(&priv->access_lock);
+ 	ret = stts751_set_temp_reg8(priv, temp, STTS751_REG_TLIM);
+ 	if (ret)
+-		goto exit;
++		return ret;
+ 
+ 	dev_dbg(&priv->client->dev, "setting therm %ld", temp);
+ 
+@@ -457,160 +452,67 @@ static ssize_t therm_store(struct device *dev, struct device_attribute *attr,
+ 	priv->hyst = temp - (priv->therm - priv->hyst);
+ 	priv->therm = temp;
+ 
+-exit:
+-	mutex_unlock(&priv->access_lock);
+-	if (ret)
+-		return ret;
+-
+-	return count;
+-}
+-
+-static ssize_t hyst_show(struct device *dev, struct device_attribute *attr,
+-			 char *buf)
+-{
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	return sysfs_emit(buf, "%d\n", priv->hyst);
 +	return 0;
  }
  
--/*
-- * sysfs attributes
-- */
+-static ssize_t hyst_store(struct device *dev, struct device_attribute *attr,
+-			  const char *buf, size_t count)
++static int stts751_write_hyst(struct stts751_priv *priv, long temp)
+ {
+-	int ret;
+-	long temp;
 -
--static ssize_t fan_show(struct device *dev, struct device_attribute *da,
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	if (kstrtol(buf, 10, &temp) < 0)
+-		return -EINVAL;
+-
+-	mutex_lock(&priv->access_lock);
+ 	/* HW works in range -64C to +127.937C */
+ 	temp = clamp_val(temp, -64000, priv->therm);
+ 	priv->hyst = temp;
+ 	dev_dbg(&priv->client->dev, "setting hyst %ld", temp);
+ 	temp = priv->therm - temp;
+-	ret = stts751_set_temp_reg8(priv, temp, STTS751_REG_HYST);
+-	mutex_unlock(&priv->access_lock);
+-	if (ret)
+-		return ret;
+-
+-	return count;
++	return stts751_set_temp_reg8(priv, temp, STTS751_REG_HYST);
+ }
+ 
+-static ssize_t therm_trip_show(struct device *dev,
+-			       struct device_attribute *attr, char *buf)
++static int stts751_write_max(struct stts751_priv *priv, long temp)
+ {
+ 	int ret;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	mutex_lock(&priv->access_lock);
+-	ret = stts751_update(priv);
+-	mutex_unlock(&priv->access_lock);
+-	if (ret < 0)
+-		return ret;
+-
+-	return sysfs_emit(buf, "%d\n", priv->therm_trip);
+-}
+ 
+-static ssize_t max_show(struct device *dev, struct device_attribute *attr,
 -			char *buf)
 -{
--	int nr = to_sensor_dev_attr(da)->index;
--	struct tc654_data *data = tc654_update_client(dev);
--	int val;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--	if (IS_ERR(data))
--		return PTR_ERR(data);
-+static const u8 TC654_FAN_PULSE_SHIFT[] = { 1, 3 };
- 
--	if (data->config & TC654_REG_CONFIG_RES)
--		val = data->rpm_output[nr] * TC654_HIGH_RPM_RESOLUTION;
--	else
--		val = data->rpm_output[nr] * TC654_LOW_RPM_RESOLUTION;
-+static const int tc654_pwm_map[16] = { 77,  88, 102, 112, 124, 136, 148, 160,
-+				      172, 184, 196, 207, 219, 231, 243, 255};
- 
--	return sprintf(buf, "%d\n", val);
-+static int tc654_read_fan(struct tc654_data *data, u32 attr, int nr, long *val)
-+{
-+	switch (attr) {
-+	case hwmon_fan_input:
-+		if (data->config & TC654_REG_CONFIG_RES)
-+			*val = data->rpm_output[nr] * TC654_HIGH_RPM_RESOLUTION;
-+		else
-+			*val = data->rpm_output[nr] * TC654_LOW_RPM_RESOLUTION;
-+		return 0;
-+	case hwmon_fan_min:
-+		*val = TC654_FAN_FAULT_FROM_REG(data->fan_fault[nr]);
-+		return 0;
-+	case hwmon_fan_alarm:
-+		if (nr == 0)
-+			*val = !!(data->status & TC654_REG_STATUS_F1F);
-+		else
-+			*val = !!(data->status & TC654_REG_STATUS_F2F);
-+		return 0;
-+	case hwmon_fan_pulses:
-+		*val = BIT((data->config >> TC654_FAN_PULSE_SHIFT[nr]) & 0x03);
-+		return 0;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
- }
- 
--static ssize_t fan_min_show(struct device *dev, struct device_attribute *da,
--			    char *buf)
-+static int tc654_read_pwm(struct tc654_data *data, u32 attr, long *val)
- {
--	int nr = to_sensor_dev_attr(da)->index;
--	struct tc654_data *data = tc654_update_client(dev);
--
--	if (IS_ERR(data))
--		return PTR_ERR(data);
--
--	return sprintf(buf, "%d\n",
--		       TC654_FAN_FAULT_FROM_REG(data->fan_fault[nr]));
-+	switch (attr) {
-+	case hwmon_pwm_input:
-+		if (data->config & TC654_REG_CONFIG_SDM)
-+			*val = 0;
-+		else
-+			*val = tc654_pwm_map[data->duty_cycle];
-+		return 0;
-+	case hwmon_pwm_mode:
-+		*val = !!(data->config & TC654_REG_CONFIG_DUTYC);
-+		return 0;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
- }
- 
--static ssize_t fan_min_store(struct device *dev, struct device_attribute *da,
--			     const char *buf, size_t count)
-+static int tc654_read(struct device *dev, enum hwmon_sensor_types type,
-+		      u32 attr, int channel, long *val)
- {
--	int nr = to_sensor_dev_attr(da)->index;
- 	struct tc654_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
--	unsigned long val;
- 	int ret;
- 
--	if (kstrtoul(buf, 10, &val))
--		return -EINVAL;
--
--	val = clamp_val(val, 0, 12750);
--
--	mutex_lock(&data->update_lock);
--
--	data->fan_fault[nr] = TC654_FAN_FAULT_TO_REG(val);
--	ret = i2c_smbus_write_byte_data(client, TC654_REG_FAN_FAULT(nr),
--					data->fan_fault[nr]);
--
--	mutex_unlock(&data->update_lock);
--	return ret < 0 ? ret : count;
+-	return sysfs_emit(buf, "%d\n", priv->event_max);
 -}
 -
--static ssize_t fan_alarm_show(struct device *dev, struct device_attribute *da,
--			      char *buf)
+-static ssize_t max_store(struct device *dev, struct device_attribute *attr,
+-			 const char *buf, size_t count)
 -{
--	int nr = to_sensor_dev_attr(da)->index;
--	struct tc654_data *data = tc654_update_client(dev);
--	int val;
+-	int ret;
+-	long temp;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--	if (IS_ERR(data))
--		return PTR_ERR(data);
+-	if (kstrtol(buf, 10, &temp) < 0)
+-		return -EINVAL;
 -
--	if (nr == 0)
--		val = !!(data->status & TC654_REG_STATUS_F1F);
--	else
--		val = !!(data->status & TC654_REG_STATUS_F2F);
-+	ret = tc654_update_client(data);
-+	if (ret < 0)
+-	mutex_lock(&priv->access_lock);
+ 	/* HW works in range -64C to +127.937C */
+ 	temp = clamp_val(temp, priv->event_min, 127937);
+ 	ret = stts751_set_temp_reg16(priv, temp,
+ 				     STTS751_REG_HLIM_H, STTS751_REG_HLIM_L);
+ 	if (ret)
+-		goto exit;
 +		return ret;
  
--	return sprintf(buf, "%d\n", val);
-+	switch (type) {
-+	case hwmon_fan:
-+		return tc654_read_fan(data, attr, channel, val);
-+	case hwmon_pwm:
-+		return tc654_read_pwm(data, attr, val);
-+	default:
-+		return -EOPNOTSUPP;
-+	}
+ 	dev_dbg(&priv->client->dev, "setting event max %ld", temp);
+ 	priv->event_max = temp;
+-	ret = count;
+-exit:
+-	mutex_unlock(&priv->access_lock);
+-	return ret;
+-}
+-
+-static ssize_t min_show(struct device *dev, struct device_attribute *attr,
+-			char *buf)
+-{
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	return sysfs_emit(buf, "%d\n", priv->event_min);
++	return 0;
  }
  
--static const u8 TC654_FAN_PULSE_SHIFT[] = { 1, 3 };
--
--static ssize_t fan_pulses_show(struct device *dev,
--			       struct device_attribute *da, char *buf)
-+static int tc654_write_fan_min(struct tc654_data *data, int nr, long val)
+-static ssize_t min_store(struct device *dev, struct device_attribute *attr,
+-			 const char *buf, size_t count)
++static int stts751_write_min(struct stts751_priv *priv, long temp)
  {
--	int nr = to_sensor_dev_attr(da)->index;
--	struct tc654_data *data = tc654_update_client(dev);
--	u8 val;
-+	if (val < 0)
-+		return -EINVAL;
+ 	int ret;
+-	long temp;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
  
--	if (IS_ERR(data))
--		return PTR_ERR(data);
-+	val = clamp_val(val, 0, 12750);
- 
--	val = BIT((data->config >> TC654_FAN_PULSE_SHIFT[nr]) & 0x03);
--	return sprintf(buf, "%d\n", val);
-+	data->fan_fault[nr] = TC654_FAN_FAULT_TO_REG(val);
-+	return i2c_smbus_write_byte_data(data->client, TC654_REG_FAN_FAULT(nr),
-+					 data->fan_fault[nr]);
- }
- 
--static ssize_t fan_pulses_store(struct device *dev,
--				struct device_attribute *da, const char *buf,
--				size_t count)
-+static int tc654_write_fan_pulses(struct tc654_data *data, int nr, long val)
- {
--	int nr = to_sensor_dev_attr(da)->index;
--	struct tc654_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
- 	u8 config;
--	unsigned long val;
--	int ret;
--
--	if (kstrtoul(buf, 10, &val))
+-	if (kstrtol(buf, 10, &temp) < 0)
 -		return -EINVAL;
+-
+-	mutex_lock(&priv->access_lock);
+ 	/* HW works in range -64C to +127.937C */
+ 	temp = clamp_val(temp, -64000, priv->event_max);
+ 	ret = stts751_set_temp_reg16(priv, temp,
+ 				     STTS751_REG_LLIM_H, STTS751_REG_LLIM_L);
+ 	if (ret)
+-		goto exit;
++		return ret;
  
- 	switch (val) {
- 	case 1:
-@@ -313,72 +278,24 @@ static ssize_t fan_pulses_store(struct device *dev,
+ 	dev_dbg(&priv->client->dev, "setting event min %ld", temp);
+ 	priv->event_min = temp;
+-	ret = count;
+-exit:
+-	mutex_unlock(&priv->access_lock);
+-	return ret;
+-}
+-
+-static ssize_t interval_show(struct device *dev,
+-			     struct device_attribute *attr, char *buf)
+-{
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	return sysfs_emit(buf, "%d\n",
+-			  stts751_intervals[priv->interval]);
++	return 0;
+ }
+ 
+-static ssize_t interval_store(struct device *dev,
+-			      struct device_attribute *attr, const char *buf,
+-			      size_t count)
++static int stts751_write_interval(struct stts751_priv *priv, long val)
+ {
+-	unsigned long val;
+ 	int idx;
+-	int ret = count;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
++	int ret;
+ 
+-	if (kstrtoul(buf, 10, &val) < 0)
++	if (val < 0)
  		return -EINVAL;
+ 
+ 	idx = find_closest_descending(val, stts751_intervals,
+ 				      ARRAY_SIZE(stts751_intervals));
+ 
+-	dev_dbg(&priv->client->dev, "setting interval. req:%lu, idx: %d, val: %d",
++	dev_dbg(&priv->client->dev, "setting interval. req:%ld, idx: %d, val: %d",
+ 		val, idx, stts751_intervals[idx]);
+ 
+-	mutex_lock(&priv->access_lock);
+ 	if (priv->interval == idx)
+-		goto exit;
++		return 0;
+ 
+ 	/*
+ 	 * In early development stages I've become suspicious about the chip
+@@ -626,25 +528,77 @@ static ssize_t interval_store(struct device *dev,
+ 		priv->interval = idx;
+ 		ret = stts751_adjust_resolution(priv);
+ 		if (ret)
+-			goto exit;
++			return ret;
  	}
  
--	mutex_lock(&data->update_lock);
--
- 	data->config &= ~(0x03 << TC654_FAN_PULSE_SHIFT[nr]);
- 	data->config |= (config << TC654_FAN_PULSE_SHIFT[nr]);
--	ret = i2c_smbus_write_byte_data(client, TC654_REG_CONFIG, data->config);
--
--	mutex_unlock(&data->update_lock);
--	return ret < 0 ? ret : count;
--}
--
--static ssize_t pwm_mode_show(struct device *dev, struct device_attribute *da,
--			     char *buf)
--{
--	struct tc654_data *data = tc654_update_client(dev);
--
--	if (IS_ERR(data))
--		return PTR_ERR(data);
--
--	return sprintf(buf, "%d\n", !!(data->config & TC654_REG_CONFIG_DUTYC));
-+	return i2c_smbus_write_byte_data(data->client, TC654_REG_CONFIG,
-+					 data->config);
- }
- 
--static ssize_t pwm_mode_store(struct device *dev, struct device_attribute *da,
--			      const char *buf, size_t count)
-+static int tc654_write_pwm_mode(struct tc654_data *data, long val)
- {
--	struct tc654_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
--	unsigned long val;
--	int ret;
--
--	if (kstrtoul(buf, 10, &val))
--		return -EINVAL;
--
- 	if (val != 0 && val != 1)
- 		return -EINVAL;
- 
--	mutex_lock(&data->update_lock);
--
- 	if (val)
- 		data->config |= TC654_REG_CONFIG_DUTYC;
- 	else
- 		data->config &= ~TC654_REG_CONFIG_DUTYC;
- 
--	ret = i2c_smbus_write_byte_data(client, TC654_REG_CONFIG, data->config);
--
--	mutex_unlock(&data->update_lock);
--	return ret < 0 ? ret : count;
--}
--
--static const int tc654_pwm_map[16] = { 77,  88, 102, 112, 124, 136, 148, 160,
--				      172, 184, 196, 207, 219, 231, 243, 255};
--
--static ssize_t pwm_show(struct device *dev, struct device_attribute *da,
--			char *buf)
--{
--	struct tc654_data *data = tc654_update_client(dev);
--	int pwm;
--
--	if (IS_ERR(data))
--		return PTR_ERR(data);
--
--	if (data->config & TC654_REG_CONFIG_SDM)
--		pwm = 0;
--	else
--		pwm = tc654_pwm_map[data->duty_cycle];
--
--	return sprintf(buf, "%d\n", pwm);
-+	return i2c_smbus_write_byte_data(data->client, TC654_REG_CONFIG,
-+					 data->config);
- }
- 
- static int _set_pwm(struct tc654_data *data, unsigned long val)
-@@ -386,8 +303,6 @@ static int _set_pwm(struct tc654_data *data, unsigned long val)
- 	struct i2c_client *client = data->client;
- 	int ret;
- 
--	mutex_lock(&data->update_lock);
--
- 	if (val == 0) {
- 		data->config |= TC654_REG_CONFIG_SDM;
- 		data->duty_cycle = 0;
-@@ -398,61 +313,99 @@ static int _set_pwm(struct tc654_data *data, unsigned long val)
- 
- 	ret = i2c_smbus_write_byte_data(client, TC654_REG_CONFIG, data->config);
- 	if (ret < 0)
--		goto out;
--
--	ret = i2c_smbus_write_byte_data(client, TC654_REG_DUTY_CYCLE,
--					data->duty_cycle);
+ 	ret = i2c_smbus_write_byte_data(priv->client, STTS751_REG_RATE, idx);
+ 	if (ret)
+-		goto exit;
 +		return ret;
+ 	/* slow down: modify convrate, then raise resolution */
+ 	if (priv->interval != idx) {
+ 		dev_dbg(&priv->client->dev, "modify convrate, then raise resolution");
+ 		priv->interval = idx;
+ 		ret = stts751_adjust_resolution(priv);
+ 		if (ret)
+-			goto exit;
++			return ret;
+ 	}
+-	ret = count;
+-exit:
+-	mutex_unlock(&priv->access_lock);
  
--out:
--	mutex_unlock(&data->update_lock);
 -	return ret;
-+	return i2c_smbus_write_byte_data(client, TC654_REG_DUTY_CYCLE,
-+					 data->duty_cycle);
- }
- 
--static ssize_t pwm_store(struct device *dev, struct device_attribute *da,
--			 const char *buf, size_t count)
-+static int tc654_write_pwm(struct tc654_data *data, long val)
- {
--	struct tc654_data *data = dev_get_drvdata(dev);
--	unsigned long val;
--	int ret;
--
--	if (kstrtoul(buf, 10, &val))
--		return -EINVAL;
--	if (val > 255)
-+	if (val < 0 || val > 255)
- 		return -EINVAL;
- 	if (val > 0)
- 		val = find_closest(val, tc654_pwm_map, ARRAY_SIZE(tc654_pwm_map)) + 1;
- 
--	ret = _set_pwm(data, val);
--	return ret < 0 ? ret : count;
-+	return _set_pwm(data, val);
++	return 0;
 +}
 +
-+static int tc654_write(struct device *dev, enum hwmon_sensor_types type,
-+		       u32 attr, int channel, long val)
++static int stts751_write(struct device *dev, enum hwmon_sensor_types type,
++			 u32 attr, int channel, long val)
 +{
-+	struct tc654_data *data = dev_get_drvdata(dev);
++	struct stts751_priv *priv = dev_get_drvdata(dev);
 +
 +	switch (type) {
-+	case hwmon_fan:
-+		switch (attr) {
-+		case hwmon_fan_min:
-+			return tc654_write_fan_min(data, channel, val);
-+		case hwmon_fan_pulses:
-+			return tc654_write_fan_pulses(data, channel, val);
-+		default:
++	case hwmon_chip:
++		if (attr != hwmon_chip_update_interval)
 +			return -EOPNOTSUPP;
-+		}
-+	case hwmon_pwm:
++		return stts751_write_interval(priv, val);
++	case hwmon_temp:
 +		switch (attr) {
-+		case hwmon_pwm_input:
-+			return tc654_write_pwm(data, val);
-+		case hwmon_pwm_mode:
-+			return tc654_write_pwm_mode(data, val);
++		case hwmon_temp_min:
++			return stts751_write_min(priv, val);
++		case hwmon_temp_max:
++			return stts751_write_max(priv, val);
++		case hwmon_temp_crit:
++			return stts751_write_therm(priv, val);
++		case hwmon_temp_crit_hyst:
++			return stts751_write_hyst(priv, val);
 +		default:
 +			return -EOPNOTSUPP;
 +		}
@@ -562,25 +545,24 @@ index dea26ebe3c..5c3ae25731 100644
 +	}
 +}
 +
-+static umode_t tc654_is_visible(const void *data, enum hwmon_sensor_types type,
-+				u32 attr, int channel)
++static umode_t stts751_is_visible(const void *data,
++				  enum hwmon_sensor_types type,
++				  u32 attr, int channel)
 +{
 +	switch (type) {
-+	case hwmon_fan:
++	case hwmon_chip:
++		return attr == hwmon_chip_update_interval ? 0644 : 0;
++	case hwmon_temp:
 +		switch (attr) {
-+		case hwmon_fan_input:
-+		case hwmon_fan_alarm:
++		case hwmon_temp_input:
++		case hwmon_temp_min_alarm:
++		case hwmon_temp_max_alarm:
++		case hwmon_temp_crit_alarm:
 +			return 0444;
-+		case hwmon_fan_min:
-+		case hwmon_fan_pulses:
-+			return 0644;
-+		default:
-+			return 0;
-+		}
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+		case hwmon_pwm_mode:
++		case hwmon_temp_min:
++		case hwmon_temp_max:
++		case hwmon_temp_crit:
++		case hwmon_temp_crit_hyst:
 +			return 0644;
 +		default:
 +			return 0;
@@ -590,122 +572,76 @@ index dea26ebe3c..5c3ae25731 100644
 +	}
  }
  
--static SENSOR_DEVICE_ATTR_RO(fan1_input, fan, 0);
--static SENSOR_DEVICE_ATTR_RO(fan2_input, fan, 1);
--static SENSOR_DEVICE_ATTR_RW(fan1_min, fan_min, 0);
--static SENSOR_DEVICE_ATTR_RW(fan2_min, fan_min, 1);
--static SENSOR_DEVICE_ATTR_RO(fan1_alarm, fan_alarm, 0);
--static SENSOR_DEVICE_ATTR_RO(fan2_alarm, fan_alarm, 1);
--static SENSOR_DEVICE_ATTR_RW(fan1_pulses, fan_pulses, 0);
--static SENSOR_DEVICE_ATTR_RW(fan2_pulses, fan_pulses, 1);
--static SENSOR_DEVICE_ATTR_RW(pwm1_mode, pwm_mode, 0);
--static SENSOR_DEVICE_ATTR_RW(pwm1, pwm, 0);
+ static int stts751_detect(struct i2c_client *new_client,
+@@ -739,29 +693,26 @@ static int stts751_read_chip_config(struct stts751_priv *priv)
+ 	return 0;
+ }
+ 
+-static SENSOR_DEVICE_ATTR_RO(temp1_input, input, 0);
+-static SENSOR_DEVICE_ATTR_RW(temp1_min, min, 0);
+-static SENSOR_DEVICE_ATTR_RW(temp1_max, max, 0);
+-static SENSOR_DEVICE_ATTR_RO(temp1_min_alarm, min_alarm, 0);
+-static SENSOR_DEVICE_ATTR_RO(temp1_max_alarm, max_alarm, 0);
+-static SENSOR_DEVICE_ATTR_RW(temp1_crit, therm, 0);
+-static SENSOR_DEVICE_ATTR_RW(temp1_crit_hyst, hyst, 0);
+-static SENSOR_DEVICE_ATTR_RO(temp1_crit_alarm, therm_trip, 0);
+-static SENSOR_DEVICE_ATTR_RW(update_interval, interval, 0);
 -
--/* Driver data */
--static struct attribute *tc654_attrs[] = {
--	&sensor_dev_attr_fan1_input.dev_attr.attr,
--	&sensor_dev_attr_fan2_input.dev_attr.attr,
--	&sensor_dev_attr_fan1_min.dev_attr.attr,
--	&sensor_dev_attr_fan2_min.dev_attr.attr,
--	&sensor_dev_attr_fan1_alarm.dev_attr.attr,
--	&sensor_dev_attr_fan2_alarm.dev_attr.attr,
--	&sensor_dev_attr_fan1_pulses.dev_attr.attr,
--	&sensor_dev_attr_fan2_pulses.dev_attr.attr,
--	&sensor_dev_attr_pwm1_mode.dev_attr.attr,
--	&sensor_dev_attr_pwm1.dev_attr.attr,
-+static const struct hwmon_channel_info * const tc654_info[] = {
-+	HWMON_CHANNEL_INFO(fan,
-+			   HWMON_F_INPUT | HWMON_F_MIN | HWMON_F_ALARM |
-+			   HWMON_F_PULSES,
-+			   HWMON_F_INPUT | HWMON_F_MIN | HWMON_F_ALARM |
-+			   HWMON_F_PULSES),
-+	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT | HWMON_PWM_MODE),
+-static struct attribute *stts751_attrs[] = {
+-	&sensor_dev_attr_temp1_input.dev_attr.attr,
+-	&sensor_dev_attr_temp1_min.dev_attr.attr,
+-	&sensor_dev_attr_temp1_max.dev_attr.attr,
+-	&sensor_dev_attr_temp1_min_alarm.dev_attr.attr,
+-	&sensor_dev_attr_temp1_max_alarm.dev_attr.attr,
+-	&sensor_dev_attr_temp1_crit.dev_attr.attr,
+-	&sensor_dev_attr_temp1_crit_hyst.dev_attr.attr,
+-	&sensor_dev_attr_temp1_crit_alarm.dev_attr.attr,
+-	&sensor_dev_attr_update_interval.dev_attr.attr,
++static const struct hwmon_channel_info * const stts751_info[] = {
++	HWMON_CHANNEL_INFO(chip, HWMON_C_UPDATE_INTERVAL),
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX |
++			   HWMON_T_MIN_ALARM | HWMON_T_MAX_ALARM |
++			   HWMON_T_CRIT | HWMON_T_CRIT_HYST |
++			   HWMON_T_CRIT_ALARM),
  	NULL
  };
- 
--ATTRIBUTE_GROUPS(tc654);
-+static const struct hwmon_ops tc654_hwmon_ops = {
-+	.is_visible = tc654_is_visible,
-+	.read = tc654_read,
-+	.write = tc654_write,
+-ATTRIBUTE_GROUPS(stts751);
++
++static const struct hwmon_ops stts751_hwmon_ops = {
++	.is_visible = stts751_is_visible,
++	.read = stts751_read,
++	.write = stts751_write,
 +};
 +
-+static const struct hwmon_chip_info tc654_chip_info = {
-+	.ops = &tc654_hwmon_ops,
-+	.info = tc654_info,
++static const struct hwmon_chip_info stts751_chip_info = {
++	.ops = &stts751_hwmon_ops,
++	.info = stts751_info,
 +};
  
- /*
-  * thermal cooling device functions
-@@ -466,6 +419,9 @@ ATTRIBUTE_GROUPS(tc654);
-  * [...]
-  * State 15 = ~95% PWM | duty_cycle = 14
-  * State 16 = 100% PWM | duty_cycle = 15
-+ *
-+ * The thermal core calls these functions, so they have to take the hwmon
-+ * core's lock themselves. cdev->devdata is the hwmon device.
-  */
- #define TC654_MAX_COOLING_STATE	16
- 
-@@ -477,10 +433,15 @@ static int tc654_get_max_state(struct thermal_cooling_device *cdev, unsigned lon
- 
- static int tc654_get_cur_state(struct thermal_cooling_device *cdev, unsigned long *state)
+ static int stts751_probe(struct i2c_client *client)
  {
--	struct tc654_data *data = tc654_update_client(cdev->devdata);
-+	struct device *hwmon_dev = cdev->devdata;
-+	struct tc654_data *data = dev_get_drvdata(hwmon_dev);
-+	int ret;
+@@ -778,7 +729,6 @@ static int stts751_probe(struct i2c_client *client)
+ 	priv->notify_max = true;
+ 	priv->notify_min = true;
+ 	i2c_set_clientdata(client, priv);
+-	mutex_init(&priv->access_lock);
  
--	if (IS_ERR(data))
--		return PTR_ERR(data);
-+	guard(hwmon_lock)(hwmon_dev);
-+
-+	ret = tc654_update_client(data);
-+	if (ret < 0)
-+		return ret;
+ 	if (device_property_present(&client->dev,
+ 				    "smbus-timeout-disable")) {
+@@ -808,9 +758,10 @@ static int stts751_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return ret;
  
- 	if (data->config & TC654_REG_CONFIG_SDM)
- 		*state = 0;	/* FAN is off */
-@@ -492,10 +453,15 @@ static int tc654_get_cur_state(struct thermal_cooling_device *cdev, unsigned lon
- 
- static int tc654_set_cur_state(struct thermal_cooling_device *cdev, unsigned long state)
- {
--	struct tc654_data *data = tc654_update_client(cdev->devdata);
-+	struct device *hwmon_dev = cdev->devdata;
-+	struct tc654_data *data = dev_get_drvdata(hwmon_dev);
-+	int ret;
- 
--	if (IS_ERR(data))
--		return PTR_ERR(data);
-+	guard(hwmon_lock)(hwmon_dev);
-+
-+	ret = tc654_update_client(data);
-+	if (ret < 0)
-+		return ret;
- 
- 	return _set_pwm(data, clamp_val(state, 0, TC654_MAX_COOLING_STATE));
- }
-@@ -525,7 +491,6 @@ static int tc654_probe(struct i2c_client *client)
- 		return -ENOMEM;
- 
- 	data->client = client;
--	mutex_init(&data->update_lock);
- 
- 	ret = i2c_smbus_read_byte_data(client, TC654_REG_CONFIG);
- 	if (ret < 0)
-@@ -533,9 +498,10 @@ static int tc654_probe(struct i2c_client *client)
- 
- 	data->config = ret;
- 
--	hwmon_dev =
--	    devm_hwmon_device_register_with_groups(dev, client->name, data,
--						   tc654_groups);
-+	hwmon_dev = devm_hwmon_device_register_with_info(dev, client->name,
-+							 data,
-+							 &tc654_chip_info,
+-	priv->dev = devm_hwmon_device_register_with_groups(&client->dev,
+-							client->name, priv,
+-							stts751_groups);
++	priv->dev = devm_hwmon_device_register_with_info(&client->dev,
++							 client->name, priv,
++							 &stts751_chip_info,
 +							 NULL);
- 	if (IS_ERR(hwmon_dev))
- 		return PTR_ERR(hwmon_dev);
+ 	return PTR_ERR_OR_ZERO(priv->dev);
+ }
  
 -- 
 2.53.0
