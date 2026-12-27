@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798385278;
-	b=1Pu9cLITUCCcFWtsSOy3s/R1DIkbBR3eSlbTBX8PsLQlVddmhmw1c3wF3JlA4vY38k0D
-	 pGS8zl160zw6gV55ApcAN3HBz7JpGD94D3625r3XSW5MU163lU4pWdaqqw/uSBanlyGFq
-	 tDGB+JYt0aD8+E8l6WoqBaCdeMVPLEC2R8gvC+9tIiZLMHWh6z+yz3DAiLS25qvheECxJ
-	 G4mvXA3tSMDC3bHzgdAAGWt7hprELkDcHuzuxa5/1L3T4cvBHhbkCPYvqXuPAZPOWzOcB
-	 QDihJbmZPs+1I+sh3kx6XY1+X1maufTc3KU85GXfzF1gaAQUZVb2uiSqXil2twK3sjw==
+	t=1798385354;
+	b=OrD2YCWWG89ZmP9rc6mc78DpCzrHqTKQe2YOLEFjbq8iSiBGjJoylBk6VoTG+tawmngl
+	 oBelKudlYLEVl4vhqin0Uc2Lor7E/DCy5CdVmmWYLESrXCheyFlFdp1LeWPsnHIsmo3NX
+	 21rjOb2DsVUhmpp4VfZ6lzr1STecYS43SbrvDypUiRUb7UdQGx0inzvDuwKz48kLlb6ph
+	 UhoSzE1L44bO0dBd5ADGAdrFvQW59T8zh+QTqXILfqtweR04qGASju1+5oMlixaRypid8
+	 Jer+gFEP5n5sK9SJMQMO9yKPQARday2g2J5hltwIe0kwmRj4MInnfaW8A1oqR/pFv8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798385278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798385354;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aP2Pm5WAJMoCKug4Ov789iJY72Eicw0vF+Uj3mugoQc=;
-	b=aX0+l1DMJAYACB4EZpm1moeZdTzb9tsOIFvq/QYZ/77iizhle4lv1b+e9JYu5hE48vgf
-	 aj2koHuc1T21Rc/Np1jGQg9oXeFVHH3Vz0CBVBOE4Sx8SEkC+m+mqagx+ygmd4PgjDD4r
-	 JeBhQYd81rI80jp3/SnugxbBrpOhUMB4i3lFXw0OTK99Yjm6Tahgb/roZ+PtRJ92xQh9w
-	 c65Z/eZ3My06LcCoDx7XFItZVjNmsChFC8uEAFATqZUfnSMffcp4eLRnV9cDQcWIx5Lkj
-	 5bhVxNJyvtb70/D62sJn8OpakFnPm4xx+PWrdcRqHekacIi064hbIyS3+NPeBU1q53Q==
+	bh=Iw9bfwc1jmPQ9DcXAFiG03z5fDeQmTeBJWhDv2QTzdw=;
+	b=PKNxk9UCUuiyS675yEhBjv7fmlJQm8jIT+x/PInrAqis1DjIPLYAwBA1IKKXFGZhg7B2
+	 OKdbsv/iYmVH7OiAhkgSqw0+fS9AAeCAwKlwz0KfkQ00hmjO4D6NfPtLTldmXJNI0nLwp
+	 jQUHZkgv5eOsUz54coyvka6txGCfokYDLYedpT+sn8l1//o6tT7ehTHjik3L6rFx7w5zv
+	 8Cc6SYPyjojHiN4PI2MCZVGOy+FzK4U98DgDYapBol7poMeBYU9U6k7P4UD/vxWtv6W9+
+	 xv8vUOkI2MUbh1n4ZcnX9AFnXAD7rHL1rIpZfkptKbZYbA4+6Y77jFz3dSObZhYAFVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erLwIEy7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l65TbHAc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4747A606A31A
-	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 15:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14399606A31A
+	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 15:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erLwIEy7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65ED1F000DA;
-	Sun, 27 Dec 2026 15:27:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l65TbHAc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78FBC1F000D9;
+	Sun, 27 Dec 2026 15:29:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798385277;
-	bh=aP2Pm5WAJMoCKug4Ov789iJY72Eicw0vF+Uj3mugoQc=;
+	s=k20260515; t=1798385353;
+	bh=Iw9bfwc1jmPQ9DcXAFiG03z5fDeQmTeBJWhDv2QTzdw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=erLwIEy7oerRANyeJco0SzSHbDXRexDd4Iv9jFaZn8cPrThKjA8TBuzMSbBWhZXjT
-	 W9dmgAv36XjI1bjiO0JBy/Pv9KMM6OCLG9KTrSn/k27VxFkAiBjqZumD8Ow4daOEcN
-	 vHEiD1EyHXrJZtdj/+Sj0Qssmz+Tai0jm7oGUVLsIQfWRRk4Pisw602DEYrlGCzY0i
-	 JX8hjqNpHqD8rN0cKe03JmIUSEPeMG0HWjWn/15C2eqo66VL6zjlEw2Zjvy8SAOGmu
-	 c4/qt0ES04Uv7gv/+X9f2ds/FVTDZ3cNd+E+LI0on2vZSth4g1n1gi2XhrAsJ24q1M
-	 bnBCceXBB4bdQ==
-Message-ID: <sashiko-outbox-289640@kernel.org>
+	b=l65TbHAcG7MrxOJzqfI0YrbVRu2T9XSDvmTNg1fr5iUY7qZElI6lNF197lxFRsrf9
+	 K9irjYd2HNIU5pNyOeboUfX/387IjdPoGA88MaWZhQ3UyzebHvDssCpzE9DfjcrT9K
+	 JHvHCDp9UH9MIeW7gYAQtMnfIJV3KwU+cXOxplzdxwX73fMT7o04RFPTUFSeUO1enk
+	 TW6eO7RYflTT3cgQU/imvf/DNU5mHuwvXNnNvaMBoyn1gpHXurH6l4O4SxHJiTuCyY
+	 t4A7346u/xUiUxmOfLsUulvSP338UxiMIpQBJdvnKuBJgvfNrdXZ08aq6dhJw65t3y
+	 UE4/tPiVVL6TQ==
+Message-ID: <sashiko-outbox-289642@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] platform/lenovo: wmi-other: Add IDEA4003 to battery
- hook deconfliction list
+Subject: Re: [PATCH 1/6] platform/lenovo: Move Lenovo platform drivers out
+ of drivers/platform/x86
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Peter Favrholdt" <linux@how.dk>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261227-lenovo-arm64-83sr-v1-3-8e873b6646fc@how.dk>
+In-Reply-To: <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
 References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
- <20261227-lenovo-arm64-83sr-v1-3-8e873b6646fc@how.dk>
+ <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,50 +61,91 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:27:57 +0000
+Date: Sun, 27 Dec 2026 15:29:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] platform/lenovo: wmi-other: IDEA4003 deconfliction compiled
-  out on arm64
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] platform/lenovo: broken relative include in thinkpad_acpi.c
+- [High] platform/lenovo: broken relative include in
+  yoga-tab2-pro-1380-fastcharger.c
+- [Medium] platform/lenovo: SERIO_I8042 dependency blocks IDEAPAD_LAPTOP
+  on arm64
 --
 
-commit 2a845f3a439474664377fcca1c51334582dc9e3e
+commit 4a584dc6a4db4f3e4f884778a75f1062f1867d7e
 Author: Peter Favrholdt <linux@how.dk>
 
-platform/lenovo: wmi-other: Add IDEA4003 to battery hook deconfliction list
+platform/lenovo: Move Lenovo platform drivers out of drivers/platform/x86
 
-This commit adds the IDEA4003 ACPI HID alongside VPC2004 in
-lwmi_psy_deconflict_list[] so lenovo-wmi-other yields battery hook
-registration to ideapad-laptop on arm64 Lenovo laptops.
+This commit moves the Lenovo platform drivers from
+drivers/platform/x86/lenovo/ to drivers/platform/lenovo/ so the
+architecture-independent ACPI and WMI drivers can be built on arm64,
+while gating x86-specific drivers under X86_PLATFORM_DEVICES.
 
-> diff --git a/drivers/platform/lenovo/wmi-other.c b/drivers/platform/lenov=
-o/wmi-other.c
-> index a1ed4885bf23e..498be0a103b39 100644
-> --- a/drivers/platform/lenovo/wmi-other.c
-> +++ b/drivers/platform/lenovo/wmi-other.c
-> @@ -970,7 +970,7 @@ struct lwmi_psy_deconflict {
->  static const struct lwmi_psy_deconflict lwmi_psy_deconflict_list[] =3D {
->  #if IS_ENABLED(CONFIG_IDEAPAD_LAPTOP)
->  	{
-> -		.hids =3D LWMI_PSY_DECONFLICT_STRS("VPC2004"),
-> +		.hids =3D LWMI_PSY_DECONFLICT_STRS("VPC2004", "IDEA4003"),
->  		.methods =3D LWMI_PSY_DECONFLICT_STRS("GBMD", "SBMC"),
->  	},
->  #endif /* IS_ENABLED(CONFIG_IDEAPAD_LAPTOP) */
+[ ... ]
+
+> diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/lenov=
+o/Kconfig
+> similarity index 99%
+> rename from drivers/platform/x86/lenovo/Kconfig
+> rename to drivers/platform/lenovo/Kconfig
+> index d0bfa6673bcd1..c30559e066aa7 100644
+> --- a/drivers/platform/x86/lenovo/Kconfig
+> +++ b/drivers/platform/lenovo/Kconfig
+> @@ -1,6 +1,6 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  #
+> -# Lenovo X86 Platform Specific Drivers
+> +# Lenovo Platform Specific Drivers
+>  #
+> =20
+>  config IDEAPAD_LAPTOP
 
 [Severity: Medium]
-Is this IDEA4003 entry ever compiled in on arm64?
+Can IDEAPAD_LAPTOP actually be enabled on arm64 while it still depends on
+SERIO_I8042?
 
-In drivers/platform/lenovo/Kconfig, IDEAPAD_LAPTOP still depends on
-SERIO_I8042, which depends on ARCH_MIGHT_HAVE_PC_SERIO and is never
-selected on arm64.  CONFIG_IDEAPAD_LAPTOP can therefore never be enabled on
-arm64, leaving lwmi_psy_deconflict_list[] empty in lwmi_om_psy_ext_init().
+SERIO_I8042 depends on ARCH_MIGHT_HAVE_PC_SERIO, which arm64 does not
+select, so both IDEAPAD_LAPTOP and LENOVO_YMC remain unselectable on
+arm64.  ideapad-laptop.c does not call any i8042 functions (it only has
+an unused include of linux/i8042.h and uses BUS_I8042 from linux/input.h),
+so the SERIO_I8042 dependency can be dropped.
 
-Since ideapad-laptop.c does not call any i8042 API functions, dropping the
-stale SERIO_I8042 dependency from IDEAPAD_LAPTOP would allow both
-ideapad-laptop and this IDEA4003 deconfliction entry to be enabled on arm64.
+[ ... ]
+
+> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platfo=
+rm/lenovo/thinkpad_acpi.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/thinkpad_acpi.c
+> rename to drivers/platform/lenovo/thinkpad_acpi.c
+
+[Severity: High]
+Does moving thinkpad_acpi.c break its #include "../dual_accel_detect.h"?
+
+dual_accel_detect.h remains in drivers/platform/x86/, so from
+drivers/platform/lenovo/ that relative include now resolves to a
+nonexistent drivers/platform/dual_accel_detect.h and breaks builds with
+CONFIG_THINKPAD_ACPI enabled.  Updating the include to
+"../x86/dual_accel_detect.h" (or relocating the header) should fix it.
+
+[ ... ]
+
+> diff --git a/drivers/platform/x86/lenovo/yoga-tab2-pro-1380-fastcharger.c=
+ b/drivers/platform/lenovo/yoga-tab2-pro-1380-fastcharger.c
+> similarity index 100%
+> rename from drivers/platform/x86/lenovo/yoga-tab2-pro-1380-fastcharger.c
+> rename to drivers/platform/lenovo/yoga-tab2-pro-1380-fastcharger.c
+
+[Severity: High]
+Will yoga-tab2-pro-1380-fastcharger.c still find "../serdev_helpers.h"
+after the move?
+
+serdev_helpers.h remains in drivers/platform/x86/, so from
+drivers/platform/lenovo/ this relative path now resolves to a nonexistent
+drivers/platform/serdev_helpers.h and breaks builds with CONFIG_YT2_1380
+enabled.  Updating it to "../x86/serdev_helpers.h" (or relocating the
+header) should fix it.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lenovo-arm=
-64-83sr-v1-1-8e873b6646fc@how.dk?part=3D3
+64-83sr-v1-1-8e873b6646fc@how.dk?part=3D1
