@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798385414;
-	b=ryhfMgYhTL9ebeBhG2kZUQCMVww27KKcxviW57YCi4Y7rj4hoVIApghaL/hR1lgcwpso
-	 gzPZ0EEdmv+lEEG8gkg5TCdF9lzaBY7LR5FcqurlvPY+M4F1ErXacA+KBUtho6GjRRR8f
-	 JV6jz6ObHLqrzN86vryX6jNMjMce6+kzWXBjF2xxNYgUFrRsv2Vj+5UCTIC0F5lqEDAHq
-	 RgLy82k/+ayNZ0fwH6o3k9bB0jFvts47Yv1EhytjXE07mj7J1Ouy6otaRihG4viC7KZw8
-	 Mev4VBeCsKCosnaw+qGpHvF+vHrDkLEyZq1W/nZiO9cHrYqklw4xyhqlj8ijfelRvJQ==
+	t=1798385425;
+	b=jFDW3MV+BbTY7TGywvwWRnh6cCvhofkZvjGH1ccDDGMU9rEjukbmgMtKdlNqOELAyRac
+	 k9u9segPjeDjv6CiXLsaqfU0mHajYcaKOUR//T0z/EH0BIIRApGoBM1Ul/n/kr4tbpyMt
+	 ZLX1rl9kq4nwoZ73UzDf5gMnFAs0q6tMQLsubudE2HG1gd7GxE1Ylj90VrDJOR1mTjoKT
+	 mBd3bYyY87xrrEgG+k7mWP2jSQo//e1PTGJCcYcpMVCEfHhFRx8JJmLEh5OKMhTrEzMxL
+	 FWZafvu+7slDmiL9tZfU4WAVxXLjJ6iRM2bt9rFFKxy2orguEjs79K+4/mv5i5VvZmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798385414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798385425;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GYzhV+o3dsFQ7FRcG/q9l7SpPBL6bpfp+w1VTBuG9Rc=;
-	b=t7yPCMZmV5WDSgCks/tP2hIBJ5v+BRXlxo3rwojoXo2qxflhWgHfpEkDqyUYSxHAfBiO
-	 sTfLCgbe8FGAHE7Wo3tt/gQ8TR8gPMQhpnEhRpfF8tzUhi4jFR7ppqvIfdOkXOUn/b36S
-	 IafzfV9S7mCZt+SaFZCmCSn9ac9zcDjynkow0ZopUeCAoreJ1b0q8XVCPatSk3c5iWQxH
-	 MJuuozeQbk6X3yqfbNwDi26SYvBGig4wg0CkzfoekOk1Oh2zlPVMkd+UHdhmH0bz3iRLq
-	 sI2zSG2e5DaCMFy3ry/NbOTsKRPhHEvEaOtyairSGGWyE7e43KxNfoFttZZWJzVIcJQ==
+	bh=oJVnVTPdughuSOwMm+YIcts5L0BghT+QWfIAy8QhvwA=;
+	b=PBfMHYR05L/IiwmGD09+Vmd3DhU+qEuFSVcUN/Rt1Phwl2utrfaAKhoQvuhQLBIGiMkr
+	 yM1bHvowdgdYADjK3MkrZqjl+dcrXcQammh5F03zgOogQgGzX03qLx43ixKDiBXvLslPP
+	 KADCaICj7JRS1TTal04/I6loe9stuF+PLFfOuDzgWoM/BU/KYz3QpsBPIeDXaQ6poKvmM
+	 yKMby7GD55sybWJC07WA7pU/zW+nmHWpK61amKCKl4NjWpZsvT/pSuz+alycsDyVJuABv
+	 ndpXxsC9C/Wsg1Lo0IuHNjryH1FdXJaTIDOmW7AQrtvKhrs7xPvs9P0wOealvwgsb3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e0/YVktU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4dIiT3f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD73606A31A
-	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 15:30:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451C2606A31A
+	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 15:30:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0/YVktU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E9D91F000DA;
-	Sun, 27 Dec 2026 15:30:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4dIiT3f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC9571F000D9;
+	Sun, 27 Dec 2026 15:30:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798385414;
-	bh=GYzhV+o3dsFQ7FRcG/q9l7SpPBL6bpfp+w1VTBuG9Rc=;
+	s=k20260515; t=1798385424;
+	bh=oJVnVTPdughuSOwMm+YIcts5L0BghT+QWfIAy8QhvwA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e0/YVktU1nPq/yUZgihauI/A2CEQ3RzURDLvT4zgYdo8Aoxg3A7qP64XJaFcaqcZH
-	 jCojKhokNLRBHDBBDlPtG4FJK1BMTQ07YiMZZa83Q699cbeo3h/c+6IUmK2NwMcFHE
-	 6GT0rh7OpIai3GTjBNQgLD1qiVSj6l4quZTNfffYZ9TOHKxPt/rW5Iva/GoyBlNwY0
-	 CH8jM4y7voKcbwfPirIAe0FVXluy570dOBMzALcPF4rIq1sy7UQjpMSy/4dzbiHeUV
-	 d7Rnz6hGLUJQ2p9HJFu1TPCgj7xnTo+lZ+rLmzXC8bgHNNRaPVJ/pJBSBzK7cLNmsA
-	 DbiKh/tE6gIsQ==
-Message-ID: <sashiko-outbox-289644@kernel.org>
+	b=M4dIiT3fK1AHljdieqr0A7MwgsGmhXLO/Rp4RRM3ky3Vu+VuS9L2eW8fU6C7Bf1s0
+	 tBkuX/oueno82JhpN8/T3LeULUCYENahBOThalVt3MYiaG8+VsI+elsoEWO1/MADBH
+	 waiOvlc/fvEi1XX7DCC3r7c/RnN1vLPjOkZSNRvb+QIP8tYGNzcgEEis2NEfwCsCqj
+	 T0Dn/TKLmFScbgO7lyIm4aEdzAjK+/rIw+TY8PdsDr78n+IqUU5+95oWLNRv+JZHjZ
+	 XPjettTbkBNV2JdeyShGJGU9FbB8jZxffl08u5zh8n+wif2QbEVxLpfUA8Rx3/wSyj
+	 Q2/RzQtw9IKsQ==
+Message-ID: <sashiko-outbox-289645@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/6] platform/lenovo: ideapad-laptop: Support WMI
- keyboard backlight OSD events
+Subject: Re: [PATCH 5/6] platform/lenovo: wmi-gamezone: Probe thermal mode
+ when SmartFan version query returns 0
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Peter Favrholdt" <linux@how.dk>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261227-lenovo-arm64-83sr-v1-6-8e873b6646fc@how.dk>
+In-Reply-To: <20261227-lenovo-arm64-83sr-v1-5-8e873b6646fc@how.dk>
 References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
- <20261227-lenovo-arm64-83sr-v1-6-8e873b6646fc@how.dk>
+ <20261227-lenovo-arm64-83sr-v1-5-8e873b6646fc@how.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,150 +61,76 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:30:13 +0000
+Date: Sun, 27 Dec 2026 15:30:24 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] platform/lenovo: no-op kbd_bl writes and guessed Auto desync
-  LED trigger
-- [Medium] platform/lenovo: ungated WMI 0x40..0x43 handling in
-  ideapad_wmi_notify()
-- [Medium] platform/lenovo: unused WMI kbd_bl symbols break
-  CONFIG_ACPI_WMI=3Dn build
-- [Low] platform/lenovo: data race on last_hw_brightness in kbd_bl
-  getter
+- [Medium] platform/lenovo: unscoped fallback in
+  lwmi_gz_platform_profile_probe()
+- [Low] platform/lenovo: negative version accepted in
+  lwmi_gz_platform_profile_probe()
 --
 
-commit 2a9f5bc7c0d74381fa5b823a3347e5c53eafd6f4
+commit 6541688ec71a7c4e4533666f35ec8ecec9b5617b
 Author: Peter Favrholdt <linux@how.dk>
 
-platform/lenovo: ideapad-laptop: Support WMI keyboard backlight OSD events
+platform/lenovo: wmi-gamezone: Probe thermal mode when SmartFan version que=
+ry returns 0
 
-This commit registers a platform::kbd_backlight LED device on DMI-matched
-models that report keyboard backlight transitions over WMI without ACPI
-read/write methods, treating software writes as no-ops and forwarding WMI
-events 0x40..0x43 as hardware brightness change notifications.
+This commit adds a fallback in lwmi_gz_platform_profile_probe() to query
+lwmi_gz_thermal_mode_get() when SMARTFAN_SUP returns a version less than 1,
+registering the low-power, balanced, and performance profiles if a valid
+thermal mode is returned.
 
-> diff --git a/drivers/platform/lenovo/ideapad-laptop.c b/drivers/platform/=
-lenovo/ideapad-laptop.c
-> index 89170c6b701b7..3546d602f676d 100644
-> --- a/drivers/platform/lenovo/ideapad-laptop.c
-> +++ b/drivers/platform/lenovo/ideapad-laptop.c
-
-[ ... ]
-
-> @@ -1903,6 +1904,9 @@ static int ideapad_kbd_bl_brightness_parse(struct i=
-deapad_private *priv, unsigne
+> diff --git a/drivers/platform/lenovo/wmi-gamezone.c b/drivers/platform/le=
+novo/wmi-gamezone.c
+> index 94a57b0160cb1..cb6d2ac053c0b 100644
+> --- a/drivers/platform/lenovo/wmi-gamezone.c
+> +++ b/drivers/platform/lenovo/wmi-gamezone.c
+> @@ -331,13 +331,21 @@ static int lwmi_gz_platform_profile_probe(void *drv=
+data, unsigned long *choices)
+>  	if (ret)
+>  		return ret;
 > =20
->  static int ideapad_kbd_bl_hw_brightness_get(struct ideapad_private *priv)
->  {
-> +	if (priv->features.kbd_bl_wmi_osd)
-> +		return priv->kbd_bl.last_hw_brightness;
-> +
->  	return ideapad_kbd_bl_kblc(priv, KBD_BL_OP_GET_BRIGHTNESS, 0);
->  }
+> -	if (profile_support_ver < 1)
+> -		return -ENODEV;
+> +	if (profile_support_ver < 1) {
 
 [Severity: Low]
-Can this unlocked read of priv->kbd_bl.last_hw_brightness cause a data race
-with ideapad_kbd_bl_wmi_notify()?
+Should negative values of profile_support_ver still fail immediately with
+-ENODEV instead of entering the fallback?
 
-When userspace reads brightness, brightness_show() reaches
-ideapad_kbd_bl_hw_brightness_get() without holding priv->kbd_bl.mutex,
-while a concurrent WMI notification updates last_hw_brightness under that
-mutex:
+lwmi_gz_thermal_mode_supported() fills the signed int profile_support_ver
+from a 32-bit WMI integer, so an ACPI error like 0xFFFFFFFF (-1) enters
+this path.  Restricting the fallback to profile_support_ver =3D=3D 0 would
+reject negative values immediately.
 
-CPU0                                CPU1
-brightness_show()                   ideapad_wmi_notify()
-  ...                                 ideapad_kbd_bl_wmi_notify()
-  ideapad_kbd_bl_hw_brightness_get()    guard(mutex)(&priv->kbd_bl.mutex)
-    return last_hw_brightness           last_hw_brightness =3D hw_brightness
-      <-- data race
-
-ideapad_kbd_bl_hw_brightness_get() cannot take priv->kbd_bl.mutex directly
-because ideapad_kbd_bl_notify() calls it with the mutex already held.
-Acquiring the mutex in ideapad_kbd_bl_brightness_get() or using
-READ_ONCE()/WRITE_ONCE() would avoid the race.
-
-> @@ -1928,6 +1932,9 @@ static int ideapad_kbd_bl_hw_brightness_set(struct =
-ideapad_private *priv,
->  {
->  	int ret;
-> =20
-> +	if (priv->features.kbd_bl_wmi_osd)
-> +		return 0;
+> +		enum thermal_mode mode;
 > +
->  	guard(mutex)(&priv->kbd_bl.mutex);
-> =20
->  	ret =3D ideapad_kbd_bl_kblc(priv, KBD_BL_OP_SET_BRIGHTNESS, hw_brightne=
-ss);
+> +		ret =3D lwmi_gz_thermal_mode_get(priv->wdev, &mode);
+> +		if (ret || (mode !=3D LWMI_GZ_THERMAL_MODE_QUIET &&
+> +			    mode !=3D LWMI_GZ_THERMAL_MODE_BALANCED &&
+> +			    mode !=3D LWMI_GZ_THERMAL_MODE_PERFORMANCE))
+> +			return -ENODEV;
+> +	}
 
 [Severity: Medium]
-Does returning 0 as a no-op here desynchronize the LED trigger state from
-priv->kbd_bl.last_hw_brightness?
+Can applying this fallback globally register a non-functional
+platform-profile handler on Lenovo models without GameZone SmartFan?
 
-ideapad_check_features() assumes KBD_BL_AUTO_MODE_HW_BRIGHTNESS at probe
-without hardware readback, attaching ideapad-auto as default_trigger.  When
-systemd-backlight writes a brightness at boot, brightness_store() detaches
-ideapad-auto before calling this no-op setter.
+SMARTFAN_SUP returning 0 normally disables this driver on models that
+rely on ideapad-laptop DYTC.  Probing only lwmi_gz_thermal_mode_get()
+does not verify that SMARTFAN_SET works, and lwmi_gz_profile_set()
+passes NULL for retval, so a stubbed SET method silently succeeds.
 
-That leaves the trigger as none while last_hw_brightness stays at
-KBD_BL_AUTO_MODE_HW_BRIGHTNESS.  Reads of brightness then return 0, and
-pressing Fn+Space to enter Auto (0x43) is dropped by the
-last_hw_brightness =3D=3D hw_brightness check in ideapad_kbd_bl_wmi_notify(=
-).
+If SMARTFAN_GET returns 1 (LWMI_GZ_THERMAL_MODE_QUIET) or mirrors an EC
+register while SMARTFAN_SET is a no-op, the handler can disagree with
+ideapad-laptop.  _aggregate_profiles() then forces PLATFORM_PROFILE_CUSTOM,
+causing platform_profile_cycle() to fail with -EINVAL.
 
-If the EC boots in Off, Low, or High, the assumed ideapad-auto trigger also
-makes brightness_show() return -ENODATA and drops the first Auto event.
-Conversely, writing ideapad-auto to trigger in manual mode succeeds as a
-no-op and leaves the trigger stuck across manual Fn+Space transitions.
-
-[ ... ]
-
-> +static void ideapad_kbd_bl_wmi_notify(struct ideapad_private *priv,
-> +				      unsigned int hw_brightness)
-
-[ ... ]
-
-> +static const struct dmi_system_id kbd_bl_wmi_osd_dmi_table[] =3D {
-
-[Severity: Medium]
-Will ideapad_kbd_bl_wmi_notify() and kbd_bl_wmi_osd_dmi_table cause
-unused-symbol warnings when CONFIG_ACPI_WMI=3Dn?
-
-IDEAPAD_LAPTOP allows ACPI_WMI=3Dn in Kconfig, and both symbols are only
-referenced inside #if IS_ENABLED(CONFIG_ACPI_WMI) blocks.  With
-CONFIG_WERROR=3Dy this breaks the build unless they are guarded by the same
-preprocessor check.
-
-[ ... ]
-
-> @@ -2814,6 +2862,12 @@ static void ideapad_wmi_notify(struct wmi_device *=
-wdev, union acpi_object *data)
->  		if (data->integer.value =3D=3D 0x02 || data->integer.value =3D=3D 0x03)
->  			ideapad_fn_lock_led_notify(priv, data->integer.value =3D=3D 0x02);
-> =20
-> +		/* 0x40..0x43 keyboard backlight OSD (Off / Low / High / Auto) */
-> +		if (data->integer.value >=3D 0x40 && data->integer.value <=3D 0x43) {
-> +			ideapad_kbd_bl_wmi_notify(priv, data->integer.value - 0x40);
-> +			break;
-> +		}
-> +
->  		ideapad_input_report(priv,
->  				     data->integer.value | IDEAPAD_WMI_KEY);
-
-[Severity: Medium]
-Should this check priv->features.kbd_bl_wmi_osd before consuming WMI events
-0x40..0x43?
-
-GUID 8FC0DE0C-B4E4-43FD-B0F3-8871711C1294 is shared by other IdeaPad, Yoga,
-and Legion laptops.  On models that manage the keyboard backlight via ACPI
-KBLC or HALS/SALS, this overwrites last_hw_brightness from the WMI payload,
-can emit spurious unknown-value warnings, and can suppress later ACPI
-backlight notifications.
-
-On other models without kbd_bl_wmi_osd, the unconditional break also
-prevents ideapad_input_report() from reporting those scancodes.
+Scoping this fallback to known affected models via the existing
+fwbug_list DMI quirk table would avoid regressions on other hardware.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lenovo-arm=
-64-83sr-v1-1-8e873b6646fc@how.dk?part=3D6
+64-83sr-v1-1-8e873b6646fc@how.dk?part=3D5
