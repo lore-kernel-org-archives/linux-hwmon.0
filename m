@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798409483;
-	b=Cto6UWlOvZzMFdP2Jib5pgpTa/eBDvAPoOzuTOCyoqkR7iz7A9xtenbrJn2bQ9PzM7P1
-	 D4PrIVEqyHv9EoXnX5L2oZx0P5dxN+bvT8KDITK+bH+/lIJ3NYfeLltjlSU9Dj93CvTm+
-	 bLDfsfUAYCfDv+6of2jq0KOyUGd7+My79JtKj2v85yM9xrrpFzTeXZLcGkIXHkhNoD7Mm
-	 Lk1tI9C36sLspnTkWO+xjA8e0z4Z9xVGwy+oad4m4LAVfQxy2p6SpqHOOWlVe7YUJzpWe
-	 kRHecH97HMSf1UDQOvNG2CIs84DvAUSgYPcKf22kvtoe4Jk8e/xaq4K1fn2SZM868ow==
+	t=1798409692;
+	b=SKs1dLkyjeqCjf8jHhvhXdj95ZWEmtSBt9m8MxxNTpKk9UQ/X6S9IZ+B8BxIHMqOFvmi
+	 zHBIalXYSdng+6q/x7dAwgbV9tET3vUaTYxl2IS9mt3rHQ3qMfCvxBkxLnMYQKWXRCVUU
+	 cKsbY/xwhMGQ6+4iTwwMWFALQBLSN5BDCRXSBKvZtMALp3O1xp7Vc5J1IAdXd6zVTQMSy
+	 tAnSVw0yMOTA0i/KVLnA4O2O4Qp0KBrKxonQcBHSYh14IZyOMQMtAmTEJnI7J2k6IbaUd
+	 OCJsf7HfSjhY2ujAOGEuelK+VSKW29p8DfNDjcCSShm8p5rWdq+eUBbAXt9NGUnfnAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798409483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798409692;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=TymZBNGc5H4gXTruXyqhlHhszEPHYRMuEKYN++pyt9U=;
-	b=Hd/n10zLI8pvfbu+MjiYPckSk6WomtqzzAJxdpNRiABYTLUWT9srAdmksy658B/65Brx
-	 NZe18pic9CIAG3aY6HQhJfBLB9RQNhEpjBUgX7/oKOZcPloxpOMAOtagP9hwJOJccQbqH
-	 qzGuJEXtb25k2OrUd0XOPjqTebIAMlyIvFCwe8neevD3lNyrbFfCy7bEu9VACkX/Npxaa
-	 QReLAL5OjmkwDYPAe0Sd6xhmWv4oBNmuw0dGbacZiSnxPJ4lyzo6cFNxHcmhvwogiERw3
-	 k4bexm0KNLnqBbC5r8p3YAccTTcJJTAM+4mUQ7t9zY8EihCR8Fi4zvtiySuW3t9icyQ==
+	bh=ORCvIQzRU3a6ntxs/UAHvNmD8TNDLFBkV9GOA7efkh0=;
+	b=tKkr/nq32uYmMel+92PnN8Xq+YIKNQZO752uRb+mtFijVBXv8qTpYmIe4Ywee818nwki
+	 pGn8fx1Jz1TVGX0i1+qrXu4Jq5uDoyQIwOQGScz5IcD/FgXJ9x0RtOoDxsMwJ0qprJBFB
+	 4iUlN+1iyqXbMlqWZXqQb3j63HjatE4LKipXG0VeotjwWy5b0OPguzIidEZZC6fmSAhbB
+	 w9JSc1jQm97aL6ei6JsVjXVEkDC1LU1OQV6kUPaj9Dvqa4ihvP9vFBepFQVW0ChRqmAlc
+	 sM0u3sEUeQ9aiOHa0mQ+5Gdo/IdXCwa98qbh6mT1K9o2+FtWl3t9DMQQw2kf45g7TgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aE4FSvsJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTL48DwL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A904606A31F
-	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:11:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCFA606A31F
+	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aE4FSvsJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFB111F000D9;
-	Sun, 27 Dec 2026 22:11:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MTL48DwL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E518B1F000D9;
+	Sun, 27 Dec 2026 22:14:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798409483;
-	bh=TymZBNGc5H4gXTruXyqhlHhszEPHYRMuEKYN++pyt9U=;
+	s=k20260515; t=1798409692;
+	bh=ORCvIQzRU3a6ntxs/UAHvNmD8TNDLFBkV9GOA7efkh0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aE4FSvsJXvDTZ3AemufpunQogh4Q2b2dbMm6TQnQCmdg1oRVUPgsWW1o1Wu0XVwoT
-	 +7G32WFGRhkUBzM2Jwz2NHUY8mMAqw/mgyN0Cf0M8UC+5Oy8i0i7YYsrJBfzOEFPaR
-	 vqa2dIkEsw4oxTTZKbdZMUYUqOTlCs9nVX2Q8/HydkidQB44EkNyqhDSgukDwujZq2
-	 8CuCT1iMZKiyVJ2FFaCaymKyw4bPBUTU7+eOLOvEm6g5b9c5ttzznWiSmjDvuBBhMA
-	 PKnDVkrpOr/QBfcClJqN0zyQJ47nEkB8j3kC1GMaW/1z6vaRaLIgjWsuavJMUxBmiN
-	 EYprNpSQkbOZA==
-Message-ID: <sashiko-outbox-289823@kernel.org>
+	b=MTL48DwL2I4Ks23jf3LP3WNLGUAhALoq9gogV24GK6LMEHa6ti1cCshTPNzfswQHv
+	 l/T971yWmiPPbdsqustyn/OI2D+OUf+C2R2rcIZu2b/6Y68WYouOuy3vQtBQ4LTQ0d
+	 nt7nw0ewpVlT7ddUMqc0Wk0bHvwVWz3SVzSXcA7OoYT/RAIAUB63iM3CrtKMhuyAKv
+	 6wZy06nMOu/pbPbf3dzgqvxF4/4zQ2A9uUjE4Ff78RLPPluBI1b+kPaJYaBUN8tHdn
+	 QFkilaiZ1IILRJh7JApviFxgoy4/fhDJaBjkYgtMi5nf7FAubASbasBcr3Q7P6K6yg
+	 ekbiJCqimHqOw==
+Message-ID: <sashiko-outbox-289829@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/9] hwmon: (ltc2945) Convert to
- hwmon_device_register_with_info()
+Subject: Re: [PATCH 0/9] hwmon: Convert nine more I2C drivers to with_info
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Darren Horrocks" <killallthehumans@gmail.com>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261227220236.12980-8-killallthehumans@gmail.com>
+In-Reply-To: <20261227220236.12980-1-killallthehumans@gmail.com>
 References: <20261227220236.12980-1-killallthehumans@gmail.com>
- <20261227220236.12980-8-killallthehumans@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,83 +59,18 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 22:11:22 +0000
+Date: Sun, 27 Dec 2026 22:14:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] hwmon: ltc2945 32-bit limit writes above LONG_MAX fail with
-  -ERANGE
-- [Medium] hwmon: ltc2945_val_to_reg() clamps 64-bit power limits to
-  U32_MAX
---
+Sashiko has finished reviewing this 9-patch series:
 
-commit 781d81d2b83c7de9182d1b0950f5c5d197709f2d
-Author: Darren Horrocks <killallthehumans@gmail.com>
+- Patches 1-4, 6, 8, and 9: no issues found.
+- Patch 5 ("hwmon: (thmc50) Convert to hwmon_device_register_wit..."): 2
+  potential issues (2 Medium)
+- Patch 7 ("hwmon: (ltc2945) Convert to hwmon_device_register_wi..."): 2
+  potential issues (2 Medium)
 
-hwmon: (ltc2945) Convert to hwmon_device_register_with_info()
-
-This commit converts the LTC2945 hwmon driver from custom sysfs
-attributes to devm_hwmon_device_register_with_info().
-
-> diff --git a/drivers/hwmon/ltc2945.c b/drivers/hwmon/ltc2945.c
-> index 6ba07a34dd513..99e7b13275f2a 100644
-> --- a/drivers/hwmon/ltc2945.c
-> +++ b/drivers/hwmon/ltc2945.c
-
-[ ... ]
-
-> -static ssize_t ltc2945_value_store(struct device *dev,
-> -				   struct device_attribute *da,
-> -				   const char *buf, size_t count)
-> +static int ltc2945_write_value(struct device *dev, u8 reg, long val)
->  {
-> -	struct sensor_device_attribute *attr =3D to_sensor_dev_attr(da);
->  	struct ltc2945_data *data =3D dev_get_drvdata(dev);
->  	struct regmap *regmap =3D data->regmap;
-> -	u8 reg =3D attr->index;
-> -	unsigned int val;
->  	u8 regbuf[3];
->  	int num_regs;
->  	long long regval;
-> -	int ret;
-> =20
-> -	ret =3D kstrtouint(buf, 10, &val);
-> -	if (ret)
-> -		return ret;
-> +	if (val < 0)
-> +		return -EINVAL;
-
-[Severity: Medium]
-Does switching from kstrtouint() to hwmon_attr_store()'s kstrtol() break
-32-bit writes to power1_min and power1_max above LONG_MAX?
-
-On 32-bit systems, hwmon_attr_store() now rejects values between LONG_MAX
-and UINT_MAX with -ERANGE instead of accepting them.  With the default
-1000 uOhm shunt resistor and CONTROL_MULT_SELECT set, that rejects valid
-power thresholds between 2147.48 W and 4294.97 W.
-
-The commit message also assumes LONG_MAX >=3D UINT_MAX when it says limits
-above UINT_MAX are now clamped up to LONG_MAX, which does not hold on
-32-bit systems.
-
-> =20
->  	/* convert to register value, then clamp and write result */
->  	regval =3D ltc2945_val_to_reg(dev, reg, val);
-
-[Severity: Medium]
-Does ltc2945_val_to_reg() now silently clamp 64-bit power limits to
-U32_MAX instead of the 24-bit register maximum?
-
-Because kstrtouint() previously rejected writes above UINT_MAX, the
-clamp_val(val, 0, U32_MAX) in ltc2945_val_to_reg() was unreachable.
-Now that hwmon_attr_store() passes values up to LONG_MAX, 64-bit power
-limit writes above U32_MAX are truncated before scaling.
-
-At the default 1000 uOhm shunt (full scale ~10485.76 W), writing 5000 W
-silently programs 0x68db8c (~4294.97 W).  That can trigger premature
-over-power faults on power1_max and contradicts the commit message's
-claim that limits above UINT_MAX are clamped to the register range.
+Detailed reviews have been sent as separate replies to patches 5 and 7.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227220236.1298=
-0-1-killallthehumans@gmail.com?part=3D7
+0-1-killallthehumans@gmail.com
