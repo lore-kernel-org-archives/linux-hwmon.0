@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798385354;
-	b=OrD2YCWWG89ZmP9rc6mc78DpCzrHqTKQe2YOLEFjbq8iSiBGjJoylBk6VoTG+tawmngl
-	 oBelKudlYLEVl4vhqin0Uc2Lor7E/DCy5CdVmmWYLESrXCheyFlFdp1LeWPsnHIsmo3NX
-	 21rjOb2DsVUhmpp4VfZ6lzr1STecYS43SbrvDypUiRUb7UdQGx0inzvDuwKz48kLlb6ph
-	 UhoSzE1L44bO0dBd5ADGAdrFvQW59T8zh+QTqXILfqtweR04qGASju1+5oMlixaRypid8
-	 Jer+gFEP5n5sK9SJMQMO9yKPQARday2g2J5hltwIe0kwmRj4MInnfaW8A1oqR/pFv8Q==
+	t=1798385414;
+	b=ryhfMgYhTL9ebeBhG2kZUQCMVww27KKcxviW57YCi4Y7rj4hoVIApghaL/hR1lgcwpso
+	 gzPZ0EEdmv+lEEG8gkg5TCdF9lzaBY7LR5FcqurlvPY+M4F1ErXacA+KBUtho6GjRRR8f
+	 JV6jz6ObHLqrzN86vryX6jNMjMce6+kzWXBjF2xxNYgUFrRsv2Vj+5UCTIC0F5lqEDAHq
+	 RgLy82k/+ayNZ0fwH6o3k9bB0jFvts47Yv1EhytjXE07mj7J1Ouy6otaRihG4viC7KZw8
+	 Mev4VBeCsKCosnaw+qGpHvF+vHrDkLEyZq1W/nZiO9cHrYqklw4xyhqlj8ijfelRvJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798385354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798385414;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Iw9bfwc1jmPQ9DcXAFiG03z5fDeQmTeBJWhDv2QTzdw=;
-	b=PKNxk9UCUuiyS675yEhBjv7fmlJQm8jIT+x/PInrAqis1DjIPLYAwBA1IKKXFGZhg7B2
-	 OKdbsv/iYmVH7OiAhkgSqw0+fS9AAeCAwKlwz0KfkQ00hmjO4D6NfPtLTldmXJNI0nLwp
-	 jQUHZkgv5eOsUz54coyvka6txGCfokYDLYedpT+sn8l1//o6tT7ehTHjik3L6rFx7w5zv
-	 8Cc6SYPyjojHiN4PI2MCZVGOy+FzK4U98DgDYapBol7poMeBYU9U6k7P4UD/vxWtv6W9+
-	 xv8vUOkI2MUbh1n4ZcnX9AFnXAD7rHL1rIpZfkptKbZYbA4+6Y77jFz3dSObZhYAFVg==
+	bh=GYzhV+o3dsFQ7FRcG/q9l7SpPBL6bpfp+w1VTBuG9Rc=;
+	b=t7yPCMZmV5WDSgCks/tP2hIBJ5v+BRXlxo3rwojoXo2qxflhWgHfpEkDqyUYSxHAfBiO
+	 sTfLCgbe8FGAHE7Wo3tt/gQ8TR8gPMQhpnEhRpfF8tzUhi4jFR7ppqvIfdOkXOUn/b36S
+	 IafzfV9S7mCZt+SaFZCmCSn9ac9zcDjynkow0ZopUeCAoreJ1b0q8XVCPatSk3c5iWQxH
+	 MJuuozeQbk6X3yqfbNwDi26SYvBGig4wg0CkzfoekOk1Oh2zlPVMkd+UHdhmH0bz3iRLq
+	 sI2zSG2e5DaCMFy3ry/NbOTsKRPhHEvEaOtyairSGGWyE7e43KxNfoFttZZWJzVIcJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l65TbHAc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="e0/YVktU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14399606A31A
-	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 15:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD73606A31A
+	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 15:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l65TbHAc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78FBC1F000D9;
-	Sun, 27 Dec 2026 15:29:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0/YVktU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E9D91F000DA;
+	Sun, 27 Dec 2026 15:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798385353;
-	bh=Iw9bfwc1jmPQ9DcXAFiG03z5fDeQmTeBJWhDv2QTzdw=;
+	s=k20260515; t=1798385414;
+	bh=GYzhV+o3dsFQ7FRcG/q9l7SpPBL6bpfp+w1VTBuG9Rc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l65TbHAcG7MrxOJzqfI0YrbVRu2T9XSDvmTNg1fr5iUY7qZElI6lNF197lxFRsrf9
-	 K9irjYd2HNIU5pNyOeboUfX/387IjdPoGA88MaWZhQ3UyzebHvDssCpzE9DfjcrT9K
-	 JHvHCDp9UH9MIeW7gYAQtMnfIJV3KwU+cXOxplzdxwX73fMT7o04RFPTUFSeUO1enk
-	 TW6eO7RYflTT3cgQU/imvf/DNU5mHuwvXNnNvaMBoyn1gpHXurH6l4O4SxHJiTuCyY
-	 t4A7346u/xUiUxmOfLsUulvSP338UxiMIpQBJdvnKuBJgvfNrdXZ08aq6dhJw65t3y
-	 UE4/tPiVVL6TQ==
-Message-ID: <sashiko-outbox-289642@kernel.org>
+	b=e0/YVktU1nPq/yUZgihauI/A2CEQ3RzURDLvT4zgYdo8Aoxg3A7qP64XJaFcaqcZH
+	 jCojKhokNLRBHDBBDlPtG4FJK1BMTQ07YiMZZa83Q699cbeo3h/c+6IUmK2NwMcFHE
+	 6GT0rh7OpIai3GTjBNQgLD1qiVSj6l4quZTNfffYZ9TOHKxPt/rW5Iva/GoyBlNwY0
+	 CH8jM4y7voKcbwfPirIAe0FVXluy570dOBMzALcPF4rIq1sy7UQjpMSy/4dzbiHeUV
+	 d7Rnz6hGLUJQ2p9HJFu1TPCgj7xnTo+lZ+rLmzXC8bgHNNRaPVJ/pJBSBzK7cLNmsA
+	 DbiKh/tE6gIsQ==
+Message-ID: <sashiko-outbox-289644@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] platform/lenovo: Move Lenovo platform drivers out
- of drivers/platform/x86
+Subject: Re: [PATCH 6/6] platform/lenovo: ideapad-laptop: Support WMI
+ keyboard backlight OSD events
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Peter Favrholdt" <linux@how.dk>
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
+In-Reply-To: <20261227-lenovo-arm64-83sr-v1-6-8e873b6646fc@how.dk>
 References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
- <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
+ <20261227-lenovo-arm64-83sr-v1-6-8e873b6646fc@how.dk>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
@@ -61,91 +61,150 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:29:13 +0000
+Date: Sun, 27 Dec 2026 15:30:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] platform/lenovo: broken relative include in thinkpad_acpi.c
-- [High] platform/lenovo: broken relative include in
-  yoga-tab2-pro-1380-fastcharger.c
-- [Medium] platform/lenovo: SERIO_I8042 dependency blocks IDEAPAD_LAPTOP
-  on arm64
+- [Medium] platform/lenovo: no-op kbd_bl writes and guessed Auto desync
+  LED trigger
+- [Medium] platform/lenovo: ungated WMI 0x40..0x43 handling in
+  ideapad_wmi_notify()
+- [Medium] platform/lenovo: unused WMI kbd_bl symbols break
+  CONFIG_ACPI_WMI=3Dn build
+- [Low] platform/lenovo: data race on last_hw_brightness in kbd_bl
+  getter
 --
 
-commit 4a584dc6a4db4f3e4f884778a75f1062f1867d7e
+commit 2a9f5bc7c0d74381fa5b823a3347e5c53eafd6f4
 Author: Peter Favrholdt <linux@how.dk>
 
-platform/lenovo: Move Lenovo platform drivers out of drivers/platform/x86
+platform/lenovo: ideapad-laptop: Support WMI keyboard backlight OSD events
 
-This commit moves the Lenovo platform drivers from
-drivers/platform/x86/lenovo/ to drivers/platform/lenovo/ so the
-architecture-independent ACPI and WMI drivers can be built on arm64,
-while gating x86-specific drivers under X86_PLATFORM_DEVICES.
+This commit registers a platform::kbd_backlight LED device on DMI-matched
+models that report keyboard backlight transitions over WMI without ACPI
+read/write methods, treating software writes as no-ops and forwarding WMI
+events 0x40..0x43 as hardware brightness change notifications.
+
+> diff --git a/drivers/platform/lenovo/ideapad-laptop.c b/drivers/platform/=
+lenovo/ideapad-laptop.c
+> index 89170c6b701b7..3546d602f676d 100644
+> --- a/drivers/platform/lenovo/ideapad-laptop.c
+> +++ b/drivers/platform/lenovo/ideapad-laptop.c
 
 [ ... ]
 
-> diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/lenov=
-o/Kconfig
-> similarity index 99%
-> rename from drivers/platform/x86/lenovo/Kconfig
-> rename to drivers/platform/lenovo/Kconfig
-> index d0bfa6673bcd1..c30559e066aa7 100644
-> --- a/drivers/platform/x86/lenovo/Kconfig
-> +++ b/drivers/platform/lenovo/Kconfig
-> @@ -1,6 +1,6 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  #
-> -# Lenovo X86 Platform Specific Drivers
-> +# Lenovo Platform Specific Drivers
->  #
+> @@ -1903,6 +1904,9 @@ static int ideapad_kbd_bl_brightness_parse(struct i=
+deapad_private *priv, unsigne
 > =20
->  config IDEAPAD_LAPTOP
+>  static int ideapad_kbd_bl_hw_brightness_get(struct ideapad_private *priv)
+>  {
+> +	if (priv->features.kbd_bl_wmi_osd)
+> +		return priv->kbd_bl.last_hw_brightness;
+> +
+>  	return ideapad_kbd_bl_kblc(priv, KBD_BL_OP_GET_BRIGHTNESS, 0);
+>  }
+
+[Severity: Low]
+Can this unlocked read of priv->kbd_bl.last_hw_brightness cause a data race
+with ideapad_kbd_bl_wmi_notify()?
+
+When userspace reads brightness, brightness_show() reaches
+ideapad_kbd_bl_hw_brightness_get() without holding priv->kbd_bl.mutex,
+while a concurrent WMI notification updates last_hw_brightness under that
+mutex:
+
+CPU0                                CPU1
+brightness_show()                   ideapad_wmi_notify()
+  ...                                 ideapad_kbd_bl_wmi_notify()
+  ideapad_kbd_bl_hw_brightness_get()    guard(mutex)(&priv->kbd_bl.mutex)
+    return last_hw_brightness           last_hw_brightness =3D hw_brightness
+      <-- data race
+
+ideapad_kbd_bl_hw_brightness_get() cannot take priv->kbd_bl.mutex directly
+because ideapad_kbd_bl_notify() calls it with the mutex already held.
+Acquiring the mutex in ideapad_kbd_bl_brightness_get() or using
+READ_ONCE()/WRITE_ONCE() would avoid the race.
+
+> @@ -1928,6 +1932,9 @@ static int ideapad_kbd_bl_hw_brightness_set(struct =
+ideapad_private *priv,
+>  {
+>  	int ret;
+> =20
+> +	if (priv->features.kbd_bl_wmi_osd)
+> +		return 0;
+> +
+>  	guard(mutex)(&priv->kbd_bl.mutex);
+> =20
+>  	ret =3D ideapad_kbd_bl_kblc(priv, KBD_BL_OP_SET_BRIGHTNESS, hw_brightne=
+ss);
 
 [Severity: Medium]
-Can IDEAPAD_LAPTOP actually be enabled on arm64 while it still depends on
-SERIO_I8042?
+Does returning 0 as a no-op here desynchronize the LED trigger state from
+priv->kbd_bl.last_hw_brightness?
 
-SERIO_I8042 depends on ARCH_MIGHT_HAVE_PC_SERIO, which arm64 does not
-select, so both IDEAPAD_LAPTOP and LENOVO_YMC remain unselectable on
-arm64.  ideapad-laptop.c does not call any i8042 functions (it only has
-an unused include of linux/i8042.h and uses BUS_I8042 from linux/input.h),
-so the SERIO_I8042 dependency can be dropped.
+ideapad_check_features() assumes KBD_BL_AUTO_MODE_HW_BRIGHTNESS at probe
+without hardware readback, attaching ideapad-auto as default_trigger.  When
+systemd-backlight writes a brightness at boot, brightness_store() detaches
+ideapad-auto before calling this no-op setter.
 
-[ ... ]
+That leaves the trigger as none while last_hw_brightness stays at
+KBD_BL_AUTO_MODE_HW_BRIGHTNESS.  Reads of brightness then return 0, and
+pressing Fn+Space to enter Auto (0x43) is dropped by the
+last_hw_brightness =3D=3D hw_brightness check in ideapad_kbd_bl_wmi_notify(=
+).
 
-> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platfo=
-rm/lenovo/thinkpad_acpi.c
-> similarity index 100%
-> rename from drivers/platform/x86/lenovo/thinkpad_acpi.c
-> rename to drivers/platform/lenovo/thinkpad_acpi.c
-
-[Severity: High]
-Does moving thinkpad_acpi.c break its #include "../dual_accel_detect.h"?
-
-dual_accel_detect.h remains in drivers/platform/x86/, so from
-drivers/platform/lenovo/ that relative include now resolves to a
-nonexistent drivers/platform/dual_accel_detect.h and breaks builds with
-CONFIG_THINKPAD_ACPI enabled.  Updating the include to
-"../x86/dual_accel_detect.h" (or relocating the header) should fix it.
+If the EC boots in Off, Low, or High, the assumed ideapad-auto trigger also
+makes brightness_show() return -ENODATA and drops the first Auto event.
+Conversely, writing ideapad-auto to trigger in manual mode succeeds as a
+no-op and leaves the trigger stuck across manual Fn+Space transitions.
 
 [ ... ]
 
-> diff --git a/drivers/platform/x86/lenovo/yoga-tab2-pro-1380-fastcharger.c=
- b/drivers/platform/lenovo/yoga-tab2-pro-1380-fastcharger.c
-> similarity index 100%
-> rename from drivers/platform/x86/lenovo/yoga-tab2-pro-1380-fastcharger.c
-> rename to drivers/platform/lenovo/yoga-tab2-pro-1380-fastcharger.c
+> +static void ideapad_kbd_bl_wmi_notify(struct ideapad_private *priv,
+> +				      unsigned int hw_brightness)
 
-[Severity: High]
-Will yoga-tab2-pro-1380-fastcharger.c still find "../serdev_helpers.h"
-after the move?
+[ ... ]
 
-serdev_helpers.h remains in drivers/platform/x86/, so from
-drivers/platform/lenovo/ this relative path now resolves to a nonexistent
-drivers/platform/serdev_helpers.h and breaks builds with CONFIG_YT2_1380
-enabled.  Updating it to "../x86/serdev_helpers.h" (or relocating the
-header) should fix it.
+> +static const struct dmi_system_id kbd_bl_wmi_osd_dmi_table[] =3D {
+
+[Severity: Medium]
+Will ideapad_kbd_bl_wmi_notify() and kbd_bl_wmi_osd_dmi_table cause
+unused-symbol warnings when CONFIG_ACPI_WMI=3Dn?
+
+IDEAPAD_LAPTOP allows ACPI_WMI=3Dn in Kconfig, and both symbols are only
+referenced inside #if IS_ENABLED(CONFIG_ACPI_WMI) blocks.  With
+CONFIG_WERROR=3Dy this breaks the build unless they are guarded by the same
+preprocessor check.
+
+[ ... ]
+
+> @@ -2814,6 +2862,12 @@ static void ideapad_wmi_notify(struct wmi_device *=
+wdev, union acpi_object *data)
+>  		if (data->integer.value =3D=3D 0x02 || data->integer.value =3D=3D 0x03)
+>  			ideapad_fn_lock_led_notify(priv, data->integer.value =3D=3D 0x02);
+> =20
+> +		/* 0x40..0x43 keyboard backlight OSD (Off / Low / High / Auto) */
+> +		if (data->integer.value >=3D 0x40 && data->integer.value <=3D 0x43) {
+> +			ideapad_kbd_bl_wmi_notify(priv, data->integer.value - 0x40);
+> +			break;
+> +		}
+> +
+>  		ideapad_input_report(priv,
+>  				     data->integer.value | IDEAPAD_WMI_KEY);
+
+[Severity: Medium]
+Should this check priv->features.kbd_bl_wmi_osd before consuming WMI events
+0x40..0x43?
+
+GUID 8FC0DE0C-B4E4-43FD-B0F3-8871711C1294 is shared by other IdeaPad, Yoga,
+and Legion laptops.  On models that manage the keyboard backlight via ACPI
+KBLC or HALS/SALS, this overwrites last_hw_brightness from the WMI payload,
+can emit spurious unknown-value warnings, and can suppress later ACPI
+backlight notifications.
+
+On other models without kbd_bl_wmi_osd, the unconditional break also
+prevents ideapad_input_report() from reporting those scancodes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lenovo-arm=
-64-83sr-v1-1-8e873b6646fc@how.dk?part=3D1
+64-83sr-v1-1-8e873b6646fc@how.dk?part=3D6
