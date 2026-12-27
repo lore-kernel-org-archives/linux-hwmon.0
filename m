@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798408965;
-	b=DN5A7Y/uLVWgA3q2XFhn6Ih4q/bEdlPzCRPqBRBWYA8nrjRswHBIhkFdQUwiMXANuB+W
-	 SSLAODNPvnK6jxTambyEPLfiVfRGRt30zGq2GhaG9wgrKR0Gpbq+krgZqzD69ilfKrANn
-	 0wNEKdVxobBibhDBrvTXzh+w3MYNUN5mJ51Koku3HG+Q4ofs9N1Pw4nfwjHm7e75OD70a
-	 A1WSfkTqF3/2TBXQSySS6HIclY0CnJbtpNT6e6cWS0ihXDKsa8d7WQ2eQ1XkOeIw0X3Hh
-	 dnugDXqLQe/5bfvrW0JffD87g3vypNrtV5rzuFt6ps3zKQYtGx66wdDEqnUusUc9yow==
+	t=1798409461;
+	b=TRIsjS9o4DsFsFt20AhWwA7a4SxHPIO6KnulvmbThsUH5FLTqid1nkavhaV3x4it9KeU
+	 5XavjPG0WFQ7EFC1IOV6964Ugz6ENBndAG39HQgnzqZMThimrkuP9XMZOvl4k6hCxkBUT
+	 q+g42KsgJyKvE0V/Te0rIzvMQLZ673rGwzAhe4LFpITnOALx77upSzDfOsA1nw9yS4nJf
+	 PR6wvDtdapOmLHtAOVEyiR4rlX1oveGEHbDahraU8YFOmr2bbbD7dYO8djakIb16il07x
+	 x4c1Ce0cMWGt61iTAQy75668pAAhqlGRYp1ra+0VNgkPZEtznDWFCeWKN8gAmI8itEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408965;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G9QGVAXTQeL10bS9509weuKT98D5i/vZ0WcerKJSFKk=;
-	b=b4J7QLDcEnPnWWveD0jJ3Hh4uOfox2ksbfTZtArfr1QKMoVn8pndI4cII/uKyIijfzb3
-	 0isemgCP/krt4K9oNBUgJZjCwR3RUkRYMor2I0GvgVUfDncnSVcyVgjHEEZPqxD0BYTBC
-	 BtoZPVsovVgoFne7Fhu+tCkznKim+S0lLrapNtinAwh4H6mCIqa5uInGwf9X+2LENKUZU
-	 WL9dArY4pOnw5+cW/+Op94+n/zvnPvBn1mkz3cZF1V9PV9+fPRGJMlue6GqDyLaMHU9BV
-	 allQjk56S0Ho1wqvw9n1p5UxK1eXDTLgbvHh3tKP/37de2rcw29u+E0ZtwJ51TL0Dnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798409461;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=P1bMfYNKPTDC5KW4482MmH1FvASMuiURj7HjdNbP3VI=;
+	b=gQykNaezAVm7ZQy28Dh7XsW85G4Hc+6ywP4daSiX0xkWWAYnLkKSIChSHKoQ35riPw8E
+	 MsjBnS1ZDqYilLyXFhhLidM2jucRiiE4sRzOrjtG0rfw9eRMYDkYp3x5BeuUczmiD5MaL
+	 zcUc5lNnxZhYtS9eAJJqnGH/c38+0r/BV/vNxZ/CxRd4DRKeHNRBtYI4KWMo9FEDlMg5r
+	 Gw/lVp+rvSm5eMGuV6W+9NuWkzYUx02oTPc9RPKcwaBlaUIskszPLRoH+DCakDt9QxYs/
+	 95Ty4TkFaok42XY8O/WpCuPHE69kNy5mEoABKKaQjvUiYZB8FFgpr9pGuWYonyWyWYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=keSrX++H;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ig30a4is;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54042606A32C
-	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54042606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD2E606A31F
+	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:11:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=keSrX++H
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so28258735e9.3
-        for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 14:02:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798408964; x=1799013764; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G9QGVAXTQeL10bS9509weuKT98D5i/vZ0WcerKJSFKk=;
-        b=keSrX++HpKIaymYLfs/FJVNhl58qVNjxSNFYAo6A35HZtOBEMyaQ9tImjO2S0E53Lz
-         /FigOwKGroJF/APkBWuMbrdBs9d0ENvY/Okk3bguskyW2Gb1iphQIg/S0QY9myxtwbTo
-         BpDMYxWFeKUvIoL4d0EaHlVJ++oFzXBgCbRiy1EibdgUsUvd3zKixSbni+yyDj7fjS4f
-         PVmM835Bql1ju9mvCdgNw1PHa6BwHLKu/jTsiyR4Tc02uljfJL8lc/BsmdU+johFjIna
-         4bjON4lfNfZgS7CXOmATkfSubdwLjiGzzTaFSEYDKMpQDHDVLBV3ph8CQ6YI+lk36dC6
-         bI9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798408964; x=1799013764;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G9QGVAXTQeL10bS9509weuKT98D5i/vZ0WcerKJSFKk=;
-        b=hbTydt7Y7DS8RKRDUmF8sN8cXU4Ls6yXbHCsPzMeHG7D0rEa/Y99DG06xokowQqY98
-         r4Ea93+cMjUolgp6fMjTEc5H6x8Ljwq9PB6b1FmH6tiJz5kTolIOjw/0TJnTejNcKzEY
-         OVReCCA/+ze11Lq3+WkS/PulK6qZKBX7cxtjF0XyWrKolNAz43GSXZ3ylf0vgPSgwnq1
-         C8fyKd9Uvts7AFWdz2OYnV3ig6RAHrLv51iJjiXML0KUaEe2eu9pm68OQq/+orDOl2xA
-         gNHPefzXC5EUM5az0diKyJ8ybxyT+IeGcoryyF6XZIFT/waSEbS56u1ZLvknuARkTtZv
-         jvGw==
-X-Forwarded-Encrypted: i=1; AL+hErF4fIqUw8d7+MxylAVXjmSbjVSmvJXjHxvsSnkLx+yfesF9tIgGwrliGr8JYJ9weGuG5sTg6x/Q6TupWg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8tQTCRgf74CdnyuzdJ/IJ4j8Sd3Ozn/vPPTIctpo/8yeHLBBm
-	yCAB03QtAQyUTzcDVEY3RR9cUjdk6Zwl/tUi8gWMIPjYr1VqQWKv6MEA
-X-Gm-Gg: AZFdTZcnunAIoBi7cT9cMXXl56Qz8GEtyJ7Tj9I3BkLVVzikhbnvFRq0pu8fQpZ3nBh
-	EG05kE/E9HZLU84///xpHIvcg1dAfjrKLNmlAzs1pDP7dQTQG91m48kaK48ock7fnepPewOh1TI
-	r8TgoaPdgU3zgKsttUn2ESbzrZRLt4++jGhuJkc7xW5JcK3NwmVmtDkkgXshd8GGfSSPvZ00Ho8
-	MRZnGf58PdGee8dXv8DA4l1UeqtgWNHIvT2hfjbK9rruz1ra9oXgpfdDP4bchtPIYA9tqzbcgwD
-	Jq1729TkmK3iI8yqUlHYG8mr8rCpWkrPbaRXGmWnTTcArskjyUs6rGzRSNgXa4t0UH8VCQn+rnq
-	5owg7mEClt8LOU6MnE/QHoLeP+Zrl5I5WBjlwPUIKZIkik4/1/bR7lwI2TGXxo0eggv3O+CAhqu
-	l4e5E/sDMF4H40W/CdPf5/2of247pd8YRCjheIJ/OVlfSlCbDgVqomU89Z5y8r56DKmTSE6uoQ5
-	7gxunZx7606W0sXQEJZRUs6yw/ZlL1omwt0IhKyE6Zpebq5jTvEqHp000Ci/y9NmayqAunkJ3/Q
-	nNK7nrTajRZnLgs+JnhqMU6zWGCcAZ1Fc1Fcb4ID15b5Rvp+JjRjwt3KlmXBxguWBpuIPBg0sLT
-	+/meu7RV/3+hyvLC90/CgqrMtaWV65WA=
-X-Received: by 2002:a05:600c:4f06:b0:4bc:67b9:d1f1 with SMTP id 5b1f17b1804b1-4bdcf8beb44mr287128605e9.7.1798408963716;
-        Sun, 27 Dec 2026 14:02:43 -0800 (PST)
-Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm249213425e9.9.2026.12.27.14.02.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:02:43 -0800 (PST)
-From: Darren Horrocks <killallthehumans@gmail.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Darren Horrocks <killallthehumans@gmail.com>,
-	linux-hwmon@vger.kernel.org
-Subject: [PATCH 9/9] hwmon: (stts751) Convert to hwmon_device_register_with_info()
-Date: Sun, 27 Dec 2026 22:02:36 +0000
-Message-ID: <20261227220236.12980-10-killallthehumans@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261227220236.12980-1-killallthehumans@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ig30a4is
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4455D1F000DA;
+	Sun, 27 Dec 2026 22:11:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798409461;
+	bh=P1bMfYNKPTDC5KW4482MmH1FvASMuiURj7HjdNbP3VI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ig30a4isjfRHB4HnqF1WXOwmHfwOmSzkKKmQ49lyR1un3u65hcipa/2w8cGSf2it3
+	 sZqKM9OnDbGWF+0Kvwm7DFRMbV/B4Q+M/7hG2Pz5r6n5rwNYtrr4b47/V9eBV+v5EG
+	 BtcJEG9rwjJ3l8dD7fofaeCkqeYpMsVGLXve5uYZMFd1U7k/n1gVDhvNnDDJ/vTGDV
+	 pl56FiW27MvkL3RPFeQ767x5a1zV+2hDy8NeES8+YAAMeFu1T1aY0OG0+kfUVb84py
+	 FOHmDdkoBg2PJHWwtgtA5B1x6L0BCeOZhi+3TdhOPccY0CXNCagyRfOYiz1no253RF
+	 vyWlaLx7WnETg==
+Message-ID: <sashiko-outbox-289822@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/9] hwmon: (thmc50) Convert to
+ hwmon_device_register_with_info()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Darren Horrocks" <killallthehumans@gmail.com>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261227220236.12980-6-killallthehumans@gmail.com>
 References: <20261227220236.12980-1-killallthehumans@gmail.com>
+ <20261227220236.12980-6-killallthehumans@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -98,551 +61,123 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 27 Dec 2026 22:11:00 +0000
 
-Register the temperature attributes and update_interval through the
-hwmon_device_register_with_info() API instead of the driver's own sysfs
-attributes.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] hwmon: (thmc50) thmc50_read() refreshes I2C and clears alarms
+  on pwm1_mode
+- [Medium] hwmon: (thmc50) failed SMBus writes poison cached limits and
+  pwm1
+--
 
-The hwmon core serializes the read and write callbacks, which covers
-what the driver's own mutex protected. The SMBus alert handler does not
-go through the hwmon core, so take its lock there with guard(hwmon_lock)
-and drop the mutex. The I2C core calls the handler with the device lock
-held and only while the driver is bound, so the hwmon device exists
-whenever it runs.
+commit 962b42ef32451d06bbdb35953928619bd6177dd0
+Author: Darren Horrocks <killallthehumans@gmail.com>
 
-The attribute names, permissions and values do not change. The driver
-returned -EINVAL for every parse error. The hwmon core returns -ERANGE
-for values that do not fit into a long. This includes update_interval
-values from LONG_MAX + 1 to ULONG_MAX, which were accepted before.
+hwmon: (thmc50) Convert to hwmon_device_register_with_info()
 
-Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
----
+This commit converts the thmc50 driver to register its sysfs attributes
+with devm_hwmon_device_register_with_info(), drops the driver-private
+update_lock in favor of hwmon core serialization, and propagates SMBus
+write errors to userspace.
 
-Notes:
-    Not tested on real hardware, I don't have an STTS751.
-    
-    Tested in QEMU with i2c-stub:
-    
-    - module-test.sh stts751 passes before and after this patch. I wrote a
-      script for it:
-      https://github.com/groeck/module-tests/pull/4
-    
-    - I also dumped every attribute before and after the patch and wrote a
-      set of values to each writable one. The only differences are writes
-      above LONG_MAX, which now return -ERANGE as described above.
-    
-    - i2c-stub cannot raise an SMBus alert, so I called the alert handler
-      from a test build. The alarms and log messages are identical.
+> diff --git a/drivers/hwmon/thmc50.c b/drivers/hwmon/thmc50.c
+> index 7abedc30edc0c..d4806e6273640 100644
+> --- a/drivers/hwmon/thmc50.c
+> +++ b/drivers/hwmon/thmc50.c
 
- drivers/hwmon/stts751.c | 343 +++++++++++++++++-----------------------
- 1 file changed, 147 insertions(+), 196 deletions(-)
+[ ... ]
 
-diff --git a/drivers/hwmon/stts751.c b/drivers/hwmon/stts751.c
-index 7055102750..74b09f61ea 100644
---- a/drivers/hwmon/stts751.c
-+++ b/drivers/hwmon/stts751.c
-@@ -14,13 +14,11 @@
- #include <linux/bitops.h>
- #include <linux/err.h>
- #include <linux/hwmon.h>
--#include <linux/hwmon-sysfs.h>
- #include <linux/i2c.h>
- #include <linux/init.h>
- #include <linux/interrupt.h>
- #include <linux/ktime.h>
- #include <linux/module.h>
--#include <linux/mutex.h>
- #include <linux/property.h>
- #include <linux/slab.h>
- #include <linux/sysfs.h>
-@@ -85,7 +83,6 @@ MODULE_DEVICE_TABLE(of, stts751_of_match);
- struct stts751_priv {
- 	struct device *dev;
- 	struct i2c_client *client;
--	struct mutex access_lock;
- 	u8 interval;
- 	int res;
- 	int event_max, event_min;
-@@ -317,7 +314,8 @@ static void stts751_alert(struct i2c_client *client,
- 
- 	dev_dbg(&client->dev, "alert!");
- 
--	mutex_lock(&priv->access_lock);
-+	guard(hwmon_lock)(priv->dev);
-+
- 	ret = stts751_update_alert(priv);
- 	if (ret < 0) {
- 		/* default to worst case */
-@@ -348,8 +346,6 @@ static void stts751_alert(struct i2c_client *client,
- 
- 	if (priv->min_alert || priv->max_alert)
- 		kobject_uevent(&priv->dev->kobj, KOBJ_CHANGE);
--
--	mutex_unlock(&priv->access_lock);
- }
- 
- static int stts751_update(struct stts751_priv *priv)
-@@ -374,79 +370,78 @@ static int stts751_update(struct stts751_priv *priv)
- 	return 0;
- }
- 
--static ssize_t max_alarm_show(struct device *dev,
--			      struct device_attribute *attr, char *buf)
--{
--	int ret;
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	mutex_lock(&priv->access_lock);
--	ret = stts751_update(priv);
--	if (!ret)
--		priv->notify_max = true;
--	mutex_unlock(&priv->access_lock);
--	if (ret < 0)
--		return ret;
--
--	return sysfs_emit(buf, "%d\n", priv->max_alert);
--}
--
--static ssize_t min_alarm_show(struct device *dev,
--			      struct device_attribute *attr, char *buf)
-+static int stts751_read_temp(struct stts751_priv *priv, u32 attr, long *val)
- {
- 	int ret;
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	mutex_lock(&priv->access_lock);
--	ret = stts751_update(priv);
--	if (!ret)
--		priv->notify_min = true;
--	mutex_unlock(&priv->access_lock);
--	if (ret < 0)
--		return ret;
--
--	return sysfs_emit(buf, "%d\n", priv->min_alert);
--}
- 
--static ssize_t input_show(struct device *dev, struct device_attribute *attr,
--			  char *buf)
--{
--	int ret;
--	struct stts751_priv *priv = dev_get_drvdata(dev);
-+	switch (attr) {
-+	case hwmon_temp_min:
-+		*val = priv->event_min;
-+		return 0;
-+	case hwmon_temp_max:
-+		*val = priv->event_max;
-+		return 0;
-+	case hwmon_temp_crit:
-+		*val = priv->therm;
-+		return 0;
-+	case hwmon_temp_crit_hyst:
-+		*val = priv->hyst;
-+		return 0;
-+	default:
-+		break;
-+	}
- 
--	mutex_lock(&priv->access_lock);
- 	ret = stts751_update(priv);
--	mutex_unlock(&priv->access_lock);
- 	if (ret < 0)
- 		return ret;
- 
--	return sysfs_emit(buf, "%d\n", priv->temp);
-+	switch (attr) {
-+	case hwmon_temp_input:
-+		*val = priv->temp;
-+		return 0;
-+	case hwmon_temp_min_alarm:
-+		priv->notify_min = true;
-+		*val = priv->min_alert;
-+		return 0;
-+	case hwmon_temp_max_alarm:
-+		priv->notify_max = true;
-+		*val = priv->max_alert;
-+		return 0;
-+	case hwmon_temp_crit_alarm:
-+		*val = priv->therm_trip;
-+		return 0;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
- }
- 
--static ssize_t therm_show(struct device *dev, struct device_attribute *attr,
--			  char *buf)
-+static int stts751_read(struct device *dev, enum hwmon_sensor_types type,
-+			u32 attr, int channel, long *val)
- {
- 	struct stts751_priv *priv = dev_get_drvdata(dev);
- 
--	return sysfs_emit(buf, "%d\n", priv->therm);
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr != hwmon_chip_update_interval)
-+			return -EOPNOTSUPP;
-+		*val = stts751_intervals[priv->interval];
-+		return 0;
-+	case hwmon_temp:
-+		return stts751_read_temp(priv, attr, val);
-+	default:
-+		return -EOPNOTSUPP;
-+	}
- }
- 
--static ssize_t therm_store(struct device *dev, struct device_attribute *attr,
--			   const char *buf, size_t count)
-+static int stts751_write_therm(struct stts751_priv *priv, long temp)
- {
- 	int ret;
--	long temp;
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	if (kstrtol(buf, 10, &temp) < 0)
--		return -EINVAL;
- 
- 	/* HW works in range -64C to +127.937C */
- 	temp = clamp_val(temp, -64000, 127937);
--	mutex_lock(&priv->access_lock);
- 	ret = stts751_set_temp_reg8(priv, temp, STTS751_REG_TLIM);
- 	if (ret)
--		goto exit;
-+		return ret;
- 
- 	dev_dbg(&priv->client->dev, "setting therm %ld", temp);
- 
-@@ -457,160 +452,67 @@ static ssize_t therm_store(struct device *dev, struct device_attribute *attr,
- 	priv->hyst = temp - (priv->therm - priv->hyst);
- 	priv->therm = temp;
- 
--exit:
--	mutex_unlock(&priv->access_lock);
--	if (ret)
--		return ret;
--
--	return count;
--}
--
--static ssize_t hyst_show(struct device *dev, struct device_attribute *attr,
--			 char *buf)
--{
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	return sysfs_emit(buf, "%d\n", priv->hyst);
-+	return 0;
- }
- 
--static ssize_t hyst_store(struct device *dev, struct device_attribute *attr,
--			  const char *buf, size_t count)
-+static int stts751_write_hyst(struct stts751_priv *priv, long temp)
- {
--	int ret;
--	long temp;
--
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	if (kstrtol(buf, 10, &temp) < 0)
--		return -EINVAL;
--
--	mutex_lock(&priv->access_lock);
- 	/* HW works in range -64C to +127.937C */
- 	temp = clamp_val(temp, -64000, priv->therm);
- 	priv->hyst = temp;
- 	dev_dbg(&priv->client->dev, "setting hyst %ld", temp);
- 	temp = priv->therm - temp;
--	ret = stts751_set_temp_reg8(priv, temp, STTS751_REG_HYST);
--	mutex_unlock(&priv->access_lock);
--	if (ret)
--		return ret;
--
--	return count;
-+	return stts751_set_temp_reg8(priv, temp, STTS751_REG_HYST);
- }
- 
--static ssize_t therm_trip_show(struct device *dev,
--			       struct device_attribute *attr, char *buf)
-+static int stts751_write_max(struct stts751_priv *priv, long temp)
- {
- 	int ret;
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	mutex_lock(&priv->access_lock);
--	ret = stts751_update(priv);
--	mutex_unlock(&priv->access_lock);
--	if (ret < 0)
--		return ret;
--
--	return sysfs_emit(buf, "%d\n", priv->therm_trip);
--}
- 
--static ssize_t max_show(struct device *dev, struct device_attribute *attr,
--			char *buf)
--{
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	return sysfs_emit(buf, "%d\n", priv->event_max);
--}
--
--static ssize_t max_store(struct device *dev, struct device_attribute *attr,
--			 const char *buf, size_t count)
--{
--	int ret;
--	long temp;
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	if (kstrtol(buf, 10, &temp) < 0)
--		return -EINVAL;
--
--	mutex_lock(&priv->access_lock);
- 	/* HW works in range -64C to +127.937C */
- 	temp = clamp_val(temp, priv->event_min, 127937);
- 	ret = stts751_set_temp_reg16(priv, temp,
- 				     STTS751_REG_HLIM_H, STTS751_REG_HLIM_L);
- 	if (ret)
--		goto exit;
-+		return ret;
- 
- 	dev_dbg(&priv->client->dev, "setting event max %ld", temp);
- 	priv->event_max = temp;
--	ret = count;
--exit:
--	mutex_unlock(&priv->access_lock);
--	return ret;
--}
--
--static ssize_t min_show(struct device *dev, struct device_attribute *attr,
--			char *buf)
--{
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	return sysfs_emit(buf, "%d\n", priv->event_min);
-+	return 0;
- }
- 
--static ssize_t min_store(struct device *dev, struct device_attribute *attr,
--			 const char *buf, size_t count)
-+static int stts751_write_min(struct stts751_priv *priv, long temp)
- {
- 	int ret;
--	long temp;
--	struct stts751_priv *priv = dev_get_drvdata(dev);
- 
--	if (kstrtol(buf, 10, &temp) < 0)
--		return -EINVAL;
--
--	mutex_lock(&priv->access_lock);
- 	/* HW works in range -64C to +127.937C */
- 	temp = clamp_val(temp, -64000, priv->event_max);
- 	ret = stts751_set_temp_reg16(priv, temp,
- 				     STTS751_REG_LLIM_H, STTS751_REG_LLIM_L);
- 	if (ret)
--		goto exit;
-+		return ret;
- 
- 	dev_dbg(&priv->client->dev, "setting event min %ld", temp);
- 	priv->event_min = temp;
--	ret = count;
--exit:
--	mutex_unlock(&priv->access_lock);
--	return ret;
--}
--
--static ssize_t interval_show(struct device *dev,
--			     struct device_attribute *attr, char *buf)
--{
--	struct stts751_priv *priv = dev_get_drvdata(dev);
--
--	return sysfs_emit(buf, "%d\n",
--			  stts751_intervals[priv->interval]);
-+	return 0;
- }
- 
--static ssize_t interval_store(struct device *dev,
--			      struct device_attribute *attr, const char *buf,
--			      size_t count)
-+static int stts751_write_interval(struct stts751_priv *priv, long val)
- {
--	unsigned long val;
- 	int idx;
--	int ret = count;
--	struct stts751_priv *priv = dev_get_drvdata(dev);
-+	int ret;
- 
--	if (kstrtoul(buf, 10, &val) < 0)
-+	if (val < 0)
- 		return -EINVAL;
- 
- 	idx = find_closest_descending(val, stts751_intervals,
- 				      ARRAY_SIZE(stts751_intervals));
- 
--	dev_dbg(&priv->client->dev, "setting interval. req:%lu, idx: %d, val: %d",
-+	dev_dbg(&priv->client->dev, "setting interval. req:%ld, idx: %d, val: %d",
- 		val, idx, stts751_intervals[idx]);
- 
--	mutex_lock(&priv->access_lock);
- 	if (priv->interval == idx)
--		goto exit;
-+		return 0;
- 
- 	/*
- 	 * In early development stages I've become suspicious about the chip
-@@ -626,25 +528,77 @@ static ssize_t interval_store(struct device *dev,
- 		priv->interval = idx;
- 		ret = stts751_adjust_resolution(priv);
- 		if (ret)
--			goto exit;
-+			return ret;
- 	}
- 
- 	ret = i2c_smbus_write_byte_data(priv->client, STTS751_REG_RATE, idx);
- 	if (ret)
--		goto exit;
-+		return ret;
- 	/* slow down: modify convrate, then raise resolution */
- 	if (priv->interval != idx) {
- 		dev_dbg(&priv->client->dev, "modify convrate, then raise resolution");
- 		priv->interval = idx;
- 		ret = stts751_adjust_resolution(priv);
- 		if (ret)
--			goto exit;
-+			return ret;
- 	}
--	ret = count;
--exit:
--	mutex_unlock(&priv->access_lock);
- 
--	return ret;
-+	return 0;
-+}
-+
-+static int stts751_write(struct device *dev, enum hwmon_sensor_types type,
-+			 u32 attr, int channel, long val)
-+{
-+	struct stts751_priv *priv = dev_get_drvdata(dev);
-+
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr != hwmon_chip_update_interval)
-+			return -EOPNOTSUPP;
-+		return stts751_write_interval(priv, val);
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_min:
-+			return stts751_write_min(priv, val);
-+		case hwmon_temp_max:
-+			return stts751_write_max(priv, val);
-+		case hwmon_temp_crit:
-+			return stts751_write_therm(priv, val);
-+		case hwmon_temp_crit_hyst:
-+			return stts751_write_hyst(priv, val);
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static umode_t stts751_is_visible(const void *data,
-+				  enum hwmon_sensor_types type,
-+				  u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_chip:
-+		return attr == hwmon_chip_update_interval ? 0644 : 0;
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+		case hwmon_temp_min_alarm:
-+		case hwmon_temp_max_alarm:
-+		case hwmon_temp_crit_alarm:
-+			return 0444;
-+		case hwmon_temp_min:
-+		case hwmon_temp_max:
-+		case hwmon_temp_crit:
-+		case hwmon_temp_crit_hyst:
-+			return 0644;
-+		default:
-+			return 0;
-+		}
-+	default:
-+		return 0;
-+	}
- }
- 
- static int stts751_detect(struct i2c_client *new_client,
-@@ -739,29 +693,26 @@ static int stts751_read_chip_config(struct stts751_priv *priv)
- 	return 0;
- }
- 
--static SENSOR_DEVICE_ATTR_RO(temp1_input, input, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_min, min, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_max, max, 0);
--static SENSOR_DEVICE_ATTR_RO(temp1_min_alarm, min_alarm, 0);
--static SENSOR_DEVICE_ATTR_RO(temp1_max_alarm, max_alarm, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_crit, therm, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_crit_hyst, hyst, 0);
--static SENSOR_DEVICE_ATTR_RO(temp1_crit_alarm, therm_trip, 0);
--static SENSOR_DEVICE_ATTR_RW(update_interval, interval, 0);
--
--static struct attribute *stts751_attrs[] = {
--	&sensor_dev_attr_temp1_input.dev_attr.attr,
--	&sensor_dev_attr_temp1_min.dev_attr.attr,
--	&sensor_dev_attr_temp1_max.dev_attr.attr,
--	&sensor_dev_attr_temp1_min_alarm.dev_attr.attr,
--	&sensor_dev_attr_temp1_max_alarm.dev_attr.attr,
--	&sensor_dev_attr_temp1_crit.dev_attr.attr,
--	&sensor_dev_attr_temp1_crit_hyst.dev_attr.attr,
--	&sensor_dev_attr_temp1_crit_alarm.dev_attr.attr,
--	&sensor_dev_attr_update_interval.dev_attr.attr,
-+static const struct hwmon_channel_info * const stts751_info[] = {
-+	HWMON_CHANNEL_INFO(chip, HWMON_C_UPDATE_INTERVAL),
-+	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX |
-+			   HWMON_T_MIN_ALARM | HWMON_T_MAX_ALARM |
-+			   HWMON_T_CRIT | HWMON_T_CRIT_HYST |
-+			   HWMON_T_CRIT_ALARM),
- 	NULL
- };
--ATTRIBUTE_GROUPS(stts751);
-+
-+static const struct hwmon_ops stts751_hwmon_ops = {
-+	.is_visible = stts751_is_visible,
-+	.read = stts751_read,
-+	.write = stts751_write,
-+};
-+
-+static const struct hwmon_chip_info stts751_chip_info = {
-+	.ops = &stts751_hwmon_ops,
-+	.info = stts751_info,
-+};
- 
- static int stts751_probe(struct i2c_client *client)
- {
-@@ -778,7 +729,6 @@ static int stts751_probe(struct i2c_client *client)
- 	priv->notify_max = true;
- 	priv->notify_min = true;
- 	i2c_set_clientdata(client, priv);
--	mutex_init(&priv->access_lock);
- 
- 	if (device_property_present(&client->dev,
- 				    "smbus-timeout-disable")) {
-@@ -808,9 +758,10 @@ static int stts751_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
--	priv->dev = devm_hwmon_device_register_with_groups(&client->dev,
--							client->name, priv,
--							stts751_groups);
-+	priv->dev = devm_hwmon_device_register_with_info(&client->dev,
-+							 client->name, priv,
-+							 &stts751_chip_info,
-+							 NULL);
- 	return PTR_ERR_OR_ZERO(priv->dev);
- }
- 
--- 
-2.53.0
+> @@ -73,235 +68,206 @@ struct thmc50_data {
 
+[ ... ]
+
+> +static int thmc50_read(struct device *dev, enum hwmon_sensor_types type,
+> +		       u32 attr, int channel, long *val)
+> +{
+> +	struct thmc50_data *data =3D dev_get_drvdata(dev);
+
+[ ... ]
+
+> +	thmc50_update_device(data);
+> +
+> +	switch (type) {
+
+[ ... ]
+
+> +	case hwmon_pwm:
+> +		switch (attr) {
+> +		case hwmon_pwm_input:
+> +			*val =3D data->analog_out;
+> +			return 0;
+> +		case hwmon_pwm_mode:
+> +			/* There is only one PWM mode =3D DC */
+> +			*val =3D 0;
+> +			return 0;
+> +		default:
+> +			return -EOPNOTSUPP;
+>  		}
+
+[Severity: Medium]
+Does calling thmc50_update_device() unconditionally here regress pwm1_mode
+reads by triggering SMBus I/O and clearing latched alarms?
+
+Previously pwm_mode_show() returned 0 without touching the chip.  Now
+reading pwm1_mode when the cache is stale refreshes all registers under
+hwdev->lock, including clear-on-read THMC50_REG_INTR, which can clear
+latched alarms before any temp*_alarm attribute is read.
+
+Handling hwmon_pwm_mode before calling thmc50_update_device() would
+preserve the previous behavior.
+
+[ ... ]
+
+> +static int thmc50_write_pwm(struct thmc50_data *data, long val)
+>  {
+
+[ ... ]
+
+> +	data->analog_out =3D clamp_val(val, 0, 255);
+> +	ret =3D i2c_smbus_write_byte_data(client, THMC50_REG_ANALOG_OUT,
+> +					data->analog_out);
+> +	if (ret < 0)
+> +		return ret;
+
+[ ... ]
+
+> +static int thmc50_write(struct device *dev, enum hwmon_sensor_types type,
+> +			u32 attr, int channel, long val)
+>  {
+
+[ ... ]
+
+> +	case hwmon_temp:
+> +		val =3D clamp_val(val / 1000, -128, 127);
+> +		switch (attr) {
+> +		case hwmon_temp_min:
+> +			data->temp_min[channel] =3D val;
+> +			return i2c_smbus_write_byte_data(client,
+> +							 THMC50_REG_TEMP_MIN[channel],
+> +							 data->temp_min[channel]);
+> +		case hwmon_temp_max:
+> +			data->temp_max[channel] =3D val;
+> +			return i2c_smbus_write_byte_data(client,
+> +							 THMC50_REG_TEMP_MAX[channel],
+> +							 data->temp_max[channel]);
+
+[Severity: Medium]
+Can a failed SMBus write leave unwritten values cached in
+data->analog_out, data->temp_min[], or data->temp_max[]?
+
+Each write path overwrites the cached field before checking whether
+i2c_smbus_write_byte_data() succeeded, while leaving data->valid set.
+When a write fails, userspace receives the error, but subsequent reads
+within the cache timeout report the rejected value as if it took effect.
+
+Updating the cached field only after the SMBus write succeeds (or
+clearing data->valid on error) would keep the cache consistent with the
+chip.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227220236.1298=
+0-1-killallthehumans@gmail.com?part=3D5
