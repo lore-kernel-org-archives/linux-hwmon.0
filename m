@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798408961;
-	b=pMR5cMBjwjgP1PY+Jt5zXZh2ue2X+aA/T4h52tc2Y/hL4d6kptWBIdAHBIFEG0sslm+V
-	 wk5RtNpTqEFegIEh3jMQM+HjvnRk3xT7toMk/bjGQQv9NYN8qTmL9ZqiLKnYUvXTMtoph
-	 mYUE3YtOTktNxb1bdO1Tw5t8rKpPhty0jgtyWsxhep0nyis6LLHIrepA6f0c+9ZBHKP0A
-	 ES3npXIE5ZCPICJyXhQEG0iLVRaBRbGxzT4DAzhXWvCxn8Zk6VeMA9o1wAcVfsen0SQui
-	 H4dHQt/6shiKRQ5/zi+4DW1Mji2L9uGO9D8XRDW3qZpg3Jg4a9DffhV97eykugnfV8Q==
+	b=gz1FO1gThXcYgxfdaJQa7pUGbK+LwY11tN7hrfV2SSjWioHLpITrb3SSKlNFC6Y4uA/1
+	 Jw1/wjI32GnPJOOHFwR0DF7eTQfhdJzGtTqmrtmk2iLDv10giMBonkZuLvX1wP2V0u4MM
+	 T3kPf/ikSPH++9MPXxrN393UalOz2xzDHj4ZSHpilNW532c2M0qkRbGZ6/24lD6C1N+c+
+	 6bgUCD2/4/WIVQU2YDzBn2iccWAmy9f++eEqUA7+4CLb/ngW/NKzOWX9TrPYJgLp6bkqd
+	 CY84BiMMcCY+2wfnYwpvth0UMQLdHCUo9xMUJ+/NB0ZsV/Tn6EcDtvpC9Z4TGlLGsCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798408961;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i4JK93BBJpfzEwNTZfGHwqjw4xF1/jFdbxkBmXrNRMk=;
-	b=rKzDXpZ9kYjrSnm42VjeBCpWv1qp/W146uvpjm/NTHY1avMlpN6wJGREBp96/YaV0Z1b
-	 YlMAqylyqfB8gtSK1QXAk1H0iF+S+Ig408gmGeLxzIC/ccr1sYk8oTTgQl399SlI7V206
-	 6nbfsAPaTQnagfxIgJf0nxE86c7oBuSI34p38a4EFLunj75d6+3ZhS3X+H11X5NKRDX3a
-	 5khZ9n2ffdokc4T4/CKGqOWIjVjwkomOfSPFP0TDemzy2trGv58JkYouJNg/FaGEguYnd
-	 NvdJ3b4g2TJL31kwuJlIQByhv/WvMjkN2eDYNrxaIwvhAOh87iJSLLc/BGIGVrcFQnw==
+	bh=CxSDpzKYcJF+M4Y/HEHTaXsSmY2tSL/r5hCXuraw3Sg=;
+	b=cxixhAHqhvCBLzQcZa8yeAuv1xz/lV+t9Ifq9/owW8wuBg+0ZYZNUFMzLOz6S9i62Aog
+	 9ZWKcodBz/gtjrqZcxRvxdBrRl3PI84dlAFy8mTPGY2rFtQbjXOBzVOuSqKCqQLaU7va8
+	 U++qNVAtXT7SSa+yTr2uwP/lsnoDlJyhkvwWub08vwcEYfSYXH3OlShEDZRd6UKqaVz9v
+	 HzcmUuNhWpJITpcxbDFH1vekCWgQr1EXnp5p3qPrCplv7PpgvasKim89uNoK37s8MOIyw
+	 7dXfItQlwN7AbQpnPXwM5y2n2oEOXJ8bHWYE/QTwdx3pz/YQZI/pp5PPgY2XAKPGBHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BTjcPRI2;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0Gk3VxX;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E600606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BCB606A31F
 	for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 22:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E600606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5BCB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BTjcPRI2
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so28258575e9.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0Gk3VxX
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so28995035e9.2
         for <linux-hwmon@vger.kernel.org>; Sun, 27 Dec 2026 14:02:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798408959; x=1799013759; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=i4JK93BBJpfzEwNTZfGHwqjw4xF1/jFdbxkBmXrNRMk=;
-        b=BTjcPRI2ICxuRYD06QW6T/D1WW7WumyccxQRQRj4FJQ0+96SiEiXNh9stkDoqm5ac1
-         z4b5Cj8SVN3BZlj2hAUaru9DUKqZ133elClC2nx7BAb07WecMhRHRTgsnmpveYUVAv62
-         G2hNFEWiWtZ53tDbnV1Hw6Ni4KDecGVWROOXUWXLSk+mC+RYwKZ+KL1Trc0JrOdD+uXK
-         RcWV/ilyouD79LV/ib+WuOis+wt4gYILASbRtLfGw3BqNBVq6OR84E2W97B7tI0KdX0+
-         PgbD+fFCtsG8dFfC39+4S3fXcJrH4KqVm7zG/A9NZaYoGOPnKxy4wCP/5vBWW3I5l8h4
-         ZZXQ==
+        bh=CxSDpzKYcJF+M4Y/HEHTaXsSmY2tSL/r5hCXuraw3Sg=;
+        b=I0Gk3VxXonWZCq5KULreumlgHCykYcrrkA5afGSR8Q7f92MhZyLtnYHTt8TVwCeETF
+         8qT6WkW05CNs+lM0fomQkoSUcOXWFGX/fzOYGJSXbkSHHA0RGX95H+qpobRqxRXCVKJx
+         n/zBV2DproY7Q8Dmipr3d2jxHtpIefLAok6uQMWTphxJpPNDIEZU3cRW5IWcOme3ucT5
+         70+9askFZ627zhCTqjdtVbwy/ha1m2LarCtu4PCo6UvcYqw9yA8qZHkRJikw7I6FaKjj
+         I2YLquo0/wIsC5N6bIrMDsE/5ek6j8Az2Ofv4VoYRc8faJ8becwflRnReBdv7tuFK1Fb
+         yYoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798408959; x=1799013759;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i4JK93BBJpfzEwNTZfGHwqjw4xF1/jFdbxkBmXrNRMk=;
-        b=VXX2mwQW/pPd4b1Bd1ryUHiTzyg6oLz18YbU67n5Ej2oLwuY3i65VLztPMH6B9v9HA
-         ukw1qLF3sQ3OLhm/Q3F/dYTfZFFvVCe+z6YB04rY28AfcFDtt1cFyIKMyk8pjSD/LC2a
-         T0X0qG597P4ziLRL7y0ZsC5vsFiDyU/ccEy4v4gH1ovZAKSf3Ao5L3SoZKriwT9exs+m
-         embGrpvqb1736jj1XKZrc/ujjUVKKHNlxOwcZbhuOLC5nLlmoz2F7/io2SJfL1NzCtzD
-         qe0+sBhrycqIv/qIXR2PaDt3qU0QkpknpwLczcRCsMBoSXuv5pxQXGQSL1WIzTlKNJ9R
-         NjUw==
-X-Forwarded-Encrypted: i=1; AL+hErFk2ujdzUzY8AS70nkwMl9HHW9AepS3va1mBAMT98/a3+0mBUVHDKdICepi/WF0Utt7RlW1iSdoJ5/e2Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEp8MWsfN5sQoCW4FPNMGXdQVgrUqfCTbDO/FlG3X4G/4hcgDtQ
-	PN4PFxuUHwlrWhQXdLQApuZnNmIAf2mVnP99FDj8HBpcYHjy4IAlVL/8
-X-Gm-Gg: AZFdTZc9EdTawW7c2xy6lByxms48H/CtJ/i1IUK89Kz/+/Rmz9egYiAaNITpf7V5Qpn
-	wVcRTAhEZetyVFHu50qIhseyACBqwrADMeFg/TMLRyKI1tpte+p9+gb6MdUVIo+sSsauxYQoujj
-	vquM575fG1dKPQCSkZV10aqKZLrRytXYw+Z5pdcOcz4zRy9Ahf3gbD+zZEVJpG21DOlURh5MxjA
-	WV7mcO9AKNNgeqsELcQqb9rk5WTw3fyKU36pgTEOU+LkqNzDKfCC+R2SCVTGZP7DZVIz8d87c3C
-	j6yJ8DjRhWNf3kO5Juge1kYHnHF489CR7nt+fQ2G9FeXgjrS67OYf3D6ByYr0A+47tGrMuQNlVW
-	5sdL2No4Pu68XrIzOLOt2tFuQx6KyZPqF77BDmWxdlokEWAyFBVrcihJvA1A9t7H3MEFpTSdRIM
-	wD/HAFpiwPLJx/qFL5bJQoFLCRCIeo1iyc2exkSH8N1Jim2msl+shpg/5g2Pc0HgxC4sI9650bd
-	4sCE9vEZylO6wstu/UCeqjH3z9XGtRIDekym7e4ZpXL14uVeDhNF+3aliy9BwI8PiemjB9malXp
-	7yrgbMGIvDHpSu1Rkf5LDPyCFk0HGIw2gBur79bzmHPtDDc7bIHZSAuKZNtD8ESdPl3ZJxYo8F7
-	baD/RY71b4T8NSrYZczJuaednAiSROMX4
-X-Received: by 2002:a05:600c:3e11:b0:4bd:c5d1:e11f with SMTP id 5b1f17b1804b1-4bdcf8ed148mr284248435e9.34.1798408958778;
-        Sun, 27 Dec 2026 14:02:38 -0800 (PST)
+        bh=CxSDpzKYcJF+M4Y/HEHTaXsSmY2tSL/r5hCXuraw3Sg=;
+        b=slNtBjqKxhGQ3fV1qeBDxDdMeaS8tUF9VpMIGb2FyyLnmsknkp6NFv8mXF9RtzrOKN
+         U4nJ3DOmRdEXrZ2cbp9kQO9T6O549dNEBxk1sUX7qxm+gUctpZZu2kvlFlEpeF/xrRBa
+         v7LwNUPfXWFB5oMULTlRDG8IP528eNK9tWi17z1mY515QJu8MvqTSpmyMzWf+r8XwNo7
+         kY3DO401Ad6GidGXzXwfT9ZFdZsiYTGiaPY33+l2MnI8/qRNMeyn3CHTkvovnoxL5dPt
+         L8XNjnocmsKwR60dqfBdWl7fGTeEYkBLKbrH5Yc2nxn83eUtKYfskQKgPhkt7TfjfGGk
+         Ve0g==
+X-Forwarded-Encrypted: i=1; AL+hErEzgdILDheQdxxCGCv9hvtT+XtHNmnyuKnxJxEu7Z1OftKx+5U4td9zwa8xvSYo8HmnuHXLXeHDAdcQ2Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIx6rZWx54UTIese2xekt3y8j/Sz03Bx+78Wfaa/xxu6Fc8Qqs
+	A9vZDkErb9JRVnwaFUpFTG+eqmELW0qko1KieXWkGSpQF8+BHNWhtp7fmjezYvItbHc=
+X-Gm-Gg: AZFdTZeJALQS4EPuGJv3ZXa2vPg4QpHvapYjw3wqmKI6M0M+cTvBqc4pv/F+2zJg2nx
+	Lsv5e1r3R+XDshUKLdIAESV0KEA7XoAaQ24IV3DYJFOvGV2hjTchy+m5kucAKMDPip09r5WLsuw
+	nBd+fvvt8Ie9SH26uA8KfJMl/yoDczTUPgLMOaNtr6gxqG/ol9vF5C1wzjmdMMf1l8spUPiLnZS
+	wSFVA06qn9f1oIJBDTHSG4GyJQL2ia0F2JPmgQx8LXbQRhMH2IfEPsmbTkKjAWDD9pMwbyOAXZ+
+	GIfnD7Bj4e5iYnZZsoc0uJPKHQ7M7YXypTIjCNSvWyAJKzdlCrmyX7LcPX7FI8D5pog+JrDP5Ca
+	28cxqLbo6ysPvbsTci0bXhXuoCGVIjJ3qtHDFIHgRU6CBHIM98+dIM67pjtfe/tJ5Pn/VNNu8Hr
+	4OUXaI16N/POeBdy5xdqI2t+nuQFaDdyKcXRFZZKZV9Me4cSfNbiiL81rztnzkLz28eTGmi8Rj3
+	gJxofhGaofOosz9hR8lZ/RKXZ9PdBq+7LWpr7zUMbQAOw3MoKErnISinqpp3Jc+mQ9wN7CFL3Jr
+	/GPKvpvOpKlgdjuE+pHVqtxzjvDpB0C3bj17sCKKVnnbReQEZUVzzmDq20lHdYP+SXy88Y6Sofj
+	vKw6HZvXqgy6RTj8wjOAc8Ns2gGN2UM4=
+X-Received: by 2002:a05:600c:e41a:b0:4bc:33bf:4a0 with SMTP id 5b1f17b1804b1-4bdcf85be78mr236862725e9.2.1798408959331;
+        Sun, 27 Dec 2026 14:02:39 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm249213425e9.9.2026.12.27.14.02.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:02:38 -0800 (PST)
+        Sun, 27 Dec 2026 14:02:39 -0800 (PST)
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: Darren Horrocks <killallthehumans@gmail.com>,
 	linux-hwmon@vger.kernel.org
-Subject: [PATCH 1/9] hwmon: (ad7418) Convert to hwmon_device_register_with_info()
-Date: Sun, 27 Dec 2026 22:02:28 +0000
-Message-ID: <20261227220236.12980-2-killallthehumans@gmail.com>
+Subject: [PATCH 2/9] hwmon: (ltc2990) Convert to hwmon_device_register_with_info()
+Date: Sun, 27 Dec 2026 22:02:29 +0000
+Message-ID: <20261227220236.12980-3-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261227220236.12980-1-killallthehumans@gmail.com>
 References: <20261227220236.12980-1-killallthehumans@gmail.com>
@@ -100,394 +100,182 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register temp1_input, temp1_max, temp1_max_hyst and in[1-4]_input
-through the hwmon_device_register_with_info() API instead of the
-driver's own sysfs attributes.
+Register the temperature, current and voltage inputs through the
+hwmon_device_register_with_info() API instead of the driver's own sysfs
+attributes.
 
-The hwmon core serializes the read and write callbacks, which covers
-what the driver's own mutex protected, so drop the mutex.
+The LTC2990_* measurement bits are consecutive for each sensor type, so
+derive the bit from the sensor type and channel. The measurement mode
+still selects which attributes are visible.
 
-The attribute names, permissions and values do not change. A failed
-write of temp1_max or temp1_max_hyst now returns the I2C error instead
-of being ignored.
+The attribute names, permissions and values do not change.
 
 Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
 ---
 
 Notes:
-    Not tested on real hardware, I don't have an AD7416, AD7417 or AD7418.
+    Not tested on real hardware, I don't have an LTC2990.
     
     Tested in QEMU with i2c-stub:
     
-    - module-test.sh ad7418 passes before and after this patch. I ported its
-      existing script to the common.sh helpers and extended it:
+    - module-test.sh ltc2990 passes before and after this patch. I fixed its
+      existing script, which did not add up the failures correctly:
       https://github.com/groeck/module-tests/pull/4
     
-    - I also dumped every attribute before and after the patch and wrote a
-      set of values to each writable one. The results are identical.
+    - I also dumped every attribute before and after the patch in 15 of the
+      measurement modes. The results are identical.
 
- drivers/hwmon/ad7418.c | 249 +++++++++++++++++++++--------------------
- 1 file changed, 127 insertions(+), 122 deletions(-)
+ drivers/hwmon/ltc2990.c | 101 +++++++++++++++++++++-------------------
+ 1 file changed, 54 insertions(+), 47 deletions(-)
 
-diff --git a/drivers/hwmon/ad7418.c b/drivers/hwmon/ad7418.c
-index b27e311c9d..c160040dbb 100644
---- a/drivers/hwmon/ad7418.c
-+++ b/drivers/hwmon/ad7418.c
-@@ -13,9 +13,7 @@
- #include <linux/jiffies.h>
- #include <linux/i2c.h>
+diff --git a/drivers/hwmon/ltc2990.c b/drivers/hwmon/ltc2990.c
+index bd915f8f96..d190324329 100644
+--- a/drivers/hwmon/ltc2990.c
++++ b/drivers/hwmon/ltc2990.c
+@@ -9,7 +9,6 @@
+ #include <linux/bitops.h>
+ #include <linux/err.h>
  #include <linux/hwmon.h>
 -#include <linux/hwmon-sysfs.h>
- #include <linux/err.h>
--#include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/delay.h>
- #include <linux/slab.h>
-@@ -44,7 +42,6 @@ static const u8 AD7418_REG_TEMP[] = { AD7418_REG_TEMP_IN,
- struct ad7418_data {
- 	struct i2c_client	*client;
- 	enum chips		type;
--	struct mutex		lock;
- 	int			adc_max;	/* number of ADC channels */
- 	bool			valid;
- 	u64			last_updated;	/* In jiffies */
-@@ -52,166 +49,178 @@ struct ad7418_data {
- 	u16			in[4];
- };
- 
--static int ad7418_update_device(struct device *dev)
-+static int ad7418_update_device(struct ad7418_data *data)
- {
--	struct ad7418_data *data = dev_get_drvdata(dev);
- 	struct i2c_client *client = data->client;
-+	int i, ch;
- 	s32 val;
-+	u8 cfg;
-+
-+	if (data->valid &&
-+	    !time_after64(get_jiffies_64(), data->last_updated + HZ + HZ / 2))
-+		return 0;
-+
-+	/* read config register and clear channel bits */
-+	val = i2c_smbus_read_byte_data(client, AD7418_REG_CONF);
-+	if (val < 0)
-+		goto abort;
- 
--	mutex_lock(&data->lock);
-+	cfg = val;
-+	cfg &= 0x1F;
- 
--	if (time_after64(get_jiffies_64(), data->last_updated + HZ + HZ / 2) ||
--	    !data->valid) {
--		u8 cfg;
--		int i, ch;
-+	val = i2c_smbus_write_byte_data(client, AD7418_REG_CONF,
-+					cfg | AD7418_CH_TEMP);
-+	if (val < 0)
-+		goto abort;
- 
--		/* read config register and clear channel bits */
--		val = i2c_smbus_read_byte_data(client, AD7418_REG_CONF);
-+	udelay(30);
-+
-+	for (i = 0; i < 3; i++) {
-+		val = i2c_smbus_read_word_swapped(client, AD7418_REG_TEMP[i]);
- 		if (val < 0)
- 			goto abort;
- 
--		cfg = val;
--		cfg &= 0x1F;
-+		data->temp[i] = val;
-+	}
- 
-+	for (i = 0, ch = 4; i < data->adc_max; i++, ch--) {
- 		val = i2c_smbus_write_byte_data(client, AD7418_REG_CONF,
--						cfg | AD7418_CH_TEMP);
-+						cfg | AD7418_REG_ADC_CH(ch));
- 		if (val < 0)
- 			goto abort;
- 
--		udelay(30);
--
--		for (i = 0; i < 3; i++) {
--			val = i2c_smbus_read_word_swapped(client,
--							  AD7418_REG_TEMP[i]);
--			if (val < 0)
--				goto abort;
--
--			data->temp[i] = val;
--		}
--
--		for (i = 0, ch = 4; i < data->adc_max; i++, ch--) {
--			val = i2c_smbus_write_byte_data(client, AD7418_REG_CONF,
--					cfg | AD7418_REG_ADC_CH(ch));
--			if (val < 0)
--				goto abort;
--
--			udelay(15);
--			val = i2c_smbus_read_word_swapped(client,
--							  AD7418_REG_ADC);
--			if (val < 0)
--				goto abort;
--
--			data->in[data->adc_max - 1 - i] = val;
--		}
--
--		/* restore old configuration value */
--		val = i2c_smbus_write_word_swapped(client, AD7418_REG_CONF,
--						   cfg);
-+		udelay(15);
-+		val = i2c_smbus_read_word_swapped(client, AD7418_REG_ADC);
- 		if (val < 0)
- 			goto abort;
- 
--		data->last_updated = get_jiffies_64();
--		data->valid = true;
-+		data->in[data->adc_max - 1 - i] = val;
- 	}
- 
--	mutex_unlock(&data->lock);
-+	/* restore old configuration value */
-+	val = i2c_smbus_write_word_swapped(client, AD7418_REG_CONF, cfg);
-+	if (val < 0)
-+		goto abort;
-+
-+	data->last_updated = get_jiffies_64();
-+	data->valid = true;
+ #include <linux/i2c.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+@@ -135,70 +134,78 @@ static int ltc2990_get_value(struct i2c_client *i2c, int index, int *result)
  	return 0;
- 
- abort:
- 	data->valid = false;
--	mutex_unlock(&data->lock);
- 	return val;
  }
  
--static ssize_t temp_show(struct device *dev, struct device_attribute *devattr,
--			 char *buf)
-+/* Return the index into AD7418_REG_TEMP[] and data->temp[] */
-+static int ad7418_temp_index(u32 attr)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
--	struct ad7418_data *data = dev_get_drvdata(dev);
--	int ret;
--
--	ret = ad7418_update_device(dev);
--	if (ret < 0)
--		return ret;
--
--	return sprintf(buf, "%d\n",
--		LM75_TEMP_FROM_REG(data->temp[attr->index]));
-+	switch (attr) {
-+	case hwmon_temp_input:
-+		return 0;
-+	case hwmon_temp_max_hyst:
-+		return 1;
-+	case hwmon_temp_max:
-+		return 2;
+-static ssize_t ltc2990_value_show(struct device *dev,
+-				  struct device_attribute *da, char *buf)
++/* Return the LTC2990_xxx measurement bit for a hwmon channel */
++static int ltc2990_channel_bit(enum hwmon_sensor_types type, int channel)
++{
++	switch (type) {
++	case hwmon_in:
++		return LTC2990_IN0 << channel;
++	case hwmon_curr:
++		return LTC2990_CURR1 << channel;
++	case hwmon_temp:
++		return LTC2990_TEMP1 << channel;
 +	default:
-+		return -EOPNOTSUPP;
++		return LTC2990_NONE;
 +	}
- }
- 
--static ssize_t adc_show(struct device *dev, struct device_attribute *devattr,
--			char *buf)
-+static int ad7418_read(struct device *dev, enum hwmon_sensor_types type,
-+		       u32 attr, int channel, long *val)
++}
++
++static int ltc2990_read(struct device *dev, enum hwmon_sensor_types type,
++			u32 attr, int channel, long *val)
  {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct ad7418_data *data = dev_get_drvdata(dev);
--	int ret;
-+	int index, ret;
+-	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
+ 	struct ltc2990_data *data = dev_get_drvdata(dev);
+ 	int value;
+ 	int ret;
  
--	ret = ad7418_update_device(dev);
-+	ret = ad7418_update_device(data);
- 	if (ret < 0)
+-	ret = ltc2990_get_value(data->i2c, attr->index, &value);
++	ret = ltc2990_get_value(data->i2c, ltc2990_channel_bit(type, channel),
++				&value);
+ 	if (unlikely(ret < 0))
  		return ret;
  
--	return sprintf(buf, "%d\n",
--		((data->in[attr->index] >> 6) * 2500 + 512) / 1024);
-+	switch (type) {
-+	case hwmon_temp:
-+		index = ad7418_temp_index(attr);
-+		if (index < 0)
-+			return index;
-+		*val = LM75_TEMP_FROM_REG(data->temp[index]);
-+		return 0;
-+	case hwmon_in:
-+		if (attr != hwmon_in_input)
-+			return -EOPNOTSUPP;
-+		*val = ((data->in[channel - 1] >> 6) * 2500 + 512) / 1024;
-+		return 0;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
+-	return sysfs_emit(buf, "%d\n", value);
++	*val = value;
++	return 0;
  }
  
--static ssize_t temp_store(struct device *dev,
--			  struct device_attribute *devattr, const char *buf,
--			  size_t count)
-+static int ad7418_write(struct device *dev, enum hwmon_sensor_types type,
-+			u32 attr, int channel, long val)
+-static umode_t ltc2990_attrs_visible(struct kobject *kobj,
+-				     struct attribute *a, int n)
++static umode_t ltc2990_is_visible(const void *_data,
++				  enum hwmon_sensor_types type,
++				  u32 attr, int channel)
  {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct ad7418_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
--	long temp;
--	int ret = kstrtol(buf, 10, &temp);
-+	int index;
- 
--	if (ret < 0)
--		return ret;
-+	if (type != hwmon_temp)
-+		return -EOPNOTSUPP;
- 
--	mutex_lock(&data->lock);
--	data->temp[attr->index] = LM75_TEMP_TO_REG(temp);
--	i2c_smbus_write_word_swapped(client,
--				     AD7418_REG_TEMP[attr->index],
--				     data->temp[attr->index]);
--	mutex_unlock(&data->lock);
--	return count;
--}
-+	index = ad7418_temp_index(attr);
-+	if (index < 0)
-+		return index;
- 
--static SENSOR_DEVICE_ATTR_RO(temp1_input, temp, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_max_hyst, temp, 1);
--static SENSOR_DEVICE_ATTR_RW(temp1_max, temp, 2);
-+	data->temp[index] = LM75_TEMP_TO_REG(val);
-+	return i2c_smbus_write_word_swapped(data->client,
-+					    AD7418_REG_TEMP[index],
-+					    data->temp[index]);
-+}
- 
--static SENSOR_DEVICE_ATTR_RO(in1_input, adc, 0);
--static SENSOR_DEVICE_ATTR_RO(in2_input, adc, 1);
--static SENSOR_DEVICE_ATTR_RO(in3_input, adc, 2);
--static SENSOR_DEVICE_ATTR_RO(in4_input, adc, 3);
-+static umode_t ad7418_is_visible(const void *_data,
-+				 enum hwmon_sensor_types type,
-+				 u32 attr, int channel)
-+{
-+	const struct ad7418_data *data = _data;
-+
-+	switch (type) {
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+			return 0444;
-+		case hwmon_temp_max:
-+		case hwmon_temp_max_hyst:
-+			return 0644;
-+		default:
-+			return 0;
-+		}
-+	case hwmon_in:
-+		if (attr == hwmon_in_input && channel &&
-+		    channel <= data->adc_max)
-+			return 0444;
-+		return 0;
-+	default:
-+		return 0;
-+	}
-+}
- 
--static struct attribute *ad7416_attrs[] = {
--	&sensor_dev_attr_temp1_max.dev_attr.attr,
--	&sensor_dev_attr_temp1_max_hyst.dev_attr.attr,
--	&sensor_dev_attr_temp1_input.dev_attr.attr,
-+static const struct hwmon_channel_info * const ad7418_info[] = {
-+	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_INPUT | HWMON_T_MAX | HWMON_T_MAX_HYST),
-+	HWMON_CHANNEL_INFO(in,
-+			   HWMON_I_INPUT,	/* dummy, skipped in is_visible */
-+			   HWMON_I_INPUT,
-+			   HWMON_I_INPUT,
-+			   HWMON_I_INPUT,
-+			   HWMON_I_INPUT),
- 	NULL
- };
--ATTRIBUTE_GROUPS(ad7416);
+-	struct device *dev = kobj_to_dev(kobj);
+-	struct ltc2990_data *data = dev_get_drvdata(dev);
+-	struct device_attribute *da =
+-			container_of(a, struct device_attribute, attr);
+-	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
 -
--static struct attribute *ad7417_attrs[] = {
--	&sensor_dev_attr_temp1_max.dev_attr.attr,
--	&sensor_dev_attr_temp1_max_hyst.dev_attr.attr,
++	const struct ltc2990_data *data = _data;
+ 	int attrs_mask = LTC2990_IN0 | LTC2990_TEMP1 |
+ 			 (ltc2990_attrs_ena_0[data->mode[0]] &
+ 			  ltc2990_attrs_ena_1[data->mode[1]]);
+ 
+-	if (attr->index & attrs_mask)
+-		return a->mode;
++	if (ltc2990_channel_bit(type, channel) & attrs_mask)
++		return 0444;
+ 
+ 	return 0;
+ }
+ 
+-static SENSOR_DEVICE_ATTR_RO(temp1_input, ltc2990_value, LTC2990_TEMP1);
+-static SENSOR_DEVICE_ATTR_RO(temp2_input, ltc2990_value, LTC2990_TEMP2);
+-static SENSOR_DEVICE_ATTR_RO(temp3_input, ltc2990_value, LTC2990_TEMP3);
+-static SENSOR_DEVICE_ATTR_RO(curr1_input, ltc2990_value, LTC2990_CURR1);
+-static SENSOR_DEVICE_ATTR_RO(curr2_input, ltc2990_value, LTC2990_CURR2);
+-static SENSOR_DEVICE_ATTR_RO(in0_input, ltc2990_value, LTC2990_IN0);
+-static SENSOR_DEVICE_ATTR_RO(in1_input, ltc2990_value, LTC2990_IN1);
+-static SENSOR_DEVICE_ATTR_RO(in2_input, ltc2990_value, LTC2990_IN2);
+-static SENSOR_DEVICE_ATTR_RO(in3_input, ltc2990_value, LTC2990_IN3);
+-static SENSOR_DEVICE_ATTR_RO(in4_input, ltc2990_value, LTC2990_IN4);
+-
+-static struct attribute *ltc2990_attrs[] = {
 -	&sensor_dev_attr_temp1_input.dev_attr.attr,
+-	&sensor_dev_attr_temp2_input.dev_attr.attr,
+-	&sensor_dev_attr_temp3_input.dev_attr.attr,
+-	&sensor_dev_attr_curr1_input.dev_attr.attr,
+-	&sensor_dev_attr_curr2_input.dev_attr.attr,
+-	&sensor_dev_attr_in0_input.dev_attr.attr,
 -	&sensor_dev_attr_in1_input.dev_attr.attr,
 -	&sensor_dev_attr_in2_input.dev_attr.attr,
 -	&sensor_dev_attr_in3_input.dev_attr.attr,
 -	&sensor_dev_attr_in4_input.dev_attr.attr,
--	NULL
+-	NULL,
++static const struct hwmon_channel_info * const ltc2990_info[] = {
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT,
++			   HWMON_T_INPUT,
++			   HWMON_T_INPUT),
++	HWMON_CHANNEL_INFO(curr,
++			   HWMON_C_INPUT,
++			   HWMON_C_INPUT),
++	HWMON_CHANNEL_INFO(in,
++			   HWMON_I_INPUT,
++			   HWMON_I_INPUT,
++			   HWMON_I_INPUT,
++			   HWMON_I_INPUT,
++			   HWMON_I_INPUT),
++	NULL
++};
 +
-+static const struct hwmon_ops ad7418_hwmon_ops = {
-+	.is_visible = ad7418_is_visible,
-+	.read = ad7418_read,
-+	.write = ad7418_write,
++static const struct hwmon_ops ltc2990_hwmon_ops = {
++	.is_visible = ltc2990_is_visible,
++	.read = ltc2990_read,
  };
--ATTRIBUTE_GROUPS(ad7417);
  
--static struct attribute *ad7418_attrs[] = {
--	&sensor_dev_attr_temp1_max.dev_attr.attr,
--	&sensor_dev_attr_temp1_max_hyst.dev_attr.attr,
--	&sensor_dev_attr_temp1_input.dev_attr.attr,
--	&sensor_dev_attr_in1_input.dev_attr.attr,
--	NULL
-+static const struct hwmon_chip_info ad7418_chip_info = {
-+	.ops = &ad7418_hwmon_ops,
-+	.info = ad7418_info,
+-static const struct attribute_group ltc2990_group = {
+-	.attrs = ltc2990_attrs,
+-	.is_visible = ltc2990_attrs_visible,
++static const struct hwmon_chip_info ltc2990_chip_info = {
++	.ops = &ltc2990_hwmon_ops,
++	.info = ltc2990_info,
  };
--ATTRIBUTE_GROUPS(ad7418);
+-__ATTRIBUTE_GROUPS(ltc2990);
  
- static void ad7418_init_client(struct i2c_client *client)
+ static int ltc2990_i2c_probe(struct i2c_client *i2c)
  {
-@@ -236,7 +245,6 @@ static int ad7418_probe(struct i2c_client *client)
- 	struct i2c_adapter *adapter = client->adapter;
- 	struct ad7418_data *data;
- 	struct device *hwmon_dev;
--	const struct attribute_group **attr_groups = NULL;
- 
- 	if (!i2c_check_functionality(adapter, I2C_FUNC_SMBUS_BYTE_DATA |
- 					I2C_FUNC_SMBUS_WORD_DATA))
-@@ -248,24 +256,20 @@ static int ad7418_probe(struct i2c_client *client)
- 
- 	i2c_set_clientdata(client, data);
- 
--	mutex_init(&data->lock);
- 	data->client = client;
- 	data->type = (uintptr_t)i2c_get_match_data(client);
- 
- 	switch (data->type) {
- 	case ad7416:
- 		data->adc_max = 0;
--		attr_groups = ad7416_groups;
- 		break;
- 
- 	case ad7417:
- 		data->adc_max = 4;
--		attr_groups = ad7417_groups;
- 		break;
- 
- 	case ad7418:
- 		data->adc_max = 1;
--		attr_groups = ad7418_groups;
- 		break;
+@@ -250,10 +257,10 @@ static int ltc2990_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
  	}
  
-@@ -274,9 +278,10 @@ static int ad7418_probe(struct i2c_client *client)
- 	/* Initialize the AD7418 chip */
- 	ad7418_init_client(client);
- 
--	hwmon_dev = devm_hwmon_device_register_with_groups(dev,
--							   client->name,
--							   data, attr_groups);
-+	hwmon_dev = devm_hwmon_device_register_with_info(dev, client->name,
+-	hwmon_dev = devm_hwmon_device_register_with_groups(&i2c->dev,
+-							   i2c->name,
+-							   data,
+-							   ltc2990_groups);
++	hwmon_dev = devm_hwmon_device_register_with_info(&i2c->dev, i2c->name,
 +							 data,
-+							 &ad7418_chip_info,
++							 &ltc2990_chip_info,
 +							 NULL);
+ 
  	return PTR_ERR_OR_ZERO(hwmon_dev);
  }
- 
 -- 
 2.53.0
 
