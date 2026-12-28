@@ -1,76 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798489469;
-	b=hxwRVaSsbFYEAgu+UKmb/20faFPG+94+m6jEY9XxgNlnSvCcI4VapxBEZ3WzWobXp3ZU
-	 YU7B/zqZgqHSEggp49CbKFyT8v4YsnrP/CeMaqM1qn7q8GzaIGEdFW5zSh+embMb15yck
-	 POfwAMhgynGRxdVVXRBOYXiSDl60rgBBYkaMvEv4HBpCVRq8eL0Gh4w9zTco1+W8Io9iq
-	 TTQf9moW5rH20YeU7enfK0edsn6/fCvX4BxZo2anML00ngGDQGzIoMV0FYazBAR11Xvmm
-	 ooB3qHtwk59YmwLsFjH/KasE4G9qWXHbV09IuiOxV1QL97x8M6nrtd4sv/BupagDqbg==
+	t=1798489890;
+	b=yIdez5Gjrzx/IL0EODHY9gSEboOL66BEz2SRV3kgyqThtQ36HXs7Yy5tIBGQ8h+tNOS0
+	 +T/dRXWRKrnwuDFse9T3lYD+yqjwyKiHnvdxXNI0gwNm0DZj7dKJcTFA7uZNjaHuNLPas
+	 5T2gSwWRFgVWXHcrTVF4qr8HKmZAMsKbRtmwQhehiTGt7Wk73q4K8OSrn3LAUPARrCRSz
+	 4Mm1Td8XL/LzyXaDsL/WULeEWmCxyngeXmEQlpwuhksQq2cUAl14PsA/qghXMra8JEz6A
+	 CK5mQCl8+ABoptzEwJ8s/BHrWmZWKDng7sWwwJ1OBQ/L7inXQ0aHrULzgCR2THZ90ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798489469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798489890;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=SMHITAteRo3TQ1LA2hMtVsmGCPhZa2TW1kulgR2k/60=;
-	b=h7A0suxU15ZIu8xQZOCpHCjVTcpDq/6KotO+iZvYJ9ibXVWFZoCPDaqi2vLe9umQ5nc6
-	 CP6DEWJpMdBELTRalILnMCI+CD0wA8vDnp+9rYUeMRU0ZRE/FeEzpiEbWX2DLse86epId
-	 Wccou0RuNHhLMbqncqEblHDrdH+hfg8lt6MKbbOR0iNQu91VJtqeQJ7wgsBkKEdgb6NIH
-	 lQM7sdToAHtYACd8k8aowXBfndCY98RxRPkUkL1KY+BDWC3dvUmJ9ec5aP0VoXBgTXUrX
-	 35YeE4HyqZa4PBe6JdXl9vqGgKx7OxZHWDhIIdmvptnVdmaWeObadU4YlqlaCq4SzKg==
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=CwO0yqgSp9PiQbaQ8NCYYElhzwlwDeXf1tYONvkm+/Y=;
+	b=l/1IrPub4XJd/rEDkG+bjS2wHYfVistNPC8poD1bqcjTme82OF1plS9tpLYq8niERssb
+	 35EvJ4gDdJl6kH93ihSUhWt94HyfFyjDtZDCJyhGOKoGck2t5nPsHcD8S67dKKIZGF2Ts
+	 3yiy/VT3BRHXJAEDXj6ISrGSEWxkLqMUSNEs5jesxYiilWoKOfTMVyroyChp16VXw+oDd
+	 BQcWZm8OW1TF6qcGGY0TsxeocCHHW/A50Pjk+xlmDFPwqLU+7GaQXAr2l+PXKNBbcE8WU
+	 Y0uKVNfZR0rfPOq0ohNRrtqCaAxJwobpeyxNswOhPPofpLWTqSxKo4o7RKbSgIFKHKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.de;
 	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Fk4ktVin;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=SQw0V4El;
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB4F606A31F
-	for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 20:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FB4F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76136606A31F
+	for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 20:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76136606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Fk4ktVin
-DKIM2-Signature:  i=1; m=1; t=1798489466;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=SQw0V4El
+DKIM2-Signature:  i=1; m=1; t=1798489887;
  mf=PFdfQXJtaW5AZ214LmRlPg==;
  rt=PGxpbnV4LWh3bW9uQHZnZXIua2VybmVsLm9yZz4=;
  d=gmx.de;
- s=s31663417:rsa-sha256:HubBIpnttHQzhEOnLc3wWbmhbkPE
-   WaGPrTzEXLrHMKMIPQuOoPdiB3IDjT1pTAwzj+qW/3JQH+dHKgbt/+FB2oF8X3y+Rk4c7ysgljY
-   zG3FvAt2+KhqBs4PTdBdt2AUaQV2wcvvnX4cZM09haxpCsj47T35sczuDRSF1k+Mt8PWFTuqhQH
-   q8TUIQW8EOJ8vJJCtLXrxEeT8l/ybv3oRZ54SegxbnbYtWKH46lKMlazbuQCGgqefih/hJR+lO3
-   aFNkdNQult8bHSwSszUbm4jIsBYhIBheQ3WXZPOlufWOqw8yT1Gxknhdj98yUkTuSYTD8rl16q6
-   6TcfMYvmXk3GPQ==;
+ s=s31663417:rsa-sha256:oXIcBa5gprzCG4+ZvFeXNYiUXgGQ
+   oHMLDi8Ow0KvORZzFERFmyvCw16KwR7DhKGN0+ODGd0r86JstTDRgUapChOsyFDnrVMrj6CLovn
+   SPOPdBrxZTVZyL/slzbUacZw+bj0UuVeYnme4yqI0WKpnJC0bshKtmxAK2NSu39v9Fmu4UWfvYa
+   CIRDbxc4lfZHg1BJddTnggKvCbsvo7/toercXLVy90S2rSYjZJ5S8IrZhQYpluCzMR7yx93dX5r
+   mi+ia3s0cec8myo5Cq5wiqnpv4FEl2O0aOKVaHiNw7CYaos4zjv1bC8SeLjnjA9KdXupUhFboVh
+   TbvZgU3vrB9r4A==;
 Message-Instance:  m=1;
  h=sha256:
-   bkQHrNWhAIgfy9s1kUAC7VelPhHd6nOhn7H6P2aUfnQ=:
-   +C8pk+5SqzqP8D8hl7daHsU5lUhpb164LhArC7tCXm4=,
+   Jnuiyys/ah4f5gYQ6Fh5hNer1U0vD3y1M1ZqBhtBv3g=:
+   ed/3XOW9PQDJA+H4TV+3McMhFQ5y9K/EAMtSEvhQT5M=,
   sha512:
-   jnKEmpzra8LbcDJ+dOQdHNPILDcL9WvH0FqUtkJiQERts/qE6Mjd0RUSYl44oAUWzzVF6WudHrXYXn27Z5NzFQ==:
-   o9bjY9RJeUJ92g5+od1Xe0ibSScHXMtayBtkmsM/84xBDd31x/dtxzP4XrgQ/O87qhIlaiIAoKeWUYzA1sPGtg==;
+   6iktfm5ikZBNg0X3tZGBxdHigmcMfmk77MwvWR4AysCVR/Vs7zPqy0Ea1IDWm8zIF5id6etEUsZCEqoLMGDtOA==:
+   e7MCF+EwNZJFDOJnRR9ruAmUtATvtRogqq4+02N8NgCZEz0dbakn8vWspHTT9TrKS02Bw5tV0MPLunJO4F0DtQ==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798489466; x=1799094266; i=w_armin@gmx.de;
-	bh=SMHITAteRo3TQ1LA2hMtVsmGCPhZa2TW1kulgR2k/60=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	s=s31663417; t=1798489878; x=1799094678; i=w_armin@gmx.de;
+	bh=CwO0yqgSp9PiQbaQ8NCYYElhzwlwDeXf1tYONvkm+/Y=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
 	 References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding:cc:content-transfer-encoding:
 	 content-type:date:from:message-id:mime-version:reply-to:subject:
 	 to;
-	b=Fk4ktVinixyyaoGDs3MOAYE0DxFyZ9/JF/krio6hjEHlst4yreatyZ1LESAQkMCF
-	 LwiHUdAyMHdsR9tSnVTREBkUr0Be5uG6qP3VgDWKqzAdNHzsAmK5S3HaaXDzJQqH7
-	 BUqafyK4Ql5zGkPIuDhHLUZlrCFYZ1yC/qRHkUMUmRh5r+R3dwVUatlNssvA3LKzw
-	 9ixCvbFXbG/Z24DjtFUN2zAl8viqy99/VbKMHtEzHf963v/ZQ8gtMgrK2jHDhHTFH
-	 VZHmsd59X5EJOslHdbFx/3IYSYDF1v4144ZXkNoYwUXI31pLN7eXUEjer5cjgAZjj
-	 WiuGOGvqSExZlK9/Sg==
+	b=SQw0V4El/UIh/KWhTWehxE7q6KoRd/GKseB+rph4jFkweTlW9Bz3fNkPRGynheJ4
+	 cNWMAyOeLS8JOvGLPPqDTwl4o91E2yNoK5Z4nQ/ByYp1GB7vvoHte4jfPl3JUcsRT
+	 3H9+zbjzPOxq/sax+e8bTlfxodw8e8vj1Caz/mMQIPuugZRpArDaaou+XJ4a5T0au
+	 3co7Cl/IhyJ6mXnUXKJHgIeyBr1g87ZjYri72+PvuQ/RdXHsDCAtY6GGl0DgpfYLa
+	 SNi5bwPi/DXnSLBrqdYpTTq3PTpHKoiRvM1Zpa6/59tTeUyLcDx4Z39422Btrmobv
+	 4jNGHeqx1BPXJpIOGQ==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1Mel7v-1yIhwr24tp-00jrR0; Mon, 28
- Dec 2026 21:24:24 +0100
-Message-ID: <4e36e029-f3f4-414a-a284-3281a30d8639@gmx.de>
-Date: Mon, 28 Dec 2026 21:24:23 +0100
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1N3siA-1yQ6bM3zvs-012fzO; Mon, 28
+ Dec 2026 21:31:17 +0100
+Message-ID: <bc42878a-204c-40b7-a191-7e8169ae185c@gmx.de>
+Date: Mon, 28 Dec 2026 21:31:15 +0100
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -81,172 +82,244 @@ List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] hwmon: dell-smm: Incorrect fan speed readings on Dell XPS
- L702X
-To: Pedro Mac Dowell Innecco <pedro@innecco.com>, linux-hwmon@vger.kernel.org
-References: <CAMPEZVKJFg4WoA2rDEYX+SGEYkx5hfmZtqYztcsXz=0-M_vMzQ@mail.gmail.com>
+Subject: Re: [PATCH 0/1] i2c: piix4: Fix SMBus race with ACPI firmware on AMD
+ X870/X870E
+To: =?UTF-8?Q?Piotr_Be=C5=9Bka?= <piotr.beska.dev@gmail.com>,
+ andi.shyti@kernel.org, jdelvare@suse.com, linux-i2c@vger.kernel.org
+Cc: linux@roeck-us.net, matthew.bettencourt@gmail.com, rafael@kernel.org,
+ Shyam-sundar.S-k@amd.com, linux-hwmon@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
 Content-Language: en-US
 From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <CAMPEZVKJFg4WoA2rDEYX+SGEYkx5hfmZtqYztcsXz=0-M_vMzQ@mail.gmail.com>
+In-Reply-To: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V03:K1:n37ptb3VeHclnZ8yrrYlgiqV4lrhmfY3T/ozOHFwpzHum2LmEBg
- hg8539xhLg1MfAdYOuIc3iPysDUmF9VZHgpYeUmlc3+SO3ja+zclS1fTzRdO+5NE19UQW90
- ict+g5eylFBpMQVajQ5KRTjIn3E2mMCjt6Osx35NvnOc8GAtSCG04qOQZxSuvoA81P/12yE
- 6+DKFw7+cXo+TTteWa7pQ==
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:FnKx6XLj9sXybbjdLiht5vieZXMTo3o9GtAJRlIPNhel+ifoMZC
+ brA/JtdftkUqYUBETeR0hFJuPVjZqgj9RIAwltW8qv9Sioh+2NRvYkHrRJE1dJVyi0LNmZG
+ CXdIskxGXfKSKQxfN1AtvucPi//+z5QZxwaKY6fm9OaY63HkxibkqLJkulnTLRG6vjA3Xw0
+ z7VET0tjh6FMcCSif7n3Q==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:zoNkXyGTzw0=;hqLFNA3Ja7WKctUFbszWfrObe02
- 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
- TMwe4E8AyU/O2DijjD2rmHA1
+UI-OutboundReport: notjunk:1;M01:P0:r64/6q2f+g0=;y0OxP9dfl7ytpPR/24iUwy0Q2/2
+ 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
 
-Am 23.12.26 um 23:43 schrieb Pedro Mac Dowell Innecco:
+Am 22.12.26 um 00:55 schrieb Piotr Be=C5=9Bka:
 
-> Hi,
+> This follows up on the "SPD5118 Intermittent MR11 Corruption During
+> Suspend/Resume" thread:
+> https://lore.kernel.org/linux-hwmon/77e8caab-18b4-4953-8b66-887d5a7b31b1=
+@roeck-us.net/
 >
-> I noticed that my Dell XPS 17 L702X reports fan speeds between 73,500
-> and 117,180 RPM under Linux.
+> After digging into it on my board, it turns out to be a race between
+> i2c-piix4 and ACPI firmware on the shared SMBus, not an spd5118 bug as
+> such. So far it only seems to hit boards with the discrete USB4
+> controller, which would explain why it's always X870/X870E.
 >
-> Setting fan_mult=1 fixes the readings.
+> Hardware here: ASRock X870 Steel Legend WiFi (BIOS 4.70, Ryzen 7
+> 9800X3D, 2x32 GB DDR5, kernel 7.3.10). I traced both sides with
+> bpftrace.
 >
-> My system details are:
+> It happened on several BIOS versions up to the current 4.70, with
+> kernels from 6.19 to 7.3.
 >
-> - Dell Inc. / Dell System XPS L702X
-> - BIOS A19 (unlocked menus / mod)
-> - Fedora 45, kernel 7.3.9-300.fc45.x86_64
+> AML names used below. The methods have no real names; where there is
+> one, it comes from the debug strings in the same AML:
 >
-> I tested the driver with and without the parameter, with dynamic
-> debugging enabled. In both cases, the BIOS returned the same fan speed
-> value (0x0992, or 2450).
+>    M009   CpmReadGpio
+>    M412   (no name) the SMBus I/O expander branch of CpmReadGpio
+>    M409   CpmReadSmbusByte
+>    M410   CpmWriteSmbusByte
+>    \M408  (no name) mutex taken by M409/M410
 >
-> The readings were:
+> What happens:
 >
-> Default configuration    73500 RPM
-> fan_mult=1                2450 RPM
-> Restored defaults        73500 RPM
+> 1. During suspend, usb_suspend() wakes up the runtime-suspended USB4
+>     controller (to set up its wakeup), which powers up its PCIe root por=
+t.
+> 2. That runs the port's _PS0 (\_SB.PCI0.GPP8 here) from the "DISCUSB4"
+>     SSDT, which is AMD's CPM reference code.
+> 3. _PS0 checks a USB4 power GPIO. On this board that GPIO sits on an
+>     I/O expander at 0x22, on the same SMBus as the DIMMs (0xb00):
+>     M009 -> M412 -> M409.
+> 4. If spd5118_suspend() is in the middle of a transfer at that moment,
+>     the AML overwrites the address/command registers under it, and
+>     piix4's read of MR11 returns 0xff with no error.
+> 5. spd5118_suspend() selects page 0 with a read-modify-write that only
+>     touches the page bits (2:0), so 0xff becomes 0xf8. Bits 7:4 are
+>     reserved and don't stick, but bit 3 does, so MR11 ends up as 0x08:
+>     page 0 with 2-byte addressing turned on.
+> 6. The hub keeps that mode until power is removed, so after a warm
+>     reboot the BIOS misreads the SPD (2 GB, 3.6 GB or 32 GB instead
+>     of 64 GB here).
 >
-> I also noticed that the nominal fan speed query returned:
+> Why nothing stops it:
 >
-> SMM(0x04a3 0x0000) = 0x04a3 status: 0
+> - The SMBus semaphore doesn't help: piix4 and the AML grab the same bit
+>    (0x10 in SMBSLVCNT), so the hardware can't tell them apart.
+> - acpi_check_region() doesn't catch it, because the OperationRegion is
+>    created inside the method at run time.
 >
-> There were no further nominal speed queries after that.
+> The firmware already has a lock for this. Every SMBus access in that
+> AML goes through M409/M410, which take the root-scope mutex \M408.
+> It looks like part of AMD's CPM code as well: same name and same
+> methods on ASRock and ASUS X870(E), and in all 134 dumps with this
+> code in the linuxhw/ACPI collection (many vendors, older chipsets too).
+> So the patch makes i2c-piix4 take \M408 as well (acpi_acquire_mutex())
+> around each transaction.
 >
-> The workaround solves the issue for me, but I thought it was worth
-> reporting in case it affects other models as well. I'm happy to
-> provide additional information or test a patch if needed.
+> Taking a firmware mutex by its hardcoded name isn't new: asus-ec-sensors
+> and cros_ec_lpc do the same, with a name per board picked by DMI. Here
+> the name comes from AMD's shared code rather than the board vendor, so
+> one name with a sanity check (M409/M410 must exist with the expected
+> argument counts) should do instead of a per-board list.
 >
-> I used AI assistance to investigate the issue. All measurements were
-> taken on my laptop.
+> Results:
 >
-> Thanks,
-> P.
+> - stock i2c-piix4: accesses overlapped in 8 of 12 suspend cycles,
+>    MR11 was 0x08 after cycle 12
+> - with \M408: 15 of 15 cycles clean, no overlaps; piix4 had to wait
+>    for the firmware 10 times (~0.6 ms each), MR11 stayed 0x00
+>
+> Guenter, about not loading piix4 when ACPI reserves the ports: that
+> would avoid this too, but it would take the SPD (and RGB etc.) buses
+> away on every board with this code. Since the firmware already brings
+> its own lock, sharing it looks like the cheaper fix.
+>
+> It's not just ASRock: the same DISCUSB4 code is in ASUS X870E
+> firmware, and MSI X870 boot logs load the DISCUSB4 table too.
+> Quick check whether a board has it:
+>
+>    sudo dmesg | grep DISCUSB4
+>
+> Having the table doesn't mean the board is hit, though. It also depends
+> on whether the vendor wired the USB4 power GPIOs through an SMBus
+> expander (here they are, at 0x22).
+>
+> Until this lands, blacklisting spd5118 avoids it. This also fits
+> Matthew seeing it go away with usbcore.autosuspend=3D-1: without USB
+> autosuspend the USB4 controller never has to be woken up during suspend.
 
-Hi,
+IMHO the whole ACPI mutex idea is _very_ fragile, as the scope and name of
+those mutexes should be considered implementation-specific, as they might
+change even between BIOS versions.
 
-it seems that your machine does not support nominal fan speed queries (0x04A3),
-so auto detection of fan_mult does not work.
+AFAIK this issue should also exist on Windows when 3rd party system monito=
+ring
+tools are being used. Can you contact the manufacturer of your device and =
+ask
+if they can try to fix this with a BIOS update?
 
-We can add a quirk for your device, can you share the full output of dmidecode?
+That being said, i suspect that the vendor has a secondary firmware interf=
+ace
+for performing SMBus transactions. Can you share the output of acpidump?
 
 Thanks,
 Armin Wolf
 
+> Piotr Be=C5=9Bka (1):
+>    i2c: piix4: Serialize with the AMD CPM SMBus code in ACPI
+>
+>   drivers/i2c/busses/i2c-piix4.c | 121 ++++++++++++++++++++++++++++++++-
+>   1 file changed, 119 insertions(+), 2 deletions(-)
+>
