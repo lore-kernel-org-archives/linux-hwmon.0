@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490206;
-	b=wlOge3j0nnbTrBqIy/5Xj2z0hFayY6khi2DZUY3H9ZDmGd0v3k7gOZlc2TAsau75EP+Y
-	 Ri+FOYUyGzVOWUAPBIa6yCed4hk2+eadGrJsivX6QbD7VtGkFm33TnfP1TuU8WSOWyfgt
-	 s0WBSAnbqx3WyjaMHrvmtAu1h9iQvMRol0pYgi93SoMcsXCs02621AJ9xvfE527Ka+uoE
-	 P8RIBXzI2Dpnitm2MpD96ZPdFc6n38Kj26leyewtpV+rSu8tT5p9bWYIoaRvbgljaStfD
-	 tOe2XyzBOVy/L19VJYBXSi2W8yBdVJMoXsNp3JsMwbSOGf5Mhc/ofFtfGDKw8skGI6A==
+	t=1798490302;
+	b=GiNW/cLFi6IMUEgaDhoCKE2pfuKRqunCvrSm1lQ5w0ObwmGseXEgvM13zUPoeN9HPTWC
+	 MEveV0j22TTKL09TVIwqMGFLCEjMzuqX7F6lFjBdCk9kh2knmeacW7SC0EwgvPQtYpEVi
+	 H0Ufk6NgcsqKkfKG4N7wnpkW+qztwAGSR7bIC27LeGNI6yWYyzfhgX/p6qEFNJlU7dsjI
+	 kQSbWBknSVBDeqUmBFWBbyn9ctOA24ib6rucdXvO5Y7nv9LTc4FK/7BPjQOFpDdsWUirA
+	 ZEbHcgIBoal/Uu/Wnfqg9GIDIjnQXtBkL5lPcjsFMCQ8it3eVPaE4EjfwGFD6v4EpTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490206;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ov0+1SYL2e1q+/Uh+eEpzNglcP8rklaf/qzkIfX3NAA=;
-	b=hqSV58MXXB7+/XbqyIV/wQz7o50wsKKtqhl9rJGrjgF75xGC8yWOUZ6B6HtlM+o5UE9D
-	 xHC2a2QYoRvGpI9vidrzr/cboAPMBo3JcPmUWTRgVk0ek7ZRqKxdd1GIkev0HUffWaHW/
-	 NeKK3+CRP8Grb3Re57/8hvAoYHgQpPW3GSxnwYCe/5dIV2QXCofNThaxzmIDv44j+VM42
-	 laA1eCHlzQvRnKUiQleCW2OsGyxltv+VXCkpuBiQgbcNn9g87sZaZYS4kMz6DOh6Yj7YE
-	 SBnZrp7HvtI0AIietcvUsQaXaUj/VidI/lQGgwed9k4NCeY6opwyGhk6qURPp8Gabbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490302;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=HNsVmmc/06OOZDuG7seHxC0aCSxpLNrU7ZDhPEJUQi8=;
+	b=YXbdeWRbDr0fO5Xfz8aQfjVn/3Po4Y35IMchPC2YgRBsdG0Z0oNKBlm/c3/2kGTS0zlZ
+	 TrB8vPAQ/afpionheDFYldqT8uECsggC3sw0xWe+6WocVc2x29dmUYBd+TJUI84w+rCua
+	 YWDmwcH2aWNEYQ9j2kOMZJGtbH1bgJ4z5BGoSRHW1Isebx9/nHSFkE3IhNEL3+4dHHD+c
+	 860i9zjLso/YQAOLy8wNjAkBnaYxhQh1sNxUYz9J9ifktHcOEIFxFZJQPqxTiA/vTp5B4
+	 jpmBAc/0FcOKp8Mk2Zg2RZTIwk6yK4pqAoCVsgz4ugWk2yu9YpdYCrFQMfDVvMNORzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA7BPAdx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSoz0bWC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2945A606A31F
-	for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 20:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6A2606A31F
+	for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 20:38:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA7BPAdx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E42221F000D9;
-	Mon, 28 Dec 2026 20:36:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSoz0bWC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B198D1F000DA;
+	Mon, 28 Dec 2026 20:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798490206;
-	bh=ov0+1SYL2e1q+/Uh+eEpzNglcP8rklaf/qzkIfX3NAA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gA7BPAdxNtlNqBVtlYAcwlTxJ0VKYMz3xNh+3abCUEoskoxGXxI7gbP+4GCw4QaLs
-	 gqJqR+6QtmXZHmcIWB7yz02xBT8JFmJhNTXZ/7UJTUrjk1elGp864rPXUj6jUB33HV
-	 Z6zyNN1LtE44P76T58a/Dn2d4HuUG8rO2WnYU2xE78lQwdWdHTI902YSEB+M65OMTq
-	 ZeyMNFM8B4aN3Gu4vMYNdJFKVolGH1PHxS2fZzx/3uf7xUu2Z2rUDeyKMn2CZ7U3cQ
-	 sqcBXG8BXf48LS3oIU26oMSIUeIppyH899WpujTwG/HgestEtReIE2WKEXrVh0V7DO
-	 LAFT5+Eq3U6pA==
-Message-ID: <sashiko-outbox-290846@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1798490301;
+	bh=HNsVmmc/06OOZDuG7seHxC0aCSxpLNrU7ZDhPEJUQi8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XSoz0bWCPQI4kYlTzx5DBXi4n3wz01MPKz4eLbSC1my09Ey21/BafiUORTDcd4ZSy
+	 Deh1WpU1qETC2h3u3BiVenjQdxenagM+Pr5ebE3ewJfOK/bVz2611IE/T5WMBFtQyb
+	 7ww9h0fsMnbgJF6X6hBIOvsqIV+4uetSpMJTsF6XFA9jsetg9xfrFoOkkHAopQSWtO
+	 3Ec6r6TXZ/HP6qsMXTSmBXw2EP0081yVRLEg8B5qjxSSqwVjsBXMKyF1B+8tYUBwFX
+	 y5M6l95XJ8UMFAT8/VmzVrmBGsCU+N/9YXx3f+0k+86g93txX8gmtcbd0WZQZi15jc
+	 uU0Q0qNvI/R1g==
+Received: by pali.im (Postfix)
+	id C5FC3A34; Mon, 28 Dec 2026 21:38:18 +0100 (CET)
+Date: Mon, 28 Dec 2026 21:38:18 +0100
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: linux@roeck-us.net, linux-hwmon@vger.kernel.org, james@jscardino.dev
 Subject: Re: [PATCH] hwmon: (dell-smm) Add Dell OptiPlex 5000 to fan control
  whitelist
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Armin Wolf" <W_Armin@gmx.de>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261228203419.317258-1-W_Armin@gmx.de>
+Message-ID: <20261228203818.vhrrlifl7ftmhvke@pali>
 References: <20261228203419.317258-1-W_Armin@gmx.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,18 +59,46 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 20:36:45 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261228203419.317258-1-W_Armin@gmx.de>
+User-Agent: NeoMutt/20180716
 
+On Monday 28 December 2026 21:34:01 Armin Wolf wrote:
 > The platform firmware on the OptiPlex 5000 requires SMM calls
 > 0x30A3/0x31A3 for switching between automatic and manual fan control.
 > Add the machine to the associated whitelist.
->=20
+> 
 > Suggested-by: James Scardino <james@jscardino.dev>
 > Tested-by: James Scardino <james@jscardino.dev>
 > Signed-off-by: Armin Wolf <W_Armin@gmx.de>
 
-Sashiko has reviewed this patch and found no issues.
+Acked-by: Pali Rohár <pali@kernel.org>
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228203419.3172=
-58-1-W_Armin@gmx.de?part=3D1
+> ---
+>  drivers/hwmon/dell-smm-hwmon.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/hwmon/dell-smm-hwmon.c b/drivers/hwmon/dell-smm-hwmon.c
+> index fe2b65377d26..a6300cfb6abe 100644
+> --- a/drivers/hwmon/dell-smm-hwmon.c
+> +++ b/drivers/hwmon/dell-smm-hwmon.c
+> @@ -1672,6 +1672,14 @@ static const struct dmi_system_id i8k_whitelist_fan_control[] __initconst = {
+>  		},
+>  		.driver_data = (void *)&i8k_fan_control_data[I8K_FAN_30A3_31A3],
+>  	},
+> +	{
+> +		.ident = "Dell OptiPlex 5000",
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
+> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "OptiPlex 5000"),
+> +		},
+> +		.driver_data = (void *)&i8k_fan_control_data[I8K_FAN_30A3_31A3],
+> +	},
+>  	{
+>  		.ident = "Dell Optiplex 7000",
+>  		.matches = {
+> -- 
+> 2.98.0
+> 
