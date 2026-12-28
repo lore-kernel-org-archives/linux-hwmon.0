@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491286;
-	b=zvCaZzBJKiZ12k/qp35mY+QTQRqu+OM9Sgk+daWKeAl81fhrrLtGsB06PY9EZ8zhHofn
-	 oxByLk252/2Nr8YJtJBtpuldMkKZPLgNU6AjI7Sph1gInNxLZP4IVHPKeUohiwJERvB/y
-	 V6oosQyDa0wdelsGfJKs4LUN3PieyjWkfrHAft06ebcVpqrPVBISu5KXX1qdMDHLzkHyZ
-	 ePeftql6CGHn4QqT5mTvzksm2VAaDqIyOx2lv0Vu94Y4UCIm3nuXWfR/75N7JD6+PE12S
-	 e6YXDnJrh5C+XwrSJPBV3KgHPwrMyLuMOhyC8iAul/IVGZYtzAEV/g5McMsqzfjqHog==
+	t=1798491779;
+	b=YgeVUGLdXc6nhi0KteFo/A2DgGlWpBo1es2aux256vIc/v5lg9S9t7SkllAy95aChppN
+	 ZG9rIFJ6pPyohUquVyQrCbfRIwuTIR7cN8N4kmofF1q9/uRpyZaYPoXubDVzjrtYXt8zQ
+	 A8a8NTT34fwCUH3XRcMQyOwQfTy4WOBGQL4z8PJ8ZErT5OHLmC47B5eex905aUH/QkmA9
+	 siUoWyB2vItumAVX1x4ctxiJw9e7wH7p60Ed5DnXQ5Wrb7WoT7JZ1PrFRMQfhjtRLv5dM
+	 SypakRyzqg1UXC27Xv+I8G6vl2CcUI9U/jltpqBXaz8PK59L+hc0t4XAQFlKp6kuJOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491286;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=WiD5oEythhaiCgt0GwpZqh9ZTIyLUHa/hKzQkUhSpfA=;
-	b=g6+OT2TuERTp7mxnFKFoeGiEQEksrqa0tWlb++hRfjCxSakif1U0xHmOi2SLXc8h1LrC
-	 BG7cbECJE/wVDvo3Lou96mKJK7WvIkGORBnUbBpgimr1fHcBwOwDAT5TxHymhMoA2/dQ8
-	 QAEq9o5naIvkkbtQEaOfeydMku2tmwOzpfU9vRRZvkqM7ISueXvYWVBIESnSpbpDC+58+
-	 0mfHbpk1CZSX/f+lmyaxsN+nyBBlECvu/gLCf1hP5yFfxPv1NHMk8DFzLbpSfQuwndVUi
-	 wiROEpAAimscdx1yEhN1W7H/E8j71ywqJsTmJRb3m7Bldyabnp/ayK6iI/Zytf+ttjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491779;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uhXlNb+/4c7W7/yjoBa59I2i6YPPFL4viC20OdmXCsg=;
+	b=d7Eq5BDcX9mW2UEiEFIJjqDKEKADug0s39sYLWjBDaG49PDbmDfK484PaSspNKZ1CnC8
+	 oJqYNwHXUUwghPh06quUkLz1Iiregh0rwGZz+weeqWHYF4llnJsKiytnXVuL5uRPnGx69
+	 u/Jq+moYRyfD0x6dcji5I2M5Crf/HAthri8Tz3oWKbbgksV9KEJoDyikyXsOYyial7FEI
+	 LDUr9qUUb4JKmC4s3P7CbGkTC87uaG2p+wyt8bWsmm+xE+i/EuPsJC06tEzfx5RkV8sA8
+	 e7G9G37exhiJSdoejC7VLY0dpEci38HCMxWeauPIn73oPQKj3uWqdpkqGdTxQjAeJsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=GwJ+5ML9;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HknWkZBf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F1F606A335
-	for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 20:54:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F1F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2FA4606A31F
+	for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 21:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=GwJ+5ML9
-DKIM2-Signature:  i=1; m=1; t=1798491283;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LWh3bW9uQHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.de;
- s=s31663417:rsa-sha256:BT0qWJBUW9S8t3M4ySoZ2/izZTUT
-   IY8lpsMCgvHmqiF9oHUfNWr4NOAyk43V30he0EyyoCzILcyPYVEDG0+18Vg41PGeMkmTidsp/WC
-   qd2i2B5NGqZMsPE5FaorYYDrCtbLdHj7qDXkhRrWlKTzdREGie6fZDMnd/eHnNnlLdVaA2PDL0J
-   OIw5jaAh5AZjBut4+M9FZCldAxcEze8eLv2FjXkdlE1RUwzSqCH5jgXgc3Ea3XwP4tnXIhx5Y4M
-   VH5CfLuDdx+RUy+8VOAj/0NPyw/gy58aBkfFG/lCv8qb3AhqVPF4QsypDWiWv6cqufJNAXNCN1b
-   FZqCw46AYs6BsA==;
-Message-Instance:  m=1;
- h=sha256:
-   fsd3jl6hCcWAiodSe7VFKccGHhMlMRFqZ1Z+oMx8jBE=:
-   UO763EISzNlIL08cwnLd1vbTsNdC5bKkCs0PXOhVlzY=,
-  sha512:
-   eVy+TsLyvHs+PLHru0fPUC7iOToco2EFHv0H7Tx6YbNb9ZooO/xsbjL9KkEO2VGdJ6u66zN5hKscRFQlL9K6vw==:
-   /KlS8Z8XFNPZsW9qyT036SvmS27S6Z19U8se7Y1GTbmOb7MteqZ7HQh2Gj7UrwysQxB/M3C+nYXKhQMzkUho9A==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798491264; x=1799096064; i=w_armin@gmx.de;
-	bh=WiD5oEythhaiCgt0GwpZqh9ZTIyLUHa/hKzQkUhSpfA=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=GwJ+5ML9ADurpMZfW71svBGUDtoFqYxkwx4fBbkBWbEEi7vZYM8UajyeyzvcpUDU
-	 Zegk0XlMHO4Xp7+4c9lfQyCb0sHOzhq8X9Yo4f3wFXG/YgzNpDm+MdgJYgP9FLFPk
-	 UPdvPuqostfpCA5gDQkmZprXGtFZfxpek0EFoGwv7eOW6H+m6slj1SptyBhe1JBy8
-	 EI75roCbuTbB8XcgBxujb+GokvGDySvBcWB9M6B/lTS/tK0i93OynzsVDNqNIcaOK
-	 tn3FEjxy8S8NjwofUxlbXDEA8lOTZWLtuwytmaryX7nhHgK3W8ajaZlCByEWuLIm0
-	 CNUmHHLDUCNuCt+oUQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MxDp4-1yWgTA1TE8-00w2g6; Mon, 28
- Dec 2026 21:54:24 +0100
-From: Armin Wolf <W_Armin@gmx.de>
-To: james@equiv.tech,
-	sebastian.englbrecht@kabelmail.de
-Cc: linux@roeck-us.net,
-	linux-hwmon@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	hansg@kernel.org
-Subject: [RFC PATCH 2/2] hwmon: (hp-wmi-sensors) Enable support for autoloading
-Date: Mon, 28 Dec 2026 21:52:15 +0100
-Message-ID: <20261228205418.10433-3-W_Armin@gmx.de>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261228205418.10433-1-W_Armin@gmx.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HknWkZBf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A5EE1F000D9;
+	Mon, 28 Dec 2026 21:02:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798491778;
+	bh=uhXlNb+/4c7W7/yjoBa59I2i6YPPFL4viC20OdmXCsg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HknWkZBfclq/Yk6bMvm/UAt/YSb9PgwsoiZIRj7uZBlPiw3iJ45qZ1Ho3ePwtI820
+	 7YHEceZrWRyx+8xtXq+lql/9gOG3Mq7sD17JOvXPBStTSJniQijPX++irpCYKeEj/F
+	 zx+fc9jDsTF/EKkc8/59W4v9ODL/yJR5fEF8V9MVTIbjsgWaG6kILQtIL1sy+/FWEi
+	 U0kgS/3ipgDBfFk0/vjQobkGwpYwIvaXUXND1ZRW6MbQwFDw9c6zUIwEy/AriC8FqY
+	 9eChgJjcS1mtPa55REGRVyiie+DBTn7P0rCJpZdO+gUrGrM1zZxHg1MOLvvQFdux38
+	 gS+Q8+TcYTH/w==
+Message-ID: <sashiko-outbox-290870@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 2/2] hwmon: (hp-wmi-sensors) Enable support for
+ autoloading
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Armin Wolf" <W_Armin@gmx.de>
+Cc: linux-hwmon@vger.kernel.org
+In-Reply-To: <20261228205418.10433-3-W_Armin@gmx.de>
 References: <20261228205418.10433-1-W_Armin@gmx.de>
+ <20261228205418.10433-3-W_Armin@gmx.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -91,137 +61,68 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:6xuXMDRBUkOYz/spbJ6Uf30Ka1ZZF0JKl8gURE3Po+MgkwgupIE
- LyJt2SrL6fX3yFdIP6wxi4n9NJCXwNjDbEJ800+o6XaWFENg8+OUjbog8vgG2kgmfce0vG6
- m3bWehzi+SNOMYx3vyRKDu4pqQDN0Um8q540MQHWT4iGjnC1HlGp/ziXhU52uhECWSlSfKp
- li3yGTVukdmAqthAqgMpg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:lZGLjOQevXY=;Y12SG9nkH/cqO0NVgOGOdjmt93e
- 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
+Date: Mon, 28 Dec 2026 21:02:57 +0000
 
-Register the WMI id table with MODULE_DEVICE_TABLE() to that
-the driver can be automatically loaded on supported devices.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] hwmon: hp-wmi-sensors: inverted return check in
+  add_event_handler()
+- [Medium] hwmon: hp-wmi-sensors: unmet Kconfig dependencies selecting
+  HP_WMI_EVENT
+--
 
-Signed-off-by: Armin Wolf <W_Armin@gmx.de>
-=2D--
- drivers/hwmon/hp-wmi-sensors.c | 1 +
- 1 file changed, 1 insertion(+)
+commit 1012aa6ef3b782a41b5379d6f10df9e226d25a99
+Author: Armin Wolf <W_Armin@gmx.de>
 
-diff --git a/drivers/hwmon/hp-wmi-sensors.c b/drivers/hwmon/hp-wmi-sensors=
-.c
-index 7e0fe4e52ed4..082390e687b4 100644
-=2D-- a/drivers/hwmon/hp-wmi-sensors.c
-+++ b/drivers/hwmon/hp-wmi-sensors.c
-@@ -2047,6 +2047,7 @@ static const struct wmi_device_id hp_wmi_sensors_id_=
-table[] =3D {
- 	{ HP_WMI_NUMERIC_SENSOR_GUID, NULL },
- 	{},
- };
-+MODULE_DEVICE_TABLE(wmi, hp_wmi_sensors_id_table);
-=20
- static struct wmi_driver hp_wmi_sensors_driver =3D {
- 	.driver   =3D { .name =3D "hp-wmi-sensors" },
-=2D-=20
-2.98.0
+hwmon: (hp-wmi-sensors) Enable support for autoloading
 
+This commit registers hp_wmi_sensors_id_table with MODULE_DEVICE_TABLE() so
+the hp-wmi-sensors driver can be autoloaded on supported devices.
+
+> diff --git a/drivers/hwmon/hp-wmi-sensors.c b/drivers/hwmon/hp-wmi-sensor=
+s.c
+> index 7e0fe4e52ed44..082390e687b4e 100644
+> --- a/drivers/hwmon/hp-wmi-sensors.c
+> +++ b/drivers/hwmon/hp-wmi-sensors.c
+> @@ -2047,6 +2047,7 @@ static const struct wmi_device_id hp_wmi_sensors_id=
+_table[] =3D {
+>  	{ HP_WMI_NUMERIC_SENSOR_GUID, NULL },
+>  	{},
+>  };
+> +MODULE_DEVICE_TABLE(wmi, hp_wmi_sensors_id_table);
+> =20
+>  static struct wmi_driver hp_wmi_sensors_driver =3D {
+>  	.driver   =3D { .name =3D "hp-wmi-sensors" },
+
+[Severity: High]
+In commit "platform/x86: hp-wmi: Rework event handling", is the return value
+of add_event_handler() inverted?
+
+drivers/hwmon/hp-wmi-sensors.c:add_event_handler() {
+	state->nb.notifier_call =3D hp_wmi_sensors_notify;
+
+	return devm_hp_wmi_event_register_notifier(&state->wdev->dev, &state->nb);
+}
+
+devm_hp_wmi_event_register_notifier() returns 0 on success and a negative
+errno on failure, which converts to bool false on success and true on error.
+In hp_wmi_sensors_init(), this clears has_events on every successful
+registration so make_chip_info() omits the intrusion and temperature/fan
+alarm attributes, and leaves has_events set when registration fails.
+
+[Severity: Medium]
+Does selecting HP_WMI_EVENT from SENSORS_HP_WMI in commit "platform/x86:
+hp-wmi: Rework event handling" break builds when X86_PLATFORM_DRIVERS_HP is
+disabled?
+
+SENSORS_HP_WMI only depends on ACPI_WMI (which depends on ACPI), while
+HP_WMI_EVENT lives under if X86_PLATFORM_DRIVERS_HP and depends on X86.
+When CONFIG_SENSORS_HP_WMI is enabled without CONFIG_X86_PLATFORM_DRIVERS_H=
+P,
+Kconfig warns about unmet dependencies, hp-wmi-event.c is not compiled, and
+the build fails with an undefined reference to
+devm_hp_wmi_event_register_notifier.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228205418.1043=
+3-1-W_Armin@gmx.de?part=3D2
