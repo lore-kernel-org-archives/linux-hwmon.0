@@ -1,113 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468506;
-	b=X9xaMOpFP8BOibhJJCugreEpDLD+sj2DofLN0YRz4YCM+1XG0mbh43fucjrllLDBf5oL
-	 Qd0HxCNmtC2s+PnqTO7C3X+yr6kPqq/M8YMiqvUfo20eHJRofX85PWAHZLgP+veEmjG7M
-	 FHxDlVaEYWTHCmLd3HdYvRqtiAyCrqG4/IU4S//viyH+2+SSlxn+Z5jHC8pVCwkEeP339
-	 f7Y+qzCC19TCpOT753VnuzN0X/6FeyaMuqOgr7/z0oNuWjrl6TuJ8QUptv3nKoVadnsLU
-	 Wkz+Xq4/rTtgcmzfFypqt62A/wc6EDs/BFDBA3AIw4jdATkm0rkib1ycgatF8j3gaYw==
+	t=1798468687;
+	b=ku6L25QUq4kism109fQc1OVS4sUUeup1VzJ6+o4JN/Z8nphrOksw4G62UzWQYrrGNlul
+	 C7qXTbvFjoBzWhe7aRiy+GXKYY79ekNWvFjIQAFAVpEbPf0iMER/ZzxcJC1DlGiUAtrou
+	 2c/mH/uDTs3qbcaUstAKYd9zwS7ksv+7AO2RwFwQAlvjA6ygX7FQeY+q4iZN/QYnRwGEm
+	 X7HA5ugh0dh5yzJjChvO6ZFgmh3ukxz+UJ7sxyt2YUEp1yEztgn6+lMvZOkdEHcvLaFYy
+	 45pF8JOhUhpdG4B2COqsZNnUWpEha3ZdpX2MOoOfScoUsfLPbKEk5MC4YfobfHNblMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468687;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
-	b=ImG359KV5zwZIsRm3/zCI3Qb1oB03MvruEqIh7dRMYAWaTTgR2JFxBxRwXFKVTllpCI7
-	 fRziH5w3IQl8E9eu0Qzxvx3PEv5TQjn2yAE8YZdv5SQnsUsn4kUH1rQtqq1vZdshAG42t
-	 ikBx4BHVTRxJ8blFByjdKhu9enNaVphabXHVFL9KJfCFeMkD2MRLQBv2G0mV/+bqDBjBJ
-	 fNbrRUsCPNERun/VC4NgpKSqyj6nJcv4aCnDGmm2m5bLFkovLrWOS7u9QsRKs6mToSf4z
-	 w8tzl2M8hVIZ8bU0eh34oerQ5hcseckmH8XUBchNyHNfiyk8zvpGqJ8zOd4WqHHhqPA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=W6gk9uZvCr7ndI65gnV9pkNGHQYvi8fNoJeImKm36HM=;
+	b=DpyIgI/woMZ/VpIiW5iMyGeQytFX96UAscWu9R5DKe9gR8JUW2NGRUDP+RFgtgiAhIa5
+	 jaYrqMeOSyBxFY4WL0w0v9Vcs7ldehuH5NzWuz9MzdZALbJqSMlZbVkybxxpmR3rHyM8x
+	 UGprrQQKtv7xtVl12DMaMSCEQgKfwoYzv+miDwuFV8KIKqubrS9I8xgf+T41RmZKSnf98
+	 CWc4HJffxhviMXDTPcPHEOy386vf8Z25NGuV9vtnS9umbUSDmK6BZ6kQ3OR33/4sIjsEO
+	 2wf34aHxsKjWAxsBNCI6ogiv58+qFLTYRFa+lYmCnjVv5K0kJT+USCn5YmiWVDeYlRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNMZhk13;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vi8Y4eTD;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD9A606A682
-	for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 14:35:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD9A606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73597606A31F
+	for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 14:38:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73597606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GNMZhk13
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd84544573so36383765e9.0
-        for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 06:35:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vi8Y4eTD
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so49495955e9.2
+        for <linux-hwmon@vger.kernel.org>; Mon, 28 Dec 2026 06:38:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798468505; x=1799073305; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
-        b=GNMZhk13txI2t4l3JXBXMQitT2Ofo2k7/v2kuyKXZ9fXQEj3RM0GxhAIj7EU3sseDQ
-         jZBnKk2MfnGZuXjY26dWj6ej78obeaeLrL7rKQyVGfh4zHU57hX6t6SmpUJg3upcvANE
-         rF38jujCtm52HVXCRm3C35eqCwDwHNGygHpsnbSyY58vfToVLOH9vHSu3bbS16WV3/WK
-         fnHB64aA2IqyQ6a7vRwhpia4TCoVGs67lFv0dD/zXsidm03p0SvULvrNHloaA8DcatSV
-         CuN5L/8HansxCYpH5J8v1ezPKckKE9S/h5QMSE+2Q1Rh7Vsx1yXDVcL0BzwWF5TVd9ZN
-         aRrg==
+        d=gmail.com; s=20260707; t=1798468686; x=1799073486; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W6gk9uZvCr7ndI65gnV9pkNGHQYvi8fNoJeImKm36HM=;
+        b=vi8Y4eTDP/juniIuSTYr9sDuceCNc3q4F9y8nU6NL4v7S3OcfAvVFVwWlUq/EnCS/a
+         jjk7jiZAYVatNaQHJHjRZzOp9OEOR/dJnj4qA3wFaWwgFAITdoQoROWHi3OWSuepPpYi
+         R6y7f1cdLH8ejpga9eP4OnJT95JSyYoNWm1orQtp/5Ixi4fv8rLbHlnWEs6qLEp3KCYc
+         u0MGcQvEBnjM6CjnRYu/zn+8KMhuAIblMADpGfFUxRYt3X3+jfL6DYvfD9cbyda7FVh1
+         3ZfjXPgd91f275hRDkkHDI166lHn+bzRTtbDHDfnflTUWl7G/ynJUitSi0SW2qcqD+Rz
+         HJLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798468505; x=1799073305;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uT4jv8F1+/cihP7x9N/uMfUbfi3C5TUIwFGjbrF9FuQ=;
-        b=Sno5hQgYSUz8U1XeFB4UBaku76TSmiV0W2hwgply/bzS8rQ26UHv4HT6Vs8XWA1Zpm
-         pLf0XAY7KKxdKv/hbwNTDOqQMGJ8LtKYzM4ZZ5SCcePg/odNcOGIWPaiNSsNpo+CR5oj
-         cNlHsOzZpZcV37e5dUp2gam5BV0dZ/Npe+g8Pk2ISty2wyCwlxUjaQMhC/50vt9HVuFI
-         oJjrwzLUtJPFRsS73TF2S4DFXZBST6uU19+ZFRhPqt59NV1I26HGa6gSQ4EJLcI6BADG
-         xGn+XfLqhB6sAquXI10Gpmi07K2iSiuejSljB8pyZ/ihlauxl+lnN/CEsV8kKOYGKJhy
-         D5mw==
-X-Forwarded-Encrypted: i=1; AL+hErFBrufONkesQI/OcQhA4khPYY7T1711tqBE8xKI7yl4oaNIoFVKg/Z9vbGs/WpMKO+8zKGOJKGd/bfy9g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXRh7AANOTthV/no74nkIwZLyJQC6hii8ID/BYQaVFT1jDGCN4
-	eo5KXSmM2k5yGPb61HoM/9ZtKkMxvtp6nUtv1bs1SR5JsZ8g99Xt+H+P
-X-Gm-Gg: AZFdTZdQUUzKb0+rJQL3mKmLRIpdZczA565z2y19RsQp25YVAGr/Dm7WxnKwK9eYaF2
-	9EuuJbYBgZMW19hxmqWCLDCCpRQblnTVUfwpCXHsBcTeOfzl+tg7lUsQfnudE9uCE7T16Kp7I0C
-	+Om/xOaKtWt0uJR5K+CoKQVIsYKByQusY/x9aMwRegtWtFdcmn6Px5kOSXLdJ8XCGij0iOxK1OI
-	nEnQjOY79eQGplNJ+yFgBEW8+/l6O9I9ndbJ/dYqLR7ODeO31KMVdNN9m8HxxOTN33vGNiT+ogv
-	Gu08B5GJwAc+IVaQpOPbXkW5OV1Txomz3Ksrv5a7aj5cruXceLGnaUaKvvY3pyrGAUZ64r0ay6W
-	UYzZj6ijOIa33eGw51n36QuGLvSOJ+JIx8yCuA8lByjty5iuBMqD8ypabfm9/LXdjI9PuuQnHUR
-	lOovMB7YC0M2uZfW+a5oHtNaQJnCOAZhRf0tomWDAHaxbxdNK4/nTlCCMZnhtRxjoxMQqvqK7LQ
-	UhMLtZn5gwRZhCuE/ZD6OfDg6P5lQF/YvGqZlofrIu9gcUgZ0eUv/nTWBGT1nlEsMNMSzxRyRMt
-	dVMVg8ckmSOEPGDrCcLoaHyBCRX6GhoTjS3HMqxO/t3LS6VlDbuDtwznIJpCd+YbVioRpBTz0HK
-	/MtQxTnLlRaEW9c0POcisbTjN5plkKC2MeOiywLRR+n/CyRbnsEugGQyKecu9E8koMhyw9nSE6n
-	7XpGDC6EYUMAXh+jTspNtUEwPiB3QisWyEY+vhKKK5FGx5DI8zm8BdXHA0IzyDENg9VKZv5Oi9/
-	KY=
-X-Received: by 2002:a05:600d:81af:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bdcf8c0e83mr290047885e9.35.1798468504748;
-        Mon, 28 Dec 2026 06:35:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798468686; x=1799073486;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W6gk9uZvCr7ndI65gnV9pkNGHQYvi8fNoJeImKm36HM=;
+        b=tXajDBtOKedp7MrdxsCqRLqX3TL0eLKC44Zf/OzR/R9Gmz0tA+hznMSOg4vDiYnAus
+         qqfdz+Y+b4X/pUjIBKunpgNtYmM8eMVBm6n09vOKmjWvbmEAZVFgoctYs4PMyJid3hnE
+         eI6s1gIrgpFRURMv1AZvKlk2Bl6iMrCYubb0rj1XDKQJHTczvrdHmKX8QseuuUpKfg9f
+         D9RSCpssO9W2LcQW1WtGV0xloLSXbP1opY3RfIbk+5jLu9By3BIUycuU6mBy5ygTho+e
+         GhXMz09Fv7/o8xzefrt3svgGL1F8C3Gv2QFsTT+0/3qH8jAgg+qOjdrI5QyR/FDyq0Qz
+         9GWw==
+X-Gm-Message-State: AB4q+uFHofubkV7EZ1FnoprwpbN9GssIxgGNPfTkcoDD17HzPyD4tCYp
+	g2uko1Dg6UWank8zIGjzaQY59yx/PPTHYo4mIaGmKO/SbH3M18LzwcUO
+X-Gm-Gg: AZFdTZclbsjgEmE5T+trkaSY9ueFIbUj2og9eyRhMUDN6bUGOOQnyuzHJkeNoMO8e40
+	gAzksGBFf/nYFr4ttNUtm6k3HoJxpDbGpenPVWVpRmBt3EWWF+G93Ht2Xs6BCT+b1yJGHZ8QWbi
+	c7/LOTrcixIpBcijgm+JXmWr1Q0uDZg7pb1t8WjbqDZuOwCWG//FSV0b+7v8bKYhq/YeEENvJ+y
+	1yoGHFVk5/F7q01e53y8Urejke8mzPgu4NMPgAZbRrX8LwOn92G3DtW+UJuO73ytTnHZATyK+sf
+	68MEFZaPBT5Btb7uAAbBOpS+EV19+INJGY69OnANZIQHhuExqXLRKmXK43tLXJXI7t/5BVif0e8
+	C3T45w2MYX5XtyRS9xNCtaqo2gWWPSM3CS2CgFdgWXShb8hWz9MRRjSZo/sNjtIgYOoOYoOeIaQ
+	c3m0WriYWc6nKlZif+yg11tOA/utmj8RSaiODK+/72eRF8ePV6BwFp/goqtWNo1JB8FTbQY4j5j
+	YMMuJGq3AvyDo49Br4+bpe0Tq8XzLT8ckY/T+pzTDpp9yHH52jLgW3bfv6gXD8Q3qt06sbiWYOz
+	iSWT+UfQPFS6ZZbdgU0xwL4hQ1YPe4ZLWTTLBT3mWeqYtngvm7pgsN5iMIUMFCfxf3Bhb4fQ0qf
+	BBV+rxrurIMNu6x7Q7wk8U1npbF5xjEmR+mI6vaQWpgF5dLbPmNaKkoFdMQ+NjlwU055bEXyy/T
+	u6Xb9TFaRjvO7wJ+F/d+Qva9UeITxOtS3C4GWWqzQkWRot2saKvpnFdg==
+X-Received: by 2002:a05:600c:34cc:b0:4bd:bed9:22bf with SMTP id 5b1f17b1804b1-4bdcf8c0d29mr304765355e9.16.1798468685561;
+        Mon, 28 Dec 2026 06:38:05 -0800 (PST)
 Received: from sergio-82n7 ([134.255.160.181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm663236195e9.15.2026.12.28.06.35.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm35128959f8f.36.2026.12.28.06.38.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:35:04 -0800 (PST)
+        Mon, 28 Dec 2026 06:38:05 -0800 (PST)
 From: Sergio Melas <sergiomelas@gmail.com>
-To: linux@how.dk
-Cc: carvsdriver@gmail.com,
-	corbet@lwn.net,
-	derekjohn.clark@gmail.com,
-	hansg@kernel.org,
-	hmh@hmh.eng.br,
-	i@rong.moe,
-	ibm-acpi-devel@lists.sourceforge.net,
-	ikepanhc@gmail.com,
-	ilpo.jarvinen@linux.intel.com,
-	linux-doc@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	mpearson-lenovo@squebb.ca,
-	platform-driver-x86@vger.kernel.org,
-	rdunlap@infradead.org,
-	skhan@linuxfoundation.org,
-	xy-jackie@139.com,
 	Sergio Melas <sergiomelas@gmail.com>
-Subject: Re: [PATCH 1/6] platform/lenovo: Move Lenovo platform drivers out of drivers/platform/x86
-Date: Mon, 28 Dec 2026 15:34:49 +0100
-Message-ID: <20261228143449.1543042-1-sergiomelas@gmail.com>
+Subject: [PATCH 0/2] hwmon: (yogafan) Fix Yoga 7 16ARP8 fan count and add Lenovo LOQ/Legion models
+Date: Mon, 28 Dec 2026 15:37:53 +0100
+Message-ID: <20261228143753.1545747-1-sergiomelas@gmail.com>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
-References: <20261227-lenovo-arm64-83sr-v1-1-8e873b6646fc@how.dk>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -119,11 +97,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Peter,
+Hi Guenter, all,
 
-For the Documentation/hwmon/yogafan.rst change:
+This 2-patch series is based on hwmon-next (cc8579924):
 
-Acked-by: Sergio Melas <sergiomelas@gmail.com>
+- Patch 1/2 drops the unused second fan channel on Lenovo Yoga 7 16ARP8
+  (83BS), similar to commit 50c9c7edca13 for the IdeaPad 3 15ALC6 Ub.
+  Checking the service manual showed this model only ships with one
+  physical fan.
 
-Thanks,
+- Patch 2/2 adds five dual-fan Lenovo LOQ and Legion models (six DMI
+  entries, as 82WM is sold both as Legion Pro 5 16ARX8 and Legion R9000P
+  ARX8). The paths come from public DSDT/SSDT dumps (linuxhw/ACPI and
+  LenovoLegionLinux), checked against hardware manuals/teardowns to make
+  sure we only expose real fans (for instance, skipping the unused FASF
+  field on the dual-fan Legion 7 15ASH11). No new config structs are
+  needed.
+
+Best regards,
 Sergio
+
+Sergio Melas (2):
+  hwmon: (yogafan) Drop nonexistent second fan on Yoga 7 16ARP8
+  hwmon: (yogafan) Add support for additional Lenovo LOQ and Legion
+    laptops
+
+ Documentation/hwmon/yogafan.rst | 19 ++++++++++++-
+ drivers/hwmon/yogafan.c         | 48 +++++++++++++++++++++++++++++++++
+ 2 files changed, 66 insertions(+), 1 deletion(-)
+
+-- 
+2.55.0
+
