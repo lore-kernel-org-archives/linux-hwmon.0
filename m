@@ -1,102 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565332;
-	b=2s/mvLcUPlJbsbZtLgBqioUtXd+GqvFyuezaWLr4uM994KjAWy2OqvXZUau54B8Chxgs
-	 533P8KZUyA4/MzKTkUuvR+Nza7BJlWyCOPQgTgOxhdRI1gZxu2CGD8nWq4wLV+Xx6c+ce
-	 KmwYIeI8circ7mezwsSONC0Z2J8YzKSFzd+vQSDO9jmz3y4BVfgb6AZirwtpYjTRBbgDe
-	 Vg01cZ1XhwKa51mk5OMjQZbem3MQy18xxR8Y0+6A6x06FcytUDIfWOwFxTZlJGU3uFGKG
-	 KN63/5UCAPu8mkwhqlEehNRL8T/6fME0Z+4NTSg11oOWQOserLiTDB+riKi/b6LU3vQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565332;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-	b=Cby+9RqEmwKLPYl+NZMdbn6VahGzMiQJ/MK9MhcitKFMXja7J1TI87y1ib1/Vr/zsWFZ
-	 jfM3x65y/R4iS4DUW6Zz4kHvJaE1ZVzEdHIfeJgN45PzXWQpv9yixckFMHySiBgUpU/xO
-	 xvRNm2nKQ5VQMNvYd67YdvSsaOifjpcc8e+F90bACdELV9IoGG7dqm+hQcDTX7h3TR4+2
-	 Fwj1uR3PIZd50zyMCApfq3XhzEFfceTaWVQtn/AJyYUyDdXXJ/fSDKrqZFhrMrIb7aSd6
-	 YQ3FbvmxkWikxFkbz/e+6WtOV5UQ7Ge/EbBicfVXKA+cqzrxVGSz8fZ4oGbksjDMhrw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=A7JTLsXk;
-	arc=none smtp.remote-ip=209.85.210.225
-Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798570583;
+	b=SLreEZ+QydHQD6IcJ/GujfnlNJ+w9iYZN8ySCbD4V+X4IpOxYCcyuO/kdGE2y7VPCCrb
+	 sEgzaZcQARt2P43C0X+MSO9W8sUx3qnlCIvIeWFr5XEuGNw2p3N2EfHX99SsnoeUTbUsR
+	 /Sv+P1caI6jhMGHFPUAe1f0Hw2mK6dY4/MLS4WPuC/N5IKa0P+CyuaaYJDtngC3d9oTmA
+	 S0TOOfpLCHpGdQtQxwyTm0J7yMNz80YTer4jQjJFzF3loujlddQlJxePgi9NuEM2KTwQl
+	 Ba9Iyc0jXRieOLj2RqMF08S+GVQxayik2oDA543q+8eKoiybkL3Bss9qwtCdQLpJqgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570583;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=9/yHC1pXJ21pAzi5p0a0VTOIuci1dU7XoH2gDCJ+QTM=;
+	b=ZBAFVXDC2msqMwvg3IDRlCIs1CWVmz0Ew2xAiwGV6BtRN8GUjfXjx31mI5IrR4n3TEOK
+	 2nTeeF85g/Y2svG1Sn4JFZfz/2amU7RO+i3bPVo4AFaUoT6QaIbCqz3autFY4RIGty+T4
+	 osr6PtOtz1qrDT9x5r0SnggRMM3cABw3dDy5v6iGViF9rNIc2zwtLlilkD+/HzOyxdvRs
+	 dVIrnQuB15VR+NoKl6RbDfIOWiGct3Rl/4tONgJE0mwDnkfOAkqtxpWAUh/WZJh00Jw53
+	 J91HbfNMl2GWrowTgREsoYvgJwjAPjaMUMgK1/yPMNYO/7W5J9Ch3eRI5OoWJF1D0jA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PXJ6N9v0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.10
+Received: from sender5-op-o10.zoho.com (sender5-op-o10.zoho.com [165.173.182.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B026606A682
-	for <linux-hwmon@vger.kernel.org>; Tue, 29 Dec 2026 17:28:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B026606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B160D606A31F;
+	Tue, 29 Dec 2026 18:56:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B160D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=A7JTLsXk
-Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8f262056765so3149341b3a.0
-        for <linux-hwmon@vger.kernel.org>; Tue, 29 Dec 2026 09:28:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565332; x=1799170132;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-        b=IbleVaH1o6fPYpQRBPQWR4dC3Wi//WY5yGyutmIEdogP5ED1h07usFtnRGanWvem0J
-         Q2PEpuIM0F8xH+BEixWu2NxCmHWxcat0RwPgSQeOHbPeSvXYGIor/I7x8tNYKcDgTpjE
-         wb5iRANmp51fUOZY9u3Jy/RctMF6AixXFJeZ9aLhjGdX0A9aoAKVGlO6Ep3aDtvP6wp8
-         0kuL/c2XwgluzuI2zA/V7MG+3OCPMLWb0ZQMhJflpyL+qOeGQpYYBpDfsk6p9nApMokb
-         hrUFyDfFE+4vNs/kAYP42uy9R8+x1a2oI35aGhqrxXbyAaHo4+I5592Ap9uZqy4B5N3w
-         EfTg==
-X-Forwarded-Encrypted: i=1; AL+hErHboDJYV2l7HjCoOIxIdyNS15dHNl6JdzVbavpBaWLrTjRppkLq9XfLCdPlKCLUklPCO5imxWGsMs34Iw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXJAWy2LCAPbiCBjfasTVmT+7S19E9tulL3NBZybbL1qIUfD1H
-	+Bc2Gnva3QDLPr6eI045+MpKisGGzxyAjO1jhgf+Di4v45uxhKGLSkgCXwMTFPnWhOBiJAUxMGF
-	D1Qbjy/L2dUReyHtNmbesxx8f3B1YD1Ti880R008M+WmuXuL11ddw0/w38jAnbPZSuG6/we0k2G
-	8GK/CfvC2xvqnOJ0altwKj3Ef/H2ovc6+a5FxOfgO26D8vyUsxeZ4+cbx5PctHBXxhTWhNvyIZs
-	Xq34o1xkczhvq/p2TNswUo=
-X-Gm-Gg: AZFdTZf6lMABNUVJED7xjN85mV5BSn+5d4pXjNnnbrRBLJRQ24HmRcenYOwyfE1Jepl
-	8BXyp+o8lxeqSsjTOVtIMDi0kVPzfaUlXei5v9XheGtEjWifedeWSiIrBj4nqQt7bXUA2OF6u65
-	cns7u6PMtOolmN77K2TBodUcnLZ8eA3OZ7K/CnT7m4VDFoJs8Z6j/N4Fs4y5kK1dln2OdTnAn8M
-	qIapQ9MhPTJQmDe4og5fNitjAgSluXOXHHMlEh27kQ2F+xbeHc495BVESDuTqGjcR5IXQtmO2Nz
-	Uv1ca7qobBAcKKqOFTkpctpwHFLCD8A8r/oMgpwxfT6uANsTZOsHKV6vKeWN15r0879jxWaVHGG
-	3sn2djQCM8YxTRQaCBeUk46035BmKJs6eryJNsn64QIUYoaIB1NESIjlslw/AaPnwKHcdYqYQSy
-	R4NMW4CEJN1H1PUhjoTt1Vr+Q8iFzlk+IrcPzHCe+pLgG6nqGp
-X-Received: by 2002:a17:90b:3c83:b0:3b9:c48b:953a with SMTP id 98e67ed59e1d1-3bbbb4749damr17261750a91.32.1798565331697;
-        Tue, 29 Dec 2026 09:28:51 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9b6ffc46fsm22272423a91.1.2026.12.29.09.28.51
-        for <linux-hwmon@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:28:51 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38aac41160eso615254eec.1
-        for <linux-hwmon@vger.kernel.org>; Tue, 29 Dec 2026 09:28:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798565330; x=1799170130; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gQrqHa6hbReFf2W4Nj2eBNfpvmk/h6IQNMyTCV3+/PY=;
-        b=A7JTLsXkCdxLQy/PPYnbQuEo9osGjjF/Gp0gsKtFPQriCTMB0DQUZAdkZAubzQ2ghW
-         7lkVigBYmYhCFzCq2DCNn2XIYdfcmZ3RN90+3/th1JAKpXpqqiH6KorAenCozE1H0Eoi
-         5iNGv4lee+Y3i8zX4Kg1S0iyGsj8D2abi0FzI=
-X-Forwarded-Encrypted: i=1; AL+hErFeg+gAzPuLIEwmuoYZ4jblTN24+E6GDVkghf6vGUI+FRIQhgnhSDzG09Na1xmN2PYQJnIcIq6Rn89jcA==@vger.kernel.org
-X-Received: by 2002:a05:7300:2207:b0:38a:b255:3ca6 with SMTP id 5a478bee46e88-38b18205e59mr36533776eec.10.1798565330012;
-        Tue, 29 Dec 2026 09:28:50 -0800 (PST)
-X-Received: by 2002:a05:7300:2207:b0:38a:b255:3ca6 with SMTP id 5a478bee46e88-38b18205e59mr36533717eec.10.1798565329192;
-        Tue, 29 Dec 2026 09:28:49 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm79046831eec.15.2026.12.29.09.28.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:28:48 -0800 (PST)
-Message-ID: <852ba3c3-29cd-42d9-a321-bfca47e19426@broadcom.com>
-Date: Tue, 29 Dec 2026 09:28:45 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PXJ6N9v0
+ARC-Seal: i=1; a=rsa-sha256; t=1798570559; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=kG+q/UZB05pZv1ZMyAHJhHXBBCYYo+OvhpAknLP+8gmW91O+dUmKlIggnxb2e2QVg8hDPky11ui6pTgJ13DWh72DuqXnplgXcizI3pnvN7mu5pQL9J2NM6DYU3gNK3bAY1k5b6K9YL/1KpSQJ6XmrYFZEy4LJpEjRpEA/kj+Mig=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798570559; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=9/yHC1pXJ21pAzi5p0a0VTOIuci1dU7XoH2gDCJ+QTM=; 
+	b=MIFXgyXZu0w8nr0b4dDB8cRMrulux9/DB+iR6rsQRHSjeTPgSbSG1lzkca7NQv2Ih0pmOaCMvKVgy/w3fN0TWSdlc9UhzbstwRw8VesovWNfO22Me6ktWxCuW1/U8wQX2H3YXHYN1/zU/CuxLl/jIZNmFsi3usIN37tBybvu45Y=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=PXJ6N9v0S87Td1cBxsnCRWtjNaqZ+bLeDXvHd/M/UAKqfuLwNofp0mlL6M306ez/PWuj2w6bzTjtMgnsBQjlcWD292cChnQsHiO4c3Fwe/rUson0WuZzoy1vb5Tvbksd23Ypo7SgJHSeheiFwKxIoIWYGUmcYyUtwU9HWfcmVxJuoJVLDZGE/rFWEGQ8GqnqDgFk6SDuVgH7mjNogbxpPAf5BIki9JZRvzrB0ZYsvHcbAhnhzLSpmY9njbvdDLRSzdt94Rb2H0acNleEESeosymwp0RGjmXtnySWnQNVWF1KEc+iz5dB+NlPATnvTK0h+HywdSMlt9gzpYI3tlSjWA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=9/yHC1pXJ21pAzi5p0a0VTOIuci1dU7XoH2gDCJ+QTM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179857055763849.75980350107113;
+	Tue, 29 Dec 2026 10:55:57 -0800 (PST)
+Message-ID: <82c5aba7e9013aa66f2fee3bf8be34bcc68405ad.camel@rong.moe>
+Subject: Re: [RFC] platform/x86: lenovo-wmi: fan full-speed and WMAB fan
+ curve support
+From: Rong Zhang <i@rong.moe>
+To: Punnay Sharma <punnaysharma805@gmail.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
+ <derekjohn.clark@gmail.com>, Vladyslav Karpenko
+ <karpenkovladyslav227@gmail.com>,  Hans de Goede <hansg@kernel.org>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	platform-driver-x86@vger.kernel.org, Jia Ston <ston.jia@outlook.com>,
+ Aditya Dash <mradityadash@gmail.com>, Guenter Roeck <linux@roeck-us.net>, 
+	linux-hwmon@vger.kernel.org
+In-Reply-To: <20261227202939.20557-1-punnaysharma805@gmail.com>
+References: <83eea112546b652876fd338b3c7a45b6a7a12202.camel@rong.moe>
+	 <20261227202939.20557-1-punnaysharma805@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 30 Dec 2026 02:50:52 +0800
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -106,82 +74,121 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7/7] ARM: dts: broadcom: bcm47622: Add PMC
-To: Ho Jie Feng <hjf3108@gmail.com>, Lee Jones <lee@kernel.org>,
- Linus Walleij <linusw@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- William Zhang <william.zhang@broadcom.com>,
- Anand Gore <anand.gore@broadcom.com>, Kursad Oney
- <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <rafal@milecki.pl>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>, mfd@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-pm@vger.kernel.org
-References: <20261224073316.285601-1-hjf3108@gmail.com>
- <20261224073316.285601-8-hjf3108@gmail.com>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261224073316.285601-8-hjf3108@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
+Hi Punnay,
 
+On Mon, 2026-12-28 at 01:59 +0530, Punnay Sharma wrote:
+> Hi Rong,
+>=20
+> On Thu, 2026-12-24 at 21:21 +0800, Rong Zhang wrote:
+> > Did you mean the read-only driver will not expose pwmX_auto_pointY_temp
+> > for the time being?
+>=20
+> I only meant pwmX_auto_channels_temp. Also, I am skeptical about
+> read-only pwmX_auto_pointY_pwm without the temperatures. For now, I
+> prefer returning -EBUSY while the firmware runs another thermal mode,
+> as it doesn't use the stored curve then.
+>=20
+> I have come up with 3 choices which I think are appropriate:
+>=20
+> 1. Only pwmX_auto_pointY_pwm, and the temperatures later.
+> 2. Also pwmX_auto_pointY_temp, with the temperatures of one sensor.
+> 3. Also pwmX_auto_channels_temp, to choose the sensor.
+>=20
+> Based on my research, Legion Toolkit and LenovoLegionLinux both call
+> sensor 4 the CPU and sensor 5 the GPU, but they don't agree on sensor 1.
+> We need to know what sensor 1 is, and if the EC uses all sensors of a
+> fan or only one.
 
-On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
-> The BCM47622 has a PMC3 complex with the Power Management Bus.
-> 
-> Add it with its own specific data.
-> 
-> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+For the time being (i.e., before write support lands), I am OK with
+option 2. If we take this approach, I slightly prefer to sensor 4.
 
-OK, this one will have to go through the same tree as the binding, I 
-could take patches #1 and #7, or provide a tag for this one, which ever 
-way works best.
+>=20
+> Mark, Derek, could you clarify this? Is there any documentation?
 
-Acked-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
--- 
-Florian
+Alternatively, we can choose option 3 so that the answer to this doesn't
+block anything.
 
+>=20
+> > Adding a new component binding should anyway take up a dedicated commit
+> > :-)
+>=20
+> Done, binding lenovo-wmi-fan is its own patch now ;-)
+>=20
+> > > - 16 of the 32 dumps with Fan Method have no Fan Test Data, but
+> > >   Capability Data 00 says that the speed can be set. [...]
+> > >   So I'd show fanX_min and fanX_max for these fans, but no
+> > >   fanX_target and no pwmX.
+> >=20
+> > Ack.
+>=20
+> I found one more machine during the research where the new range is
+> wrong: the Legion Go (83E1). It has no Fan Test Data, so the driver
+> would take fanX_min and fanX_max from its Fan Table Data. But that
+> table is the same as the one of a LOQ 15APH8 (LYCN50WW), so the
+> Legion Go would show the fan range of a LOQ, 0-5200 RPM.
+>=20
+> I looked at 10 dumps of the Legion Go (all dumps are on my page [1]):
+>=20
+> - On 9 of them, the driver can detect that the Fan Table Data is wrong,
+>   because Fan_Get_Table returns 10, 20, 30, ..., 100 in SensorTable
+>   there. Then it doesn't show fanX_min, fanX_max and the auto points.
+> - On the oldest BIOS (N3CN26WW), the driver can't detect it, because
+>   Fan_Get_Table returns levels there, like on a LOQ. So the driver still
+>   shows 0-5200 RPM. Reading pwmX_auto_pointY_pwm only gives -ENODATA,
+>   because GetThermalMode doesn't return anything on this BIOS.
+>=20
+> Is it OK for you if this one old BIOS shows the wrong range?=C2=A0A fix n=
+ow
+> means one more commit in the series for you guys to review. If it's not
+> OK, I'll add the quirk table from your other mail now. Otherwise I'll
+> add it together with write support.
+
+I am OK with both options. It's just harmless -ENODATA noise, which
+really doesn't matter.
+
+>=20
+> Two more things about the range:
+>=20
+> - The Legion 5 15AHP10 (RGCN27WW) has two maximums in Fan Test Data,
+>   5400 and 4383 RPM, and the firmware picks one of them. But its Fan
+>   Table Data goes up to 4600 or 5400 RPM. As we take the higher maximum,
+>   a laptop with 4383 RPM will show 4600 or 5400 RPM in fanX_max, and
+>   users can also set that speed. I forgot this case while typing my
+>   last mail.
+
+IMO it's harmless to request a higher RPM.
+
+> - On my LOQ, 0-255 in pwmX means 1900-5400 RPM with your v2, but
+>   0-5400 RPM with my patch, because Fan Table Data starts at 0. So
+>   pwm1 =3D 128 changes from 3600 to 2700 RPM. I think both series should
+>   go into the same release, so that users don't see this change.
+
+Now that my series is unlikely to enter v7.5 anyway, I am OK with
+integrating yours into mine. I'd still suggest you send it on-list first
+(with proper prerequisites metadata), so that we can check the reviews
+from others as well as Sashiko before the final integration.
+
+>=20
+> > Ack. Our driver(s) are just shims between hwmon and WMI. If the WMI
+> > methods do not provide an approach to verify the data's validity, we
+> > simply trust whatever the firmware reports.
+>=20
+> Personally, sometimes I feel like our driver(s) are just a combination
+> of quirk entries xD, but it is fun.
+
+Yeah, that's the situation of any platform-specific code. X86 ACPI/WMI
+platform drivers are the least quirky ones among them.
+
+It turns out we live in a quirky world!
+
+Thanks,
+Rong
+
+>=20
+> [1] https://punnay299.github.io/lenovo-fans/
+>=20
+> Thanks,
+> Punnay
