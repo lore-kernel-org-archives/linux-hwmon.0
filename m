@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=204.220.183.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683624;
-	b=j+gzmZfjQFBHuWUPW9+rzsnQWtCH8FJqFSybPwam0F7N80BLOJZrqO70KdEVPtDdNRvI
-	 zAQJ1OxSpkb1NSTTm7b9qXdw7XVDabEipLmb2E91L4l503mic835jKGqq5i6PnNHtFRJw
-	 D1hiKjIpz/pd7bIUFB/ycFVvATS0K9F57DKyNsZGty0wMhXI0Haxu0FJxSkiTP7i8h3DX
-	 vb2mxA51n4vbE3BZ1teculC6p0rVWcArjYTr3nRzwI8Vu0K5pIB3UkViS7vv0WpoNfSfO
-	 zugbg9gzpOBj8cB6/ayPsg/wHY6T9SeIiPPYf/8RWjHIlF0WfQpamXVHhfHrQAzLfCg==
+	t=1798687879;
+	b=D5HrALSfE3kJQv6rkdITS0h2GFbinQ1CRtOIuxuCv31z3YA4NaGtpwquWN8GgrLvFuhN
+	 +gOH+zU7bX/QbflIKw5Ft9J7TTqtUYOxrH5MQkd6rJFbDrNnPVUkjkw+AxNpAEMht7Ir7
+	 wc1859Y7UpXDNwLJCPrqtaOEM84c4UtshzyzaWG4BzpI8FfhernupBjX0fYlKzzWMXbK2
+	 0smmDNj1U30NnrUrMqkfcPgVbbeEG6jpRbQmtP01J33BFcLRbS9kmyNWLhXccWEUbwmW+
+	 ug1bXoU4eUqMTM97k1PZkvByO3N/BxbZhCF9dmdRIp+fYWME4yKA/HANMQMTjT+dfug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683624;
-	h=DMARC-Filter:DKIM-Signature:X-Mailgun-Sid:Received:
-	 X-Mailgun-Sending-Ip:Sender:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rHQ4uU0oOdcpfi1wd0TIcKaaJCIlGbQnco+r7kSVrE0=;
-	b=i6lwdqqdkhtRzZC8yNEow37o26ospV2aGWq5LxCIZ2cmcg7r5QNEuOVJLK/8wAH7c0oG
-	 cOE7xQFCTKYeLVzq0fpSLoZMOGxm3M5yFM2Iagvjwr4KWZGAUc3AC2j3/9quXbmbCV1YR
-	 /Dgd9oyQs1IFMJN+62n3m+sVZVe6MLceimYZZki89apG+CrBqY0RKNt1/OB289QiTYBQF
-	 r31WpD8HGYMpA6TANvEgO8fwL7f/oB9FS4wMGuGQgrFKai1oHFLrIz1aprOcT5RBK/uzt
-	 3IxhKEIfkOvShXByzpOyqeyvvpql5DYlKp0jC1Z8Z76EB9wA+hPDtaraDG9aNHppLlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687879;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rkiQc/z9MYllmmG7LkSfSGvzH3h/nk6xiP/ZZH0DsaI=;
+	b=Lk5dxZScWlWS+cxhxDtWwwxL/NZ7b10EXfTLvIBOVch/Z9CxdX7dwN2xEo23osIB7kVH
+	 BhZFoSgjIZ99GYGoPVyLUKpb2YqpANK0rmvzyWCXdFkL08BOM5FgFF++zNXSTEvYYNIJt
+	 LoRwCj43pTpanRJsBkDzSg0gv/mDCaeXgZJW6S2ZWrkmqA9T2NPVw43B+JFYviPqA+j6a
+	 2DahTQyWGgohs69njhVZ4oi8RlcVHx5xDZlSIaskZpx5FkumgcSIFgB7+SWRHWdYQAtQ2
+	 kfySG37LGv3/oAYlsf50Y6Ejwj52bacitQcddXXLUEb1/Y82oT3YG1i5p/L4T/FcCkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=equiv.tech;
-	spf=pass smtp.mailfrom=equiv.tech;
-	dkim=pass header.d=equiv.tech header.i=@equiv.tech header.a=rsa-sha256 header.s=pdk2 header.b=YzR+FOZ3;
-	arc=none smtp.remote-ip=204.220.183.29
-Received: from k29.k3ae2098.use4.send.mailgun.net (k29.k3ae2098.use4.send.mailgun.net [204.220.183.29])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B45B5606A31F
-	for <linux-hwmon@vger.kernel.org>; Thu, 31 Dec 2026 02:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45B5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=equiv.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=equiv.tech
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=equiv.tech header.i=@equiv.tech header.a=rsa-sha256 header.s=pdk2 header.b=YzR+FOZ3
-DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=equiv.tech; q=dns/txt; s=pdk2; t=1798683622; x=1798690822;
- h=In-Reply-To: Content-Type: MIME-Version: References: Message-ID: Subject: Subject: Cc: To: To: From: From: Date: Sender: Sender;
- bh=rHQ4uU0oOdcpfi1wd0TIcKaaJCIlGbQnco+r7kSVrE0=;
- b=YzR+FOZ3SPlPKhb1wHPNKGZkmrLz/EceTW4lTMMskZlqWurZrQaZNpPfOqZzJOvGJEvnuN+G08LMVKPrUt2JWRHe1dnwlbgudqhmaD6YTHTCLKtQKYiQiESyuizn+A+8IA5ZDinBcvQpPcBg/oEDJxiJq3Fl/2e+/7sYVOOgFn/vaHfhwDOvQCagd2WlZQBQsfYNvcfCoV98TAaJV0pn/wOCxJaqsaxlUiNVVwc/HMOHghxvVRmBWUvZv9OzQFjdnmmif4QkBePtnzTJWTKNsyUeMAl4btVyqF8a6aTs/xWejz9jMwmqUpvneyUsaQo+YfHhRQM0YhEzPgciLF/FWw==
-X-Mailgun-Sid: WyJkOWUwNSIsImxpbnV4LWh3bW9uQHZnZXIua2VybmVsLm9yZyIsIjkzZDVhYiJd
-Received: from mail.equiv.tech (equiv.tech [142.93.28.83]) by
- 1793bcf55fa195ecc70240e9bbe93710249821c370aa8fce52f5aa6cc3a8a518 with SMTP id
- 6b35bbe6b35a0cbdcf59a8f5 (version=TLS1.2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256); Thu, 31 Dec 2026 02:20:22 GMT
-X-Mailgun-Sending-Ip: 204.220.183.29
-Sender: james@equiv.tech
-Date: Wed, 30 Dec 2026 18:20:21 -0800
-From: James Seo <james@equiv.tech>
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: sebastian.englbrecht@kabelmail.de, linux@roeck-us.net,
-	linux-hwmon@vger.kernel.org, platform-driver-x86@vger.kernel.org,
-	ilpo.jarvinen@linux.intel.com, hansg@kernel.org
-Subject: Re: [RFC PATCH v3 1/2] platform/x86: hp-wmi: Rework event handling
-Message-ID: <azW75b80NmF5eZld@equiv.tech>
-References: <20261229150337.21311-1-W_Armin@gmx.de>
- <20261229150337.21311-2-W_Armin@gmx.de>
- <azWGWAJezZNYMaJG@equiv.tech>
- <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3449606A31F;
+	Thu, 31 Dec 2026 03:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3449606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: a0b77a9204ca11f29a56ed5b684f684d-20261231
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:f056e0a0-8387-4ce4-bfc7-dee9889d7d0d,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:20
+X-CID-META: VersionHash:7db8b62,CLOUDID:2c61657e752bc29aa88dec9faa9809ff,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|83|102|136|865|898,TC:nil,Content:0|15|50|99
+	,EDM:5|-100,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,
+	OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a0b77a9204ca11f29a56ed5b684f684d-20261231
+X-User: liupeng01@kylinos.cn
+Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liupeng01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 222198913; Thu, 31 Dec 2026 11:31:12 +0800
+From: liupeng <liupeng01@kylinos.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Guenter Roeck <linux@roeck-us.net>,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	liupeng <liupeng01@kylinos.cn>
+Subject: Re: [PATCH v4 0/2] drm/nouveau: Fix memory leaks in debugfs and hwmon init error paths
+Date: Thu, 31 Dec 2026 11:30:52 +0800
+Message-ID: <20261231033052.20929-1-liupeng01@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261009115151.13877-1-liupeng01@kylinos.cn>
+References: <20261009115151.13877-1-liupeng01@kylinos.cn>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -64,83 +79,18 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 12:03:54AM +0100, Armin Wolf wrote:
->> Out of curiosity, is this the only known instance of two WMI drivers trying to
->> bind to the same GUID so far?
-> 
-> AFAIK yes, but there exists a _possible_ conflict between uniwill-laptop and
-> eeepc-wmi because both use the same WMI event GUID. However this case is
-> special and both drivers target different machines (Uniwill-based vs ASUS),
-> so the issue does not exist in the real world.
+Hi Lyude, Danilo,
 
-OK. In the past I had considered adding support for multiple legacy WMI event
-handlers to the WMI core, but it seemed inelegant to add new legacy-only
-functionality for just this one driver. Adding hp-wmi-event makes sense for now.
+Gentle ping on this series. Both patches carry Lyude's Reviewed-by from
+October, but they don't seem to have made it into drm-misc yet. Is there
+anything else you need from me to get them queued, or did this fall
+through the cracks?
 
->>> diff --git a/drivers/hwmon/hp-wmi-sensors.c b/drivers/hwmon/hp-wmi-sensors.c
->>> index 54550b2ae9c6..3a97b054994f 100644
->>> --- a/drivers/hwmon/hp-wmi-sensors.c
->>> +++ b/drivers/hwmon/hp-wmi-sensors.c
->>> 
->>>   	err = populate_event_from_wobj(dev, &event, wobj);
->>> -	if (err) {
->>> -		dev_warn(dev, "Bad event data (ACPI type %d)\n", wobj->type);
->>> +	if (err)
->>>   		goto out_free;
->>> -	}
->> 
->> I'd like to keep this warning in case there are any really weird machines out
->> there. Maybe change the format specifier from %d to %u since acpi_object_type
->> is a u32 (my bad).
-> 
-> This would print a warning message each time a hp-wmi event is received on
-> machines there the WMI event GUID issues such events. I advise strongly
-> against this.
+No changes since v4; the patches are unchanged.
 
-From what I remember when parsing through the Linux Hardware Database, I didn't
-think this was likely in the real world. Non-business-class machines on which
-hpqBEvnt is 95F24279-4D7B-4334-9387-ACCDC67EF61C don't have
-HPBIOS_BIOSNumericSensor at 8F1F6435-9F42-42C8-BADC-0E9424F20C9A, so
-hp-wmi-sensors would never have loaded on them in the first place.
+Link: https://lore.kernel.org/all/20261009115151.13877-1-liupeng01@kylinos.cn/
 
-The possible corner case I had in mind was if a machine had WMI object fields in
-HPBIOS_BIOSEvent in a different order, as is already the case with fields in
-HPBIOS_BIOSNumericSensor. And unlike consumer machines that use hpqBEvnt for
-lots of things, HPBIOS_BIOSEvent is probably more rare (on my test machines I
-trigger it manually by physically disconnecting the CPU fan).
-
-> IMHO has the maintainer of the WMI driver core i say that submitting the WMI
-> event data for the hp-wmi-sensors driver inside a ACPI_BUFFER will very
-> likely not happen on any machine, because the manual marshaling of WMI
-> strings inside the ACPI firmware would be prohibitively complex.
-
-Yes. So one possibility might be to print the warning only if wobj->type is
-not ACPI_TYPE_BUFFER.
-
->>> -	err = wmi_install_notify_handler(HP_WMI_EVENT_GUID,
->>> -					 hp_wmi_notify, state);
->>> -	if (err) {
->>> -		dev_info(dev, "Failed to subscribe to WMI event\n");
->>> +	if (!hp_wmi_event_device_exists())
->>>   		return false;
->>> -	}
->> 
->> Same with this info message, to detect if HPBIOS_BIOSEvent should exist but
->> comes from a different GUID than 95F24279-4D7B-4334-9387-ACCDC67EF61C on a
->> particular machine.
-> 
-> OK
-> 
-> In fact a user of such a machine has already surfaced on the mailing list. I
-> would like to leave it up to you to add support for this event,
-> because i have no hardware to test the driver in any way.
-
-No problem, I can do that once hp-wmi-event is added.
-
-Just some thoughts on that: it makes sense to me to handle the second GUID
-(2B814318-4BE8-4707-9D84-A190A859B5D0) there, and probably also move validation
-of hpqBEvnt/HPBIOS_BIOSEvent there from hp-wmi/hp-wmi-sensors.
+Thanks,
+liupeng
