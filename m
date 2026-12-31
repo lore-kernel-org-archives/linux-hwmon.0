@@ -1,57 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733596;
-	b=FEyv/arVaPrJBITvmtnK7vM2K8KiVfLbYdDxwK6KPFXFeAqePjp2ue7Ta3BGrvOh+094
-	 /yyH/y284f6pP0ukcAlaMPr6p76t3bJFPlOf8c/bTW8e+Vh5Ahtb/OWXeStMBEOVtxcgE
-	 cIH6wiBCeZaFTBkJA5e615XMX7RkcGytCDuna86DV8MN7am3TBAI55Bzee5ZRjU1jCYl5
-	 6NOEfygJWWeOq7oyuY27/oADlHOb1BFRO1OUcmyW53wny7DGCJT6ts/d+Fm/Z7EeH0m0p
-	 s+VsKoSkKHHMuMYslJXbVbUh4F+/Z2jaBBmRqn4SW/CWYbVmBRYiw7wSg27/OG5QjyA==
+	t=1798746365;
+	b=TxZq8h97TJVRiIMXyNiUdaNviB/Zfs2ui4CfKY5Uj2A9z3zQsIeQ/4nPcHBAODFBrBZj
+	 yfWsxn+HlC3ef8ScJHZZXolC4k37kc7xaX25qt6FV2qadAZMPlvNZPOCzMbKpa2mqVDxr
+	 UQDx1arXNz4M5bw754bPbfI2zlpskaV5an2fPW6qRxH+RkNmx3RkWVmFm9TnKF9hpq2WZ
+	 eL4tajEy+ysmqD31FCd05S9kndh+R7mG79aG2TgK8FzaM8rZh+p/D74d3NCAzUjHE4A6+
+	 jt7VWDNoFp/UeSfyefbCr5kauPsUmRdgTqhvHtmAbNLfpXLrE47HvzBLdKSYyeac6gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733596;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ElrU0+8X6Wg6gClIpKDsJ77EvugemuBbK4v7Itb4Qt8=;
-	b=KrPWynvksUmHl9SEWPgemqkgBzahVvjZXzvy3I3bHRlKPKdLLKTrljnugMuuKw91pwbm
-	 LPNmhR5SkQAoUzl5tGzC47aj9pyi01KRxbe0hylW00MRpWJNvwjaqX8KUjZdS8rsVWfoe
-	 v/nHmqt2q2y6QYaBeHGh1TjCGhrYrkHgaJx2s29PG+c5KoWIbYF3WFeKKSFCsj224M4u6
-	 HOq+nAgSvVbOU5fR5AbNtUP+pOFBmf8TdPrAg1BfBQW07EHHsfcpCcHYI+PJXkyrulmMh
-	 H+IGnjimYj5qFcaqJZJ0FqtXqS+1oHgoz6JbWhb67IDYfD4d+RqwLoGAnJsXzQqBy1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746365;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BRQCurC5SxO6DAiR7IIM5oPURcm3eZ6q1nLl+S4vBWY=;
+	b=uFHX24LbHciLRQ3Y+vTXV6fPeF/yQtRTb1AlB6vWbW87gN79smAh+9WlvZ0mhK4AKi4/
+	 j5Rd+jj8fgahul8u7fu0ZN6+eVPMHP2G1AsnUJqXy/wymxAYoT1Yk11BS388ei57OaNfQ
+	 xZWbDC3B0aKvXVWg6x/gqsD2BlKqNNEwlBruSXOrasvHy/dEqtERoudPbzDo7EAH2e+bo
+	 lRcoAqx6EVUbukcTk3P0cXk6A8Oqdd4e59rp8bkhF3NRU8QJDjEm3styDuzZpwUuxFkff
+	 wIP0AdS4VUeaq/vDVS/hNVRF0M0vb+5kyPwUuumhzjfZ3sycExLxp5ilRYK5leM9TXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/ie5bcp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZihOHVM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4438606A31F;
-	Thu, 31 Dec 2026 16:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C3B606A31F;
+	Thu, 31 Dec 2026 19:46:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/ie5bcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2DF11F000C4;
-	Thu, 31 Dec 2026 16:13:14 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZihOHVM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1511F000C4;
+	Thu, 31 Dec 2026 19:46:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798733595;
-	bh=ElrU0+8X6Wg6gClIpKDsJ77EvugemuBbK4v7Itb4Qt8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U/ie5bcpmWftsxF08eSUaENc6egyTc+67IskFHfyc1SgyNBs9/r5nfWne72lTW34u
-	 PdNryDzJNJpJMOFOuPXnKBxHrfEOsch8FLY85TsnRflYbdjMeMDyUa+6qcxIjJEPXa
-	 A145iV9D8IlfNHUp8TKuYNaXcbIcYfZwFZCc9AHc/An7AiUWXaP5pqPLb+NTWr2Vv6
-	 PkN96DdVe4SFCcWbm2jUuNupr3CpNO+U6AfRhzCNxQIKfIwRVvUDe6PSox5OPdykg7
-	 W8fCBYcRT2tH/Fi1c7aNsLZlJyrKLMbQoEDArfNI/FzePo9UMYR75OOo59aFMYy+lC
-	 Bd2PgXsudDg3w==
-Date: Thu, 31 Dec 2026 10:13:11 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Cc: linux@roeck-us.net, wim@linux-watchdog.org, devicetree@vger.kernel.org,
-	conor+dt@kernel.org, krzk+dt@kernel.org, linux-rtc@vger.kernel.org,
-	priyanka.jain@nxp.com, linux-hwmon@vger.kernel.org,
-	lakshay.piplani@nxp.com, linux-kernel@vger.kernel.org,
-	alexandre.belloni@bootlin.com, linux-watchdog@vger.kernel.org,
-	vikash.bansal@nxp.com
-Subject: Re: [PATCH v10 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
-Message-ID: <179873359067.450686.1992407985808532226.robh@kernel.org>
-References: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
- <20261231082247.1969688-2-shivprakash.gupta@nxp.com>
+	s=k20260515; t=1798746365;
+	bh=BRQCurC5SxO6DAiR7IIM5oPURcm3eZ6q1nLl+S4vBWY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VZihOHVMPJGtwjc40iKT9A3mnxWW1Ib9rp/X9i4f60JWGw+aHOnbFVgnZRt1gn1Av
+	 m4x8BRZ07h5hxf9eu3RYbd2L1rNhqQ6rjJ9O6WuiI/FtnmPTLCkHY30Ljr/jrHlDK6
+	 ZP8wUQuIgwkhZNbwQ8a073D3PAn+QkpBJGg3l8dPLc+G4eFdGJ63jRee85LomcpPh8
+	 2JrS2sQE2dBToKu/Nk/zrHoavxGnB0boGzK77HjZ8PgL2qwr+pOIgFlnOgX7UJ+fEU
+	 6zwNPtkW977C5wp0XxLy7ptmaWzFCy7qPFeqMYJusYSmNpxjXR6dvBgbsLFdba+5zB
+	 yfDpuOPpfk3Qg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: liupeng <liupeng01@kylinos.cn>
+Cc: lyude@redhat.com,
+	dakr@kernel.org,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	linux@roeck-us.net,
+	nouveau@karolherbst.de,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: (subset) [PATCH v4 1/2] drm/nouveau: Fix memory leak in debugfs init error path
+Date: Thu, 31 Dec 2026 20:45:59 +0100
+Message-ID: <20261231194559.2616530-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261010022006.28263-1-liupeng01@kylinos.cn>
+References: <20261010022006.28263-1-liupeng01@kylinos.cn>
+X-Patch-Reply: applied
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -61,27 +72,24 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231082247.1969688-2-shivprakash.gupta@nxp.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+On Sat, 10 Oct 2026 10:20:05 +0800, liupeng wrote:
+> [PATCH v4 1/2] drm/nouveau: Fix memory leak in debugfs init error path
 
-On Thu, 31 Dec 2026 13:52:44 +0530, Shiv Prakash Gupta wrote:
-> Add a Devicetree binding for the NXP PCF8525 I2C RTC. Describe the
-> optional INTA interrupt used for RTC alarm and timestamp events, and
-> the INTB interrupt used by the watchdog.
-> 
-> Add properties to select the temperature-compensation crystal model
-> and the initial watchdog timeout.
-> 
-> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-> Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-> ---
->  .../devicetree/bindings/rtc/nxp,pcf8525.yaml  | 96 +++++++++++++++++++
->  MAINTAINERS                                   |  7 ++
->  2 files changed, 103 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-> 
+Applied, thanks!
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+  Branch: drm-misc-next
+  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
 
+[1/2] drm/nouveau: Fix NULL dereference on pstate access
+      commit: 73e21dbb0e09
+
+      [ Reword the subject and commit message. - Danilo ]
+
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patch is queued up for the upcoming merge window for the next major kernel
+release.
