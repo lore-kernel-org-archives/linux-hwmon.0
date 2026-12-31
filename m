@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698623;
-	b=bye0IPMrA+BFOFnkrTe/wxCaYOiq1tP4VdjckjBz87RQOb0Hm13ORX0LO2N7u777gjpY
-	 vYYlLMIvaWPfIdwKgdd/yGnV9P2/SDyUKpofPkSUqadmsCRBSQ8psf40ev0dnBiSOTj+i
-	 jUMORB4+9wnUHfMROQVsipb086F+9NRTFQCW/ZvVN5laagJn1u7QNgYqQEvbj5a1Fplff
-	 tNTI+PVMNH7vkELb7UoZmrrVDbb+SompuHNfeeuHEJrmFcFRsrpVdrsFxA6nyJgzcTkqy
-	 +fTd/ZmB7NSaviUrxGDxIN6QPga1CwqhvXuNku7gs90tiKAOqwTxW9TDjSpZvdoM3GA==
+	t=1798699104;
+	b=oUaVRdIgc8BNpCEPe7DjQjpT5WikHdTvMYoQ59dhE1wLxijCM8NDvZ8qatmAeaGCRr58
+	 OFCNH/Mkc2ayp+bxcD0Xw8uxz1mI2KyJY861JrnsW8ctRZlfaMTnEIMbNI0rARhoATVc/
+	 Xowc2EHPKE7h9qID1p6g5Rp8cVi2Yq1+YE0Ddav2PfMQctfvoVJfzjHdAKilqcMaPAqWz
+	 asJANnTesXbl93oB3WC3TFuYpEJTuBTVD//N8N10fCXT0bGkzaFen28clfM5M3l2IdNSx
+	 tOxdJEomu7cCGWUbZE/4u4x+lkSeC3LI5Rtq+oKo5haN1s29mu/xlK8j/fvWL7cV1Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698623;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=heNhrfcKwUwphESKwXHB9gFRSEMfxhEvSiNACc6J4FM=;
-	b=iB/SId1qbMJ0jnmbVu1xpWzQNbHC2go6bs4A2lUOoph1J+92FjyRDP37w14XRTs1Rivn
-	 LKQ5vN94SBio8FYlwYvgazkSCX8rr6CMmrIYxuidDpnvKTxk1C+w1E06a+j7InBrAZfQw
-	 BxbeMu1Ji5YTDpGpzrMgCpQ/aLsGRKDIB43WZr7Ca6v86UdyCoLE8p9kMtfMyeLIsOH7Q
-	 SChPqquLHiwE1zlUcz2Bvh+vTtiZByAIopkPmWiDvasuF8NQSb15Dke9ms2tYgufq/dCr
-	 6drALjC9hh+bRfzdzk+Qih5RE6W0s68rfVbfaGdrR1YvdjPxAP81icA13yjqtBkJ45A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699104;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UjS0kFkKP+yDK2NVSIlQDeRHXpB3Z3Tbtp3MGX76H3s=;
+	b=feXvWHxkA76moM4Mdf/6eGalGpxUogn8llDhxDouvitPHxVPDDbvcrWzV/T5pkvSTWT7
+	 Q14/QOv/pqzbUNIJTSYQZvawfR16w4cEf8CoIsjnXJ9MGLNgYPyL0yzZkRIaPASpDcKU3
+	 rNDnVCcnCToDCSE/ncYxo+gGi6OUfcqq8ZoQGlUzr00U5GeGSL+DqiFlMoOGVTGe3/Dwc
+	 L+fCVFm/+ZrmxZ9IAEnBSxNlFuDewPjtRe2F74NA3GaYAVOYShL7zSw8X5dE+id+r5yQX
+	 XNlnZw6RJWY6tZQENCzT+tl6xOoTUJeSiL+Dqsg4KWdHuLe4c8eJqm9AnQ9MMpWkGuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yfu3c2Iu;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2JEVW3b;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB41D606A31F
-	for <linux-hwmon@vger.kernel.org>; Thu, 31 Dec 2026 06:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB41D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18122606A31F
+	for <linux-hwmon@vger.kernel.org>; Thu, 31 Dec 2026 06:38:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yfu3c2Iu
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f2da990424so1109250b3a.3
-        for <linux-hwmon@vger.kernel.org>; Wed, 30 Dec 2026 22:30:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798698622; x=1799303422; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=heNhrfcKwUwphESKwXHB9gFRSEMfxhEvSiNACc6J4FM=;
-        b=Yfu3c2IuT3uKUD5LYORz54mu7HWQFA8AM74x0ODDB2v4uwMKnccevGKAvNaoRkJTMi
-         Zw+J09RD3D/AFPys+dyCHv9Qessv6Y9HtQF36YQIGZRKOpY/mebz4ocKslAbmKbvhIbu
-         eJfSnYaLyq+sspR311vYmXO4bXkK/GfYs8XVJBj1N6l9eEkKdLtKlNLog2tV8QpIcgmK
-         cuME1cbVvfYRTdU6E1pFU5W3UOiqNofiizICwqCewtXWOAPXe2M8GoEjzraJCavS65yj
-         mB0HMkwQHljoshLuE0a3ZOqEgKc9QdEqwAXhkqAwR4OQDBBQztCEtLqlDSYtlSn291VX
-         S3Qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798698622; x=1799303422;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=heNhrfcKwUwphESKwXHB9gFRSEMfxhEvSiNACc6J4FM=;
-        b=mImu2dgj5FcMialIwCmal/OqKNIHvC0/emcb/fqxC9wfQc3fNFURwqlhPBvKHZiYWx
-         slliFdpVT6BLvz9pQOsG+wzO5mU6nlzH3LfXZDBWrt5zxfDoKEkgqVRiiO+wI6RRmXeo
-         dP7jhZEkJdiIGmoLL+EmcYa+DN8gG4RKtOer/5XirwdT/Orfc/4svkv7Il2TCVrpeuMl
-         2B+SHDdKtIjGcdsdCX9ylfFKwjNVP6FTQ9EX5svo03dkiycRwxeoifQs+WTy378gzuWK
-         3nPjEH2Hl08NmENGIc5CCm9/lWrQNLo1/00H4IYcnQZFVY8pcVoobxo22KIm52Z7N3iF
-         SeIQ==
-X-Gm-Message-State: AB4q+uGUbHn8r0aAYU4w9UYJklH8hVSt6nSLy4NCeQrkwxFCF92IqiE7
-	n6Zux06druBZlldgJjHSLGjKe5RBuGptG6rr/CufMocQh/hZ2NZ1yJJz9iBW4j2YRDLBvVct
-X-Gm-Gg: AZFdTZeiqFkbaybUl0OdAqn5ePnVRxL9iznSH0L0gtoXA+EiPjQlAYVV5ytypxlARP6
-	bONVS4hF8CFi/EC4NJaziDwQziOENR1UC94SXHbPnLNY7P8tkGR5NnAbYCMGFNUkK0WRb9Mzcnq
-	hwAxUG8xjYllwv7hRi2a6mtOkiAhrdxCFJiC3w7Wj12ETnLmeuwzfyRZDB+pEDKvji4iEf1ia1J
-	pZZo6n3O83UI0rZOzBNxwsmX78GgRM4ZYge9PzXFVDBOLUVhByTKUqbD6X5oqWCJk+hbOSX8iT4
-	9WU9yrh8WS7gGzDimGpd3hf7/CCFVdqzzXVUFb3Q6ryZdALXt5FKQ94847i1KnAWqnT8ij6lyOr
-	JxO8bQ6p4pj+YgsRqNrkkH8bI1G+moeHMf+d70BJubf8acA9XGVj2hIJIiBVk4ZoEU/ouPCNn/+
-	N8PPsOqdJ0Xfb6JjKI/Wq52/Y4j2Okgma+cjSKO1IvxuFPyQPFVNcV1ngPgGdEoT3+PVwHJSqFO
-	WfzOZObYYHMw26m+OKdpVAQSz+OzBJranByGkEqIlCErp+j0gjML54ZSu5NbuNwqxXNdKRIsjrE
-	dpSdAy5AtFWaibMftbmLEOqjqMz6x/LlJorMdnq9R0gJtaF8x8vCV54GSUHyf5SOEOa+ed6r47U
-	5yWYdhnldw+J/m8947qBmlmHxEubUl5CHBmB+2/dezMWkgj2xaWhJIsp77JXvj88wq5KnuOAd5X
-	gZ
-X-Received: by 2002:a05:6a00:23ca:b0:8e2:80ca:5329 with SMTP id d2e1a72fcca58-8f274e26ee3mr23902920b3a.52.1798698622136;
-        Wed, 30 Dec 2026 22:30:22 -0800 (PST)
-Received: from LAPTOP-OTIGOKOF ([103.172.183.78])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fd41sm25571989b3a.50.2026.12.30.22.30.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 22:30:21 -0800 (PST)
-From: Carson White <carsonwhite060@gmail.com>
-To: linux@roeck-us.net
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2JEVW3b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815351F000DB;
+	Thu, 31 Dec 2026 06:38:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798699103;
+	bh=UjS0kFkKP+yDK2NVSIlQDeRHXpB3Z3Tbtp3MGX76H3s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S2JEVW3bwQIk6hwPVw5j7I6jUzdCv5NjeAAeTs5Ua+g8Bq+Zcadi6G5Ff381Le/to
+	 bV/ryfsCtsHkjVDtr35mcnc5dqq0iqNohZrKBchGqe6TgCO6Tj37TKpp+78dFSTIU2
+	 YAqHCbqhxL736kjmwadUCRQAjPnjgCSPVrh7+JHL3uDSfxJhpLg18B5JzxBGdOwJxk
+	 WPW984ehjjbRZ3HNelW+qYAPzj39KX6DHTnErwpEmYBDdtm9z+onz4IubPaTkQubNP
+	 a6BT9lcF6WKVQ/nXEEgV3LQW0VSm/IGJzm8NX8FPHQ20PfdjkBESHRLvhbMViOmNR4
+	 igofHju/SD3yA==
+Message-ID: <sashiko-outbox-293641@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] hwmon: (ina3221) Use the sum register range for
+ curr4_crit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Carson White" <carsonwhite060@gmail.com>
 Cc: linux-hwmon@vger.kernel.org
-Subject: [PATCH] hwmon: (ina3221) Use the sum register range for curr4_crit
-Date: Thu, 31 Dec 2026 15:30:16 +0900
-Message-ID: <20261231063016.831-1-carsonwhite060@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+In-Reply-To: <20261231063016.831-1-carsonwhite060@gmail.com>
+References: <20261231063016.831-1-carsonwhite060@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -93,47 +60,25 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 06:38:23 +0000
 
-The sum limit register has a signed 15-bit field with a 40 uV step.
-The individual channels have signed 13-bit fields. Applying the
-individual clamp to the sum prevents users from setting limits above
-163800 uV even when the sum can exceed that value.
+> The sum limit register has a signed 15-bit field with a 40 uV step.
+> The individual channels have signed 13-bit fields. Applying the
+> individual clamp to the sum prevents users from setting limits above
+> 163800 uV even when the sum can exceed that value.
+>=20
+> For three equal 10 milliohm shunts, a 20000 mA sum limit needs
+> 200000 uV. The old write path clamps it to 163800 uV and the
+> readback becomes 16380 mA.
+>=20
+> Use the range of the sum limit field for INA3221_CRIT_SUM only.
+> Keep the existing conversion and individual channel limits.
+>=20
+> Fixes: 2057bdfb7184 ("hwmon: (ina3221) Add summation feature support")
+> Signed-off-by: Carson White <carsonwhite060@gmail.com>
 
-For three equal 10 milliohm shunts, a 20000 mA sum limit needs
-200000 uV. The old write path clamps it to 163800 uV and the
-readback becomes 16380 mA.
+Sashiko has reviewed this patch and found no issues.
 
-Use the range of the sum limit field for INA3221_CRIT_SUM only.
-Keep the existing conversion and individual channel limits.
-
-Fixes: 2057bdfb7184 ("hwmon: (ina3221) Add summation feature support")
-Signed-off-by: Carson White <carsonwhite060@gmail.com>
----
-See INA3221 data sheet, section 8.2.15. The Jetson TX2 Developer
-Kit DT describes three equal shunts. Tested sum and individual
-readback with a memory-backed regmap.
-
-Found by code inspection with Coevon. Codex assisted with the fix,
-regression tests and write-up. Tested in QEMU on x86_64 and i386
-with local KUnit tests. No hardware test.
-
- drivers/hwmon/ina3221.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hwmon/ina3221.c b/drivers/hwmon/ina3221.c
-index 35aa255b8..96a3c3fa6 100644
---- a/drivers/hwmon/ina3221.c
-+++ b/drivers/hwmon/ina3221.c
-@@ -455,7 +455,10 @@ static int ina3221_write_curr(struct device *dev, u32 attr,
- 	voltage_uv = DIV_ROUND_CLOSEST(current_ma * resistance_uo, 1000);
- 
- 	/* clamp voltage */
--	voltage_uv = clamp_val(voltage_uv, -163800, 163800);
-+	if (reg == INA3221_CRIT_SUM)
-+		voltage_uv = clamp_val(voltage_uv, -655360, 655320);
-+	else
-+		voltage_uv = clamp_val(voltage_uv, -163800, 163800);
- 
- 	/*
- 	 * Formula to convert voltage_uv to register value:
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231063016.831-=
+1-carsonwhite060@gmail.com?part=3D1
