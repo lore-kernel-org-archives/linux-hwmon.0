@@ -1,58 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713827;
-	b=ACjLqvtcYyEPcYWcgdz6MSxreJQgTvXe4rh6yrAgFfqmZ0eSbLuSa8RphxUSr3tFktdB
-	 qxMfbRXHFQGI1dicwkUXR8+x7/LUwBaSxds1GPVNoSuos6xfxl0fYIr9B5IRLgniVVTH6
-	 v04fYJ0kSufS5u25o6T8hn8PlvxrV2i1sbp8hCvHbhiy6J5B82qIdluDniGjr3xEnh1L7
-	 b6h5LyQJHLVb/vOinrVjbXhtXaMniuD6s1IAvaRmoGlbrnu+I3XwtB0MJh8lysAH8apLJ
-	 NDXqdQ0lwOta7OkyG92hIRcxeSfz8ub7YiK0rQJT621Fyt1Juh0nTzqOapJXR6j009g==
+	t=1798723957;
+	b=m5Cd/fcq2z3O0Z6EhzdvqZbX5bC5M2CEd4E/x8FvVNmMLDq1e7QeaAZCv7KoAl5h2XzR
+	 awcqrlUWn1uK2Yy+3/W4R+jlx4sYTcclDy/6w2kAH07WiBzkzCMR2t6jHk3Pc7EyJ5CQY
+	 /A47DPgHDp0UKz/fbE4af5U0cQMIIOowPKQ964z5xVX+gUbJSxWaSINnDfakHf+t9jaWK
+	 lGXIRkYg02qukaN+lbBsyZ+4qT7473CRqKMz90DwOofpDrz60Txh4W2hhG9A1Vp+hFgMU
+	 aRke/mFcxQNDAHq7cTrIvU4nOv8R+e3+JWob8Azn4yttszQRO5EASvgsGLSWPXtsEGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713827;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iJL0ZR0V/v1OekTZiyuAn8cwZreOuqr3meH0C/yVv08=;
-	b=Ktpcn0+4+ZOSB2G94/HOOO+vLC0HTO48NJZrXlugDgD9ELpwS1k1QfOFYXxL2uOaL6aq
-	 mNT5ogLW28DVB7m/8rkndb/3COAlPO9shKOZN82SuxVDZ33QXO40owMcoq3xcpQTTqgnQ
-	 HHv2ock2GqwfKvjERvkL9VNHNEFqLWOZqvawzB6YR243wsfMD51kRbEgV3go0dRg8+YW3
-	 jzTD2zfQgVB8eMheo83PGlDFr4vWfpYQRp7encMplfFDT50SKsW3IsyHR3gVFDDl/+q7R
-	 qX36GoBGvcH4j+DxOuGSZKneLkzMEljdDRdAgY92qS3awb3Bwit4BcSgiQSvkJVET+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=Hjb9FgoAIibpbgAynk0tK6d4rPqTswVK5pKD9kB3At4=;
+	b=KkMZgUTuDiJ/lXCn5SgkmakSIuPUtw6QyU2g97MFVLuKIToik9ZLwX+MznqJcUlx+/X8
+	 sAGapS2A6QDwxehkNRgS8m18/vxh/0w5p0f2MakRjVxk1LlENb25xjmQy63x34H5eZYqz
+	 pRH7KGH2ZWgwj2ZZ+xFp5eDKjrZv9kdiLMXBw1PhGlFfV1neU/vBtjCsN5jkV/D2n8Sbv
+	 vw/mF7pHp4qu2mis/TtmyNJOEULw9ryYrANMr0AjuY1yOTy8zoAYB0krNi+LvZ/uC1ef5
+	 Mz/dvkBHIyOOXsUBN5wK5pFWQCVZ392iMS07yIxTmirrmb4EeiubJBzBuJnRpgI4PzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+JxZdK5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=EDAOFCpB;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE4E5606A695;
-	Thu, 31 Dec 2026 10:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00D9606A31F;
+	Thu, 31 Dec 2026 13:32:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00D9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+JxZdK5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A04C31F000DB;
-	Thu, 31 Dec 2026 10:43:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798713827;
-	bh=iJL0ZR0V/v1OekTZiyuAn8cwZreOuqr3meH0C/yVv08=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M+JxZdK5HRI56WsUs+lQfu0PALr6W4VxGmzQDAnDaga/AI7qMCxxwORMUr1r3EmVy
-	 M1fD9XGhFGolQzKy6cWPIB1pDyCGkuMx38iK9bH9CuWtPxRj6KCr6FKv6x4aE1+bnK
-	 ACgG4XBygiyqdJDJL3xybD1N+lGGmkBNApfEbg+VHqaIuk4uAKU01YCYIcSkCd3r57
-	 9hR7d8vMNwEdCDkDmOGgQBq7h3RJSQFC96g4+Yr2bcNfRyFRkV7DJuzTNAFZyHLLs8
-	 hMXdRjaXGpzxGga5Px2Z8r7n8jShSG5tgH8vB5yw1N17N747GIETxQRn9PnqEnDFNp
-	 BQ8lF+WxdMXJA==
-Date: Thu, 31 Dec 2026 11:43:44 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Carlo Szelinsky <github@szelinsky.de>
-Cc: Lee Jones <lee@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, 
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Manuel Stocker <mensi@mensi.ch>, Bevan Weiss <bevan.weiss@gmail.com>, 
-	Markus Stockhausen <markus.stockhausen@gmx.de>, Jonas Jelonek <jelonek.jonas@gmail.com>, mfd@lists.linux.dev, 
-	linux-watchdog@vger.kernel.org, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/5] mfd: simple-mfd-i2c: Add Hasivo switch management MCU
-Message-ID: <20261231-fossa-of-sudden-tranquility-0c18e7@quoll>
-References: <20261230200308.1903379-1-github@szelinsky.de>
- <20261230200308.1903379-4-github@szelinsky.de>
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=EDAOFCpB
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 13E50E83507;
+	Thu, 31 Dec 2026 14:32:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798723949;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Hjb9FgoAIibpbgAynk0tK6d4rPqTswVK5pKD9kB3At4=;
+	b=EDAOFCpBi01ArsVwZZ1gfdEAMHZ94ew3hfiBXlP7t27RZ9cfentr7MlrVlrAs92MDLqpol
+	AyLsSy4MmgqZ7fBqDhkKCd1dco1j6wUgbWG9Mnm7bvu2fu7SdFN+u+CW0TbAcRSIHaFOtS
+	UBo8ut4A1VKEudrnfZXsuJAccPv3vabVHgq53S0o9f59KVgwGyKErXvUZFxFJPq/oN7d1s
+	ikKPIOLsLgJs8+2gMa+R46GrXj6ziX2Or5pCy9G1716vnVRkQ+s/F1ti9UC2S2Sme48+80
+	Ms8PdDlwNFaCyKUyylwr4lkUDAvp5tVL/fZ1haZn9ApaxHk664InlASaz7uEOQ==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id vUPA_NCrM2Oz; Thu, 31 Dec 2026 14:32:29 +0100 (CET)
+Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Thu, 31 Dec 2026 14:32:28 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Manuel Stocker <mensi@mensi.ch>,
+	Bevan Weiss <bevan.weiss@gmail.com>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-watchdog@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/5] dt-bindings: vendor-prefixes: Add Hasivo
+Date: Thu, 31 Dec 2026 14:32:22 +0100
+Message-ID: <20261231133222.2074014-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261231-famous-fictional-rhino-6d0eb3@quoll>
+References: <20261231-famous-fictional-rhino-6d0eb3@quoll>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -62,43 +86,14 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230200308.1903379-4-github@szelinsky.de>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 09:03:06PM +0100, Carlo Szelinsky wrote:
-> The management MCU on Hasivo switches is a plain I2C device with 8-bit
-> registers. It needs no special setup, so the simple MFD I2C driver is
-> enough.
-> 
-> Add MFD_HASIVO_MGMT_MCU, which selects the simple MFD I2C driver, so
-> that the watchdog and hwmon drivers can depend on it. Add cells for the
-> watchdog and for the temperature and fan sensors. Their drivers follow
-> in this series.
-> 
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
-> ---
->  drivers/mfd/Kconfig          | 12 ++++++++++++
->  drivers/mfd/simple-mfd-i2c.c | 11 +++++++++++
->  2 files changed, 23 insertions(+)
-> 
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 86174dcacbb3..1e865343e99a 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -1517,6 +1517,18 @@ config MFD_SIMPLE_MFD_I2C
->  	  sub-devices represented by child nodes in Device Tree will be
->  	  subsequently registered.
->  
-> +config MFD_HASIVO_MGMT_MCU
+On Thu, Dec 31, 2026 at 11:38:33AM +0100, Krzysztof Kozlowski wrote:
+> It seems there are multiple Hasivo entities, so which one is this? Also
+> multiple domains like u-hasivo.com, hasivo.com etc...
 
-Where do you use MFD_HASIVO_MGMT_MCU?
+It is Sichuan Hasivo Electronics Co., Ltd. hasivo.com, u-hasivo.com and
+hasivopoe.com all belong to this one company. I will use the full name
+in v2 and say so in the commit message.
 
-> +	tristate "Hasivo switch management MCU"
-> +	depends on MACH_REALTEK_RTL || COMPILE_TEST
-
-Why does this depend on MACH_REALTEK_RTL? Is this a part of actual SoC?
-
-Best regards,
-Krzysztof
-
+Carlo
