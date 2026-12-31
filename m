@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798690530;
-	b=bt+s2+Sdq6l7A1DnmTq4k7Xg64MzG4Ktv6k509k7LgDyxj5bDAvhQOoH5MhkESkNvKG/
-	 ZJXpp9gzDOffHm5f6Ws2L5Tdsj/dG3lw3GEPK7GpV/A6pa647+9jjjs5GStdY5GvLLedS
-	 Ct1QU8D+Uvaej/vo+9jDhco2U9ZBZiNehAv1fupiON7T1fr7GTMScBf9uQc9AcnZvUc9G
-	 ENMMvrzMATUgRjXe6/hwQDWT+IxZR1ThdmGoCs5UDRhvOy6+32zl8rJ3h3zYrNFTC22cO
-	 h1vHAvwEdhrWdEnr4jO0+Xo7nqkOMGIkBVro2lPklPCw1Iwd4WFeK2fITyy7GgGJvOA==
+	t=1798698623;
+	b=bye0IPMrA+BFOFnkrTe/wxCaYOiq1tP4VdjckjBz87RQOb0Hm13ORX0LO2N7u777gjpY
+	 vYYlLMIvaWPfIdwKgdd/yGnV9P2/SDyUKpofPkSUqadmsCRBSQ8psf40ev0dnBiSOTj+i
+	 jUMORB4+9wnUHfMROQVsipb086F+9NRTFQCW/ZvVN5laagJn1u7QNgYqQEvbj5a1Fplff
+	 tNTI+PVMNH7vkELb7UoZmrrVDbb+SompuHNfeeuHEJrmFcFRsrpVdrsFxA6nyJgzcTkqy
+	 +fTd/ZmB7NSaviUrxGDxIN6QPga1CwqhvXuNku7gs90tiKAOqwTxW9TDjSpZvdoM3GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798690530;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=41RKD/BB/qQI3F+JjRAshjfuZIV9auxQDaunkxOsuws=;
-	b=vzdMTA0pXHViki19gTPOmAEeQhwfHqwFU6mD6d/2+c5kcx3oQHqv+Z0PlzxLlSPgM3iC
-	 74mjZAW7MgcjA1ym7gyxaci+tgFTx8I8XG5S/yWzG6/8DZbIWFWp+9jjeOFLPX8R2hbYu
-	 hxoX0eUk+s7g4YkryYKHK5TNTNeYoCw7/FPMI6RWgrtj08QPq4I7r3uUnTjMXv2VrSeMc
-	 mN8Br5acE11URqeborLYnX2/gnj4Go44zrH75ynheBWajmQXNBcEJ+8a5t9arD/PPwoZ8
-	 g9d2C5AGe2XIwMUJuEfe9KNTMBUGyYYZHVZoapXzp1Q9PyQU/DUWBo4ad0Fa2GMYtmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698623;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=heNhrfcKwUwphESKwXHB9gFRSEMfxhEvSiNACc6J4FM=;
+	b=iB/SId1qbMJ0jnmbVu1xpWzQNbHC2go6bs4A2lUOoph1J+92FjyRDP37w14XRTs1Rivn
+	 LKQ5vN94SBio8FYlwYvgazkSCX8rr6CMmrIYxuidDpnvKTxk1C+w1E06a+j7InBrAZfQw
+	 BxbeMu1Ji5YTDpGpzrMgCpQ/aLsGRKDIB43WZr7Ca6v86UdyCoLE8p9kMtfMyeLIsOH7Q
+	 SChPqquLHiwE1zlUcz2Bvh+vTtiZByAIopkPmWiDvasuF8NQSb15Dke9ms2tYgufq/dCr
+	 6drALjC9hh+bRfzdzk+Qih5RE6W0s68rfVbfaGdrR1YvdjPxAP81icA13yjqtBkJ45A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igM3Ln3m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yfu3c2Iu;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766F7606A31F
-	for <linux-hwmon@vger.kernel.org>; Thu, 31 Dec 2026 04:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB41D606A31F
+	for <linux-hwmon@vger.kernel.org>; Thu, 31 Dec 2026 06:30:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB41D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igM3Ln3m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0FC61F000DB;
-	Thu, 31 Dec 2026 04:15:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798690530;
-	bh=41RKD/BB/qQI3F+JjRAshjfuZIV9auxQDaunkxOsuws=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=igM3Ln3m/PiCW/rulyXDLpHIsLqq5NlY9rgu4HqGd3GmssdcvgjOeO9R26zJhoXxA
-	 0n5Miv9ILREaG9H5du0ajbl25LmPODxFT1Qq85sWpnMXDEyajAmjP+o3/Px6tSCfG7
-	 to/z4oSAK1+zbzs0+LcqTAwB62KuIycV0WgG2OjyJQ0/95amVM2ZGQ4fN8ebycleeb
-	 NDp9oHF7d1L8a9oAeHPupRx+wZCjeN8LO8v6HvXoXuOip6A+gw+f3ptsxUUz5r8tlZ
-	 kbIy48XFECjeE7jXg5mUFn0Sv4D89tdZ9+XEbPopVTwmYiH/v36XTcS+FZB+0Eu0XZ
-	 CfeBwXl3eG4TA==
-Message-ID: <sashiko-outbox-293564@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwmon: (yogafan) Add support for Lenovo Legion 82WK
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?5Z2H6L+c?= <lijunyuan482@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yfu3c2Iu
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f2da990424so1109250b3a.3
+        for <linux-hwmon@vger.kernel.org>; Wed, 30 Dec 2026 22:30:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798698622; x=1799303422; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=heNhrfcKwUwphESKwXHB9gFRSEMfxhEvSiNACc6J4FM=;
+        b=Yfu3c2IuT3uKUD5LYORz54mu7HWQFA8AM74x0ODDB2v4uwMKnccevGKAvNaoRkJTMi
+         Zw+J09RD3D/AFPys+dyCHv9Qessv6Y9HtQF36YQIGZRKOpY/mebz4ocKslAbmKbvhIbu
+         eJfSnYaLyq+sspR311vYmXO4bXkK/GfYs8XVJBj1N6l9eEkKdLtKlNLog2tV8QpIcgmK
+         cuME1cbVvfYRTdU6E1pFU5W3UOiqNofiizICwqCewtXWOAPXe2M8GoEjzraJCavS65yj
+         mB0HMkwQHljoshLuE0a3ZOqEgKc9QdEqwAXhkqAwR4OQDBBQztCEtLqlDSYtlSn291VX
+         S3Qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798698622; x=1799303422;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=heNhrfcKwUwphESKwXHB9gFRSEMfxhEvSiNACc6J4FM=;
+        b=mImu2dgj5FcMialIwCmal/OqKNIHvC0/emcb/fqxC9wfQc3fNFURwqlhPBvKHZiYWx
+         slliFdpVT6BLvz9pQOsG+wzO5mU6nlzH3LfXZDBWrt5zxfDoKEkgqVRiiO+wI6RRmXeo
+         dP7jhZEkJdiIGmoLL+EmcYa+DN8gG4RKtOer/5XirwdT/Orfc/4svkv7Il2TCVrpeuMl
+         2B+SHDdKtIjGcdsdCX9ylfFKwjNVP6FTQ9EX5svo03dkiycRwxeoifQs+WTy378gzuWK
+         3nPjEH2Hl08NmENGIc5CCm9/lWrQNLo1/00H4IYcnQZFVY8pcVoobxo22KIm52Z7N3iF
+         SeIQ==
+X-Gm-Message-State: AB4q+uGUbHn8r0aAYU4w9UYJklH8hVSt6nSLy4NCeQrkwxFCF92IqiE7
+	n6Zux06druBZlldgJjHSLGjKe5RBuGptG6rr/CufMocQh/hZ2NZ1yJJz9iBW4j2YRDLBvVct
+X-Gm-Gg: AZFdTZeiqFkbaybUl0OdAqn5ePnVRxL9iznSH0L0gtoXA+EiPjQlAYVV5ytypxlARP6
+	bONVS4hF8CFi/EC4NJaziDwQziOENR1UC94SXHbPnLNY7P8tkGR5NnAbYCMGFNUkK0WRb9Mzcnq
+	hwAxUG8xjYllwv7hRi2a6mtOkiAhrdxCFJiC3w7Wj12ETnLmeuwzfyRZDB+pEDKvji4iEf1ia1J
+	pZZo6n3O83UI0rZOzBNxwsmX78GgRM4ZYge9PzXFVDBOLUVhByTKUqbD6X5oqWCJk+hbOSX8iT4
+	9WU9yrh8WS7gGzDimGpd3hf7/CCFVdqzzXVUFb3Q6ryZdALXt5FKQ94847i1KnAWqnT8ij6lyOr
+	JxO8bQ6p4pj+YgsRqNrkkH8bI1G+moeHMf+d70BJubf8acA9XGVj2hIJIiBVk4ZoEU/ouPCNn/+
+	N8PPsOqdJ0Xfb6JjKI/Wq52/Y4j2Okgma+cjSKO1IvxuFPyQPFVNcV1ngPgGdEoT3+PVwHJSqFO
+	WfzOZObYYHMw26m+OKdpVAQSz+OzBJranByGkEqIlCErp+j0gjML54ZSu5NbuNwqxXNdKRIsjrE
+	dpSdAy5AtFWaibMftbmLEOqjqMz6x/LlJorMdnq9R0gJtaF8x8vCV54GSUHyf5SOEOa+ed6r47U
+	5yWYdhnldw+J/m8947qBmlmHxEubUl5CHBmB+2/dezMWkgj2xaWhJIsp77JXvj88wq5KnuOAd5X
+	gZ
+X-Received: by 2002:a05:6a00:23ca:b0:8e2:80ca:5329 with SMTP id d2e1a72fcca58-8f274e26ee3mr23902920b3a.52.1798698622136;
+        Wed, 30 Dec 2026 22:30:22 -0800 (PST)
+Received: from LAPTOP-OTIGOKOF ([103.172.183.78])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fd41sm25571989b3a.50.2026.12.30.22.30.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 22:30:21 -0800 (PST)
+From: Carson White <carsonwhite060@gmail.com>
+To: linux@roeck-us.net
 Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20261231041130.514646-1-lijunyuan482@gmail.com>
-References: <20261231041130.514646-1-lijunyuan482@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Subject: [PATCH] hwmon: (ina3221) Use the sum register range for curr4_crit
+Date: Thu, 31 Dec 2026 15:30:16 +0900
+Message-ID: <20261231063016.831-1-carsonwhite060@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -59,34 +93,47 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 04:15:29 +0000
+Content-Transfer-Encoding: 8bit
 
-> The Lenovo Legion Y9000P IRX8 (DMI product name 82WK), also sold
-> as Legion Pro 5 16IRX8, matches the generic "Legion" quirk, which
-> looks up 16-bit tachometers at
-> \_SB.PCI0.LPC0.EC0.FANS/FA2S. Those objects do not exist on this
-> Intel platform, so probe returns -ENODEV and no hwmon device is
-> registered.
->=20
-> The DSDT (BIOS KWCN42WW) exposes two 8-bit fan tachometer fields under
-> the EC0 namespace, and the firmware WMI fan queries (feature IDs
-> 0x04030001 and 0x04030002) multiply them by 0x64:
->=20
->   \_SB.PC00.LPCB.EC0.FANS  (fan 1, ERAX offset 0x06)
->   \_SB.PC00.LPCB.EC0.FA2S  (fan 2, ERAX offset 0xFE)
->=20
-> This is the same layout as yoga_pro_83dn_cfg. Reuse that config and add
-> a DMI entry matching product name 82WK ahead of the generic Legion
-> entry. Document the model as Legion Y9000P IRX8 / Pro 5 16IRX8.
->=20
-> Tested on Lenovo Legion Y9000P IRX8 (82WK, BIOS KWCN42WW): probe
-> bound, hwmon registered, fan1_input/fan2_input read 1900/1900 then
-> 1900/1849 RPM. No EC writes or fan control.
->=20
-> Signed-off-by: =E5=9D=87=E8=BF=9C <lijunyuan482@gmail.com>
+The sum limit register has a signed 15-bit field with a 40 uV step.
+The individual channels have signed 13-bit fields. Applying the
+individual clamp to the sum prevents users from setting limits above
+163800 uV even when the sum can exceed that value.
 
-Sashiko has reviewed this patch and found no issues.
+For three equal 10 milliohm shunts, a 20000 mA sum limit needs
+200000 uV. The old write path clamps it to 163800 uV and the
+readback becomes 16380 mA.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231041130.5146=
-46-1-lijunyuan482@gmail.com?part=3D1
+Use the range of the sum limit field for INA3221_CRIT_SUM only.
+Keep the existing conversion and individual channel limits.
+
+Fixes: 2057bdfb7184 ("hwmon: (ina3221) Add summation feature support")
+Signed-off-by: Carson White <carsonwhite060@gmail.com>
+---
+See INA3221 data sheet, section 8.2.15. The Jetson TX2 Developer
+Kit DT describes three equal shunts. Tested sum and individual
+readback with a memory-backed regmap.
+
+Found by code inspection with Coevon. Codex assisted with the fix,
+regression tests and write-up. Tested in QEMU on x86_64 and i386
+with local KUnit tests. No hardware test.
+
+ drivers/hwmon/ina3221.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/hwmon/ina3221.c b/drivers/hwmon/ina3221.c
+index 35aa255b8..96a3c3fa6 100644
+--- a/drivers/hwmon/ina3221.c
++++ b/drivers/hwmon/ina3221.c
+@@ -455,7 +455,10 @@ static int ina3221_write_curr(struct device *dev, u32 attr,
+ 	voltage_uv = DIV_ROUND_CLOSEST(current_ma * resistance_uo, 1000);
+ 
+ 	/* clamp voltage */
+-	voltage_uv = clamp_val(voltage_uv, -163800, 163800);
++	if (reg == INA3221_CRIT_SUM)
++		voltage_uv = clamp_val(voltage_uv, -655360, 655320);
++	else
++		voltage_uv = clamp_val(voltage_uv, -163800, 163800);
+ 
+ 	/*
+ 	 * Formula to convert voltage_uv to register value:
