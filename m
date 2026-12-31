@@ -1,76 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=204.220.183.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798672961;
-	b=x1vi68GT6Bu8jVaiH21vfOtt54NXkx5FzRFONO/FYtABEoBOSq3lU+sOAKLWZAlBXHYm
-	 HWQjqm6n8xuznBJHSORxYh8dydhnJNL8ou6aSkdCvUC8nJb4oWd0YTvCX38txohlIt+KO
-	 Yqu6PeXRkB0fDwyFrK4HBr+rGxUpw0gStqle51j7aF0l0pr231ksIv6O7GuzeiXWSpaRO
-	 VPxDFoUxGm87meJXzNMCtQY8/Z/5TcTGoPEFA2oEbir6SuUiS88FdZK/RlmjUnWxIxgtC
-	 MfEjO2YqE9sPmBrK/R7b4YMLwn73ReU8vyZ56F/oJl12qaVH8QIuudJkRBQJv2EpV5Q==
+	t=1798683624;
+	b=j+gzmZfjQFBHuWUPW9+rzsnQWtCH8FJqFSybPwam0F7N80BLOJZrqO70KdEVPtDdNRvI
+	 zAQJ1OxSpkb1NSTTm7b9qXdw7XVDabEipLmb2E91L4l503mic835jKGqq5i6PnNHtFRJw
+	 D1hiKjIpz/pd7bIUFB/ycFVvATS0K9F57DKyNsZGty0wMhXI0Haxu0FJxSkiTP7i8h3DX
+	 vb2mxA51n4vbE3BZ1teculC6p0rVWcArjYTr3nRzwI8Vu0K5pIB3UkViS7vv0WpoNfSfO
+	 zugbg9gzpOBj8cB6/ayPsg/wHY6T9SeIiPPYf/8RWjHIlF0WfQpamXVHhfHrQAzLfCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798672961;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Content-Type:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=Q1UHrGwRnMfCCh4DempW2ft2kdyO6hbBuLNQtpkgYaQ=;
-	b=uCDFM50W2CNHURc3i7xehi9+Jm8ybD+lOr4XyjjGcSu/3FkEnzZ3TjVChj8SBH5ugg+v
-	 DE2FjdSb6T714uspNoHZlXIUh85MV1D5N+4bhp5Nk1487mbRmF6kS/B9kWoE5HwJBlRpC
-	 XgdqwV41sqPnJUa+scglZk5n6VzicCo4iAnvicUALIwaU7Aar4CkAf7iNFDx+xKX5/N3v
-	 FBGj9LQD9wjWPk76hQoyuO2ckMZk1dyolEaDkPJ+mMRxnAL566Eg3QD3foPlpT7jIo99y
-	 2i/6DZuQN9+MNoDjPhxXF9DX4LPK7KGIkFgj1ZD2Gv1h0JAYdb5en9dxSXrJD6LIltA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683624;
+	h=DMARC-Filter:DKIM-Signature:X-Mailgun-Sid:Received:
+	 X-Mailgun-Sending-Ip:Sender:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rHQ4uU0oOdcpfi1wd0TIcKaaJCIlGbQnco+r7kSVrE0=;
+	b=i6lwdqqdkhtRzZC8yNEow37o26ospV2aGWq5LxCIZ2cmcg7r5QNEuOVJLK/8wAH7c0oG
+	 cOE7xQFCTKYeLVzq0fpSLoZMOGxm3M5yFM2Iagvjwr4KWZGAUc3AC2j3/9quXbmbCV1YR
+	 /Dgd9oyQs1IFMJN+62n3m+sVZVe6MLceimYZZki89apG+CrBqY0RKNt1/OB289QiTYBQF
+	 r31WpD8HGYMpA6TANvEgO8fwL7f/oB9FS4wMGuGQgrFKai1oHFLrIz1aprOcT5RBK/uzt
+	 3IxhKEIfkOvShXByzpOyqeyvvpql5DYlKp0jC1Z8Z76EB9wA+hPDtaraDG9aNHppLlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=blrVhAVV;
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=equiv.tech;
+	spf=pass smtp.mailfrom=equiv.tech;
+	dkim=pass header.d=equiv.tech header.i=@equiv.tech header.a=rsa-sha256 header.s=pdk2 header.b=YzR+FOZ3;
+	arc=none smtp.remote-ip=204.220.183.29
+Received: from k29.k3ae2098.use4.send.mailgun.net (k29.k3ae2098.use4.send.mailgun.net [204.220.183.29])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2690D606A31F
-	for <linux-hwmon@vger.kernel.org>; Wed, 30 Dec 2026 23:22:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2690D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B45B5606A31F
+	for <linux-hwmon@vger.kernel.org>; Thu, 31 Dec 2026 02:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45B5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=equiv.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=equiv.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=blrVhAVV
-DKIM2-Signature:  i=1; m=1; t=1798672958;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LWh3bW9uQHZnZXIua2VybmVsLm9yZz4=;
- d=gmx.de;
- s=s31663417:rsa-sha256:BCBQvVth5LZ5MTyuscfCehtlwWG7
-   UVgSSmjMil/kpi76fS/jGVtFfFwvQVNF3DBdKiP4WeEOjAwjxsCQvvS/3mD/5PaBTXYexHC31hs
-   Il0y2vNx8jD0hxvapCPxYL6xUEEq4iivQ9Z3zN63HJ9OTZ0lL2MJTdidWsGhI4OuAeik8CRYAyG
-   0ksFuHLRlSkDy6Em90Y6158OcKKCiXtdcDzTQPDGBQe0S2fCX/d1Bviz1FbFntUiMyIvyw2U0T2
-   xqLeM1z3sHRLcnvSTAcx3Akz7SvbZPirg9gA2HHuD9k8+gfD7Cm/VT6iKbrJNnKMuZGS4HI9I85
-   w9UmiEvvIOcsUA==;
-Message-Instance:  m=1;
- h=sha256:
-   zCcPR66xR5d+/HVbjlFfMNFPhe4Z7VFb0EaHAA+G878=:
-   iku/MMo+7j7luFquyYyDVC7/Y6WFb8YLuVK1acTdaxc=,
-  sha512:
-   +4SwxHj/GaKHdsNiGtzhZ7ujIRCuyh15B6LopDjM8dFegnMNPGfkBL4L6/jD+0F54z8Q0WDJawUD6EbsbAxpZQ==:
-   9z+3MRazpNuPNNDiSUZM9Nt1Ut8nxepTskPZ0wlkAWTMMpdIZzfYaOp4H4xdEXDZqa8t++vkIp/ri+3y7hE6RA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798672957; x=1799277757; i=w_armin@gmx.de;
-	bh=Q1UHrGwRnMfCCh4DempW2ft2kdyO6hbBuLNQtpkgYaQ=;
-	h=X-UI-Sender-Class:Content-Type:Message-ID:Date:MIME-Version:
-	 Subject:To:References:From:In-Reply-To:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=blrVhAVVc4TQqGG2ljRGamdLf/jFtA6Z7BPWNyo1t5l37AScUkYJoAFUVFGi7vOG
-	 cr7iyWB/dEyLquFiEsmmu0KaQyFYrTFyfMaS5XraXn0A11dfs4pET/tNXdRsqQ5jh
-	 ys9OlA5Z/RqNfKbtfkojBQQZ47eaEbiGXpi2HaH8T8RFkS+Ew7g/O25AxVdvkajCs
-	 mKd/z5N9arrTRM4bh9N380gcRSABImc8ySWbFDQ/D3TpOX/YVhrJ5qeQyNjg7/fTK
-	 6VkrbOaq13eFGqHw9nqFI7VnunMCc0hBQuLXVn4GGQLEsG09VjA0bQiWwJYK+y2Y8
-	 tUO12fMDRy4dlX6GUA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MPGW7-1xx8ZK2vZF-00YfVh; Thu, 31
- Dec 2026 00:22:35 +0100
-Content-Type: multipart/mixed; boundary="------------5rh1ht5uunk06dJppodiv6LR"
-Message-ID: <6a02da60-90c9-4db4-a453-a6f4edebce88@gmx.de>
-Date: Thu, 31 Dec 2026 00:22:35 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=equiv.tech header.i=@equiv.tech header.a=rsa-sha256 header.s=pdk2 header.b=YzR+FOZ3
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=equiv.tech; q=dns/txt; s=pdk2; t=1798683622; x=1798690822;
+ h=In-Reply-To: Content-Type: MIME-Version: References: Message-ID: Subject: Subject: Cc: To: To: From: From: Date: Sender: Sender;
+ bh=rHQ4uU0oOdcpfi1wd0TIcKaaJCIlGbQnco+r7kSVrE0=;
+ b=YzR+FOZ3SPlPKhb1wHPNKGZkmrLz/EceTW4lTMMskZlqWurZrQaZNpPfOqZzJOvGJEvnuN+G08LMVKPrUt2JWRHe1dnwlbgudqhmaD6YTHTCLKtQKYiQiESyuizn+A+8IA5ZDinBcvQpPcBg/oEDJxiJq3Fl/2e+/7sYVOOgFn/vaHfhwDOvQCagd2WlZQBQsfYNvcfCoV98TAaJV0pn/wOCxJaqsaxlUiNVVwc/HMOHghxvVRmBWUvZv9OzQFjdnmmif4QkBePtnzTJWTKNsyUeMAl4btVyqF8a6aTs/xWejz9jMwmqUpvneyUsaQo+YfHhRQM0YhEzPgciLF/FWw==
+X-Mailgun-Sid: WyJkOWUwNSIsImxpbnV4LWh3bW9uQHZnZXIua2VybmVsLm9yZyIsIjkzZDVhYiJd
+Received: from mail.equiv.tech (equiv.tech [142.93.28.83]) by
+ 1793bcf55fa195ecc70240e9bbe93710249821c370aa8fce52f5aa6cc3a8a518 with SMTP id
+ 6b35bbe6b35a0cbdcf59a8f5 (version=TLS1.2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256); Thu, 31 Dec 2026 02:20:22 GMT
+X-Mailgun-Sending-Ip: 204.220.183.29
+Sender: james@equiv.tech
+Date: Wed, 30 Dec 2026 18:20:21 -0800
+From: James Seo <james@equiv.tech>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: sebastian.englbrecht@kabelmail.de, linux@roeck-us.net,
+	linux-hwmon@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+	ilpo.jarvinen@linux.intel.com, hansg@kernel.org
+Subject: Re: [RFC PATCH v3 1/2] platform/x86: hp-wmi: Rework event handling
+Message-ID: <azW75b80NmF5eZld@equiv.tech>
+References: <20261229150337.21311-1-W_Armin@gmx.de>
+ <20261229150337.21311-2-W_Armin@gmx.de>
+ <azWGWAJezZNYMaJG@equiv.tech>
+ <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -80,407 +64,83 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] hwmon: dell-smm: Incorrect fan speed readings on Dell XPS
- L702X
-To: Pedro Mac Dowell Innecco <pedro@innecco.com>, linux-hwmon@vger.kernel.org
-References: <CAMPEZVKJFg4WoA2rDEYX+SGEYkx5hfmZtqYztcsXz=0-M_vMzQ@mail.gmail.com>
- <4e36e029-f3f4-414a-a284-3281a30d8639@gmx.de>
- <CAMPEZVL1a+0HEm+VVyXtDozE8F87WvTQgLLjdbEyawsbUjwz9w@mail.gmail.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <CAMPEZVL1a+0HEm+VVyXtDozE8F87WvTQgLLjdbEyawsbUjwz9w@mail.gmail.com>
-X-Provags-ID: V03:K1:bR88U2pHYRHogd4UFKZZRMcTB3k7sb+pbjsVQLZwxPxth90+3Me
- 8vo6ckDHHOF/JKOCAYJQtvreW1RZKFW0zjkgqo6erMOcD3niN7RnoTbLhZTxgOXma8+2Kg/
- vuHf3mIU+ODvPhwawifTkHS0S2Gle3Nz9rJhYV53y4sk25H1BYQnkC78jIc7qgZ/b7YOe2P
- eXLY6Y/Bt4hEpvkL7FT3Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:tY2xFpEynLM=;DcGHeyqHDNV5KL2qm4Eqm1TIUfh
- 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
- IB2LZo
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <eaefcdfb-71b8-426f-b965-08bf3ff531d3@gmx.de>
 
-This is a multi-part message in MIME format.
---------------5rh1ht5uunk06dJppodiv6LR
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+On Thu, Dec 31, 2026 at 12:03:54AM +0100, Armin Wolf wrote:
+>> Out of curiosity, is this the only known instance of two WMI drivers trying to
+>> bind to the same GUID so far?
+> 
+> AFAIK yes, but there exists a _possible_ conflict between uniwill-laptop and
+> eeepc-wmi because both use the same WMI event GUID. However this case is
+> special and both drivers target different machines (Uniwill-based vs ASUS),
+> so the issue does not exist in the real world.
 
-Am 30.12.26 um 23:30 schrieb Pedro Mac Dowell Innecco:
+OK. In the past I had considered adding support for multiple legacy WMI event
+handlers to the WMI core, but it seemed inelegant to add new legacy-only
+functionality for just this one driver. Adding hp-wmi-event makes sense for now.
 
-> Hi Armin,
->
-> Thanks for looking into this. I've attached
-> dmidecode-L702X-redacted.txt. It includes all 72 record headers and
-> the original manufacturer and product strings. I redacted identifiers
-> and password status fields and omitted the contents of the OEM and
-> system configuration records.
->
-> The cooling device entry (type 27) lists a nominal speed of 0 rpm.
->
-> I'd be happy to test a patch with my local fan_mult=1 override removed.
->
-> Thanks,
-> P.
+>>> diff --git a/drivers/hwmon/hp-wmi-sensors.c b/drivers/hwmon/hp-wmi-sensors.c
+>>> index 54550b2ae9c6..3a97b054994f 100644
+>>> --- a/drivers/hwmon/hp-wmi-sensors.c
+>>> +++ b/drivers/hwmon/hp-wmi-sensors.c
+>>> 
+>>>   	err = populate_event_from_wobj(dev, &event, wobj);
+>>> -	if (err) {
+>>> -		dev_warn(dev, "Bad event data (ACPI type %d)\n", wobj->type);
+>>> +	if (err)
+>>>   		goto out_free;
+>>> -	}
+>> 
+>> I'd like to keep this warning in case there are any really weird machines out
+>> there. Maybe change the format specifier from %d to %u since acpi_object_type
+>> is a u32 (my bad).
+> 
+> This would print a warning message each time a hp-wmi event is received on
+> machines there the WMI event GUID issues such events. I advise strongly
+> against this.
 
-Hi,
+From what I remember when parsing through the Linux Hardware Database, I didn't
+think this was likely in the real world. Non-business-class machines on which
+hpqBEvnt is 95F24279-4D7B-4334-9387-ACCDC67EF61C don't have
+HPBIOS_BIOSNumericSensor at 8F1F6435-9F42-42C8-BADC-0E9424F20C9A, so
+hp-wmi-sensors would never have loaded on them in the first place.
 
-i attached a patched version of the driver, can you check if it
-works without the fan_max module parameter?
+The possible corner case I had in mind was if a machine had WMI object fields in
+HPBIOS_BIOSEvent in a different order, as is already the case with fields in
+HPBIOS_BIOSNumericSensor. And unlike consumer machines that use hpqBEvnt for
+lots of things, HPBIOS_BIOSEvent is probably more rare (on my test machines I
+trigger it manually by physically disconnecting the CPU fan).
 
-Thanks,
-Armin Wolf
+> IMHO has the maintainer of the WMI driver core i say that submitting the WMI
+> event data for the hp-wmi-sensors driver inside a ACPI_BUFFER will very
+> likely not happen on any machine, because the manual marshaling of WMI
+> strings inside the ACPI firmware would be prohibitively complex.
 
-> On Mon, 28 Dec 2026 21:24:23 +0100, Armin Wolf <W_Armin@gmx.de> wrote:
->> Am 23.12.26 um 23:43 schrieb Pedro Mac Dowell Innecco:
->>
->>> Hi,
->>>
->>> I noticed that my Dell XPS 17 L702X reports fan speeds between 73,500
->>> and 117,180 RPM under Linux.
->>>
->>> Setting fan_mult=1 fixes the readings.
->>>
->>> My system details are:
->>>
->>> - Dell Inc. / Dell System XPS L702X
->>> - BIOS A19 (unlocked menus / mod)
->>> - Fedora 45, kernel 7.3.9-300.fc45.x86_64
->>>
->>> I tested the driver with and without the parameter, with dynamic
->>> debugging enabled. In both cases, the BIOS returned the same fan speed
->>> value (0x0992, or 2450).
->>>
->>> The readings were:
->>>
->>> Default configuration    73500 RPM
->>> fan_mult=1                2450 RPM
->>> Restored defaults        73500 RPM
->>>
->>> I also noticed that the nominal fan speed query returned:
->>>
->>> SMM(0x04a3 0x0000) = 0x04a3 status: 0
->>>
->>> There were no further nominal speed queries after that.
->>>
->>> The workaround solves the issue for me, but I thought it was worth
->>> reporting in case it affects other models as well. I'm happy to
->>> provide additional information or test a patch if needed.
->>>
->>> I used AI assistance to investigate the issue. All measurements were
->>> taken on my laptop.
->>>
->>> Thanks,
->>> P.
->> Hi,
->>
->> it seems that your machine does not support nominal fan speed queries (0x04A3),
->> so auto detection of fan_mult does not work.
->>
->> We can add a quirk for your device, can you share the full output of dmidecode?
->>
->> Thanks,
->> Armin Wolf
---------------5rh1ht5uunk06dJppodiv6LR
-Content-Type: application/zip; name="dell-smm-hwmon.zip"
-Content-Disposition: attachment; filename="dell-smm-hwmon.zip"
-Content-Transfer-Encoding: base64
+Yes. So one possibility might be to print the warning only if wobj->type is
+not ACPI_TYPE_BUFFER.
 
-UEsDBBQAAAAAAKUCn10AAAAAAAAAAAAAAAAPACAAZGVsbC1zbW0taHdtb24vdXgLAAEE6AMA
-AAToAwAAVVQNAAfmkTVr9JE1a/SRNWtQSwMEFAAIAAgA6bNPVwAAAAAAAAAAAAAAABcAIABk
-ZWxsLXNtbS1od21vbi9NYWtlZmlsZXV4CwABBOgDAAAE6AMAAFVUDQAHFkwsZW2RNWsjKZ9q
-c3bzcXQPjk9JzcnRLc7N1c0oz83P08tXsLJV0HVxcXUKdefKT8rSzVXQtlVAV8TFlZiTY8XF
-mZuYnaqg66ygn5OZpJ+bn1Kak1qsn1Cal5gLFC5K0E8qzcxJUfC1TSgoT0lQgCrg4krOSU3M
-I1k7WBcXAFBLBwgcVUZ3cwAAALcAAABQSwMEFAAIAAgAlgKfXQAAAAAAAAAAAAAAAB8AIABk
-ZWxsLXNtbS1od21vbi9kZWxsLXNtbS1od21vbi5jdXgLAAEE6AMAAAToAwAAVVQNAAfMkTVr
-0JE1a8yRNWvtPe1W28iSv81T9DAbjs0YxwYckpAw18GGeAcDx0Bm5mZydGRZBm1syVeSA8ze
-PMw+xL7A7ottVfWHWlLLNoR47o+dcy+x+rO6qrq6qrq6+/lzdnHe/m3rxHNcP3K3ukPXj72R
-54av2fH5ydZ2rb4VhFtjO3bDteeba2yTDd3xeCuaTLZubieBX3PY1hY78fzZHRuG3hc3ZKMg
-ZLbjuFHk+dcsvnHZRa/H3nXPLljgszZUZ2N7GgfTqAbtYZOHwfQ+9K5vYlY+rLDter3BWM+G
-+pOAte0x+3sQxwF7M/zzb0N34Nl+LQivD0Td9wgF8/zYvQ7t2Av816YWG9Div7s2df/FDl32
-5j+G/Nffolnk1obugbHaThX/7jJ2PAPEwOD6get8Zm/GOOC/hfixNYtqvhub6+9S/SZj5/bY
-g8o3//tfIXszhY+/fXZD3x3LoTxfW/tx6I4832XT0BpN4jL8v8J+eXfVPWlbvbP2aavXYeuv
-2TqDDCjs+c54NnQFKM+hxWu/dnOQy3DsqT3wxl58b8wdA1JmU2NWMJl6Yze07DgOvcEsdiNj
-senMmBzfT11TBqDdNoIynHimZDcMC5L9wJTBudKQ4flebEr/7AT+yLs2ZnESGXImnj+x74w5
-wXA2No58Aig0VpnC9IJJM7GG7heYh8YiYeBYIyMBIvcf1sgzdxmN7YExfWIkeQSE9o2YgFkc
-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
+>>> -	err = wmi_install_notify_handler(HP_WMI_EVENT_GUID,
+>>> -					 hp_wmi_notify, state);
+>>> -	if (err) {
+>>> -		dev_info(dev, "Failed to subscribe to WMI event\n");
+>>> +	if (!hp_wmi_event_device_exists())
+>>>   		return false;
+>>> -	}
+>> 
+>> Same with this info message, to detect if HPBIOS_BIOSEvent should exist but
+>> comes from a different GUID than 95F24279-4D7B-4334-9387-ACCDC67EF61C on a
+>> particular machine.
+> 
+> OK
+> 
+> In fact a user of such a machine has already surfaced on the mailing list. I
+> would like to leave it up to you to add support for this event,
+> because i have no hardware to test the driver in any way.
 
---------------5rh1ht5uunk06dJppodiv6LR--
+No problem, I can do that once hp-wmi-event is added.
+
+Just some thoughts on that: it makes sense to me to handle the second GUID
+(2B814318-4BE8-4707-9D84-A190A859B5D0) there, and probably also move validation
+of hpqBEvnt/HPBIOS_BIOSEvent there from hp-wmi/hp-wmi-sensors.
