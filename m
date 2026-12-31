@@ -1,68 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746365;
-	b=TxZq8h97TJVRiIMXyNiUdaNviB/Zfs2ui4CfKY5Uj2A9z3zQsIeQ/4nPcHBAODFBrBZj
-	 yfWsxn+HlC3ef8ScJHZZXolC4k37kc7xaX25qt6FV2qadAZMPlvNZPOCzMbKpa2mqVDxr
-	 UQDx1arXNz4M5bw754bPbfI2zlpskaV5an2fPW6qRxH+RkNmx3RkWVmFm9TnKF9hpq2WZ
-	 eL4tajEy+ysmqD31FCd05S9kndh+R7mG79aG2TgK8FzaM8rZh+p/D74d3NCAzUjHE4A6+
-	 jt7VWDNoFp/UeSfyefbCr5kauPsUmRdgTqhvHtmAbNLfpXLrE47HvzBLdKSYyeac6gw==
+	t=1798746370;
+	b=RjZPyrRezN/+H7SdgpG6rb0agPTbudPqgiWneDnp2zkQnfyQXMmsWqxO+g5kysxN8zBt
+	 niyApjoWI7+4KR8nCbqTdndqMYIfbQRJv/b/iLmv5gRJcgXWri4VIpyJfxx06OWomjZWy
+	 +FnXihrhtQsHsOebGJ0VrGiriyvwdF5TGBO7Wcwq8wZ2Y+Bbet4DV1FdeQWu8x01wBd/4
+	 Jz8Y7DE8V+LnYK75vfkhX7sPik0ebBUjWm9culq+Hi+QJRJkGwg6SBLj68faOCWSD6PEz
+	 fSd/sfl8cV9CgaUl1ONvsILiKwJwFCZjfposkOWTBaQ9CertiP4dpsitOVPfoCK6Hyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746365;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BRQCurC5SxO6DAiR7IIM5oPURcm3eZ6q1nLl+S4vBWY=;
-	b=uFHX24LbHciLRQ3Y+vTXV6fPeF/yQtRTb1AlB6vWbW87gN79smAh+9WlvZ0mhK4AKi4/
-	 j5Rd+jj8fgahul8u7fu0ZN6+eVPMHP2G1AsnUJqXy/wymxAYoT1Yk11BS388ei57OaNfQ
-	 xZWbDC3B0aKvXVWg6x/gqsD2BlKqNNEwlBruSXOrasvHy/dEqtERoudPbzDo7EAH2e+bo
-	 lRcoAqx6EVUbukcTk3P0cXk6A8Oqdd4e59rp8bkhF3NRU8QJDjEm3styDuzZpwUuxFkff
-	 wIP0AdS4VUeaq/vDVS/hNVRF0M0vb+5kyPwUuumhzjfZ3sycExLxp5ilRYK5leM9TXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746370;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=8pmk8vq3/ujLFirONd3z+DyiV/hGFUcfXjScUmdDP+k=;
+	b=16KP1LHZlEfUx1DougWSDXMUZZfgu7G2xYDsF1qaQeg0lAyTMJR0vYK6xSiCx4owoPoF
+	 JzsV+Alnlam5Y6F/wi0iKa8c7/CUYWYR9hNjf86I2M4v6zFVGfIKjFEg0oClUXzl17DKv
+	 fgKqGoIr06JOvF3CLWUMqENmk9BQEUYokrxb0hVm3OJ9GDWMOv8FlOnlNuhhwZ1+WrQ6r
+	 Y2zPVXORY2cXBuImKvTbLLearCYSgyPiQeEoCFil3zUm5fw2l8dO1pc4EbPx+m2BOmYVU
+	 bRCwhlLn+9m6B0uYyzCnVaNlTcmD2P/kKSFG+CfIpSFMCrZ4WurSn4+PCexUsJuPXQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZihOHVM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaURrTNr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C3B606A31F;
-	Thu, 31 Dec 2026 19:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B625606A683;
+	Thu, 31 Dec 2026 19:46:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZihOHVM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1511F000C4;
-	Thu, 31 Dec 2026 19:46:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaURrTNr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1813A1F000C4;
+	Thu, 31 Dec 2026 19:46:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746365;
-	bh=BRQCurC5SxO6DAiR7IIM5oPURcm3eZ6q1nLl+S4vBWY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VZihOHVMPJGtwjc40iKT9A3mnxWW1Ib9rp/X9i4f60JWGw+aHOnbFVgnZRt1gn1Av
-	 m4x8BRZ07h5hxf9eu3RYbd2L1rNhqQ6rjJ9O6WuiI/FtnmPTLCkHY30Ljr/jrHlDK6
-	 ZP8wUQuIgwkhZNbwQ8a073D3PAn+QkpBJGg3l8dPLc+G4eFdGJ63jRee85LomcpPh8
-	 2JrS2sQE2dBToKu/Nk/zrHoavxGnB0boGzK77HjZ8PgL2qwr+pOIgFlnOgX7UJ+fEU
-	 6zwNPtkW977C5wp0XxLy7ptmaWzFCy7qPFeqMYJusYSmNpxjXR6dvBgbsLFdba+5zB
-	 yfDpuOPpfk3Qg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: liupeng <liupeng01@kylinos.cn>
-Cc: lyude@redhat.com,
-	dakr@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	linux@roeck-us.net,
-	nouveau@karolherbst.de,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: (subset) [PATCH v4 1/2] drm/nouveau: Fix memory leak in debugfs init error path
-Date: Thu, 31 Dec 2026 20:45:59 +0100
-Message-ID: <20261231194559.2616530-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261010022006.28263-1-liupeng01@kylinos.cn>
-References: <20261010022006.28263-1-liupeng01@kylinos.cn>
-X-Patch-Reply: applied
+	s=k20260515; t=1798746370;
+	bh=8pmk8vq3/ujLFirONd3z+DyiV/hGFUcfXjScUmdDP+k=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=BaURrTNrbcoJ5AZQxCmgadCNuj4zJ2ggCQPHd6Yz2PXZ5KJRybqMQNaAPmc3dZhxU
+	 UIEOhv4+XGF/xnUjoHPE52wLqvnJYk8mADTecndIPMoiZiv669moDu+8PrtYIUfULK
+	 zXwmD6aDloioyy9wUN2nYMfKQoimAuOxr+a0Ikyx8Bo51aKOAVzBqFbZL0honmqwON
+	 u1vJh9R/lSXrve0nzwuIau+13qdfO5ebCJDLAKARwLspDkzuM2TBnNw9t8k1v/PfU9
+	 zHvtsFTGM0XfzMzEE3Zjp62B4Eu4plMwubZEaNuWAjSu/7cR3L+j28IVB1Fl0YPe6L
+	 9J5AEvrOqjEIA==
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -71,25 +48,37 @@ List-Subscribe: <mailto:linux-hwmon+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 20:46:06 +0100
+Message-Id: <DNZ6DD83R6O6.2EXKPXFY0VH92@kernel.org>
+Subject: Re: [PATCH v4 0/2] drm/nouveau: Fix memory leaks in debugfs and
+ hwmon init error paths
+Cc: "Lyude Paul" <lyude.paul@maintainer.cc>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Guenter Roeck"
+ <linux@roeck-us.net>, <dri-devel@lists.freedesktop.org>,
+ <nouveau@lists.freedesktop.org>, <linux-hwmon@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+To: "liupeng" <liupeng01@kylinos.cn>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261009115151.13877-1-liupeng01@kylinos.cn>
+ <20261231033052.20929-1-liupeng01@kylinos.cn>
+In-Reply-To: <20261231033052.20929-1-liupeng01@kylinos.cn>
 
-On Sat, 10 Oct 2026 10:20:05 +0800, liupeng wrote:
-> [PATCH v4 1/2] drm/nouveau: Fix memory leak in debugfs init error path
+On Thu Dec 31, 2026 at 4:30 AM CET, liupeng wrote:
+> Gentle ping on this series.
 
-Applied, thanks!
+I've picked up the first patch, the second one seems unnecessary,
+nouveau_drm_device_fini() in nouveau_drm_device_init() should cover cleanup
+already.
 
-  Branch: drm-misc-next
-  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
+(I very much dislike that a lot of functions in nouveau do not have a
+self-contained cleanup.)
 
-[1/2] drm/nouveau: Fix NULL dereference on pstate access
-      commit: 73e21dbb0e09
+Please make sure to not send new patch versions as reply to previous ones.
 
-      [ Reword the subject and commit message. - Danilo ]
-
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patch is queued up for the upcoming merge window for the next major kernel
-release.
+Thanks,
+Danilo
