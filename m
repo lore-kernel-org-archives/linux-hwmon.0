@@ -1,56 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763436;
-	b=SmFD8m/ZPehje2JTVHsJ3Z9nYsHGpCsmVmGVQR9/+5hDyDpj3ap9FuQifnDXc6JO8nT4
-	 5bFYUoI2nlmg5fMewXvwzxx/lOzjyPw45hsU/N35+owUOBtyofdIQkVofiPMj2E+jfKcV
-	 YZzcUp3CCOmhnJ0MFe9KisTh0ThLPwrVNmC9K+BUXJRTST4oCJ3oJ0CWTFFh1J0qB4zDn
-	 X5iho8ysM1jm5Z5ZPPIho1aYPCYJaR6YWsQHAJ5FFlZwkEXN44Sgc6KXclo69DB8zhI3r
-	 zS5FhTvy8PaZUCry0tYBVyEmpL7XqL6zJfOc3RbyKv2ilJ0A10bR7YSJViSALn/Fxxw==
+	t=1798785508;
+	b=pS4NymLFUcqpk2/hAG690E51UtYwSoKfBl5jySoRJrZ6+HHz6eVCULcCzxMglEAkqNAp
+	 k6p7rhKbyxCr/1NYNvpAOgWOsKqhCYi/DRpsYKuCs5jLi+dQSXWmZIAyKhX3EYyNDEcBt
+	 LfKa3bWtLxVOepQ9vS3Yl6m6B5bHf6vLQj7dHh3h4gdlxA0x3y0kX9v7Se/9wG/Svyhpe
+	 LqFxcwlpsy1EKDFYzWxXzfTVhyM7unj8/xNoNjUR9zAQN35p0cbgzVvn70KSS6eKKOX1H
+	 kfwcLBvHXAEY/tl5gGqD5OMGmfcDuOaRuVeqziyy3NYVhgqIsQr41GgrUZf+nFLhhvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763436;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wRhqgrgmlF74PkYpYpkS8Jotvc3ENlbCsdoH7V37MVY=;
-	b=1CO/P/uC/7ZG5Us6ZiwqGO/7H9Myx/PwoElEJ2Llxqw1+617ykNyFYdHt/qh8a2dTStP
-	 DwS+I0nSjEWHXCplEB9xhSAMYz8uwmeK0exvsy5V8mZEzMV/pnocqkQ9F/6cS06EXz4zm
-	 7uRLRAD9OPG5VK3vf3ZYwsRsfA94/XcpYLvABzCeHDsvRH4A1VcUEB+v2oeLsEu59D9r/
-	 XbLTcpYgD1qI5JnYQgM40UrtsUsl6Uosy4ysMxVS941eBTU8Iyvjt4hFNguKyJMnA0PqY
-	 l1qWSH18WQ4NxaQdHZCWaTxXTODMQVFm0I7GUSbZt3/cRuroEMogy7h6VXA3mQmNTbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798785508;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
+	b=wD4a+Rt/airtuObj+o6HEuSQhCEZiULJx1E3LMSCmYSAL925YggnyJlm2X1iWqDIxd5/
+	 8CRp4Sxttpl1+9w8M4Hz4oiPdmvxSqEMMAUZrAY2WbH8MimFM7zp8OeBOTVYzvOvULI8C
+	 UePMwHk6JLjeHXJK/BmtRN1qffMFQe9BxFubf4GGRTcqDQbLYjvDapItBskzVZzL6NEqd
+	 qYrG4Xc3yUADTtdr7plGb0qmJGtvcqJjendgyuxeih0Y+atUSNVObax7FTaIVnNiCkcZi
+	 f5nwXjFDH3lvmoS1gSlWQFenMSgJl3rM0ioryOB95+1lmgdt0HmI/zGEDA/KDatQVqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/qW7I+Z";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBHhSk+2;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A10D606A31F
-	for <linux-hwmon@vger.kernel.org>; Fri,  1 Jan 2027 00:30:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971CC606A683
+	for <linux-hwmon@vger.kernel.org>; Fri,  1 Jan 2027 06:38:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 971CC606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/qW7I+Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 435921F000C4;
-	Fri,  1 Jan 2027 00:30:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798763436;
-	bh=wRhqgrgmlF74PkYpYpkS8Jotvc3ENlbCsdoH7V37MVY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J/qW7I+Z9A8FHV5wKhM2gyw23T+kclhlEXywME8HLrmXaF5aUXVx/TmNyzs84IyUm
-	 Mm61waTK8ZU+txwchKoJAK6GI99uEaBoYl/Hzf4kg8cU+MisadQH9sLTQ1ztvAJTY5
-	 1ilDneYV4YZGffUKIoI/3JntpkTgJ8Yfs/LoodpaLXPhLJxjwKqrz9frTbCW7Gnjq3
-	 9jKvJ7rcj3A+lAm1p/okv7fZ/DHz6+G2SYkXAqmpYnvJ+xHJ42R6yjIoLCgM5YUNqv
-	 x1DJJlbJ5MZPCHQt68MJpPucVyIAi6v0SxBs1XWMzOGnQRk1pVjZLnH8PfJb5qNQAK
-	 bDsSYO9VdHzJw==
-Message-ID: <sashiko-outbox-294386@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] Fix an interpolation overflow and the ncpXXwm474
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBHhSk+2
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3282db206d3so15302466eec.0
+        for <linux-hwmon@vger.kernel.org>; Thu, 31 Dec 2026 22:38:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798785507; x=1799390307; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
+        b=SBHhSk+2hn4HutIfhlmU9KSxeacbxaq8LWXH+GieIEh2celrsJUmQtcITy538qJ3IC
+         KGrwogu2mEYfGhyhXArzEgGkkQ/clwMp8kdtFHKDy2mQNgQEfGHQno7jC/mJJg5s80iv
+         oFCTq4giUwnNCt5FtFohGIy8BU37WI/yw5hT/XEY68ohWcSra78FcboVz3hGu8/aWF9n
+         xf7xMFYwRah7AoV2GeGgRTpNg76gpd078nZXdV7vC/TxU7A60+I7gUWbfelod+6jWQZR
+         2mNKjphHwB0UWjAedHakfPbpKD/yXS+ytzgsnx+ubDxZl5g3Uxf5pWzhU5U8iWNEzsQ4
+         pPGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798785507; x=1799390307;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
+        b=MOqVsth2SOMiRjrEqT45s+hhVg/sSxaawF+pKvjz499qMfN1Z2yfYHmHokBtNfxisD
+         Kcgat5uBkpcCt+peXEzfZMrbEZX5mBiONedZfbZ22rrnYuvoECmtYz+yUQxzbYxGxNmL
+         CK5BZubGMscMn8cNxLSnXZ72+uLmV7ngpX8p3TtAvJ0u0jpkep8lTxGi3AfogqLk65Dk
+         kwg3z0kp/ADdPgydCHSStADMNjufzpaDnhQpCF/HF2qUzKc+50rU/IXYoVfCtFFFV84l
+         /S6LrnE3YlkbnTZh0aFfK2xtrQxcHYNrYFFPcklVShK15h0YObrhu0MQ67ebAnlK9vsR
+         v8KQ==
+X-Forwarded-Encrypted: i=1; AL+hErFczGyX4yHlb6c2dPfXzeyt5Irm0eZ9nJourI43MY8zPbDNxFo/4o6mb/83hJMdq+ANRukjcwWf7Z2CcA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIIW/m+gleHa5eys+Itej83wKEv8MDQhAqaW5dN0pwuH3zW46l
+	rTfMV4S+XQpF3W5pmoQCzZdPKYZyo5CCQoA7g5bZWJm5k7FpMiZCTJ6a
+X-Gm-Gg: AZFdTZfz70r86cA/zYaksibMOSaoTdkfTeZYGJCBCeKO3LADAy8cVTwZJDeskTSQ0G8
+	NE032qOgMxLSjgT10th2TbYxKeZvPadwHoYXojzwzEB4VH+4ELdMOU6fFUYAEtIJg5TZXB1FgMK
+	jT0CWagIUB/l6gYrAJK0nI3qqAUhBhiPc1L7Mml69bxnQxgB2jPkVKrf7/DwOumsWdbECKnx/u2
+	0j2Ce1FEWNmoz4PMHgON/dFxQHviL7Xk5tAwMD7/TpFBjW09zzUirq/GKK9Q7zb3IyAUBw0lEMg
+	W5PTr4wFZ0l+bFlhTmTdq2xkoOpSqNSQytsHE0UZottjuZjgRVATWU41mGe9jbvGlTXOcZMK43l
+	8tMSIuzXh4qtk5Q4wjGqpCUJ0sN1vcjFPTJks3M/NbKlhMwrfq5xGTQFv/Wf3BYYIQdJSLOzh2i
+	pkwAlkENWgWjZSP+SXrHEvCISCij+IMvjZ+40N6nU0U+zymNfwIa4yLMAius6q5mLlszKFFM96H
+	xdX1Ao9Cqm7b04E06G0gXaNfHRK0wY+zlNTnuHrnXsF+C3VzLx8N+/vdE+K+Y2Ntvo/oBZm/1Xc
+	CFBw1ZaziGcHzck4AUDY4CMwVZLf9oLCKpEW5DGm7T41TkZXI7eRznJ6tA9OJO0ODejwTlFFbBB
+	fL8VJc2ZHrrp+j1doog==
+X-Received: by 2002:a05:7300:dc05:b0:38a:b4f3:1e48 with SMTP id 5a478bee46e88-38b181ea948mr43992022eec.2.1798785506597;
+        Thu, 31 Dec 2026 22:38:26 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:1b41:9285:a955:108a])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm118895676c88.0.2026.12.31.22.38.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 22:38:26 -0800 (PST)
+Date: Thu, 31 Dec 2026 22:38:23 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: mikhail.nezhinsky@gmail.com
+Cc: Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
+	Linus Walleij <linusw@kernel.org>, Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] hwmon: (ntc_thermistor) Fix the ncpXXwm474 sensor
  table
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mikhail Nezhinsky" <mikhail.nezhinsky@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-In-Reply-To: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
+Message-ID: <azdJcG5bgjuMaeSN@google.com>
 References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -60,16 +101,133 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:30:35 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
 
-Sashiko has finished reviewing this 2-patch series:
+Hi Mikhail,
 
-- Patch 2: no issues found.
-- Patch 1 ("fixp-arith: Fix overflow in fixp_linear_interpolate()"): 1
-  potential issue (1 Low)
+On Fri, Jan 01, 2027 at 01:18:01AM +0100, Mikhail Nezhinsky via B4 Relay wrote:
+> From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+> 
+> The table for the Murata NCP18WM474 was read off a graph at a few points,
+> with straight lines between them. The resistance of a thermistor falls
+> roughly exponentially with temperature, so most values between those
+> points are too high, and the entries at -20 degrees C and below are too
+> low. As a result a true -15 degrees C is reported as -12.4, 10 as 15.3
+> and 35 as 38.7. The error grows to 11 degrees near -28.6, and below that
+> there is no reading at all, because the first entry of the table is too
+> small.
+> 
+> Use the nominal resistances that Murata publishes for this part. They
+> give B-constants of 4500 K (25/50), 4571 K (25/80), 4582 K (25/85) and
+> 4614 K (25/100), the same as on Murata's product page.
+> 
+> Below 5 degrees C the new entries are more than 429 kOhm apart, so this
+> change needs "fixp-arith: Fix overflow in fixp_linear_interpolate()".
+> 
+> AI agents found the problem and prepared the table and this text.
+> I have read both changes and take responsibility for them.
+> Only the numbers in the table change. The temperatures above were
+> computed with the driver's own functions, after the previous change.
+> With the new table they are exact at the entries and within 0.3 degrees
+> between them, compared with Murata's values in steps of 1 degree. The
+> driver was compiled for x86_64 and 32-bit arm. Not tested on hardware.
 
-A detailed review has been sent as a separate reply to patch 1.
+This paragraph should go below "---".
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-ntc-wm474-=
-v1-0-fee10c8b1ae1@gmail.com
+> 
+> Link: https://pim.murata.com/asset/pim4/ntcForTemperatureSensor/NTHCG204_TXT_NTCFORTEMPERATURESENSOR
+> Link: https://www.murata.com/en-eu/products/productdetail?partno=NCP18WM474E03RB
+> Fixes: 13e6612fd333 ("hwmon: (ntc-thermistor) Add Murata ncp18wm474")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+> ---
+>  drivers/hwmon/ntc_thermistor.c | 66 +++++++++++++++++++++---------------------
+>  1 file changed, 33 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/hwmon/ntc_thermistor.c b/drivers/hwmon/ntc_thermistor.c
+> index 3ed5048..204a123 100644
+> --- a/drivers/hwmon/ntc_thermistor.c
+> +++ b/drivers/hwmon/ntc_thermistor.c
+> @@ -220,40 +220,40 @@ static const struct ntc_compensation ncpXXxh103[] = {
+>  };
+>  
+>  static const struct ntc_compensation ncpXXwm474[] = {
+> -	{ .temp_c	= -40, .ohm	= 10900000 },
+> -	{ .temp_c	= -35, .ohm	= 9600000 },
+> -	{ .temp_c	= -30, .ohm	= 8300000 },
+> -	{ .temp_c	= -25, .ohm	= 7000000 },
+> -	{ .temp_c	= -20, .ohm	= 5980000 },
+> -	{ .temp_c	= -15, .ohm	= 4960000 },
+> -	{ .temp_c	= -10, .ohm	= 3940000 },
+> -	{ .temp_c	= -5, .ohm	= 2920000 },
+> -	{ .temp_c	= 0, .ohm	= 1900000 },
+> -	{ .temp_c	= 5, .ohm	= 1614000 },
+> -	{ .temp_c	= 10, .ohm	= 1328000 },
+> -	{ .temp_c	= 15, .ohm	= 1042000 },
+> -	{ .temp_c	= 20, .ohm	= 756000 },
+> +	{ .temp_c	= -40, .ohm	= 24751661 },
+> +	{ .temp_c	= -35, .ohm	= 17127169 },
+> +	{ .temp_c	= -30, .ohm	= 12014762 },
+> +	{ .temp_c	= -25, .ohm	= 8524305 },
+> +	{ .temp_c	= -20, .ohm	= 6113811 },
+> +	{ .temp_c	= -15, .ohm	= 4435437 },
+> +	{ .temp_c	= -10, .ohm	= 3249216 },
+> +	{ .temp_c	= -5, .ohm	= 2403515 },
+> +	{ .temp_c	= 0, .ohm	= 1794358 },
+> +	{ .temp_c	= 5, .ohm	= 1351294 },
+> +	{ .temp_c	= 10, .ohm	= 1025870 },
+> +	{ .temp_c	= 15, .ohm	= 785018 },
+> +	{ .temp_c	= 20, .ohm	= 605252 },
+>  	{ .temp_c	= 25, .ohm	= 470000 },
+> -	{ .temp_c	= 30, .ohm	= 404000 },
+> -	{ .temp_c	= 35, .ohm	= 338000 },
+> -	{ .temp_c	= 40, .ohm	= 272000 },
+> -	{ .temp_c	= 45, .ohm	= 206000 },
+> -	{ .temp_c	= 50, .ohm	= 140000 },
+> -	{ .temp_c	= 55, .ohm	= 122000 },
+> -	{ .temp_c	= 60, .ohm	= 104000 },
+> -	{ .temp_c	= 65, .ohm	= 86000 },
+> -	{ .temp_c	= 70, .ohm	= 68000 },
+> -	{ .temp_c	= 75, .ohm	= 50000 },
+> -	{ .temp_c	= 80, .ohm	= 44200 },
+> -	{ .temp_c	= 85, .ohm	= 38400 },
+> -	{ .temp_c	= 90, .ohm	= 32600 },
+> -	{ .temp_c	= 95, .ohm	= 26800 },
+> -	{ .temp_c	= 100, .ohm	= 21000 },
+> -	{ .temp_c	= 105, .ohm	= 18600 },
+> -	{ .temp_c	= 110, .ohm	= 16200 },
+> -	{ .temp_c	= 115, .ohm	= 13800 },
+> -	{ .temp_c	= 120, .ohm	= 11400 },
+> -	{ .temp_c	= 125, .ohm	= 9000 },
+> +	{ .temp_c	= 30, .ohm	= 367480 },
+> +	{ .temp_c	= 35, .ohm	= 289186 },
+> +	{ .temp_c	= 40, .ohm	= 229014 },
+> +	{ .temp_c	= 45, .ohm	= 182485 },
+> +	{ .temp_c	= 50, .ohm	= 146215 },
+> +	{ .temp_c	= 55, .ohm	= 117828 },
+> +	{ .temp_c	= 60, .ohm	= 95420 },
+> +	{ .temp_c	= 65, .ohm	= 77718 },
+> +	{ .temp_c	= 70, .ohm	= 63584 },
+> +	{ .temp_c	= 75, .ohm	= 52260 },
+> +	{ .temp_c	= 80, .ohm	= 43166 },
+> +	{ .temp_c	= 85, .ohm	= 35808 },
+> +	{ .temp_c	= 90, .ohm	= 29828 },
+> +	{ .temp_c	= 95, .ohm	= 24961 },
+> +	{ .temp_c	= 100, .ohm	= 20955 },
+> +	{ .temp_c	= 105, .ohm	= 17668 },
+> +	{ .temp_c	= 110, .ohm	= 14951 },
+> +	{ .temp_c	= 115, .ohm	= 12695 },
+> +	{ .temp_c	= 120, .ohm	= 10824 },
+> +	{ .temp_c	= 125, .ohm	= 9259 },
+>  };
+>  
+>  /*
+> 
+
+
+Thanks.
+
+-- 
+Dmitry
