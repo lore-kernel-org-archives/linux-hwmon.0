@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798785508;
-	b=pS4NymLFUcqpk2/hAG690E51UtYwSoKfBl5jySoRJrZ6+HHz6eVCULcCzxMglEAkqNAp
-	 k6p7rhKbyxCr/1NYNvpAOgWOsKqhCYi/DRpsYKuCs5jLi+dQSXWmZIAyKhX3EYyNDEcBt
-	 LfKa3bWtLxVOepQ9vS3Yl6m6B5bHf6vLQj7dHh3h4gdlxA0x3y0kX9v7Se/9wG/Svyhpe
-	 LqFxcwlpsy1EKDFYzWxXzfTVhyM7unj8/xNoNjUR9zAQN35p0cbgzVvn70KSS6eKKOX1H
-	 kfwcLBvHXAEY/tl5gGqD5OMGmfcDuOaRuVeqziyy3NYVhgqIsQr41GgrUZf+nFLhhvQ==
+	t=1798805766;
+	b=1gWF/jLtGJja3p2Yk+MpLQvpu0YTU5l66vkqCOv00qa34HQ4t5B94T3fH08aOtX/vy+s
+	 ua1dkb5JYf2EvF9AvQPfMQP9ClfPpfpbKpYCWah/jgn/iQI3WjzIMYug2iPb9cip3+p/C
+	 8lADPujnH5C2i+4wdmXQFcUX5TsqBbtqIHFOFxNRyQu5isvRjMbhSKL/Bz4DvwyXaM66J
+	 1IYjkenjXzAOAq7SiZjeXxZJSlzVLVnHduhC0McPFbi4/jYt2qOY7SfXqMcC4DyWFmuMA
+	 TNpqYCriJFH8nGnjL2ACUYLPfnmYb4PY8FkuLfPHGZRBPvrlXW37L1jU5NzwPanhnbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798785508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798805766;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
-	b=wD4a+Rt/airtuObj+o6HEuSQhCEZiULJx1E3LMSCmYSAL925YggnyJlm2X1iWqDIxd5/
-	 8CRp4Sxttpl1+9w8M4Hz4oiPdmvxSqEMMAUZrAY2WbH8MimFM7zp8OeBOTVYzvOvULI8C
-	 UePMwHk6JLjeHXJK/BmtRN1qffMFQe9BxFubf4GGRTcqDQbLYjvDapItBskzVZzL6NEqd
-	 qYrG4Xc3yUADTtdr7plGb0qmJGtvcqJjendgyuxeih0Y+atUSNVObax7FTaIVnNiCkcZi
-	 f5nwXjFDH3lvmoS1gSlWQFenMSgJl3rM0ioryOB95+1lmgdt0HmI/zGEDA/KDatQVqg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+cyg+0AXG/PmwOrMn/f2WIt4cOBlay13ne0rTbVeICE=;
+	b=RVLEd0IjOT1CCSlEGviXknxmY3nZJCJ2ZGRRCMhKCIOt/OEMJ8SRPdMYMAdGotxkZAUQ
+	 Dv+e6UD6zjjOSRP97q1uomnLmt3DlD7a9M2IS/hDsISUPqw0J93VTkYZuwnQukIGCGlON
+	 SVZic7BR9w43/V2CTQfN+yFmmWzRPV+ekidlGZA//wRvSC1OKCpyH11N+F4CKEjmPg0tG
+	 OufgonbzxCtCm+orQhXEPBpZcoC+tcQDDdgIRiA4uWu3jgaD2UERS07/gvSODGE9NXmRw
+	 Aezf/nx7LRXVba8D7KR9x1XMR6srkPndb4TJj8GL3M0RIpahPHsC6YhmYW5rk7f0K2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBHhSk+2;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3OQdaKk;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 971CC606A683
-	for <linux-hwmon@vger.kernel.org>; Fri,  1 Jan 2027 06:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 971CC606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED6D606A683
+	for <linux-hwmon@vger.kernel.org>; Fri,  1 Jan 2027 12:16:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED6D606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SBHhSk+2
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3282db206d3so15302466eec.0
-        for <linux-hwmon@vger.kernel.org>; Thu, 31 Dec 2026 22:38:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K3OQdaKk
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1a6b24b52so4545425a12.3
+        for <linux-hwmon@vger.kernel.org>; Fri, 01 Jan 2027 04:16:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798785507; x=1799390307; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
-        b=SBHhSk+2hn4HutIfhlmU9KSxeacbxaq8LWXH+GieIEh2celrsJUmQtcITy538qJ3IC
-         KGrwogu2mEYfGhyhXArzEgGkkQ/clwMp8kdtFHKDy2mQNgQEfGHQno7jC/mJJg5s80iv
-         oFCTq4giUwnNCt5FtFohGIy8BU37WI/yw5hT/XEY68ohWcSra78FcboVz3hGu8/aWF9n
-         xf7xMFYwRah7AoV2GeGgRTpNg76gpd078nZXdV7vC/TxU7A60+I7gUWbfelod+6jWQZR
-         2mNKjphHwB0UWjAedHakfPbpKD/yXS+ytzgsnx+ubDxZl5g3Uxf5pWzhU5U8iWNEzsQ4
-         pPGw==
+        d=gmail.com; s=20260707; t=1798805766; x=1799410566; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+cyg+0AXG/PmwOrMn/f2WIt4cOBlay13ne0rTbVeICE=;
+        b=K3OQdaKkXnUPgQ7PgguHGWCp0UfDRCUOaNfwzqa6TnRkx2gtCSxVU+FmmZslCCeQrp
+         nODF4+v/9HDdUbpY1sIuCXhC0+KCJLQRmMZ1AtmzdnV41X0KHMvv0XsdfGlyBcm7/fUe
+         GxhVCoBT3qXe1s6K1obpY7Srq1tzT98PeqdJ9eRDDUCMC6wX/KK0Y1aecJdwz9dOjHj1
+         kag22sECWpdk6wpT/w3mPV14KbC7WUEoN8W1R5gG3qDMAmAvjI5KdYutiQf8zJBmIqbp
+         pIaqLZwIT1sogS5shEMUiUvDkOSBgNPJCP0sRk3RRWrBJQ3AqlkwJaQ9d3MDWt8nnBkA
+         e6tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798785507; x=1799390307;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b9Kx+lKvKFcBy/rAEyhbDv9WcZzvZntg0lyiAgW0HxI=;
-        b=MOqVsth2SOMiRjrEqT45s+hhVg/sSxaawF+pKvjz499qMfN1Z2yfYHmHokBtNfxisD
-         Kcgat5uBkpcCt+peXEzfZMrbEZX5mBiONedZfbZ22rrnYuvoECmtYz+yUQxzbYxGxNmL
-         CK5BZubGMscMn8cNxLSnXZ72+uLmV7ngpX8p3TtAvJ0u0jpkep8lTxGi3AfogqLk65Dk
-         kwg3z0kp/ADdPgydCHSStADMNjufzpaDnhQpCF/HF2qUzKc+50rU/IXYoVfCtFFFV84l
-         /S6LrnE3YlkbnTZh0aFfK2xtrQxcHYNrYFFPcklVShK15h0YObrhu0MQ67ebAnlK9vsR
-         v8KQ==
-X-Forwarded-Encrypted: i=1; AL+hErFczGyX4yHlb6c2dPfXzeyt5Irm0eZ9nJourI43MY8zPbDNxFo/4o6mb/83hJMdq+ANRukjcwWf7Z2CcA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIIW/m+gleHa5eys+Itej83wKEv8MDQhAqaW5dN0pwuH3zW46l
-	rTfMV4S+XQpF3W5pmoQCzZdPKYZyo5CCQoA7g5bZWJm5k7FpMiZCTJ6a
-X-Gm-Gg: AZFdTZfz70r86cA/zYaksibMOSaoTdkfTeZYGJCBCeKO3LADAy8cVTwZJDeskTSQ0G8
-	NE032qOgMxLSjgT10th2TbYxKeZvPadwHoYXojzwzEB4VH+4ELdMOU6fFUYAEtIJg5TZXB1FgMK
-	jT0CWagIUB/l6gYrAJK0nI3qqAUhBhiPc1L7Mml69bxnQxgB2jPkVKrf7/DwOumsWdbECKnx/u2
-	0j2Ce1FEWNmoz4PMHgON/dFxQHviL7Xk5tAwMD7/TpFBjW09zzUirq/GKK9Q7zb3IyAUBw0lEMg
-	W5PTr4wFZ0l+bFlhTmTdq2xkoOpSqNSQytsHE0UZottjuZjgRVATWU41mGe9jbvGlTXOcZMK43l
-	8tMSIuzXh4qtk5Q4wjGqpCUJ0sN1vcjFPTJks3M/NbKlhMwrfq5xGTQFv/Wf3BYYIQdJSLOzh2i
-	pkwAlkENWgWjZSP+SXrHEvCISCij+IMvjZ+40N6nU0U+zymNfwIa4yLMAius6q5mLlszKFFM96H
-	xdX1Ao9Cqm7b04E06G0gXaNfHRK0wY+zlNTnuHrnXsF+C3VzLx8N+/vdE+K+Y2Ntvo/oBZm/1Xc
-	CFBw1ZaziGcHzck4AUDY4CMwVZLf9oLCKpEW5DGm7T41TkZXI7eRznJ6tA9OJO0ODejwTlFFbBB
-	fL8VJc2ZHrrp+j1doog==
-X-Received: by 2002:a05:7300:dc05:b0:38a:b4f3:1e48 with SMTP id 5a478bee46e88-38b181ea948mr43992022eec.2.1798785506597;
-        Thu, 31 Dec 2026 22:38:26 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:1b41:9285:a955:108a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm118895676c88.0.2026.12.31.22.38.25
+        d=1e100.net; s=20260707; t=1798805766; x=1799410566;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+cyg+0AXG/PmwOrMn/f2WIt4cOBlay13ne0rTbVeICE=;
+        b=bToFo6UJVFxsq2nMB91ssIEjrycQ7PJiZ6lMf41XkDMMBExv+Y4+vWyyViHxJ7ZP5W
+         iVBDlk2OfuasyZCD4OXJvaEkiaLDCpa9syM886JE05GaI59Y2/UCOmgliepy+c21/3OX
+         +dgxx2GlQWkny0YrWOLe6R4m+orwFhU94kQwQnMsRjaiTvMkQjlcy7ytxDflukgJfOI3
+         /BmQeLT2C5dagSJGPLkLJehJnSsFUIif/6MNX/mnW8XwWRSAwllULbB8+ZEcdRodSxhB
+         t0W2/gRcG9+RYhAwMMwoG29GodBD8O4E+AZh0Z+m4tSzNCj4/azQjSMlTuwzpKBNzI/8
+         rxWQ==
+X-Gm-Message-State: AB4q+uG21Fo+urZ2tv7qRtSqAvMc7t+fpgpOKEryDb6XNoMoJGap7wug
+	Xfcs8vh33uHanZi8Fs161uQ4/o5rDaEUBhs6VTG/v4mqIrN56DQyP2H1
+X-Gm-Gg: AZFdTZc5nlxNLQQoVHolZvcKY2UEvfnHQ9Ami9CTBA/Q+r5rC6tysYcU8iEqXDEuCQ/
+	f0yaUq1rllyspdwJNKXdStXw6BAyMZIpnCi10qW5g9GZvWbly9fA49NZGqWl+K9Up2zkZyu7Vu1
+	K+/DIp0AuJlGiWJZj+wUOBeh1iD7Eis0oAf0EK1nK8dXO0Yb8SYO+2peOMYtc62+JMjQuvEl9iC
+	IsHtSTKA8HKDknlllhPy/NmXA3iR8sTDIskGsCogW1MOh8Lm/NozTxCSzv+nDqnz1DnmiTvpwd3
+	AoNArViE+sUk9Z0SSX1gG8TOga67y64ORp3EbM5EG83LVvOsZ3x2qC+pjoDakUrE+PhT1GgTgNa
+	EtzfaiJlkCaec8q2QyfRn0ITYr//VihwMbe+6DsG12GWitg2Bn25kETq7h6v7BYU7GJrN3sLjGm
+	aBCoVmGhhR8th8XS8RPkVvqfbb/xY+faF7Tb5g/QMQjSIJ+oSPCp3beW3MGHK8f+ltaAKebzlBQ
+	V+p2baMAGYxhAlFBfeRgD3FyQ2yg/xra13Jpk7Hzh5axr3TppMkWqHODvnPQEpyDi1z9/nqvhLv
+	MuVqqPwkDh0CtF6kpnNEJparS/FutBl7sGunYCNAFMBtGMBs7Rp3/klZZ1kLkdAD
+X-Received: by 2002:a05:6a20:a124:b0:400:b04a:1798 with SMTP id adf61e73a8af0-430ddd05893mr29292865637.64.1798805765411;
+        Fri, 01 Jan 2027 04:16:05 -0800 (PST)
+Received: from localhost.localdomain ([112.10.199.210])
+        by smtp.googlemail.com with ESMTPSA id 41be03b00d2f7-ce41d156767sm27545810a12.21.2027.01.01.04.16.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 22:38:26 -0800 (PST)
-Date: Thu, 31 Dec 2026 22:38:23 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: mikhail.nezhinsky@gmail.com
-Cc: Guenter Roeck <linux@roeck-us.net>, Sebastian Reichel <sre@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>, Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] hwmon: (ntc_thermistor) Fix the ncpXXwm474 sensor
- table
-Message-ID: <azdJcG5bgjuMaeSN@google.com>
-References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com>
- <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
+        Fri, 01 Jan 2027 04:16:05 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: linux@roeck-us.net
+Cc: linux-hwmon@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	nmalwade@nvidia.com,
+	thierry.reding@kernel.org,
+	nicoleotsuka@gmail.com
+Subject: [PATCH] hwmon: (ina3221) Fix update_interval writes with averaging enabled
+Date: Fri,  1 Jan 2027 12:15:58 +0000
+Message-ID: <20270101121558.953968-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -101,133 +98,94 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20270101-ntc-wm474-v1-2-fee10c8b1ae1@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Mikhail,
+With three channels enabled and samples set to 4, writing 2 to
+update_interval selects 140 us each for the bus and shunt conversions.
+The resulting interval is 840 us and reads back as 1 ms. The same
+request with samples set to 1 selects 332 us, giving 1992 us as
+expected.
 
-On Fri, Jan 01, 2027 at 01:18:01AM +0100, Mikhail Nezhinsky via B4 Relay wrote:
-> From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
-> 
-> The table for the Murata NCP18WM474 was read off a graph at a few points,
-> with straight lines between them. The resistance of a thermistor falls
-> roughly exponentially with temperature, so most values between those
-> points are too high, and the entries at -20 degrees C and below are too
-> low. As a result a true -15 degrees C is reported as -12.4, 10 as 15.3
-> and 35 as 38.7. The error grows to 11 degrees near -28.6, and below that
-> there is no reading at all, because the first entry of the table is too
-> small.
-> 
-> Use the nominal resistances that Murata publishes for this part. They
-> give B-constants of 4500 K (25/50), 4571 K (25/80), 4582 K (25/85) and
-> 4614 K (25/100), the same as on Murata's product page.
-> 
-> Below 5 degrees C the new entries are more than 429 kOhm apart, so this
-> change needs "fixp-arith: Fix overflow in fixp_linear_interpolate()".
-> 
-> AI agents found the problem and prepared the table and this text.
-> I have read both changes and take responsibility for them.
-> Only the numbers in the table change. The temperatures above were
-> computed with the driver's own functions, after the previous change.
-> With the new table they are exact at the entries and within 0.3 degrees
-> between them, compared with Murata's values in steps of 1 degree. The
-> driver was compiled for x86_64 and 32-bit arm. Not tested on hardware.
+The INA3221 updates its output after each measurement. The averaging
+factor scales the difference between the new measurement and the
+previous output, not the time between updates (TI SBOS576C, sections
+7.4.1 and 7.4.2.2).
 
-This paragraph should go below "---".
+Stop dividing by the averaging factor when programming the conversion
+times, matching the existing readback calculation. Keep the conversion
+from milliseconds to microseconds and correct the documented formula.
 
-> 
-> Link: https://pim.murata.com/asset/pim4/ntcForTemperatureSensor/NTHCG204_TXT_NTCFORTEMPERATURESENSOR
-> Link: https://www.murata.com/en-eu/products/productdetail?partno=NCP18WM474E03RB
-> Fixes: 13e6612fd333 ("hwmon: (ntc-thermistor) Add Murata ncp18wm474")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
-> ---
->  drivers/hwmon/ntc_thermistor.c | 66 +++++++++++++++++++++---------------------
->  1 file changed, 33 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/hwmon/ntc_thermistor.c b/drivers/hwmon/ntc_thermistor.c
-> index 3ed5048..204a123 100644
-> --- a/drivers/hwmon/ntc_thermistor.c
-> +++ b/drivers/hwmon/ntc_thermistor.c
-> @@ -220,40 +220,40 @@ static const struct ntc_compensation ncpXXxh103[] = {
->  };
->  
->  static const struct ntc_compensation ncpXXwm474[] = {
-> -	{ .temp_c	= -40, .ohm	= 10900000 },
-> -	{ .temp_c	= -35, .ohm	= 9600000 },
-> -	{ .temp_c	= -30, .ohm	= 8300000 },
-> -	{ .temp_c	= -25, .ohm	= 7000000 },
-> -	{ .temp_c	= -20, .ohm	= 5980000 },
-> -	{ .temp_c	= -15, .ohm	= 4960000 },
-> -	{ .temp_c	= -10, .ohm	= 3940000 },
-> -	{ .temp_c	= -5, .ohm	= 2920000 },
-> -	{ .temp_c	= 0, .ohm	= 1900000 },
-> -	{ .temp_c	= 5, .ohm	= 1614000 },
-> -	{ .temp_c	= 10, .ohm	= 1328000 },
-> -	{ .temp_c	= 15, .ohm	= 1042000 },
-> -	{ .temp_c	= 20, .ohm	= 756000 },
-> +	{ .temp_c	= -40, .ohm	= 24751661 },
-> +	{ .temp_c	= -35, .ohm	= 17127169 },
-> +	{ .temp_c	= -30, .ohm	= 12014762 },
-> +	{ .temp_c	= -25, .ohm	= 8524305 },
-> +	{ .temp_c	= -20, .ohm	= 6113811 },
-> +	{ .temp_c	= -15, .ohm	= 4435437 },
-> +	{ .temp_c	= -10, .ohm	= 3249216 },
-> +	{ .temp_c	= -5, .ohm	= 2403515 },
-> +	{ .temp_c	= 0, .ohm	= 1794358 },
-> +	{ .temp_c	= 5, .ohm	= 1351294 },
-> +	{ .temp_c	= 10, .ohm	= 1025870 },
-> +	{ .temp_c	= 15, .ohm	= 785018 },
-> +	{ .temp_c	= 20, .ohm	= 605252 },
->  	{ .temp_c	= 25, .ohm	= 470000 },
-> -	{ .temp_c	= 30, .ohm	= 404000 },
-> -	{ .temp_c	= 35, .ohm	= 338000 },
-> -	{ .temp_c	= 40, .ohm	= 272000 },
-> -	{ .temp_c	= 45, .ohm	= 206000 },
-> -	{ .temp_c	= 50, .ohm	= 140000 },
-> -	{ .temp_c	= 55, .ohm	= 122000 },
-> -	{ .temp_c	= 60, .ohm	= 104000 },
-> -	{ .temp_c	= 65, .ohm	= 86000 },
-> -	{ .temp_c	= 70, .ohm	= 68000 },
-> -	{ .temp_c	= 75, .ohm	= 50000 },
-> -	{ .temp_c	= 80, .ohm	= 44200 },
-> -	{ .temp_c	= 85, .ohm	= 38400 },
-> -	{ .temp_c	= 90, .ohm	= 32600 },
-> -	{ .temp_c	= 95, .ohm	= 26800 },
-> -	{ .temp_c	= 100, .ohm	= 21000 },
-> -	{ .temp_c	= 105, .ohm	= 18600 },
-> -	{ .temp_c	= 110, .ohm	= 16200 },
-> -	{ .temp_c	= 115, .ohm	= 13800 },
-> -	{ .temp_c	= 120, .ohm	= 11400 },
-> -	{ .temp_c	= 125, .ohm	= 9000 },
-> +	{ .temp_c	= 30, .ohm	= 367480 },
-> +	{ .temp_c	= 35, .ohm	= 289186 },
-> +	{ .temp_c	= 40, .ohm	= 229014 },
-> +	{ .temp_c	= 45, .ohm	= 182485 },
-> +	{ .temp_c	= 50, .ohm	= 146215 },
-> +	{ .temp_c	= 55, .ohm	= 117828 },
-> +	{ .temp_c	= 60, .ohm	= 95420 },
-> +	{ .temp_c	= 65, .ohm	= 77718 },
-> +	{ .temp_c	= 70, .ohm	= 63584 },
-> +	{ .temp_c	= 75, .ohm	= 52260 },
-> +	{ .temp_c	= 80, .ohm	= 43166 },
-> +	{ .temp_c	= 85, .ohm	= 35808 },
-> +	{ .temp_c	= 90, .ohm	= 29828 },
-> +	{ .temp_c	= 95, .ohm	= 24961 },
-> +	{ .temp_c	= 100, .ohm	= 20955 },
-> +	{ .temp_c	= 105, .ohm	= 17668 },
-> +	{ .temp_c	= 110, .ohm	= 14951 },
-> +	{ .temp_c	= 115, .ohm	= 12695 },
-> +	{ .temp_c	= 120, .ohm	= 10824 },
-> +	{ .temp_c	= 125, .ohm	= 9259 },
->  };
->  
->  /*
-> 
+Made with an AI coding assistant, reviewed by the submitter.
 
+Fixes: 023912dbb80f ("hwmon: (ina3221) Add voltage conversion time settings")
+Link: https://lore.kernel.org/r/20221108050029.24576-1-nmalwade@nvidia.com
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
+---
+Ninad Malwade previously pointed out the extra divisor in the linked
+thread. This version retains the factor of 1000 that Thierry and
+Guenter asked about.
 
-Thanks.
+TI SBOS576C, section 7.3.2.2, describes when the averaged shunt value
+is updated. Section 7.4.2.1 gives the duration of a three-channel scan.
 
+With three channels enabled, setting update_interval to 2 and then
+samples to 4 gave CONFIG 0x7297 (2 ms). Reversing the writes gave
+0x7207 (1 ms). With this change both orders give 0x7297.
+
+Tested in x86-64 QEMU with an emulated SMBus adapter, not on physical
+hardware. For all seven nonempty channel masks, eight averaging settings
+and requests from 0 to 50 ms, checked the CONFIG word and sysfs readback.
+The number of cases selecting different conversion times from samples=1
+for the same mask and request fell from 2440 to 0 out of 2856.
+Also built the driver with W=1 on i386 and arm64.
+
+ Documentation/hwmon/ina3221.rst | 6 +++---
+ drivers/hwmon/ina3221.c         | 4 +---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/hwmon/ina3221.rst b/Documentation/hwmon/ina3221.rst
+index 8c12c54d2c..b47843f989 100644
+--- a/Documentation/hwmon/ina3221.rst
++++ b/Documentation/hwmon/ina3221.rst
+@@ -53,7 +53,8 @@ curr4_crit              Critical alert current(mA) setting for sum of current
+                         value for their shunt resistors)
+ curr4_crit_alarm        Critical alert current limit exceeded for sum of
+                         current measurements.
+-samples                 Number of samples using in the averaging mode.
++samples                 Averaging factor. This controls the weight of each new
++                        measurement without changing the update interval.
+ 
+                         Supports the list of number of samples:
+ 
+@@ -61,10 +62,9 @@ samples                 Number of samples using in the averaging mode.
+ 
+ update_interval         Data conversion time in millisecond, following:
+ 
+-                          update_interval = C x S x (BC + SC)
++                          update_interval = C x (BC + SC)
+ 
+                           * C:	number of enabled channels
+-                          * S:	number of samples
+                           * BC:	bus-voltage conversion time in millisecond
+                           * SC:	shunt-voltage conversion time in millisecond
+ 
+diff --git a/drivers/hwmon/ina3221.c b/drivers/hwmon/ina3221.c
+index 35aa255b8c..6a890d740c 100644
+--- a/drivers/hwmon/ina3221.c
++++ b/drivers/hwmon/ina3221.c
+@@ -186,11 +186,9 @@ static const int ina3221_avg_samples[] = {
+ static inline u32 ina3221_interval_ms_to_conv_time(u16 config, int interval)
+ {
+ 	u32 channels = hweight16(config & INA3221_CONFIG_CHs_EN_MASK);
+-	u32 samples_idx = INA3221_CONFIG_AVG(config);
+-	u32 samples = ina3221_avg_samples[samples_idx];
+ 
+ 	/* Bisect the result to Bus and Shunt conversion times */
+-	return DIV_ROUND_CLOSEST(interval * 1000 / 2, channels * samples);
++	return DIV_ROUND_CLOSEST(interval * 1000 / 2, channels);
+ }
+ 
+ /* Converting CONFIG register value to update_interval in usec */
 -- 
-Dmitry
+2.47.3
+
