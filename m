@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894269;
-	b=zjxrzhUFwvaJvJdwm+3fyLv8hnG3hxhmmi7+9PCzaw66DJloDNCwqFFB+gQ2CIzbEZk1
-	 p8L/3qCNiZbAMmPd+IOpQIfFS/bPw7gezuecSdnMCADwA+30NYU8lO5eLRtqX4FLLSi8F
-	 pAzj9fmYRTFuG8jgpes5iC2fQV+lTbaMnHSGNOHzmRDnhho4Z6KR0VXpC+6LhoSr2uyPZ
-	 j7Sl26DM9v711n8Yq85eUaDo4/lsIC2emVG/L0NiEWiDQG0szVC8Z+ZVprHcER9nzVMG1
-	 aE2iFKd1YrHnH10vA3cG//l4wOsw0GYEAjvlhGtOHXZmXRA4QHHKpLervw/ODuUWJ1w==
+	t=1798894270;
+	b=OuK1PZ5SROl6Bn0Qsx2/pMTLaBfXUpcl5BYi002FqTLpGgItUzwNYzJzH8Lb2HDOJ1/9
+	 R14+f1dzSMdsJIgL7PSf4MvdRVpxC8LBFNQhuPtL5x3bVqy04eoheh5edIMBKDS3Arn6c
+	 CO2MUsgpvQHANkRjK08NpRhq2Yz1GNs6QHrV6J7QR233nIoS0Qy9XZXPO7jWe5gKLmQ2C
+	 qeKhSWV3rn/9ihXjpvPlbxcJrKcUYyp5OmH+zw1ni0XB9ljxz9wzdbrinxPmIdNFPxx81
+	 1SFVp6vCu9u21AtJWlZ8Z1K/k93qvz7XXGOEqJXZga+wQP7Jv+1yZ8N4k1o6959qKHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894270;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WnRmqjRexNwAJWwGZaYW+vK/qfOxHt6dw5Rf9UkiCRM=;
-	b=bs83IXNLj7JLIwYfiTOi7whkEojwWocgqmP9bqAPZd9mEyqOLTD/K8JbtDgt8qvX3TJY
-	 /PAt0RAbIk22ngut2dRn4BTPN2cemFn3pbamjyhUtbRY9V7iiqVokZ4cyUs5bKlvpGAHj
-	 qhKovvaYHyiuuy55537Z+OnHVTd3cFMzuMCIxGCkT0hb2hQMuxQkDCKD9L8jG1j/p/X+z
-	 Q5HF1t5ebta3NmDskKr7gEVqBZ7KLq7bo2ooEpMnc9LXgiagDUnprmcQpx+OUqWMz8lHT
-	 ydUjV75c+KD5xwkehqd6c3FnpNDs1xwSygpNPb5GPaRVhQ3urJuxCGyH9YVXtV0Fc/g==
+	bh=N1k/IFuzA0eLIDkuE4ujXMbAXuUdgya2aRwPhUxqiFY=;
+	b=THi5aD3jfvStvXb/N+VAzcoI/m11RXnk15h5BaMlW0I7JPbZlRowIvHHB/Rowejpl6ss
+	 h20C+PCzHFAiicpz8pZsz6ahPO/mwX8qwPxoERR1GqUapqb39MKO2ApG59OpdwMyAlJfH
+	 iOX2k1h2BjcvzaAnYqqpo6IV14xt7p3qJ56+vAB1T9AWw0+3EA45ZKHKyy+791fjKSmzC
+	 4PMeJdCJqUCZYL4skCoD1cNOCfhVRrxi49dysYAzbY4iNdcpf3q7SjnkDwH9VgDDvbo3P
+	 7Ra+zyexkcOHGWHSuvZDwrmFckOY0re4BcMT5mA7C57nid0rW5xuFIvfsPUqvAu1KjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pG3WU2sF;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bfe46Ch0;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BECB606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D95F5606A687
 	for <linux-hwmon@vger.kernel.org>; Sat,  2 Jan 2027 12:51:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BECB606A687
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D95F5606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pG3WU2sF
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so76792855e9.2
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bfe46Ch0
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf555918ecso190395e9.3
         for <linux-hwmon@vger.kernel.org>; Sat, 02 Jan 2027 04:51:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798894268; x=1799499068; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WnRmqjRexNwAJWwGZaYW+vK/qfOxHt6dw5Rf9UkiCRM=;
-        b=pG3WU2sFEQqyb8+vD9dBoWGF5yrq8HMmmD19GerQ8foRQShs26ICIRNZ8EEdTrzkxK
-         SEzW+2aSqbXHLEeAJU52LMwU4CKYa+ecIa5TdmPiM8ouU9dzvyIBOkstwyBglYULFS8G
-         Ek+ygf1px2bpIKDL4cDPHgGqeEYmkIQPYhhcFBD3YiymX48dzqEQAOZz7wyVCtHlU4FK
-         nqDCqnRnq9vrAgtyy8cmLKwpwQmPsl2vlPZfZhjWkZNDTcyxC4WcZ6xzvEOSgaSFbenM
-         nENj2fRePWsuKxnJiol5EcoWiAj1MJdEZ0cM3euGWk0KjNd/y8hVqebeSDUWN+VK/qSO
-         dfJA==
+        bh=N1k/IFuzA0eLIDkuE4ujXMbAXuUdgya2aRwPhUxqiFY=;
+        b=Bfe46Ch0oswquBs8kVmWpAIWbbu6n4mMmRYKa2QuQ+azK4YABu+whM27lXJVxpo1IG
+         2W3zhMsr0CFnDVtRHuJh554ZbXD4PKnXkGnU4mNYZCoH28u/ucjVk1/8PtVhHPiTV2hh
+         wDYK2+Y/2xCGvZfgI4l9A1anWcaClkhx3PBzg+gmHSSZ8yU3M9jGPIp3N2h+T46hFWoA
+         Y+5eOwvnxZMFj0ok41Q5nd1qfgDJXYim+LuLwGNsgFvsFmVXjRoeOdmDcQA6NLVhSINM
+         HxZ2xlSGYPXE5qWhyx9CDnbkRp+DRKntN5YTZGwzn1A4V7eLNkXYKnJnNFA68KglRctm
+         7gjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798894268; x=1799499068;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WnRmqjRexNwAJWwGZaYW+vK/qfOxHt6dw5Rf9UkiCRM=;
-        b=vLHoEEnKI7kr4aBfxqdMQvpFlUd4kqDdRGvPoKbLAWVBJOHtJfaODpCU98li5T5TPv
-         F22GnHn/DwTjjl7c+328jC/vOFXqcEasaTbbx+F6CZYSXXdnR71XGyYcKkGcA+PjrRRZ
-         4Bk+FlnKervsopF75/bXe+xRuU7pcBcjCLiJi9/6l2b1/wBlGWZbr+cjTjS0NTXh692s
-         AmvWVSoeTxdapucJV458k8+cb6kGzKYTBDaIJStspNfdD/hpoSHzBehay0YuWMPIrPAc
-         /oJ9/YyxxP1BbX++0yFMInAWg0DWubo/pZ1nFyQL+lvX4xEzGuNZBNWLLnuuwYAEmoCo
-         tCkA==
-X-Forwarded-Encrypted: i=1; AL+hErFwq7+VM5fuFI2GeQ1WwhoxOIJA7MoyJBj02DMdfvEEXKjl5jDiYa8ovY4GBRtciTolx92dRlU7EpCLjA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ+zTllQ4rpmHcovNfkVJR/LIrLzVLKbppFIg378BVAGjwG5h/
-	fvy//9abyv2buFUL/2tueFnHeLtCTe6YnAuuHAkotcG3rX0iFpI01KMP
-X-Gm-Gg: AZFdTZeTf4jvYOKRy2q9mhg7eYmjCwV+8TLd7h7HopuXcZyyWtB3ocUV3bg9vlG3GKr
-	aCpZW5/1RnGjHCF28J7p3ldTBA4gsclSnPZ+72q8l8YLzrnR107bCGYZ110TnNuJ8cKIg6nUHlq
-	xfqqLZB8hD32yV/El0HEs9271lcL1K/irwu+9lLTw75nZ4vv3Ss/W+IzvuiK6FhK8BlsjZpMpCk
-	uu2ZL4J624LjP46yRV3e8Bg4H6dVx/5up93152VQl9PffMTLC32X0igFXZr0pzI+U6DvOUqCiEd
-	+xoklG+vv6pHvkJxknXdNsR7e45frpdpquqrJ7KxDXYdq/9o1hJbonYrPdhgA+EMrDpp8l7K3Op
-	gFeH3zx/sG4GinO3XS6xC8fyhCdkjh29TIkWgGnfdpujZhl9orDW4endcIRT+q/hBf/o8RJCYGE
-	DH+9Y5FeE5gFVGTIZ5aVclnEi/phBc/5z5BKLqo7svavSnF8lkA40B/TolirlyrssTFi6y4xa1P
-	EhiH/HKmVDT2ZDYYhalaia+Xb7/p54f9Y3pu8Zlwf14h4RSGdsKfC8VMerZ1HPdpxHY0fQ0gjWc
-	w3JRXrhTjczkhj56Zkn7bmMEooW/THj8S9zDqLp5/lyaDlnE0tHZhG8KXiR8tR2dFOn7YvlwJSY
-	ewpSX6CfNXblExfNyVsttub5+cqfu1uk=
-X-Received: by 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdcf8bd5f0mr564415785e9.7.1798894267561;
-        Sat, 02 Jan 2027 04:51:07 -0800 (PST)
+        bh=N1k/IFuzA0eLIDkuE4ujXMbAXuUdgya2aRwPhUxqiFY=;
+        b=lU2P66zS1CkeB1qVB3xfGFWEWNHMIQ62FfTDTSzakfNMw79j2nwtqrHkLAj7oveJ7s
+         u7FWLymPpFPRsEiHXroeMp7ljo6+QSpoJf3+NOgc0N19g/VUxzEhyvomk6zvtnyNKZvQ
+         /1pUt8I31d4zcX91vnYeJ+OVxKZRHekQt+oPDAMilsm6ImsOHkB6hLDA7EJW/HMkPDsn
+         B6jINqlPl0PeXTOtJYuzfVUq9Wz60Sp8EN+b/aYuXL29mQDa6YUY6iNXe07+28/W5v9i
+         MQg1ivIl0QpzhjvtnacZoLmio3DAYO5EXOFgVZQZD+KqY5ZGhovNljE47R9BfYdzLBC4
+         vIFA==
+X-Forwarded-Encrypted: i=1; AL+hErHGdcc+qsXt/wzV5R5oklAX0roAWKpfTuynAvTfoBNJOgmzr7FOsyH8soTOOsjG34OxfIZXIz2rCTMNQg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGd7gYV2Bbi2s/hMdEnkoesSZK6XAyeyrz8Qy6PrelP0iZKS1gy
+	9d5xHBZS8c+TPUHg4YmAJy1YasLJ9R9YSvEZt/u6doLFqHtHgca8duFO
+X-Gm-Gg: AZFdTZdsSGgKDEkVJHtw1AotBCWjPBl28gHAMyHzj0sb/whwhZ7HbsU60nxh4QmI/Hr
+	V/k33OgJva0ykj4aa4kGD7dmwOWSLPHT4sHEsKU+lU/+OjO9Z1+guNb6/bjzF1nR/vb6rAHcQXd
+	WnMnGRTX7x5hjY/wLAC92cql95RlY/7hVK7SHdmMfPhJZLsKWsKVYg2eqzKVKZTdnZK/a/ijTUL
+	uCOlAqGhUMM1tOYjIG5ihgUnPAbITb9TBkrxITW4wZIuEq/ZhTM0dab713rAoJmzwYKphFDdcRj
+	FZ3Z8SioaCVceswgMpMwV0Uuo/7LzWBNeZFAPmjtdcv8JlDQworBcd37JDAnZ2kbE21+/cp48hh
+	k4qKmxM3KPbdC7dAu57K0aWz+e6lJy4UMaSOlz508I6CNjMDNDnxkXa5TKvv1AI0LT+EX6chiWj
+	LaZ/Y017l94kS4ucs3l6D+sOr19d6OpEBIk9E3M2kzvD2jT7S8PgdbnfbLlLz12KOPzVtoUL23f
+	AWbNYxNounH7z/HP6xI+FD7TWlWuNRjyiEN9mCVcydScqFnxcAda+oGzpxzTsyQQr6ZWj3gRcIx
+	XbjTcgIghExTlOiUkJ0NOyhGVXHp2cSjG/AeU4q09PbfXxs1wfSU2agOwobtvPXZb0Ro79gneqZ
+	K0l0teeXWEG5lGkURGPIMZZlU5jieNOY=
+X-Received: by 2002:a05:600c:6287:b0:4bc:c059:a342 with SMTP id 5b1f17b1804b1-4bdcf891a69mr516271415e9.9.1798894268218;
+        Sat, 02 Jan 2027 04:51:08 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm1096087385e9.4.2027.01.02.04.51.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -82,10 +82,11 @@ Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: Darren Horrocks <killallthehumans@gmail.com>,
+	Corentin Labbe <clabbe.montjoie@gmail.com>,
 	linux-hwmon@vger.kernel.org
-Subject: [PATCH v2 3/9] hwmon: (sht21) Convert to hwmon_device_register_with_info()
-Date: Sat,  2 Jan 2027 12:50:58 +0000
-Message-ID: <20270102125104.2102959-4-killallthehumans@gmail.com>
+Subject: [PATCH v2 4/9] hwmon: (adm1029) Convert to hwmon_device_register_with_info()
+Date: Sat,  2 Jan 2027 12:50:59 +0000
+Message-ID: <20270102125104.2102959-5-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102125104.2102959-1-killallthehumans@gmail.com>
 References: <20270102125104.2102959-1-killallthehumans@gmail.com>
@@ -100,249 +101,389 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register temp1_input and humidity1_input through the
+Register the temperature and fan attributes through the
 hwmon_device_register_with_info() API instead of the driver's own sysfs
-attributes. The eic attribute is not a standard hwmon attribute, so keep
-it and pass it as an extra group.
+attributes.
 
-The hwmon core serializes the read callback, which covers the
-measurement cache update that the driver's own mutex protected. eic does
-not go through the callbacks, so take the hwmon core's lock there with
-guard(hwmon_lock) and drop the mutex.
+The hwmon core serializes the read and write callbacks, which covers
+what the driver's own mutex protected, so drop the mutex.
 
-The attribute names, permissions and values do not change.
+The attribute names, permissions and values do not change. A failed
+write of fan1_div or fan2_div now returns the I2C error instead of being
+ignored, and no longer changes the cached value.
 
 Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
 ---
 
 Notes:
-    No changes in v2.
+    Changes in v2:
+    - Update the cached divider only after the write succeeded.
     
-    Not tested on real hardware, I don't have an SHT21.
+    Not tested on real hardware, I don't have an ADM1029.
     
     Tested in QEMU with i2c-stub:
     
-    - module-test.sh sht21 passes before and after this patch. I extended
-      its existing script, which failed because it did not expect eic:
+    - module-test.sh adm1029 passes before and after this patch. I ported
+      its existing script to the common.sh helpers and extended it:
       https://github.com/groeck/module-tests/pull/4
     
-    - I also dumped every attribute before and after the patch. The results
-      are identical.
+    - I also dumped every attribute before and after the patch and wrote a
+      set of values to each writable one. The results are identical.
     
-    - i2c-stub does not support plain I2C transfers, so I tested eic with a
-      test build that answers them with fixed data. The results are
-      identical.
+    - I made the I2C writes fail in a test build. The write returns the
+      error and the value read back does not change.
 
- drivers/hwmon/sht21.c | 124 ++++++++++++++++++------------------------
- 1 file changed, 53 insertions(+), 71 deletions(-)
+ drivers/hwmon/adm1029.c | 261 ++++++++++++++++++++--------------------
+ 1 file changed, 128 insertions(+), 133 deletions(-)
 
-diff --git a/drivers/hwmon/sht21.c b/drivers/hwmon/sht21.c
-index 02a4cb3686..e8d57ded77 100644
---- a/drivers/hwmon/sht21.c
-+++ b/drivers/hwmon/sht21.c
-@@ -11,9 +11,7 @@
+diff --git a/drivers/hwmon/adm1029.c b/drivers/hwmon/adm1029.c
+index cf4ec1dc9d..3d6883aab8 100644
+--- a/drivers/hwmon/adm1029.c
++++ b/drivers/hwmon/adm1029.c
+@@ -17,10 +17,8 @@
  #include <linux/slab.h>
+ #include <linux/jiffies.h>
  #include <linux/i2c.h>
- #include <linux/hwmon.h>
 -#include <linux/hwmon-sysfs.h>
+ #include <linux/hwmon.h>
  #include <linux/err.h>
 -#include <linux/mutex.h>
- #include <linux/device.h>
- #include <linux/ktime.h>
  
-@@ -28,7 +26,6 @@
- /**
-  * struct sht21 - SHT21 device specific data
-  * @client: I2C client device
-- * @lock: mutex to protect measurement values
-  * @last_update: time of last update
-  * @temperature: cached temperature measurement value
-  * @humidity: cached humidity measurement value
-@@ -37,7 +34,6 @@
-  */
- struct sht21 {
+ /*
+  * Addresses to scan
+@@ -98,7 +96,6 @@ static const u8 ADM1029_REG_FAN_DIV[] = {
+ 
+ struct adm1029_data {
  	struct i2c_client *client;
--	struct mutex lock;
- 	ktime_t last_update;
- 	int temperature;
- 	int humidity;
-@@ -77,84 +73,58 @@ static inline int sht21_rh_ticks_to_per_cent_mille(int ticks)
+-	struct mutex update_lock; /* protect register access */
+ 	bool valid;		/* false until following fields are valid */
+ 	u64 last_updated;	/* in jiffies */
  
- /**
-  * sht21_update_measurements() - get updated measurements from device
-- * @dev: device
-+ * @sht21: SHT21 device specific data
-  *
-  * Returns 0 on success, else negative errno.
+@@ -111,113 +108,104 @@ struct adm1029_data {
+ /*
+  * function that update the status of the chips (temperature for example)
   */
--static int sht21_update_measurements(struct device *dev)
-+static int sht21_update_measurements(struct sht21 *sht21)
+-static struct adm1029_data *adm1029_update_device(struct device *dev)
++static void adm1029_update_device(struct adm1029_data *data)
  {
--	int ret = 0;
--	struct sht21 *sht21 = dev_get_drvdata(dev);
- 	struct i2c_client *client = sht21->client;
-+	int ret;
+-	struct adm1029_data *data = dev_get_drvdata(dev);
+ 	struct i2c_client *client = data->client;
++	int nr;
  
--	mutex_lock(&sht21->lock);
+-	mutex_lock(&data->update_lock);
  	/*
- 	 * Data sheet 2.4:
- 	 * SHT2x should not be active for more than 10% of the time - e.g.
- 	 * maximum two measurements per second at 12bit accuracy shall be made.
+ 	 * Use the "cache" Luke, don't recheck values
+ 	 * if there are already checked not a long time later
  	 */
--	if (!sht21->valid ||
--	    ktime_after(ktime_get(), ktime_add_ms(sht21->last_update, 500))) {
--		ret = i2c_smbus_read_word_swapped(client,
--						  SHT21_TRIG_T_MEASUREMENT_HM);
--		if (ret < 0)
--			goto out;
--		sht21->temperature = sht21_temp_ticks_to_millicelsius(ret);
--		ret = i2c_smbus_read_word_swapped(client,
--						  SHT21_TRIG_RH_MEASUREMENT_HM);
--		if (ret < 0)
--			goto out;
--		sht21->humidity = sht21_rh_ticks_to_per_cent_mille(ret);
--		sht21->last_update = ktime_get();
--		sht21->valid = true;
--	}
--out:
--	mutex_unlock(&sht21->lock);
-+	if (sht21->valid &&
-+	    !ktime_after(ktime_get(), ktime_add_ms(sht21->last_update, 500)))
-+		return 0;
+-	if (time_after64(get_jiffies_64(), data->last_updated + HZ * 2) ||
+-	    !data->valid) {
+-		int nr;
+-
+-		dev_dbg(&client->dev, "Updating adm1029 data\n");
++	if (data->valid &&
++	    !time_after64(get_jiffies_64(), data->last_updated + HZ * 2))
++		return;
  
--	return ret >= 0 ? 0 : ret;
--}
+-		for (nr = 0; nr < ARRAY_SIZE(ADM1029_REG_TEMP); nr++) {
+-			data->temp[nr] =
+-			    i2c_smbus_read_byte_data(client,
+-						     ADM1029_REG_TEMP[nr]);
+-		}
+-		for (nr = 0; nr < ARRAY_SIZE(ADM1029_REG_FAN); nr++) {
+-			data->fan[nr] =
+-			    i2c_smbus_read_byte_data(client,
+-						     ADM1029_REG_FAN[nr]);
+-		}
+-		for (nr = 0; nr < ARRAY_SIZE(ADM1029_REG_FAN_DIV); nr++) {
+-			data->fan_div[nr] =
+-			    i2c_smbus_read_byte_data(client,
+-						     ADM1029_REG_FAN_DIV[nr]);
+-		}
++	dev_dbg(&client->dev, "Updating adm1029 data\n");
+ 
+-		data->last_updated = get_jiffies_64();
+-		data->valid = true;
++	for (nr = 0; nr < ARRAY_SIZE(ADM1029_REG_TEMP); nr++) {
++		data->temp[nr] =
++		    i2c_smbus_read_byte_data(client, ADM1029_REG_TEMP[nr]);
++	}
++	for (nr = 0; nr < ARRAY_SIZE(ADM1029_REG_FAN); nr++) {
++		data->fan[nr] =
++		    i2c_smbus_read_byte_data(client, ADM1029_REG_FAN[nr]);
++	}
++	for (nr = 0; nr < ARRAY_SIZE(ADM1029_REG_FAN_DIV); nr++) {
++		data->fan_div[nr] =
++		    i2c_smbus_read_byte_data(client, ADM1029_REG_FAN_DIV[nr]);
+ 	}
+ 
+-	mutex_unlock(&data->update_lock);
 -
--/**
-- * sht21_temperature_show() - show temperature measurement value in sysfs
-- * @dev: device
-- * @attr: device attribute
-- * @buf: sysfs buffer (PAGE_SIZE) where measurement values are written to
-- *
-- * Will be called on read access to temp1_input sysfs attribute.
-- * Returns number of bytes written into buffer, negative errno on error.
-- */
--static ssize_t sht21_temperature_show(struct device *dev,
--				      struct device_attribute *attr,
--				      char *buf)
--{
--	struct sht21 *sht21 = dev_get_drvdata(dev);
--	int ret;
--
--	ret = sht21_update_measurements(dev);
-+	ret = i2c_smbus_read_word_swapped(client, SHT21_TRIG_T_MEASUREMENT_HM);
-+	if (ret < 0)
-+		return ret;
-+	sht21->temperature = sht21_temp_ticks_to_millicelsius(ret);
-+	ret = i2c_smbus_read_word_swapped(client, SHT21_TRIG_RH_MEASUREMENT_HM);
- 	if (ret < 0)
- 		return ret;
--	return sprintf(buf, "%d\n", sht21->temperature);
-+	sht21->humidity = sht21_rh_ticks_to_per_cent_mille(ret);
-+	sht21->last_update = ktime_get();
-+	sht21->valid = true;
-+
-+	return 0;
+-	return data;
++	data->last_updated = get_jiffies_64();
++	data->valid = true;
  }
  
--/**
-- * sht21_humidity_show() - show humidity measurement value in sysfs
-- * @dev: device
-- * @attr: device attribute
-- * @buf: sysfs buffer (PAGE_SIZE) where measurement values are written to
-- *
-- * Will be called on read access to humidity1_input sysfs attribute.
-- * Returns number of bytes written into buffer, negative errno on error.
+-/*
+- * Sysfs stuff
 - */
--static ssize_t sht21_humidity_show(struct device *dev,
--				   struct device_attribute *attr, char *buf)
-+static int sht21_read(struct device *dev, enum hwmon_sensor_types type,
-+		      u32 attr, int channel, long *val)
+-
+-static ssize_t
+-temp_show(struct device *dev, struct device_attribute *devattr, char *buf)
++static u16 adm1029_fan_from_reg(u8 reg, u8 div)
  {
- 	struct sht21 *sht21 = dev_get_drvdata(dev);
- 	int ret;
+-	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+-	struct adm1029_data *data = adm1029_update_device(dev);
++	if (reg == 0 || (div & 0xC0) == 0 || reg == 255)
++		return 0;
  
--	ret = sht21_update_measurements(dev);
-+	ret = sht21_update_measurements(sht21);
- 	if (ret < 0)
- 		return ret;
--	return sprintf(buf, "%d\n", sht21->humidity);
+-	return sprintf(buf, "%d\n", TEMP_FROM_REG(data->temp[attr->index]));
++	return 1880 * 120 / DIV_FROM_REG(div) / reg;
+ }
+ 
+-static ssize_t
+-fan_show(struct device *dev, struct device_attribute *devattr, char *buf)
++static int adm1029_read(struct device *dev, enum hwmon_sensor_types type,
++			u32 attr, int channel, long *val)
+ {
+-	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+-	struct adm1029_data *data = adm1029_update_device(dev);
+-	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
+-	int div = attr->index % ARRAY_SIZE(data->fan_div);
+-	u16 val;
+-
+-	mutex_lock(&data->update_lock);
+-	if (data->fan[attr->index] == 0 ||
+-	    (data->fan_div[div] & 0xC0) == 0 ||
+-	    data->fan[attr->index] == 255) {
+-		mutex_unlock(&data->update_lock);
+-		return sprintf(buf, "0\n");
++	struct adm1029_data *data = dev_get_drvdata(dev);
++	u8 div;
++
++	adm1029_update_device(data);
 +
 +	switch (type) {
 +	case hwmon_temp:
-+		*val = sht21->temperature;
-+		return 0;
-+	case hwmon_humidity:
-+		*val = sht21->humidity;
-+		return 0;
++		/* data->temp[] has the inputs, then the maxima, then the minima */
++		switch (attr) {
++		case hwmon_temp_input:
++			*val = TEMP_FROM_REG(data->temp[channel]);
++			return 0;
++		case hwmon_temp_max:
++			*val = TEMP_FROM_REG(data->temp[channel + 3]);
++			return 0;
++		case hwmon_temp_min:
++			*val = TEMP_FROM_REG(data->temp[channel + 6]);
++			return 0;
++		default:
++			return -EOPNOTSUPP;
++		}
++	case hwmon_fan:
++		div = data->fan_div[channel];
++		/* data->fan[] has the inputs, then the minima */
++		switch (attr) {
++		case hwmon_fan_input:
++			*val = adm1029_fan_from_reg(data->fan[channel], div);
++			return 0;
++		case hwmon_fan_min:
++			*val = adm1029_fan_from_reg(data->fan[channel + 2], div);
++			return 0;
++		case hwmon_fan_div:
++			*val = (div & 0xC0) ? DIV_FROM_REG(div) : 0;
++			return 0;
++		default:
++			return -EOPNOTSUPP;
++		}
 +	default:
 +		return -EOPNOTSUPP;
+ 	}
+-
+-	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
+-	    / data->fan[attr->index];
+-	mutex_unlock(&data->update_lock);
+-	return sprintf(buf, "%d\n", val);
+-}
+-
+-static ssize_t
+-fan_div_show(struct device *dev, struct device_attribute *devattr, char *buf)
+-{
+-	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+-	struct adm1029_data *data = adm1029_update_device(dev);
+-
+-	if ((data->fan_div[attr->index] & 0xC0) == 0)
+-		return sprintf(buf, "0\n");
+-	return sprintf(buf, "%d\n", DIV_FROM_REG(data->fan_div[attr->index]));
+ }
+ 
+-static ssize_t fan_div_store(struct device *dev,
+-			     struct device_attribute *devattr,
+-			     const char *buf, size_t count)
++static int adm1029_write(struct device *dev, enum hwmon_sensor_types type,
++			 u32 attr, int channel, long val)
+ {
+ 	struct adm1029_data *data = dev_get_drvdata(dev);
+ 	struct i2c_client *client = data->client;
+-	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
++	int ret;
+ 	u8 reg;
+-	long val;
+-	int ret = kstrtol(buf, 10, &val);
+ 
+-	if (ret < 0)
+-		return ret;
+-
+-	mutex_lock(&data->update_lock);
++	if (type != hwmon_fan || attr != hwmon_fan_div)
++		return -EOPNOTSUPP;
+ 
+ 	/*Read actual config */
+-	reg = i2c_smbus_read_byte_data(client,
+-				       ADM1029_REG_FAN_DIV[attr->index]);
++	reg = i2c_smbus_read_byte_data(client, ADM1029_REG_FAN_DIV[channel]);
+ 
+ 	switch (val) {
+ 	case 1:
+@@ -230,7 +218,6 @@ static ssize_t fan_div_store(struct device *dev,
+ 		val = 3;
+ 		break;
+ 	default:
+-		mutex_unlock(&data->update_lock);
+ 		dev_err(&client->dev,
+ 			"fan_div value %ld not supported. Choose one of 1, 2 or 4!\n",
+ 			val);
+@@ -239,59 +226,67 @@ static ssize_t fan_div_store(struct device *dev,
+ 	/* Update the value */
+ 	reg = (reg & 0x3F) | (val << 6);
+ 
+-	/* Update the cache */
+-	data->fan_div[attr->index] = reg;
+-
+ 	/* Write value */
+-	i2c_smbus_write_byte_data(client,
+-				  ADM1029_REG_FAN_DIV[attr->index], reg);
+-	mutex_unlock(&data->update_lock);
++	ret = i2c_smbus_write_byte_data(client, ADM1029_REG_FAN_DIV[channel],
++					reg);
++	if (ret < 0)
++		return ret;
++
++	/* Update the cache */
++	data->fan_div[channel] = reg;
++	return 0;
++}
+ 
+-	return count;
++static umode_t adm1029_is_visible(const void *data,
++				  enum hwmon_sensor_types type,
++				  u32 attr, int channel)
++{
++	switch (type) {
++	case hwmon_temp:
++		switch (attr) {
++		case hwmon_temp_input:
++		case hwmon_temp_min:
++		case hwmon_temp_max:
++			return 0444;
++		default:
++			return 0;
++		}
++	case hwmon_fan:
++		switch (attr) {
++		case hwmon_fan_input:
++		case hwmon_fan_min:
++			return 0444;
++		case hwmon_fan_div:
++			return 0644;
++		default:
++			return 0;
++		}
++	default:
++		return 0;
 +	}
  }
  
- static ssize_t eic_read(struct sht21 *sht21)
-@@ -224,30 +194,42 @@ static ssize_t eic_show(struct device *dev,
- 	struct sht21 *sht21 = dev_get_drvdata(dev);
- 	int ret;
- 
-+	/* Not a hwmon core attribute, so take the core's lock here */
-+	guard(hwmon_lock)(dev);
-+
- 	ret = sizeof(sht21->eic) - 1;
--	mutex_lock(&sht21->lock);
- 	if (!sht21->eic[0])
- 		ret = eic_read(sht21);
- 	if (ret > 0)
- 		memcpy(buf, sht21->eic, ret);
--	mutex_unlock(&sht21->lock);
- 	return ret;
- }
- 
--/* sysfs attributes */
--static SENSOR_DEVICE_ATTR_RO(temp1_input, sht21_temperature, 0);
--static SENSOR_DEVICE_ATTR_RO(humidity1_input, sht21_humidity, 0);
- static DEVICE_ATTR_RO(eic);
- 
- static struct attribute *sht21_attrs[] = {
+-/* Access rights on sysfs. */
+-static SENSOR_DEVICE_ATTR_RO(temp1_input, temp, 0);
+-static SENSOR_DEVICE_ATTR_RO(temp2_input, temp, 1);
+-static SENSOR_DEVICE_ATTR_RO(temp3_input, temp, 2);
+-
+-static SENSOR_DEVICE_ATTR_RO(temp1_max, temp, 3);
+-static SENSOR_DEVICE_ATTR_RO(temp2_max, temp, 4);
+-static SENSOR_DEVICE_ATTR_RO(temp3_max, temp, 5);
+-
+-static SENSOR_DEVICE_ATTR_RO(temp1_min, temp, 6);
+-static SENSOR_DEVICE_ATTR_RO(temp2_min, temp, 7);
+-static SENSOR_DEVICE_ATTR_RO(temp3_min, temp, 8);
+-
+-static SENSOR_DEVICE_ATTR_RO(fan1_input, fan, 0);
+-static SENSOR_DEVICE_ATTR_RO(fan2_input, fan, 1);
+-
+-static SENSOR_DEVICE_ATTR_RO(fan1_min, fan, 2);
+-static SENSOR_DEVICE_ATTR_RO(fan2_min, fan, 3);
+-
+-static SENSOR_DEVICE_ATTR_RW(fan1_div, fan_div, 0);
+-static SENSOR_DEVICE_ATTR_RW(fan2_div, fan_div, 1);
+-
+-static struct attribute *adm1029_attrs[] = {
 -	&sensor_dev_attr_temp1_input.dev_attr.attr,
--	&sensor_dev_attr_humidity1_input.dev_attr.attr,
- 	&dev_attr_eic.attr,
+-	&sensor_dev_attr_temp1_min.dev_attr.attr,
+-	&sensor_dev_attr_temp1_max.dev_attr.attr,
+-	&sensor_dev_attr_temp2_input.dev_attr.attr,
+-	&sensor_dev_attr_temp2_min.dev_attr.attr,
+-	&sensor_dev_attr_temp2_max.dev_attr.attr,
+-	&sensor_dev_attr_temp3_input.dev_attr.attr,
+-	&sensor_dev_attr_temp3_min.dev_attr.attr,
+-	&sensor_dev_attr_temp3_max.dev_attr.attr,
+-	&sensor_dev_attr_fan1_input.dev_attr.attr,
+-	&sensor_dev_attr_fan2_input.dev_attr.attr,
+-	&sensor_dev_attr_fan1_min.dev_attr.attr,
+-	&sensor_dev_attr_fan2_min.dev_attr.attr,
+-	&sensor_dev_attr_fan1_div.dev_attr.attr,
+-	&sensor_dev_attr_fan2_div.dev_attr.attr,
++static const struct hwmon_channel_info * const adm1029_info[] = {
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX),
++	HWMON_CHANNEL_INFO(fan,
++			   HWMON_F_INPUT | HWMON_F_MIN | HWMON_F_DIV,
++			   HWMON_F_INPUT | HWMON_F_MIN | HWMON_F_DIV),
  	NULL
  };
  
- ATTRIBUTE_GROUPS(sht21);
- 
-+static const struct hwmon_channel_info * const sht21_info[] = {
-+	HWMON_CHANNEL_INFO(temp, HWMON_T_INPUT),
-+	HWMON_CHANNEL_INFO(humidity, HWMON_H_INPUT),
-+	NULL
+-ATTRIBUTE_GROUPS(adm1029);
++static const struct hwmon_ops adm1029_hwmon_ops = {
++	.is_visible = adm1029_is_visible,
++	.read = adm1029_read,
++	.write = adm1029_write,
 +};
 +
-+static const struct hwmon_ops sht21_hwmon_ops = {
-+	.visible = 0444,
-+	.read = sht21_read,
++static const struct hwmon_chip_info adm1029_chip_info = {
++	.ops = &adm1029_hwmon_ops,
++	.info = adm1029_info,
 +};
-+
-+static const struct hwmon_chip_info sht21_chip_info = {
-+	.ops = &sht21_hwmon_ops,
-+	.info = sht21_info,
-+};
-+
- static int sht21_probe(struct i2c_client *client)
- {
- 	struct device *dev = &client->dev;
-@@ -267,10 +249,10 @@ static int sht21_probe(struct i2c_client *client)
  
- 	sht21->client = client;
+ /*
+  * Real code
+@@ -369,7 +364,6 @@ static int adm1029_probe(struct i2c_client *client)
+ 		return -ENOMEM;
  
--	mutex_init(&sht21->lock);
--
+ 	data->client = client;
+-	mutex_init(&data->update_lock);
+ 
+ 	/*
+ 	 * Initialize the ADM1029 chip
+@@ -378,9 +372,10 @@ static int adm1029_probe(struct i2c_client *client)
+ 	if (adm1029_init_client(client) == 0)
+ 		return -ENODEV;
+ 
 -	hwmon_dev = devm_hwmon_device_register_with_groups(dev, client->name,
--							   sht21, sht21_groups);
+-							   data,
+-							   adm1029_groups);
 +	hwmon_dev = devm_hwmon_device_register_with_info(dev, client->name,
-+							 sht21,
-+							 &sht21_chip_info,
-+							 sht21_groups);
++							 data,
++							 &adm1029_chip_info,
++							 NULL);
  	return PTR_ERR_OR_ZERO(hwmon_dev);
  }
  
