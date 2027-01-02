@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894272;
-	b=phl5uLFBc9JyFi7B7DWcaZ2fl8Lcmf8sKoiFKN5lfnpgzf8lRwKfwC9Px/FCMsIq5Sra
-	 s+UVdhmEnVS951cukhhUwTd+agfO7FfldNDDoRZ2oPkPiMqEIJLYCy5Ko/sYp3YM0QCFl
-	 rAEbxfSVU1o1qcrdzI9Ke1q9/6Gas4tlb87T7FMs/oN+fKmnfCnu9nN2AuK5VPjpsi12p
-	 MKrLn93Je5ZXFXZVvkCPxZeHRvvXM5yAemlY/KR6aGEtpaYGVddD2ZRHlQP1CVy5lFKWx
-	 JKYunCm1dWKtQ3ViSOY3I+zKuqMPuwmgQQDjtiYC21ono3YdF8Ej0RnPvkrLiXQgAtg==
+	t=1798894273;
+	b=FdcAIldKd8iCTP+ntTIt5rxNAjfjJtk2Ivdn3fSr/5Xdn7tfi5xBDiU3Yd8LIxVdcFED
+	 0lmIXROY2f5azysOW/hn0Mbs3WKKqzS3GmWejqj0ka6tM0ik/tRwJ+9K/6qCZw7Itr9Ux
+	 NfZ+dj3zYf4SNFRN0JwjDEpc4uk073qE53nBzb/lLoDCCkifWalBCIzJOqfwySW4AlKAN
+	 DzcqxK1EgKLG95eeeM+WxpwjcjAQZOGKqwDX1qPIzFSKBJNlDNIXLG3/YPxcXr8CuTG/a
+	 r3BlSU4byp7vGMbQ/VQJZtGWP2RmhYvWEAPEa+zTOPRAqQn5/lKb7zFBNI89VOlOBtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894273;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EGr6FS58WEoSzJ140pyw4DpnyxMez0eRerqvbMUSYBU=;
-	b=eoV3tWgAVPHu0E/fuaay3x8oHM/CW3C7/0IgLUex22+o4MwQ+E2sRqOudmENt1//c45r
-	 GiJ/1YnO/rKLUWI0QY+gpZ2Xwm2kjqdw146Gpl2L6EPcBrM4Cb/DRQVHDjLoBpRaSup75
-	 O9Rjo1WYjVNyDVhmDVUS8mAZhbfZLQvhnfT/jQXCwzmKYH0uwF+mKF32mQv6p/yWqrOLA
-	 wId8JBJIDvTbRvQylke2S2V0uVhAqOUvfRxh8L1faXTTJjwAjSqoHDkOhfH0AjAOks03F
-	 RsitYEgjiTHlo7V681FuahHGPzNjI0FG6v4CoNo5fv03P2DgfBe6KePIWoTO48GuDaQ==
+	bh=5cGODDUx53HYXKCWfwfaJFtKBm09Z/H6OjBYj8nrb8I=;
+	b=moGCWhnTuf+NW0AE4BnY3UL1XWDOsssenhLwjcfScXxIcmznQSsumIWrbPXt0hzpMkWN
+	 IbV0Ic0CmEjItboxCZ6OzxqjwRDnw6juuF3q3zlLb6rSZnNFxTUtgyV9eBePOrQ16i24y
+	 g3K3AUBr7zKdQ57dtOu2w+Py8szn63rkArjnFUSN15Ga6D+cI9yCwkCI5y4T1MrAe76CO
+	 NV894Jkz0OdsKWYt0FLgbnaQp4syeOV0IJ43x6BotkqS50ZwNssOTUNvzlEi9DzCghYBr
+	 1hs396RFWIyJ0T9lK/ahJkFxpxVI7fQ104ZMbVSZnmkN8Xp4nIpSS6ujD7TloookLHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PIdnOo3N;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6jXRCoK;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8470606A686
-	for <linux-hwmon@vger.kernel.org>; Sat,  2 Jan 2027 12:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8470606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E52E606A686
+	for <linux-hwmon@vger.kernel.org>; Sat,  2 Jan 2027 12:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E52E606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PIdnOo3N
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bf4602d727so19810865e9.0
-        for <linux-hwmon@vger.kernel.org>; Sat, 02 Jan 2027 04:51:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6jXRCoK
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so15012805e9.3
+        for <linux-hwmon@vger.kernel.org>; Sat, 02 Jan 2027 04:51:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798894270; x=1799499070; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798894271; x=1799499071; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EGr6FS58WEoSzJ140pyw4DpnyxMez0eRerqvbMUSYBU=;
-        b=PIdnOo3NqqgzFUJu1rjNx7JigwcW7SobGo+UyOM8PLj+voEQRF+w7T2NwWuo9EElnQ
-         cDXsXC0YIqqWDEsugeFyr7CVtJRWn1RXhalmuXmvjdmCeJqgC9PD8rXGf2h6b0OrtPvR
-         dxiBj6Bw39ZnhH3pKV/+s1uC66QkklJG/bwWuTIRmeAeM3qoE+j4BhcYyOVZ+7VDXeuT
-         IfYILvM6q9bpmmitGkD/AIr2gYma5g+8As16pFLI3OP3aXRaf9TwebA2CEniMH/DLxH2
-         rCKKe5XBqC8y+o4OzZ5SPaB5lWiLlWFVJmezInKrm3rEbToz5tpWLJxniuz++Ohtl1qv
-         7z5Q==
+        bh=5cGODDUx53HYXKCWfwfaJFtKBm09Z/H6OjBYj8nrb8I=;
+        b=u6jXRCoKyzXflAiOclqavboY7N0yZdR+u4o0D2OFTxlcbVRNS9aYFwS2oAweyy9fKm
+         M+j0fTVdmtNkLTxYD1c7sMKW/uz+4Hwxb/tQulv9EiSLrWaU/lFdD40MCk4+bIqhBt3t
+         O8jjw0zc1yLX3GTLAwXxCgQC6eX+ldsdw1mSt6HdtKN9crf+msMOj8yJG/V0CD5k6tKz
+         bzOAp7tRSqNAXlrQI0YUXexo8h3zusocNcGmkRUDnA+DzS20yXCALaDQSyHfaWtaGQaK
+         1Pev3mttdub7EH1pulfQBxaUPcmEVqi29PE4uCYMDAiZWxPLxKVCBmI2ULfJeMXeTVS6
+         RJxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798894270; x=1799499070;
+        d=1e100.net; s=20260707; t=1798894271; x=1799499071;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EGr6FS58WEoSzJ140pyw4DpnyxMez0eRerqvbMUSYBU=;
-        b=kRCLuegkzWx5JPSNCujAgmFojb0waIf/kk04OlYR3VgJyXphKDQ3FlTSgYUZpATjXz
-         TI3WxiBrkUtbQISlTUWhTbQJ9bZ+yig3L/DqDK7z1mJXMBUeaC8RGTizvX7kzxpOOuPj
-         Gm8l2SGXjRkJnYEnO6Eg6sPu0/nW6RZGa8+5z7lSHw84hVu8lZn6INW2x+/dfBv88lmx
-         Kcil5rikSiUck+h8yBDjd28gCiNb/sCw8Q/l79vR3pIsizwNBiZKa7oew8Bdo2L2+PFP
-         DK8v+pHqBPOKa8JKfXZ+MQVqbfX0IbfnfXvL8nt/KZr4hRY4CVFrwJqcPPIJBsRipoyH
-         6ayg==
-X-Forwarded-Encrypted: i=1; AL+hErEFUbGR60Nzvxefoh5xQKxpt23qGK1etpr8mvgtiT6YnTlg+CFPETl7AfV4DZWHRZszTaQQoNXfIXEVtg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfkY33+FZeTn9MqXdGt8sr4Q5z7Tu6qg1wQ+irDAKI8uxkA2ai
-	Rbg8gMjjL1vcq1Rar3XyDxHlNdHsCSHzsWMNSuewAegJ+9CLdzPUqs94
-X-Gm-Gg: AZFdTZetgqfclq/5pbf0JQ4X3vBD1LF/QctkFzrfTqyCypFqdwLlaDjARXlAuFGDEaQ
-	8mHo1dbGGfWWF42KIvArxPifhDrcVWaW0VRKXzflaggyZjGeIy6GP2JticvC3q4ZFsedCy8959p
-	GCwvTZDiZwN1SfFEUfU4Ujf+EOFaxI9MRiOJTVKJb1/jlUgocyw+wgxG9wwSBX3y238snDf8qmb
-	VOXIZ2bk0weeKe9WQwCZhVFj8vGPxXfLpQAXfHpmA2UIRfTrcwSMkvqqnMyeyjdeayj2wEOenb2
-	A2oRmTAYBviBvcUiGf+0qC3Q5uIkN+Q0P6xkitf/qcV/2qdLXfMGmElef63hqWKfHuXDW6PIxV0
-	WNRZApBrmIqwGi757lcyMqrgNexdc6msrC5/TM2pUjr6NXB7dnddjB60UxcBVQigkCWzFwF9FmO
-	tKEjdo8MFPHyvj4+kGXni3Vph18oY9VxLN1NZ+36AI08wG7mtd5zDv7fbVE6FIpoS+iLNMPTJfF
-	DrOsWwmFd5gEGkuw5ttBRqp+7krKYcZIHqYIm8sMcssdQgPgvqhT9mQOl7h4HLtAWZ3zmsLgxq9
-	bU2lNSosb30pUa3WMFh2GLvkNPvw1FaHuUhsFYrwO6ZarOtBMKInA/qfKAgjfc1o7PcHG7SRaMx
-	60XrFGD95qgTPDO5Ck//tyQ7CrBBuFL8=
-X-Received: by 2002:a05:600c:474e:b0:4bd:b51c:44e1 with SMTP id 5b1f17b1804b1-4bdcf8d0f7emr549608195e9.22.1798894270071;
-        Sat, 02 Jan 2027 04:51:10 -0800 (PST)
+        bh=5cGODDUx53HYXKCWfwfaJFtKBm09Z/H6OjBYj8nrb8I=;
+        b=BtT6UZd2EYEPV6khOarcAMJYAuLE6Q4jTbyTWDKbrkJEQ+scTp1+HwhCktyUd6rc+G
+         lP82KZAC7FWWIJbKEXag55dvBJ5E0UYODheJPluOxCeDz2Hm9yO6xhEgrKRGkC5DoGRG
+         SotGgKwWg9w8m/CokHWEb7Wupl2dMtlO9JH+72hcdhMulfAswFtLA6ksILsNM7ydieUI
+         yy68wIMkp5L0iZLTH9VvMx8K4rXWgBj156Foyd0mW2OkXI3ZLFEdXhSlig0nxdkOD8Bq
+         9z+Hj+c5tIptvNfwPLCyjulFQ3JsRrF2Q4Ubgwm+3jdyaYQPhYJ0n3fqjYvJrxIbZ0uO
+         19Ag==
+X-Forwarded-Encrypted: i=1; AL+hErFJQeBEMgVuhu/9VF7eqanzKCxPUJz4nv9f+qmQ+L7SbXIce5KOb4gD3BhKmpc4u8GK4SDJt/U8DbLTrQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZfpGbaOSRDgCEN/CNjIP60BWuit7ZgVJiwLiQtDDhqxRnbCJV
+	XkNTQc6xtciJoNYJgyA3rWck134XO7up05YpZk/mijgzH3rRX0gPWZ0C6uRRf7At
+X-Gm-Gg: AZFdTZcCWLWtDRguygby7uUl9BpXClhqRjpPuUQXzv+fzYeCiY8PiRkjEs34Qv2OnNP
+	EWO2VJ32dSVT6OXxpoVPv64W0RjopKkY9+Y6LSr43DpE+8VKtQMDTF0GNqbHlYqiDnxUjnmuYjf
+	T3bcUfG8lXxLuvsuFgK/DebK3rvkWrRoZxLMXZO8luyJpe39yTtR8I49az48rB6zr3Ep5nVcqix
+	EwEtw46++VpXnawOAWXQmNGeBmlnJKfquhm0wLS6ELnSo5FYxBH3TE/D4XTKxwxL/BPa79bkZ1B
+	1uqBlSA4OSiQRtMC0hZkHZ0iAjF3OVAUaCyDyDTQMaBmHPn+peanPNQbCnuevFACPLHLP1XuspM
+	3ZEDZ8BHDeQpI8qLL6IEuwc0dWIfVaaCRV2U8ZerdGyyHwlntxQR6O5byD/7sysRpo+922iopUQ
+	FfbcdKREX96R9lyxIiyM4+IsGy/F9KyJjb0yJbdBAck+KoM/D9Ch4Vw1DAHQmMiVq37AS6q3WVN
+	FbYrMC7f4ztGpf/RR2iNNH+FjfMl61vX/WmtuWfjvatRzfwHgQyUJ6TOP1S1Cl+lFPWPvnGOrvZ
+	zItjLUGp06Ktu4VOFu2hvy+Jt1T6eN/A76EU5h2IXiWguixbGC8XTBsD0wN9iF3964h9I7bJaUZ
+	HoiVElAX9OuI233B0RdRxDZfTjVmgloiZ
+X-Received: by 2002:a05:600c:8b41:b0:4bf:379e:e89b with SMTP id 5b1f17b1804b1-4bf379eeb06mr286396575e9.12.1798894271241;
+        Sat, 02 Jan 2027 04:51:11 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm1096087385e9.4.2027.01.02.04.51.09
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm1096087385e9.4.2027.01.02.04.51.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 04:51:09 -0800 (PST)
+        Sat, 02 Jan 2027 04:51:10 -0800 (PST)
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: Darren Horrocks <killallthehumans@gmail.com>,
 	linux-hwmon@vger.kernel.org
-Subject: [PATCH v2 7/9] hwmon: (ltc2945) Convert to hwmon_device_register_with_info()
-Date: Sat,  2 Jan 2027 12:51:02 +0000
-Message-ID: <20270102125104.2102959-8-killallthehumans@gmail.com>
+Subject: [PATCH v2 9/9] hwmon: (stts751) Convert to hwmon_device_register_with_info()
+Date: Sat,  2 Jan 2027 12:51:04 +0000
+Message-ID: <20270102125104.2102959-10-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102125104.2102959-1-killallthehumans@gmail.com>
 References: <20270102125104.2102959-1-killallthehumans@gmail.com>
@@ -100,509 +100,549 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register the voltage, current and power attributes through the
+Register the temperature attributes and update_interval through the
 hwmon_device_register_with_info() API instead of the driver's own sysfs
 attributes.
 
-The attribute names, permissions and values do not change on 64-bit
-systems. The callbacks pass values as long, so on 32-bit systems a power
-reading above LONG_MAX (2147 W) is now reported as LONG_MAX.
+The hwmon core serializes the read and write callbacks, which covers
+what the driver's own mutex protected. The SMBus alert handler does not
+go through the hwmon core, so take its lock there with guard(hwmon_lock)
+and drop the mutex. The I2C core calls the handler with the device lock
+held and only while the driver is bound, so the hwmon device exists
+whenever it runs.
 
-The hwmon core parses values with kstrtol(), where the limits were
-parsed with kstrtouint() and the reset_history attributes with
-kstrtoul(). Negative values are still rejected with -EINVAL, and limits
-above UINT_MAX with -ERANGE. On 32-bit systems, limits above LONG_MAX
-now return -ERANGE too, so power limits above 2147 W can no longer be
-set there. Writes of LONG_MAX + 1 to ULONG_MAX to reset_history now
-return -ERANGE instead of -EINVAL.
+The attribute names, permissions and values do not change. The driver
+returned -EINVAL for every parse error. The hwmon core returns -ERANGE
+for values that do not fit into a long. This includes update_interval
+values from LONG_MAX + 1 to ULONG_MAX, which were accepted before.
 
 Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
 ---
 
 Notes:
-    Changes in v2:
-    - Reject limits above UINT_MAX with -ERANGE, like before the conversion.
-      v1 set power limits above 4295 W to 4295 W (Sashiko).
-    - Mention in the commit message that limits above LONG_MAX can no longer
-      be set on 32-bit systems (Sashiko).
+    No changes in v2.
     
-    Not tested on real hardware, I don't have an LTC2945.
+    Not tested on real hardware, I don't have an STTS751.
     
     Tested in QEMU with i2c-stub:
     
-    - module-test.sh ltc2945 passes before and after this patch. I wrote a
+    - module-test.sh stts751 passes before and after this patch. I wrote a
       script for it:
       https://github.com/groeck/module-tests/pull/4
     
     - I also dumped every attribute before and after the patch and wrote a
       set of values to each writable one. The only differences are writes
-      above LONG_MAX to reset_history, which now return -ERANGE as described
-      above. The alarm clearing and the registers after a history reset are
-      identical too. This was on a 64-bit system; for 32-bit I only tested
-      that the driver builds.
+      above LONG_MAX, which now return -ERANGE as described above.
+    
+    - i2c-stub cannot raise an SMBus alert, so I called the alert handler
+      from a test build. The alarms and log messages are identical.
 
- drivers/hwmon/ltc2945.c | 388 +++++++++++++++++++++++++---------------
- 1 file changed, 242 insertions(+), 146 deletions(-)
+ drivers/hwmon/stts751.c | 343 +++++++++++++++++-----------------------
+ 1 file changed, 147 insertions(+), 196 deletions(-)
 
-diff --git a/drivers/hwmon/ltc2945.c b/drivers/hwmon/ltc2945.c
-index 6ba07a34dd..869787501e 100644
---- a/drivers/hwmon/ltc2945.c
-+++ b/drivers/hwmon/ltc2945.c
-@@ -10,8 +10,9 @@
+diff --git a/drivers/hwmon/stts751.c b/drivers/hwmon/stts751.c
+index 7055102750..74b09f61ea 100644
+--- a/drivers/hwmon/stts751.c
++++ b/drivers/hwmon/stts751.c
+@@ -14,13 +14,11 @@
+ #include <linux/bitops.h>
  #include <linux/err.h>
- #include <linux/slab.h>
- #include <linux/i2c.h>
-+#include <linux/limits.h>
-+#include <linux/minmax.h>
  #include <linux/hwmon.h>
 -#include <linux/hwmon-sysfs.h>
- #include <linux/jiffies.h>
- #include <linux/regmap.h>
+ #include <linux/i2c.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+ #include <linux/ktime.h>
+ #include <linux/module.h>
+-#include <linux/mutex.h>
+ #include <linux/property.h>
+ #include <linux/slab.h>
+ #include <linux/sysfs.h>
+@@ -85,7 +83,6 @@ MODULE_DEVICE_TABLE(of, stts751_of_match);
+ struct stts751_priv {
+ 	struct device *dev;
+ 	struct i2c_client *client;
+-	struct mutex access_lock;
+ 	u8 interval;
+ 	int res;
+ 	int event_max, event_min;
+@@ -317,7 +314,8 @@ static void stts751_alert(struct i2c_client *client,
  
-@@ -239,35 +240,167 @@ static long long ltc2945_val_to_reg(struct device *dev, u8 reg,
- 	return val;
+ 	dev_dbg(&client->dev, "alert!");
+ 
+-	mutex_lock(&priv->access_lock);
++	guard(hwmon_lock)(priv->dev);
++
+ 	ret = stts751_update_alert(priv);
+ 	if (ret < 0) {
+ 		/* default to worst case */
+@@ -348,8 +346,6 @@ static void stts751_alert(struct i2c_client *client,
+ 
+ 	if (priv->min_alert || priv->max_alert)
+ 		kobject_uevent(&priv->dev->kobj, KOBJ_CHANGE);
+-
+-	mutex_unlock(&priv->access_lock);
  }
  
--static ssize_t ltc2945_value_show(struct device *dev,
--				  struct device_attribute *da, char *buf)
-+/*
-+ * Return the register for an attribute. For reset_history attributes, this is
-+ * the register holding the minimum.
-+ */
-+static int ltc2945_in_reg(u32 attr, int channel)
-+{
-+	bool vin = channel == 1;	/* in1 is VIN, in2 is ADIN */
-+
-+	switch (attr) {
-+	case hwmon_in_input:
-+		return vin ? LTC2945_VIN_H : LTC2945_ADIN_H;
-+	case hwmon_in_min:
-+		return vin ? LTC2945_MIN_VIN_THRES_H : LTC2945_MIN_ADIN_THRES_H;
-+	case hwmon_in_max:
-+		return vin ? LTC2945_MAX_VIN_THRES_H : LTC2945_MAX_ADIN_THRES_H;
-+	case hwmon_in_lowest:
-+	case hwmon_in_reset_history:
-+		return vin ? LTC2945_MIN_VIN_H : LTC2945_MIN_ADIN_H;
-+	case hwmon_in_highest:
-+		return vin ? LTC2945_MAX_VIN_H : LTC2945_MAX_ADIN_H;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static int ltc2945_curr_reg(u32 attr)
-+{
-+	switch (attr) {
-+	case hwmon_curr_input:
-+		return LTC2945_SENSE_H;
-+	case hwmon_curr_min:
-+		return LTC2945_MIN_SENSE_THRES_H;
-+	case hwmon_curr_max:
-+		return LTC2945_MAX_SENSE_THRES_H;
-+	case hwmon_curr_lowest:
-+	case hwmon_curr_reset_history:
-+		return LTC2945_MIN_SENSE_H;
-+	case hwmon_curr_highest:
-+		return LTC2945_MAX_SENSE_H;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static int ltc2945_power_reg(u32 attr)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
-+	switch (attr) {
-+	case hwmon_power_input:
-+		return LTC2945_POWER_H;
-+	case hwmon_power_min:
-+		return LTC2945_MIN_POWER_THRES_H;
-+	case hwmon_power_max:
-+		return LTC2945_MAX_POWER_THRES_H;
-+	case hwmon_power_input_lowest:
-+	case hwmon_power_reset_history:
-+		return LTC2945_MIN_POWER_H;
-+	case hwmon_power_input_highest:
-+		return LTC2945_MAX_POWER_H;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+static int ltc2945_get_reg(enum hwmon_sensor_types type, u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_in:
-+		return ltc2945_in_reg(attr, channel);
-+	case hwmon_curr:
-+		return ltc2945_curr_reg(attr);
-+	case hwmon_power:
-+		return ltc2945_power_reg(attr);
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
-+/* Return the fault register bit for an alarm attribute, 0 for all others */
-+static unsigned int ltc2945_fault_bit(enum hwmon_sensor_types type, u32 attr,
-+				      int channel)
-+{
-+	switch (type) {
-+	case hwmon_in:
-+		if (attr == hwmon_in_min_alarm)
-+			return channel == 1 ? FAULT_VIN_UV : FAULT_ADIN_UV;
-+		if (attr == hwmon_in_max_alarm)
-+			return channel == 1 ? FAULT_VIN_OV : FAULT_ADIN_OV;
-+		return 0;
-+	case hwmon_curr:
-+		if (attr == hwmon_curr_min_alarm)
-+			return FAULT_SENSE_UV;
-+		if (attr == hwmon_curr_max_alarm)
-+			return FAULT_SENSE_OV;
-+		return 0;
-+	case hwmon_power:
-+		if (attr == hwmon_power_min_alarm)
-+			return FAULT_POWER_UV;
-+		if (attr == hwmon_power_max_alarm)
-+			return FAULT_POWER_OV;
-+		return 0;
-+	default:
-+		return 0;
-+	}
-+}
-+
-+static int ltc2945_read_fault(struct regmap *regmap, unsigned int mask,
-+			      long *val)
-+{
-+	unsigned int fault;
-+	int ret;
-+
-+	ret = regmap_read(regmap, LTC2945_FAULT, &fault);
-+	if (ret < 0)
-+		return ret;
-+
-+	fault &= mask;
-+	if (fault)		/* Clear reported faults in chip register */
-+		regmap_update_bits(regmap, LTC2945_FAULT, mask, 0);
-+
-+	*val = !!fault;
-+	return 0;
-+}
-+
-+static int ltc2945_read(struct device *dev, enum hwmon_sensor_types type,
-+			u32 attr, int channel, long *val)
-+{
-+	struct ltc2945_data *data = dev_get_drvdata(dev);
-+	unsigned int mask;
- 	long long value;
-+	int reg;
- 
--	value = ltc2945_reg_to_val(dev, attr->index);
-+	mask = ltc2945_fault_bit(type, attr, channel);
-+	if (mask)
-+		return ltc2945_read_fault(data->regmap, mask, val);
-+
-+	reg = ltc2945_get_reg(type, attr, channel);
-+	if (reg < 0)
-+		return reg;
-+
-+	value = ltc2945_reg_to_val(dev, reg);
- 	if (value < 0)
- 		return value;
--	return sysfs_emit(buf, "%lld\n", value);
-+
-+	/* The power in uW may not fit into 32 bits */
-+	*val = min_t(long long, value, LONG_MAX);
-+	return 0;
+ static int stts751_update(struct stts751_priv *priv)
+@@ -374,79 +370,78 @@ static int stts751_update(struct stts751_priv *priv)
+ 	return 0;
  }
  
--static ssize_t ltc2945_value_store(struct device *dev,
--				   struct device_attribute *da,
--				   const char *buf, size_t count)
-+static int ltc2945_write_value(struct device *dev, u8 reg, long val)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
- 	struct ltc2945_data *data = dev_get_drvdata(dev);
- 	struct regmap *regmap = data->regmap;
--	u8 reg = attr->index;
--	unsigned int val;
- 	u8 regbuf[3];
- 	int num_regs;
- 	long long regval;
+-static ssize_t max_alarm_show(struct device *dev,
+-			      struct device_attribute *attr, char *buf)
+-{
 -	int ret;
- 
--	ret = kstrtouint(buf, 10, &val);
--	if (ret)
--		return ret;
-+	if (val < 0)
-+		return -EINVAL;
-+	/* ltc2945_val_to_reg() is limited to 32 bits */
-+	if (val > U32_MAX)
-+		return -ERANGE;
- 
- 	/* convert to register value, then clamp and write result */
- 	regval = ltc2945_val_to_reg(dev, reg, val);
-@@ -285,27 +418,18 @@ static ssize_t ltc2945_value_store(struct device *dev,
- 		regbuf[1] = regval & 0xff;
- 		num_regs = 2;
- 	}
--	ret = regmap_bulk_write(regmap, reg, regbuf, num_regs);
--	return ret < 0 ? ret : count;
-+	return regmap_bulk_write(regmap, reg, regbuf, num_regs);
- }
- 
--static ssize_t ltc2945_history_store(struct device *dev,
--				     struct device_attribute *da,
--				     const char *buf, size_t count)
-+static int ltc2945_reset_history(struct device *dev, u8 reg, long val)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
- 	struct ltc2945_data *data = dev_get_drvdata(dev);
- 	struct regmap *regmap = data->regmap;
--	u8 reg = attr->index;
- 	int num_regs = is_power_reg(reg) ? 3 : 2;
- 	u8 buf_min[3] = { 0xff, 0xff, 0xff };
- 	u8 buf_max[3] = { 0, 0, 0 };
--	unsigned long val;
- 	int ret;
- 
--	ret = kstrtoul(buf, 10, &val);
--	if (ret)
--		return ret;
- 	if (val != 1)
- 		return -EINVAL;
- 
-@@ -340,131 +464,102 @@ static ssize_t ltc2945_history_store(struct device *dev,
- 	/* Try resetting test mode even if there was an error */
- 	regmap_update_bits(regmap, LTC2945_CONTROL, CONTROL_TEST_MODE, 0);
- 
--	return ret ? : count;
-+	return ret;
- }
- 
--static ssize_t ltc2945_bool_show(struct device *dev,
--				 struct device_attribute *da, char *buf)
-+static int ltc2945_write(struct device *dev, enum hwmon_sensor_types type,
-+			 u32 attr, int channel, long val)
- {
--	struct sensor_device_attribute *attr = to_sensor_dev_attr(da);
--	struct ltc2945_data *data = dev_get_drvdata(dev);
--	struct regmap *regmap = data->regmap;
--	unsigned int fault;
--	int ret;
-+	int reg = ltc2945_get_reg(type, attr, channel);
- 
--	ret = regmap_read(regmap, LTC2945_FAULT, &fault);
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	mutex_lock(&priv->access_lock);
+-	ret = stts751_update(priv);
+-	if (!ret)
+-		priv->notify_max = true;
+-	mutex_unlock(&priv->access_lock);
 -	if (ret < 0)
 -		return ret;
-+	if (reg < 0)
-+		return reg;
+-
+-	return sysfs_emit(buf, "%d\n", priv->max_alert);
+-}
+-
+-static ssize_t min_alarm_show(struct device *dev,
+-			      struct device_attribute *attr, char *buf)
++static int stts751_read_temp(struct stts751_priv *priv, u32 attr, long *val)
+ {
+ 	int ret;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	mutex_lock(&priv->access_lock);
+-	ret = stts751_update(priv);
+-	if (!ret)
+-		priv->notify_min = true;
+-	mutex_unlock(&priv->access_lock);
+-	if (ret < 0)
+-		return ret;
+-
+-	return sysfs_emit(buf, "%d\n", priv->min_alert);
+-}
  
--	fault &= attr->index;
--	if (fault)		/* Clear reported faults in chip register */
--		regmap_update_bits(regmap, LTC2945_FAULT, attr->index, 0);
-+	if ((type == hwmon_in && attr == hwmon_in_reset_history) ||
-+	    (type == hwmon_curr && attr == hwmon_curr_reset_history) ||
-+	    (type == hwmon_power && attr == hwmon_power_reset_history))
-+		return ltc2945_reset_history(dev, reg, val);
+-static ssize_t input_show(struct device *dev, struct device_attribute *attr,
+-			  char *buf)
+-{
+-	int ret;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
++	switch (attr) {
++	case hwmon_temp_min:
++		*val = priv->event_min;
++		return 0;
++	case hwmon_temp_max:
++		*val = priv->event_max;
++		return 0;
++	case hwmon_temp_crit:
++		*val = priv->therm;
++		return 0;
++	case hwmon_temp_crit_hyst:
++		*val = priv->hyst;
++		return 0;
++	default:
++		break;
++	}
  
--	return sysfs_emit(buf, "%d\n", !!fault);
-+	return ltc2945_write_value(dev, reg, val);
+-	mutex_lock(&priv->access_lock);
+ 	ret = stts751_update(priv);
+-	mutex_unlock(&priv->access_lock);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	return sysfs_emit(buf, "%d\n", priv->temp);
++	switch (attr) {
++	case hwmon_temp_input:
++		*val = priv->temp;
++		return 0;
++	case hwmon_temp_min_alarm:
++		priv->notify_min = true;
++		*val = priv->min_alert;
++		return 0;
++	case hwmon_temp_max_alarm:
++		priv->notify_max = true;
++		*val = priv->max_alert;
++		return 0;
++	case hwmon_temp_crit_alarm:
++		*val = priv->therm_trip;
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
  }
  
--/* Input voltages */
+-static ssize_t therm_show(struct device *dev, struct device_attribute *attr,
+-			  char *buf)
++static int stts751_read(struct device *dev, enum hwmon_sensor_types type,
++			u32 attr, int channel, long *val)
+ {
+ 	struct stts751_priv *priv = dev_get_drvdata(dev);
+ 
+-	return sysfs_emit(buf, "%d\n", priv->therm);
++	switch (type) {
++	case hwmon_chip:
++		if (attr != hwmon_chip_update_interval)
++			return -EOPNOTSUPP;
++		*val = stts751_intervals[priv->interval];
++		return 0;
++	case hwmon_temp:
++		return stts751_read_temp(priv, attr, val);
++	default:
++		return -EOPNOTSUPP;
++	}
+ }
+ 
+-static ssize_t therm_store(struct device *dev, struct device_attribute *attr,
+-			   const char *buf, size_t count)
++static int stts751_write_therm(struct stts751_priv *priv, long temp)
+ {
+ 	int ret;
+-	long temp;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--static SENSOR_DEVICE_ATTR_RO(in1_input, ltc2945_value, LTC2945_VIN_H);
--static SENSOR_DEVICE_ATTR_RW(in1_min, ltc2945_value, LTC2945_MIN_VIN_THRES_H);
--static SENSOR_DEVICE_ATTR_RW(in1_max, ltc2945_value, LTC2945_MAX_VIN_THRES_H);
--static SENSOR_DEVICE_ATTR_RO(in1_lowest, ltc2945_value, LTC2945_MIN_VIN_H);
--static SENSOR_DEVICE_ATTR_RO(in1_highest, ltc2945_value, LTC2945_MAX_VIN_H);
--static SENSOR_DEVICE_ATTR_WO(in1_reset_history, ltc2945_history,
--			     LTC2945_MIN_VIN_H);
+-	if (kstrtol(buf, 10, &temp) < 0)
+-		return -EINVAL;
+ 
+ 	/* HW works in range -64C to +127.937C */
+ 	temp = clamp_val(temp, -64000, 127937);
+-	mutex_lock(&priv->access_lock);
+ 	ret = stts751_set_temp_reg8(priv, temp, STTS751_REG_TLIM);
+ 	if (ret)
+-		goto exit;
++		return ret;
+ 
+ 	dev_dbg(&priv->client->dev, "setting therm %ld", temp);
+ 
+@@ -457,160 +452,67 @@ static ssize_t therm_store(struct device *dev, struct device_attribute *attr,
+ 	priv->hyst = temp - (priv->therm - priv->hyst);
+ 	priv->therm = temp;
+ 
+-exit:
+-	mutex_unlock(&priv->access_lock);
+-	if (ret)
+-		return ret;
 -
--static SENSOR_DEVICE_ATTR_RO(in2_input, ltc2945_value, LTC2945_ADIN_H);
--static SENSOR_DEVICE_ATTR_RW(in2_min, ltc2945_value, LTC2945_MIN_ADIN_THRES_H);
--static SENSOR_DEVICE_ATTR_RW(in2_max, ltc2945_value, LTC2945_MAX_ADIN_THRES_H);
--static SENSOR_DEVICE_ATTR_RO(in2_lowest, ltc2945_value, LTC2945_MIN_ADIN_H);
--static SENSOR_DEVICE_ATTR_RO(in2_highest, ltc2945_value, LTC2945_MAX_ADIN_H);
--static SENSOR_DEVICE_ATTR_WO(in2_reset_history, ltc2945_history,
--			     LTC2945_MIN_ADIN_H);
+-	return count;
+-}
 -
--/* Voltage alarms */
+-static ssize_t hyst_show(struct device *dev, struct device_attribute *attr,
+-			 char *buf)
+-{
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--static SENSOR_DEVICE_ATTR_RO(in1_min_alarm, ltc2945_bool, FAULT_VIN_UV);
--static SENSOR_DEVICE_ATTR_RO(in1_max_alarm, ltc2945_bool, FAULT_VIN_OV);
--static SENSOR_DEVICE_ATTR_RO(in2_min_alarm, ltc2945_bool, FAULT_ADIN_UV);
--static SENSOR_DEVICE_ATTR_RO(in2_max_alarm, ltc2945_bool, FAULT_ADIN_OV);
+-	return sysfs_emit(buf, "%d\n", priv->hyst);
++	return 0;
+ }
+ 
+-static ssize_t hyst_store(struct device *dev, struct device_attribute *attr,
+-			  const char *buf, size_t count)
++static int stts751_write_hyst(struct stts751_priv *priv, long temp)
+ {
+-	int ret;
+-	long temp;
 -
--/* Currents (via sense resistor) */
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--static SENSOR_DEVICE_ATTR_RO(curr1_input, ltc2945_value, LTC2945_SENSE_H);
--static SENSOR_DEVICE_ATTR_RW(curr1_min, ltc2945_value,
--			     LTC2945_MIN_SENSE_THRES_H);
--static SENSOR_DEVICE_ATTR_RW(curr1_max, ltc2945_value,
--			     LTC2945_MAX_SENSE_THRES_H);
--static SENSOR_DEVICE_ATTR_RO(curr1_lowest, ltc2945_value, LTC2945_MIN_SENSE_H);
--static SENSOR_DEVICE_ATTR_RO(curr1_highest, ltc2945_value,
--			     LTC2945_MAX_SENSE_H);
--static SENSOR_DEVICE_ATTR_WO(curr1_reset_history, ltc2945_history,
--			     LTC2945_MIN_SENSE_H);
+-	if (kstrtol(buf, 10, &temp) < 0)
+-		return -EINVAL;
 -
--/* Current alarms */
+-	mutex_lock(&priv->access_lock);
+ 	/* HW works in range -64C to +127.937C */
+ 	temp = clamp_val(temp, -64000, priv->therm);
+ 	priv->hyst = temp;
+ 	dev_dbg(&priv->client->dev, "setting hyst %ld", temp);
+ 	temp = priv->therm - temp;
+-	ret = stts751_set_temp_reg8(priv, temp, STTS751_REG_HYST);
+-	mutex_unlock(&priv->access_lock);
+-	if (ret)
+-		return ret;
 -
--static SENSOR_DEVICE_ATTR_RO(curr1_min_alarm, ltc2945_bool, FAULT_SENSE_UV);
--static SENSOR_DEVICE_ATTR_RO(curr1_max_alarm, ltc2945_bool, FAULT_SENSE_OV);
+-	return count;
++	return stts751_set_temp_reg8(priv, temp, STTS751_REG_HYST);
+ }
+ 
+-static ssize_t therm_trip_show(struct device *dev,
+-			       struct device_attribute *attr, char *buf)
++static int stts751_write_max(struct stts751_priv *priv, long temp)
+ {
+ 	int ret;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--/* Power */
+-	mutex_lock(&priv->access_lock);
+-	ret = stts751_update(priv);
+-	mutex_unlock(&priv->access_lock);
+-	if (ret < 0)
+-		return ret;
 -
--static SENSOR_DEVICE_ATTR_RO(power1_input, ltc2945_value, LTC2945_POWER_H);
--static SENSOR_DEVICE_ATTR_RW(power1_min, ltc2945_value,
--			     LTC2945_MIN_POWER_THRES_H);
--static SENSOR_DEVICE_ATTR_RW(power1_max, ltc2945_value,
--			     LTC2945_MAX_POWER_THRES_H);
--static SENSOR_DEVICE_ATTR_RO(power1_input_lowest, ltc2945_value,
--			     LTC2945_MIN_POWER_H);
--static SENSOR_DEVICE_ATTR_RO(power1_input_highest, ltc2945_value,
--			     LTC2945_MAX_POWER_H);
--static SENSOR_DEVICE_ATTR_WO(power1_reset_history, ltc2945_history,
--			     LTC2945_MIN_POWER_H);
+-	return sysfs_emit(buf, "%d\n", priv->therm_trip);
+-}
+ 
+-static ssize_t max_show(struct device *dev, struct device_attribute *attr,
+-			char *buf)
+-{
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--/* Power alarms */
+-	return sysfs_emit(buf, "%d\n", priv->event_max);
+-}
 -
--static SENSOR_DEVICE_ATTR_RO(power1_min_alarm, ltc2945_bool, FAULT_POWER_UV);
--static SENSOR_DEVICE_ATTR_RO(power1_max_alarm, ltc2945_bool, FAULT_POWER_OV);
+-static ssize_t max_store(struct device *dev, struct device_attribute *attr,
+-			 const char *buf, size_t count)
+-{
+-	int ret;
+-	long temp;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--static struct attribute *ltc2945_attrs[] = {
--	&sensor_dev_attr_in1_input.dev_attr.attr,
--	&sensor_dev_attr_in1_min.dev_attr.attr,
--	&sensor_dev_attr_in1_max.dev_attr.attr,
--	&sensor_dev_attr_in1_lowest.dev_attr.attr,
--	&sensor_dev_attr_in1_highest.dev_attr.attr,
--	&sensor_dev_attr_in1_reset_history.dev_attr.attr,
--	&sensor_dev_attr_in1_min_alarm.dev_attr.attr,
--	&sensor_dev_attr_in1_max_alarm.dev_attr.attr,
+-	if (kstrtol(buf, 10, &temp) < 0)
+-		return -EINVAL;
 -
--	&sensor_dev_attr_in2_input.dev_attr.attr,
--	&sensor_dev_attr_in2_min.dev_attr.attr,
--	&sensor_dev_attr_in2_max.dev_attr.attr,
--	&sensor_dev_attr_in2_lowest.dev_attr.attr,
--	&sensor_dev_attr_in2_highest.dev_attr.attr,
--	&sensor_dev_attr_in2_reset_history.dev_attr.attr,
--	&sensor_dev_attr_in2_min_alarm.dev_attr.attr,
--	&sensor_dev_attr_in2_max_alarm.dev_attr.attr,
+-	mutex_lock(&priv->access_lock);
+ 	/* HW works in range -64C to +127.937C */
+ 	temp = clamp_val(temp, priv->event_min, 127937);
+ 	ret = stts751_set_temp_reg16(priv, temp,
+ 				     STTS751_REG_HLIM_H, STTS751_REG_HLIM_L);
+ 	if (ret)
+-		goto exit;
++		return ret;
+ 
+ 	dev_dbg(&priv->client->dev, "setting event max %ld", temp);
+ 	priv->event_max = temp;
+-	ret = count;
+-exit:
+-	mutex_unlock(&priv->access_lock);
+-	return ret;
+-}
 -
--	&sensor_dev_attr_curr1_input.dev_attr.attr,
--	&sensor_dev_attr_curr1_min.dev_attr.attr,
--	&sensor_dev_attr_curr1_max.dev_attr.attr,
--	&sensor_dev_attr_curr1_lowest.dev_attr.attr,
--	&sensor_dev_attr_curr1_highest.dev_attr.attr,
--	&sensor_dev_attr_curr1_reset_history.dev_attr.attr,
--	&sensor_dev_attr_curr1_min_alarm.dev_attr.attr,
--	&sensor_dev_attr_curr1_max_alarm.dev_attr.attr,
+-static ssize_t min_show(struct device *dev, struct device_attribute *attr,
+-			char *buf)
+-{
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
 -
--	&sensor_dev_attr_power1_input.dev_attr.attr,
--	&sensor_dev_attr_power1_min.dev_attr.attr,
--	&sensor_dev_attr_power1_max.dev_attr.attr,
--	&sensor_dev_attr_power1_input_lowest.dev_attr.attr,
--	&sensor_dev_attr_power1_input_highest.dev_attr.attr,
--	&sensor_dev_attr_power1_reset_history.dev_attr.attr,
--	&sensor_dev_attr_power1_min_alarm.dev_attr.attr,
--	&sensor_dev_attr_power1_max_alarm.dev_attr.attr,
+-	return sysfs_emit(buf, "%d\n", priv->event_min);
++	return 0;
+ }
+ 
+-static ssize_t min_store(struct device *dev, struct device_attribute *attr,
+-			 const char *buf, size_t count)
++static int stts751_write_min(struct stts751_priv *priv, long temp)
+ {
+ 	int ret;
+-	long temp;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+ 
+-	if (kstrtol(buf, 10, &temp) < 0)
+-		return -EINVAL;
 -
--	NULL,
-+static umode_t ltc2945_is_visible(const void *data,
+-	mutex_lock(&priv->access_lock);
+ 	/* HW works in range -64C to +127.937C */
+ 	temp = clamp_val(temp, -64000, priv->event_max);
+ 	ret = stts751_set_temp_reg16(priv, temp,
+ 				     STTS751_REG_LLIM_H, STTS751_REG_LLIM_L);
+ 	if (ret)
+-		goto exit;
++		return ret;
+ 
+ 	dev_dbg(&priv->client->dev, "setting event min %ld", temp);
+ 	priv->event_min = temp;
+-	ret = count;
+-exit:
+-	mutex_unlock(&priv->access_lock);
+-	return ret;
+-}
+-
+-static ssize_t interval_show(struct device *dev,
+-			     struct device_attribute *attr, char *buf)
+-{
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
+-
+-	return sysfs_emit(buf, "%d\n",
+-			  stts751_intervals[priv->interval]);
++	return 0;
+ }
+ 
+-static ssize_t interval_store(struct device *dev,
+-			      struct device_attribute *attr, const char *buf,
+-			      size_t count)
++static int stts751_write_interval(struct stts751_priv *priv, long val)
+ {
+-	unsigned long val;
+ 	int idx;
+-	int ret = count;
+-	struct stts751_priv *priv = dev_get_drvdata(dev);
++	int ret;
+ 
+-	if (kstrtoul(buf, 10, &val) < 0)
++	if (val < 0)
+ 		return -EINVAL;
+ 
+ 	idx = find_closest_descending(val, stts751_intervals,
+ 				      ARRAY_SIZE(stts751_intervals));
+ 
+-	dev_dbg(&priv->client->dev, "setting interval. req:%lu, idx: %d, val: %d",
++	dev_dbg(&priv->client->dev, "setting interval. req:%ld, idx: %d, val: %d",
+ 		val, idx, stts751_intervals[idx]);
+ 
+-	mutex_lock(&priv->access_lock);
+ 	if (priv->interval == idx)
+-		goto exit;
++		return 0;
+ 
+ 	/*
+ 	 * In early development stages I've become suspicious about the chip
+@@ -626,25 +528,77 @@ static ssize_t interval_store(struct device *dev,
+ 		priv->interval = idx;
+ 		ret = stts751_adjust_resolution(priv);
+ 		if (ret)
+-			goto exit;
++			return ret;
+ 	}
+ 
+ 	ret = i2c_smbus_write_byte_data(priv->client, STTS751_REG_RATE, idx);
+ 	if (ret)
+-		goto exit;
++		return ret;
+ 	/* slow down: modify convrate, then raise resolution */
+ 	if (priv->interval != idx) {
+ 		dev_dbg(&priv->client->dev, "modify convrate, then raise resolution");
+ 		priv->interval = idx;
+ 		ret = stts751_adjust_resolution(priv);
+ 		if (ret)
+-			goto exit;
++			return ret;
+ 	}
+-	ret = count;
+-exit:
+-	mutex_unlock(&priv->access_lock);
+ 
+-	return ret;
++	return 0;
++}
++
++static int stts751_write(struct device *dev, enum hwmon_sensor_types type,
++			 u32 attr, int channel, long val)
++{
++	struct stts751_priv *priv = dev_get_drvdata(dev);
++
++	switch (type) {
++	case hwmon_chip:
++		if (attr != hwmon_chip_update_interval)
++			return -EOPNOTSUPP;
++		return stts751_write_interval(priv, val);
++	case hwmon_temp:
++		switch (attr) {
++		case hwmon_temp_min:
++			return stts751_write_min(priv, val);
++		case hwmon_temp_max:
++			return stts751_write_max(priv, val);
++		case hwmon_temp_crit:
++			return stts751_write_therm(priv, val);
++		case hwmon_temp_crit_hyst:
++			return stts751_write_hyst(priv, val);
++		default:
++			return -EOPNOTSUPP;
++		}
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static umode_t stts751_is_visible(const void *data,
 +				  enum hwmon_sensor_types type,
 +				  u32 attr, int channel)
 +{
 +	switch (type) {
-+	case hwmon_in:
-+		if (!channel)
++	case hwmon_chip:
++		return attr == hwmon_chip_update_interval ? 0644 : 0;
++	case hwmon_temp:
++		switch (attr) {
++		case hwmon_temp_input:
++		case hwmon_temp_min_alarm:
++		case hwmon_temp_max_alarm:
++		case hwmon_temp_crit_alarm:
++			return 0444;
++		case hwmon_temp_min:
++		case hwmon_temp_max:
++		case hwmon_temp_crit:
++		case hwmon_temp_crit_hyst:
++			return 0644;
++		default:
 +			return 0;
-+		switch (attr) {
-+		case hwmon_in_min:
-+		case hwmon_in_max:
-+			return 0644;
-+		case hwmon_in_reset_history:
-+			return 0200;
-+		default:
-+			return 0444;
-+		}
-+	case hwmon_curr:
-+		switch (attr) {
-+		case hwmon_curr_min:
-+		case hwmon_curr_max:
-+			return 0644;
-+		case hwmon_curr_reset_history:
-+			return 0200;
-+		default:
-+			return 0444;
-+		}
-+	case hwmon_power:
-+		switch (attr) {
-+		case hwmon_power_min:
-+		case hwmon_power_max:
-+			return 0644;
-+		case hwmon_power_reset_history:
-+			return 0200;
-+		default:
-+			return 0444;
 +		}
 +	default:
 +		return 0;
 +	}
-+}
-+
-+static const struct hwmon_channel_info * const ltc2945_info[] = {
-+	HWMON_CHANNEL_INFO(in,
-+			   HWMON_I_INPUT,	/* dummy, skipped in is_visible */
-+			   HWMON_I_INPUT | HWMON_I_MIN | HWMON_I_MAX |
-+			   HWMON_I_LOWEST | HWMON_I_HIGHEST |
-+			   HWMON_I_RESET_HISTORY |
-+			   HWMON_I_MIN_ALARM | HWMON_I_MAX_ALARM,
-+			   HWMON_I_INPUT | HWMON_I_MIN | HWMON_I_MAX |
-+			   HWMON_I_LOWEST | HWMON_I_HIGHEST |
-+			   HWMON_I_RESET_HISTORY |
-+			   HWMON_I_MIN_ALARM | HWMON_I_MAX_ALARM),
-+	/* Current, measured with the sense resistor */
-+	HWMON_CHANNEL_INFO(curr,
-+			   HWMON_C_INPUT | HWMON_C_MIN | HWMON_C_MAX |
-+			   HWMON_C_LOWEST | HWMON_C_HIGHEST |
-+			   HWMON_C_RESET_HISTORY |
-+			   HWMON_C_MIN_ALARM | HWMON_C_MAX_ALARM),
-+	HWMON_CHANNEL_INFO(power,
-+			   HWMON_P_INPUT | HWMON_P_MIN | HWMON_P_MAX |
-+			   HWMON_P_INPUT_LOWEST | HWMON_P_INPUT_HIGHEST |
-+			   HWMON_P_RESET_HISTORY |
-+			   HWMON_P_MIN_ALARM | HWMON_P_MAX_ALARM),
-+	NULL
-+};
-+
-+static const struct hwmon_ops ltc2945_hwmon_ops = {
-+	.is_visible = ltc2945_is_visible,
-+	.read = ltc2945_read,
-+	.write = ltc2945_write,
-+};
-+
-+static const struct hwmon_chip_info ltc2945_chip_info = {
-+	.ops = &ltc2945_hwmon_ops,
-+	.info = ltc2945_info,
+ }
+ 
+ static int stts751_detect(struct i2c_client *new_client,
+@@ -739,29 +693,26 @@ static int stts751_read_chip_config(struct stts751_priv *priv)
+ 	return 0;
+ }
+ 
+-static SENSOR_DEVICE_ATTR_RO(temp1_input, input, 0);
+-static SENSOR_DEVICE_ATTR_RW(temp1_min, min, 0);
+-static SENSOR_DEVICE_ATTR_RW(temp1_max, max, 0);
+-static SENSOR_DEVICE_ATTR_RO(temp1_min_alarm, min_alarm, 0);
+-static SENSOR_DEVICE_ATTR_RO(temp1_max_alarm, max_alarm, 0);
+-static SENSOR_DEVICE_ATTR_RW(temp1_crit, therm, 0);
+-static SENSOR_DEVICE_ATTR_RW(temp1_crit_hyst, hyst, 0);
+-static SENSOR_DEVICE_ATTR_RO(temp1_crit_alarm, therm_trip, 0);
+-static SENSOR_DEVICE_ATTR_RW(update_interval, interval, 0);
+-
+-static struct attribute *stts751_attrs[] = {
+-	&sensor_dev_attr_temp1_input.dev_attr.attr,
+-	&sensor_dev_attr_temp1_min.dev_attr.attr,
+-	&sensor_dev_attr_temp1_max.dev_attr.attr,
+-	&sensor_dev_attr_temp1_min_alarm.dev_attr.attr,
+-	&sensor_dev_attr_temp1_max_alarm.dev_attr.attr,
+-	&sensor_dev_attr_temp1_crit.dev_attr.attr,
+-	&sensor_dev_attr_temp1_crit_hyst.dev_attr.attr,
+-	&sensor_dev_attr_temp1_crit_alarm.dev_attr.attr,
+-	&sensor_dev_attr_update_interval.dev_attr.attr,
++static const struct hwmon_channel_info * const stts751_info[] = {
++	HWMON_CHANNEL_INFO(chip, HWMON_C_UPDATE_INTERVAL),
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX |
++			   HWMON_T_MIN_ALARM | HWMON_T_MAX_ALARM |
++			   HWMON_T_CRIT | HWMON_T_CRIT_HYST |
++			   HWMON_T_CRIT_ALARM),
+ 	NULL
  };
--ATTRIBUTE_GROUPS(ltc2945);
+-ATTRIBUTE_GROUPS(stts751);
++
++static const struct hwmon_ops stts751_hwmon_ops = {
++	.is_visible = stts751_is_visible,
++	.read = stts751_read,
++	.write = stts751_write,
++};
++
++static const struct hwmon_chip_info stts751_chip_info = {
++	.ops = &stts751_hwmon_ops,
++	.info = stts751_info,
++};
  
- static const struct regmap_config ltc2945_regmap_config = {
- 	.reg_bits = 8,
-@@ -501,9 +596,10 @@ static int ltc2945_probe(struct i2c_client *client)
- 	/* Clear faults */
- 	regmap_write(regmap, LTC2945_FAULT, 0x00);
+ static int stts751_probe(struct i2c_client *client)
+ {
+@@ -778,7 +729,6 @@ static int stts751_probe(struct i2c_client *client)
+ 	priv->notify_max = true;
+ 	priv->notify_min = true;
+ 	i2c_set_clientdata(client, priv);
+-	mutex_init(&priv->access_lock);
  
--	hwmon_dev = devm_hwmon_device_register_with_groups(dev, client->name,
--							   data,
--							   ltc2945_groups);
-+	hwmon_dev = devm_hwmon_device_register_with_info(dev, client->name,
-+							 data,
-+							 &ltc2945_chip_info,
+ 	if (device_property_present(&client->dev,
+ 				    "smbus-timeout-disable")) {
+@@ -808,9 +758,10 @@ static int stts751_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return ret;
+ 
+-	priv->dev = devm_hwmon_device_register_with_groups(&client->dev,
+-							client->name, priv,
+-							stts751_groups);
++	priv->dev = devm_hwmon_device_register_with_info(&client->dev,
++							 client->name, priv,
++							 &stts751_chip_info,
 +							 NULL);
- 	return PTR_ERR_OR_ZERO(hwmon_dev);
+ 	return PTR_ERR_OR_ZERO(priv->dev);
  }
  
 -- 
