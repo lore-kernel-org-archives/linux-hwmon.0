@@ -1,73 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798846139;
-	b=D0cRk0X5pK0fBvHMatgcaCTp92ugDfx9RUayJ9qgtI4QtJKUyrzs7lHKNJETJd/70RIg
-	 Rze/5yJNKeg32gNMW1vuIa2rJgmtAb7kE4k2X7fod9gLm8yX2OLAl4M0zQkzK3dHUybi4
-	 ZtrtGhbLQB6v0IyK/mNodQkV8uDH0OSAMIcHErxxMXFIZJ78cgLggAFnJ48nq7LAHG0W6
-	 sklAJS+4wS39e/O8sSBLWtJWy+reHbNAiRIWNNqvmsa4lTe44Y7y0AXtNYjh/cxUluwcB
-	 EIWh7Wg2HMJBlGxj3TjMeXziZxSK1WcgySgHAgR6hFgPT+vMXzWz9kj8+lOzNUCXBMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798846139;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=BYqBup2EfRcSJkcWyNnXW/iIGUsskMCd/P3rj2tKhUQ=;
-	b=nss0dhMv4dVjaw5dPfro6eHOq32MfJVeybBw0RaMJenb6PiwdpZK7HWR3cdew0giYmhV
-	 nA7qoVVZHme7tTgKCL6erjqD0CWnZsra5V512pXgMLGoZZt1Zgo6NxqyPHEPXENooKSQj
-	 4s/+s7cyG4ABDRoU3TrqOJTJKqjkfCEKbKwHWFZ7nn75fU3+roIwTMdnAyQmLuaraEDNB
-	 PCqsro5Nx6briEc7VJj6+Bha+hDsNnA1DyAl8LTBcbPQAoM7N70KKJS/SD6W51645TDV4
-	 LBejv7ezJezNMRiYbVT9cVeLcEd12rE+c+ArBe9XEBvhfJ7fXu4jpKZoPfU00GxsovQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Z3VudRZz;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798864450;
+	b=zav4+FmTc60ZI0uH2ohhtox+r8k7Bo7skyYpg10XoaaBTmtSM12HOGcG6w5lmoVbmNaw
+	 OGmyWfywNIdKWkKCiynBYeGFt7u7EWG6rKcyt35063mvzcwtkdOCSGAhx3xFJE7KnNkgy
+	 x552j8igeRONgaxr2bzGp6/zShPi2suKY5gE4og+hsLZ+IL6vvLxWqQR0NceNTCpK1l5U
+	 NjvNW2K9ctb7er8MR5hkfuPoBZrpin/k8fY67JfjL4lVmSF1FpE2g7Li4vYDV7BiYvj94
+	 AQCddV7CMC5WHv9tJQPgv4MyfaQau5Y6phD3lL3NDZBs2As7FQq5V/k7Ybpa/6ttxMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798864450;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	b=2J++Uub9hAqpIimE6rNwAOTCYR1o4WNMlkXb6bp2yIglhjWOvwxSY9OOI7ioPTJcsEPO
+	 dQn/ZRW4v867pZIgngmpqQMkVUHWU76kvoZ0IJF/0ylrigoNjPlnMYG4w2rlnxRb9SBNb
+	 Ocby+lJvmGlHnW1OAWoVrolQ4Kgxyx/YVuqFz4gNAUCOlrXsy+wVdt8K+eqB0p+c5A0To
+	 l8X4SAMJpP6+NfQWiKXFGt+fF5Y4dSBMCtzl5XkKPNAJJTu/sySIHk5YZ2ZxcMsXB7krZ
+	 XaGuH0gjFd7vtc1ljyG88RR+DbtxJJgm0c3LPxEOUP+N3EdktPXPsHyn1Qi6mPD2fsw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLC2s3LR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A358B606A31F;
+	Sat,  2 Jan 2027 04:34:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLC2s3LR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798864450;
+	b=Ub/wP/0DoD+E3a9al43aq3sas/nmZDsrxRsFy0qaGIZO0/dYSuVMctbDBmGD3KR1KyVf
+	 wcXZ1TirJBT3CdtNC6Z/Ez5gJrqZ7fg9d0zUcdWaKLi0rypLT1D39bPjlBHeIJ8kJc2tW
+	 mrAy9vz8BwNLxG5aREHbyT1M/vlmioHDwShxBJCIwrvQtJcQT8OKSxBdHpBkuuBi/a3Or
+	 0LbYCGJGXn6qOHqgGjb3wUyP7VIuhuc94Lx5TGDUWb8rUQ1baDNf5DehZaWKXf+4KA1Tj
+	 IcZSEw2zFBfu8iHQLJcYXlwv1ItbFJ+ghfMy3RAZKcHkVnR3tEvEIwq5tPfF0D4dIgg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798864450;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	b=w8kSYJrrvM+8LyMwCoZutYozMPvrgftvZRuc8Axv2DGqmWRtAcIOhN42EctXjBfk1x7B
+	 /b5z7sm6wZqcSY5cJJNwaiX1bSCnMxPKpPiox/9UL5NZN2eK0WQU//+Hw4B4YZs9i3uxn
+	 7t6Rirj6UaLEX6/p1D9e5+SusIz/0wEZNXiTBNfLCn7Ne+sL0o+bFPzwbNPDXR7hYcxSk
+	 8Xyu64RdoHxEZNh+XRK73Hqo4ianlt4E2jnOWpKbuYYGKv9sZ5YPT/HwKbaX7feJTisrU
+	 rcmSXmoiSRqIiORcYJ7KEDa7Qw1MkyUY3Bw8nZT08kktttvyjxVVLYqZsbARo67+o0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31800606A685
-	for <linux-hwmon@vger.kernel.org>; Fri,  1 Jan 2027 23:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31800606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Z3VudRZz
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1A4EBC6344B;
-	Fri,  1 Jan 2027 23:28:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E1716608D0;
-	Fri,  1 Jan 2027 23:28:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7840611550051;
-	Sat, 02 Jan 2027 00:28:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798846135; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=BYqBup2EfRcSJkcWyNnXW/iIGUsskMCd/P3rj2tKhUQ=;
-	b=Z3VudRZzgLoRC0EqGlztDY+7OYv9voAQLAKJjOJgI1Yk/MS0hAIkI67EcRIT+4uJUl5AiG
-	c38C7OfKqLvvV4PPINx5hLCYfdxxluuuoOb903yIuYP5BB5nZGS5AbwGpdb2TQXRalX5el
-	AyH7AVuDl10zZUeB54KbVb35TLfqHj2PFQk5NbCaGvNK1ed1XfGGVybA6o/P1Zh9l6bC6U
-	BYxXqWxFg7PE+QUPXZrNVTaYtP+lLsu6dKHbsbbYNYe87cBjpgGh8e2uXi5Gl5JzBGe7ca
-	JNt4rQjb1G3psQUVGuyF+LR+6XZ6tL258ZALAibKVhr2Mcm5zod8cyHE+SAphA==
-Date: Sat, 2 Jan 2027 00:28:50 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: a0282524688@gmail.com
-Cc: Ming Yu <tmyu0@nuvoton.com>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Lee Jones <lee@kernel.org>, linux-gpio@vger.kernel.org,
-	linux-hwmon@vger.kernel.org, linux-i2c@vger.kernel.org,
-	linux-can@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v11 06/13] mfd: nct6694: Move module type macros to
- shared header
-Message-ID: <20270101232850af65baa9@mail.local>
-References: <20261210091813.2572606-1-a0282524688@gmail.com>
- <20261210091813.2572606-7-a0282524688@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id CA6F71F000C4;
+	Sat,  2 Jan 2027 04:34:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798864450;
+	bh=oE6WxhcZ4D06+DaBNVTIee8xrNija/M99ESzRpYoy+Q=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XLC2s3LRrTV3mEW0pM5cvwjzbImB+Ni7BqMbsIw/OdHUb/xhfHuQzC0BFc+W7sZMN
+	 XkwLYALpBJ2H7dVldAVOrfySvO5q2sI4HGd3Rt62lldnbJYOKfYX/lxD3vM78X9V/x
+	 4o2XqwmSt//rkW54tpI9H4qqCHY2LbON9NeohNS6/5X4tZZmkei+Jz9CsLqswHztdx
+	 ev4YvR/hbtLXNl5mvdjOY67H3859DlcPK03y9t3c+Yk0osJ65mtBLEmv3O152OuTCC
+	 B4znTCK7xYFvSa+VeI6po7csl1ougOwaczjvfu1Js/IYDYvSHTMA0Xyj7/KEKmgWcZ
+	 Vj95mpZFmMF/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4480159432;
+	Sat,  2 Jan 2027 04:34:09 +0000 (UTC)
+From: Mikhail Nezhinsky via B4 Relay <devnull+mikhail.nezhinsky.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] Fix an interpolation overflow and the ncpXXwm474
+ table
+Date: Sat, 02 Jan 2027 05:34:07 +0100
+Message-Id: <20270102-ntc-wm474-v2-0-cafc57b2c2c5@gmail.com>
 X-Mailing-List: linux-hwmon@vger.kernel.org
 List-Id: <linux-hwmon.vger.kernel.org>
 List-Post: <mailto:linux-hwmon@vger.kernel.org>
@@ -77,225 +84,68 @@ List-Unsubscribe: <mailto:linux-hwmon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hwmon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210091813.2572606-7-a0282524688@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02Nyw6CMBAAf4Xs2Zpu5aUn/8NwKHWBNVJMi6gh/
+ XdbvHicZDKzgifH5OGUreBoYc+TjaB2GZhB254EXyODkqpEdZDCzka8xrzKxbEs60LVigqNEP2
+ Ho47fW+vS/Ng/2xuZOQWSMbCfJ/fZZgsmL3UriRL/ugsKKToilKZuUROe+1HzfW+mEZoQwhcIb
+ yuCtAAAAA==
+X-Change-ID: 20261230-ntc-wm474-96685282e5a1
+To: Guenter Roeck <linux@roeck-us.net>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Sebastian Reichel <sre@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, 
+ Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798864448; l=1320;
+ i=mikhail.nezhinsky@gmail.com; s=20261230; h=from:subject:message-id;
+ bh=/N0z4HEVmMoTSwJCcEuRiyWena8m32jN1Ds8eBcuSoQ=;
+ b=b/gJg965z8wBeIkrX6BzMekO4xPFWOEmgMzQD7QiN5PdZp1mbYVkypAsyjgtlEqmoN66qTPHR
+ oZpG6mxHC5LClOcrjHX4VdQ4dePR9nRU9eL7V/xexQAyp6VIpQflNdW
+X-Developer-Key: i=mikhail.nezhinsky@gmail.com; a=ed25519;
+ pk=GPXxywd0/I6QsnzylsA6w4lYLXfW18h5IFahcmpO55w=
+X-Endpoint-Received: by B4 Relay for mikhail.nezhinsky@gmail.com/20261230
+ with auth_id=2051
+X-Original-From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+Reply-To: mikhail.nezhinsky@gmail.com
 
-On 10/12/2026 17:18:06+0800, a0282524688@gmail.com wrote:
-> From: Ming Yu <a0282524688@gmail.com>
-> 
-> Each sub-device driver defines the module type used by its own
-> commands. The upcoming HIF transport also needs to recognise
-> NCT6694_RPT_MOD, as report accesses are served from a separate
-> register space rather than through the command mailbox.
-> 
-> Move all module types into the shared header so that the transports
-> and the sub-device drivers use a single set of definitions.
-> 
-> No functional change.
-> 
-> Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
-> Acked-by: Guenter Roeck <linux@roeck-us.net> # hwmon, watchdog
-> Signed-off-by: Ming Yu <a0282524688@gmail.com>
-> ---
-> Changes in v11:
-> - Added Guenter's Acked-by for hwmon and watchdog.
-> 
-> Changes in v10:
-> - None.
-> 
-> Changes in v9:
-> - Added Andi's Reviewed-by.
-> 
-> Changes in v8:
-> - Reworded the commit message to explain why the transport needs the
->   module types.
-> 
-> Changes in v7:
-> - None.
-> 
-> Changes in v6:
-> - None.
-> 
-> Changes in v5:
-> - Split from the monolithic v4 patch to follow the single logical change
->   principle.
-> 
->  drivers/gpio/gpio-nct6694.c         |  7 -------
->  drivers/hwmon/nct6694-hwmon.c       | 21 ---------------------
->  drivers/i2c/busses/i2c-nct6694.c    |  7 -------
->  drivers/net/can/usb/nct6694_canfd.c |  6 ------
->  drivers/rtc/rtc-nct6694.c           |  7 -------
->  drivers/watchdog/nct6694_wdt.c      |  7 -------
->  include/linux/mfd/nct6694.h         |  9 +++++++++
->  7 files changed, 9 insertions(+), 55 deletions(-)
-> 
+fixp_linear_interpolate() overflows with tables of ntc_thermistor and of
+the Samsung batteries. Patch 1 fixes the helper. Patch 2 corrects the
+NCP18WM474 table, whose new values need patch 1.
 
-For rtc:
-Acked-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+The series crosses trees: fixp-arith.h has no MAINTAINERS entry of its
+own, and its last changes went through Dmitry Torokhov. Guenter, could
+you take both through hwmon, if Dmitry and Sebastian agree? Otherwise
+patch 1 has to go in first.
 
-> diff --git a/drivers/gpio/gpio-nct6694.c b/drivers/gpio/gpio-nct6694.c
-> index 9d51bf52e99a..b3eba9f344ef 100644
-> --- a/drivers/gpio/gpio-nct6694.c
-> +++ b/drivers/gpio/gpio-nct6694.c
-> @@ -13,13 +13,6 @@
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
->  
-> -/*
-> - * USB command module type for NCT6694 GPIO controller.
-> - * This defines the module type used for communication with the NCT6694
-> - * GPIO controller over the USB interface.
-> - */
-> -#define NCT6694_GPIO_MOD	0xFF
-> -
->  #define NCT6694_GPIO_VER	0x90
->  #define NCT6694_GPIO_VALID	0x110
->  #define NCT6694_GPI_DATA	0x120
-> diff --git a/drivers/hwmon/nct6694-hwmon.c b/drivers/hwmon/nct6694-hwmon.c
-> index 32f96867635f..fde32010a66c 100644
-> --- a/drivers/hwmon/nct6694-hwmon.c
-> +++ b/drivers/hwmon/nct6694-hwmon.c
-> @@ -15,13 +15,6 @@
->  #include <linux/platform_device.h>
->  #include <linux/slab.h>
->  
-> -/*
-> - * USB command module type for NCT6694 report channel
-> - * This defines the module type used for communication with the NCT6694
-> - * report channel over the USB interface.
-> - */
-> -#define NCT6694_RPT_MOD			0xFF
-> -
->  /* Report channel */
->  /*
->   * The report channel is used to report the status of the hardware monitor
-> @@ -38,13 +31,6 @@
->  #define NCT6694_TIN_STS(x)		(0x6A + (x))
->  #define NCT6694_FIN_STS(x)		(0x6E + (x))
->  
-> -/*
-> - * USB command module type for NCT6694 HWMON controller.
-> - * This defines the module type used for communication with the NCT6694
-> - * HWMON controller over the USB interface.
-> - */
-> -#define NCT6694_HWMON_MOD		0x00
-> -
->  /* Command 00h - Hardware Monitor Control */
->  #define NCT6694_HWMON_CONTROL		0x00
->  #define NCT6694_HWMON_CONTROL_SEL	0x00
-> @@ -53,13 +39,6 @@
->  #define NCT6694_HWMON_ALARM		0x02
->  #define NCT6694_HWMON_ALARM_SEL		0x00
->  
-> -/*
-> - * USB command module type for NCT6694 PWM controller.
-> - * This defines the module type used for communication with the NCT6694
-> - * PWM controller over the USB interface.
-> - */
-> -#define NCT6694_PWM_MOD			0x01
-> -
->  /* PWM Command - Manual Control */
->  #define NCT6694_PWM_CONTROL		0x01
->  #define NCT6694_PWM_CONTROL_SEL		0x00
-> diff --git a/drivers/i2c/busses/i2c-nct6694.c b/drivers/i2c/busses/i2c-nct6694.c
-> index 158a533dfba7..d3e2316ff53c 100644
-> --- a/drivers/i2c/busses/i2c-nct6694.c
-> +++ b/drivers/i2c/busses/i2c-nct6694.c
-> @@ -12,13 +12,6 @@
->  #include <linux/module.h>
->  #include <linux/platform_device.h>
->  
-> -/*
-> - * USB command module type for NCT6694 I2C controller.
-> - * This defines the module type used for communication with the NCT6694
-> - * I2C controller over the USB interface.
-> - */
-> -#define NCT6694_I2C_MOD			0x03
-> -
->  /* Command 00h - I2C Deliver */
->  #define NCT6694_I2C_DELIVER		0x00
->  #define NCT6694_I2C_DELIVER_SEL		0x00
-> diff --git a/drivers/net/can/usb/nct6694_canfd.c b/drivers/net/can/usb/nct6694_canfd.c
-> index e5f7f8849a73..262b4c26c9d4 100644
-> --- a/drivers/net/can/usb/nct6694_canfd.c
-> +++ b/drivers/net/can/usb/nct6694_canfd.c
-> @@ -18,12 +18,6 @@
->  
->  #define DEVICE_NAME "nct6694-canfd"
->  
-> -/* USB command module type for NCT6694 CANfd controller.
-> - * This defines the module type used for communication with the NCT6694
-> - * CANfd controller over the USB interface.
-> - */
-> -#define NCT6694_CANFD_MOD			0x05
-> -
->  /* Command 00h - CAN Setting and Initialization */
->  #define NCT6694_CANFD_SETTING			0x00
->  #define NCT6694_CANFD_SETTING_ACTIVE_CTRL1	BIT(0)
-> diff --git a/drivers/rtc/rtc-nct6694.c b/drivers/rtc/rtc-nct6694.c
-> index 501c364277d8..86a03f02515c 100644
-> --- a/drivers/rtc/rtc-nct6694.c
-> +++ b/drivers/rtc/rtc-nct6694.c
-> @@ -14,13 +14,6 @@
->  #include <linux/rtc.h>
->  #include <linux/slab.h>
->  
-> -/*
-> - * USB command module type for NCT6694 RTC controller.
-> - * This defines the module type used for communication with the NCT6694
-> - * RTC controller over the USB interface.
-> - */
-> -#define NCT6694_RTC_MOD		0x08
-> -
->  /* Command 00h - RTC Time */
->  #define NCT6694_RTC_TIME	0x0000
->  #define NCT6694_RTC_TIME_SEL	0x00
-> diff --git a/drivers/watchdog/nct6694_wdt.c b/drivers/watchdog/nct6694_wdt.c
-> index 57bcc1299973..94c630a9ced6 100644
-> --- a/drivers/watchdog/nct6694_wdt.c
-> +++ b/drivers/watchdog/nct6694_wdt.c
-> @@ -21,13 +21,6 @@
->  
->  #define NCT6694_WDT_MAX_DEVS		2
->  
-> -/*
-> - * USB command module type for NCT6694 WDT controller.
-> - * This defines the module type used for communication with the NCT6694
-> - * WDT controller over the USB interface.
-> - */
-> -#define NCT6694_WDT_MOD			0x07
-> -
->  /* Command 00h - WDT Setup */
->  #define NCT6694_WDT_SETUP		0x00
->  #define NCT6694_WDT_SETUP_SEL(idx)	(idx ? 0x01 : 0x00)
-> diff --git a/include/linux/mfd/nct6694.h b/include/linux/mfd/nct6694.h
-> index 2022b8fcc096..d752708c2a8d 100644
-> --- a/include/linux/mfd/nct6694.h
-> +++ b/include/linux/mfd/nct6694.h
-> @@ -8,6 +8,15 @@
->  #ifndef __MFD_NCT6694_H
->  #define __MFD_NCT6694_H
->  
-> +#define NCT6694_HWMON_MOD	0x00
-> +#define NCT6694_PWM_MOD		0x01
-> +#define NCT6694_I2C_MOD		0x03
-> +#define NCT6694_CANFD_MOD	0x05
-> +#define NCT6694_WDT_MOD		0x07
-> +#define NCT6694_RTC_MOD		0x08
-> +#define NCT6694_RPT_MOD		0xFF
-> +#define NCT6694_GPIO_MOD	NCT6694_RPT_MOD
-> +
->  #define NCT6694_VENDOR_ID	0x0416
->  #define NCT6694_PRODUCT_ID	0x200B
->  #define NCT6694_INT_IN_EP	0x01
-> -- 
-> 2.34.1
-> 
-> 
+AI agents found the problems and prepared the patches and this text.
+Compile-tested only, not run on hardware.
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+---
+Changes in v2:
+- Move the notes on AI use and testing below "---" in both patches (Dmitry)
+- No change to the code
+- Patch 1: add Linus Walleij's Reviewed-by
+- Link to v1: https://patch.msgid.link/20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com
+
+---
+Mikhail Nezhinsky (2):
+      fixp-arith: Fix overflow in fixp_linear_interpolate()
+      hwmon: (ntc_thermistor) Fix the ncpXXwm474 sensor table
+
+ drivers/hwmon/ntc_thermistor.c | 66 +++++++++++++++++++++---------------------
+ include/linux/fixp-arith.h     |  3 +-
+ 2 files changed, 35 insertions(+), 34 deletions(-)
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20261230-ntc-wm474-96685282e5a1
+
+Best regards,
+--  
+Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+
+
