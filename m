@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894271;
-	b=Q4maoMr8x1v60BhF/1Ot3JaovtifXVMpA8AJ+t1J6UDMsG39eZSOPtZReSUs5HaQCBOk
-	 RP3tMYfCC0vVHpHDfeiKYAgs5TMLttVWb640byqhEi3Xv+d6lQVDw80cErRPHKfOQgPEQ
-	 3bs6l29xArgqbo/VuONzf1i44CQ1EmWO+buapwLplOWz5KMthB93pCoT71/Im9lqlmkjL
-	 3PlNlPqPWUs3T6jonK5app1XE8P5az5UTiusasj9TAIU1OoiInpD8e1Jh4QAeOqj3rEGB
-	 hWSo37Ewg/R8Ks7n3MRXXNiZLygUg75WP5ynAaAJzXEZMWtw7nwZOnX73t8HCvMXlqg==
+	t=1798894272;
+	b=eny728Yy7kTJib/wv7iG+aPET+ad5DYUtzbW4s7jiB6wSrGqRqZwi2QrLgmYSEr+ECJI
+	 PCnlKD58zs93U0VMBpI7S96P6LoAg/kPXObUbYodYETRh+Pa+jQEFiNwEEgh1uAjBOr48
+	 lZXtWGgR2lBi/im+H7I4Bm52mcubS9zAlrFJSQYTzaBZJAMThK8GDBzD2xoRhg5HkIdLz
+	 9c698F68FbtLeVLkoPKDZy0c/d7HttbEjA+I925/G60McWRd5Fph1wNLJIdnkH0HKr5Xp
+	 eKHLryrjjkipOmrjcOfhxLVDIu+bHP8GE7Jwq4Hx6NYW+10vs2oDHzjdBvst4yGPXNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nXG2W7+XBFBD3mTXnZ1FkpuuuKqls1b9xvebfVAyJdQ=;
-	b=1I+RCK9x9zUiG9XAdhe8OppTiCKRtUOfKenwamgaVc9o02KHiA8qPevLYsLZreTmyqD/
-	 sZze8hzs1I74ne8PESspzdPTAzusnFtY08R3Nfe99Ojew9Qb2CLjEQnQ6qN0HU/TcUqR6
-	 PfrufapVgr+0TYYSHGNFoZKjDi0Vc3ZR1Y6yceJ463WePW1euoAiVrn26wl7NEgMH4BpI
-	 hQO7GPTP55ozOCpvJUtrXrnvFKut7c03QQJadSgy9ouOFyPsL+CZjflG3vEjJZ0TDCZfF
-	 tVOvNaI+2IWl+tCW7+lYTxnpqevvflo4X18vMh5IAHfIv1SphwenQhTlbrSlzFE3Gkw==
+	bh=2gatiDCh6ko+jDfGayp+5DLaXxFdZwRw1SpYyiX82Gw=;
+	b=d/0VeTz4hK2oi5PxgsqRtTWkHD0j5E87EGwi3rTetkl2oJERmN9ym7uAy86exdw8Wc/s
+	 T2vLFTxLYmqLA6s2UGO0ETld3puVSC1EvV3SGAeQST91iyEf7LIWRRNf6F552GOF+vgOW
+	 soI9pDFre9Ayk+3ayo0gt3Z/24PpSf7dcG2IH1j6ZxsMFIv0YGBdEsCiHSZVArUf6RZcw
+	 fuHBLRx+5wkgRc4OZsEaThJOTRcnC9RW26V9AdAqZeQhobBSVhdQDcaLx4MiOxw6q2IBp
+	 m69wv6vhu/JHm3PLXNGFiR91PtPTIcExjwVESbij1JengxQX2xFxrXP1H77flDkeGxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cebk3cmY;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGCCEv3W;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99171606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FEB606A691
 	for <linux-hwmon@vger.kernel.org>; Sat,  2 Jan 2027 12:51:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99171606A696
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19FEB606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cebk3cmY
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso89222795e9.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGCCEv3W
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso66641035e9.3
         for <linux-hwmon@vger.kernel.org>; Sat, 02 Jan 2027 04:51:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798894269; x=1799499069; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nXG2W7+XBFBD3mTXnZ1FkpuuuKqls1b9xvebfVAyJdQ=;
-        b=cebk3cmYNk3sZa72zMvfawhRKvHSkQkAUttnTbJkJ26ZhDT1jqLJzKq8z1aFREjwih
-         5efPpSaV9AAg2ilrOsUTRXyjwV/So4TRuk2I0erRQFwUu1KVAtwRIs5Tsf2l1ZLmHo82
-         FxCQkz4qFPMYAp9ovb+dmVSjp0/SP8a3/b34M6loWClt5YRggGiJjEN33PuMim+LNKrk
-         NQBLhPkyePD3Nq580HCuTxx5n2tssV7keUZDOAFsfuXuF3IuHO3M6+2zrEZsMrcuGvt7
-         LOmrjeb+2CkovPNS1Vw7yjZ0VdylZiFqR+r2Zlu2pRmVpgnQ/GJmvxrgBuzq34XddzIA
-         Rk/g==
+        bh=2gatiDCh6ko+jDfGayp+5DLaXxFdZwRw1SpYyiX82Gw=;
+        b=PGCCEv3Wt0NcTzQEK37C+MW3gDZiY7MB/tzbceEhapgNi/jlAl6baIZ+koeX96eJN4
+         KN5Uyuxl4UahVwz5UF23mWuyDc9sr55oWmEAZkju7xXAGL59AwIT9c6p7e4SiCSRS8Gb
+         D9tzU7t/pemuL0Eh1aMyloEvn+0sVanqYxvFZvHPTsv8o4xvxOD33mkoY/zNyqCtKZDa
+         JBItIyV5g2mE0hQjfhFp5VpmqIcsfQDs3b/y0YxyJUr2UblIBzff1zkptTUQU67FLWnk
+         9LB+TXmd6V6G322Si8K+B572A5x4MaR/4kXBTwdiYqFhaTnEJZfGWccUg9NI/lCqHsJv
+         PsiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798894269; x=1799499069;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nXG2W7+XBFBD3mTXnZ1FkpuuuKqls1b9xvebfVAyJdQ=;
-        b=Kx66lK1qoHAWuRIzqPC8Du1HtTSJsVdlIzsZpnKLlfHHq6Ymu3WG0ud/RuVvj4Dcwe
-         W6nzyyvfHKSCXzzC69AQ2G5YODlds31g41htZ336zqjyyjDGdYfUPfqbyIUTWzL5/lsS
-         QBDCigBkGhncP6gUGW5AvK16jdx5k/vJa0qRJ/XPjeWFEtc2hORJeGJ5V0OiolDtwujL
-         GC6wXcIUX43GX6YRXMt51rs/Ih3uLAZ4GxPyjTbgnw3pf3ObQAvr3nOWmMvHrxvTOnWq
-         dN3V4DE4M2yzWYdwKwNF2QTeu4ZdLbx5M1VUr6hrSxIPWHmD7HMsEOZmv22T4fQS2Eol
-         AR/A==
-X-Forwarded-Encrypted: i=1; AL+hErH7cnoyh2+T6FVzDgP6aiUnIu5IQYGKt2bbgnIy88JYHzpoNXOdiAxfCbdRfV8jymDxrjskaC0LpgNtuw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGww3G9EtOFy2L1EAousMztlzDxdlG8plACeMiaPWjUJN1CsenS
-	TARB2Ck6D8puojEJHknAFerHHmJDRz1m6EJya/qwd6nt4M8k4QAXChWf
-X-Gm-Gg: AZFdTZerN99Txy0uldVDwenj7qKydwkMtLIwoxmribGByWAFvlphbiKh/iePSwG1YLS
-	3zAeIqeUUORwHSX2MNJldsCDBuvxOwhCiYMIW+mrI0TY2HlLrtIld+1bqFS/Da+iaBRfqNFIqpz
-	skw46D23RGtkBuk6NTWRN0q84mbVgsIfL7PIfp1PUoLj79NMJwWvjwAS/y2jP1kzCl81Czvtvb2
-	1DU3gRpe5eiwt0IL/vdTWwSQbtAM5ENuSdQIeZnq0M78jmlW2rTvZfHfpsKQ0XhKBPtsWnWJ+Fg
-	eqmNkxryrpj3AtGnvkDyn93da1p3g+1/07e8PZqpLl02hBvWoSz6UbCU0Ly6WyBjpSyAnJXLHr/
-	xZrYXbV17GdUt7GL6wSMUtKS8Mhmk7KfHIUXpn2usjAGA5AnamgxvDXR+fiPMZ62y9WCLGy6gW3
-	QFm/kmbvNV0b+HlERZw+uJj0KgYE0F0xE9hvwGZM8T0xOaZz2HDJ9SZ4wb4oVRApk7+XLxx4W/9
-	HLK0zQ7qwf+TSRumqQqno1rQQSCmnDY2rwn18TIXpGQc16YkODOjhN50AN5D1GY6bDzruKWJBzC
-	Dwf+bYXizEYH2jv8Jjbl1ioHJHIU1gBK12fzsD1BWCdl/iPAXf78dQDlIZHOjbdTRmfUtktya5R
-	6WGSJqH4xU0ILkLn021u7EQI/pUIZj3c=
-X-Received: by 2002:a05:600d:2:b0:4bd:d38b:41f5 with SMTP id 5b1f17b1804b1-4bdd38b44c4mr381591195e9.35.1798894268804;
-        Sat, 02 Jan 2027 04:51:08 -0800 (PST)
+        bh=2gatiDCh6ko+jDfGayp+5DLaXxFdZwRw1SpYyiX82Gw=;
+        b=2BxoSy2ap2jZXQVmGwpjg5OhZeSo+Sj2URsj7NKoPCayMYvF7vIqyG7dkEsajM9/dv
+         VY9P8rgqrB0lEUmUU6byFziHmn04g20DoMhKfryRtDT/85WDLhJmmvsLk203HBLtRNwn
+         zT03iJaXEg57a87x25JKX0ZWn+vTZEWKFvwGU0tYJZdvWyGNCFuM1X27P+68IW70GJgD
+         G5NCyBhoxqZ30f76qXhV0qlkA1vYzFz3e+KeqaOrGTfsx2G6Xh2o+5LDggugAmUljZMY
+         qtXHBVajqMcLU/V9plZy6mZtjL2HRy6Ev6t9AZwM8y8MpEKtIjmUvD6M+c6yoNXNR+NW
+         nLWg==
+X-Forwarded-Encrypted: i=1; AL+hErFQW/jty0SAtLMz3NgB0QvknC29CyWBR3hk8PGM9RXpkhCKGWKkeKQ3E79q9SqN6OpSgTLebOnrA/UaHA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGi698YEY0BjmYSxmxB5DuWjBuA4RvG175EyLYRDlN/O5nOwC5X
+	vFWP7b1d2i/V2cHyRLYZFXFSl63oGb7o8Y2p5YHOMO5LTqGGd5klMCpgBfVQTcKZ
+X-Gm-Gg: AZFdTZdu9pnxDdCYhKyyr4qpVNRZIMygGuy81ni+77SaoZQZrSxLE/aCH3KEsVLRqJQ
+	TzjnnPcOaOiDZYD/eBTi7wzJhpGH7GXNQBeEEsPYRVt3IowipIBifyxF6R2EQgHxG+5kioZfiRi
+	YLWb4X0kJvhxaq/SKioydwdWYdDhuFAock2rJGoFrklwdtmFc/CYl4HIeKcNOIvZQ+6SIFSL9gP
+	UO4SHNu1RWoVkOxnIkSxFkldkjPU4SpdTCby2bHV/p2TDfko8kqmA/DwLAsde5IqLGpdasKb8ny
+	CgBLcbqjD9d1J0iYcxVKHJnN4k3PFFrG2fJ9hh0pld2SYCh//T37UXLpBLHwbnz8/adnj3civlk
+	Egpv21b1SpUqmf4Lbe05eNsGHLf/6QaPzS73Vyf2yQTeWCUIeBBmYE2ka+QFpjGpLY6dv7U10s7
+	4eGCmFUUfIp0Jd/cV9nTqwyGc1wHffW7g2tiWhrU99K23Mug9xw8jMbiuncjftfKhVEyNXmA0Fr
+	0o6Ofu+yLCKyJfQIYWDq5clNL6fH/7vCEIPo2LMmyIIApgs9VsXhNg5uG44WYwedV83rtAowB3r
+	W/+7w+NMicRaR1uKHfedql/u0jIOOXdUwdRixOR4aSi4v7pV89ngahF0u+scnnlPWGgjSQf5dUi
+	CRhBEc2CjQetBkwaLC0T1BPHa+OFPmEs=
+X-Received: by 2002:a05:600c:3b82:b0:4bd:d2be:c872 with SMTP id 5b1f17b1804b1-4bdd2becc36mr602343725e9.0.1798894269425;
+        Sat, 02 Jan 2027 04:51:09 -0800 (PST)
 Received: from thor (cpc113486-wiga15-2-0-cust816.18-3.cable.virginm.net. [86.24.175.49])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm1096087385e9.4.2027.01.02.04.51.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 04:51:08 -0800 (PST)
+        Sat, 02 Jan 2027 04:51:09 -0800 (PST)
 From: Darren Horrocks <killallthehumans@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: Darren Horrocks <killallthehumans@gmail.com>,
 	linux-hwmon@vger.kernel.org
-Subject: [PATCH v2 5/9] hwmon: (thmc50) Convert to hwmon_device_register_with_info()
-Date: Sat,  2 Jan 2027 12:51:00 +0000
-Message-ID: <20270102125104.2102959-6-killallthehumans@gmail.com>
+Subject: [PATCH v2 6/9] hwmon: (emc6w201) Convert to hwmon_device_register_with_info()
+Date: Sat,  2 Jan 2027 12:51:01 +0000
+Message-ID: <20270102125104.2102959-7-killallthehumans@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20270102125104.2102959-1-killallthehumans@gmail.com>
 References: <20270102125104.2102959-1-killallthehumans@gmail.com>
@@ -100,515 +100,591 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register the temperature and pwm attributes through the
+Register the voltage, temperature and fan attributes through the
 hwmon_device_register_with_info() API instead of the driver's own sysfs
-attributes. The is_visible callback now hides temp3 where the driver
-used a second attribute group.
+attributes.
 
 The hwmon core serializes the read and write callbacks, which covers
 what the driver's own mutex protected, so drop the mutex.
 
 The attribute names, permissions and values do not change. The hwmon
-core parses values with kstrtol(), where pwm1 was parsed with
-kstrtoul(): negative values are still rejected with -EINVAL, but values
-from LONG_MAX + 1 to ULONG_MAX now return -ERANGE instead of being
-clamped to 255. A failed write of a limit or pwm1 now returns the I2C
-error instead of being ignored, and no longer changes the cached value.
+core parses values with kstrtol(), where the fan minimums were parsed
+with kstrtoul(): negative values are still rejected with -EINVAL, but
+values from LONG_MAX + 1 to ULONG_MAX now return -ERANGE.
 
 Signed-off-by: Darren Horrocks <killallthehumans@gmail.com>
 ---
 
 Notes:
-    Changes in v2:
-    - Return pwm1_mode without updating the cache, like before the
-      conversion. Reading the status register clears the alarms (Sashiko).
-    - Update the cached limits and pwm1 only after the write succeeded
-      (Sashiko).
+    No changes in v2.
     
-    Not tested on real hardware, I don't have a THMC50 or ADM1022.
+    Not tested on real hardware, I don't have an EMC6W201.
     
     Tested in QEMU with i2c-stub:
     
-    - module-test.sh thmc50 passes before and after this patch. I ported its
-      existing script to the common.sh helpers and extended it:
+    - module-test.sh emc6w201 passes before and after this patch. I ported
+      its existing script to the common.sh helpers and extended it:
       https://github.com/groeck/module-tests/pull/4
-      It also checks that reading pwm1_mode does not read the chip.
     
     - I also dumped every attribute before and after the patch and wrote a
-      set of values to each writable one. The only differences are pwm1
-      writes above LONG_MAX, which now return -ERANGE as described above.
-    
-    - I made the I2C writes fail in a test build. The write returns the
-      error and the value read back does not change.
+      set of values to each writable one. The only differences are fan
+      minimum writes above LONG_MAX, which now return -ERANGE as described
+      above.
 
- drivers/hwmon/thmc50.c | 391 +++++++++++++++++++----------------------
- 1 file changed, 181 insertions(+), 210 deletions(-)
+ drivers/hwmon/emc6w201.c | 445 +++++++++++++++++++--------------------
+ 1 file changed, 214 insertions(+), 231 deletions(-)
 
-diff --git a/drivers/hwmon/thmc50.c b/drivers/hwmon/thmc50.c
-index 7abedc30ed..bce5045553 100644
---- a/drivers/hwmon/thmc50.c
-+++ b/drivers/hwmon/thmc50.c
-@@ -12,9 +12,7 @@
- #include <linux/slab.h>
+diff --git a/drivers/hwmon/emc6w201.c b/drivers/hwmon/emc6w201.c
+index 1ac566072e..dc75b026cc 100644
+--- a/drivers/hwmon/emc6w201.c
++++ b/drivers/hwmon/emc6w201.c
+@@ -10,9 +10,7 @@
+ #include <linux/jiffies.h>
  #include <linux/i2c.h>
  #include <linux/hwmon.h>
 -#include <linux/hwmon-sysfs.h>
  #include <linux/err.h>
 -#include <linux/mutex.h>
- #include <linux/ktime.h>
  
- MODULE_LICENSE("GPL");
-@@ -56,9 +54,6 @@ static const u8 THMC50_REG_TEMP_DEFAULT[] = { 0x17, 0x18, 0x18 };
- /* Each client has this additional data */
- struct thmc50_data {
+ /*
+  * Addresses to scan
+@@ -44,7 +42,6 @@ enum subfeature { input, min, max };
+ 
+ struct emc6w201_data {
  	struct i2c_client *client;
--	const struct attribute_group *groups[3];
--
 -	struct mutex update_lock;
- 	enum chips type;
- 	ktime_t last_updated;
- 	char has_temp3;		/* !=0 if it is ADM1022 in temp3 mode */
-@@ -73,235 +68,218 @@ struct thmc50_data {
- 	u8 alarms;
- };
+ 	bool valid; /* false until following fields are valid */
+ 	u64 last_updated; /* in jiffies */
  
--static struct thmc50_data *thmc50_update_device(struct device *dev)
-+static void thmc50_update_device(struct thmc50_data *data)
+@@ -56,7 +53,6 @@ struct emc6w201_data {
+ 
+ /*
+  * Combine LSB and MSB registers in a single value
+- * Locking: must be called with data->update_lock held
+  */
+ static u16 emc6w201_read16(struct i2c_client *client, u8 reg)
  {
--	struct thmc50_data *data = dev_get_drvdata(dev);
+@@ -75,7 +71,6 @@ static u16 emc6w201_read16(struct i2c_client *client, u8 reg)
+ 
+ /*
+  * Write 16-bit value to LSB and MSB registers
+- * Locking: must be called with data->update_lock held
+  */
+ static int emc6w201_write16(struct i2c_client *client, u8 reg, u16 val)
+ {
+@@ -119,290 +114,278 @@ static int emc6w201_write8(struct i2c_client *client, u8 reg, u8 val)
+ 	return err;
+ }
+ 
+-static struct emc6w201_data *emc6w201_update_device(struct device *dev)
++static void emc6w201_update_device(struct emc6w201_data *data)
+ {
+-	struct emc6w201_data *data = dev_get_drvdata(dev);
  	struct i2c_client *client = data->client;
- 	unsigned int timeout_ms = data->type == thmc50 ? 1200 : 200;
-+	int temps = data->has_temp3 ? 3 : 2;
-+	int i, prog;
-+
-+	if (data->valid &&
-+	    !ktime_after(ktime_get(),
-+			 ktime_add_ms(data->last_updated, timeout_ms)))
-+		return;
-+
-+	prog = i2c_smbus_read_byte_data(client, THMC50_REG_CONF);
-+	prog &= THMC50_REG_CONF_PROGRAMMED;
-+
-+	for (i = 0; i < temps; i++) {
-+		data->temp_input[i] =
-+			i2c_smbus_read_byte_data(client, THMC50_REG_TEMP[i]);
-+		data->temp_max[i] =
-+			i2c_smbus_read_byte_data(client, THMC50_REG_TEMP_MAX[i]);
-+		data->temp_min[i] =
-+			i2c_smbus_read_byte_data(client, THMC50_REG_TEMP_MIN[i]);
-+		data->temp_critical[i] =
-+			i2c_smbus_read_byte_data(client,
-+						 prog ? THMC50_REG_TEMP_CRITICAL[i]
-+						      : THMC50_REG_TEMP_DEFAULT[i]);
-+	}
-+	data->analog_out =
-+		i2c_smbus_read_byte_data(client, THMC50_REG_ANALOG_OUT);
-+	data->alarms = i2c_smbus_read_byte_data(client, THMC50_REG_INTR);
-+	data->last_updated = ktime_get();
-+	data->valid = true;
-+}
+ 	int nr;
  
 -	mutex_lock(&data->update_lock);
-+/* Alarm and fault bits in the interrupt status register, by channel */
-+static const u8 thmc50_temp_alarm_bit[] = { 0, 5, 1 };
-+static const u8 thmc50_temp_fault_bit[] = { 0, 7, 2 };	/* no temp1_fault */
- 
--	if (!data->valid ||
--	    ktime_after(ktime_get(),
--			ktime_add_ms(data->last_updated, timeout_ms))) {
-+static int thmc50_read(struct device *dev, enum hwmon_sensor_types type,
-+		       u32 attr, int channel, long *val)
-+{
-+	struct thmc50_data *data = dev_get_drvdata(dev);
- 
--		int temps = data->has_temp3 ? 3 : 2;
--		int i;
--		int prog = i2c_smbus_read_byte_data(client, THMC50_REG_CONF);
 -
--		prog &= THMC50_REG_CONF_PROGRAMMED;
--
--		for (i = 0; i < temps; i++) {
--			data->temp_input[i] = i2c_smbus_read_byte_data(client,
--						THMC50_REG_TEMP[i]);
--			data->temp_max[i] = i2c_smbus_read_byte_data(client,
--						THMC50_REG_TEMP_MAX[i]);
--			data->temp_min[i] = i2c_smbus_read_byte_data(client,
--						THMC50_REG_TEMP_MIN[i]);
--			data->temp_critical[i] =
--				i2c_smbus_read_byte_data(client,
--					prog ? THMC50_REG_TEMP_CRITICAL[i]
--					     : THMC50_REG_TEMP_DEFAULT[i]);
+-	if (time_after64(get_jiffies_64(), data->last_updated + HZ) ||
+-	    !data->valid) {
+-		for (nr = 0; nr < 6; nr++) {
+-			data->in[input][nr] =
+-				emc6w201_read8(client,
+-						EMC6W201_REG_IN(nr));
+-			data->in[min][nr] =
+-				emc6w201_read8(client,
+-						EMC6W201_REG_IN_LOW(nr));
+-			data->in[max][nr] =
+-				emc6w201_read8(client,
+-						EMC6W201_REG_IN_HIGH(nr));
 -		}
--		data->analog_out =
--		    i2c_smbus_read_byte_data(client, THMC50_REG_ANALOG_OUT);
--		data->alarms =
--		    i2c_smbus_read_byte_data(client, THMC50_REG_INTR);
--		data->last_updated = ktime_get();
+-
+-		for (nr = 0; nr < 6; nr++) {
+-			data->temp[input][nr] =
+-				emc6w201_read8(client,
+-						EMC6W201_REG_TEMP(nr));
+-			data->temp[min][nr] =
+-				emc6w201_read8(client,
+-						EMC6W201_REG_TEMP_LOW(nr));
+-			data->temp[max][nr] =
+-				emc6w201_read8(client,
+-						EMC6W201_REG_TEMP_HIGH(nr));
+-		}
+-
+-		for (nr = 0; nr < 5; nr++) {
+-			data->fan[input][nr] =
+-				emc6w201_read16(client,
+-						EMC6W201_REG_FAN(nr));
+-			data->fan[min][nr] =
+-				emc6w201_read16(client,
+-						EMC6W201_REG_FAN_MIN(nr));
+-		}
+-
+-		data->last_updated = get_jiffies_64();
 -		data->valid = true;
-+	/*
-+	 * There is only one PWM mode = DC. Return it without updating the
-+	 * cache, because reading the status register clears the alarms.
-+	 */
-+	if (type == hwmon_pwm && attr == hwmon_pwm_mode) {
-+		*val = 0;
-+		return 0;
++	if (data->valid &&
++	    !time_after64(get_jiffies_64(), data->last_updated + HZ))
++		return;
++
++	for (nr = 0; nr < 6; nr++) {
++		data->in[input][nr] =
++			emc6w201_read8(client, EMC6W201_REG_IN(nr));
++		data->in[min][nr] =
++			emc6w201_read8(client, EMC6W201_REG_IN_LOW(nr));
++		data->in[max][nr] =
++			emc6w201_read8(client, EMC6W201_REG_IN_HIGH(nr));
++	}
++
++	for (nr = 0; nr < 6; nr++) {
++		data->temp[input][nr] =
++			emc6w201_read8(client, EMC6W201_REG_TEMP(nr));
++		data->temp[min][nr] =
++			emc6w201_read8(client, EMC6W201_REG_TEMP_LOW(nr));
++		data->temp[max][nr] =
++			emc6w201_read8(client, EMC6W201_REG_TEMP_HIGH(nr));
  	}
  
 -	mutex_unlock(&data->update_lock);
--
++	for (nr = 0; nr < 5; nr++) {
++		data->fan[input][nr] =
++			emc6w201_read16(client, EMC6W201_REG_FAN(nr));
++		data->fan[min][nr] =
++			emc6w201_read16(client, EMC6W201_REG_FAN_MIN(nr));
++	}
+ 
 -	return data;
--}
--
--static ssize_t analog_out_show(struct device *dev,
--			       struct device_attribute *attr, char *buf)
--{
--	struct thmc50_data *data = thmc50_update_device(dev);
--	return sprintf(buf, "%d\n", data->analog_out);
-+	thmc50_update_device(data);
++	data->last_updated = get_jiffies_64();
++	data->valid = true;
+ }
+ 
+ /*
+- * Sysfs callback functions
++ * hwmon callback functions
+  */
+ 
+ static const s16 nominal_mv[6] = { 2500, 1500, 3300, 5000, 1500, 1500 };
+ 
+-static ssize_t in_show(struct device *dev, struct device_attribute *devattr,
+-		       char *buf)
++static int emc6w201_read_in(struct emc6w201_data *data, u32 attr, int nr,
++			    long *val)
+ {
+-	struct emc6w201_data *data = emc6w201_update_device(dev);
+-	int sf = to_sensor_dev_attr_2(devattr)->index;
+-	int nr = to_sensor_dev_attr_2(devattr)->nr;
++	int sf;
 +
-+	switch (type) {
-+	case hwmon_temp:
-+		switch (attr) {
-+		case hwmon_temp_input:
-+			*val = data->temp_input[channel] * 1000;
-+			return 0;
-+		case hwmon_temp_min:
-+			*val = data->temp_min[channel] * 1000;
-+			return 0;
-+		case hwmon_temp_max:
-+			*val = data->temp_max[channel] * 1000;
-+			return 0;
-+		case hwmon_temp_crit:
-+			*val = data->temp_critical[channel] * 1000;
-+			return 0;
-+		case hwmon_temp_alarm:
-+			*val = (data->alarms >> thmc50_temp_alarm_bit[channel]) & 1;
-+			return 0;
-+		case hwmon_temp_fault:
-+			*val = (data->alarms >> thmc50_temp_fault_bit[channel]) & 1;
-+			return 0;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			*val = data->analog_out;
-+			return 0;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
++	switch (attr) {
++	case hwmon_in_input:
++		sf = input;
++		break;
++	case hwmon_in_min:
++		sf = min;
++		break;
++	case hwmon_in_max:
++		sf = max;
++		break;
 +	default:
 +		return -EOPNOTSUPP;
 +	}
+ 
+-	return sprintf(buf, "%u\n",
+-		       (unsigned)data->in[sf][nr] * nominal_mv[nr] / 0xC0);
++	*val = (unsigned int)data->in[sf][nr] * nominal_mv[nr] / 0xC0;
++	return 0;
  }
  
--static ssize_t analog_out_store(struct device *dev,
--				struct device_attribute *attr,
--				const char *buf, size_t count)
-+static int thmc50_write_pwm(struct thmc50_data *data, long val)
+-static ssize_t in_store(struct device *dev, struct device_attribute *devattr,
+-			const char *buf, size_t count)
++static int emc6w201_write_in(struct emc6w201_data *data, u32 attr, int nr,
++			     long val)
  {
--	struct thmc50_data *data = dev_get_drvdata(dev);
- 	struct i2c_client *client = data->client;
--	int config;
--	unsigned long tmp;
+-	struct emc6w201_data *data = dev_get_drvdata(dev);
+-	struct i2c_client *client = data->client;
+-	int sf = to_sensor_dev_attr_2(devattr)->index;
+-	int nr = to_sensor_dev_attr_2(devattr)->nr;
 -	int err;
-+	int config, ret;
+-	long val;
++	int sf;
+ 	u8 reg;
  
--	err = kstrtoul(buf, 10, &tmp);
--	if (err)
+-	err = kstrtol(buf, 10, &val);
+-	if (err < 0)
+-		return err;
++	switch (attr) {
++	case hwmon_in_min:
++		sf = min;
++		reg = EMC6W201_REG_IN_LOW(nr);
++		break;
++	case hwmon_in_max:
++		sf = max;
++		reg = EMC6W201_REG_IN_HIGH(nr);
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
+ 
+ 	val = clamp_val(val, 0, 255 * nominal_mv[nr] / 192);
+ 	val = DIV_ROUND_CLOSEST(val * 192, nominal_mv[nr]);
+-	reg = (sf == min) ? EMC6W201_REG_IN_LOW(nr)
+-			  : EMC6W201_REG_IN_HIGH(nr);
+ 
+-	mutex_lock(&data->update_lock);
+ 	data->in[sf][nr] = val;
+-	err = emc6w201_write8(client, reg, data->in[sf][nr]);
+-	mutex_unlock(&data->update_lock);
+-
+-	return err < 0 ? err : count;
++	return emc6w201_write8(data->client, reg, data->in[sf][nr]);
+ }
+ 
+-static ssize_t temp_show(struct device *dev, struct device_attribute *devattr,
+-			 char *buf)
++static int emc6w201_read_temp(struct emc6w201_data *data, u32 attr, int nr,
++			      long *val)
+ {
+-	struct emc6w201_data *data = emc6w201_update_device(dev);
+-	int sf = to_sensor_dev_attr_2(devattr)->index;
+-	int nr = to_sensor_dev_attr_2(devattr)->nr;
++	int sf;
++
++	switch (attr) {
++	case hwmon_temp_input:
++		sf = input;
++		break;
++	case hwmon_temp_min:
++		sf = min;
++		break;
++	case hwmon_temp_max:
++		sf = max;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
+ 
+-	return sprintf(buf, "%d\n", (int)data->temp[sf][nr] * 1000);
++	*val = (int)data->temp[sf][nr] * 1000;
++	return 0;
+ }
+ 
+-static ssize_t temp_store(struct device *dev,
+-			  struct device_attribute *devattr, const char *buf,
+-			  size_t count)
++static int emc6w201_write_temp(struct emc6w201_data *data, u32 attr, int nr,
++			       long val)
+ {
+-	struct emc6w201_data *data = dev_get_drvdata(dev);
+-	struct i2c_client *client = data->client;
+-	int sf = to_sensor_dev_attr_2(devattr)->index;
+-	int nr = to_sensor_dev_attr_2(devattr)->nr;
+-	int err;
+-	long val;
++	int sf;
+ 	u8 reg;
+ 
+-	err = kstrtol(buf, 10, &val);
+-	if (err < 0)
+-		return err;
++	switch (attr) {
++	case hwmon_temp_min:
++		sf = min;
++		reg = EMC6W201_REG_TEMP_LOW(nr);
++		break;
++	case hwmon_temp_max:
++		sf = max;
++		reg = EMC6W201_REG_TEMP_HIGH(nr);
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
+ 
+ 	val = clamp_val(val, -127000, 127000);
+ 	val = DIV_ROUND_CLOSEST(val, 1000);
+-	reg = (sf == min) ? EMC6W201_REG_TEMP_LOW(nr)
+-			  : EMC6W201_REG_TEMP_HIGH(nr);
+ 
+-	mutex_lock(&data->update_lock);
+ 	data->temp[sf][nr] = val;
+-	err = emc6w201_write8(client, reg, data->temp[sf][nr]);
+-	mutex_unlock(&data->update_lock);
+-
+-	return err < 0 ? err : count;
++	return emc6w201_write8(data->client, reg, data->temp[sf][nr]);
+ }
+ 
+-static ssize_t fan_show(struct device *dev, struct device_attribute *devattr,
+-			char *buf)
++static int emc6w201_read_fan(struct emc6w201_data *data, u32 attr, int nr,
++			     long *val)
+ {
+-	struct emc6w201_data *data = emc6w201_update_device(dev);
+-	int sf = to_sensor_dev_attr_2(devattr)->index;
+-	int nr = to_sensor_dev_attr_2(devattr)->nr;
+-	unsigned rpm;
++	u16 count;
++
++	switch (attr) {
++	case hwmon_fan_input:
++		count = data->fan[input][nr];
++		break;
++	case hwmon_fan_min:
++		count = data->fan[min][nr];
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
+ 
+-	if (data->fan[sf][nr] == 0 || data->fan[sf][nr] == 0xFFFF)
+-		rpm = 0;
++	if (count == 0 || count == 0xFFFF)
++		*val = 0;
+ 	else
+-		rpm = 5400000U / data->fan[sf][nr];
+-
+-	return sprintf(buf, "%u\n", rpm);
++		*val = 5400000U / count;
++	return 0;
+ }
+ 
+-static ssize_t fan_store(struct device *dev, struct device_attribute *devattr,
+-			 const char *buf, size_t count)
++static int emc6w201_write_fan(struct emc6w201_data *data, u32 attr, int nr,
++			      long val)
+ {
+-	struct emc6w201_data *data = dev_get_drvdata(dev);
+-	struct i2c_client *client = data->client;
+-	int sf = to_sensor_dev_attr_2(devattr)->index;
+-	int nr = to_sensor_dev_attr_2(devattr)->nr;
+-	int err;
+-	unsigned long val;
++	if (attr != hwmon_fan_min)
++		return -EOPNOTSUPP;
+ 
+-	err = kstrtoul(buf, 10, &val);
+-	if (err < 0)
 -		return err;
 +	if (val < 0)
 +		return -EINVAL;
  
--	mutex_lock(&data->update_lock);
--	data->analog_out = clamp_val(tmp, 0, 255);
--	i2c_smbus_write_byte_data(client, THMC50_REG_ANALOG_OUT,
--				  data->analog_out);
-+	val = min(val, 255);
-+	ret = i2c_smbus_write_byte_data(client, THMC50_REG_ANALOG_OUT, val);
-+	if (ret < 0)
-+		return ret;
-+	data->analog_out = val;
+ 	if (val == 0) {
+ 		val = 0xFFFF;
+ 	} else {
+-		val = DIV_ROUND_CLOSEST(5400000U, val);
++		val = DIV_ROUND_CLOSEST(5400000UL, (unsigned long)val);
+ 		val = clamp_val(val, 0, 0xFFFE);
+ 	}
  
- 	config = i2c_smbus_read_byte_data(client, THMC50_REG_CONF);
-+	if (config < 0)
-+		return config;
- 	if (data->analog_out == 0)
- 		config &= ~THMC50_REG_CONF_nFANOFF;
- 	else
- 		config |= THMC50_REG_CONF_nFANOFF;
--	i2c_smbus_write_byte_data(client, THMC50_REG_CONF, config);
--
+-	mutex_lock(&data->update_lock);
+-	data->fan[sf][nr] = val;
+-	err = emc6w201_write16(client, EMC6W201_REG_FAN_MIN(nr),
+-			       data->fan[sf][nr]);
 -	mutex_unlock(&data->update_lock);
--	return count;
--}
--
--/* There is only one PWM mode = DC */
--static ssize_t pwm_mode_show(struct device *dev,
--			     struct device_attribute *attr, char *buf)
--{
--	return sprintf(buf, "0\n");
--}
--
--/* Temperatures */
--static ssize_t temp_show(struct device *dev, struct device_attribute *attr,
--			 char *buf)
--{
--	int nr = to_sensor_dev_attr(attr)->index;
--	struct thmc50_data *data = thmc50_update_device(dev);
--	return sprintf(buf, "%d\n", data->temp_input[nr] * 1000);
-+	return i2c_smbus_write_byte_data(client, THMC50_REG_CONF, config);
- }
++	data->fan[min][nr] = val;
++	return emc6w201_write16(data->client, EMC6W201_REG_FAN_MIN(nr),
++				data->fan[min][nr]);
++}
  
--static ssize_t temp_min_show(struct device *dev,
--			     struct device_attribute *attr, char *buf)
-+static int thmc50_write(struct device *dev, enum hwmon_sensor_types type,
-+			u32 attr, int channel, long val)
- {
--	int nr = to_sensor_dev_attr(attr)->index;
--	struct thmc50_data *data = thmc50_update_device(dev);
--	return sprintf(buf, "%d\n", data->temp_min[nr] * 1000);
--}
--
--static ssize_t temp_min_store(struct device *dev,
--			      struct device_attribute *attr, const char *buf,
--			      size_t count)
--{
--	int nr = to_sensor_dev_attr(attr)->index;
- 	struct thmc50_data *data = dev_get_drvdata(dev);
- 	struct i2c_client *client = data->client;
--	long val;
--	int err;
--
--	err = kstrtol(buf, 10, &val);
--	if (err)
--		return err;
--
--	mutex_lock(&data->update_lock);
--	data->temp_min[nr] = clamp_val(val / 1000, -128, 127);
--	i2c_smbus_write_byte_data(client, THMC50_REG_TEMP_MIN[nr],
--				  data->temp_min[nr]);
--	mutex_unlock(&data->update_lock);
--	return count;
--}
--
--static ssize_t temp_max_show(struct device *dev,
--			     struct device_attribute *attr, char *buf)
--{
--	int nr = to_sensor_dev_attr(attr)->index;
--	struct thmc50_data *data = thmc50_update_device(dev);
--	return sprintf(buf, "%d\n", data->temp_max[nr] * 1000);
--}
--
--static ssize_t temp_max_store(struct device *dev,
--			      struct device_attribute *attr, const char *buf,
--			      size_t count)
--{
--	int nr = to_sensor_dev_attr(attr)->index;
--	struct thmc50_data *data = dev_get_drvdata(dev);
--	struct i2c_client *client = data->client;
--	long val;
--	int err;
--
--	err = kstrtol(buf, 10, &val);
--	if (err)
--		return err;
--
--	mutex_lock(&data->update_lock);
--	data->temp_max[nr] = clamp_val(val / 1000, -128, 127);
--	i2c_smbus_write_byte_data(client, THMC50_REG_TEMP_MAX[nr],
--				  data->temp_max[nr]);
--	mutex_unlock(&data->update_lock);
--	return count;
--}
--
--static ssize_t temp_critical_show(struct device *dev,
--				  struct device_attribute *attr, char *buf)
--{
--	int nr = to_sensor_dev_attr(attr)->index;
--	struct thmc50_data *data = thmc50_update_device(dev);
--	return sprintf(buf, "%d\n", data->temp_critical[nr] * 1000);
-+	int ret;
+-	return err < 0 ? err : count;
++static int emc6w201_read(struct device *dev, enum hwmon_sensor_types type,
++			 u32 attr, int channel, long *val)
++{
++	struct emc6w201_data *data = dev_get_drvdata(dev);
++
++	emc6w201_update_device(data);
 +
 +	switch (type) {
++	case hwmon_in:
++		return emc6w201_read_in(data, attr, channel, val);
 +	case hwmon_temp:
-+		val = clamp_val(val / 1000, -128, 127);
-+		switch (attr) {
-+		case hwmon_temp_min:
-+			ret = i2c_smbus_write_byte_data(client,
-+							THMC50_REG_TEMP_MIN[channel],
-+							val);
-+			if (ret < 0)
-+				return ret;
-+			data->temp_min[channel] = val;
-+			return 0;
-+		case hwmon_temp_max:
-+			ret = i2c_smbus_write_byte_data(client,
-+							THMC50_REG_TEMP_MAX[channel],
-+							val);
-+			if (ret < 0)
-+				return ret;
-+			data->temp_max[channel] = val;
-+			return 0;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+	case hwmon_pwm:
-+		if (attr != hwmon_pwm_input)
-+			return -EOPNOTSUPP;
-+		return thmc50_write_pwm(data, val);
++		return emc6w201_read_temp(data, attr, channel, val);
++	case hwmon_fan:
++		return emc6w201_read_fan(data, attr, channel, val);
 +	default:
 +		return -EOPNOTSUPP;
 +	}
  }
  
--static ssize_t alarm_show(struct device *dev, struct device_attribute *attr,
--			  char *buf)
-+static umode_t thmc50_is_visible(const void *_data,
-+				 enum hwmon_sensor_types type,
-+				 u32 attr, int channel)
- {
--	int index = to_sensor_dev_attr(attr)->index;
--	struct thmc50_data *data = thmc50_update_device(dev);
+-static SENSOR_DEVICE_ATTR_2_RO(in0_input, in, 0, input);
+-static SENSOR_DEVICE_ATTR_2_RW(in0_min, in, 0, min);
+-static SENSOR_DEVICE_ATTR_2_RW(in0_max, in, 0, max);
+-static SENSOR_DEVICE_ATTR_2_RO(in1_input, in, 1, input);
+-static SENSOR_DEVICE_ATTR_2_RW(in1_min, in, 1, min);
+-static SENSOR_DEVICE_ATTR_2_RW(in1_max, in, 1, max);
+-static SENSOR_DEVICE_ATTR_2_RO(in2_input, in, 2, input);
+-static SENSOR_DEVICE_ATTR_2_RW(in2_min, in, 2, min);
+-static SENSOR_DEVICE_ATTR_2_RW(in2_max, in, 2, max);
+-static SENSOR_DEVICE_ATTR_2_RO(in3_input, in, 3, input);
+-static SENSOR_DEVICE_ATTR_2_RW(in3_min, in, 3, min);
+-static SENSOR_DEVICE_ATTR_2_RW(in3_max, in, 3, max);
+-static SENSOR_DEVICE_ATTR_2_RO(in4_input, in, 4, input);
+-static SENSOR_DEVICE_ATTR_2_RW(in4_min, in, 4, min);
+-static SENSOR_DEVICE_ATTR_2_RW(in4_max, in, 4, max);
+-static SENSOR_DEVICE_ATTR_2_RO(in5_input, in, 5, input);
+-static SENSOR_DEVICE_ATTR_2_RW(in5_min, in, 5, min);
+-static SENSOR_DEVICE_ATTR_2_RW(in5_max, in, 5, max);
 -
--	return sprintf(buf, "%u\n", (data->alarms >> index) & 1);
-+	const struct thmc50_data *data = _data;
+-static SENSOR_DEVICE_ATTR_2_RO(temp1_input, temp, 0, input);
+-static SENSOR_DEVICE_ATTR_2_RW(temp1_min, temp, 0, min);
+-static SENSOR_DEVICE_ATTR_2_RW(temp1_max, temp, 0, max);
+-static SENSOR_DEVICE_ATTR_2_RO(temp2_input, temp, 1, input);
+-static SENSOR_DEVICE_ATTR_2_RW(temp2_min, temp, 1, min);
+-static SENSOR_DEVICE_ATTR_2_RW(temp2_max, temp, 1, max);
+-static SENSOR_DEVICE_ATTR_2_RO(temp3_input, temp, 2, input);
+-static SENSOR_DEVICE_ATTR_2_RW(temp3_min, temp, 2, min);
+-static SENSOR_DEVICE_ATTR_2_RW(temp3_max, temp, 2, max);
+-static SENSOR_DEVICE_ATTR_2_RO(temp4_input, temp, 3, input);
+-static SENSOR_DEVICE_ATTR_2_RW(temp4_min, temp, 3, min);
+-static SENSOR_DEVICE_ATTR_2_RW(temp4_max, temp, 3, max);
+-static SENSOR_DEVICE_ATTR_2_RO(temp5_input, temp, 4, input);
+-static SENSOR_DEVICE_ATTR_2_RW(temp5_min, temp, 4, min);
+-static SENSOR_DEVICE_ATTR_2_RW(temp5_max, temp, 4, max);
+-static SENSOR_DEVICE_ATTR_2_RO(temp6_input, temp, 5, input);
+-static SENSOR_DEVICE_ATTR_2_RW(temp6_min, temp, 5, min);
+-static SENSOR_DEVICE_ATTR_2_RW(temp6_max, temp, 5, max);
+-
+-static SENSOR_DEVICE_ATTR_2_RO(fan1_input, fan, 0, input);
+-static SENSOR_DEVICE_ATTR_2_RW(fan1_min, fan, 0, min);
+-static SENSOR_DEVICE_ATTR_2_RO(fan2_input, fan, 1, input);
+-static SENSOR_DEVICE_ATTR_2_RW(fan2_min, fan, 1, min);
+-static SENSOR_DEVICE_ATTR_2_RO(fan3_input, fan, 2, input);
+-static SENSOR_DEVICE_ATTR_2_RW(fan3_min, fan, 2, min);
+-static SENSOR_DEVICE_ATTR_2_RO(fan4_input, fan, 3, input);
+-static SENSOR_DEVICE_ATTR_2_RW(fan4_min, fan, 3, min);
+-static SENSOR_DEVICE_ATTR_2_RO(fan5_input, fan, 4, input);
+-static SENSOR_DEVICE_ATTR_2_RW(fan5_min, fan, 4, min);
+-
+-static struct attribute *emc6w201_attrs[] = {
+-	&sensor_dev_attr_in0_input.dev_attr.attr,
+-	&sensor_dev_attr_in0_min.dev_attr.attr,
+-	&sensor_dev_attr_in0_max.dev_attr.attr,
+-	&sensor_dev_attr_in1_input.dev_attr.attr,
+-	&sensor_dev_attr_in1_min.dev_attr.attr,
+-	&sensor_dev_attr_in1_max.dev_attr.attr,
+-	&sensor_dev_attr_in2_input.dev_attr.attr,
+-	&sensor_dev_attr_in2_min.dev_attr.attr,
+-	&sensor_dev_attr_in2_max.dev_attr.attr,
+-	&sensor_dev_attr_in3_input.dev_attr.attr,
+-	&sensor_dev_attr_in3_min.dev_attr.attr,
+-	&sensor_dev_attr_in3_max.dev_attr.attr,
+-	&sensor_dev_attr_in4_input.dev_attr.attr,
+-	&sensor_dev_attr_in4_min.dev_attr.attr,
+-	&sensor_dev_attr_in4_max.dev_attr.attr,
+-	&sensor_dev_attr_in5_input.dev_attr.attr,
+-	&sensor_dev_attr_in5_min.dev_attr.attr,
+-	&sensor_dev_attr_in5_max.dev_attr.attr,
+-
+-	&sensor_dev_attr_temp1_input.dev_attr.attr,
+-	&sensor_dev_attr_temp1_min.dev_attr.attr,
+-	&sensor_dev_attr_temp1_max.dev_attr.attr,
+-	&sensor_dev_attr_temp2_input.dev_attr.attr,
+-	&sensor_dev_attr_temp2_min.dev_attr.attr,
+-	&sensor_dev_attr_temp2_max.dev_attr.attr,
+-	&sensor_dev_attr_temp3_input.dev_attr.attr,
+-	&sensor_dev_attr_temp3_min.dev_attr.attr,
+-	&sensor_dev_attr_temp3_max.dev_attr.attr,
+-	&sensor_dev_attr_temp4_input.dev_attr.attr,
+-	&sensor_dev_attr_temp4_min.dev_attr.attr,
+-	&sensor_dev_attr_temp4_max.dev_attr.attr,
+-	&sensor_dev_attr_temp5_input.dev_attr.attr,
+-	&sensor_dev_attr_temp5_min.dev_attr.attr,
+-	&sensor_dev_attr_temp5_max.dev_attr.attr,
+-	&sensor_dev_attr_temp6_input.dev_attr.attr,
+-	&sensor_dev_attr_temp6_min.dev_attr.attr,
+-	&sensor_dev_attr_temp6_max.dev_attr.attr,
+-
+-	&sensor_dev_attr_fan1_input.dev_attr.attr,
+-	&sensor_dev_attr_fan1_min.dev_attr.attr,
+-	&sensor_dev_attr_fan2_input.dev_attr.attr,
+-	&sensor_dev_attr_fan2_min.dev_attr.attr,
+-	&sensor_dev_attr_fan3_input.dev_attr.attr,
+-	&sensor_dev_attr_fan3_min.dev_attr.attr,
+-	&sensor_dev_attr_fan4_input.dev_attr.attr,
+-	&sensor_dev_attr_fan4_min.dev_attr.attr,
+-	&sensor_dev_attr_fan5_input.dev_attr.attr,
+-	&sensor_dev_attr_fan5_min.dev_attr.attr,
++static int emc6w201_write(struct device *dev, enum hwmon_sensor_types type,
++			  u32 attr, int channel, long val)
++{
++	struct emc6w201_data *data = dev_get_drvdata(dev);
 +
 +	switch (type) {
++	case hwmon_in:
++		return emc6w201_write_in(data, attr, channel, val);
 +	case hwmon_temp:
-+		/* for ADM1022 3rd temperature mode */
-+		if (channel == 2 && !data->has_temp3)
-+			return 0;
-+		switch (attr) {
-+		case hwmon_temp_input:
-+		case hwmon_temp_crit:
-+		case hwmon_temp_alarm:
-+		case hwmon_temp_fault:
-+			return 0444;
-+		case hwmon_temp_min:
-+		case hwmon_temp_max:
-+			return 0644;
-+		default:
-+			return 0;
-+		}
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_input:
-+			return 0644;
-+		case hwmon_pwm_mode:
-+			return 0444;
-+		default:
-+			return 0;
-+		}
++		return emc6w201_write_temp(data, attr, channel, val);
++	case hwmon_fan:
++		return emc6w201_write_fan(data, attr, channel, val);
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++static umode_t emc6w201_is_visible(const void *data,
++				   enum hwmon_sensor_types type,
++				   u32 attr, int channel)
++{
++	switch (type) {
++	case hwmon_in:
++		return attr == hwmon_in_input ? 0444 : 0644;
++	case hwmon_temp:
++		return attr == hwmon_temp_input ? 0444 : 0644;
++	case hwmon_fan:
++		return attr == hwmon_fan_input ? 0444 : 0644;
 +	default:
 +		return 0;
 +	}
- }
- 
--static SENSOR_DEVICE_ATTR_RO(temp1_input, temp, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_min, temp_min, 0);
--static SENSOR_DEVICE_ATTR_RW(temp1_max, temp_max, 0);
--static SENSOR_DEVICE_ATTR_RO(temp1_crit, temp_critical, 0);
--static SENSOR_DEVICE_ATTR_RO(temp2_input, temp, 1);
--static SENSOR_DEVICE_ATTR_RW(temp2_min, temp_min, 1);
--static SENSOR_DEVICE_ATTR_RW(temp2_max, temp_max, 1);
--static SENSOR_DEVICE_ATTR_RO(temp2_crit, temp_critical, 1);
--static SENSOR_DEVICE_ATTR_RO(temp3_input, temp, 2);
--static SENSOR_DEVICE_ATTR_RW(temp3_min, temp_min, 2);
--static SENSOR_DEVICE_ATTR_RW(temp3_max, temp_max, 2);
--static SENSOR_DEVICE_ATTR_RO(temp3_crit, temp_critical, 2);
--
--static SENSOR_DEVICE_ATTR_RO(temp1_alarm, alarm, 0);
--static SENSOR_DEVICE_ATTR_RO(temp2_alarm, alarm, 5);
--static SENSOR_DEVICE_ATTR_RO(temp3_alarm, alarm, 1);
--static SENSOR_DEVICE_ATTR_RO(temp2_fault, alarm, 7);
--static SENSOR_DEVICE_ATTR_RO(temp3_fault, alarm, 2);
--
--static SENSOR_DEVICE_ATTR_RW(pwm1, analog_out, 0);
--static SENSOR_DEVICE_ATTR_RO(pwm1_mode, pwm_mode, 0);
--
--static struct attribute *thmc50_attributes[] = {
--	&sensor_dev_attr_temp1_max.dev_attr.attr,
--	&sensor_dev_attr_temp1_min.dev_attr.attr,
--	&sensor_dev_attr_temp1_input.dev_attr.attr,
--	&sensor_dev_attr_temp1_crit.dev_attr.attr,
--	&sensor_dev_attr_temp1_alarm.dev_attr.attr,
--	&sensor_dev_attr_temp2_max.dev_attr.attr,
--	&sensor_dev_attr_temp2_min.dev_attr.attr,
--	&sensor_dev_attr_temp2_input.dev_attr.attr,
--	&sensor_dev_attr_temp2_crit.dev_attr.attr,
--	&sensor_dev_attr_temp2_alarm.dev_attr.attr,
--	&sensor_dev_attr_temp2_fault.dev_attr.attr,
--	&sensor_dev_attr_pwm1.dev_attr.attr,
--	&sensor_dev_attr_pwm1_mode.dev_attr.attr,
-+static const struct hwmon_channel_info * const thmc50_info[] = {
++}
++
++static const struct hwmon_channel_info * const emc6w201_info[] = {
++	HWMON_CHANNEL_INFO(in,
++			   HWMON_I_INPUT | HWMON_I_MIN | HWMON_I_MAX,
++			   HWMON_I_INPUT | HWMON_I_MIN | HWMON_I_MAX,
++			   HWMON_I_INPUT | HWMON_I_MIN | HWMON_I_MAX,
++			   HWMON_I_INPUT | HWMON_I_MIN | HWMON_I_MAX,
++			   HWMON_I_INPUT | HWMON_I_MIN | HWMON_I_MAX,
++			   HWMON_I_INPUT | HWMON_I_MIN | HWMON_I_MAX),
 +	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX |
-+			   HWMON_T_CRIT | HWMON_T_ALARM,
-+			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX |
-+			   HWMON_T_CRIT | HWMON_T_ALARM | HWMON_T_FAULT,
-+			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX |
-+			   HWMON_T_CRIT | HWMON_T_ALARM | HWMON_T_FAULT),
-+	HWMON_CHANNEL_INFO(pwm, HWMON_PWM_INPUT | HWMON_PWM_MODE),
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX,
++			   HWMON_T_INPUT | HWMON_T_MIN | HWMON_T_MAX),
++	HWMON_CHANNEL_INFO(fan,
++			   HWMON_F_INPUT | HWMON_F_MIN,
++			   HWMON_F_INPUT | HWMON_F_MIN,
++			   HWMON_F_INPUT | HWMON_F_MIN,
++			   HWMON_F_INPUT | HWMON_F_MIN,
++			   HWMON_F_INPUT | HWMON_F_MIN),
  	NULL
  };
  
--static const struct attribute_group thmc50_group = {
--	.attrs = thmc50_attributes,
--};
--
--/* for ADM1022 3rd temperature mode */
--static struct attribute *temp3_attributes[] = {
--	&sensor_dev_attr_temp3_max.dev_attr.attr,
--	&sensor_dev_attr_temp3_min.dev_attr.attr,
--	&sensor_dev_attr_temp3_input.dev_attr.attr,
--	&sensor_dev_attr_temp3_crit.dev_attr.attr,
--	&sensor_dev_attr_temp3_alarm.dev_attr.attr,
--	&sensor_dev_attr_temp3_fault.dev_attr.attr,
--	NULL
-+static const struct hwmon_ops thmc50_hwmon_ops = {
-+	.is_visible = thmc50_is_visible,
-+	.read = thmc50_read,
-+	.write = thmc50_write,
- };
+-ATTRIBUTE_GROUPS(emc6w201);
++static const struct hwmon_ops emc6w201_hwmon_ops = {
++	.is_visible = emc6w201_is_visible,
++	.read = emc6w201_read,
++	.write = emc6w201_write,
++};
++
++static const struct hwmon_chip_info emc6w201_chip_info = {
++	.ops = &emc6w201_hwmon_ops,
++	.info = emc6w201_info,
++};
  
--static const struct attribute_group temp3_group = {
--	.attrs = temp3_attributes,
-+static const struct hwmon_chip_info thmc50_chip_info = {
-+	.ops = &thmc50_hwmon_ops,
-+	.info = thmc50_info,
- };
- 
- /* Return 0 if detection is successful, -ENODEV otherwise */
-@@ -383,7 +361,6 @@ static int thmc50_probe(struct i2c_client *client)
- 	struct device *dev = &client->dev;
- 	struct thmc50_data *data;
- 	struct device *hwmon_dev;
--	int idx = 0;
- 
- 	data = devm_kzalloc_obj(dev, struct thmc50_data);
- 	if (!data)
-@@ -391,19 +368,13 @@ static int thmc50_probe(struct i2c_client *client)
+ /*
+  * Driver interface
+@@ -456,11 +439,11 @@ static int emc6w201_probe(struct i2c_client *client)
+ 		return -ENOMEM;
  
  	data->client = client;
- 	data->type = (uintptr_t)i2c_get_match_data(client);
 -	mutex_init(&data->update_lock);
  
- 	thmc50_init_client(data);
- 
--	/* sysfs hooks */
--	data->groups[idx++] = &thmc50_group;
--
--	/* Register additional ADM1022 sysfs hooks */
--	if (data->has_temp3)
--		data->groups[idx++] = &temp3_group;
--
 -	hwmon_dev = devm_hwmon_device_register_with_groups(dev, client->name,
--							   data, data->groups);
+-							   data,
+-							   emc6w201_groups);
 +	hwmon_dev = devm_hwmon_device_register_with_info(dev, client->name,
 +							 data,
-+							 &thmc50_chip_info,
++							 &emc6w201_chip_info,
 +							 NULL);
  	return PTR_ERR_OR_ZERO(hwmon_dev);
  }
